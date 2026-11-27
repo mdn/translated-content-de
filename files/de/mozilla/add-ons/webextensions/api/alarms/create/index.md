@@ -2,13 +2,13 @@
 title: alarms.create()
 slug: Mozilla/Add-ons/WebExtensions/API/alarms/create
 l10n:
-  sourceCommit: f57bb8c446bc7acfd2f6e5a4e5fc34b0667acebb
+  sourceCommit: f34cfc779566e16e12cae87369c44e1360e14b25
 ---
 
 Erstellt einen neuen Alarm für die aktuelle Browsersitzung. Ein Alarm kann einmal oder mehrmals ausgelöst werden. Nach seiner letzten Auslösung wird er gelöscht.
 
 > [!NOTE]
-> Ab Chrome 117 ist die Anzahl aktiver Alarme auf 500 begrenzt. Wenn diese Grenze erreicht ist, schlägt das Erstellen eines Alarms fehl.
+> Seit Chrome 117 ist die Anzahl aktiver Alarme auf 500 begrenzt. Wenn dieses Limit erreicht ist, schlägt das Erstellen weiterer Alarme fehl.
 
 ## Syntax
 
@@ -28,26 +28,22 @@ browser.alarms.create(
 
     Alarmnamen sind innerhalb einer einzelnen Erweiterung eindeutig. Wenn bereits ein Alarm mit demselben Namen vorhanden ist, wird dieser gelöscht und durch den neu erstellten Alarm ersetzt.
 
-    Ab Chrome 150 werden Alarme mit Namen von mehr als 1024 Byte abgelehnt. Diese Grenze kann auch in anderen Browsern eingeführt werden. Weitere Informationen finden Sie unter [Vorschlag: Begrenzung der Länge von Zeichenfolgen, die an WebExtension-APIs übergeben werden](https://github.com/w3c/webextensions/issues/935).
+    Seit Chrome 150 werden Alarmnamen mit mehr als 1024 Byte abgelehnt. Dieses Limit könnte auch in anderen Browsern eingeführt werden. Weitere Informationen finden Sie unter [Vorschlag: Begrenzung der Länge von Zeichenfolgen, die an WebExtension-APIs übergeben werden](https://github.com/w3c/webextensions/issues/935).
 
 - `alarmInfo` {{optional_inline}}
   - : `object`. Damit können Sie festlegen, wann der Alarm erstmals ausgelöst wird: entweder als absoluter Zeitpunkt (`when`) oder als Verzögerung ab dem Zeitpunkt, zu dem der Alarm gesetzt wird (`delayInMinutes`). Damit der Alarm wiederholt ausgelöst wird, geben Sie `periodInMinutes` an.
 
-    In Chrome werden Alarme höchstens einmal alle 30 Sekunden ausgelöst, es sei denn, die Erweiterung wurde ohne Paketierung geladen. Wenn eine Erweiterung `delayInMinutes` auf einen Wert < 0,5 oder `when` auf einen Wert < 0,5 setzt, wird der Alarm 30 Sekunden nach dem Setzen ausgelöst. Wenn eine Erweiterung `periodInMinutes` auf einen Wert < 0,5 setzt, wird der Alarm alle 30 Sekunden ausgelöst. Das Setzen von `delayInMinutes` oder `periodInMinutes` auf einen Wert < 0,5 führt zu einer Warnung. Die Auslösung von Alarmen kann sich beliebig verzögern. Vor Chrome 120 lag diese Grenze bei einer Minute.
+    In Chrome werden Alarme höchstens einmal alle 30 Sekunden ausgelöst, es sei denn, die Erweiterung wurde ungepackt geladen. Wenn eine Erweiterung `delayInMinutes` auf einen Wert < 0,5 oder `when` auf einen Wert < 0,5 setzt, wird der Alarm 30 Sekunden nach dem Setzen ausgelöst. Wenn eine Erweiterung `periodInMinutes` auf einen Wert < 0,5 setzt, wird der Alarm alle 30 Sekunden ausgelöst. Das Setzen von `delayInMinutes` oder `periodInMinutes` auf einen Wert < 0,5 führt zu einer Warnung. Die Auslösung von Alarmen kann sich beliebig lange verzögern. Vor Chrome 120 lag diese Grenze bei einer Minute.
 
     Das Objekt `alarmInfo` kann die folgenden Eigenschaften enthalten:
     - `name` {{optional_inline}}
-      - : `string`. Ein Name für den Alarm. Standardmäßig eine leere Zeichenfolge. Darf nicht angegeben werden, wenn der Parameter `name` auf oberster Ebene angegeben ist. Weitere Informationen zum Festlegen und Verwenden von Alarmnamen finden Sie beim Parameter [`name`](#name).
+      - : `string`. Ein Name für den Alarm. Standardmäßig eine leere Zeichenfolge. Darf nicht angegeben werden, wenn der übergeordnete Parameter `name` angegeben ist. Weitere Informationen zum Festlegen und Verwenden von Alarmnamen finden Sie beim Parameter [`name`](#name).
     - `when` {{optional_inline}}
-      - : `double`. Der Zeitpunkt, zu dem der Alarm erstmals ausgelöst wird, angegeben in [Millisekunden seit der Unix-Epoche](https://en.wikipedia.org/wiki/Unix_time). Um die Anzahl der Millisekunden zwischen der Unix-Epoche und dem aktuellen Zeitpunkt zu ermitteln, verwenden Sie [`Date.now()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Date/now). Wenn Sie `when` angeben, geben Sie `delayInMinutes` nicht an.
+      - : `double`. Der Zeitpunkt, zu dem der Alarm erstmals ausgelöst wird, angegeben als [Millisekunden seit der Unix-Epoche](https://en.wikipedia.org/wiki/Unix_time). Mit [`Date.now()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Date/now) erhalten Sie die Anzahl der Millisekunden zwischen der Unix-Epoche und dem aktuellen Zeitpunkt. Wenn Sie `when` angeben, dürfen Sie `delayInMinutes` nicht angeben.
     - `delayInMinutes` {{optional_inline}}
-      - : `double`. Die Zeit bis zur ersten Auslösung des Alarms, angegeben in Minuten ab dem Zeitpunkt, zu dem der Alarm gesetzt wird. Wenn Sie `delayInMinutes` angeben, geben Sie `when` nicht an.
+      - : `double`. Die Zeit bis zur ersten Auslösung des Alarms, angegeben in Minuten ab dem Zeitpunkt, zu dem der Alarm gesetzt wird. Wenn Sie `delayInMinutes` angeben, dürfen Sie `when` nicht angeben.
     - `periodInMinutes` {{optional_inline}}
-      - : `double`. Wenn diese Eigenschaft angegeben ist, wird der Alarm nach seiner ersten Auslösung alle `periodInMinutes` erneut ausgelöst. Wenn Sie diesen Wert angeben, können Sie sowohl `when` als auch `delayInMinutes` weglassen. Der Alarm wird dann erstmals nach `periodInMinutes` ausgelöst. Wenn `periodInMinutes` nicht angegeben ist, wird der Alarm nur einmal ausgelöst.
-    - `persistAcrossSessions` {{optional_inline}}
-      - : `boolean`. Ob der Alarm über Sitzungen hinweg (nach Browserneustarts) bestehen bleiben soll. Bei:
-        - `true` bleibt der Alarm bestehen, bis die Erweiterung aktualisiert wird.
-        - `false` wird der Alarm gelöscht, wenn die Erweiterung neu geladen oder aktualisiert wird oder der Browser neu startet (nachdem das letzte geöffnete Browserfenster geschlossen wurde). In Browsern, die Profile unterstützen (z. B. Chrome), wird ein in einem Profil gesetzter Alarm gelöscht, wenn alle Fenster desselben Profils (außerhalb des Inkognitomodus) geschlossen werden.
+      - : `double`. Wenn dieser Wert angegeben ist, wird der Alarm nach seiner ersten Auslösung alle `periodInMinutes` erneut ausgelöst. In diesem Fall können Sie sowohl `when` als auch `delayInMinutes` weglassen; der Alarm wird dann erstmals nach `periodInMinutes` ausgelöst. Wenn `periodInMinutes` nicht angegeben ist, wird der Alarm nur einmal ausgelöst.
 
 ### Rückgabewert
 
@@ -55,7 +51,7 @@ Eine [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise), die 
 
 ## Beispiele
 
-Einen einmaligen Alarm mit Verzögerung und „“ als Namen erstellen:
+Erstellen Sie einen einmaligen Alarm mit zeitlicher Verzögerung und "" als Namen:
 
 ```js
 function onAdded() {
@@ -70,7 +66,7 @@ let addingAlarm = browser.alarms.create({
 addingAlarm.then(onAdded);
 ```
 
-Einen wiederkehrenden Alarm mit Verzögerung und dem Namen „my-periodic-alarm“ erstellen:
+Erstellen Sie einen regelmäßig ausgelösten Alarm mit zeitlicher Verzögerung namens "my-periodic-alarm":
 
 ```js
 const delayInMinutes = 5;
@@ -82,7 +78,7 @@ browser.alarms.create("my-periodic-alarm", {
 });
 ```
 
-Einen wiederkehrenden Alarm mit absolutem Startzeitpunkt und dem Namen „my-periodic-alarm“ erstellen:
+Erstellen Sie einen regelmäßig ausgelösten Alarm mit absolutem Startzeitpunkt namens "my-periodic-alarm":
 
 ```js
 const when = 1545696000;
@@ -99,7 +95,7 @@ browser.alarms.create("my-periodic-alarm", {
 {{Compat}}
 
 > [!NOTE]
-> Diese API basiert auf Chromiums API [`chrome.alarms`](https://developer.chrome.com/docs/extensions/reference/api/alarms).
+> Diese API basiert auf der [`chrome.alarms`](https://developer.chrome.com/docs/extensions/reference/api/alarms)-API von Chromium.
 
 <!--
 // Copyright 2015 The Chromium Authors. All rights reserved.
