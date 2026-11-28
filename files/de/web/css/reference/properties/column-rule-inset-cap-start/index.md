@@ -3,12 +3,12 @@ title: "`column-rule-inset-cap-start` CSS property"
 short-title: column-rule-inset-cap-start
 slug: Web/CSS/Reference/Properties/column-rule-inset-cap-start
 l10n:
-  sourceCommit: 1a2a5b56a689b441ebf3be91b90f15746c5a5a01
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
 
-Mit der [CSS](/de/docs/Web/CSS)-Eigenschaft **`column-rule-inset-cap-start`** können Sie den oberen Rand von [Cap-Endpunkten](/de/docs/Web/CSS/Reference/Properties/column-rule-inset-cap#understanding_cap_endpoints) der Spaltentrennliniensegmente am Anfangsrand des Containers sowie von Cap-Endpunkten, an denen keine anderen Trennliniensegmente zusammentreffen, versetzen.
+Mit der **`column-rule-inset-cap-start`**-[CSS-Eigenschaft](/de/docs/Web/CSS) lässt sich die obere Kante der [Abschlussendpunkte](/de/docs/Web/CSS/Reference/Properties/column-rule-inset-cap#understanding_cap_endpoints) von Spaltenliniensegmenten am Anfangsrand des Containers sowie von Abschlussendpunkten, an denen sich keine Liniensegmente schneiden, versetzen.
 
 {{InteractiveExample("CSS Demo: column-rule-inset-cap-start")}}
 
@@ -115,46 +115,46 @@ column-rule-inset-cap-start: unset;
 
 ### Werte
 
-Für diese Eigenschaft wird ein einzelner Wert aus der folgenden Liste angegeben:
+Diese Eigenschaft wird durch einen einzelnen Wert aus der folgenden Liste angegeben:
 
 - `overlap-join`
   - : Wird zu `0` aufgelöst.
 - {{cssxref("length-percentage")}}
-  - : Gibt die Größe des Einzugs an. Prozentwerte beziehen sich auf den Cap-Endpunkt: maßgeblich ist entweder die Breite von `row-gap` oder `0`.
+  - : Gibt die Größe des Einzugs an. Prozentwerte beziehen sich auf den Abschlussendpunkt, dessen Bezugsgröße entweder die Breite von `row-gap` oder `0` ist.
 
 ## Beschreibung
 
-Mit der Eigenschaft `column-rule-inset-cap-start` können Sie den Anfangsrand von [Cap-Segment-Endpunkten](/de/docs/Web/CSS/Reference/Properties/column-rule-inset-cap#understanding_cap_endpoints) einrücken. Der Standardwert ist `0`; er entspricht `overlap-join`. Positive Werte verkürzen das Segment, negative Werte verlängern es.
+Mit der Eigenschaft `column-rule-inset-cap-start` lässt sich der Anfangsrand von [Abschlussendpunkten von Segmenten](/de/docs/Web/CSS/Reference/Properties/column-rule-inset-cap#understanding_cap_endpoints) einrücken. Der Standardwert ist `0`, was `overlap-join` entspricht. Positive Werte verkürzen das Segment, negative Werte verlängern es.
 
-Spaltentrennlinien werden innerhalb eines Spaltenabstands als ein oder mehrere Segmente gezeichnet. Solche Segmente befinden sich zwischen:
+Spaltenlinien werden innerhalb eines Spaltenabstands als ein oder mehrere Segmente gezeichnet. Segmente liegen zwischen:
 
-- Benachbarten Spalten in CSS-Grid-Layouts.
-- Flex-Elementen oder Flex-Zeilen in Flex-Layouts, abhängig von `flex-direction`.
+- benachbarten Spalten in CSS-Grid-Layouts;
+- Flex-Elementen oder Flex-Zeilen in Flex-Layouts, abhängig von `flex-direction`;
 - Spalten in mehrspaltigen Layouts.
 
-Längenwerte für `column-rule-inset-cap-start` rücken Segmente um den angegebenen Wert ein – sowohl an inneren Cap-Segmenten als auch an solchen am Containerrand. Negative Längenwerte bewirken einen Überstand; dabei reichen Cap-Segmente am Containerrand über dessen Anfangsrand hinaus.
+Längenwerte für `column-rule-inset-cap-start` rücken Segmente um den angegebenen Wert ein – sowohl bei Abschlusssegmenten an inneren Abständen als auch bei solchen am Rand. Negative Längenwerte bewirken einen Überstand; Abschlusssegmente am Rand reichen dann über den Anfangsrand des Containers hinaus.
 
-[Prozentwerte](#prozentwerte_verstehen) beziehen sich bei inneren Segmenten auf die Größe von {{cssxref("row-gap")}}. Bei Cap-Segmenten am Anfangsrand des Containers beziehen sie sich auf `0`. Prozentwerte können daher nicht dazu führen, dass Cap-Segment-Endpunkte am Anfangsrand des Containers über den Container hinausragen.
+[Prozentwerte](#prozentwerte_verstehen) für innere Segmente beziehen sich auf die Größe von {{cssxref("row-gap")}}. Bei Abschlusssegmenten am Anfangsrand beziehen sich Prozentwerte auf `0`. Daher führen Prozentwerte nie dazu, dass Abschlussendpunkte am Anfangsrand des Containers über diesen hinausragen.
 
-Die Eigenschaft `column-rule-inset-cap-start` ist Bestandteil mehrerer [Kurzschreibweisen](/de/docs/Web/CSS/Guides/Cascade/Shorthand_properties):
+Die Eigenschaft `column-rule-inset-cap-start` ist Teil mehrerer [Kurzschreibweisen](/de/docs/Web/CSS/Guides/Cascade/Shorthand_properties):
 
-- Um sowohl Cap-Segmente am Anfang als auch am Ende einzurücken, können Sie `column-rule-inset-cap-start` zusammen mit {{cssxref("column-rule-inset-cap-end")}} über die Kurzschreibweise {{cssxref("column-rule-inset-cap")}} festlegen.
+- Um sowohl Anfangs- als auch Endabschlüsse einzurücken, können `column-rule-inset-cap-start` und {{cssxref("column-rule-inset-cap-end")}} über die Kurzschreibweise {{cssxref("column-rule-inset-cap")}} festgelegt werden.
 
-- Um den Anfang aller Spaltensegment-Endpunkte einzurücken, können Sie `column-rule-inset-cap-start` zusammen mit {{cssxref("column-rule-inset-junction-end")}} über die Kurzschreibweise {{cssxref("column-rule-inset-end")}} festlegen.
+- Um den Anfang aller Spaltensegment-Endpunkte einzurücken, können `column-rule-inset-cap-start` und {{cssxref("column-rule-inset-junction-end")}} über die Kurzschreibweise {{cssxref("column-rule-inset-end")}} festgelegt werden.
 
-Alle Segment-Endpunkte, einschließlich der Entsprechungen dieser Eigenschaft für `-end`, `-junction` und `row-`, lassen sich mit der Kurzschreibweise {{cssxref("rule-inset")}} festlegen.
+Alle Segmentendpunkte, einschließlich der `-end`-, `-junction`- und `row-`-Entsprechungen dieser Eigenschaft, können über die Kurzschreibweise {{cssxref("rule-inset")}} festgelegt werden.
 
-### Cap-Anfänge verstehen
+### Abschlussendpunkte am Segmentanfang verstehen
 
-Ein _Cap-Segment-Endpunkt_ ist jeder Segment-Endpunkt, der kein Verbindungs-Endpunkt ist. Dazu gehören Endpunkte an den Inhaltsrändern des Containers sowie Endpunkte an einer Lücke, an der keine anderen Trennliniensegmente zusammentreffen.
+Ein _Abschlussendpunkt eines Segments_ ist jeder Segmentendpunkt, der kein Endpunkt an einem Kreuzungspunkt ist. Dazu gehören Endpunkte an den Inhaltsrändern des Containers ebenso wie Endpunkte an einer Kreuzung von Abständen, an der keine weiteren Liniensegmente vorhanden sind.
 
-Die Eigenschaft `column-rule-inset-cap-start` steuert den Einzug des oberen Rands von Cap-Segment-Endpunkten einer Spaltentrennlinie. Damit lassen sich die Segmente verkürzen oder verlängern. Dies gilt sowohl für Spaltentrennliniensegmente, die am oberen Containerrand beginnen, als auch für Segmente, deren oberes Ende an einer inneren Lücke ohne weitere Spalten- oder Zeilentrennliniensegmente liegt.
+Die Eigenschaft `column-rule-inset-cap-start` steuert den Einzug der oberen Kante von Abschlussendpunkten an Spaltensegmenten. Dadurch lassen sich die Segmente verkürzen oder verlängern. Anders ausgedrückt: Mit dieser Eigenschaft lässt sich die obere Kante von Spaltenliniensegmenten verändern, die an den oberen Rand des Containers angrenzen oder deren oberes Ende an einem inneren Abstand liegt, an dem keine weiteren Spalten- oder Zeilenliniensegmente vorhanden sind.
 
-Cap-Segment-Endpunkte von Spaltentrennlinien werden nicht durch die Werte der Eigenschaft `column-rule-break` beeinflusst; diese steuert nur Unterbrechungen an Verbindungen. Die Eigenschaften {{cssxref("rule-visibility-items")}} wirken sich jedoch auf sie aus: Sie bestimmen, ob Spalten- und Zeilentrennliniensegmente in Lücken neben leeren Bereichen gezeichnet werden.
+Abschlussendpunkte von Spaltensegmenten werden nicht von den Einstellungen der Eigenschaft `column-rule-break` beeinflusst; diese steuern nur Unterbrechungen an Kreuzungspunkten. Sie werden jedoch von den {{cssxref("rule-visibility-items")}}-Eigenschaften beeinflusst. Diese legen fest, ob Spalten- und Zeilenliniensegmente in Abständen neben leeren Bereichen gezeichnet werden.
 
-Cap-Segment-Endpunkte von Spaltentrennlinien gibt es nur am Containerrand und an inneren Lücken, an denen keine anderen Spalten- oder Zeilentrennliniensegmente zusammentreffen. Ob Segmente gezeichnet werden – oder gezeichnet würden, wenn `rule` auf einen sichtbaren Wert gesetzt wäre –, beeinflusst daher, welche Spaltensegmente Cap-Anfänge haben.
+Abschlussendpunkte von Spaltensegmenten gibt es nur am Rand des Containers und an inneren Abständen, an denen keine weiteren Spalten- oder Zeilenliniensegmente vorhanden sind. Ob Segmente gezeichnet werden – oder gezeichnet würden, wenn `rule` auf einen sichtbaren Wert gesetzt wäre –, beeinflusst daher, welche Spaltensegmente am Anfang einen Abschlussendpunkt haben.
 
-In der folgenden Demonstration beginnen die Spaltentrennliniensegmente mit durchgezogenem Linienstil an einem Cap-Endpunkt. Mit `column-rule-inset-cap-start: 16px` werden alle Cap-Segmente am oberen Containerrand um `16px` eingerückt. Ändern Sie den `<length>`-Wert des Einzugs, um besser zu erkennen, welche Segmente an Cap-Segment-Endpunkten beginnen.
+In der folgenden Demonstration beginnen die Spaltenliniensegmente mit durchgezogenem Linienstil an einem Abschlussendpunkt. Wenn `column-rule-inset-cap-start: 16px` festgelegt ist, werden alle Spaltenabschlusssegmente am oberen Rand des Containers um `16px` eingerückt. Ändern Sie den Einzugswert für `<length>`, um besser zu erkennen, welche Segmente mit einem Abschlussendpunkt beginnen.
 
 ```html hidden live-sample___caps live-sample___percents
 <ul id="ul">
@@ -301,25 +301,25 @@ visibility.addEventListener("change", () => {
 
 {{EmbedLiveSample("caps", "", "400")}}
 
-Ändern Sie den Einzug. Bei `0px` stimmen die Anfänge der Spaltentrennlinien mit dem Anfangsrand des Containers überein. Das ist der Standardwert. Mit `-32px` ragen die Segmente um `32px` über den Anfangsrand des Containers hinaus. Da Spaltentrennlinien das Box-Modell nicht beeinflussen, wirken sich diese Linien weder auf das Layout des Containers noch auf den übrigen Inhalt aus.
+Ändern Sie den Einzug. Bei `0px` liegt der Anfang der Spaltenlinien auf einer Linie mit dem Anfang des Containers. Dies ist die Standardeinstellung. Mit `-32px` ragen die Segmente um `32px` über den Anfangsrand des Containers hinaus. Da Spaltenlinien das Box-Modell nicht beeinflussen, wirken sich diese Linien weder auf das Layout des Containers noch auf den übrigen Inhalt aus.
 
-Wählen Sie `between` als Wert für `rule-visibility-items`. Bei diesem Wert werden Trennlinien in einem Lückensegment nur gezeichnet, wenn die beiden angrenzenden Bereiche Elemente enthalten. Ändern Sie den Einzug und beobachten Sie dabei die drei Spaltentrennlinien mit doppeltem Linienstil: Neben einem Cap-Endpunkt am Anfangsrand des Containers haben diese Trennlinien jeweils einen weiteren Cap-Endpunkt. Ihre Spaltentrennliniensegmente beginnen an inneren Lücken, an denen keine Zeilentrennliniensegmente vorhanden sind. Daher beginnen auch diese Spaltensegmente an Cap-Segment-Endpunkten und werden von `column-rule-inset-cap-start` beeinflusst.
+Wählen Sie `between` als Wert für `rule-visibility-items`. Bei diesem Wert werden Linien in einem Abstandssegment nur gezeichnet, wenn die beiden angrenzenden Bereiche mit Elementen belegt sind. Ändern Sie den Einzugswert und beobachten Sie dabei die drei Spaltenlinien mit doppeltem Linienstil: Zusätzlich zum Abschlussendpunkt am Anfangsrand des Containers haben diese Linien einen weiteren Abschlussendpunkt. Ihre Spaltenliniensegmente beginnen jeweils an inneren Abständen, an denen keine Zeilenliniensegmente vorhanden sind. Daher sind auch diese Anfänge Abschlussendpunkte und werden von `column-rule-inset-cap-start` beeinflusst.
 
-Wenn Sie `around` als Wert für `rule-visibility-items` wählen, werden Trennlinien in einem Lückensegment gezeichnet, sobald einer der angrenzenden Bereiche ein Element enthält. In diesen Fällen befindet sich am oberen Ende der Segmente in den inneren Lücken ein Zeilentrennliniensegment. Die Anfänge dieser Segmente sind Verbindungs-Endpunkte und keine Cap-Segment-Endpunkte; `column-rule-inset-cap-start` wirkt sich daher nicht auf sie aus. Den Einzug dieser an einer inneren Verbindung beginnenden Spaltensegmente können Sie mit {{cssxref("column-rule-inset-junction-start")}} steuern.
+Wenn Sie `around` als Wert für `rule-visibility-items` wählen, werden Linien in einem Abstandssegment gezeichnet, solange einer der angrenzenden Bereiche mit einem Element belegt ist. In diesen Fällen befindet sich am oberen Ende der Segmente an den inneren Abständen ein Zeilenliniensegment. Die Anfänge dieser Segmente sind Endpunkte an Kreuzungspunkten und keine Abschlussendpunkte; `column-rule-inset-cap-start` beeinflusst sie daher nicht. Der Einzug dieser Spaltensegmente, die an einer inneren Kreuzung von Abständen beginnen, lässt sich mit der Eigenschaft {{cssxref("column-rule-inset-junction-start")}} steuern.
 
 ### Prozentwerte verstehen
 
-Welche Länge einem Prozentwert zugrunde liegt, hängt von der Position des Endpunkts ab. An inneren Endpunkten beziehen sich Prozentwerte auf die Breite der Lücke am Cap-Endpunkt – bei einer angrenzenden Trennlinienlücke also auf {{cssxref("row-gap")}}. Am oberen Containerrand beziehen sie sich auf `0`.
+Die Bezugsgröße eines Prozentwerts hängt von der Position des Endpunkts ab. Bei inneren Endpunkten beziehen sich Prozentwerte auf die Breite des Abstands am Abschlussendpunkt, also auf {{cssxref("row-gap")}}, wenn der Endpunkt an einen Linienabstand angrenzt. Am oberen Rand des Containers beträgt die Bezugsgröße `0`.
 
-Dieses Beispiel ist nicht fehlerhaft: Alle Cap-Segmente beginnen am Containerrand, sodass alle Einzüge standardmäßig `0` betragen.
+Dieses Beispiel ist nicht fehlerhaft: Alle Abschlusssegmente beginnen am Rand des Containers, daher sind alle Einzüge standardmäßig `0`.
 
 {{EmbedLiveSample("percents", "", "400")}}
 
-Auch wenn Sie `around` als Wert für `rule-visibility-items` wählen, wird keines der Segmente eingerückt. Prozentuale Einzüge für Spaltensegmente, die am Containerrand beginnen, werden sämtlich zu `0` aufgelöst. Spaltensegmente, die an inneren Lücken beginnen, haben dagegen an den Schnittpunkten mit Zeilentrennliniensegmenten keinen Cap-Segment-Endpunkt. Ihr Einzug wird deshalb stattdessen durch `column-rule-inset-junction-start` bestimmt.
+Wenn Sie `around` als Wert für `rule-visibility-items` wählen, wird erneut keines der Segmente eingerückt. Prozentuale Einzugswerte für Spaltensegmente, die am Containerrand beginnen, werden alle zu `0` aufgelöst. Die Spaltensegmente, die an inneren Abständen beginnen, haben dagegen an Kreuzungspunkten mit Zeilenliniensegmenten ein darüber gezeichnetes Segment. Sie beginnen nicht mit einem Abschlussendpunkt; ihr Einzug wird stattdessen durch die Eigenschaft `column-rule-inset-junction-start` bestimmt.
 
-Wählen Sie `between` als Wert für `rule-visibility-items`. Die Spaltentrennlinien mit zwei Cap-Anfangssegmenten haben den Linienstil `double`. Wie zuvor besitzt jede davon ein Spaltentrennliniensegment, das an einer inneren Lücke ohne andere Trennliniensegmente beginnt. Für diese Segmente bezieht sich der prozentuale Versatz auf die Breite von {{cssxref("row-gap")}}, die hier `20px` beträgt.
+Wählen Sie `between` als Wert für `rule-visibility-items`. Die Spaltenlinien mit zwei Abschlussendpunkten am Segmentanfang verwenden den Linienstil `double`. Wie zuvor hat jede dieser Linien ein Spaltenliniensegment, das an einem inneren Abstand beginnt, an dem keine weiteren Liniensegmente vorhanden sind. Bei diesen Segmenten bezieht sich der prozentuale Versatz auf die Breite von {{cssxref("row-gap")}}, die hier `20px` beträgt.
 
-Bei `100%` werden die Anfänge der Cap-Segmente um `20px` eingerückt. Bei `-200%` ragen diese Segmente um `40px` über ihren Anfang hinaus: Die Linien verlaufen durch die `20px` breite Lücke und ragen weitere `20px` in die Zeile oberhalb der Elemente hinein. Wäre der negative Wert größer als die Summe aus der Höhe der ersten Zeile und der Zeilenlücke, würde die Trennlinie über den Anfangsrand des Containers hinausragen.
+Mit `100%` wird der Anfang der Abschlusssegmente um `20px` eingerückt. Mit `-200%` ragen diese Segmente um `40px` über ihren Anfang hinaus: Die Linien werden durch den `20px` breiten Abstand gezeichnet und reichen weitere `20px` in die Zeile oberhalb der Elemente hinein. Wäre der negative Wert größer als die Summe aus der Höhe der ersten Zeile und dem Zeilenabstand, würde die Linie über den Anfangsrand des Containers hinausragen.
 
 ## Formale Definition
 
@@ -333,11 +333,11 @@ Bei `100%` werden die Anfänge der Cap-Segmente um `20px` eingerückt. Bei `-200
 
 ### Grundlegende Verwendung
 
-Dieses Beispiel zeigt, wie Sie mit `column-rule-inset-cap-start` den Anfangsrand von Cap-Segmenten in Flex-Containern einrücken.
+Dieses Beispiel zeigt, wie `column-rule-inset-cap-start` festgelegt wird, um den Anfangsrand von Abschlusssegmenten in Flex-Containern einzurücken.
 
 #### HTML
 
-Das Markup enthält zwei {{htmlelement("div")}}-Elemente mit jeweils sieben Kindelementen. Der einzige Unterschied zwischen den Containern besteht darin, dass der zweite zusätzlich die Klasse `column` hat.
+Das Markup enthält zwei {{htmlelement("div")}}-Elemente mit jeweils sieben Kindelementen. Der einzige Unterschied zwischen den beiden Containern besteht darin, dass der zweite zusätzlich die Klasse `column` hat.
 
 ```html
 <h1>Insetting cap column rule endpoints</h1>
@@ -381,7 +381,7 @@ Das Markup enthält zwei {{htmlelement("div")}}-Elemente mit jeweils sieben Kind
 
 #### CSS
 
-Mit {{cssxref("display")}} machen wir die `.flexbox`-Elemente zu Flex-Containern. Mithilfe von {{cssxref("flex-wrap")}} und {{cssxref("flex-line-count")}} verteilen wir die Elemente auf drei Flex-Zeilen. Wir definieren eine hellblaue {{cssxref("rule")}}, die sowohl in Zeilen- als auch in Spaltenlücken gezeichnet wird. Anschließend überschreiben wir {{cssxref("column-rule-color")}}, um für die Spaltenlücken ein dunkleres `blue` festzulegen. Zum Schluss setzen wir `column-rule-inset-cap-start` auf `16px`.
+Mit der Eigenschaft {{cssxref("display")}} machen wir die `.flexbox`-Elemente zu Flex-Containern. Mithilfe von {{cssxref("flex-wrap")}} und {{cssxref("flex-line-count")}} verteilen wir die Elemente auf drei Flex-Zeilen. Wir definieren eine hellblaue {{cssxref("rule")}}, die sowohl in Zeilen- als auch in Spaltenabständen gezeichnet wird. Anschließend überschreiben wir {{cssxref("column-rule-color")}}, um für die Spaltenabstände ein dunkleres `blue` zu verwenden. Schließlich setzen wir `column-rule-inset-cap-start` auf `16px`.
 
 ```css
 .flexbox {
@@ -396,7 +396,7 @@ Mit {{cssxref("display")}} machen wir die `.flexbox`-Elemente zu Flex-Containern
 }
 ```
 
-Danach setzen wir {{cssxref("flex-direction")}} für den Container `.column`, damit seine Elemente in Spalten statt in Zeilen angeordnet werden.
+Danach legen wir {{cssxref("flex-direction")}} für den Container `.column` fest, sodass seine Elemente in Spalten statt in Zeilen angeordnet werden.
 
 ```css
 .column {
@@ -484,15 +484,16 @@ inset.addEventListener("input", () => {
 - {{cssxref("row-rule-inset-cap-start")}}
 - {{cssxref("column-rule-inset-cap-end")}}
 - {{cssxref("column-rule-inset-junction-start")}}
-- {{cssxref("column-rule-inset-start")}}-Kurzschreibweise
-- {{cssxref("column-rule-inset-cap")}}-Kurzschreibweise
-- {{cssxref("column-rule-inset")}}-Kurzschreibweise
-- {{cssxref("rule-inset-start")}}-Kurzschreibweise
+- Kurzschreibweise {{cssxref("column-rule-inset-start")}}
+- Kurzschreibweise {{cssxref("column-rule-inset-cap")}}
+- Kurzschreibweise {{cssxref("column-rule-inset")}}
+- Kurzschreibweise {{cssxref("rule-inset-start")}}
 - {{cssxref("rule-inset-cap")}}
-- {{cssxref("rule-inset")}}-Kurzschreibweise
+- Kurzschreibweise {{cssxref("rule-inset")}}
 - {{cssxref("column-rule-break")}}
-- {{cssxref("rule-break")}}-Kurzschreibweise
+- Kurzschreibweise {{cssxref("rule-break")}}
 - {{cssxref("rule-overlap")}}
 - {{cssxref("rule-visibility-items")}}
-- {{cssxref("rule")}}-Kurzschreibweise
-- Modul [CSS gaps](/de/docs/Web/CSS/Guides/Gaps)
+- Kurzschreibweise {{cssxref("rule")}}
+- Leitfaden [Linieneinzüge definieren](/de/docs/Web/CSS/Guides/Gaps/Rule_insets)
+- Modul [CSS-Abstände](/de/docs/Web/CSS/Guides/Gaps)

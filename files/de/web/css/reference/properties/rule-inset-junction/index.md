@@ -3,12 +3,12 @@ title: "`rule-inset-junction` CSS property"
 short-title: rule-inset-junction
 slug: Web/CSS/Reference/Properties/rule-inset-junction
 l10n:
-  sourceCommit: 068c46001316cf268128ab7a26b33fd5705cde1b
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
 
-Mit der **`rule-inset-junction`**-[CSS-](/de/docs/Web/CSS)[Kurzschreibweise](/de/docs/Web/CSS/Guides/Cascade/Shorthand_properties) können die [Verbindungsendpunkte](/de/docs/Web/CSS/Reference/Properties/column-rule-inset-junction-end#understanding_junction_endpoints) von Spalten- und Zeilenliniensegmenten um denselben Wert eingerückt werden.
+Die [CSS](/de/docs/Web/CSS)-[Kurzschreibweise](/de/docs/Web/CSS/Guides/Cascade/Shorthand_properties) **`rule-inset-junction`** kann verwendet werden, um die [Verbindungsendpunkte](/de/docs/Web/CSS/Reference/Properties/column-rule-inset-junction-end#understanding_junction_endpoints) von Spalten- und Zeilenliniensegmenten um denselben Wert zu versetzen.
 
 {{InteractiveExample("CSS Demo: rule-inset-junction")}}
 
@@ -108,17 +108,17 @@ rule-inset-junction: unset;
 Für diese Eigenschaft werden ein oder zwei Werte aus der folgenden Liste angegeben:
 
 - `overlap-join`
-  - : Gibt an, dass das Verbindungssegment über die Zeilenlinie hinweg verlaufen soll. Der Wert entspricht der Hälfte des Werts von {{cssxref("row-gap")}} plus der Hälfte des verwendeten Werts von {{cssxref("row-rule-width")}}.
+  - : Gibt an, dass sich das Verbindungssegment über die Zeilenlinie hinweg erstrecken soll. Der resultierende Wert entspricht der Hälfte des {{cssxref("row-gap")}}-Werts plus der Hälfte des verwendeten {{cssxref("row-rule-width")}}-Werts.
 - {{cssxref("length-percentage")}}
-  - : Gibt die Größe der Einrückung an. Prozentwerte beziehen sich auf den Verbindungsendpunkt: Bei Spaltensegmenten ist das der Wert von `row-gap`, bei Zeilensegmenten der Wert von `column-gap`.
+  - : Gibt die Größe des Einzugs an. Prozentwerte beziehen sich auf den Verbindungsendpunkt. Dieser liegt bei Spaltensegmenten am `row-gap`-Wert und bei Zeilensegmenten am `column-gap`-Wert.
 
 ## Beschreibung
 
-Mit der Kurzschreibweise `rule-inset-junction` können die Eigenschaften {{cssxref("row-rule-inset-junction")}} und {{cssxref("column-rule-inset-junction")}} in einer einzigen Deklaration auf dieselben Werte gesetzt werden. Dadurch werden die Endpunkte von Zeilen- und Spaltenverbindungssegmenten um die angegebenen Werte eingerückt.
+Mit der Kurzschreibweise `rule-inset-junction` lassen sich die Eigenschaften {{cssxref("row-rule-inset-junction")}} und {{cssxref("column-rule-inset-junction")}} in einer einzigen Deklaration auf denselben Wert setzen. Dadurch werden die Endpunkte von Zeilen- und Spaltenverbindungssegmenten um die angegebenen Werte eingerückt.
 
-Wird ein Wert angegeben, werden beide Eigenschaften auf diesen Wert gesetzt. Werden zwei Werte angegeben, erhält `-start` den ersten und `-end` den zweiten Wert. Positive Werte verkürzen das Segment durch Einrücken der Endpunkte, während negative Werte und das [Schlüsselwort `overlap-join`](/de/docs/Web/CSS/Reference/Properties/column-rule-inset-junction-end#understanding_junction_endpoints) es verlängern. Der Standardwert ist `0`.
+Wenn ein Wert angegeben wird, werden beide Eigenschaften auf diesen Wert gesetzt. Werden zwei Werte angegeben, erhält `-start` den ersten und `-end` den zweiten Wert. Positive Werte verkürzen die Segmente, während negative Werte und das [Schlüsselwort `overlap-join`](/de/docs/Web/CSS/Reference/Properties/column-rule-inset-junction-end#understanding_junction_endpoints) sie verlängern. Der Standardwert ist `0`.
 
-Um sowohl die Endpunkte von Abschlusssegmenten als auch die von Verbindungssegmenten einzurücken, können `rule-inset-junction` und die Kurzschreibweise {{cssxref("rule-inset-cap")}} über die Kurzschreibweise {{cssxref("rule-inset")}} festgelegt werden.
+Um sowohl die äußeren Endpunkte als auch die Verbindungsendpunkte von Segmenten einzurücken, können `rule-inset-junction` und die Kurzschreibweise {{cssxref("rule-inset-cap")}} über die Kurzschreibweise {{cssxref("rule-inset")}} festgelegt werden.
 
 ## Formale Definition
 
@@ -132,7 +132,7 @@ Um sowohl die Endpunkte von Abschlusssegmenten als auch die von Verbindungssegme
 
 ### Grundlegende Verwendung
 
-Dieses Beispiel zeigt, wie mit `rule-inset-junction` die Endpunkte von Verbindungssegmenten in Flex-Containern eingerückt werden.
+Dieses Beispiel zeigt, wie `rule-inset-junction` die Endpunkte von Verbindungssegmenten in Flex-Containern einrückt.
 
 #### HTML
 
@@ -268,11 +268,11 @@ inset.addEventListener("input", () => {
 
 {{EmbedLiveSample("Basic usage", "", "330")}}
 
-Ändern Sie die Größe der Einrückung. Beachten Sie: Besteht eine Linie aus einem einzigen Segment, das sich über die gesamte Breite oder Höhe des Containers erstreckt, hat dieses Segment zwei Abschlussendpunkte und keine Verbindungsendpunkte. Änderungen am Wert von `rule-inset-junction` wirken sich daher nicht darauf aus.
+Ändern Sie die Größe des Einzugs. Beachten Sie: Wenn eine Linie aus einem einzigen Segment besteht, das die gesamte Breite oder Höhe des Containers überspannt, hat dieses Segment zwei äußere Endpunkte und keine Verbindungsendpunkte. Änderungen am Wert von `rule-inset-junction` wirken sich daher nicht darauf aus.
 
 ### Mit Grid-Layout
 
-Dieses Beispiel zeigt, wie Sie mit der Eigenschaft `rule-inset-junction` die Endpunkte von Verbindungssegmenten in einem Grid-Container um zwei unterschiedliche Werte einrücken.
+Dieses Beispiel zeigt, wie sich mit der Eigenschaft `rule-inset-junction` die Verbindungsendpunkte in einem Grid-Container mit zwei unterschiedlichen Werten einrücken lassen.
 
 #### HTML
 
@@ -320,11 +320,11 @@ Wir verwenden ein {{htmlelement("ul")}}-Element als Container mit mehreren {{htm
 
 #### CSS
 
-Wir machen das `<ul>` zu einem Grid-Container, indem wir die Eigenschaft {{cssxref("display")}} auf `grid` setzen. Die Eigenschaft {{cssxref("grid-template-columns")}} legt fest, dass das Grid fünf Spalten hat. Mit {{cssxref("list-style-type")}} entfernen wir die Aufzählungszeichen und setzen die Zeilen- und Spaltenabstände mit der Kurzschreibweise {{cssxref("gap")}} auf `20px`. Farbe, Breite und Linienstil aller Linien legen wir mit der Kurzschreibweise {{cssxref("rule")}} fest. Anschließend ändern wir mit {{cssxref("row-rule-color")}} nur die Farbe der Zeilenlinien.
+Wir machen `<ul>` zu einem Grid-Container, indem wir die Eigenschaft {{cssxref("display")}} auf `grid` setzen. Die Eigenschaft {{cssxref("grid-template-columns")}} legt fest, dass das Grid fünf Spalten hat. Mit {{cssxref("list-style-type")}} entfernen wir die Aufzählungszeichen und setzen mit der Kurzschreibweise {{cssxref("gap")}} die Zeilen- und Spaltenabstände auf `20px`. Farbe, Breite und Linienstil aller Linien legen wir mit der Kurzschreibweise {{cssxref("rule")}} fest. Anschließend ändern wir mit {{cssxref("row-rule-color")}} nur die Farbe der Zeilenlinien.
 
-Mit der Eigenschaft {{cssxref("rule-break")}} unterbrechen wir die Linien an jeder Kreuzung. Ohne diese Unterbrechungen gäbe es keine Verbindungssegmente, die gestaltet werden könnten!
+Mit der Eigenschaft {{cssxref("rule-break")}} unterbrechen wir die Linien an jeder Kreuzung. Ohne diese Unterbrechungen gäbe es keine Verbindungssegmente, die wir gestalten könnten!
 
-Schließlich setzen wir mit der Eigenschaft `rule-inset-junction` für den Anfang jedes Spalten-Verbindungssegments eine Einrückung von `16px` fest; das Ende wird nicht eingerückt.
+Schließlich setzen wir mit der Eigenschaft `rule-inset-junction` den Einzug am Anfang jeder Spaltenverbindung auf `16px` und lassen das Ende ohne Einzug.
 
 Außerdem legen wir fest, dass sich das sechste Grid-Element über drei Spalten erstreckt.
 
@@ -434,4 +434,5 @@ endSize.addEventListener("input", () => {
 - {{cssxref("rule-overlap")}}
 - {{cssxref("rule-visibility-items")}}
 - Kurzschreibweise {{cssxref("rule")}}
-- Modul [CSS gaps](/de/docs/Web/CSS/Guides/Gaps)
+- Leitfaden zum [Festlegen von Linieneinzügen](/de/docs/Web/CSS/Guides/Gaps/Rule_insets)
+- Modul [CSS-Abstände](/de/docs/Web/CSS/Guides/Gaps)

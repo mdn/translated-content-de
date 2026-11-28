@@ -3,12 +3,12 @@ title: "`row-rule-inset-junction` CSS property"
 short-title: row-rule-inset-junction
 slug: Web/CSS/Reference/Properties/row-rule-inset-junction
 l10n:
-  sourceCommit: 068c46001316cf268128ab7a26b33fd5705cde1b
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
 
-Die [CSS](/de/docs/Web/CSS)-[Kurzschreibweise](/de/docs/Web/CSS/Guides/Cascade/Shorthand_properties) **`row-rule-inset-junction`** kann verwendet werden, um sowohl den linken als auch den rechten Endpunkt von Zeilentrennliniensegmenten zu versetzen, wenn es sich dabei um [Knotenendpunkte](/de/docs/Web/CSS/Reference/Properties/column-rule-inset-junction-end#understanding_junction_endpoints) handelt – also um Endpunkte an Lückenknoten, an denen sich Trennliniensegmente schneiden.
+Die [CSS](/de/docs/Web/CSS)-[Kurzschreibweise](/de/docs/Web/CSS/Guides/Cascade/Shorthand_properties) **`row-rule-inset-junction`** kann verwendet werden, um sowohl den linken als auch den rechten Endpunkt von Liniensegmenten zwischen Zeilen zu versetzen, sofern es sich dabei um [Kreuzungsendpunkte](/de/docs/Web/CSS/Reference/Properties/column-rule-inset-junction-end#understanding_junction_endpoints) handelt – also um Endpunkte an Schnittstellen zwischen Abständen, an denen sich Liniensegmente kreuzen.
 
 {{InteractiveExample("CSS Demo: row-rule-inset-junction")}}
 
@@ -108,23 +108,23 @@ row-rule-inset-junction: unset;
 Für diese Eigenschaft werden ein oder zwei Werte aus der folgenden Liste angegeben:
 
 - `overlap-join`
-  - : Legt fest, dass sich das Knotensegment über die Spaltentrennlinie erstrecken soll. Der resultierende Wert entspricht der Hälfte des {{cssxref("column-gap")}}-Werts plus der Hälfte des verwendeten {{cssxref("column-rule-width")}}-Werts.
+  - : Gibt an, dass sich das Kreuzungssegment über die Spaltenlinie hinweg erstrecken soll. Der Wert entspricht der Hälfte des Werts von {{cssxref("column-gap")}} zuzüglich der Hälfte des verwendeten Werts von {{cssxref("column-rule-width")}}.
 - {{cssxref("length-percentage")}}
-  - : Gibt die Größe des Einzugs an. Prozentwerte beziehen sich auf den Knotenendpunkt, dessen Wert dem `column-gap`-Wert entspricht.
+  - : Gibt die Größe des Einzugs an. Prozentwerte beziehen sich auf den Kreuzungsendpunkt, also auf den Wert von `column-gap`.
 
 ## Beschreibung
 
-Mit der Kurzschreibweise `row-rule-inset-junction` lassen sich die Eigenschaften {{cssxref("row-rule-inset-junction-start")}} und {{cssxref("row-rule-inset-junction-end")}} festlegen. Dadurch werden sowohl die Anfangs- als auch die Endkante der Knotenendpunkte von Zeilentrennliniensegmenten eingerückt oder nach außen verschoben. Diese Endpunkte befinden sich links und rechts der Segmente (beziehungsweise rechts und links bei Sprachen mit Schreibrichtung von rechts nach links).
+Mit der Kurzschreibweise `row-rule-inset-junction` können Sie die Eigenschaften {{cssxref("row-rule-inset-junction-start")}} und {{cssxref("row-rule-inset-junction-end")}} festlegen. Damit werden die Anfangs- und Endkanten der Kreuzungssegmente an den linken und rechten Endpunkten von Liniensegmenten zwischen Zeilen nach innen oder außen versetzt. In Sprachen mit Schreibrichtung von rechts nach links ist die Reihenfolge umgekehrt.
 
-Wenn ein Wert angegeben wird, erhalten beide Eigenschaften diesen Wert. Bei zwei Werten wird `-start` auf den ersten und `-end` auf den zweiten Wert gesetzt. Positive Werte verkürzen das Segment (rücken es ein), während negative Werte und das [Schlüsselwort `overlap-join`](/de/docs/Web/CSS/Reference/Properties/row-rule-inset-junction-end#the_overlap-join_value) es verlängern (nach außen verschieben). Der Standardwert ist `0`.
+Wenn ein Wert angegeben wird, werden beide Eigenschaften auf diesen Wert gesetzt. Bei zwei Werten erhält `-start` den ersten und `-end` den zweiten Wert. Positive Werte verkürzen das Segment, indem sie seine Endpunkte nach innen versetzen. Negative Werte und das [Schlüsselwort `overlap-join`](/de/docs/Web/CSS/Reference/Properties/row-rule-inset-junction-end#the_overlap-join_value) verlängern es, indem sie seine Endpunkte nach außen versetzen. Der Standardwert ist `0`.
 
 Die Eigenschaft `row-rule-inset-junction` ist Bestandteil mehrerer [Kurzschreibweisen](/de/docs/Web/CSS/Guides/Cascade/Shorthand_properties):
 
-- Um die Knotenendpunkte sowohl von Zeilen- als auch von Spaltentrennliniensegmenten einzurücken, können `row-rule-inset-junction` und die Kurzschreibweise {{cssxref("column-rule-inset-junction")}} gemeinsam über die Kurzschreibweise {{cssxref("rule-inset-junction")}} festgelegt werden.
+- Um Kreuzungsendpunkte sowohl von Zeilen- als auch von Spaltensegmenten nach innen zu versetzen, können Sie `row-rule-inset-junction` und die Kurzschreibweise {{cssxref("column-rule-inset-junction")}} gemeinsam über die Kurzschreibweise {{cssxref("rule-inset-junction")}} festlegen.
 
-- Um sowohl die äußeren Endpunkte als auch die Knotenendpunkte von Zeilentrennliniensegmenten einzurücken, können `row-rule-inset-junction` und die Kurzschreibweise {{cssxref("row-rule-inset-cap")}} gemeinsam über die Kurzschreibweise {{cssxref("row-rule-inset")}} festgelegt werden.
+- Um sowohl äußere Endpunkte als auch Kreuzungsendpunkte von Zeilensegmenten nach innen zu versetzen, können Sie `row-rule-inset-junction` und die Kurzschreibweise {{cssxref("row-rule-inset-cap")}} gemeinsam über die Kurzschreibweise {{cssxref("row-rule-inset")}} festlegen.
 
-Alle Segmentendpunkte, einschließlich der entsprechenden `-cap`- und `-column`-Eigenschaften, können mit der Kurzschreibweise {{cssxref("rule-inset")}} festgelegt werden.
+Alle Segmentendpunkte, einschließlich der zu dieser Eigenschaft gehörenden Varianten für äußere Endpunkte und Spaltensegmente, können mit der Kurzschreibweise {{cssxref("rule-inset")}} festgelegt werden.
 
 ## Formale Definition
 
@@ -138,7 +138,7 @@ Alle Segmentendpunkte, einschließlich der entsprechenden `-cap`- und `-column`-
 
 ### Grundlegende Verwendung
 
-Dieses Beispiel zeigt, wie Sie mit `row-rule-inset-junction` die Kanten von Zeilenknotensegmenten in Flex-Containern einrücken.
+Dieses Beispiel zeigt, wie `row-rule-inset-junction` verwendet wird, um die Kanten von Kreuzungssegmenten zwischen Zeilen in Flex-Containern nach innen zu versetzen.
 
 #### HTML
 
@@ -186,7 +186,7 @@ Das Markup enthält zwei {{htmlelement("div")}}-Elemente mit jeweils sieben Kind
 
 #### CSS
 
-Mit der Eigenschaft {{cssxref("display")}} machen wir die `.flexbox`-Elemente zu Flex-Containern. Mithilfe von {{cssxref("flex-wrap")}} und {{cssxref("flex-line-count")}} verteilen wir die Elemente auf drei Flex-Zeilen. Wir definieren mit {{cssxref("rule")}} hellblaue Trennlinien für die Zeilen- und Spaltenlücken und überschreiben anschließend {{cssxref("row-rule-color")}}, um die Trennlinien in den Zeilenlücken auf ein dunkleres `blue` zu setzen. Außerdem setzen wir {{cssxref("rule-overlap")}} auf `row-over-column`, damit Zeilensegmente bei Überlappungen über den Spaltensegmenten gezeichnet werden. Schließlich setzen wir `row-rule-inset-junction` auf `16px`, sodass Anfang und Ende denselben Wert erhalten.
+Mit der Eigenschaft {{cssxref("display")}} machen wir die `.flexbox`-Elemente zu Flex-Containern. Mit {{cssxref("flex-wrap")}} und {{cssxref("flex-line-count")}} verteilen wir die Elemente auf drei Flex-Zeilen. Wir definieren mit {{cssxref("rule")}} hellblaue Linien für die Abstände zwischen Spalten und Zeilen. Anschließend überschreiben wir {{cssxref("row-rule-color")}}, um die Linien zwischen den Zeilen in einem dunkleren `blue` darzustellen. Außerdem setzen wir {{cssxref("rule-overlap")}} auf `row-over-column`, damit Zeilensegmente bei einer Überlappung über den Spaltensegmenten gezeichnet werden. Schließlich setzen wir `row-rule-inset-junction` auf `16px`, sodass Anfang und Ende um denselben Wert versetzt werden.
 
 ```css
 .flexbox {
@@ -202,7 +202,7 @@ Mit der Eigenschaft {{cssxref("display")}} machen wir die `.flexbox`-Elemente zu
 }
 ```
 
-Für den Container `.column` setzen wir außerdem {{cssxref("flex-direction")}} auf `column`. Dadurch verläuft die Hauptachse des Flex-Containers vertikal über die Seite, und die Elemente werden in Spalten statt in Zeilen angeordnet.
+Für den Container `.column` setzen wir außerdem {{cssxref("flex-direction")}} auf `column`. Dadurch verläuft die Hauptachse des Flex-Containers vertikal, und die Elemente werden in Spalten statt in Zeilen angeordnet.
 
 ```css
 .column {
@@ -210,7 +210,7 @@ Für den Container `.column` setzen wir außerdem {{cssxref("flex-direction")}} 
 }
 ```
 
-Das übrige CSS ist der Kürze halber ausgeblendet.
+Der übrige CSS-Code ist der Kürze halber ausgeblendet.
 
 ```css hidden
 h1,
@@ -276,15 +276,15 @@ inset.addEventListener("input", () => {
 
 {{EmbedLiveSample("Basic usage", "", "330")}}
 
-Ändern Sie die Größe des Einzugs. Beachten Sie, dass diese Eigenschaft nur Zeilentrennlinien betrifft, die in mehrere Segmente aufgeteilt sind. Besteht eine Zeilentrennlinie aus einem einzigen Segment, das sich über die gesamte Breite des Containers erstreckt, hat dieses Segment zwei äußere Endpunkte und keine Knotenendpunkte. Änderungen am Wert von `row-rule-inset-junction` wirken sich dann nicht darauf aus.
+Ändern Sie die Größe des Einzugs. Beachten Sie, dass diese Eigenschaft nur Linien zwischen Zeilen beeinflusst, die in mehrere Segmente unterteilt sind. Wenn eine solche Linie aus einem einzigen Segment besteht, das sich über die Breite des Containers erstreckt, hat das Segment zwei äußere Endpunkte und keine Kreuzungsendpunkte. Änderungen am Wert von `row-rule-inset-junction` wirken sich dann nicht darauf aus.
 
 ### Mit Grid-Layout
 
-Dieses Beispiel zeigt, wie Sie mit `row-rule-inset-junction` die Anfangs- und Endpunkte von Zeilenknotensegmenten in einem Grid-Container um unterschiedliche Werte einrücken.
+Dieses Beispiel zeigt, wie mit `row-rule-inset-junction` die Anfangs- und Endpunkte von Kreuzungssegmenten zwischen Zeilen in einem Grid-Container um unterschiedliche Werte nach innen versetzt werden.
 
 #### HTML
 
-Wir verwenden das Element {{htmlelement("ul")}} als Container mit mehreren {{htmlelement("li")}}-Kindelementen, die jeweils zu einem Grid-Element werden.
+Wir verwenden ein {{htmlelement("ul")}}-Element als Container mit mehreren {{htmlelement("li")}}-Kindelementen, die jeweils zu einem Grid-Element werden.
 
 ```html live-sample___junctions
 <ul id="ul">
@@ -332,11 +332,11 @@ Wir verwenden das Element {{htmlelement("ul")}} als Container mit mehreren {{htm
 
 #### CSS
 
-Wir machen das `<ul>`-Element zu einem Grid-Container, indem wir {{cssxref("display")}} auf `grid` setzen. Mit {{cssxref("grid-template-columns")}} legen wir fest, dass das Grid sechs Spalten hat. Über {{cssxref("list-style-type")}} entfernen wir die Aufzählungszeichen und setzen mit der Kurzschreibweise {{cssxref("gap")}} die Zeilen- und Spaltenlücken auf `20px`. Farbe, Breite und Linienstil aller Trennlinien legen wir mit der Kurzschreibweise {{cssxref("rule")}} fest. Anschließend ändern wir mit {{cssxref("column-rule-color")}} nur die Farbe der Spaltentrennlinien.
+Wir machen das `<ul>`-Element zu einem Grid-Container, indem wir die Eigenschaft {{cssxref("display")}} auf `grid` setzen. Die Eigenschaft {{cssxref("grid-template-columns")}} legt fest, dass das Grid sechs Spalten hat. Mit {{cssxref("list-style-type")}} entfernen wir die Aufzählungszeichen und setzen die Abstände zwischen Zeilen und Spalten mit der Kurzschreibweise {{cssxref("gap")}} auf `20px`. Farbe, Breite und Linienstil aller Linien legen wir mit der Kurzschreibweise {{cssxref("rule")}} fest. Anschließend ändern wir mit der Eigenschaft {{cssxref("column-rule-color")}} nur die Farbe der Spaltenlinien.
 
-Mit {{cssxref("row-rule-break")}} unterbrechen wir die Zeilentrennlinien an jedem Schnittpunkt. Ohne diese Unterbrechungen gäbe es keine Zeilenknotensegmente, die gestaltet werden könnten!
+Mit der Eigenschaft {{cssxref("row-rule-break")}} unterbrechen wir die Linien zwischen Zeilen an jeder Kreuzung. Ohne diese Unterbrechungen gäbe es keine Kreuzungssegmente zwischen Zeilen, die wir gestalten könnten!
 
-Schließlich legen wir mit `row-rule-inset-junction` fest, dass der Anfang jedes Zeilenknotensegments um `16px` eingerückt wird, das Ende jedoch nicht.
+Schließlich setzen wir mit der Eigenschaft `row-rule-inset-junction` den Einzug am Anfang jeder Zeilenkreuzung auf `16px`, während das Ende nicht nach innen versetzt wird.
 
 Außerdem legen wir fest, dass sich das sechste Grid-Element über drei Spalten erstreckt.
 
@@ -358,7 +358,7 @@ li:nth-of-type(8) {
 }
 ```
 
-Das übrige CSS ist der Kürze halber ausgeblendet.
+Der übrige CSS-Code ist der Kürze halber ausgeblendet.
 
 ```css hidden live-sample___junctions live-sample___percents
 ul {
@@ -451,4 +451,5 @@ endSize.addEventListener("input", () => {
 - {{cssxref("rule-overlap")}}
 - {{cssxref("rule-visibility-items")}}
 - Kurzschreibweise {{cssxref("rule")}}
-- Modul [CSS-Lücken](/de/docs/Web/CSS/Guides/Gaps)
+- Leitfaden zum [Festlegen von Linieneinzügen](/de/docs/Web/CSS/Guides/Gaps/Rule_insets)
+- Modul [CSS-Abstände](/de/docs/Web/CSS/Guides/Gaps)

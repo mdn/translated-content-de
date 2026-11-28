@@ -3,12 +3,12 @@ title: "`row-rule-inset-cap-end` CSS property"
 short-title: row-rule-inset-cap-end
 slug: Web/CSS/Reference/Properties/row-rule-inset-cap-end
 l10n:
-  sourceCommit: 1a2a5b56a689b441ebf3be91b90f15746c5a5a01
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
 
-Mit der [CSS](/de/docs/Web/CSS)-Eigenschaft **`row-rule-inset-cap-end`** lässt sich das Ende von Zeilenliniensegmenten an [Kappenendpunkten](#kappenendpunkte_am_segmentende_verstehen) versetzen.
+Mit der [CSS](/de/docs/Web/CSS)-Eigenschaft **`row-rule-inset-cap-end`** lässt sich das Ende von Zeilenliniensegmenten an [Abschlussendpunkten](#abschlussendpunkte_verstehen) versetzen.
 
 {{InteractiveExample("CSS Demo: row-rule-inset-cap-end")}}
 
@@ -124,41 +124,41 @@ Diese Eigenschaft wird mit einem einzelnen Wert aus der folgenden Liste angegebe
 - `overlap-join`
   - : Wird zu `0` aufgelöst.
 - {{cssxref("length-percentage")}}
-  - : Gibt die Größe des Einzugs an. Prozentwerte beziehen sich auf den Kappenendpunkt. Die Bezugsgröße ist entweder die Breite von `column-gap` oder `0`.
+  - : Gibt die Größe des Einzugs an. Prozentwerte beziehen sich auf den Abschlussendpunkt: Maßgeblich ist entweder die Höhe der `column-gap`-Breite oder `0`.
 
 ## Beschreibung
 
-Mit der Eigenschaft `row-rule-inset-cap-end` lässt sich die Endkante von [Kappenendpunkten von Zeilenliniensegmenten](#kappenendpunkte_am_segmentende_verstehen) an der Endkante des Containers sowie an Kappenendpunkten, an denen sich keine Liniensegmente kreuzen, einrücken. Der Standardwert ist `0` und entspricht damit `overlap-join`. Positive Werte verkürzen das Zeilenliniensegment, während negative Werte es verlängern.
+Mit der Eigenschaft `row-rule-inset-cap-end` lässt sich die Endkante von [Abschlussendpunkten von Zeilenliniensegmenten](#abschlussendpunkte_verstehen) einrücken: sowohl an der Endkante des Containers als auch dort, wo sich keine Liniensegmente schneiden. Der Standardwert ist `0` und entspricht `overlap-join`. Positive Werte verkürzen das Zeilenliniensegment, negative Werte verlängern es.
 
-Zeilenlinien werden innerhalb eines Zeilenabstands als ein oder mehrere Segmente gezeichnet. Solche Segmente liegen zwischen:
+Zeilenlinien werden innerhalb eines Zeilenabstands als ein oder mehrere Segmente gezeichnet. Solche Segmente treten auf zwischen:
 
-- benachbarten Zeilen in CSS-Grid-Layouts.
-- benachbarten Flex-Elementen oder Flex-Zeilen in Flex-Layouts, abhängig von `flex-direction`.
-- benachbarten Zeilen in mehrspaltigen Layouts, wenn {{cssxref("column-height")}} auf eine {{cssxref("&lt;length>")}} gesetzt ist.
+- Benachbarten Zeilen in CSS-Grid-Layouts.
+- Benachbarten Flex-Elementen oder Flex-Zeilen in Flex-Layouts, abhängig von `flex-direction`.
+- Benachbarten Zeilen in mehrspaltigen Layouts, wenn {{cssxref("column-height")}} auf einen {{cssxref("&lt;length>")}}-Wert gesetzt ist.
 
-Ob sich eine Zeilenlinie über mehrere Spalten erstreckt oder in mehrere Segmente aufgeteilt wird, legt die Eigenschaft {{cssxref("row-rule-break")}} fest. Unterbrechungen zwischen Zeilenliniensegmenten im Inneren haben dabei die Größe von {{cssxref("column-gap")}}.
+Ob sich eine Zeilenlinie über mehrere Spalten erstreckt oder in mehrere Segmente aufgeteilt wird, legt die Eigenschaft {{cssxref("row-rule-break")}} fest. Unterbrechungen zwischen Zeilenliniensegmenten im Inneren haben dabei die durch {{cssxref("column-gap")}} festgelegte Größe.
 
-Bei Längenwerten für `row-rule-inset-cap-end` werden sowohl innere Kappensegmente als auch Kappensegmente an der Endkante um den angegebenen Wert eingerückt. Negative Längenwerte bewirken eine Ausrückung, bei der Kappensegmente an der Endkante über die Endkante des Containers hinausragen.
+Längenwerte für `row-rule-inset-cap-end` legen den Einzug sowohl für innere Abschlusssegmente als auch für Abschlusssegmente an der Endkante fest. Negative Längenwerte bewirken eine Ausdehnung; dabei reichen Abschlusssegmente an der Endkante über die Endkante des Containers hinaus.
 
-[Prozentwerte](#prozentwerte_verstehen) für den Einzug innerer Kappenendpunkte beziehen sich auf die Größe von {{cssxref("column-gap")}}. Bei Kappensegmenten an der Endkante beziehen sich Prozentwerte auf `0`. Prozentwerte rücken Kappenendpunkte an der Endkante des Containers daher weder ein noch aus.
+[Prozentwerte](#prozentwerte_verstehen) für den Einzug innerer Abschlussendpunkte beziehen sich auf die Größe von {{cssxref("column-gap")}}. Bei Abschlusssegmenten an der Endkante beziehen sich Prozentwerte auf `0`. Daher bewirken Prozentwerte an der Endkante des Containers weder einen Einzug noch eine Ausdehnung der Abschlussendpunkte.
 
 Die Eigenschaft `row-rule-inset-cap-end` ist Bestandteil mehrerer [Kurzschreibweisen](/de/docs/Web/CSS/Guides/Cascade/Shorthand_properties):
 
-- Um sowohl den Anfang als auch das Ende von Zeilenlinienkappen einzurücken, können `row-rule-inset-cap-end` und die Eigenschaft {{cssxref("row-rule-inset-cap-start")}} über die Kurzschreibweise {{cssxref("row-rule-inset-cap")}} festgelegt werden.
+- Um sowohl den Anfang als auch das Ende von Zeilenlinienabschlüssen einzurücken, können `row-rule-inset-cap-end` und {{cssxref("row-rule-inset-cap-start")}} über die Kurzschreibweise {{cssxref("row-rule-inset-cap")}} festgelegt werden.
 
-- Um die Enden aller Zeilenliniensegmente einzurücken, können `row-rule-inset-cap-end` und die Eigenschaft {{cssxref("row-rule-inset-junction-end")}} über die Kurzschreibweise {{cssxref("row-rule-inset-end")}} festgelegt werden.
+- Um die Enden aller Zeilensegmente einzurücken, können `row-rule-inset-cap-end` und {{cssxref("row-rule-inset-junction-end")}} über die Kurzschreibweise {{cssxref("row-rule-inset-end")}} festgelegt werden.
 
-Alle Segmentendpunkte, einschließlich der `-start`-, `-junction`- und `column-`-Entsprechungen dieser Eigenschaft, können über die Kurzschreibweise {{cssxref("rule-inset")}} festgelegt werden.
+Alle Segmentendpunkte, einschließlich der entsprechenden Varianten mit `-start`, `-junction` und `column-`, können mit der Kurzschreibweise {{cssxref("rule-inset")}} festgelegt werden.
 
-### Kappenendpunkte am Segmentende verstehen
+### Abschlussendpunkte verstehen
 
-Ein _Kappenendpunkt_ ist jeder Segmentendpunkt, der kein Kreuzungsendpunkt ist. Dazu gehören Endpunkte an den Inhaltskanten des Containers sowie Endpunkte an einer Abstandskreuzung, an der keine weiteren Spalten- oder Zeilenliniensegmente vorhanden sind.
+Ein _Abschlussendpunkt_ ist jeder Segmentendpunkt, der kein Kreuzungsendpunkt ist. Dazu gehören Endpunkte an den Inhaltskanten des Containers sowie Endpunkte an einer Kreuzung von Abständen, an der keine weiteren Spalten- oder Zeilenliniensegmente vorhanden sind.
 
-`row-rule-inset-cap-end` steuert den Einzug von Kappenendpunkten am Ende eines Zeilenliniensegments. Abhängig vom Schreibmodus kann die Eigenschaft die rechte oder linke Kante von Zeilenliniensegmenten einrücken: entweder an inneren Abständen ohne weitere Zeilen- oder Spaltenliniensegmente oder an der Endkante des Containers.
+`row-rule-inset-cap-end` steuert den Einzug von Abschlussendpunkten am Ende eines Zeilenliniensegments. Abhängig vom Schreibmodus kann die Eigenschaft die rechte oder linke Kante von Zeilenliniensegmenten einrücken – entweder an inneren Abständen ohne weitere Zeilen- oder Spaltenliniensegmente oder an der Endkante des Containers.
 
-Diese Eigenschaft wird von den {{cssxref("rule-visibility-items")}}-Eigenschaften beeinflusst. Diese legen fest, ob Zeilen- und Spaltenliniensegmente in Abständen neben leeren Bereichen gezeichnet werden. Da Kappenendpunkte von Zeilenlinien nur an der Endkante des Containers und an inneren Abständen ohne weitere Zeilen- oder Spaltenliniensegmente vorkommen, hängt von den gezeichneten Segmenten ab, welche Zeilenliniensegmente Kappenendpunkte am Segmentende haben. Das gilt auch für Segmente, die gezeichnet würden, wenn `rule` auf einen sichtbaren Wert gesetzt wäre.
+Diese Eigenschaft wird durch die {{cssxref("rule-visibility-items")}}-Eigenschaften beeinflusst. Sie legen fest, ob Zeilen- und Spaltenliniensegmente in Abständen neben leeren Bereichen gezeichnet werden. Abschlussendpunkte von Zeilenlinien gibt es nur an der Endkante des Containers und an inneren Abständen, an denen keine weiteren Zeilen- oder Spaltenliniensegmente vorhanden sind. Daher hängt es davon ab, welche Zeilensegmente Abschlusssegmente sind, ob Segmente gezeichnet werden – oder gezeichnet würden, wenn `rule` auf einen sichtbaren Wert gesetzt wäre.
 
-In der folgenden Demonstration enden Zeilenliniensegmente mit durchgezogenem Linienstil an einem Kappenendpunkt. Wenn `row-rule-inset-cap-end: 16px` festgelegt ist, werden alle diese Endpunkte um `16px` eingerückt. Ändern Sie den `<length>`-Wert für den Einzug, um besser zu erkennen, welche Segmente an Kappenendpunkten enden.
+In der folgenden Demonstration enden die Endsegmente der Zeilenlinien mit durchgezogenem Linienstil in einem Abschlussendpunkt. Bei `row-rule-inset-cap-end: 16px` sind alle diese Endpunkte um `16px` eingerückt. Ändern Sie den `<length>`-Wert für den Einzug, um besser zu erkennen, welche Segmente in Abschlussendpunkten enden.
 
 ```html hidden live-sample___caps live-sample___percents
 <ul id="ul">
@@ -328,23 +328,23 @@ visibility.addEventListener("change", () => {
 
 {{EmbedLiveSample("caps", "", "400")}}
 
-Mit `-32px` werden die Enden aller Zeilenlinien um `32px` ausgerückt: Die Linien reichen `32px` über die rechte Kante des Containers hinaus. Da Zeilenlinien das Box-Modell nicht beeinflussen, wirken sich diese Linien weder auf das Layout des Containers noch auf den übrigen Inhalt aus. Bei `0px` schließen die Enden der Zeilenlinien mit der Containerkante ab. Dies ist der Standardwert.
+Mit `-32px` werden die Enden aller Zeilenlinien um `32px` nach außen versetzt: Die Linien werden `32px` über die rechte Kante des Containers hinaus gezeichnet. Da Zeilenlinien das Boxmodell nicht beeinflussen, wirken sich diese Linien weder auf das Layout des Containers noch auf den übrigen Inhalt aus. Bei `0px` schließen die Enden der Zeilenlinien mit der Kante des Containers ab. Dies ist die Standardeinstellung.
 
-Die Zeilenliniensegmente mit doppeltem Linienstil, die bei `rule-visibility-items: between` erscheinen, bringen einen zusätzlichen Kappenendpunkt mit sich. Der Wert `between` zeichnet Linien nur in Abstandssegmenten zwischen zwei benachbarten Bereichen, die jeweils von einem Element belegt sind. Da das Zeilenliniensegment oberhalb von Element `24` an einer Kreuzung endet, an der keine weiteren Zeilen- oder Spaltenliniensegmente vorhanden sind, liegt dort ein Kappenendpunkt vor. Deshalb wird dieses Segment von `row-rule-inset-cap-end` beeinflusst. Das Segment oberhalb von Element `22` endet dagegen an einer Abstandskreuzung, an der ein weiteres Liniensegment vorhanden ist. Dort liegt also kein Kappenendpunkt vor. An der rechten Kante des Containers liegen nun weniger Segmente an; das verbleibende Segment zwischen `6` und `12` endet jedoch weiterhin an einem Kappenendpunkt.
+Die Zeilenliniensegmente mit doppeltem Linienstil, die erscheinen, wenn die Eigenschaft `rule-visibility-items` auf `between` gesetzt ist, erzeugen einen zusätzlichen Abschlussendpunkt. Der Wert `between` zeichnet Linien nur in Abstandssegmenten zwischen zwei benachbarten Bereichen, die von einem Element belegt sind. Da das Zeilenliniensegment oberhalb von Element `24` an einer Kreuzung endet, an der keine weiteren Zeilen- oder Spaltenliniensegmente vorhanden sind, handelt es sich um einen Abschlussendpunkt. Daher wird es von der Eigenschaft `row-rule-inset-cap-end` beeinflusst. Das Segment oberhalb von Element `22` endet an einer Kreuzung von Abständen, an der ein Liniensegment vorhanden ist; es ist deshalb kein Abschlussendpunkt. An die rechte Kante des Containers grenzen weniger Segmente. Das verbleibende Segment zwischen `6` und `12` hat jedoch weiterhin einen Abschlussendpunkt.
 
-Liniensegmente, die an der Endkante des Containers anliegen, sind immer Zeilenliniensegmente mit einem Kappenendpunkt am Segmentende und werden vom Wert der Eigenschaft `row-rule-inset-cap-end` beeinflusst.
+Liniensegmente, die an die Endkante des Containers grenzen, sind immer Zeilenliniensegmente mit einem Abschlussendpunkt am Ende und werden vom Wert der Eigenschaft `row-rule-inset-cap-end` beeinflusst.
 
 ### Prozentwerte verstehen
 
-Die Bezugsgröße eines Prozentwerts hängt von der Position des Endpunkts ab. Prozentwerte für innere Endpunkte beziehen sich auf die Breite des Abstands am Kappenendpunkt, also auf {{cssxref("column-gap")}}, wenn der Endpunkt an einem Linienabstand liegt, und auf `0` an der oberen Kante des Containers.
+Auf welche Länge sich ein Prozentwert bezieht, hängt von der Position des Endpunkts ab. Bei inneren Endpunkten beziehen sich Prozentwerte auf die Breite des Abstands am Abschlussendpunkt: Grenzt dieser an einen Linienabstand, ist {{cssxref("column-gap")}} maßgeblich; an der oberen Kante des Containers ist der Bezugswert `0`.
 
-Dieses Beispiel ist nicht fehlerhaft: Alle Kappensegmente enden an der Containerkante. Daher sind sämtliche Einzüge standardmäßig `0`.
+Dieses Beispiel ist nicht fehlerhaft: Alle Abschlusssegmente enden an der Kante des Containers. Daher betragen alle Einzüge standardmäßig `0`.
 
 {{EmbedLiveSample("percents", "", "400")}}
 
-Wenn Sie `around` als Wert für `rule-visibility-items` auswählen, liegen die einzigen Kappenendpunkte an der Kante des Containers. Die Einzüge durch Prozentwerte werden daher weiterhin zu `0` aufgelöst.
+Wenn Sie für `rule-visibility-items` den Wert `around` auswählen, liegen die einzigen Abschlussendpunkte an der Kante des Containers. Einzüge mit Prozentwerten werden daher weiterhin zu `0` aufgelöst.
 
-Wählen Sie `between` als Wert für `rule-visibility-items`. Nun gibt es ein Zeilenliniensegment mit einem Kappenendpunkt am Segmentende, auf den sich der Einzug auswirkt – das Segment zwischen den Grid-Elementen `18` und `24`! Dieses Segment endet an einem inneren Abstand, an dem keine weiteren Liniensegmente vorhanden sind. Der prozentuale Einzug bezieht sich daher auf die Breite von {{cssxref("column-gap")}}, die hier `20px` beträgt. Mit `100%` wird das Ende um `20px` eingerückt. Mit `-200%` wird das Segment um `40px` ausgerückt, sodass die Linien durch den `20px` breiten Abstand bis in die nächste Spalte reichen.
+Wählen Sie für `rule-visibility-items` den Wert `between`. Nun gibt es einen Abschlussendpunkt einer Zeilenlinie, auf den sich der Einzug auswirkt – betrachten Sie das Segment zwischen den Grid-Elementen `18` und `24`! Dieses Segment endet an einem inneren Abstand, an dem keine weiteren Liniensegmente vorhanden sind. Daher bezieht sich der prozentuale Einzug auf die Breite von {{cssxref("column-gap")}}, in diesem Fall `20px`. Bei `100%` wird das Ende um `20px` eingerückt. Bei `-200%` wird das Segment um `40px` nach außen verlängert; die Linien verlaufen dann durch den `20px` breiten Abstand bis in die nächste Spalte.
 
 ## Formale Definition
 
@@ -358,7 +358,7 @@ Wählen Sie `between` als Wert für `rule-visibility-items`. Nun gibt es ein Zei
 
 ### Grundlegende Verwendung
 
-Dieses Beispiel zeigt, wie `row-rule-inset-cap-end` festgelegt wird, um die Endkanten von Kappensegmenten in Flex-Containern einzurücken.
+Dieses Beispiel zeigt, wie Sie mit `row-rule-inset-cap-end` die Endkante von Abschlusssegmenten in Flex-Containern einrücken.
 
 #### HTML
 
@@ -406,7 +406,7 @@ Das Markup enthält zwei {{htmlelement("div")}}-Elemente mit jeweils sieben Kind
 
 #### CSS
 
-Mit der Eigenschaft {{cssxref("display")}} machen wir die `.flexbox`-Elemente zu Flex-Containern. Mithilfe von {{cssxref("flex-wrap")}} und {{cssxref("flex-line-count")}} verteilen wir die Elemente auf drei Flex-Zeilen. Wir definieren eine hellblaue {{cssxref("rule")}}, die sowohl in Spalten- als auch in Zeilenabständen gezeichnet wird. Anschließend überschreiben wir {{cssxref("row-rule-color")}} und legen für die vertikalen Abstandsverzierungen ein dunkleres `blue` fest. Zum Schluss setzen wir `row-rule-inset-cap-end` auf `16px`.
+Mit der Eigenschaft {{cssxref("display")}} machen wir die `.flexbox`-Elemente zu Flex-Containern. Mithilfe von {{cssxref("flex-wrap")}} und {{cssxref("flex-line-count")}} verteilen wir die Elemente auf drei Flex-Zeilen. Wir definieren eine hellblaue {{cssxref("rule")}}, die sowohl in Spalten- als auch in Zeilenabständen gezeichnet wird. Anschließend überschreiben wir {{cssxref("row-rule-color")}} und legen für die vertikalen Abstandsdekorationen ein dunkleres `blue` fest. Zuletzt setzen wir `row-rule-inset-cap-end` auf `16px`.
 
 ```css
 .flexbox {
@@ -421,7 +421,7 @@ Mit der Eigenschaft {{cssxref("display")}} machen wir die `.flexbox`-Elemente zu
 }
 ```
 
-Außerdem setzen wir {{cssxref("flex-direction")}} für den `.column`-Container. Dadurch ändern wir die Hauptachse des Flex-Containers, sodass die Elemente in Spalten statt in Zeilen angeordnet werden. Der übrige CSS-Code ist der Kürze halber ausgeblendet.
+Außerdem setzen wir {{cssxref("flex-direction")}} für den `.column`-Container, um die Hauptachse des Flex-Containers zu ändern und die Elemente in Spalten statt in Zeilen anzuordnen. Der übrige CSS-Code ist der Kürze halber ausgeblendet.
 
 ```css
 .column {
@@ -511,4 +511,5 @@ inset.addEventListener("input", () => {
 - {{cssxref("rule-overlap")}}
 - {{cssxref("rule-visibility-items")}}
 - {{cssxref("rule")}}-Kurzschreibweise
-- Modul [CSS-Abstände](/de/docs/Web/CSS/Guides/Gaps)
+- Leitfaden zu [Linieneinzügen](/de/docs/Web/CSS/Guides/Gaps/Rule_insets)
+- Modul zu [CSS-Abständen](/de/docs/Web/CSS/Guides/Gaps)

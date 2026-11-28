@@ -2,14 +2,16 @@
 title: tabs.connect()
 slug: Mozilla/Add-ons/WebExtensions/API/tabs/connect
 l10n:
-  sourceCommit: 9791add3508e087982097f25fbd367c21bcb8305
+  sourceCommit: a7a29a52744438c207ab630908ce027b5d3c5de0
 ---
 
-Rufen Sie diese Funktion auf, um eine Verbindung zwischen den Hintergrundskripten der Erweiterung (oder anderen privilegierten Skripten, wie z.B. Pop-up-Skripten oder Optionsseitenskripten) und allen [Inhalts-Skripten](/de/docs/Mozilla/Add-ons/WebExtensions/Content_scripts) herzustellen, die zu dieser Erweiterung gehören und im angegebenen Tab ausgeführt werden. Diese Funktion gibt ein {{WebExtAPIRef("runtime.Port")}}-Objekt zurück.
+Rufen Sie diese Funktion auf, um eine Verbindung zwischen den Hintergrundskripten der Erweiterung (oder anderen privilegierten Skripten wie Popup-Skripten oder Skripten der Optionsseite) und den [Content-Skripten](/de/docs/Mozilla/Add-ons/WebExtensions/Content_scripts) dieser Erweiterung herzustellen, die im angegebenen Tab ausgeführt werden. Die Funktion gibt ein {{WebExtAPIRef("runtime.Port")}}-Objekt zurück.
 
-Wenn dies aufgerufen wird, wird das Ereignis {{WebExtAPIRef('runtime.onConnect')}} in jedem Inhalts-Skript dieser Erweiterung ausgelöst, das im angegebenen Tab ausgeführt wird. Der Ereignis-Listener erhält ein weiteres {{WebExtAPIRef("runtime.Port")}}-Objekt. Die beiden Seiten können dann die `Port`-Objekte verwenden, um Nachrichten auszutauschen.
+Beim Aufruf wird das Ereignis {{WebExtAPIRef('runtime.onConnect')}} in jedem Content-Skript dieser Erweiterung ausgelöst, das im angegebenen Tab ausgeführt wird. Der Ereignis-Listener erhält ein weiteres {{WebExtAPIRef("runtime.Port")}}-Objekt. Anschließend können beide Seiten über die `Port`-Objekte Nachrichten austauschen.
 
-Für weitere Details siehe [verbindungsbasierte Nachrichtenübermittlung](/de/docs/Mozilla/Add-ons/WebExtensions/Content_scripts#connection-based_messaging). Sie können ohne eine Verbindung eine Nachricht senden, für Ratschläge zur Auswahl zwischen den Optionen siehe [Auswahl zwischen einmaligen Nachrichten und verbindungsbasierter Nachrichtenübermittlung](/de/docs/Mozilla/Add-ons/WebExtensions/Content_scripts#choosing_between_one-off_messages_and_connection-based_messaging).
+Weitere Einzelheiten finden Sie unter [Verbindungsbasierte Nachrichtenübermittlung](/de/docs/Mozilla/Add-ons/WebExtensions/Content_scripts#connection-based_messaging). Sie können Nachrichten auch ohne Verbindung senden. Hilfe bei der Entscheidung zwischen den beiden Möglichkeiten finden Sie unter [Wahl zwischen einmaligen Nachrichten und verbindungsbasierter Nachrichtenübermittlung](/de/docs/Mozilla/Add-ons/WebExtensions/Content_scripts#choosing_between_one-off_messages_and_connection-based_messaging).
+
+Über die Verbindung gesendete Nachrichten werden serialisiert. Firefox serialisiert Nachrichten mit dem [Structured-Clone-Algorithmus](/de/docs/Web/API/Web_Workers_API/Structured_clone_algorithm). Chrome und Safari verwenden standardmäßig JSON-Serialisierung, können aber über den Manifest-Schlüssel [`message_serialization`](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/message_serialization) so konfiguriert werden, dass sie den Structured-Clone-Algorithmus verwenden.
 
 ## Syntax
 
@@ -23,23 +25,23 @@ browser.tabs.connect(
 ### Parameter
 
 - `tabId`
-  - : `integer`. ID des Tabs, dessen Inhalts-Skripte wir verbinden möchten.
+  - : `integer`. ID des Tabs, zu dessen Content-Skripten eine Verbindung hergestellt werden soll.
 - `connectInfo` {{optional_inline}}
   - : Ein Objekt mit den folgenden Eigenschaften:
     - `documentId` {{optional_inline}}
-      - : `string`. Öffnet einen Port zu einem bestimmten Dokument, anstatt zu allen Frames im Tab. Weitere Informationen finden Sie im Artikel [Arbeiten mit documentId](/de/docs/Mozilla/Add-ons/WebExtensions/Work_with_documentId).
+      - : `string`. Öffnet einen Port zu einem bestimmten Dokument statt zu allen Frames im Tab. Weitere Informationen finden Sie im Artikel [Arbeiten mit documentId](/de/docs/Mozilla/Add-ons/WebExtensions/Work_with_documentId).
     - `name` {{optional_inline}}
-      - : `string`. Wird an die {{WebExtAPIRef("runtime.onConnect")}}-Ereignis-Listener in Inhalts-Skripten, die zu dieser Erweiterung gehören und im angegebenen Tab ausgeführt werden, übergeben.
+      - : `string`. Wird an die Ereignis-Listener von {{WebExtAPIRef("runtime.onConnect")}} in den Content-Skripten dieser Erweiterung übergeben, die im angegebenen Tab ausgeführt werden.
     - `frameId` {{optional_inline}}
-      - : `integer`. Öffnet einen Port zu einem spezifischen Frame, der durch `frameId` identifiziert wird, anstatt zu allen Frames im Tab.
+      - : `integer`. Öffnet einen Port zu einem bestimmten, durch `frameId` identifizierten Frame statt zu allen Frames im Tab.
 
 ### Rückgabewert
 
-{{WebExtAPIRef('runtime.Port')}}. Ein Port, der verwendet werden kann, um mit den Inhalts-Skripten, die im angegebenen Tab ausgeführt werden, zu kommunizieren.
+{{WebExtAPIRef('runtime.Port')}}. Ein Port, über den mit den Content-Skripten kommuniziert werden kann, die im angegebenen Tab ausgeführt werden.
 
 ## Beispiele
 
-In diesem Beispiel hört ein Hintergrundskript auf einen Klick auf eine [Browser-Aktion](/de/docs/Mozilla/Add-ons/WebExtensions/user_interface/Toolbar_button), stellt dann eine Verbindung zum aktuell aktiven Tab her und sendet dann eine Nachricht über den Port, der von `connect()` zurückgegeben wird:
+In diesem Beispiel wartet ein Hintergrundskript auf einen Klick auf eine [Browser-Aktion](/de/docs/Mozilla/Add-ons/WebExtensions/user_interface/Toolbar_button), stellt dann eine Verbindung zum aktuell aktiven Tab her und sendet anschließend über den von `connect()` zurückgegebenen `Port` eine Nachricht:
 
 ```js
 function connectToTab(tabs) {
@@ -71,7 +73,7 @@ browser.browserAction.onClicked.addListener(() => {
 {{Compat}}
 
 > [!NOTE]
-> Diese API basiert auf Chromium's [`chrome.tabs`](https://developer.chrome.com/docs/extensions/reference/api/tabs#method-connect) API. Diese Dokumentation stammt aus [`tabs.json`](https://chromium.googlesource.com/chromium/src/+/master/chrome/common/extensions/api/tabs.json) im Chromium-Code.
+> Diese API basiert auf der [`chrome.tabs`](https://developer.chrome.com/docs/extensions/reference/api/tabs#method-connect)-API von Chromium. Diese Dokumentation wurde aus [`tabs.json`](https://chromium.googlesource.com/chromium/src/+/master/chrome/common/extensions/api/tabs.json) im Chromium-Code abgeleitet.
 
 <!--
 // Copyright 2015 The Chromium Authors. All rights reserved.

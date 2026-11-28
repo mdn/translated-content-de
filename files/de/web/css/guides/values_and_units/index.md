@@ -3,13 +3,13 @@ title: CSS-Werte und -Einheiten
 short-title: Werte und Einheiten
 slug: Web/CSS/Guides/Values_and_units
 l10n:
-  sourceCommit: f1e9b613e408f42cb24ceb4f7ef3fb561b8f427f
+  sourceCommit: bbbce8b9761fb821c0688f0e40a4673b52bc3648
 ---
 
-Jede CSS-Deklaration besteht aus einem Paar aus Eigenschaft und Wert. Je nach Eigenschaft kann der Wert unterschiedliche Formen annehmen, etwa eine einzelne Ganzzahl, ein Schlüsselwort, eine Funktion oder eine Kombination verschiedener Bestandteile. Manche Werte haben eine Einheit, andere nicht. Jede Eigenschaft akzeptiert außerdem die CSS-weiten Werte. Das Modul CSS-Werte und -Einheiten definiert die Datentypen – Werte und Einheiten –, die CSS-Eigenschaften akzeptieren. Es definiert auch die Syntax zur Definition von CSS-Werten, also die formale Grammatik, mit der die gültigen Werte für jede CSS-Eigenschaft und -Funktion festgelegt werden.
+Jede CSS-Deklaration besteht aus einem Eigenschaft-Wert-Paar. Der Wert kann je nach Eigenschaft verschiedene Formen annehmen, etwa eine einzelne Ganzzahl, ein Schlüsselwort, eine Funktion oder eine Kombination verschiedener Bestandteile. Manche Werte haben Einheiten, andere nicht. Jede Eigenschaft akzeptiert außerdem die CSS-weiten Werte. Das CSS-Modul für Werte und Einheiten definiert die Datentypen – Werte und Einheiten –, die CSS-Eigenschaften akzeptieren. Dieses Modul definiert auch die Syntax zur Definition von CSS-Werten, also die formale Grammatik, mit der die Menge gültiger Werte für jede CSS-Eigenschaft und -Funktion festgelegt wird.
 
 > [!NOTE]
-> Diese Seite stellt ein CSS-Modul vor. Eine vollständige Liste aller durch CSS-Spezifikationen definierten Werte, Typen und Funktionen finden Sie auf der Referenzseite zu [Werten](/de/docs/Web/CSS/Reference/Values).
+> Diese Seite stellt ein CSS-Modul vor. Eine vollständige Liste aller Werte, Typen und Funktionen, die in CSS-Spezifikationen definiert sind, finden Sie auf der Referenzseite zu [Werten](/de/docs/Web/CSS/Reference/Values).
 
 ## Referenz
 
@@ -55,7 +55,7 @@ Jede CSS-Deklaration besteht aus einem Paar aus Eigenschaft und Wert. Je nach Ei
 - {{cssxref("type()")}}
 - {{cssxref("url_function", "url()")}}
 
-Das Modul CSS-Werte und -Einheiten führt außerdem die Funktionen `cycle()`, `first-valid()` und `src()` ein. Derzeit unterstützt kein Browser diese Funktionen.
+Das CSS-Modul für Werte und Einheiten führt außerdem die Funktionen `cycle()`, `first-valid()` und `src()` ein. Derzeit unterstützt kein Browser diese Funktionen.
 
 ### Datentypen
 
@@ -77,6 +77,7 @@ Das Modul CSS-Werte und -Einheiten führt außerdem die Funktionen `cycle()`, `f
 - {{cssxref("number")}}
 - {{cssxref("percentage")}}
 - {{cssxref("&lt;position&gt;")}}
+- {{cssxref("random-key")}}
 - {{cssxref("ratio")}}
 - {{cssxref("resolution")}}
 - [`<rounding-strategy>`](/de/docs/Web/CSS/Reference/Values/round#rounding-strategy) (`down`, `up`, `to-zero`)
@@ -87,7 +88,7 @@ Das Modul CSS-Werte und -Einheiten führt außerdem die Funktionen `cycle()`, `f
 - {{cssxref("url_value", "&lt;url&gt;")}}
 - [`<url-modifier>`](/de/docs/Web/CSS/Reference/Values/url_function#url-modifier)
 
-Das Modul CSS-Werte und -Einheiten führt außerdem die Datentypen {{cssxref("frequency")}} und {{cssxref("frequency-percentage")}} ein. Derzeit unterstützt kein Browser diese Datentypen.
+Das CSS-Modul für Werte und Einheiten führt außerdem die Datentypen {{cssxref("frequency")}} und {{cssxref("frequency-percentage")}} ein. Derzeit unterstützt kein Browser diese Datentypen.
 
 #### Einheiten
 
@@ -148,7 +149,7 @@ Das Modul CSS-Werte und -Einheiten führt außerdem die Datentypen {{cssxref("fr
 - [`vw`](/de/docs/Web/CSS/Reference/Values/length#vw)
 - [`x`](/de/docs/Web/CSS/Reference/Values/resolution#x)
 
-[Flex-Einheiten](/de/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types#flex_units) (`fr`) und [Container-Einheiten](/de/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types#container_units) (`cqb`, `cqh`, `cqi`, `cqmax`, `cqmin`, `cqw`) sind in den Modulen [CSS-Grid-Layout](/de/docs/Web/CSS/Guides/Grid_layout) beziehungsweise [Bedingte CSS-Regeln](/de/docs/Web/CSS/Guides/Conditional_rules) definiert.
+[Flex-Einheiten](/de/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types#flex_units) (`fr`) und [Container-Einheiten](/de/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types#container_units) (`cqb`, `cqh`, `cqi`, `cqmax`, `cqmin`, `cqw`) sind im Modul [CSS-Grid-Layout](/de/docs/Web/CSS/Guides/Grid_layout) beziehungsweise im Modul [Bedingte CSS-Regeln](/de/docs/Web/CSS/Guides/Conditional_rules) definiert.
 
 #### Kategorien von Einheiten
 
@@ -157,21 +158,21 @@ Das Modul CSS-Werte und -Einheiten führt außerdem die Datentypen {{cssxref("fr
 - [Standard-Viewport-Einheiten](/de/docs/Web/CSS/Reference/Values/length#default_viewport_units) (`vb` , `vh`, `vi` , `vmax`, `vmin`, `vw`)
 - [Dynamische Viewport-Einheiten](/de/docs/Web/CSS/Reference/Values/length#dynamic_viewport_units) (`dvb`, `dvh`, `dvi`, `dvmax`, `dvmin`, `dvw`)
 - [Frequenzeinheiten](/de/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types#frequency_units) (`Hz`, `kHz`)
-- [Einheiten für den großen Viewport](/de/docs/Web/CSS/Reference/Values/length#large_viewport_units) (`lvb`, `lvh`, `lvi`, `lvmax`, `lvmin`, `lvw`)
-- [Längeneinheiten relativ zur lokalen Schriftart](/de/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types#local_font-relative_lengths) (`cap`, `ch`, `em`, `ex`, `ic`, `lh`)
-- [Physische Einheiten](/de/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types#absolute_length_units) (`cm`, `in`, `mm`, `pc`, `pt`, `Q`)
+- [Prozentuale Einheiten des großen Viewports](/de/docs/Web/CSS/Reference/Values/length#large_viewport_units) (`lvb`, `lvh`, `lvi`, `lvmax`, `lvmin`, `lvw`)
+- [Auf die aktuelle Schriftart bezogene Längeneinheiten](/de/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types#local_font-relative_lengths) (`cap`, `ch`, `em`, `ex`, `ic`, `lh`)
+- [Physikalische Einheiten](/de/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types#absolute_length_units) (`cm`, `in`, `mm`, `pc`, `pt`, `Q`)
 - [Relative Längeneinheiten](/de/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types) (`cap`, `ch`, `em`, `ex`, `ic`, `lh`, `rem`, `rlh`, `vb`, `vh`, `vi`, `vmax`, `vmin`, `vw`)
 - [Auflösungseinheiten](/de/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types#resolution_units) (`dpcm`, `dpi` , `dppx`, `x`)
-- [Längeneinheiten relativ zur Schriftart des Wurzelelements](/de/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types#root_font-relative_lengths) (`rcap`, `rch`, `rem`, `rex`, `ric`, `rlh`)
-- [Einheiten für den kleinen Viewport](/de/docs/Web/CSS/Reference/Values/length#small_viewport_units) (`svb`, `svh`, `svi`, `svmax`, `svmin`, `svw`)
+- [Auf die Schriftart des Wurzelelements bezogene Längeneinheiten](/de/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types#root_font-relative_lengths) (`rcap`, `rch`, `rem`, `rex`, `ric`, `rlh`)
+- [Prozentuale Einheiten des kleinen Viewports](/de/docs/Web/CSS/Reference/Values/length#small_viewport_units) (`svb`, `svh`, `svi`, `svmax`, `svmin`, `svw`)
 - [Zeiteinheiten](/de/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types#time_units) (`ms`, `s`)
 - [Viewport-Einheiten](/de/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types#viewport_units) (`dvh`, `dvw`, `lvh`, `lvw`, `svh`, `svw`, `vb` , `vh`, `vi` , `vmax`, `vmin`, `vw`)
-- [Einheit des Sehwinkels](/de/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types#absolute_length_units) (`px`)
+- [Einheit für den Sehwinkel](/de/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types#absolute_length_units) (`px`)
 
-### Grundlegende Konzepte
+### Zentrale Konzepte
 
-- {{Glossary("Advance_measure", "Zeichenbreite")}}
-- [Bereichsnotation in eckigen Klammern](/de/docs/Web/CSS/Guides/Values_and_units/Value_definition_syntax#bracketed_range_notation_minmax)
+- {{Glossary("Advance_measure", "Vorwärtsbreite")}}
+- [Bereichsnotation mit eckigen Klammern](/de/docs/Web/CSS/Guides/Values_and_units/Value_definition_syntax#bracketed_range_notation_minmax)
 - [Kombinatoren für Komponentenwerte](/de/docs/Web/CSS/Guides/Values_and_units/Value_definition_syntax#component_value_combinators)
 - [CSS-weite Schlüsselwörter](/de/docs/Web/CSS/Reference/Values/Data_types#css-wide_keywords)
 - {{Glossary("Device_pixel", "Gerätepixel")}}
@@ -193,22 +194,22 @@ Das Modul CSS-Werte und -Einheiten führt außerdem die Datentypen {{cssxref("fr
   - : Einführung in CSS-Datentypen, die typische Werte definieren, die CSS-Eigenschaften und -Funktionen akzeptieren.
 
 - [Numerische Datentypen](/de/docs/Web/CSS/Guides/Values_and_units/Numeric_data_types)
-  - : Überblick über numerische Datentypen wie Ganzzahlen, Zahlen, Prozentwerte und Größenangaben sowie über relative und absolute Größenangaben, Winkel und Zeiteinheiten.
+  - : Überblick über numerische Datentypen, darunter Ganzzahlen, Zahlen, Prozentwerte und Größenwerte, sowie über relative und absolute Größenwerte, Winkel und Zeiteinheiten.
 
 - [Textuelle Datentypen](/de/docs/Web/CSS/Guides/Values_and_units/Textual_data_types)
   - : Überblick über textuelle Datentypen, darunter vordefinierte Schlüsselwortwerte, globale CSS-Schlüsselwortwerte und URLs.
 
 - [CSS-Wertfunktionen](/de/docs/Web/CSS/Reference/Values/Functions)
-  - : Überblick über CSS-Ausdrücke, die eine spezielle Datenverarbeitung oder Berechnung auslösen und einen CSS-Wert für eine CSS-Eigenschaft zurückgeben.
+  - : Überblick über CSS-Ausdrücke, die spezielle Datenverarbeitungen oder Berechnungen aufrufen, um einen CSS-Wert für eine CSS-Eigenschaft zurückzugeben.
 
 - [CSS-Mathematikfunktionen verwenden](/de/docs/Web/CSS/Guides/Values_and_units/Using_math_functions)
-  - : Die CSS-Mathematikfunktionen, mit denen sich ein Eigenschaftswert als mathematischer Ausdruck schreiben lässt.
+  - : Die CSS-Mathematikfunktionen, mit denen sich der Wert einer Eigenschaft als mathematischer Ausdruck schreiben lässt.
 
 - [Syntax zur Definition von Werten](/de/docs/Web/CSS/Guides/Values_and_units/Value_definition_syntax)
-  - : Die formale Grammatik, mit der die gültigen Werte für CSS-Eigenschaften und -Funktionen definiert werden.
+  - : Die formale Grammatik, mit der die Menge gültiger Werte für CSS-Eigenschaften und -Funktionen definiert wird.
 
 - [Typisierte Arithmetik in CSS verwenden](/de/docs/Web/CSS/Guides/Values_and_units/Using_typed_arithmetic)
-  - : Eine Erklärung des Verhaltens typisierter Arithmetik in CSS und der dadurch ermöglichten Anwendungsfälle.
+  - : Eine Erläuterung des Verhaltens typisierter Arithmetik in CSS und der dadurch ermöglichten Anwendungsfälle.
 
 - [Lernen: Werte und Einheiten](/de/docs/Learn_web_development/Core/Styling_basics/Values_and_units)
   - : Ein Blick auf einige der am häufigsten verwendeten Werttypen, ihre Bedeutung und ihre Funktionsweise.
@@ -218,7 +219,7 @@ Das Modul CSS-Werte und -Einheiten führt außerdem die Datentypen {{cssxref("fr
 
 ## Verwandte Themen
 
-- Modul [CSS-Kaskade und Vererbung](/de/docs/Web/CSS/Guides/Cascade)
+- Modul [CSS-Kaskadierung und -Vererbung](/de/docs/Web/CSS/Guides/Cascade)
   - {{cssxref("initial")}}
   - {{cssxref("inherit")}}
   - {{cssxref("revert")}}

@@ -3,12 +3,12 @@ title: "`rule-break` CSS property"
 short-title: rule-break
 slug: Web/CSS/Reference/Properties/rule-break
 l10n:
-  sourceCommit: d3a0fd9820ca27a3f17642841af8426735cb4ec3
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
 
-Die [CSS](/de/docs/Web/CSS)-[Kurzschreibweise](/de/docs/Web/CSS/Guides/Cascade/Shorthand_properties) **`rule-break`** legt fest, ob Spalten- und Zeilenlinien an Schnittpunkten von Zeilen- und Spaltenabständen in Segmente unterteilt werden. Sie setzt {{cssxref("column-rule-break")}} und {{cssxref("row-rule-break")}} auf denselben Wert.
+Die [CSS](/de/docs/Web/CSS)-[Kurzschreibweise](/de/docs/Web/CSS/Guides/Cascade/Shorthand_properties) **`rule-break`** legt fest, ob Spalten- und Zeilenlinien an den Schnittpunkten von Zeilen- und Spaltenabständen in Segmente aufgeteilt werden. Sie setzt {{cssxref("column-rule-break")}} und {{cssxref("row-rule-break")}} auf denselben Wert.
 
 {{InteractiveExample("CSS Demo: rule-break")}}
 
@@ -98,25 +98,25 @@ rule-break: unset;
 Für diese Eigenschaft wird eines der folgenden Schlüsselwörter angegeben:
 
 - `none`
-  - : An Schnittpunkten von Zeilen- und Spaltenlinien gibt es keine Unterbrechungen. Stattdessen wird eine durchgehende Linie von einem Ende des jeweiligen Abstands zum anderen gezeichnet.
+  - : An Schnittpunkten von Zeilen- und Spaltenlinien gibt es keine Unterbrechungen. Stattdessen wird eine durchgehende Linie von einem Ende des jeweiligen Abstands bis zum anderen gezeichnet.
 - `normal`
-  - : Verhält sich in Flex- und Grid-Containern wie `none`. In Multi-Column-Containern verhält sich `column-rule-break` wie `intersection` und `row-rule-break` wie `none`. Dies ist der Standardwert.
+  - : Verhält sich in Flex- und Grid-Containern wie `none`. In mehrspaltigen Layouts verhält sich `column-rule-break` wie `intersection` und `row-rule-break` wie `none`. Dies ist der Standardwert.
 - `intersection`
-  - : Linien werden immer unterbrochen, wenn sie einen Abstand kreuzen. Die Liniensegmente beginnen und enden an den Rändern des Containers und der Abstände.
+  - : Linien werden immer unterbrochen, wenn sie einen Abstand kreuzen. Die Liniensegmente beginnen und enden an den Rändern des Containers beziehungsweise der Abstände.
 
 ## Beschreibung
 
-Mit der Eigenschaft `rule-break` legen Sie fest, ob Linien beim Kreuzen von Abständen in Segmente unterteilt werden.
+Mit der Eigenschaft `rule-break` legen Sie fest, ob Linien beim Kreuzen von Abständen in Segmente aufgeteilt werden.
 
-Linien innerhalb eines Abstands werden als ein oder mehrere Segmente gezeichnet, wobei zwischen jeweils zwei benachbarten Elementen Segmente auftreten. Je nach Containertyp enden diese Segmente standardmäßig entweder am Rand eines Abstands, oder die Spalten- und Zeilenlinien erstrecken sich über die gesamte Höhe beziehungsweise Breite des Containers.
+Linien innerhalb eines Abstands werden als ein oder mehrere Segmente gezeichnet. Zwischen jeweils zwei benachbarten Elementen liegt ein solches Segment. Je nach Containertyp enden diese Segmente standardmäßig am Rand eines Abstands, oder die Spalten- und Zeilenlinien erstrecken sich über die gesamte Höhe beziehungsweise Breite des Containers.
 
-Wenn eine Linie unterbrochen wird, beginnen und enden ihre Segmente standardmäßig am Rand der Abstände. Bei einer Abstandsgröße von `0` ist die Unterbrechung möglicherweise nicht sichtbar. Die Eigenschaft `rule-break` bestimmt, ob eine Unterbrechung erfolgt. Mit den `rule-inset`-Eigenschaften können Sie den Abstand zwischen den Segmenten an deren Enden steuern. Wenn keine Unterbrechungen vorhanden sind und die Linie durchgehend ist, wirken sich die `rule-inset`-Eigenschaften nur auf die Linie am Anfangs- und Endrand des Containers aus. Bei Unterbrechungen wirken sie sich auf den Anfang und das Ende jedes Liniensegments aus.
+Wenn eine Linie unterbrochen wird, beginnen und enden ihre Segmente standardmäßig am Rand der Abstände. Beträgt die Größe des Abstands `0`, ist die Unterbrechung möglicherweise nicht sichtbar. Die Eigenschaft `rule-break` bestimmt, ob eine Unterbrechung erfolgt. Mit den `rule-inset`-Eigenschaften können Sie die Größe der Unterbrechung an den Enden der einzelnen Segmente steuern. Ist eine Linie durchgehend, wirken sich die `rule-inset`-Eigenschaften nur auf ihre Anfangs- und Endpunkte an den Rändern des Containers aus. Bei unterbrochenen Linien wirken sie sich auf Anfang und Ende jedes Liniensegments aus.
 
-Ob eine Linie standardmäßig aus einem einzigen durchgehenden Segment besteht oder an Schnittpunkten mit Abständen unterbrochen wird, hängt vom Containertyp ab.
+Ob eine Linie standardmäßig durchgehend ist oder an gekreuzten Abständen unterbrochen wird, hängt vom Containertyp ab.
 
 ### Grid-Container
 
-In Grid-Containern verlaufen Liniensegmente standardmäßig durch sichtbare kreuzförmige Schnittpunkte hindurch. Mit `rule-break: intersection` werden die Segmente an diesen Stellen unterbrochen.
+In Grid-Containern verlaufen Liniensegmente standardmäßig durch sichtbare Kreuzungspunkte. Mit `rule-break: intersection` werden sie an diesen Stellen unterbrochen.
 
 ```html hidden
 <h1>Default rule breaks in grid</h1>
@@ -180,11 +180,11 @@ h2 {
 
 {{EmbedLiveSample("grid containers", "", "240")}}
 
-Aktivieren Sie das Kontrollkästchen, um `rule-break` auf `intersection` zu setzen. Dadurch werden die durchgehenden Linien an jedem kreuzförmigen Schnittpunkt unterbrochen.
+Aktivieren Sie das Kontrollkästchen, um `rule-break` auf `intersection` zu setzen. Dadurch werden die durchgehenden Linien an jedem Kreuzungspunkt unterbrochen.
 
 ### Flex-Container
 
-In Flexbox-Containern ist die Zeilenlinie durchgehend, wenn `flex-direction` den Wert `row` oder `row-reverse` hat. Die Spaltensegmente beginnen und enden dann am Rand der Zeilenabstände. Bei `flex-direction: column` oder `flex-direction: column-reverse` ist die Spaltenlinie durchgehend, während die Zeilensegmente am Rand der Spaltenabstände beginnen und enden.
+In Flexbox-Containern mit `flex-direction: row` oder `flex-direction: row-reverse` ist die Zeilenlinie durchgehend. Die Spaltensegmente beginnen und enden an den Rändern der Zeilenabstände. Bei `flex-direction: column` oder `flex-direction: column-reverse` ist die Spaltenlinie durchgehend. Die Zeilensegmente beginnen und enden an den Rändern der Spaltenabstände.
 
 ```html hidden
 <h1>Default rule breaks in flexbox</h1>
@@ -279,11 +279,11 @@ section {
 
 {{EmbedLiveSample("Flex containers", "", "300")}}
 
-Beachten Sie, dass je nach `flex-direction` standardmäßig die Spalten- oder die Zeilenlinien durchgehend sind. Wenn Sie `rule-break` auf `intersection` setzen, werden diese durchgehenden Linien an jedem Schnittpunkt unterbrochen.
+Beachten Sie, dass je nach `flex-direction` standardmäßig entweder die Spalten- oder die Zeilenlinien durchgehend sind. Wenn Sie `rule-break` auf `intersection` setzen, werden diese durchgehenden Linien an jedem Schnittpunkt unterbrochen.
 
-### Multi-Column-Container
+### Mehrspaltige Container
 
-In Multi-Column-Containern unterscheidet sich das Standardverhalten von `normal` für Zeilen- und Spaltenlinien. Spaltenliniensegmente beginnen und enden dort, wo sie einen Zeilenabstand kreuzen, entsprechend `column-rule-break: intersection`. Zeilenlinien werden dagegen beim Kreuzen eines Spaltenabstands nicht unterbrochen, entsprechend `row-rule-break: none`.
+In mehrspaltigen Containern unterscheidet sich das Standardverhalten von `normal` für Zeilen- und Spaltenlinien. Spaltenliniensegmente beginnen und enden dort, wo sie einen Zeilenabstand kreuzen; sie verhalten sich also wie bei `column-rule-break: intersection`. Zeilenlinien werden dagegen beim Kreuzen eines Spaltenabstands nicht unterbrochen; sie verhalten sich wie bei `row-rule-break: none`.
 
 ```html hidden
 <h1>Default rule breaks in multi-col</h1>
@@ -395,7 +395,7 @@ In diesem Beispiel verwenden wir die Eigenschaft `rule-break`, um die Liniensegm
 
 #### HTML
 
-Wir erstellen eine Liste mit 50 Elementen. Der größte Teil des HTML ist der Kürze halber ausgeblendet.
+Wir erstellen eine Liste mit 50 Elementen. Der Großteil des HTML-Codes ist der Übersichtlichkeit halber ausgeblendet.
 
 ```html
 <ul>
@@ -463,7 +463,7 @@ Wir erstellen eine Liste mit 50 Elementen. Der größte Teil des HTML ist der K�
 
 #### CSS
 
-Wir definieren die ungeordnete Liste mit der Eigenschaft {{cssxref("grid-template-columns")}} als Container mit acht Spalten und den dazugehörigen Zeilen. Außerdem setzen wir {{cssxref("list-style-type")}} auf `none`, um die Aufzählungszeichen zu entfernen. Mit einem {{cssxref("gap")}} von `20px` schaffen wir zwischen den Spalten und Zeilen genug Platz für die durchgezogenen Spalten- und Zeilenlinien mit einer Breite von `20px`. Abschließend legen wir fest, dass die Liniensegmente unterbrochen werden, statt sich zu kreuzen.
+Wir definieren die ungeordnete Liste mithilfe der Eigenschaft {{cssxref("grid-template-columns")}} als Grid-Container mit acht Spalten und setzen {{cssxref("list-style-type")}} auf `none`, um die Aufzählungszeichen zu entfernen. Mit einem {{cssxref("gap")}} von `20px` schaffen wir zwischen den Spalten und Zeilen ausreichend Platz für die durchgezogenen, `20px` breiten Spalten- und Zeilenlinien. Schließlich legen wir fest, dass die Liniensegmente an Schnittpunkten unterbrochen werden.
 
 ```css live-sample___basic
 ul {
@@ -479,7 +479,7 @@ ul {
 }
 ```
 
-Der restliche CSS-Code ist der Kürze halber ausgeblendet.
+Der restliche CSS-Code ist der Übersichtlichkeit halber ausgeblendet.
 
 ```css hidden live-sample___basic
 ol {
@@ -522,4 +522,5 @@ li {
 - {{cssxref("rule-overlap")}}
 - {{cssxref("rule-visibility-items")}}
 - Kurzschreibweise {{cssxref("rule")}}
+- Leitfaden [Linienabstände festlegen](/de/docs/Web/CSS/Guides/Gaps/Rule_insets)
 - Modul [CSS-Abstände](/de/docs/Web/CSS/Guides/Gaps)

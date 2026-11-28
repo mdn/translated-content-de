@@ -3,12 +3,12 @@ title: "`row-rule-visibility-items` CSS property"
 short-title: row-rule-visibility-items
 slug: Web/CSS/Reference/Properties/row-rule-visibility-items
 l10n:
-  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
 
-Die [CSS](/de/docs/Web/CSS)-Eigenschaft **`row-rule-visibility-items`** legt fest, ob ein Zeilenliniensegment in Zwischenräumen neben leeren Bereichen gezeichnet wird.
+Die [CSS](/de/docs/Web/CSS)-Eigenschaft **`row-rule-visibility-items`** legt fest, ob ein Zeilentrennliniensegment in Lücken neben leeren Bereichen gezeichnet wird.
 
 {{InteractiveExample("CSS Demo: row-rule-visibility-items")}}
 
@@ -76,22 +76,22 @@ row-rule-visibility-items: unset;
 Für diese Eigenschaft wird einer der folgenden Schlüsselwortwerte angegeben:
 
 - `all`
-  - : Die Zeilenlinie wird in allen Zwischenraumsegmenten gezeichnet, unabhängig davon, ob die angrenzenden Bereiche ein Element enthalten.
+  - : Die Zeilentrennlinie wird in allen Lückensegmenten gezeichnet, unabhängig davon, ob angrenzende Bereiche ein Element enthalten.
 
 - `around`
-  - : Die Zeilenlinie wird in einem Zwischenraumsegment gezeichnet, wenn mindestens einer der beiden angrenzenden Bereiche von einem Element belegt ist.
+  - : Die Zeilentrennlinie wird in einem Lückensegment gezeichnet, wenn mindestens einer der beiden angrenzenden Bereiche ein Element enthält.
 
 - `between`
-  - : Die Zeilenlinie wird in einem Zwischenraumsegment gezeichnet, wenn beide angrenzenden Bereiche von Elementen belegt sind.
+  - : Die Zeilentrennlinie wird in einem Lückensegment gezeichnet, wenn beide angrenzenden Bereiche Elemente enthalten.
 
 - `normal`
   - : Verhält sich wie `all`. Dies ist der Standardwert.
 
 ## Beschreibung
 
-Die Eigenschaft `row-rule-visibility-items` legt fest, ob in [mehrspaltigen](/de/docs/Web/CSS/Guides/Multicol_layout) und [Grid-](/de/docs/Web/CSS/Guides/Grid_layout)Containern mit mehr als einer Zeile Zeilenliniensegmente in den Zwischenräumen zwischen zwei angrenzenden Bereichen gezeichnet werden, wenn einer oder beide Bereiche leer sind.
+Die Eigenschaft `row-rule-visibility-items` legt fest, ob in [mehrspaltigen](/de/docs/Web/CSS/Guides/Multicol_layout) und [Grid-Containern](/de/docs/Web/CSS/Guides/Grid_layout) mit mehr als einer Zeile Zeilentrennliniensegmente in den Lücken zwischen zwei angrenzenden Bereichen gezeichnet werden, wenn einer oder beide Bereiche leer sind.
 
-Mit der Kurzschreibweise {{cssxref("rule-visibility-items")}} können die Eigenschaften `row-rule-visibility-items` und {{cssxref("column-rule-visibility-items")}} beide auf dieselben Werte gesetzt werden.
+Für die Eigenschaften `row-rule-visibility-items` und {{cssxref("column-rule-visibility-items")}} können mithilfe der Kurzschreibweise {{cssxref("rule-visibility-items")}} dieselben Werte festgelegt werden.
 
 ## Formale Definition
 
@@ -105,7 +105,7 @@ Mit der Kurzschreibweise {{cssxref("rule-visibility-items")}} können die Eigens
 
 ### Einfaches Beispiel
 
-In diesem Beispiel legen wir fest, dass zwischen zwei Grid-Bereichen eine Zeilenlinie gezeichnet wird, wenn mindestens einer der angrenzenden Grid-Bereiche Grid-Elemente enthält.
+In diesem Beispiel legen wir fest, dass zwischen zwei Grid-Bereichen eine Zeilentrennlinie gezeichnet wird, wenn mindestens einer der angrenzenden Grid-Bereiche Grid-Elemente enthält.
 
 #### HTML
 
@@ -124,9 +124,9 @@ Wir fügen eine Liste dynamischer Sportduos ein:
 
 #### CSS
 
-Wir definieren die geordnete Liste ({{htmlelement("ol")}}) als Grid-Container und erstellen vier Zeilen und vier Spalten, indem wir sowohl {{cssxref("grid-template-rows")}} als auch {{cssxref("grid-template-columns")}} auf `repeat(4, 1fr)` setzen. Mit {{cssxref("grid-row")}} und {{cssxref("grid-column")}} verschieben wir das letzte Element in den Grid-Bereich unten rechts. Mit einem {{cssxref("gap")}} von `20px` schaffen wir zwischen den Zeilen genug Platz für unsere gestrichelte Linie mit einer Stärke von `5px`.
+Wir definieren die geordnete Liste ({{htmlelement("ol")}}) als Grid-Container und erstellen vier Zeilen und vier Spalten, indem wir sowohl {{cssxref("grid-template-rows")}} als auch {{cssxref("grid-template-columns")}} auf `repeat(4, 1fr)` setzen. Mit {{cssxref("grid-row")}} und {{cssxref("grid-column")}} verschieben wir das letzte Element in den Grid-Bereich unten rechts. Ein {{cssxref("gap")}} von `20px` schafft zwischen den Zeilen genügend Platz für die gestrichelte Trennlinie mit einer Breite von `5px`.
 
-Schließlich setzen wir `row-rule-visibility-items` auf `around`, sodass ein Zeilenliniensegment nur dann in einem Zwischenraum zwischen Zeilen gezeichnet wird, wenn einer oder beide angrenzenden Grid-Bereiche ein Grid-Element enthalten.
+Abschließend setzen wir `row-rule-visibility-items` auf `around`, sodass ein Zeilentrennliniensegment nur dann in einer Zeilenlücke gezeichnet wird, wenn einer oder beide angrenzenden Grid-Bereiche ein Grid-Element enthalten.
 
 ```css
 ol {
@@ -179,4 +179,5 @@ li {
 - {{cssxref("column-rule-visibility-items")}}
 - Kurzschreibweise {{cssxref("row-rule")}}
 - Kurzschreibweise {{cssxref("rule")}}
-- Modul [CSS-Zwischenräume](/de/docs/Web/CSS/Guides/Gaps)
+- Leitfaden zum [Festlegen von Trennlinienabständen](/de/docs/Web/CSS/Guides/Gaps/Rule_insets)
+- Modul zu [CSS-Lücken](/de/docs/Web/CSS/Guides/Gaps)

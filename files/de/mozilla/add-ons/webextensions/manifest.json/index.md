@@ -2,23 +2,23 @@
 title: manifest.json
 slug: Mozilla/Add-ons/WebExtensions/manifest.json
 l10n:
-  sourceCommit: ef11240e109e4b39ff9e8cac248d1c7d7c842112
+  sourceCommit: a7a29a52744438c207ab630908ce027b5d3c5de0
 ---
 
 > [!NOTE]
-> Dieser Artikel beschreibt `manifest.json` für Web-Erweiterungen. Wenn Sie Informationen zu `manifest.json` in PWAs suchen, lesen Sie den Artikel über das [Web App Manifest](/de/docs/Web/Progressive_web_apps/Manifest).
+> Dieser Artikel beschreibt die manifest.json für Web-Erweiterungen. Wenn Sie Informationen zur manifest.json in PWAs suchen, lesen Sie den Artikel zum [Web App Manifest](/de/docs/Web/Progressive_web_apps/Manifest).
 
-Die Datei `manifest.json` ist die einzige Datei, die jede Erweiterung, die WebExtension-APIs verwendet, enthalten muss.
+Die Datei `manifest.json` ist die einzige Datei, die jede Erweiterung enthalten muss, die WebExtension-APIs verwendet.
 
-Mithilfe von `manifest.json` geben Sie grundlegende Metadaten zu Ihrer Erweiterung an, wie etwa den Namen und die Version. Sie können auch Aspekte der Funktionalität Ihrer Erweiterung bestimmen (wie Hintergrundskripte, Inhalts-Skripte und Browser-Aktionen).
+Mit `manifest.json` legen Sie grundlegende Metadaten Ihrer Erweiterung fest, beispielsweise Name und Version. Außerdem können Sie Aspekte ihrer Funktionalität angeben, etwa background scripts, content scripts und browser actions.
 
-Es ist eine im {{Glossary("JSON", "JSON")}}-Format gehaltene Datei, mit einer Ausnahme: Es sind `//`-Kommentare erlaubt.
+Die Datei ist im {{Glossary("JSON", "JSON")}}-Format gehalten, mit einer Ausnahme: Sie darf Kommentare im `//`-Stil enthalten.
 
 ## Liste der manifest.json-Schlüssel
 
-Dies sind die `manifest.json`-Schlüssel; diese Schlüssel sind in Manifest V2 und höher verfügbar, sofern nicht anders angegeben:
+Dies sind die Schlüssel von `manifest.json`. Sofern nicht anders angegeben, sind sie ab Manifest V2 verfügbar:
 
-- [action](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/action) (nur Manifest V3 und höher)
+- [action](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/action) (ab Manifest V3)
 - [author](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/author)
 - [background](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/background)
 - [browser_action](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_action) (nur Manifest V2)
@@ -35,25 +35,26 @@ Dies sind die `manifest.json`-Schlüssel; diese Schlüssel sind in Manifest V2 u
 - [developer](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/developer)
 - [devtools_page](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/devtools_page)
 - [dictionaries](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/dictionaries)
-- [externally_connectable](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/externally_connectable) (nicht unterstützt in Firefox)
+- [externally_connectable](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/externally_connectable) (in Firefox nicht unterstützt)
 - [homepage_url](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/homepage_url)
-- [host_permissions](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/host_permissions) (nur Manifest V3 und höher)
+- [host_permissions](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/host_permissions) (ab Manifest V3)
 - [icons](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/icons)
 - [incognito](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/incognito)
+- [message_serialization](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/message_serialization) (in Firefox nicht unterstützt)
 - [manifest_version](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/manifest_version)
 - [name](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/name)
 - [omnibox](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/omnibox)
-- [optional_host_permissions](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/optional_host_permissions) (nur Manifest V3 und höher)
+- [optional_host_permissions](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/optional_host_permissions) (ab Manifest V3)
 - [optional_permissions](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/optional_permissions)
 - [options_page](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/options_page)
 - [options_ui](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/options_ui)
-- [page_action](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/page_action) (nur Manifest V2 in Chrome)
+- [page_action](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/page_action) (in Chrome nur Manifest V2)
 - [permissions](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions)
 - [protocol_handlers](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/protocol_handlers) (nur Firefox)
 - [sandbox](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/sandbox)
 - [short_name](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/short_name)
 - [sidebar_action](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/sidebar_action)
-- [storage](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/storage) (nicht unterstützt in Firefox)
+- [storage](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/storage) (in Firefox nicht unterstützt)
 - [theme](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/theme)
 - [theme_experiment](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/theme_experiment) (nur Firefox) (experimentell)
 - [user_scripts](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/user_scripts) (nur Manifest V2)
@@ -63,13 +64,13 @@ Dies sind die `manifest.json`-Schlüssel; diese Schlüssel sind in Manifest V2 u
 
 ### Hinweise zu manifest.json-Schlüsseln
 
-- `"manifest_version"`, `"version"` und `"name"` sind die einzigen obligatorischen Schlüssel.
-- `"default_locale"` muss vorhanden sein, wenn das `_locales`-Verzeichnis vorhanden ist, und muss andernfalls fehlen.
+- `"manifest_version"`, `"version"` und `"name"` sind die einzigen Pflichtschlüssel.
+- `"default_locale"` muss vorhanden sein, wenn das Verzeichnis `_locales` vorhanden ist. Andernfalls darf der Schlüssel nicht vorhanden sein.
 - `"browser_specific_settings"` wird in Google Chrome nicht unterstützt.
 
-### Zugriff auf manifest.json-Schlüssel zur Laufzeit
+### Zur Laufzeit auf manifest.json-Schlüssel zugreifen
 
-Sie können auf das Manifest Ihrer Erweiterung aus dem JavaScript der Erweiterung mithilfe der Funktion {{WebExtAPIRef("runtime.getManifest()")}} zugreifen:
+Sie können im JavaScript Ihrer Erweiterung mit der Funktion {{WebExtAPIRef("runtime.getManifest()")}} auf deren Manifest zugreifen:
 
 ```js
 browser.runtime.getManifest().version;
@@ -77,12 +78,12 @@ browser.runtime.getManifest().version;
 
 ## Beispiel
 
-Der folgende Block zeigt die grundlegende Syntax für einige übliche Manifest-Schlüssel.
+Der folgende Block zeigt die grundlegende Syntax einiger häufig verwendeter Manifest-Schlüssel.
 
 > [!NOTE]
-> Dies ist nicht als kopierbares Beispiel gedacht. Die Auswahl der benötigten Schlüssel hängt von der Erweiterung ab, die Sie entwickeln.
+> Dieses Beispiel ist nicht zum direkten Kopieren und Einfügen gedacht. Welche Schlüssel Sie benötigen, hängt von der Erweiterung ab, die Sie entwickeln.
 
-Für vollständige Beispiel-Erweiterungen siehe [Beispiel-Erweiterungen](/de/docs/Mozilla/Add-ons/WebExtensions/Examples).
+Vollständige Beispielerweiterungen finden Sie unter [Beispielerweiterungen](/de/docs/Mozilla/Add-ons/WebExtensions/Examples).
 
 ```json
 {
@@ -166,4 +167,4 @@ Für vollständige Beispiel-Erweiterungen siehe [Beispiel-Erweiterungen](/de/doc
 
 ## Siehe auch
 
-- {{WebExtAPIRef("permissions")}} JavaScript-API
+- JavaScript-API {{WebExtAPIRef("permissions")}}

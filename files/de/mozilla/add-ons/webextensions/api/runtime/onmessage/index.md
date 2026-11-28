@@ -2,39 +2,39 @@
 title: runtime.onMessage
 slug: Mozilla/Add-ons/WebExtensions/API/runtime/onMessage
 l10n:
-  sourceCommit: 7b9d2e318ce7478530f4f31bdc24e36fcc6c41fa
+  sourceCommit: a7a29a52744438c207ab630908ce027b5d3c5de0
 ---
 
 Verwenden Sie dieses Ereignis, um auf Nachrichten aus einem anderen Teil Ihrer Erweiterung zu reagieren.
 
 Einige Anwendungsbeispiele:
 
-- **In einem [Content-Script](/de/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#content_scripts)** auf Nachrichten von einem [Background-Script](/de/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#background_scripts) reagieren.
-- **In einem Background-Script** auf Nachrichten von einem Content-Script reagieren.
-- **In einem Script einer [Optionsseite oder eines Popups](/de/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#sidebars_popups_and_options_pages)** auf Nachrichten von einem Background-Script reagieren.
-- **In einem Background-Script** auf Nachrichten von einer Optionsseite oder einem Popup-Script reagieren.
-- **In einem Script auf einer [Erweiterungsseite](/de/docs/Mozilla/Add-ons/WebExtensions/user_interface/Extension_pages)** auf Nachrichten reagieren, die die Ausführung von Code in den Scripts der Seite anfordern.
+- **in einem [Content-Script](/de/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#content_scripts)** auf Nachrichten aus einem [Hintergrundskript](/de/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#background_scripts) reagieren.
+- **in einem Hintergrundskript** auf Nachrichten aus einem Content-Script reagieren.
+- **in einem Skript auf einer [Optionsseite oder in einem Popup](/de/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension#sidebars_popups_and_options_pages)** auf Nachrichten aus einem Hintergrundskript reagieren.
+- **in einem Hintergrundskript** auf Nachrichten aus einem Skript auf einer Optionsseite oder in einem Popup reagieren.
+- **in einem Skript auf einer [Erweiterungsseite](/de/docs/Mozilla/Add-ons/WebExtensions/user_interface/Extension_pages)** auf Nachrichten reagieren, die die Ausführung von Code in den Skripten der Seite anfordern.
 
 Um eine Nachricht zu senden, die vom `onMessage()`-Listener empfangen wird, verwenden Sie {{WebExtAPIRef("runtime.sendMessage()")}} oder – um eine Nachricht an ein Content-Script zu senden – {{WebExtAPIRef("tabs.sendMessage()")}}.
 
 > [!NOTE]
 > Vermeiden Sie es, mehrere `onMessage()`-Listener für denselben Nachrichtentyp zu erstellen, da die Reihenfolge, in der mehrere Listener aufgerufen werden, nicht garantiert ist.
 >
-> Wenn Sie sicherstellen möchten, dass eine Nachricht an einen bestimmten Endpunkt zugestellt wird, verwenden Sie den [verbindungsbasierten Ansatz zum Nachrichtenaustausch](/de/docs/Mozilla/Add-ons/WebExtensions/Content_scripts#connection-based_messaging).
+> Wenn Sie sicherstellen möchten, dass eine Nachricht einen bestimmten Empfänger erreicht, verwenden Sie den [verbindungsbasierten Ansatz zum Nachrichtenaustausch](/de/docs/Mozilla/Add-ons/WebExtensions/Content_scripts#connection-based_messaging).
 
-Neben der Nachricht selbst erhält der Listener:
+Zusammen mit der Nachricht selbst erhält der Listener:
 
-- ein `sender`-Objekt mit Informationen über den Absender der Nachricht.
+- ein `sender`-Objekt mit Angaben zum Absender der Nachricht.
 - eine `sendResponse()`-Funktion, mit der eine Antwort an den Absender gesendet werden kann.
 
 Sie können synchron auf die Nachricht antworten, indem Sie die `sendResponse()`-Funktion innerhalb Ihres Listeners aufrufen. Siehe das [Beispiel zum Senden einer synchronen Antwort](#eine_synchrone_antwort_senden).
 
-Für eine asynchrone Antwort gibt es zwei Möglichkeiten:
+Um asynchron zu antworten, gibt es zwei Möglichkeiten:
 
-- Geben Sie im Event-Listener `true` zurück. Dadurch bleibt die `sendResponse()`-Funktion auch nach der Rückkehr des Listeners gültig, sodass Sie sie später aufrufen können. Siehe das [Beispiel zum Senden einer asynchronen Antwort mit `sendResponse`](#eine_asynchrone_antwort_mit_sendresponse_senden).
+- Geben Sie im Ereignis-Listener `true` zurück. Dadurch bleibt die `sendResponse()`-Funktion nach der Rückkehr des Listeners gültig, sodass Sie sie später aufrufen können. Siehe das [Beispiel zum Senden einer asynchronen Antwort mit `sendResponse`](#eine_asynchrone_antwort_mit_sendresponse_senden).
   > [!WARNING]
-  > Stellen Sie der Funktion kein `async` voran. Dadurch ändert sich die Bedeutung hin zum [Senden einer asynchronen Antwort mit einem Promise](#eine_asynchrone_antwort_mit_einem_promise_senden), was praktisch `sendResponse(true)` entspricht.
-- Geben Sie im Event-Listener ein `Promise` zurück und erfüllen Sie es, sobald die Antwort vorliegt (oder lehnen Sie es im Fehlerfall ab). Siehe das [Beispiel zum Senden einer asynchronen Antwort mit einem Promise](#eine_asynchrone_antwort_mit_einem_promise_senden).
+  > Stellen Sie der Funktion kein `async` voran. Dadurch ändert sich die Bedeutung zu [Senden einer asynchronen Antwort mit einem Promise](#eine_asynchrone_antwort_mit_einem_promise_senden), was praktisch dasselbe wie `sendResponse(true)` ist.
+- Geben Sie im Ereignis-Listener ein `Promise` zurück und lösen Sie es auf, sobald die Antwort vorliegt (oder lehnen Sie es im Fehlerfall ab). Siehe das [Beispiel zum Senden einer asynchronen Antwort mit einem Promise](#eine_asynchrone_antwort_mit_einem_promise_senden).
 
 > [!NOTE]
 > Sie können auch einen [verbindungsbasierten Ansatz zum Nachrichtenaustausch](/de/docs/Mozilla/Add-ons/WebExtensions/Content_scripts#connection-based_messaging) verwenden.
@@ -52,7 +52,7 @@ Ereignisse haben drei Funktionen:
 - `addListener(listener)`
   - : Fügt diesem Ereignis einen Listener hinzu.
 - `removeListener(listener)`
-  - : Beendet das Lauschen auf dieses Ereignis. Das Argument `listener` bezeichnet den zu entfernenden Listener.
+  - : Beendet das Abhören dieses Ereignisses. Das Argument `listener` bezeichnet den zu entfernenden Listener.
 - `hasListener(listener)`
   - : Prüft, ob mindestens ein Listener für dieses Ereignis registriert ist. Gibt `true` zurück, wenn der angegebene Listener registriert ist, andernfalls `false`.
 
@@ -61,29 +61,29 @@ Ereignisse haben drei Funktionen:
 ### Parameter
 
 - `listener`
-  - : Die Funktion, die beim Auftreten dieses Ereignisses aufgerufen wird. Ihr werden folgende Argumente übergeben:
+  - : Die Funktion, die aufgerufen wird, wenn dieses Ereignis eintritt. Der Funktion werden folgende Argumente übergeben:
     - `message`
-      - : `object`. Die Nachricht. Dies ist ein serialisierbares Objekt (siehe [Algorithmus zum Klonen von Daten](/de/docs/Mozilla/Add-ons/WebExtensions/Chrome_incompatibilities#data_cloning_algorithm)).
+      - : `object`. Die Nachricht. Dies ist ein serialisierbares Objekt (siehe [Algorithmus zum Klonen von Daten](/de/docs/Mozilla/Add-ons/WebExtensions/Chrome_incompatibilities#data_cloning_algorithm) und den Manifest-Schlüssel [`message_serialization`](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/message_serialization)).
     - `sender`
       - : Ein {{WebExtAPIRef('runtime.MessageSender')}}-Objekt, das den Absender der Nachricht repräsentiert.
     - `sendResponse`
-      - : Eine Funktion, die höchstens einmal aufgerufen werden kann, um eine Antwort auf `message` zu senden. Die Funktion nimmt ein Argument entgegen: ein beliebiges serialisierbares Objekt (siehe [Algorithmus zum Klonen von Daten](/de/docs/Mozilla/Add-ons/WebExtensions/Chrome_incompatibilities#data_cloning_algorithm)). Dieses Argument wird an den Absender der Nachricht zurückgegeben.
+      - : Eine Funktion, die höchstens einmal aufgerufen werden kann, um eine Antwort auf die `message` zu senden. Die Funktion akzeptiert ein Argument: ein beliebiges serialisierbares Objekt (siehe [Algorithmus zum Klonen von Daten](/de/docs/Mozilla/Add-ons/WebExtensions/Chrome_incompatibilities#data_cloning_algorithm) und den Manifest-Schlüssel [`message_serialization`](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/message_serialization)). Dieses Argument wird an den Absender der Nachricht zurückgegeben.
 
-        Wenn Sie im selben Dokument mehrere `onMessage()`-Listener haben, kann nur einer davon eine Antwort senden.
+        Wenn im selben Dokument mehrere `onMessage()`-Listener vorhanden sind, kann nur einer davon eine Antwort senden.
 
         Um synchron zu antworten, rufen Sie `sendResponse()` auf, bevor die Listener-Funktion zurückkehrt.
 
-        Um asynchron zu antworten, verwenden Sie eine dieser Möglichkeiten:
-        - Geben Sie in der Listener-Funktion ein {{jsxref("Promise")}} zurück und erfüllen Sie das Promise, sobald die Antwort bereitsteht. Dies ist der bevorzugte Ansatz.
-        - Behalten Sie eine Referenz auf das Argument `sendResponse()` und geben Sie in der Listener-Funktion `true` zurück. Rufen Sie `sendResponse()` anschließend auf, nachdem die Listener-Funktion zurückgekehrt ist.
+        Um asynchron zu antworten, verwenden Sie eine der folgenden Möglichkeiten:
+        - Geben Sie ein {{jsxref("Promise")}} aus der Listener-Funktion zurück und lösen Sie es auf, sobald die Antwort bereitsteht. Dies ist der bevorzugte Ansatz.
+        - Bewahren Sie eine Referenz auf das Argument `sendResponse()` auf und geben Sie aus der Listener-Funktion `true` zurück. Rufen Sie anschließend `sendResponse()` auf, nachdem die Listener-Funktion zurückgekehrt ist.
 
           > [!NOTE]
-          > Chrome unterstützt Promise als Rückgabewert ab Chrome 148 beziehungsweise ab Chrome 152 für Erweiterungen mit einer DevTools-Seite. Geben Sie bei früheren Chrome-Versionen [true zurück und verwenden Sie sendResponse](#eine_asynchrone_antwort_mit_sendresponse_senden).
+          > Chrome unterstützt Promise als Rückgabewert ab Chrome 148 beziehungsweise ab Chrome 152 für Erweiterungen, die eine DevTools-Seite enthalten. Bei älteren Chrome-Versionen [geben Sie `true` zurück und verwenden Sie `sendResponse`](#eine_asynchrone_antwort_mit_sendresponse_senden).
 
     Die Funktion `listener` kann entweder einen booleschen Wert oder ein {{jsxref("Promise")}} zurückgeben.
 
     > [!NOTE]
-    > Wenn Sie `addListener()` eine async-Funktion übergeben, gibt der Listener für jede empfangene Nachricht ein Promise zurück. Dadurch können andere Listener nicht antworten:
+    > Wenn Sie `addListener()` eine asynchrone Funktion übergeben, gibt der Listener für jede empfangene Nachricht ein Promise zurück. Dadurch können andere Listener nicht antworten:
     >
     > ```js example-bad
     > // don't do this
@@ -94,7 +94,7 @@ Ereignisse haben drei Funktionen:
     > });
     > ```
     >
-    > Angenommen, der Listener soll nur auf Nachrichten eines bestimmten Typs antworten. In diesem Fall müssen Sie ihn als nicht-asynchrone Funktion definieren und nur für die Nachrichten, auf die er antworten soll, ein Promise zurückgeben. Andernfalls geben Sie false oder undefined zurück:
+    > Angenommen, der Listener soll nur auf Nachrichten eines bestimmten Typs antworten. In diesem Fall müssen Sie ihn als nicht asynchrone Funktion definieren und nur für die Nachrichten ein Promise zurückgeben, auf die er antworten soll. Andernfalls geben Sie `false` oder `undefined` zurück:
     >
     > ```js example-good
     > browser.runtime.onMessage.addListener((data, sender) => {
@@ -109,7 +109,7 @@ Ereignisse haben drei Funktionen:
 
 ### Einfaches Beispiel
 
-Dieses Content-Script reagiert auf Klickereignisse auf der Webseite. Wenn auf einen Link geklickt wird, sendet es eine Nachricht mit der Ziel-URL an die Background-Seite:
+Dieses Content-Script reagiert auf Klickereignisse auf der Webseite. Wenn auf einen Link geklickt wird, sendet es dem Hintergrundskript eine Nachricht mit der Ziel-URL:
 
 ```js
 // content-script.js
@@ -124,7 +124,7 @@ function notifyExtension(e) {
 }
 ```
 
-Das Background-Script reagiert auf diese Nachrichten und zeigt mithilfe der [`notifications`](/de/docs/Mozilla/Add-ons/WebExtensions/API/notifications)-API eine Benachrichtigung an:
+Das Hintergrundskript reagiert auf diese Nachrichten und zeigt mithilfe der [`notifications`](/de/docs/Mozilla/Add-ons/WebExtensions/API/notifications)-API eine Benachrichtigung an:
 
 ```js
 // background-script.js
@@ -143,7 +143,7 @@ function notify(message) {
 
 ### Eine synchrone Antwort senden
 
-Dieses Content-Script sendet eine Nachricht an das Background-Script, wenn der Benutzer auf die Seite klickt. Außerdem protokolliert es jede Antwort des Background-Scripts:
+Dieses Content-Script sendet eine Nachricht an das Hintergrundskript, wenn auf die Seite geklickt wird. Außerdem protokolliert es jede Antwort, die das Hintergrundskript sendet:
 
 ```js
 // content-script.js
@@ -166,7 +166,7 @@ function sendMessage(e) {
 window.addEventListener("click", sendMessage);
 ```
 
-Hier ist eine Version des zugehörigen Background-Scripts, die innerhalb des Listeners synchron antwortet:
+Hier ist eine Version des zugehörigen Hintergrundskripts, die innerhalb des Listeners synchron antwortet:
 
 ```js
 // background-script.js
@@ -179,7 +179,7 @@ function handleMessage(request, sender, sendResponse) {
 browser.runtime.onMessage.addListener(handleMessage);
 ```
 
-Hier ist eine weitere Version, die {{jsxref("Promise.resolve()")}} verwendet:
+Und hier ist eine weitere Version, die {{jsxref("Promise.resolve()")}} verwendet:
 
 ```js
 // background-script.js
@@ -194,7 +194,7 @@ browser.runtime.onMessage.addListener(handleMessage);
 
 ### Eine asynchrone Antwort mit sendResponse senden
 
-Hier ist eine alternative Version des Background-Scripts aus dem vorherigen Beispiel. Sie sendet eine asynchrone Antwort, nachdem der Listener zurückgekehrt ist. Beachten Sie `return true;` im Listener: Damit teilen Sie dem Browser mit, dass Sie das Argument `sendResponse` nach der Rückkehr des Listeners verwenden möchten.
+Hier ist eine alternative Version des Hintergrundskripts aus dem vorherigen Beispiel. Sie sendet eine asynchrone Antwort, nachdem der Listener zurückgekehrt ist. Beachten Sie `return true;` im Listener: Damit teilen Sie dem Browser mit, dass Sie das Argument `sendResponse` nach der Rückkehr des Listeners verwenden möchten.
 
 ```js
 // background-script.js
@@ -211,14 +211,14 @@ browser.runtime.onMessage.addListener(handleMessage);
 ```
 
 > [!WARNING]
-> Stellen Sie der Funktion kein `async` voran. Dadurch ändert sich die Bedeutung hin zum [Senden einer asynchronen Antwort mit einem Promise](#eine_asynchrone_antwort_mit_einem_promise_senden), was praktisch `sendResponse(true)` entspricht.
+> Stellen Sie der Funktion kein `async` voran. Dadurch ändert sich die Bedeutung zu [Senden einer asynchronen Antwort mit einem Promise](#eine_asynchrone_antwort_mit_einem_promise_senden), was praktisch dasselbe wie `sendResponse(true)` ist.
 
 ### Eine asynchrone Antwort mit einem Promise senden
 
 > [!NOTE]
-> Chrome unterstützt Promise als Rückgabewert ab Chrome 148 beziehungsweise ab Chrome 152 für Erweiterungen mit einer DevTools-Seite. Geben Sie bei früheren Chrome-Versionen [true zurück und verwenden Sie `sendResponse`](#eine_asynchrone_antwort_mit_sendresponse_senden).
+> Chrome unterstützt Promise als Rückgabewert ab Chrome 148 beziehungsweise ab Chrome 152 für Erweiterungen, die eine DevTools-Seite enthalten. Bei älteren Chrome-Versionen [geben Sie `true` zurück und verwenden Sie `sendResponse`](#eine_asynchrone_antwort_mit_sendresponse_senden).
 
-Dieses Content-Script ermittelt den ersten `<a>`-Link auf der Seite und fragt per Nachricht, ob dessen Zieladresse als Lesezeichen gespeichert ist. Es erwartet eine boolesche Antwort (`true`, wenn die Zieladresse als Lesezeichen gespeichert ist, andernfalls `false`):
+Dieses Content-Script ermittelt den ersten `<a>`-Link auf der Seite und sendet eine Nachricht mit der Frage, ob die Zieladresse des Links als Lesezeichen gespeichert ist. Es erwartet eine boolesche Antwort (`true`, wenn die Adresse als Lesezeichen gespeichert ist, andernfalls `false`):
 
 ```js
 // content-script.js
@@ -238,7 +238,7 @@ browser.runtime
   .then(handleResponse);
 ```
 
-Hier ist das Background-Script. Es verwendet {{WebExtAPIRef("bookmarks.search()")}}, um zu prüfen, ob der Link als Lesezeichen gespeichert ist. Diese Methode gibt ein {{jsxref("Promise")}} zurück:
+Hier ist das Hintergrundskript. Es verwendet {{WebExtAPIRef("bookmarks.search()")}}, um zu prüfen, ob der Link als Lesezeichen gespeichert ist. Diese Methode gibt ein {{jsxref("Promise")}} zurück:
 
 ```js
 // background-script.js
@@ -254,7 +254,7 @@ function isBookmarked(message, sender, response) {
 browser.runtime.onMessage.addListener(isBookmarked);
 ```
 
-Wenn der asynchrone Handler kein Promise zurückgibt, können Sie selbst eines erstellen. Dieses etwas konstruierte Beispiel sendet mithilfe von [`setTimeout()`](/de/docs/Web/API/Window/setTimeout) nach einer Verzögerung von einer Sekunde eine Antwort:
+Wenn der asynchrone Handler kein Promise zurückgibt, können Sie ausdrücklich eines erstellen. Dieses eher konstruierte Beispiel sendet mithilfe von [`setTimeout()`](/de/docs/Web/API/Window/setTimeout) nach einer Verzögerung von einer Sekunde eine Antwort:
 
 ```js
 // background-script.js

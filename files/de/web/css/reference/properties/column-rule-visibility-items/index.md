@@ -3,12 +3,12 @@ title: "`column-rule-visibility-items` CSS property"
 short-title: column-rule-visibility-items
 slug: Web/CSS/Reference/Properties/column-rule-visibility-items
 l10n:
-  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
 
-Die [CSS](/de/docs/Web/CSS)-Eigenschaft **`column-rule-visibility-items`** legt fest, ob ein Segment einer Spaltentrennlinie in Lücken neben leeren Bereichen gezeichnet wird.
+Die [CSS](/de/docs/Web/CSS)-Eigenschaft **`column-rule-visibility-items`** legt fest, ob ein Segment einer Spaltenlinie in Lücken neben leeren Bereichen gezeichnet wird.
 
 {{InteractiveExample("CSS Demo: column-rule-visibility-items")}}
 
@@ -76,20 +76,20 @@ column-rule-visibility-items: unset;
 Für diese Eigenschaft wird einer der folgenden Schlüsselwortwerte angegeben:
 
 - `all`
-  - : Die Spaltentrennlinie wird in allen Lückensegmenten gezeichnet, unabhängig davon, ob sich in den angrenzenden Bereichen ein Element befindet.
+  - : Die Spaltenlinie wird in allen Lückensegmenten gezeichnet, unabhängig davon, ob die angrenzenden Bereiche ein Element enthalten.
 
 - `around`
-  - : Die Spaltentrennlinie wird in einem Lückensegment gezeichnet, wenn mindestens einer der beiden angrenzenden Bereiche ein Element enthält.
+  - : Die Spaltenlinie wird in einem Lückensegment gezeichnet, wenn mindestens einer der beiden angrenzenden Bereiche ein Element enthält.
 
 - `between`
-  - : Die Spaltentrennlinie wird in einem Lückensegment gezeichnet, wenn beide angrenzenden Bereiche Elemente enthalten.
+  - : Die Spaltenlinie wird in einem Lückensegment gezeichnet, wenn beide angrenzenden Bereiche Elemente enthalten.
 
 - `normal`
   - : Verhält sich bei Grid-Containern wie `all` und bei mehrspaltigen Layouts wie `between`. Dies ist der Standardwert.
 
 ## Beschreibung
 
-Die Eigenschaft `column-rule-visibility-items` legt fest, ob ein Segment einer Spaltentrennlinie in Spaltenlücken neben leeren Bereichen in [mehrzeiligen mehrspaltigen Layouts](/de/docs/Web/CSS/Guides/Multicol_layout) und [Grid-Containern](/de/docs/Web/CSS/Guides/Grid_layout) mit mehr als einer Spalte gezeichnet wird.
+Die Eigenschaft `column-rule-visibility-items` legt fest, ob ein Segment einer Spaltenlinie in Spaltenlücken neben leeren Bereichen von [mehrzeiligen mehrspaltigen Containern](/de/docs/Web/CSS/Guides/Multicol_layout) und [Grid-Containern](/de/docs/Web/CSS/Guides/Grid_layout) mit mehr als einer Spalte gezeichnet wird.
 
 Die Eigenschaften `column-rule-visibility-items` und {{cssxref("row-rule-visibility-items")}} können beide über die Kurzschreibweise {{cssxref("rule-visibility-items")}} festgelegt werden.
 
@@ -105,7 +105,7 @@ Die Eigenschaften `column-rule-visibility-items` und {{cssxref("row-rule-visibil
 
 ### Einfaches Beispiel
 
-In diesem Beispiel legen wir fest, dass zwischen zwei Grid-Bereichen eine Spaltentrennlinie gezeichnet wird, wenn mindestens einer der angrenzenden Grid-Bereiche ein Grid-Element enthält.
+In diesem Beispiel legen wir fest, dass eine Spaltenlinie zwischen zwei Grid-Bereichen gezeichnet wird, wenn mindestens einer der angrenzenden Grid-Bereiche ein Grid-Element enthält.
 
 #### HTML
 
@@ -124,9 +124,9 @@ Wir fügen eine Liste dynamischer Sportduos ein:
 
 #### CSS
 
-Wir definieren die geordnete Liste ({{htmlelement("ol")}}) als Grid-Container und erzeugen vier Spalten und vier Zeilen, indem wir sowohl die Eigenschaft {{cssxref("grid-template-columns")}} als auch {{cssxref("grid-template-rows")}} auf `repeat(4, 1fr)` setzen. Mit den Eigenschaften {{cssxref("grid-column")}} und {{cssxref("grid-row")}} verschieben wir das letzte Element in den Grid-Bereich rechts unten. Ein {{cssxref("gap")}} von `20px` schafft zwischen den Spalten ausreichend Platz für die gestrichelte Trennlinie mit einer Breite von `5px`.
+Wir definieren die geordnete Liste ({{htmlelement("ol")}}) als Grid-Container mit vier Spalten und vier Zeilen, indem wir sowohl {{cssxref("grid-template-columns")}} als auch {{cssxref("grid-template-rows")}} auf `repeat(4, 1fr)` setzen. Mit den Eigenschaften {{cssxref("grid-column")}} und {{cssxref("grid-row")}} verschieben wir das letzte Element in den Grid-Bereich unten rechts. Ein {{cssxref("gap")}} von `20px` schafft zwischen den Spalten ausreichend Platz für die `5px` breite gestrichelte Linie.
 
-Schließlich setzen wir `column-rule-visibility-items` auf `between`, sodass eine Spaltentrennlinie nur dann in einer Spaltenlücke gezeichnet wird, wenn beide angrenzenden Grid-Bereiche ein Grid-Element enthalten.
+Schließlich setzen wir `column-rule-visibility-items` auf `between`, sodass eine Spaltenlinie nur dann in einer Spaltenlücke gezeichnet wird, wenn beide angrenzenden Grid-Bereiche ein Grid-Element enthalten.
 
 ```css
 ol {
@@ -179,4 +179,5 @@ li {
 - {{cssxref("row-rule-visibility-items")}}
 - Kurzschreibweise {{cssxref("column-rule")}}
 - Kurzschreibweise {{cssxref("rule")}}
+- Leitfaden zum [Festlegen von Einzügen für Linien](/de/docs/Web/CSS/Guides/Gaps/Rule_insets)
 - Modul [CSS-Lücken](/de/docs/Web/CSS/Guides/Gaps)

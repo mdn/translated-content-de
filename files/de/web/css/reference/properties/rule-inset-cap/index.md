@@ -3,12 +3,12 @@ title: "`rule-inset-cap` CSS property"
 short-title: rule-inset-cap
 slug: Web/CSS/Reference/Properties/rule-inset-cap
 l10n:
-  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
 
-Die [CSS](/de/docs/Web/CSS)-[Kurzschreibweise](/de/docs/Web/CSS/Guides/Cascade/Shorthand_properties) **`rule-inset-cap`** kann verwendet werden, um die [Cap-Endpunkte](/de/docs/Web/CSS/Reference/Properties/column-rule-inset-cap#understanding_cap_endpoints) von Liniensegmenten zwischen Spalten und Zeilen um denselben Wert zu versetzen.
+Die [CSS](/de/docs/Web/CSS)-[Kurzschreibweise](/de/docs/Web/CSS/Guides/Cascade/Shorthand_properties) **`rule-inset-cap`** kann verwendet werden, um die [Cap-Endpunkte](/de/docs/Web/CSS/Reference/Properties/column-rule-inset-cap#understanding_cap_endpoints) von Spalten- und Zeilen-Trennliniensegmenten um denselben Wert zu verschieben.
 
 {{InteractiveExample("CSS Demo: rule-inset-cap")}}
 
@@ -127,22 +127,22 @@ rule-inset-cap: unset;
 
 ### Werte
 
-Diese Eigenschaft wird mit einem oder zwei Werten aus der folgenden Liste angegeben:
+Für diese Eigenschaft werden ein oder zwei Werte aus der folgenden Liste angegeben:
 
 - `overlap-join`
   - : Entspricht `0`.
 - {{cssxref("length-percentage")}}
-  - : Gibt die Größe des Einzugs an. Prozentwerte entsprechen bei Cap-Endpunkten am Rand des Containers `0`. Bei inneren Abständen beziehen sich Prozentwerte für Cap-Endpunkte von Spaltensegmenten auf die Höhe des angrenzenden `row-gap` und für Cap-Endpunkte von Zeilensegmenten auf die Breite des angrenzenden `column-gap`.
+  - : Gibt die Größe des Einzugs an. Prozentwerte entsprechen bei Caps am Rand des Containers `0`. Bei inneren Zwischenräumen beziehen sich Prozentwerte für Caps von Spaltensegmenten auf die Höhe des angrenzenden `row-gap` und für Caps von Zeilensegmenten auf die Breite des angrenzenden `column-gap`.
 
 ## Beschreibung
 
-Mit der Kurzschreibweise `rule-inset-cap` lassen sich die Eigenschaften {{cssxref("row-rule-inset-cap")}} und {{cssxref("column-rule-inset-cap")}} in einer einzigen Deklaration auf denselben Wert setzen. Dadurch werden die Endpunkte von Cap-Segmenten für Zeilen und Spalten um die angegebenen Werte nach innen versetzt.
+Mit der Kurzschreibweise `rule-inset-cap` können die Eigenschaften {{cssxref("row-rule-inset-cap")}} und {{cssxref("column-rule-inset-cap")}} in einer einzigen Deklaration auf denselben Wert gesetzt werden. Dadurch werden die Endpunkte von Zeilen- und Spalten-Cap-Segmenten um die angegebenen Werte eingerückt.
 
-Wenn Sie einen Wert angeben, werden sowohl die Anfangs- als auch die Endpunkte der Cap-Segmente auf diesen Wert gesetzt. Wenn Sie zwei Werte angeben, werden die Anfangspunkte der Cap-Segmente für Zeilen und Spalten auf den ersten Wert und ihre Endpunkte auf den zweiten Wert gesetzt.
+Wenn Sie einen Wert angeben, werden sowohl die Start- als auch die Endpunkte der Cap-Segmente auf diesen Wert gesetzt. Wenn Sie zwei Werte angeben, werden die Startpunkte der Zeilen- und Spalten-Cap-Segmente auf den ersten Wert und ihre Endpunkte auf den zweiten Wert gesetzt.
 
-Der Standardwert ist `0`, was bei Cap-Endpunkten `overlap-join` entspricht. Positive Werte verkürzen das Segment, negative Werte verlängern es.
+Der Standardwert ist `0`, was bei Cap-Endpunkten `overlap-join` entspricht. Positive Werte verkürzen das Segment, während negative Werte es verlängern.
 
-Die Eigenschaft `rule-inset-cap` kann zusammen mit der Eigenschaft {{cssxref("rule-inset-junction")}} über die Kurzschreibweise {{cssxref("rule-inset")}} gesetzt werden.
+Die Eigenschaft `rule-inset-cap` kann zusammen mit der Eigenschaft {{cssxref("rule-inset-junction")}} über die Kurzschreibweise {{cssxref("rule-inset")}} festgelegt werden.
 
 ## Formale Definition
 
@@ -156,7 +156,7 @@ Die Eigenschaft `rule-inset-cap` kann zusammen mit der Eigenschaft {{cssxref("ru
 
 ### Grundlegende Verwendung
 
-Dieses Beispiel zeigt, wie Sie mit `rule-inset-cap` die Endpunkte von Cap-Segmenten in Flex-Containern nach innen versetzen.
+Dieses Beispiel zeigt, wie Sie mit `rule-inset-cap` die Endpunkte von Cap-Segmenten in Flex-Containern einrücken.
 
 #### HTML
 
@@ -204,7 +204,7 @@ Das Markup enthält zwei {{htmlelement("div")}}-Elemente mit jeweils sieben Kind
 
 #### CSS
 
-Mit der Eigenschaft {{cssxref("display")}} machen wir die `.flexbox`-Elemente zu Flex-Containern. Mithilfe von {{cssxref("flex-wrap")}} und {{cssxref("flex-line-count")}} verteilen wir die Elemente auf drei Flex-Zeilen. Wir definieren mit {{cssxref("rule")}} hellblaue Linien für die Abstände zwischen Zeilen und Spalten. Anschließend überschreiben wir {{cssxref("column-rule-color")}}, um die vertikalen Abstände mit einem dunkleren `blue` zu gestalten. Schließlich setzen wir `rule-inset-cap` auf `16px`.
+Mit der Eigenschaft {{cssxref("display")}} machen wir die `.flexbox`-Elemente zu Flex-Containern. Mithilfe von {{cssxref("flex-wrap")}} und {{cssxref("flex-line-count")}} verteilen wir die Elemente auf drei Flex-Zeilen. Wir definieren eine hellblaue {{cssxref("rule")}} für die Zeilen- und Spaltenzwischenräume und überschreiben anschließend {{cssxref("column-rule-color")}}, sodass die Trennlinien in den vertikalen Zwischenräumen ein dunkleres `blue` erhalten. Schließlich setzen wir `rule-inset-cap` auf `16px`.
 
 ```css
 .flexbox {
@@ -219,7 +219,7 @@ Mit der Eigenschaft {{cssxref("display")}} machen wir die `.flexbox`-Elemente zu
 }
 ```
 
-Außerdem setzen wir {{cssxref("flex-direction")}} für den `.column`-Container, sodass seine Elemente in Spalten statt in Zeilen angeordnet werden. Der Kürze halber sind die übrigen CSS-Stile und der Code für die Interaktivität des Formulars ausgeblendet.
+Außerdem setzen wir {{cssxref("flex-direction")}} für den `.column`-Container, damit seine Elemente in Spalten statt in Zeilen angeordnet werden. Der Kürze halber sind die übrigen CSS-Stile und der Code für die Interaktivität des Formulars ausgeblendet.
 
 ```css
 .column {
@@ -335,7 +335,7 @@ Die Benutzeroberfläche zur Auswahl verschiedener Werte und das JavaScript für 
 
 #### CSS
 
-Wir erstellen einen Grid-Container, indem wir {{cssxref("display")}} auf grid setzen, mit {{cssxref("grid-template-columns")}} vier Spalten erstellen und einen {{cssxref("gap")}} von `30px` hinzufügen. Mit den Eigenschaften {{cssxref("row-rule")}} und {{cssxref("column-rule")}} definieren wir die Linien. Anschließend versetzen wir mit `rule-inset-cap` die Anfangspunkte der Cap-Segmente um `40px` nach innen und die Endpunkte um `-40px` nach außen.
+Wir erstellen einen Grid-Container, indem wir {{cssxref("display")}} auf `grid` setzen, mit {{cssxref("grid-template-columns")}} vier Spalten erzeugen und einen {{cssxref("gap")}} von `30px` hinzufügen. Mit den Eigenschaften {{cssxref("row-rule")}} und {{cssxref("column-rule")}} definieren wir die Trennlinien. Anschließend rücken wir mit der Eigenschaft `rule-inset-cap` die Startpunkte der Cap-Segmente um `40px` ein und verschieben ihre Endpunkte mit `-40px` nach außen.
 
 Außerdem legen wir fest, dass sich das sechste Grid-Element über zwei Spalten erstreckt.
 
@@ -431,11 +431,11 @@ colSize.addEventListener("input", () => {
 
 {{EmbedLiveSample("setting_two_values", "", "500")}}
 
-Ändern Sie die Einzugswerte für die Anfangs- und Endpunkte der Cap-Segmente.
+Ändern Sie die Einzugswerte für die Start- und Endpunkte der Cap-Segmente.
 
 ### Innere Cap-Segmente
 
-Dieses Beispiel zeigt, wie Sie mit `rule-inset-cap` die Endpunkte von Cap-Segmenten in einem Grid-Container nach innen versetzen und wie die Eigenschaft {{cssxref("rule-visibility-items")}} innere Endpunkte zu Cap-Endpunkten machen kann.
+Dieses Beispiel zeigt, wie Sie mit `rule-inset-cap` die Endpunkte von Cap-Segmenten in einem Grid-Container einrücken und wie die Eigenschaft {{cssxref("rule-visibility-items")}} innere Endpunkte zu Cap-Segment-Endpunkten machen kann.
 
 #### HTML
 
@@ -487,7 +487,7 @@ Außerdem fügen wir ein {{htmlelement("select")}}-Element mit einem {{htmleleme
 
 #### CSS
 
-Wir erstellen einen Grid-Container, indem wir {{cssxref("display")}} auf grid setzen, mit {{cssxref("grid-template-columns")}} sechs Spalten erstellen und einen {{cssxref("gap")}} von `20px` hinzufügen. Mit der Eigenschaft {{cssxref("rule")}} definieren wir die Linien und überschreiben ihre Farbe für Zeilen mit {{cssxref("row-rule-color")}}. Wir setzen {{cssxref("rule-break")}} so, dass die Linien an jeder Kreuzung unterbrochen werden und dadurch jedes Liniensegment eigenständig ist. {{cssxref("rule-visibility-items")}} setzen wir ausdrücklich auf den Standardwert `normal`. Anschließend versetzen wir mit `rule-inset-cap` alle Cap-Endpunkte um `16px` nach innen.
+Wir erstellen einen Grid-Container, indem wir {{cssxref("display")}} auf `grid` setzen, mit {{cssxref("grid-template-columns")}} sechs Spalten erzeugen und einen {{cssxref("gap")}} von `20px` hinzufügen. Mit der Eigenschaft {{cssxref("rule")}} definieren wir die Trennlinien und überschreiben die Farbe der Zeilen-Trennlinien mit der Eigenschaft {{cssxref("row-rule-color")}}. Wir setzen die Eigenschaft {{cssxref("rule-break")}} so, dass die Trennlinien an jeder Kreuzung unterbrochen werden und jedes Trennliniensegment eigenständig ist. {{cssxref("rule-visibility-items")}} setzen wir ausdrücklich auf den Standardwert `normal`. Anschließend rücken wir mit der Eigenschaft `rule-inset-cap` alle Endpunkte der Cap-Segmente um `16px` ein.
 
 Außerdem legen wir mit der Eigenschaft {{cssxref("grid-column-end")}} fest, dass sich das siebte Listenelement über zwei Spalten erstreckt.
 
@@ -583,7 +583,7 @@ visibility.addEventListener("change", () => {
 
 {{EmbedLiveSample("Inner cap segments", "", "400")}}
 
-Wählen Sie `between` im Dropdown-Menü aus, damit Liniensegmente nur dann gezeichnet werden, wenn beide angrenzenden Grid-Bereiche ein Grid-Element enthalten. Dadurch entstehen innere Cap-Segmente. Ändern Sie nun den Einzugswert, um zu erkennen, welche Segmentendpunkte Cap-Endpunkte sind.
+Wählen Sie im Dropdown-Menü `between` aus, damit Trennliniensegmente nur dann gezeichnet werden, wenn beide angrenzenden Grid-Bereiche ein Grid-Element enthalten. Dadurch entstehen innere Cap-Segmente. Ändern Sie nun den Einzug, um zu erkennen, welche Segmentendpunkte Cap-Segment-Endpunkte sind.
 
 ## Spezifikationen
 
@@ -605,4 +605,5 @@ Wählen Sie `between` im Dropdown-Menü aus, damit Liniensegmente nur dann gezei
 - {{cssxref("rule-overlap")}}
 - {{cssxref("rule-visibility-items")}}
 - {{cssxref("rule")}}-Kurzschreibweise
-- Modul [CSS-Abstände](/de/docs/Web/CSS/Guides/Gaps)
+- Leitfaden zum [Definieren von Trennlinieneinzügen](/de/docs/Web/CSS/Guides/Gaps/Rule_insets)
+- Modul [CSS-Zwischenräume](/de/docs/Web/CSS/Guides/Gaps)

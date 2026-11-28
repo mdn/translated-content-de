@@ -3,12 +3,12 @@ title: "`row-rule-inset-junction-end` CSS property"
 short-title: row-rule-inset-junction-end
 slug: Web/CSS/Reference/Properties/row-rule-inset-junction-end
 l10n:
-  sourceCommit: a8ef801e2065b729d1a227f2dbd44e46d2dd5c1b
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
 
-Mit der [CSS](/de/docs/Web/CSS)-Eigenschaft **`row-rule-inset-junction-end`** lässt sich die Endkante von Zeilenliniensegmenten versetzen, deren Endpunkte [Kreuzungsendpunkte](#kreuzungsendpunkte-verstehen) sind. Das sind Endpunkte an Lückenkreuzungen, an denen sich Liniensegmente schneiden.
+Mit der [CSS](/de/docs/Web/CSS)-Eigenschaft **`row-rule-inset-junction-end`** lässt sich die Endkante von Zeilenliniensegmenten versetzen, die an [Kreuzungen enden](#kreuzungsendpunkte_verstehen), also an Stellen, an denen sich Liniensegmente innerhalb von Abständen kreuzen.
 
 {{InteractiveExample("CSS Demo: row-rule-inset-junction-end")}}
 
@@ -119,42 +119,42 @@ row-rule-inset-junction-end: unset;
 
 ### Werte
 
-Für diese Eigenschaft wird ein einzelner Wert aus der folgenden Liste angegeben:
+Diese Eigenschaft wird mit einem einzelnen Wert aus der folgenden Liste angegeben:
 
 - `overlap-join`
-  - : Gibt an, dass das Kreuzungssegment über die Spaltenlinie hinausragen soll. Der Wert entspricht der Hälfte des Werts von {{cssxref("column-gap")}} plus der Hälfte des verwendeten Werts von {{cssxref("column-rule-width")}}.
+  - : Gibt an, dass sich das Segment an der Kreuzung über die Spaltenlinie erstrecken soll. Der Wert entspricht der Hälfte von {{cssxref("column-gap")}} zuzüglich der Hälfte des verwendeten Werts von {{cssxref("column-rule-width")}}.
 - {{cssxref("length-percentage")}}
-  - : Gibt die Größe des Einzugs an. Prozentwerte beziehen sich auf den Kreuzungsendpunkt, dessen Bezugsgröße der Wert von `column-gap` ist.
+  - : Gibt die Größe des Einzugs an. Prozentwerte beziehen sich auf den Kreuzungsendpunkt, also auf den Wert von `column-gap`.
 
 ## Beschreibung
 
-Mit der Eigenschaft `row-rule-inset-junction-end` lassen sich [Endpunkte von Kreuzungssegmenten](#kreuzungsendpunkte-verstehen) am Ende von Zeilenliniensegmenten nach innen oder außen versetzen. Der Standardwert ist `0`. Positive Werte verkürzen das Segment, während negative Werte und das [Schlüsselwort `overlap-join`](#der-wert-overlap-join) es verlängern.
+Mit der Eigenschaft `row-rule-inset-junction-end` lassen sich [Kreuzungsendpunkte](#kreuzungsendpunkte_verstehen) am Ende von Zeilenliniensegmenten nach innen oder außen versetzen. Der Standardwert ist `0`. Positive Werte verkürzen das Segment, während negative Werte und das [Schlüsselwort `overlap-join`](#the_overlap-join_value) es verlängern.
 
-Zeilenlinien werden innerhalb einer Zeilenlücke als ein oder mehrere Segmente dargestellt. Solche Segmente liegen zwischen:
+Zeilenlinien werden innerhalb eines Zeilenabstands als ein oder mehrere Segmente gezeichnet. Solche Segmente treten zwischen folgenden Bereichen auf:
 
 - Benachbarten Zeilen in CSS-Grid-Layouts.
 - Benachbarten Flex-Elementen oder Flex-Zeilen in Flex-Layouts, abhängig von `flex-direction`.
-- Benachbarten Zeilen in mehrspaltigen Layouts, die entstehen können, wenn {{cssxref("column-height")}} auf einen Wert vom Typ {{cssxref("&lt;length>")}} gesetzt ist.
+- Benachbarten Zeilen in mehrspaltigen Layouts, die vorhanden sein können, wenn {{cssxref("column-height")}} auf einen Wert vom Typ {{cssxref("&lt;length>")}} gesetzt ist.
 
-Ob sich eine Zeilenlinie über mehrere Spalten erstreckt oder in mehrere Segmente unterteilt wird, legt die Eigenschaft {{cssxref("row-rule-break")}} fest. Unterbrechungen im Inneren zwischen Zeilenliniensegmenten haben die Größe von {{cssxref("column-gap")}}. Ein Kreuzungsendpunkt liegt am Ende jedes Zeilensegments vor, das an einer Lückenkreuzung endet, an der weitere Zeilen- oder Liniensegmente vorhanden sind.
+Ob sich eine Zeilenlinie über mehrere Spalten erstreckt oder in mehrere Segmente unterteilt wird, bestimmt die Eigenschaft {{cssxref("row-rule-break")}}. Unterbrechungen zwischen Zeilenliniensegmenten innerhalb des Layouts haben die Größe von {{cssxref("column-gap")}}. Ein Kreuzungsendpunkt befindet sich am Ende jedes Zeilenliniensegments, das an einer Kreuzung von Abständen endet, an der weitere Zeilen- oder Liniensegmente vorhanden sind.
 
 Die Eigenschaft `row-rule-inset-junction-end` ist Bestandteil mehrerer [Kurzschreibweisen](/de/docs/Web/CSS/Guides/Cascade/Shorthand_properties):
 
-- Um die linken und rechten Kreuzungsendpunkte von Zeilensegmenten nach innen zu versetzen, können `row-rule-inset-junction-end` und die Eigenschaft {{cssxref("row-rule-inset-junction-start")}} über die Kurzschreibweise {{cssxref("row-rule-inset-junction")}} festgelegt werden.
+- Um die linken und rechten Kreuzungsendpunkte von Zeilenliniensegmenten nach innen zu versetzen, können `row-rule-inset-junction-end` und {{cssxref("row-rule-inset-junction-start")}} über die Kurzschreibweise {{cssxref("row-rule-inset-junction")}} festgelegt werden.
 
-- Um alle Endpunkte am Ende von Zeilensegmenten nach innen zu versetzen, können `row-rule-inset-junction-end` und die Eigenschaft {{cssxref("row-rule-inset-cap-end")}} über die Kurzschreibweise {{cssxref("row-rule-inset-end")}} festgelegt werden.
+- Um alle Endpunkte am Ende von Zeilenliniensegmenten nach innen zu versetzen, können `row-rule-inset-junction-end` und {{cssxref("row-rule-inset-cap-end")}} über die Kurzschreibweise {{cssxref("row-rule-inset-end")}} festgelegt werden.
 
-- Um die Kreuzungsendpunkte von Segmenten oben, unten, links und rechts nach innen zu versetzen, können die Kurzschreibweisen `row-rule-inset-junction` und {{cssxref("column-rule-inset-junction")}} über die Kurzschreibweise {{cssxref("rule-inset-junction")}} festgelegt werden.
+- Um die oberen, unteren, linken und rechten Kreuzungsendpunkte von Segmenten nach innen zu versetzen, können die Kurzschreibweisen `row-rule-inset-junction` und {{cssxref("column-rule-inset-junction")}} über die Kurzschreibweise {{cssxref("rule-inset-junction")}} festgelegt werden.
 
-Alle Segmentendpunkte, einschließlich der entsprechenden Varianten dieser Eigenschaft mit `-start`, `-cap` und `column-`, können über die Kurzschreibweise {{cssxref("rule-inset")}} festgelegt werden.
+Alle Segmentendpunkte, einschließlich der `-start`-, `-cap`- und `column-`-Entsprechungen dieser Eigenschaft, können über die Kurzschreibweise {{cssxref("rule-inset")}} festgelegt werden.
 
 ### Kreuzungsendpunkte verstehen
 
-Ein _Kreuzungsendpunkt_ ist ein Segmentendpunkt an einer inneren Lücke, der an einer Lückenkreuzung endet, an der weitere Spalten- oder Zeilenliniensegmente vorhanden sind. Die Eigenschaft `row-rule-inset-junction-end` steuert den Versatz der Endkante von Zeilen-Kreuzungssegmenten nach innen oder außen. Dadurch lassen sich die Segmente verkürzen oder verlängern.
+Ein _Kreuzungsendpunkt_ ist ein Segmentendpunkt innerhalb eines Abstands, an dem sich Abstände kreuzen und weitere Spalten- oder Zeilenliniensegmente vorhanden sind. Die Eigenschaft `row-rule-inset-junction-end` steuert den Versatz der Endkante von Zeilenliniensegmenten an Kreuzungen. Dadurch lassen sich die Segmente verkürzen oder verlängern.
 
-Längenwerte für `row-rule-inset-junction-end` versetzen Kreuzungssegmente um den angegebenen Wert nach innen. Prozentwerte beziehen sich auf die Größe von {{cssxref("column-gap")}}. Negative Werte erzeugen einen Versatz nach außen und verlängern das Ende des Kreuzungssegments. Mit `-50%` wird das Ende des Kreuzungssegments bis zur Mitte der benachbarten Spaltenlücke verlängert, unabhängig davon, wie breit diese ist.
+Längenwerte für `row-rule-inset-junction-end` versetzen Kreuzungssegmente um den angegebenen Wert nach innen. Prozentwerte beziehen sich auf die Größe von {{cssxref("column-gap")}}. Negative Werte erzeugen einen Versatz nach außen und verlängern das Ende des Kreuzungssegments. Mit `-50%` wird das Ende des Kreuzungssegments bis zur Mitte des benachbarten Spaltenabstands verlängert, unabhängig davon, wie breit dieser ist.
 
-In der folgenden Demonstration enden die Zeilenliniensegmente in allen Spalten außer der letzten an Kreuzungsendpunkten. Bei `row-rule-inset-junction-end: 16px` wird die rechte Seite, also das Ende, dieser Segmente um `16px` nach innen versetzt. Ändern Sie den `<length>`-Wert des Einzugs, um besser zu erkennen, welche Zeilensegmente an Kreuzungsendpunkten enden.
+In der folgenden Demonstration enden die Zeilenliniensegmente in allen Spalten außer der letzten an Kreuzungsendpunkten. Bei `row-rule-inset-junction-end: 16px` wird die rechte, also die abschließende Kante dieser Segmente um `16px` nach innen versetzt. Ändern Sie den Einzugswert vom Typ `<length>`, um besser zu erkennen, welche Zeilenliniensegmente an Kreuzungsendpunkten enden.
 
 ```html hidden live-sample___junctions live-sample___percents
 <ul id="ul">
@@ -314,17 +314,17 @@ visibility.addEventListener("change", () => {
 
 {{EmbedLiveSample("junctions", "", "400")}}
 
-Die Eigenschaft {{cssxref("rule-break")}} ist auf `intersection` gesetzt. Dadurch werden alle Zeilen- und Spaltensegmente an jeder Lückenkreuzung unterbrochen. Standardmäßig grenzt das Ende jedes inneren Zeilensegments an eine Spaltenlücke. Der Standardwert der Eigenschaft `row-rule-inset-junction-end` ist `0`.
+Die Eigenschaft {{cssxref("rule-break")}} ist auf `intersection` gesetzt. Dadurch werden alle Zeilen- und Spaltenliniensegmente an jeder Kreuzung von Abständen unterbrochen. Standardmäßig grenzt das Ende jedes inneren Zeilenliniensegments an einen Spaltenabstand. Der Standardwert von `row-rule-inset-junction-end` ist `0`.
 
-Ändern Sie den Wert des Einzugs. Beachten Sie, dass sich bei einer Änderung des Eigenschaftswerts nur die rechten Enden der Zeilensegmente in der Mitte des Rasters verändern. Die Segmentendpunkte an den Containern verändern sich nicht: Sie sind _äußere Endpunkte_ und werden von der Eigenschaft `row-rule-inset-junction-end` nicht beeinflusst.
+Ändern Sie den Einzugswert. Beachten Sie, dass sich bei einer Änderung des Eigenschaftswerts nur die rechten Enden der Zeilenliniensegmente in der Mitte des Grids verändern. Die Segmentendpunkte an den Containern bleiben unverändert: Sie sind _Abschlussendpunkte_ und werden von `row-rule-inset-junction-end` nicht beeinflusst.
 
-Wählen Sie `between` als Wert für `rule-visibility-items`. Dieser Wert bewirkt, dass Linien in Lückensegmenten nur dargestellt werden, wenn in beiden angrenzenden Bereichen Elemente vorhanden sind. Das Zeilenliniensegment zwischen `17` und `23` endet nun an einer inneren Kreuzung, an der keine weiteren Liniensegmente vorhanden sind: Das Ende dieses Zeilensegments ist ein _äußerer Segmentendpunkt_ und wird von der Eigenschaft `row-rule-inset-junction-end` nicht beeinflusst. Mit der Eigenschaft `row-rule-inset-cap-end` lässt sich dieser Segmentendpunkt nach innen versetzen.
+Wählen Sie `between` als Wert für `rule-visibility-items`. Dadurch werden Linien in Abstandssegmenten nur gezeichnet, wenn beide angrenzenden Bereiche Elemente enthalten. Das Zeilenliniensegment zwischen `17` und `23` endet nun an einer inneren Kreuzung, an der keine weiteren Liniensegmente vorhanden sind. Das Ende dieses Zeilenliniensegments ist ein _Abschlussendpunkt_ und wird von `row-rule-inset-junction-end` nicht beeinflusst. Mit der Eigenschaft `row-rule-inset-cap-end` können Sie diesen Segmentendpunkt nach innen versetzen.
 
-Beim Wert `around` werden Linien in Lückensegmenten dargestellt, wenn sich in mindestens einem der beiden angrenzenden Bereiche ein Element befindet. In diesem Beispiel wurden keine Kreuzungsendpunkte zu äußeren Segmentendpunkten, aber einige äußere Segmente wurden nicht gezeichnet.
+Der Wert `around` zeichnet Linien in Abstandssegmenten, wenn mindestens einer der beiden angrenzenden Bereiche ein Element enthält. In diesem Beispiel werden keine Kreuzungsendpunkte zu Abschlussendpunkten, aber einige Abschlusssegmente werden nicht gezeichnet.
 
 ### Der Wert `overlap-join`
 
-Der Wert `overlap-join` verlängert das Ende innerer Segmente so, dass es mit der gegenüberliegenden Kante der kreuzenden Spaltenlinie abschließt. Der Wert entspricht der Hälfte der Größe von {{cssxref("column-gap")}} (wodurch das Segment bis zur Mitte der Lücke reicht) plus der Hälfte der Breite der Spaltenlinie. Wenn `row-rule-inset-junction-end` auf das Schlüsselwort `overlap-join` gesetzt ist, reichen die Kreuzungssegmente am Ende in die Spaltenlücke hinein, bis sie die gegenüberliegende Kante der dort dargestellten Spaltenlinie erreichen und sich mit ihr verbinden.
+Der Wert `overlap-join` versetzt das Ende innerer Segmente nach außen, sodass es an der gegenüberliegenden Kante der kreuzenden Spaltenlinie ausgerichtet ist. Der Wert entspricht der Hälfte der Größe von {{cssxref("column-gap")}} – womit das Segment bis zur Mitte des Abstands reicht – zuzüglich der Hälfte der Breite der Spaltenlinie. Wenn `row-rule-inset-junction-end` auf das Schlüsselwort `overlap-join` gesetzt ist, reichen die Kreuzungsendpunkte in den Spaltenabstand hinein, bis sie die gegenüberliegende Kante der dort gezeichneten Spaltenlinie erreichen und sich mit ihr verbinden.
 
 Im folgenden interaktiven Beispiel ist `row-rule-inset-junction-end` auf `overlap-join` gesetzt:
 
@@ -416,7 +416,7 @@ ruleWidth.addEventListener("input", () => {
 
 {{EmbedLiveSample("the overlap-join value", "", "430")}}
 
-Ändern Sie die Größe von {{cssxref("column-rule-width")}} und {{cssxref("column-gap")}}. Beachten Sie, dass das Ende des Zeilensegments unabhängig von der Breite der Lücke oder der Spaltenlinie immer über die Spaltenlinie hinaus verlängert wird. Der Endpunkt schließt dabei mit der gegenüberliegenden Kante der in der Lücke dargestellten Spaltenlinie ab.
+Ändern Sie die Größe von {{cssxref("column-rule-width")}} und {{cssxref("column-gap")}}. Beachten Sie, dass das Ende des Zeilenliniensegments unabhängig von der Breite des Abstands oder der Spaltenlinie stets über die Spaltenlinie hinaus verlängert wird. Der Endpunkt ist dabei an der gegenüberliegenden Kante der im Abstand gezeichneten Spaltenlinie ausgerichtet.
 
 ## Formale Definition
 
@@ -430,7 +430,7 @@ ruleWidth.addEventListener("input", () => {
 
 ### Grundlegende Verwendung
 
-Dieses Beispiel zeigt, wie Sie mit `row-rule-inset-junction-end` die Endkante von Zeilen-Kreuzungssegmenten in Flex-Containern nach innen versetzen.
+Dieses Beispiel zeigt, wie Sie mit `row-rule-inset-junction-end` die Endkante von Zeilenliniensegmenten an Kreuzungen in Flex-Containern nach innen versetzen.
 
 #### HTML
 
@@ -478,7 +478,7 @@ Das Markup enthält zwei {{htmlelement("div")}}-Elemente mit jeweils sieben Kind
 
 #### CSS
 
-Mit der Eigenschaft {{cssxref("display")}} machen wir die `.flexbox`-Elemente zu Flex-Containern. Mithilfe von {{cssxref("flex-wrap")}} und {{cssxref("flex-line-count")}} verteilen wir die Elemente auf drei Flex-Zeilen. Wir definieren mit {{cssxref("rule")}} hellblaue Linien für die Spalten- und Zeilenlücken und überschreiben anschließend {{cssxref("row-rule-color")}}, um die Zeilenlücken mit einem dunkleren `blue` zu gestalten. Schließlich setzen wir `row-rule-inset-junction-end` auf `16px`.
+Mit der Eigenschaft {{cssxref("display")}} machen wir die `.flexbox`-Elemente zu Flex-Containern. Mithilfe von {{cssxref("flex-wrap")}} und {{cssxref("flex-line-count")}} verteilen wir die Elemente auf drei Flex-Zeilen. Wir definieren eine hellblaue {{cssxref("rule")}}, um sowohl Spalten- als auch Zeilenabstände mit Linien zu versehen. Anschließend überschreiben wir {{cssxref("row-rule-color")}} und setzen die Zeilenlinien auf ein dunkleres `blue`. Schließlich setzen wir `row-rule-inset-junction-end` auf `16px`.
 
 ```css
 .flexbox {
@@ -501,7 +501,7 @@ Außerdem setzen wir {{cssxref("flex-direction")}} für den Container `.column` 
 }
 ```
 
-Das übrige CSS ist der Kürze halber ausgeblendet.
+Der restliche CSS-Code ist der Kürze halber ausgeblendet.
 
 ```css hidden
 h1,
@@ -567,7 +567,7 @@ inset.addEventListener("input", () => {
 
 {{EmbedLiveSample("Basic usage", "", "330")}}
 
-Ändern Sie die Größe des Einzugs. Beachten Sie, dass diese Eigenschaft nur Zeilenlinien beeinflusst, die in mehrere Segmente unterteilt sind. Besteht eine Zeilenlinie aus einem einzigen Segment, das sich über die gesamte Breite des Containers erstreckt, hat dieses Segment zwei äußere Endpunkte und keine Kreuzungsendpunkte. Änderungen am Wert von `row-rule-inset-junction-end` haben dann keine Auswirkungen.
+Ändern Sie die Größe des Einzugs. Beachten Sie, dass diese Eigenschaft nur Zeilenlinien beeinflusst, die in mehrere Segmente unterteilt sind. Wenn eine Zeilenlinie aus einem einzigen Segment besteht, das sich über die gesamte Breite des Containers erstreckt, hat das Segment zwei Abschlussendpunkte und keine Kreuzungsendpunkte. Änderungen am Wert von `row-rule-inset-junction-end` wirken sich dann nicht darauf aus.
 
 ## Spezifikationen
 
@@ -588,4 +588,5 @@ inset.addEventListener("input", () => {
 - {{cssxref("rule-overlap")}}
 - {{cssxref("rule-visibility-items")}}
 - Kurzschreibweise {{cssxref("rule")}}
-- Modul [CSS-Lücken](/de/docs/Web/CSS/Guides/Gaps)
+- Leitfaden [Einzüge für Linien definieren](/de/docs/Web/CSS/Guides/Gaps/Rule_insets)
+- Modul [CSS-Abstände](/de/docs/Web/CSS/Guides/Gaps)

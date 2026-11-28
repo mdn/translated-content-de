@@ -3,12 +3,12 @@ title: "`rule-visibility-items` CSS property"
 short-title: rule-visibility-items
 slug: Web/CSS/Reference/Properties/rule-visibility-items
 l10n:
-  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
 
-Die [CSS](/de/docs/Web/CSS)-[Kurzschreibweise](/de/docs/Web/CSS/Guides/Cascade/Shorthand_properties) **`rule-visibility-items`** legt fest, ob Regelsegmente in Zeilen- und Spaltenabständen gezeichnet werden, die an leere Bereiche angrenzen.
+Die [CSS](/de/docs/Web/CSS)-[Kurzschreibweise](/de/docs/Web/CSS/Guides/Cascade/Shorthand_properties) **`rule-visibility-items`** legt fest, ob Trennliniensegmente in Zeilen- und Spaltenabständen gezeichnet werden, die an leere Bereiche angrenzen.
 
 ## Zugehörige Eigenschaften
 
@@ -83,20 +83,20 @@ rule-visibility-items: unset;
 Für diese Eigenschaft wird einer der folgenden Schlüsselwortwerte angegeben:
 
 - `all`
-  - : Regelsegmente werden in allen Abständen gezeichnet, unabhängig davon, ob die angrenzenden Bereiche ein Element enthalten.
+  - : Trennlinien werden in allen Abstandssegmenten gezeichnet, unabhängig davon, ob die angrenzenden Bereiche ein Element enthalten.
 
 - `around`
-  - : Ein Regelsegment wird in einem Abstand gezeichnet, wenn mindestens einer der beiden angrenzenden Bereiche ein Element enthält.
+  - : Eine Trennlinie wird in einem Abstandssegment gezeichnet, wenn mindestens einer der beiden angrenzenden Bereiche ein Element enthält.
 
 - `between`
-  - : Ein Regelsegment wird in einem Abstand nur dann gezeichnet, wenn beide angrenzenden Bereiche Elemente enthalten.
+  - : Eine Trennlinie wird in einem Abstandssegment nur gezeichnet, wenn beide angrenzenden Bereiche Elemente enthalten.
 
 - `normal`
-  - : Bei Grid-Containern verhält sich dieser Wert wie `all`. Bei mehrspaltigen Layouts verhält er sich wie `between`. Dies ist der Standardwert.
+  - : Bei Grid-Containern entspricht dies `all`. In einem mehrspaltigen Layout entspricht es `between`. Dies ist der Standardwert.
 
 ## Beschreibung
 
-Die Eigenschaft `rule-visibility-items` legt fest, ob Regelsegmente in Abständen zwischen Zeilen und Spalten gezeichnet werden, die an leere Bereiche in [mehrspaltigen](/de/docs/Web/CSS/Guides/Multicol_layout) und [Grid-Containern](/de/docs/Web/CSS/Guides/Grid_layout) mit mehr als einer Zeile oder Spalte angrenzen.
+Die Eigenschaft `rule-visibility-items` legt fest, ob in [mehrzeiligen](/de/docs/Web/CSS/Guides/Multicol_layout) und [Grid-Containern](/de/docs/Web/CSS/Guides/Grid_layout) mit mehr als einer Zeile oder Spalte Trennliniensegmente in Abständen zwischen Zeilen und Spalten gezeichnet werden, die an leere Bereiche angrenzen.
 
 Der Wert ist ein einzelnes Schlüsselwort, das für die Eigenschaften {{cssxref("column-rule-visibility-items")}} und {{cssxref("row-rule-visibility-items")}} denselben Wert festlegt.
 
@@ -112,7 +112,7 @@ Der Wert ist ein einzelnes Schlüsselwort, das für die Eigenschaften {{cssxref(
 
 ### Einfaches Beispiel
 
-In diesem Beispiel legen wir fest, dass zwischen zwei Grid-Bereichen eine Linie gezeichnet wird, wenn mindestens einer der angrenzenden Grid-Bereiche ein Grid-Element enthält.
+In diesem Beispiel legen wir fest, dass zwischen zwei Grid-Bereichen eine Trennlinie gezeichnet wird, wenn mindestens einer der angrenzenden Grid-Bereiche ein Grid-Element enthält.
 
 #### HTML
 
@@ -131,9 +131,9 @@ Wir fügen eine Liste dynamischer Sportduos ein:
 
 #### CSS
 
-Wir definieren die geordnete Liste ({{htmlelement("ol")}}) als Grid-Container mit 4 Spalten und 4 Zeilen, indem wir sowohl {{cssxref("grid-template-columns")}} als auch {{cssxref("grid-template-rows")}} auf `repeat(4, 1fr)` setzen. Das letzte Element verschieben wir mithilfe der Eigenschaften {{cssxref("grid-column")}} und {{cssxref("grid-row")}} in den Grid-Bereich unten rechts. Mit einem {{cssxref("gap")}} von `20px` schaffen wir zwischen den Spalten ausreichend Platz für die `5px` breiten Linien. Wir legen für die Spaltenlinien `dashed` und für die Zeilenlinien `solid` fest.
+Wir definieren die geordnete Liste ({{htmlelement("ol")}}) als Grid-Container und erstellen vier Spalten und vier Zeilen, indem wir sowohl {{cssxref("grid-template-columns")}} als auch {{cssxref("grid-template-rows")}} auf `repeat(4, 1fr)` setzen. Mit den Eigenschaften {{cssxref("grid-column")}} und {{cssxref("grid-row")}} verschieben wir das letzte Element in den Grid-Bereich unten rechts. Mit einem {{cssxref("gap")}} von `20px` schaffen wir zwischen den Spalten genügend Platz für unsere `5px` breiten Trennlinien. Wir setzen die Spaltentrennlinien auf `dashed` und die Zeilentrennlinien auf `solid`.
 
-Abschließend setzen wir `rule-visibility-items` auf `between`, damit Zeilen- und Spaltenlinien nur dann gezeichnet werden, wenn beide angrenzenden Grid-Bereiche ein Grid-Element enthalten.
+Schließlich setzen wir `rule-visibility-items` auf `between`, sodass Zeilen- und Spaltentrennlinien nur gezeichnet werden, wenn beide angrenzenden Grid-Bereiche ein Grid-Element enthalten.
 
 ```css
 ol {
@@ -184,7 +184,8 @@ li {
 
 ## Siehe auch
 
-- {{cssxref("column-rule-visibility-items")}}-Kurzschreibweise
+- Kurzschreibweise {{cssxref("column-rule-visibility-items")}}
 - {{cssxref("row-rule-visibility-items")}}
-- {{cssxref("rule")}}-Kurzschreibweise
-- Modul [CSS gaps](/de/docs/Web/CSS/Guides/Gaps)
+- Kurzschreibweise {{cssxref("rule")}}
+- Leitfaden [Trennlinienabstände festlegen](/de/docs/Web/CSS/Guides/Gaps/Rule_insets)
+- Modul [CSS-Abstände](/de/docs/Web/CSS/Guides/Gaps)

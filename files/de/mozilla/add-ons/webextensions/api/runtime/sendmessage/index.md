@@ -2,21 +2,21 @@
 title: runtime.sendMessage()
 slug: Mozilla/Add-ons/WebExtensions/API/runtime/sendMessage
 l10n:
-  sourceCommit: 09109b6f9444d22215ba330ec1e64e73980b2a6c
+  sourceCommit: a7a29a52744438c207ab630908ce027b5d3c5de0
 ---
 
-Sendet eine einzelne Nachricht an Ereignis-Listener innerhalb Ihrer Erweiterung oder einer anderen Erweiterung.
+Sendet eine einzelne Nachricht an Event-Listener innerhalb Ihrer Erweiterung oder einer anderen Erweiterung.
 
-Wenn Sie an Ihre eigene Erweiterung senden, lassen Sie das Argument `extensionId` weg. Das {{WebExtAPIRef('runtime.onMessage')}}-Ereignis wird auf jeder Seite Ihrer Erweiterung ausgelöst, mit Ausnahme des Frames, der `runtime.sendMessage` aufgerufen hat.
+Wenn Sie eine Nachricht an Ihre eigene Erweiterung senden, lassen Sie das Argument `extensionId` weg. Das Ereignis {{WebExtAPIRef('runtime.onMessage')}} wird auf jeder Seite Ihrer Erweiterung ausgelöst, mit Ausnahme des Frames, der `runtime.sendMessage` aufgerufen hat.
 
-Wenn Sie an eine andere Erweiterung senden, geben Sie das Argument `extensionId` an, das auf die ID der anderen Erweiterung gesetzt ist. {{WebExtAPIRef('runtime.onMessageExternal')}} wird in der anderen Erweiterung ausgelöst. Standardmäßig kann Ihre Erweiterung Nachrichten mit sich selbst und jeder anderen Erweiterung (definiert durch `extensionId`) austauschen. Der [`externally_connectable`](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/externally_connectable)-Manifest-Schlüssel kann jedoch verwendet werden, um die Kommunikation auf bestimmte Erweiterungen zu beschränken.
+Wenn Sie eine Nachricht an eine andere Erweiterung senden, geben Sie das Argument `extensionId` mit der ID der anderen Erweiterung an. In der anderen Erweiterung wird {{WebExtAPIRef('runtime.onMessageExternal')}} ausgelöst. Standardmäßig kann Ihre Erweiterung Nachrichten mit sich selbst und jeder anderen Erweiterung austauschen, die durch `extensionId` angegeben wird. Mit dem Manifest-Schlüssel [`externally_connectable`](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/externally_connectable) lässt sich die Kommunikation jedoch auf bestimmte Erweiterungen beschränken.
 
-Erweiterungen können mit dieser Methode keine Nachrichten an Inhalts-Skripte senden. Um Nachrichten an Inhalts-Skripte zu senden, verwenden Sie {{WebExtAPIRef('tabs.sendMessage')}}.
+Erweiterungen können mit dieser Methode keine Nachrichten an Content Scripts senden. Verwenden Sie dafür {{WebExtAPIRef('tabs.sendMessage')}}.
 
-Dies ist eine asynchrone Funktion, die ein [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise) zurückgibt.
+Dies ist eine asynchrone Funktion, die eine [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise) zurückgibt.
 
 > [!NOTE]
-> Sie können auch einen [verbindungsbasierten Ansatz für den Nachrichtenaustausch](/de/docs/Mozilla/Add-ons/WebExtensions/Content_scripts#connection-based_messaging) verwenden.
+> Sie können zum Austausch von Nachrichten auch einen [verbindungsbasierten Ansatz](/de/docs/Mozilla/Add-ons/WebExtensions/Content_scripts#connection-based_messaging) verwenden.
 
 ## Syntax
 
@@ -31,41 +31,41 @@ let sending = browser.runtime.sendMessage(
 ### Parameter
 
 - `extensionId` {{optional_inline}}
-  - : `string`. Die ID der Erweiterung, an die die Nachricht gesendet werden soll. Geben Sie dies an, um die Nachricht an eine andere Erweiterung zu senden. Wenn der beabsichtigte Empfänger eine ID explizit mit dem [browser_specific_settings](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_specific_settings)-Schlüssel in der manifest.json festgelegt hat, sollte `extensionId` diesen Wert haben. Andernfalls sollte es die ID haben, die für den beabsichtigten Empfänger generiert wurde.
+  - : `string`. Die ID der Erweiterung, an die die Nachricht gesendet werden soll. Geben Sie diesen Parameter an, um die Nachricht an eine andere Erweiterung zu senden. Wenn der vorgesehene Empfänger über den Schlüssel [browser_specific_settings](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_specific_settings) in manifest.json ausdrücklich eine ID festgelegt hat, sollte `extensionId` diesen Wert haben. Andernfalls sollte der Wert die für den vorgesehenen Empfänger generierte ID sein.
 
-    Wenn `extensionId` weggelassen wird, wird die Nachricht an Ihre Erweiterung gesendet.
+    Wenn `extensionId` weggelassen wird, wird die Nachricht an Ihre eigene Erweiterung gesendet.
 
 - `message`
-  - : `any`. Ein Objekt, das strukturiert kopierbar serialisiert werden kann (siehe [Datenkopieralgorithmus](/de/docs/Mozilla/Add-ons/WebExtensions/Chrome_incompatibilities#data_cloning_algorithm)).
+  - : `any`. Ein Objekt, das mit dem Structured-Clone-Verfahren serialisiert werden kann (siehe [Algorithmus zum Klonen von Daten](/de/docs/Mozilla/Add-ons/WebExtensions/Chrome_incompatibilities#data_cloning_algorithm) und den Manifest-Schlüssel [`message_serialization`](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/message_serialization)).
 - `options` {{optional_inline}}
   - : `object`.
     - `includeTlsChannelId` {{optional_inline}}
-      - : `boolean`. Ob die TLS-Kanal-ID in {{WebExtAPIRef('runtime.onMessageExternal')}} für Prozesse, die auf das Verbindungsevent lauschen, übergeben wird.
+      - : `boolean`. Gibt an, ob die TLS-Kanal-ID an {{WebExtAPIRef('runtime.onMessageExternal')}} für Prozesse übergeben wird, die auf das Verbindungsereignis warten.
 
         Diese Option wird nur in Chromium-basierten Browsern unterstützt.
 
-Abhängig von den übergebenen Argumenten ist diese API manchmal mehrdeutig. Die folgenden Regeln werden angewendet:
+Je nachdem, welche Argumente übergeben werden, kann diese API mehrdeutig sein. Es gelten die folgenden Regeln:
 
-- **Wenn ein Argument übergeben wird**, ist es die zu sendende Nachricht, und die Nachricht wird intern gesendet.
+- **Wenn ein Argument übergeben wird**, ist es die zu sendende Nachricht. Die Nachricht wird innerhalb der eigenen Erweiterung gesendet.
 - **Wenn zwei Argumente übergeben werden:**
-  - Die Argumente werden als `(message, options)` interpretiert, und die Nachricht wird intern gesendet, wenn das zweite Argument eine der folgenden Optionen ist:
-    1. ein gültiges `options`-Objekt (das bedeutet, es ist ein Objekt, das nur die vom Browser unterstützten Eigenschaften von `options` enthält)
+  - Die Argumente werden als `(message, options)` interpretiert und die Nachricht wird innerhalb der eigenen Erweiterung gesendet, wenn das zweite Argument einer der folgenden Werte ist:
+    1. ein gültiges `options`-Objekt (also ein Objekt, das nur vom Browser unterstützte Eigenschaften von `options` enthält)
     2. null
     3. undefined
 
-  - andernfalls werden die Argumente als `(extensionId, message)` interpretiert. Die Nachricht wird an die durch `extensionId` identifizierte Erweiterung gesendet.
+  - Andernfalls werden die Argumente als `(extensionId, message)` interpretiert. Die Nachricht wird an die durch `extensionId` angegebene Erweiterung gesendet.
 
-- **Wenn drei Argumente übergeben werden**, werden die Argumente als `(extensionId, message, options)` interpretiert. Die Nachricht wird an die durch `extensionId` identifizierte Erweiterung gesendet.
+- **Wenn drei Argumente übergeben werden**, werden sie als `(extensionId, message, options)` interpretiert. Die Nachricht wird an die durch `extensionId` angegebene Erweiterung gesendet.
 
-Beachten Sie, dass vor Firefox 55 die Regeln im Fall von zwei Argumenten anders waren. Nach den alten Regeln wurde, wenn das erste Argument ein String war, es als `extensionId` behandelt, und die Nachricht war das zweite Argument. Das bedeutete, wenn Sie `sendMessage()` mit Argumenten wie `("my-message", {})` aufriefen, dann würde es eine leere Nachricht an die durch "my-message" identifizierte Erweiterung senden. Nach den neuen Regeln würden Sie mit diesen Argumenten die Nachricht "my-message" intern senden, mit einem leeren options-Objekt.
+Beachten Sie, dass vor Firefox 55 für den Fall mit zwei Argumenten andere Regeln galten. Nach den alten Regeln wurde das erste Argument, wenn es ein String war, als `extensionId` behandelt und das zweite Argument als Nachricht. Wenn Sie `sendMessage()` beispielsweise mit den Argumenten `("my-message", {})` aufriefen, wurde dadurch eine leere Nachricht an die Erweiterung mit der ID „my-message“ gesendet. Nach den neuen Regeln wird mit diesen Argumenten die Nachricht „my-message“ innerhalb der eigenen Erweiterung gesendet, wobei ein leeres Optionsobjekt übergeben wird.
 
 ### Rückgabewert
 
-Ein [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise). Wenn der Empfänger eine Antwort gesendet hat, wird dieses Promise mit der Antwort erfüllt. Andernfalls wird es ohne Argumente erfüllt. Wenn beim Verbindungsaufbau zur Erweiterung ein Fehler auftritt, wird das Promise mit einer Fehlermeldung abgelehnt.
+Eine [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise). Wenn der Empfänger eine Antwort gesendet hat, wird die Promise mit dieser Antwort erfüllt. Andernfalls wird sie ohne Argumente erfüllt. Wenn beim Herstellen der Verbindung zur Erweiterung ein Fehler auftritt, wird die Promise mit einer Fehlermeldung zurückgewiesen.
 
 ## Beispiele
 
-Hier ist ein Inhalts-Skript, das eine Nachricht an das Hintergrundskript sendet, wenn der Benutzer auf das Inhaltsfenster klickt. Die Nachrichtennutzlast ist `{greeting: "Greeting from the content script"}`, und der Sender erwartet auch, eine Antwort zu erhalten, die in der Funktion `handleResponse` verarbeitet wird:
+Das folgende Content Script sendet eine Nachricht an das Hintergrundskript, wenn der Benutzer auf das Inhaltsfenster klickt. Der Nachrichteninhalt ist `{greeting: "Greeting from the content script"}`. Der Absender erwartet außerdem eine Antwort, die in der Funktion `handleResponse` verarbeitet wird:
 
 ```js
 // content-script.js
@@ -88,7 +88,7 @@ function notifyBackgroundPage(e) {
 window.addEventListener("click", notifyBackgroundPage);
 ```
 
-Das entsprechende Hintergrundskript sieht so aus:
+Das zugehörige Hintergrundskript sieht so aus:
 
 ```js
 // background-script.js
@@ -101,8 +101,8 @@ browser.runtime.onMessage.addListener(handleMessage);
 ```
 
 > [!NOTE]
-> Anstelle der Verwendung von `sendResponse()` ist es der empfohlene Ansatz für Firefox-Add-ons, ein [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise) zurückzugeben.
-> Beispiele zur Verwendung eines Promise finden Sie im [Beispiele-Abschnitt](/de/docs/Mozilla/Add-ons/WebExtensions/API/runtime/onMessage#examples) des {{WebExtAPIRef('runtime.onMessage')}}-Listeners.
+> Für Firefox-Add-ons wird empfohlen, eine [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise) zurückzugeben, statt `sendResponse()` zu verwenden.
+> Beispiele mit einer Promise finden Sie im [Abschnitt „Beispiele“](/de/docs/Mozilla/Add-ons/WebExtensions/API/runtime/onMessage#examples) des {{WebExtAPIRef('runtime.onMessage')}}-Listeners.
 
 {{WebExtExamples}}
 
@@ -111,4 +111,34 @@ browser.runtime.onMessage.addListener(handleMessage);
 {{Compat}}
 
 > [!NOTE]
-> Diese API basiert auf der [`chrome.runtime`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-sendMessage) API von Chromium. Diese Dokumentation stammt von [`runtime.json`](https://chromium.googlesource.com/chromium/src/+/master/extensions/common/api/runtime.json) im Chromium-Code.
+> Diese API basiert auf der [`chrome.runtime`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-sendMessage)-API von Chromium. Diese Dokumentation wurde aus [`runtime.json`](https://chromium.googlesource.com/chromium/src/+/master/extensions/common/api/runtime.json) im Chromium-Code abgeleitet.
+
+<!--
+// Copyright 2015 The Chromium Authors. All rights reserved.
+//
+// Redistribution and use in source and binary forms, with or without
+// modification, are permitted provided that the following conditions are
+// met:
+//
+//    * Redistributions of source code must retain the above copyright
+// notice, this list of conditions and the following disclaimer.
+//    * Redistributions in binary form must reproduce the above
+// copyright notice, this list of conditions and the following disclaimer
+// in the documentation and/or other materials provided with the
+// distribution.
+//    * Neither the name of Google Inc. nor the names of its
+// contributors may be used to endorse or promote products derived from
+// this software without specific prior written permission.
+//
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+-->

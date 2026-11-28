@@ -3,12 +3,12 @@ title: "`column-rule-inset-junction-end` CSS property"
 short-title: column-rule-inset-junction-end
 slug: Web/CSS/Reference/Properties/column-rule-inset-junction-end
 l10n:
-  sourceCommit: 068c46001316cf268128ab7a26b33fd5705cde1b
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
 
-Mit der [CSS](/de/docs/Web/CSS)-Eigenschaft **`column-rule-inset-junction-end`** können die unteren Endpunkte von column-rule-Segmenten versetzt werden, wenn es sich dabei um [Verbindungspunkte](#endpunkte_an_schnittstellen_verstehen) handelt, also um Endpunkte an Schnittstellen von Abständen, an denen sich rule-Segmente kreuzen.
+Mit der [CSS](/de/docs/Web/CSS)-Eigenschaft **`column-rule-inset-junction-end`** können die unteren Endpunkte von Spaltenliniensegmenten versetzt werden, wenn es sich dabei um [Verbindungsendpunkte](#verbindungsendpunkte_verstehen) handelt – also um Endpunkte an Lückenkreuzungen, an denen sich Liniensegmente schneiden.
 
 {{InteractiveExample("CSS Demo: column-rule-inset-junction-end")}}
 
@@ -96,39 +96,39 @@ column-rule-inset-junction-end: unset;
 Für diese Eigenschaft wird ein einzelner Wert aus der folgenden Liste angegeben:
 
 - `overlap-join`
-  - : Legt fest, dass sich das Segment an der Schnittstelle über die row-rule erstrecken soll. Der Wert entspricht der Hälfte von {{cssxref("row-gap")}} plus der Hälfte des verwendeten Werts von {{cssxref("row-rule-width")}}.
+  - : Gibt an, dass das Verbindungssegment über die Zeilenlinie hinausragen soll. Der Wert entspricht der Hälfte des {{cssxref("row-gap")}}-Werts plus der Hälfte des verwendeten {{cssxref("row-rule-width")}}-Werts.
 - {{cssxref("length-percentage")}}
-  - : Legt die Größe des Versatzes fest. Prozentwerte beziehen sich auf den Endpunkt an der Schnittstelle, dessen Bezugsgröße der Wert von `row-gap` ist.
+  - : Gibt die Größe des Einzugs an. Prozentwerte beziehen sich auf den Verbindungsendpunkt, also auf den `row-gap`-Wert.
 
 ## Beschreibung
 
-Mit der Eigenschaft `column-rule-inset-junction-end` können [Segmentendpunkte an Schnittstellen](#endpunkte_an_schnittstellen_verstehen) am unteren Ende von column-rule-Segmenten nach innen oder außen versetzt werden. Der Standardwert ist `0`. Positive Werte verkürzen das Segment, während negative Werte und [das Schlüsselwort `overlap-join`](#the_overlap-join_value) es verlängern.
+Mit der Eigenschaft `column-rule-inset-junction-end` können [Verbindungsendpunkte von Segmenten](#verbindungsendpunkte_verstehen) am unteren Ende von Spaltenliniensegmenten nach innen oder außen versetzt werden. Der Standardwert ist `0`. Positive Werte verkürzen das Segment, während negative Werte und [das Schlüsselwort `overlap-join`](#the_overlap-join_value) es verlängern.
 
-Column-rules werden innerhalb eines Spaltenabstands als ein oder mehrere Segmente gezeichnet. Diese Segmente liegen zwischen:
+Spaltenlinien werden innerhalb einer Spaltenlücke als ein oder mehrere Segmente gezeichnet. Solche Segmente liegen zwischen:
 
-- Benachbarten Spalten in CSS-Grid-Layouts.
-- Benachbarten Flex-Elementen oder Flex-Zeilen in Flex-Layouts, abhängig von `flex-direction`.
-- Benachbarten Spalten in mehrspaltigen Layouts.
+- benachbarten Spalten in CSS-Grid-Layouts;
+- benachbarten Flex-Elementen oder Flex-Zeilen in Flex-Layouts, abhängig von `flex-direction`;
+- benachbarten Spalten in mehrspaltigen Layouts.
 
-Ob sich eine column-rule über mehrere Zeilen erstreckt oder in mehrere Segmente unterteilt wird, legt die Eigenschaft {{cssxref("column-rule-break")}} fest. Innere Unterbrechungen zwischen column-rule-Segmenten haben die Größe von {{cssxref("row-gap")}}. Ein Endpunkt an einer Schnittstelle befindet sich am unteren Ende jedes Spaltensegments, dessen unteres Ende an einer Schnittstelle von Abständen liegt, an der weitere Spalten- oder rule-Segmente vorhanden sind.
+Ob sich eine Spaltenlinie über mehrere Zeilen erstreckt oder in mehrere Segmente aufgeteilt wird, legt die Eigenschaft {{cssxref("column-rule-break")}} fest. Innere Unterbrechungen zwischen Spaltenliniensegmenten haben die Größe von {{cssxref("row-gap")}}. Ein Verbindungsendpunkt liegt am unteren Ende jedes Spaltensegments vor, dessen unteres Ende an einer Lückenkreuzung liegt, an der weitere Spalten- oder Liniensegmente vorhanden sind.
 
 Die Eigenschaft `column-rule-inset-junction-end` ist Bestandteil mehrerer [Kurzschreibweisen](/de/docs/Web/CSS/Guides/Cascade/Shorthand_properties):
 
-- Um die oberen und unteren Endpunkte von Spaltensegmenten an Schnittstellen nach innen zu versetzen, können die Eigenschaften `column-rule-inset-junction-end` und {{cssxref("column-rule-inset-junction-start")}} mit der Kurzschreibweise {{cssxref("column-rule-inset-junction")}} festgelegt werden.
+- Um die oberen und unteren Verbindungsendpunkte von Spaltensegmenten nach innen zu versetzen, können `column-rule-inset-junction-end` und {{cssxref("column-rule-inset-junction-start")}} mit der Kurzschreibweise {{cssxref("column-rule-inset-junction")}} festgelegt werden.
 
-- Um alle unteren Endpunkte von Spaltensegmenten nach innen zu versetzen, können die Eigenschaften `column-rule-inset-junction-end` und {{cssxref("column-rule-inset-cap-end")}} mit der Kurzschreibweise {{cssxref("column-rule-inset-end")}} festgelegt werden.
+- Um alle unteren Endpunkte von Spaltensegmenten nach innen zu versetzen, können `column-rule-inset-junction-end` und {{cssxref("column-rule-inset-cap-end")}} mit der Kurzschreibweise {{cssxref("column-rule-inset-end")}} festgelegt werden.
 
-- Um die oberen, unteren, linken und rechten Segmentendpunkte an Schnittstellen nach innen zu versetzen, können die Kurzschreibweisen `column-rule-inset-junction` und {{cssxref("row-rule-inset-junction")}} mit der Kurzschreibweise {{cssxref("rule-inset-junction")}} festgelegt werden.
+- Um die oberen, unteren, linken und rechten Verbindungsendpunkte von Segmenten nach innen zu versetzen, können die Kurzschreibweisen `column-rule-inset-junction` und {{cssxref("row-rule-inset-junction")}} mit der Kurzschreibweise {{cssxref("rule-inset-junction")}} festgelegt werden.
 
-Alle Segmentendpunkte, einschließlich der Entsprechungen dieser Eigenschaft mit `-start`, `-cap` und `row-`, können mit der Kurzschreibweise {{cssxref("rule-inset")}} festgelegt werden.
+Alle Segmentendpunkte, einschließlich der `-start`-, `-cap`- und `row-`-Entsprechungen dieser Eigenschaft, können mit der Kurzschreibweise {{cssxref("rule-inset")}} festgelegt werden.
 
-### Endpunkte an Schnittstellen verstehen
+### Verbindungsendpunkte verstehen
 
-Ein _Segmentendpunkt an einer Schnittstelle_ ist ein Segmentendpunkt an einem inneren Abstand, der an einer Schnittstelle von Abständen endet, an der weitere rule- oder Spaltensegmente vorhanden sind. Die Eigenschaft `column-rule-inset-junction-end` steuert den Versatz der unteren Kante von Spaltensegmenten an Schnittstellen. Dadurch können die Segmente verkürzt oder verlängert werden.
+Ein _Verbindungsendpunkt eines Segments_ ist ein Segmentendpunkt an einer inneren Lücke, der an einer Lückenkreuzung endet, an der weitere Linien- oder Spaltensegmente vorhanden sind. Die Eigenschaft `column-rule-inset-junction-end` steuert den Versatz der unteren Kante von Spaltenverbindungssegmenten, sodass die Segmente verkürzt oder verlängert werden können.
 
-Längenwerte für `column-rule-inset-junction-end` versetzen Segmente um den angegebenen Wert nach innen. Negative Längenwerte bewirken einen Versatz nach außen und verlängern das untere Ende des Segments an der Schnittstelle. Prozentwerte beziehen sich auf die Größe von {{cssxref("row-gap")}}. Mit `-50%` wird das untere Ende des Segments an der Schnittstelle bis zur Mitte des darunterliegenden Zeilenabstands verlängert, unabhängig davon, wie breit dieser Abstand ist.
+Längenwerte für `column-rule-inset-junction-end` versetzen Segmente um den angegebenen Wert nach innen. Negative Längenwerte bewirken einen Versatz nach außen und verlängern das untere Ende des Verbindungssegments. Prozentwerte beziehen sich auf die Größe von {{cssxref("row-gap")}}. Mit `-50%` wird das untere Ende des Verbindungssegments bis zur Mitte der darunterliegenden Zeilenlücke verlängert, unabhängig davon, wie breit die Zeilenlücke ist.
 
-In der folgenden Demonstration enden die column-rule-Segmente in den oberen beiden Zeilen an Schnittstellen. Bei `column-rule-inset-junction-end: 16px` werden die unteren Enden dieser Segmente um `16px` nach innen versetzt. Ändern Sie den `<length>`-Wert für den Versatz, um besser zu erkennen, welche Segmente an Schnittstellen enden.
+In der folgenden Demonstration enden die Spaltenliniensegmente der oberen beiden Zeilen an Verbindungsendpunkten. Bei `column-rule-inset-junction-end: 16px` wird das untere Ende dieser Segmente um `16px` nach innen versetzt. Ändern Sie den `<length>`-Wert für den Versatz, um besser zu erkennen, welche Segmente an Verbindungsendpunkten enden.
 
 ```html hidden live-sample___junctions live-sample___percents
 <ul id="ul">
@@ -276,17 +276,17 @@ visibility.addEventListener("change", () => {
 
 {{EmbedLiveSample("junctions", "", "300")}}
 
-Wenn Sie `0px` als Wert festlegen, schließen die Enden der column-rules bündig mit den Zeilenenden ab und grenzen an den Zeilenabstand. Dies ist die Standardeinstellung. Beachten Sie, dass sich bei einer Änderung des Eigenschaftswerts nur die unteren Enden der Segmente in der Mitte des Grids ändern. Die Segmente in der untersten Zeile ändern sich nicht: Ihre Enden sind _Abschlussendpunkte_ und werden von der Eigenschaft `column-rule-inset-junction-end` nicht beeinflusst.
+Wenn Sie `0px` als Wert festlegen, schließen die Enden der Spaltenlinien mit dem Ende der Zeile ab und grenzen an die Zeilenlücke. Dies ist die Standardeinstellung. Beachten Sie, dass sich bei einer Änderung des Eigenschaftswerts nur die unteren Enden der Segmente in der Mitte des Grids verändern. Die Segmente in der untersten Zeile bleiben unverändert: Ihre Enden sind _äußere Endpunkte_ und werden von `column-rule-inset-junction-end` nicht beeinflusst.
 
-Wählen Sie `around` als Wert für `rule-visibility-items`. Bei diesem Wert werden rules in einem Abstandssegment gezeichnet, wenn ein Element mindestens einen der beiden angrenzenden Bereiche belegt. Die column-rule-Segmente mit doppeltem Linienstil, die bei `rule-visibility-items: around` erscheinen, enden an einer inneren Schnittstelle, an der ein oder mehrere row-rule-Segmente vorhanden sind. Diese Spaltensegmente haben Endpunkte an Schnittstellen.
+Wählen Sie `around` als Wert für `rule-visibility-items`. Bei diesem Wert werden Linien in einem Lückensegment gezeichnet, wenn ein Element mindestens einen der beiden angrenzenden Bereiche belegt. Die als Doppellinie dargestellten Spaltenliniensegmente, die bei `rule-visibility-items: around` erscheinen, enden an einer inneren Kreuzung, an der ein oder mehrere Zeilenliniensegmente vorhanden sind. Ihre Enden sind daher Verbindungsendpunkte.
 
-Wählen Sie `between` als Wert für `rule-visibility-items`. Bei diesem Wert werden rules in Abstandssegmenten nur gezeichnet, wenn Elemente beide angrenzenden Bereiche belegen. Die column-rule-Segmente mit doppeltem Linienstil enden nun an einer inneren Schnittstelle, an der keine weiteren rule-Segmente vorhanden sind. Ihre Enden sind daher _Abschlussendpunkte_ und werden von der Eigenschaft `column-rule-inset-junction-end` nicht beeinflusst.
+Wählen Sie `between` als Wert für `rule-visibility-items`. Bei diesem Wert werden Linien in Lückensegmenten nur gezeichnet, wenn beide angrenzenden Bereiche von Elementen belegt sind. Die als Doppellinie dargestellten Spaltenliniensegmente enden nun an einer inneren Kreuzung, an der keine weiteren Liniensegmente vorhanden sind. Ihre Enden sind daher _äußere Segmentendpunkte_ und werden von `column-rule-inset-junction-end` nicht beeinflusst.
 
 ### Der Wert `overlap-join`
 
-Der Wert `overlap-join` verlängert das untere Ende innerer Segmente, sodass es mit der unteren Kante der kreuzenden row-rule abschließt. Der Wert entspricht der Hälfte der Größe von {{cssxref("row-gap")}} (wodurch das Segment bis zur Mitte des Abstands reicht) plus der Hälfte der Breite der row-rule.
+Der Wert `overlap-join` verlängert das untere Ende innerer Segmente so, dass es mit der Unterkante der kreuzenden Zeilenlinie abschließt. Der Wert entspricht der Hälfte der Größe von {{cssxref("row-gap")}} – wodurch das Segment bis zur Mitte der Lücke reicht – plus der Hälfte der Breite der Zeilenlinie.
 
-Wenn `column-rule-inset-junction-end` auf das Schlüsselwort `overlap-join` gesetzt ist, reichen die Segmentenden an Schnittstellen in den Zeilenabstand hinein, bis sie die untere Kante der dort gezeichneten row-rule erreichen und sich mit ihr verbinden.
+Wenn `column-rule-inset-junction-end` auf das Schlüsselwort `overlap-join` gesetzt ist, reichen die Verbindungsendpunkte nach unten in die Zeilenlücke hinein und treffen dort auf die Unterkante der in dieser Lücke gezeichneten Zeilenlinie.
 
 Im folgenden interaktiven Beispiel ist `column-rule-inset-junction-end` auf `overlap-join` gesetzt:
 
@@ -379,7 +379,7 @@ ruleWidth.addEventListener("input", () => {
 
 {{EmbedLiveSample("the overlap-join value", "", "430")}}
 
-Ändern Sie die Werte von {{cssxref("row-rule-width")}} und {{cssxref("row-gap")}}. Beachten Sie, dass das untere Ende des Spaltensegments unabhängig von der Größe des Abstands oder der row-rule stets so weit verlängert wird, dass es mit der unteren Kante der im Abstand gezeichneten row-rule abschließt.
+Ändern Sie die Größe von {{cssxref("row-rule-width")}} und {{cssxref("row-gap")}}. Beachten Sie, dass das untere Ende des Spaltensegments unabhängig von der Größe der Lücke oder der Zeilenlinie stets so verlängert wird, dass es mit der Unterkante der in der Lücke gezeichneten Zeilenlinie abschließt.
 
 ## Formale Definition
 
@@ -393,7 +393,7 @@ ruleWidth.addEventListener("input", () => {
 
 ### Grundlegende Verwendung
 
-Dieses Beispiel zeigt, wie Sie mit `column-rule-inset-junction-end` die Endkanten von Spaltensegmenten an Schnittstellen in Flex-Containern nach innen versetzen.
+Dieses Beispiel zeigt, wie Sie mit `column-rule-inset-junction-end` die Endkante von Spaltenverbindungssegmenten in Flex-Containern nach innen versetzen.
 
 #### HTML
 
@@ -441,7 +441,7 @@ Das Markup enthält zwei {{htmlelement("div")}}-Elemente mit jeweils sieben Kind
 
 #### CSS
 
-Mit der Eigenschaft {{cssxref("display")}} machen wir die `.flexbox`-Elemente zu Flex-Containern. Mithilfe von {{cssxref("flex-wrap")}} und {{cssxref("flex-line-count")}} verteilen wir die Elemente auf drei Flex-Zeilen. Wir definieren eine hellblaue {{cssxref("rule")}}, die sowohl in Zeilen- als auch in Spaltenabständen gezeichnet wird. Anschließend überschreiben wir {{cssxref("column-rule-color")}}, um die Spaltenabstände mit einem dunkleren `blue` zu gestalten. Außerdem setzen wir die Eigenschaft {{cssxref("rule-overlap")}} auf `column-over-row`, damit Spaltensegmente bei Überlappungen über den Zeilensegmenten gezeichnet werden. Schließlich setzen wir `column-rule-inset-junction-end` auf `16px`.
+Mit der Eigenschaft {{cssxref("display")}} machen wir die `.flexbox`-Elemente zu Flex-Containern. Mithilfe von {{cssxref("flex-wrap")}} und {{cssxref("flex-line-count")}} verteilen wir die Elemente auf drei Flex-Zeilen. Wir definieren eine hellblaue {{cssxref("rule")}}, um sowohl Zeilen- als auch Spaltenlücken mit Linien zu versehen, und überschreiben anschließend {{cssxref("column-rule-color")}}, sodass die Linien in den Spaltenlücken ein dunkleres `blue` erhalten. Außerdem setzen wir {{cssxref("rule-overlap")}} auf `column-over-row`, damit die Spaltensegmente bei Überlappungen über den Zeilensegmenten gezeichnet werden. Abschließend setzen wir `column-rule-inset-junction-end` auf `16px`.
 
 ```css
 .flexbox {
@@ -457,7 +457,7 @@ Mit der Eigenschaft {{cssxref("display")}} machen wir die `.flexbox`-Elemente zu
 }
 ```
 
-Außerdem setzen wir {{cssxref("flex-direction")}} für den Container `.column` auf `column`. Dadurch verläuft die Hauptachse des Flex-Containers vertikal, und die Elemente werden in Spalten statt in Zeilen angeordnet.
+Für den Container `.column` setzen wir außerdem {{cssxref("flex-direction")}} auf `column`. Dadurch verläuft die Hauptachse des Flex-Containers vertikal über die Seite, und die Elemente werden in Spalten statt in Zeilen angeordnet.
 
 ```css
 .column {
@@ -465,7 +465,7 @@ Außerdem setzen wir {{cssxref("flex-direction")}} für den Container `.column` 
 }
 ```
 
-Das übrige CSS ist der Kürze halber ausgeblendet.
+Der übrige CSS-Code ist der Kürze halber ausgeblendet.
 
 ```css hidden
 h1,
@@ -531,7 +531,7 @@ inset.addEventListener("input", () => {
 
 {{EmbedLiveSample("Basic usage", "", "330")}}
 
-Ändern Sie die Größe des Versatzes. Beachten Sie, dass diese Eigenschaft nur column-rules beeinflusst, die in mehrere Segmente unterteilt sind. Besteht eine column-rule aus einem einzigen Segment, das sich über die Höhe des Containers erstreckt, hat dieses Segment zwei Abschlussendpunkte und keine Endpunkte an Schnittstellen. Änderungen am Wert von `column-rule-inset-junction-end` wirken sich dann nicht darauf aus.
+Ändern Sie die Größe des Versatzes. Beachten Sie, dass diese Eigenschaft nur Spaltenlinien beeinflusst, die in mehrere Segmente aufgeteilt sind. Besteht eine Spaltenlinie aus einem einzigen Segment, das sich über die Höhe des Containers erstreckt, hat dieses Segment zwei äußere Endpunkte und keine Verbindungsendpunkte. Änderungen am Wert von `column-rule-inset-junction-end` wirken sich dann nicht darauf aus.
 
 ## Spezifikationen
 
@@ -552,4 +552,5 @@ inset.addEventListener("input", () => {
 - {{cssxref("rule-overlap")}}
 - {{cssxref("rule-visibility-items")}}
 - Kurzschreibweise {{cssxref("rule")}}
-- Modul [CSS gaps](/de/docs/Web/CSS/Guides/Gaps)
+- Leitfaden [Linienversätze definieren](/de/docs/Web/CSS/Guides/Gaps/Rule_insets)
+- Modul [CSS-Lücken](/de/docs/Web/CSS/Guides/Gaps)

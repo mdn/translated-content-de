@@ -3,12 +3,12 @@ title: "`column-rule-break` CSS property"
 short-title: column-rule-break
 slug: Web/CSS/Reference/Properties/column-rule-break
 l10n:
-  sourceCommit: d3a0fd9820ca27a3f17642841af8426735cb4ec3
+  sourceCommit: 19fbab455d3289be83e951798d5da060711a7291
 ---
 
 {{SeeCompatTable}}
 
-Die [CSS](/de/docs/Web/CSS)-Eigenschaft **`column-rule-break`** legt fest, ob Spaltentrennlinien dort in Segmente unterteilt werden, wo sie Zeilenabstände kreuzen.
+Die [CSS](/de/docs/Web/CSS)-Eigenschaft **`column-rule-break`** legt fest, ob Spaltentrennlinien an Schnittpunkten mit Zeilenabständen in Segmente unterteilt werden.
 
 {{InteractiveExample("CSS Demo: column-rule-break")}}
 
@@ -92,29 +92,29 @@ column-rule-break: unset;
 Für diese Eigenschaft wird eines der folgenden Schlüsselwörter angegeben:
 
 - `none`
-  - : Spaltentrennlinien werden an Kreuzungen mit Zeilenabständen nicht unterbrochen. Stattdessen wird eine durchgehende Spaltentrennlinie über die gesamte Höhe des Containers von Rand zu Rand gezeichnet.
+  - : Spaltentrennlinien werden an Schnittpunkten mit Zeilenabständen nicht unterbrochen. Stattdessen wird eine durchgehende Spaltentrennlinie über die gesamte Höhe des Containers von Rand zu Rand gezeichnet.
 - `normal`
-  - : Verhält sich in Grid- und Flex-Containern wie `none`, in Multi-Column-Layouts dagegen wie `intersection`. Dies ist der Standardwert.
+  - : Verhält sich in Grid- und Flex-Containern wie `none`, in mehrspaltigen Layouts wie `intersection`. Dies ist der Standardwert.
 - `intersection`
-  - : Spaltentrennlinien werden an Kreuzungen mit Zeilenabständen immer unterbrochen. Die Segmente beginnen und enden an den Rändern des Containers oder des Abstands.
+  - : Spaltentrennlinien werden an Schnittpunkten mit Zeilenabständen immer unterbrochen. Die Segmente beginnen und enden an den Rändern des Containers oder der Abstände.
 
 ## Beschreibung
 
-Die Eigenschaft `column-rule-break` legt fest, ob Spaltentrennlinien beim Kreuzen von Zeilenabständen in Segmente unterteilt werden.
+Die Eigenschaft `column-rule-break` legt fest, ob Spaltentrennlinien beim Überqueren von Zeilenabständen in Segmente unterteilt werden.
 
-Spaltentrennlinien werden innerhalb eines Spaltenabstands als ein oder mehrere Segmente gezeichnet. Je nach Layout liegen diese Segmente zwischen benachbarten Grid-Elementen in getrennten Spalten, zwischen Flex-Elementen oder Flex-Zeilen abhängig von `flex-direction` oder zwischen Spalten eines Multi-Column-Layouts.
+Spaltentrennlinien werden innerhalb eines Spaltenabstands als ein oder mehrere Segmente gezeichnet. Diese Segmente befinden sich zwischen benachbarten Grid-Elementen in verschiedenen Spalten, zwischen Flex-Elementen oder Flex-Zeilen – abhängig von `flex-direction` – oder zwischen Spalten in mehrspaltigen Layouts.
 
-Die Eigenschaft `column-rule-break` bestimmt nur, ob eine Unterbrechung erfolgt. Standardmäßig entspricht die Unterbrechung zwischen den Segmenten der Höhe des Zeilenabstands, da jedes Segment am Rand des Abstands oder des Containers beginnt beziehungsweise endet. Wenn der Zeilenabstand `0` beträgt, ist die Unterbrechung möglicherweise nicht sichtbar. Die Endpositionen lassen sich mit den {{cssxref("column-rule-inset")}}-Eigenschaften steuern.
+Die Eigenschaft `column-rule-break` bestimmt nur, ob eine Unterbrechung erfolgt. Standardmäßig entspricht die Unterbrechung zwischen den Segmenten der Höhe des Zeilenabstands, da jedes Segment am Rand des Abstands oder des Containers beginnt und endet. Beträgt der Zeilenabstand `0`, ist diese Unterbrechung möglicherweise nicht sichtbar. Die Endpositionen können mit den Eigenschaften {{cssxref("column-rule-inset")}} gesteuert werden.
 
-Ist `column-rule-break` auf `none` gesetzt, gibt es keine Unterbrechungen. Die Spaltentrennlinie verläuft dann durchgehend, und Werte für `column-rule-inset` wirken sich nur auf den linken und rechten Rand der Spaltentrennlinie am Containerrand aus. Bei Unterbrechungen beeinflussen die `column-rule-inset`-Eigenschaften dagegen den Anfang und das Ende jedes Segments.
+Wenn `column-rule-break` auf `none` gesetzt ist, gibt es keine Unterbrechungen. In diesem Fall ist die Spaltentrennlinie durchgehend, und Werte für `column-rule-inset` wirken sich nur auf die Enden der Spaltentrennlinie am Containerrand aus. Bei Unterbrechungen wirken sich die Eigenschaften `column-rule-inset` auf den Anfang und das Ende jedes Segments aus.
 
-Die Eigenschaft `column-rule-break` kann zusammen mit {{cssxref("row-rule-break")}} über die Kurzschreibweise {{cssxref("rule-break")}} festgelegt werden.
+Die Eigenschaft `column-rule-break` kann zusammen mit der Eigenschaft {{cssxref("row-rule-break")}} über die Kurzschreibweise {{cssxref("rule-break")}} festgelegt werden.
 
-Ob eine Spaltentrennlinie standardmäßig aus einem einzigen durchgehenden Segment besteht oder an Zeilenabständen unterbrochen wird, hängt vom Containertyp ab.
+Ob eine Spaltentrennlinie standardmäßig ein einziges durchgehendes Segment bildet oder an Zeilenabständen unterbrochen wird, hängt vom Containertyp ab.
 
 ### Grid-Container
 
-In Grid-Containern verlaufen Spaltentrennlinien standardmäßig durch Kreuzungen mit Zeilenabständen hindurch. Das entspricht `column-rule-break: none`. Mit `column-rule-break: intersection` werden die Linien an jedem Zeilenabstand unterbrochen, den sie andernfalls kreuzen würden.
+In Grid-Containern verlaufen Spaltentrennlinien standardmäßig ohne Unterbrechung über Schnittpunkte mit Zeilenabständen hinweg. Dies entspricht `column-rule-break: none`. Mit `column-rule-break: intersection` werden die Linien an jedem Zeilenabstand unterbrochen, den sie sonst überqueren würden.
 
 ```html hidden
 <h1>Default rule breaks in grid</h1>
@@ -182,11 +182,11 @@ h2 {
 
 {{EmbedLiveSample("grid containers", "", "240")}}
 
-Standardmäßig werden Spaltentrennlinien nicht unterbrochen. Aktivieren Sie das Kontrollkästchen, um `column-rule-break` auf `intersection` zu setzen. Dadurch werden die ansonsten durchgehenden Linien an jeder Kreuzung unterbrochen. Die Unterbrechung zwischen den Segmenten entspricht standardmäßig der Höhe von {{cssxref("row-gap")}}, die hier auf `20px` gesetzt wurde.
+Standardmäßig werden Spaltentrennlinien nicht unterbrochen. Aktivieren Sie das Kontrollkästchen, um `column-rule-break` auf `intersection` zu setzen. Dadurch werden die sonst durchgehenden Linien an jedem kreuzförmigen Schnittpunkt unterbrochen. Standardmäßig entspricht die Unterbrechung zwischen den Segmenten der Höhe von {{cssxref("row-gap")}}, die hier auf `20px` gesetzt wurde.
 
 ### Flex-Container
 
-Bei Flexbox hängt es von `flex-direction` ab, ob Spaltentrennlinien standardmäßig an jedem Zeilenabstand unterbrochen werden. In horizontalen Schreibrichtungen werden sie bei `row` und `row-reverse` an jedem Zeilenabstand unterbrochen, was `column-rule-break: intersection` entspricht. Bei `column` und `column-reverse` verlaufen sie standardmäßig durchgehend, was `column-rule-break: none` entspricht.
+Ob Spaltentrennlinien in Flexbox standardmäßig an jedem Zeilenabstand unterbrochen werden, hängt von `flex-direction` ab. In horizontalen Schreibrichtungen werden sie bei `row` oder `row-reverse` an jedem Zeilenabstand unterbrochen; dies entspricht `column-rule-break: intersection`. Ist `flex-direction` auf `column` oder `column-reverse` gesetzt, ist die Spaltentrennlinie standardmäßig durchgehend; dies entspricht `column-rule-break: none`.
 
 ```html hidden
 <h1>Default rule breaks in flexbox</h1>
@@ -285,11 +285,11 @@ section {
 
 {{EmbedLiveSample("Flex containers", "", "300")}}
 
-In horizontalen Schreibrichtungen wirkt sich `column-rule-break: intersection` nur auf die Spaltentrennlinien in den Szenarien mit `column` und `column-reverse` aus.
+In horizontalen Schreibrichtungen wirkt sich `column-rule-break: intersection` nur bei `column` und `column-reverse` auf die Spaltentrennlinien aus.
 
-### Multi-Column-Container
+### Mehrspaltige Container
 
-In Multi-Column-Containern verhält sich der Standardwert `normal` wie `intersection`. Während die Zeilendekorationen standardmäßig durchgehend sind, werden Spaltentrennlinien an jeder Kreuzung unterbrochen. Sie werden an jedem Zeilenabstand in Segmente unterteilt, die jeweils am Rand des Abstands beginnen und enden. Diese Anfangs- und Endpositionen lassen sich mit den `column-rule-inset`-Eigenschaften ändern.
+In mehrspaltigen Containern verhält sich der Standardwert `normal` wie `intersection`. Während Zeilendekorationen standardmäßig durchgehend sind, werden Spaltentrennlinien an jedem Schnittpunkt unterbrochen. Sie werden an jedem Zeilenabstand in Segmente unterteilt, die jeweils am Rand des Abstands beginnen und enden. Diese Anfangs- und Endpositionen können mit den Eigenschaften `column-rule-inset` geändert werden.
 
 ```html hidden
 <h1>Default rule breaks in multi-col</h1>
@@ -384,7 +384,7 @@ label {
 
 {{EmbedLiveSample("multi-col containers", "", "540")}}
 
-Wenn Sie `none` auswählen, wird die Spaltentrennlinie nicht mehr in Segmente unterteilt. Stattdessen verläuft sie vom oberen bis zum unteren Rand des Containers. Mit den `column-rule-inset`-Eigenschaften können Sie die Enden der Spaltenabstandsdekorationen versetzen.
+Wenn Sie `none` auswählen, wird die Spaltentrennlinie nicht mehr in Segmente unterteilt. Stattdessen verläuft sie durchgehend vom oberen bis zum unteren Rand des Containers. Mit den Eigenschaften `column-rule-inset` können die Enden der Dekorationen innerhalb der Spaltenabstände versetzt werden.
 
 ## Formale Definition
 
@@ -398,11 +398,11 @@ Wenn Sie `none` auswählen, wird die Spaltentrennlinie nicht mehr in Segmente un
 
 ### Grundlegende Verwendung
 
-In diesem Beispiel verwenden wir `column-rule-break`, um die Spaltentrennlinien in einem Grid-Container an den Zeilenabständen zu unterbrechen. Wenn Sie `row-gap` ändern, ändert sich die Größe der Segmente.
+In diesem Beispiel verwenden wir die Eigenschaft `column-rule-break`, um die Spaltentrennlinien in einem Grid-Container an den Zeilenabständen zu unterbrechen. Eine Änderung der Eigenschaft `row-gap` verändert die Größe der Segmente.
 
 #### HTML
 
-Wir erstellen eine Liste mit 50 Einträgen und einen Schieberegler zur Auswahl der Breite des Zeilenabstands. Der Großteil des HTML-Codes ist der Kürze halber ausgeblendet.
+Wir erstellen eine Liste mit 50 Elementen und einen Schieberegler, mit dem sich die Breite des Zeilenabstands auswählen lässt. Der Großteil des HTML-Codes ist der Kürze halber ausgeblendet.
 
 ```html
 <ul>
@@ -477,7 +477,7 @@ Wir erstellen eine Liste mit 50 Einträgen und einen Schieberegler zur Auswahl d
 
 #### CSS
 
-Wir definieren die ungeordnete Liste als Container mit acht Spalten. Mit {{cssxref("grid-template-columns")}} erstellen wir Zeilen und Spalten und setzen {{cssxref("list-style-type")}} auf `none`, um die Aufzählungszeichen zu entfernen. Ein {{cssxref("gap")}} von `20px` schafft zwischen den Zeilen und Spalten genügend Platz für die durchgezogenen, `20px` breiten Zeilen- und Spaltentrennlinien. Mit {{cssxref("rule-overlap")}} legen wir fest, dass die Spaltendekoration über etwaigen Zeilendekorationen gezeichnet wird. Schließlich sorgen wir dafür, dass die Spaltentrennlinien an jeder Kreuzung unterbrochen werden.
+Wir definieren die ungeordnete Liste als Container mit acht Spalten. Mit der Eigenschaft {{cssxref("grid-template-columns")}} erstellen wir Zeilen und Spalten und setzen {{cssxref("list-style-type")}} auf `none`, um die Aufzählungszeichen zu entfernen. Mit {{cssxref("gap")}} von `20px` schaffen wir zwischen den Zeilen und Spalten genügend Platz für unsere durchgezogenen, `20px` breiten Zeilen- und Spaltentrennlinien. Mit der Eigenschaft {{cssxref("rule-overlap")}} legen wir fest, dass die Spaltendekoration über den Zeilendekorationen gezeichnet wird. Schließlich legen wir fest, dass die Spaltentrennlinien an jedem Schnittpunkt unterbrochen werden.
 
 ```css live-sample___basic
 ul {
@@ -494,7 +494,7 @@ ul {
 }
 ```
 
-Der restliche CSS-Code ist der Kürze halber ausgeblendet.
+Der übrige CSS-Code ist der Kürze halber ausgeblendet.
 
 ```css hidden live-sample___basic
 ol {
@@ -533,7 +533,7 @@ gap.addEventListener("input", () => {
 
 {{EmbedLiveSample("Basic", "", "600")}}
 
-Vergrößern Sie die Zeilenabstände und beobachten Sie, wie die Unterbrechungen zwischen den Spaltensegmenten wachsen. Verringern Sie den Zeilenabstand auf `0px`: Die Spaltendekoration wirkt nun durchgehend, ist es aber nicht! Der Abstand von `0px` zwischen den Segmenten ist möglicherweise nicht sichtbar. Die Segmente beginnen und enden dennoch am Rand des Abstands, sodass mit `column-rule-inset-*`-Eigenschaften festgelegte Versätze weiterhin gelten.
+Vergrößern Sie die Zeilenabstände und beobachten Sie, wie die Unterbrechungen zwischen den Spaltensegmenten wachsen. Verringern Sie den Zeilenabstand auf `0px`. Die Spaltendekoration erscheint nun durchgehend – das ist sie jedoch nicht! Der Abstand von `0px` zwischen den Segmenten ist möglicherweise nicht sichtbar, aber die Segmente beginnen und enden weiterhin am Abstand. Daher gelten auch weiterhin alle mit `column-rule-inset-*`-Eigenschaften festgelegten Versätze.
 
 ## Spezifikationen
 
@@ -546,9 +546,10 @@ Vergrößern Sie die Zeilenabstände und beobachten Sie, wie die Unterbrechungen
 ## Siehe auch
 
 - {{cssxref("row-rule-break")}}
-- Kurzschreibweise {{cssxref("rule-break")}}
-- Kurzschreibweise {{cssxref("rule-inset")}}
+- {{cssxref("rule-break")}}-Kurzschreibweise
+- {{cssxref("rule-inset")}}-Kurzschreibweise
 - {{cssxref("rule-overlap")}}
 - {{cssxref("rule-visibility-items")}}
-- Kurzschreibweise {{cssxref("rule")}}
+- {{cssxref("rule")}}-Kurzschreibweise
+- Leitfaden zum [Festlegen von Versätzen für Trennlinien](/de/docs/Web/CSS/Guides/Gaps/Rule_insets)
 - Modul [CSS-Abstände](/de/docs/Web/CSS/Guides/Gaps)

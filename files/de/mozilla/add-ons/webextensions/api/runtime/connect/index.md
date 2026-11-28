@@ -2,19 +2,21 @@
 title: runtime.connect()
 slug: Mozilla/Add-ons/WebExtensions/API/runtime/connect
 l10n:
-  sourceCommit: 09109b6f9444d22215ba330ec1e64e73980b2a6c
+  sourceCommit: a7a29a52744438c207ab630908ce027b5d3c5de0
 ---
 
-Stellen Sie eine Verbindung zwischen verschiedenen Kontexten innerhalb der Erweiterung her.
+Stellt eine Verbindung zwischen verschiedenen Kontexten innerhalb einer Erweiterung her.
 
-Diese Funktion kann aufgerufen werden:
+Sie können diese Funktion aufrufen:
 
-- in den Inhalts-Skripten einer Erweiterung, um eine Verbindung mit den Hintergrund-Skripten der Erweiterung (oder ähnlich privilegierten Skripten, wie Popup-Skripten oder Optionsseiten-Skripten) herzustellen.
-- in den Hintergrund-Skripten einer Erweiterung (oder ähnlich privilegierten Skripten), um eine Verbindung mit einer anderen Erweiterung herzustellen.
+- in den Content-Skripten einer Erweiterung, um eine Verbindung zu den Hintergrundskripten der Erweiterung herzustellen (oder zu Skripten mit ähnlichen Berechtigungen, etwa Popup-Skripten oder Skripten für Optionsseiten).
+- in den Hintergrundskripten einer Erweiterung (oder in Skripten mit ähnlichen Berechtigungen), um eine Verbindung zu einer anderen Erweiterung herzustellen.
 
-Beachten Sie, dass Sie diese Funktion nicht verwenden können, um eine Erweiterung mit ihren Inhalts-Skripten zu verbinden. Verwenden Sie dafür {{WebExtAPIRef('tabs.connect()')}}.
+Beachten Sie, dass Sie mit dieser Funktion keine Verbindung von einer Erweiterung zu ihren Content-Skripten herstellen können. Verwenden Sie dazu {{WebExtAPIRef('tabs.connect()')}}.
 
-Standardmäßig ermöglicht diese Verbindung der Erweiterung den Nachrichtenaustausch mit sich selbst oder einer anderen Erweiterung (falls `extensionId` angegeben ist). Der [`externally_connectable`](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/externally_connectable) Manifest-Schlüssel kann jedoch verwendet werden, um die Kommunikation mit bestimmten Erweiterungen zu beschränken und die Kommunikation mit Websites zu ermöglichen. Verbindungen innerhalb der Erweiterung lösen das {{WebExtAPIRef('runtime.onConnect')}} Ereignis aus, Verbindungen von anderen Erweiterungen oder Webseiten lösen das {{WebExtAPIRef('runtime.onConnectExternal')}} Ereignis aus.
+Standardmäßig ermöglicht diese Verbindung der Erweiterung, Nachrichten mit sich selbst oder einer anderen Erweiterung auszutauschen (wenn `extensionId` angegeben ist). Mit dem Manifest-Schlüssel [`externally_connectable`](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/externally_connectable) lässt sich die Kommunikation jedoch auf bestimmte Erweiterungen beschränken und die Kommunikation mit Websites ermöglichen. Verbindungen innerhalb der Erweiterung lösen das Ereignis {{WebExtAPIRef('runtime.onConnect')}} aus; Verbindungen von anderen Erweiterungen oder Webseiten lösen das Ereignis {{WebExtAPIRef('runtime.onConnectExternal')}} aus.
+
+Über die Verbindung gesendete Nachrichten werden serialisiert. Firefox serialisiert Nachrichten mit dem [Structured-Clone-Algorithmus](/de/docs/Web/API/Web_Workers_API/Structured_clone_algorithm). Chrome und Safari verwenden standardmäßig die JSON-Serialisierung, können aber über den Manifest-Schlüssel [`message_serialization`](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/message_serialization) so eingestellt werden, dass sie den Structured-Clone-Algorithmus verwenden.
 
 ## Syntax
 
@@ -28,25 +30,25 @@ let port = browser.runtime.connect(
 ### Parameter
 
 - `extensionId` {{optional_inline}}
-  - : `string`. Die ID der Erweiterung, zu der die Verbindung hergestellt werden soll. Wenn das Ziel eine ID explizit mit dem Schlüssel [browser_specific_settings](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_specific_settings) in manifest.json festgelegt hat, sollte `extensionId` diesen Wert haben. Andernfalls sollte es die für das Ziel generierte ID haben.
+  - : `string`. Die ID der Erweiterung, zu der die Verbindung hergestellt werden soll. Wenn für die Zielerweiterung mithilfe des Schlüssels [browser_specific_settings](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_specific_settings) in manifest.json ausdrücklich eine ID festgelegt wurde, sollte `extensionId` diesen Wert haben. Andernfalls sollte `extensionId` die für die Zielerweiterung generierte ID haben.
 - `connectInfo` {{optional_inline}}
-  - : `object`. Details zur Verbindung:
+  - : `object`. Details der Verbindung:
     - `name` {{optional_inline}}
-      - : `string`. Wird in {{WebExtAPIRef("runtime.onConnect")}} übergeben für Prozesse, die auf das Verbindungsevent warten.
+      - : `string`. Wird an {{WebExtAPIRef("runtime.onConnect")}} für Prozesse übergeben, die auf das Verbindungsereignis warten.
     - `includeTlsChannelId` {{optional_inline}}
-      - : `boolean`. Ob die TLS-Kanal-ID in {{WebExtAPIRef("runtime.onConnectExternal")}} übergeben wird für Prozesse, die auf das Verbindungsevent warten.
+      - : `boolean`. Gibt an, ob die TLS-Kanal-ID an {{WebExtAPIRef("runtime.onConnectExternal")}} für Prozesse übergeben wird, die auf das Verbindungsereignis warten.
 
 ### Rückgabewert
 
-{{WebExtAPIRef('runtime.Port')}}. Port, über den Nachrichten gesendet und empfangen werden können. Das `onDisconnect` Ereignis des Ports wird ausgelöst, wenn die Erweiterung nicht existiert.
+{{WebExtAPIRef('runtime.Port')}}. Port, über den Nachrichten gesendet und empfangen werden können. Das Ereignis `onDisconnect` des Ports wird ausgelöst, wenn die Erweiterung nicht existiert.
 
 ## Beispiele
 
-Dieses Inhalts-Skript:
+Dieses Content-Skript:
 
-- stellt eine Verbindung zum Hintergrund-Skript her und speichert den `Port` in einer Variablen namens `myPort`.
-- hört auf Nachrichten auf `myPort` und protokolliert sie.
-- sendet Nachrichten an das Hintergrund-Skript unter Verwendung von `myPort`, wenn der Benutzer auf das Dokument klickt.
+- stellt eine Verbindung zum Hintergrundskript her und speichert den `Port` in einer Variablen namens `myPort`.
+- wartet auf Nachrichten an `myPort` und protokolliert sie.
+- sendet über `myPort` Nachrichten an das Hintergrundskript, wenn der Benutzer auf das Dokument klickt.
 
 ```js
 // content-script.js
@@ -64,15 +66,15 @@ document.body.addEventListener("click", () => {
 });
 ```
 
-Das zugehörige Hintergrund-Skript:
+Das zugehörige Hintergrundskript:
 
-- hört auf Verbindungsversuche vom Inhalts-Skript.
-- wenn es einen Verbindungsversuch erhält:
+- wartet auf Verbindungsversuche des Content-Skripts.
+- wenn es einen Verbindungsversuch empfängt:
   - speichert es den Port in einer Variablen namens `portFromCS`.
-  - sendet dem Inhalts-Skript eine Nachricht über den Port.
-  - beginnt, Nachrichten zu hören, die auf dem Port empfangen werden, und protokolliert sie.
+  - sendet es dem Content-Skript über den Port eine Nachricht.
+  - beginnt es, auf Nachrichten zu warten, die über den Port empfangen werden, und protokolliert sie.
 
-- sendet Nachrichten an das Inhalts-Skript unter Verwendung von `portFromCS`, wenn der Benutzer auf die Browseraktion der Erweiterung klickt.
+- sendet über `portFromCS` Nachrichten an das Content-Skript, wenn der Benutzer auf die Browser-Aktion der Erweiterung klickt.
 
 ```js
 // background-script.js
@@ -102,34 +104,34 @@ browser.browserAction.onClicked.addListener(() => {
 {{Compat}}
 
 > [!NOTE]
-> Diese API basiert auf der [`chrome.runtime`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-connect) API von Chromium. Diese Dokumentation ist abgeleitet von [`runtime.json`](https://chromium.googlesource.com/chromium/src/+/master/extensions/common/api/runtime.json) im Chromium-Code.
+> Diese API basiert auf der [`chrome.runtime`](https://developer.chrome.com/docs/extensions/reference/api/runtime#method-connect)-API von Chromium. Diese Dokumentation basiert auf [`runtime.json`](https://chromium.googlesource.com/chromium/src/+/master/extensions/common/api/runtime.json) im Chromium-Code.
 
 <!--
-// Copyright 2015 The Chromium Authors. Alle Rechte vorbehalten.
+// Copyright 2015 The Chromium Authors. All rights reserved.
 //
-// Die Weitergabe und Verwendung in Quell- und Binärformen, mit oder ohne
-// Modifikation, ist unter den folgenden Bedingungen erlaubt:
+// Redistribution and use in source and binary forms, with or without
+// modification, are permitted provided that the following conditions are
+// met:
 //
-//    * Weiterverteilungen des Quellcodes müssen den obigen Urheberrechtshinweis,
-// diese Liste der Bedingungen und den folgenden Haftungsausschluss enthalten.
-//    * Weiterverteilungen in binärer Form müssen den obigen
-// Urheberrechtshinweis, diese Liste der Bedingungen und den folgenden Haftungsausschluss
-// in der Dokumentation und/oder anderen Materialien enthalten, die mit der
-// Verteilung geliefert werden.
-//    * Weder der Name von Google Inc. noch die Namen seiner
-// Beitragenden dürfen verwendet werden, um Produkte zu unterstützen oder zu fördern, die aus
-// dieser Software abgeleitet sind, ohne spezifische vorherige schriftliche Genehmigung.
+//    * Redistributions of source code must retain the above copyright
+// notice, this list of conditions and the following disclaimer.
+//    * Redistributions in binary form must reproduce the above
+// copyright notice, this list of conditions and the following disclaimer
+// in the documentation and/or other materials provided with the
+// distribution.
+//    * Neither the name of Google Inc. nor the names of its
+// contributors may be used to endorse or promote products derived from
+// this software without specific prior written permission.
 //
-// DIESE SOFTWARE WIRD VON DEN COPYRIGHTINHABERN UND BEITRAGENDEN
-// "WIE BESEHEN" BEREITGESTELLT UND JEGLICHE AUSDRÜCKLICHE ODER STILLSCHWEIGENDE GEWÄHRLEISTUNGEN,
-// EINSCHLIESSLICH, ABER NICHT BESCHRÄNKT AUF, DIE STILLSCHWEIGENDEN GEWÄHRLEISTUNGEN DER MARKTGÄNGIGKEIT UND
-// EIGNUNG FÜR EINEN BESTIMMTEN ZWECK WERDEN ABGELEHNT. IN KEINEM FALL SOLLEN DIE INHABER DER COPYRIGHTS
-// ODER BEITRAGENDEN HAFTBAR GEMACHT WERDEN FÜR JEGLICHE DIREKTEN, INDIREKTEN, ZUFÄLLIGEN,
-// SPEZIELLEN, EXEMPLARISCHEN ODER FOLGESCHÄDEN (EINSCHLIESSLICH, ABER NICHT
-// BESCHRÄNKT AUF, BESCHAFFUNG VON ERSATZWARE ODER -DIENSTLEISTUNGEN; VERLUST VON
-// NUTZUNGSDATEN ODER -GEWINNEN; ODER BETRIEBSUNTERBRECHUNG) JEDOCH
-// ENTSTANDEN UND UNABHÄNGIG VON DER HAFTUNGSTHEORIE, OB IN
-// VERTRAG, STRENGER HAFTUNG ODER UNERLAUBTER HANDLUNG (EINSCHLIESSLICH
-// FAHRLÄSSIGKEIT ODER ANDERWEITIG) IN VERBINDUNG MIT DER VERWENDUNG DIESER
-// SOFTWARE, SELBST WENN DER MÖGLICHKEIT EINER SOLCHEN SCHÄDEN GESAGT WURDE.
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -->
