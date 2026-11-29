@@ -1,41 +1,41 @@
 ---
-title: "HTML: Erstellung des Inhalts"
-short-title: Erstellung des Inhalts
+title: "HTML: Inhalte erstellen"
+short-title: Inhalte erstellen
 slug: Learn_web_development/Getting_started/Your_first_website/Creating_the_content
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 4912184e504098f880380f930d3c159bb2f4456e
 ---
 
 {{PreviousMenuNext("Learn_web_development/Getting_started/Your_first_website/What_will_your_website_look_like", "Learn_web_development/Getting_started/Your_first_website/Styling_the_content", "Learn_web_development/Getting_started/Your_first_website")}}
 
-HTML (**H**yper**T**ext **M**arkup **L**anguage) ist der Code, der verwendet wird, um eine Webseite und deren Inhalt zu strukturieren. Dieser Artikel bietet ein grundlegendes Verständnis von HTML und seiner Funktionalität und zeigt Ihnen, wie Sie den grundlegenden Inhalt für Ihre erste Website erstellen.
+HTML (**H**yper**T**ext **M**arkup **L**anguage) ist der Code, mit dem eine Webseite und ihre Inhalte strukturiert werden. Dieser Artikel vermittelt ein grundlegendes Verständnis von HTML und seiner Funktionsweise und zeigt Ihnen, wie Sie die grundlegenden Inhalte für Ihre erste Website erstellen.
 
 <table>
   <tbody>
     <tr>
       <th scope="row">Voraussetzungen:</th>
       <td>
-        Grundlegende Vertrautheit mit Ihrem Betriebssystem, der Basissoftware, die Sie zum Erstellen einer Website verwenden werden, und Dateisystemen.
+        Grundlegende Vertrautheit mit dem Betriebssystem Ihres Computers, der Software, die Sie zum Erstellen einer Website verwenden, und Dateisystemen.
       </td>
     </tr>
     <tr>
       <th scope="row">Lernziele:</th>
       <td>
         <ul>
-          <li>Der Zweck und die Funktion von HTML.</li>
-          <li>Die grundlegenden Teile der HTML-Syntax — öffnende und schließende Tags, Elemente, Attribute, Kopf, Körper.</li>
-          <li>Häufige HTML-Elemente einschließlich Absätze, Überschriften, Bilder, Listen und Links.</li>
+          <li>Zweck und Funktionsweise von HTML.</li>
+          <li>Die grundlegenden Bestandteile der HTML-Syntax – öffnende und schließende Tags, Elemente, Attribute, head und body.</li>
+          <li>Häufig verwendete HTML-Elemente, darunter Absätze, Überschriften, Bilder, Listen und Links.</li>
         </ul>
       </td>
     </tr>
   </tbody>
 </table>
 
-## Was ist also HTML?
+## Was ist HTML?
 
-HTML ist eine _Auszeichnungssprache_, die aus einer Reihe von **{{Glossary("element", "Elementen")}}** besteht, die verwendet werden, um Textinhalte einzuschließen (oder zu umschließen), um deren Struktur zu definieren und sie auf eine bestimmte Weise reagieren zu lassen.
+HTML ist eine _Auszeichnungssprache_, die aus einer Reihe von **{{Glossary("element", "Elementen")}}** besteht. Mit ihnen werden Textinhalte umschlossen, um ihre Struktur festzulegen und zu bestimmen, wie sie dargestellt werden.
 
-Schauen wir uns ein Beispiel an — der folgende Inhalt wird alle in einer Zeile angezeigt, wenn er auf einer Webseite angezeigt wird, da er in keiner Weise strukturiert ist:
+Sehen wir uns ein Beispiel an: Der folgende Inhalt würde auf einer Webseite vollständig in einer Zeile angezeigt, da er keinerlei Struktur hat:
 
 ```plain
 Instructions for life:
@@ -44,7 +44,7 @@ Sleep
 Repeat
 ```
 
-Wenn wir diesen Inhalt mit den folgenden HTML-Elementen umschließen, können wir aus dieser einzelnen Zeile einen Absatz ({{htmlelement("p")}}) und drei Aufzählungspunkte ({{htmlelement("li")}}) machen:
+Wenn wir diesen Inhalt mit den folgenden HTML-Elementen umschließen, können wir aus der einzelnen Zeile einen Absatz ({{htmlelement("p")}}) und drei Aufzählungspunkte ({{htmlelement("li")}}) machen:
 
 ```html live-sample___basic-html
 <p>Instructions for life:</p>
@@ -56,21 +56,21 @@ Wenn wir diesen Inhalt mit den folgenden HTML-Elementen umschließen, können wi
 </ul>
 ```
 
-Dieses HTML wird in einem Webbrowser wie folgt gerendert:
+Dieses HTML wird in einem Webbrowser wie folgt dargestellt:
 
 {{EmbedLiveSample("basic-html", "100%", "140px")}}
 
-Neben der Strukturierung von Text hat HTML viele andere Anwendungen — Texte oder Bilder verlinken zu anderen Webseiten, Einbetten von Bildern oder Videos, Erstellen von Datentabellen und so weiter.
+Neben der Strukturierung von Text hat HTML viele weitere Einsatzmöglichkeiten: Text oder Bilder können mit anderen Webseiten verlinkt, Bilder oder Videos eingebettet und Datentabellen erstellt werden.
 
 > [!NOTE]
-> Scrimbas [HTML-Tags](https://scrimba.com/frontend-path-c0j/~0g?via=mdn) <sup>[_MDN-Lernpartner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup> ist eine interaktive Lektion, die Übungen zu den HTML-Grundlagen bietet, einschließlich Überschriften.
+> [HTML tags](https://scrimba.com/frontend-path-c0j/~0g?via=mdn) von Scrimba <sup>[_MDN-Lernpartner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup> ist eine interaktive Lektion, in der Sie die HTML-Grundlagen einschließlich Überschriften üben können.
 
-## Erstellen Ihres ersten HTML-Dokuments
+## Ihr erstes HTML-Dokument erstellen
 
-Sehen wir uns an, wie einzelne Elemente kombiniert werden, um eine HTML-Seite zu erstellen. In diesem Abschnitt erstellen Sie eine einfache HTML-Datei und werfen einen Blick darauf, woraus sie besteht.
+Sehen wir uns an, wie einzelne Elemente zu einer HTML-Seite zusammengesetzt werden. In diesem Abschnitt erstellen Sie eine einfache HTML-Datei und betrachten ihre Bestandteile.
 
-1. Erstellen Sie in Ihrem `web-projects`-Ordner einen neuen Ordner namens `first-website`.
-2. Erstellen Sie in `first-website` eine neue Datei namens `index.html` und fügen Sie den folgenden Code genau so ein, wie er angezeigt wird:
+1. Erstellen Sie im Ordner `web-projects` einen weiteren Ordner namens `first-website`.
+2. Erstellen Sie in `first-website` eine neue Datei namens `index.html` und fügen Sie den folgenden Code genau wie gezeigt ein:
 
 ```html
 <!doctype html>
@@ -86,63 +86,63 @@ Sehen wir uns an, wie einzelne Elemente kombiniert werden, um eine HTML-Seite zu
 </html>
 ```
 
-Hier haben wir Folgendes:
+Der Code enthält Folgendes:
 
-- `<!doctype html>`: Der {{Glossary("Doctype", "Doctype")}} ist ein erforderliches Präambel. In den Anfängen von HTML (circa 1991/92) sollten Doctypes als Links zu einem Satz von Regeln fungieren, denen die HTML-Seite folgen musste, um als gutes HTML zu gelten, was automatische Fehlerüberprüfung und andere nützliche Dinge bedeuten konnte. Heutzutage jedoch, tun sie nicht viel und werden im Grunde nur benötigt, um sicherzustellen, dass Ihr Dokument korrekt funktioniert. Das ist alles, was Sie derzeit darüber wissen müssen.
-- `<html></html>`: Das {{htmlelement("html")}}-Element umschließt den gesamten Inhalt der gesamten Seite und wird manchmal als **Root-Element** bezeichnet. Es enthält auch das `lang`-Attribut, das die Hauptsprache des Dokuments festlegt.
-- `<head></head>`: Das {{htmlelement("head")}}-Element fungiert als Container für alle Dinge, die Sie auf der HTML-Seite aufnehmen möchten, die _nicht_ der Inhalt sind, den Sie den Betrachtern Ihrer Seite zeigen. Dazu gehören Dinge wie {{Glossary("keyword", "Schlüsselwörter")}} und eine Seitenbeschreibung, die in den Suchergebnissen erscheinen soll, {{Glossary("CSS", "CSS")}} zur Gestaltung des Inhalts, Zeichensatzdeklarationen und mehr.
-- `<meta charset="utf-8">`: Dieses Element legt den Zeichensatz fest, den Ihr Dokument verwenden soll, nämlich {{Glossary("UTF-8", "UTF-8")}}, das die meisten Zeichen aus der großen Mehrheit der geschriebenen Sprachen umfasst. Im Wesentlichen kann es nun jeden Textinhalt verarbeiten, den Sie darauf setzen könnten. Es gibt keinen Grund, dies nicht zu setzen, und es kann helfen, einige Probleme später zu vermeiden.
-- `<meta name="viewport" content="width=device-width">`: Dieses [Viewport-Element](/de/docs/Web/CSS/Guides/CSSOM_view/Viewport_concepts#mobile_viewports) stellt sicher, dass die Seite in der Breite des Browser-Viewports gerendert wird, was verhindert, dass mobile Browser Seiten breiter als die Ansicht rendern und sie dann verkleinern.
-- `<title></title>`: Das {{htmlelement("title")}}-Element legt den Titel Ihrer Seite fest, der im Browser-Tab erscheint, in dem die Seite geladen wird. Es wird auch verwendet, um die Seite zu beschreiben, wenn Sie sie als Lesezeichen/Favorit speichern.
-- `<body></body>`: Das {{htmlelement("body")}}-Element enthält _alle_ Inhalte, die Sie Webnutzer zeigen möchten, wenn sie Ihre Seite besuchen, sei es Text, Bilder, Videos, Spiele, abspielbare Audiotracks oder was auch immer. Momentan enthält es nur ein `<img>`-Element, aber wir werden später noch mehr Inhalte hinzufügen.
+- `<!doctype html>`: Der {{Glossary("Doctype", "Doctype")}} ist eine erforderliche Präambel. In den frühen Tagen von HTML (etwa 1991/92) sollten Doctypes auf Regeln verweisen, die eine HTML-Seite einhalten musste, um als gültiges HTML zu gelten. Das konnte eine automatische Fehlerprüfung und andere nützliche Funktionen ermöglichen. Heute bewirken sie allerdings nicht mehr viel und werden im Wesentlichen nur benötigt, damit sich Ihr Dokument korrekt verhält. Mehr müssen Sie darüber vorerst nicht wissen.
+- `<html></html>`: Das {{htmlelement("html")}}-Element umschließt den gesamten Inhalt der Seite und wird manchmal als **Wurzelelement** bezeichnet. Es enthält außerdem das {{Glossary("Attribute", "Attribut")}} `lang`, das die Hauptsprache des Dokuments festlegt.
+- `<head></head>`: Das {{htmlelement("head")}}-Element dient als Container für alles, was Sie in die HTML-Seite aufnehmen möchten, das aber _nicht_ zum Inhalt gehört, den Besucher Ihrer Seite sehen. Dazu zählen beispielsweise {{Glossary("keyword", "Schlüsselwörter")}} und eine Seitenbeschreibung für Suchergebnisse, {{Glossary("CSS", "CSS")}} zur Gestaltung der Inhalte und Angaben zum Zeichensatz.
+- `<meta charset="utf-8">`: Dieses Element legt den Zeichensatz des Dokuments auf {{Glossary("UTF-8", "UTF-8")}} fest. Dieser umfasst die meisten Zeichen der überwiegenden Mehrheit geschriebener Sprachen. Damit kann Ihr Dokument praktisch alle Textinhalte verarbeiten, die Sie einfügen möchten. Es gibt keinen Grund, diese Angabe wegzulassen; sie kann später einige Probleme vermeiden.
+- `<meta name="viewport" content="width=device-width">`: Dieses [Viewport-Element](/de/docs/Web/CSS/Guides/CSSOM_view/Viewport_concepts#mobile_viewports) sorgt dafür, dass die Seite in der Breite des Browser-Viewports dargestellt wird. Dadurch wird verhindert, dass mobile Browser Seiten zunächst breiter als den Viewport darstellen und anschließend verkleinern.
+- `<title></title>`: Das {{htmlelement("title")}}-Element legt den Titel Ihrer Seite fest. Dieser erscheint im Browser-Tab, in dem die Seite geöffnet ist. Er wird auch verwendet, um die Seite zu beschreiben, wenn Sie ein Lesezeichen dafür anlegen oder sie als Favoriten speichern.
+- `<body></body>`: Das {{htmlelement("body")}}-Element enthält _alle_ Inhalte, die Besucher Ihrer Webseite sehen sollen – ob Text, Bilder, Videos, Spiele, abspielbare Audiodateien oder etwas anderes. Im Moment enthält es nur ein einzelnes `<img>`-Element, aber später werden wir weitere Inhalte hinzufügen.
 
 > [!NOTE]
-> Die meisten HTML-Elemente bestehen aus einem **öffnenden Tag** (zum Beispiel, `<body>`), gefolgt vom Inhalt des Elements, gefolgt von einem **schließenden Tag** (zum Beispiel, `</body>`). Einige HTML-Elemente haben auch **Attribute**, die zusätzliche Einstellungen oder Informationen über das Element enthalten — siehe zum Beispiel `charset`, `name` und `src` in unserem Codebeispiel.
+> Die meisten HTML-Elemente bestehen aus einem **öffnenden Tag** (beispielsweise `<body>`), dem Inhalt des Elements und einem **schließenden Tag** (beispielsweise `</body>`). Manche HTML-Elemente haben außerdem **Attribute**, die zusätzliche Einstellungen oder Informationen zum Element enthalten – in unserem Codebeispiel etwa `charset`, `name` und `src`.
 
-## Einbetten von Bildern
+## Bilder einbetten
 
-Richten wir unsere Aufmerksamkeit auf das {{htmlelement("img")}}-Element:
+Sehen wir uns nun das {{htmlelement("img")}}-Element an:
 
 ```html
 <img src="" alt="My test image" />
 ```
 
-Dies bettet ein Bild auf unserer Seite an der Position ein, an der es erscheint. Es tut dies über das `src`- (source) Attribut, das den Pfad zur Bilddatei enthält, die wir einbetten möchten.
+Es bettet an der entsprechenden Stelle ein Bild in unsere Seite ein. Dafür verwendet es das Attribut `src` (source), das den Pfad zur Bilddatei enthält, die wir einbetten möchten.
 
-Wir haben auch ein `alt`- (alternative) Attribut hinzugefügt. Im [`alt`-Attribut](/de/docs/Web/HTML/Reference/Elements/img#authoring_meaningful_alternate_descriptions) geben Sie beschreibenden Text für Benutzer an, die das Bild nicht sehen können, möglicherweise aus den folgenden Gründen:
+Wir haben außerdem ein Attribut `alt` (alternative) hinzugefügt. Im [Attribut `alt`](/de/docs/Web/HTML/Reference/Elements/img#authoring_meaningful_alternate_descriptions) geben Sie einen beschreibenden Text für Personen an, die das Bild nicht sehen können. Dafür kann es beispielsweise folgende Gründe geben:
 
-1. Sie sind sehbehindert. Benutzer mit erheblichen Sehbehinderungen verwenden oft Werkzeuge namens Screenreader, um ihnen den Alternativtext vorzulesen.
-2. Etwas ist schiefgelaufen, was dazu führt, dass das Bild nicht angezeigt wird. Wenn das `src`-Attribut keinen gültigen Pfad zu einem Bild enthält, wird stattdessen der Alternativtext angezeigt:
+1. Sie haben eine Sehbeeinträchtigung. Menschen mit erheblichen Sehbeeinträchtigungen verwenden häufig Programme namens Screenreader, die ihnen den Alternativtext vorlesen.
+2. Ein Fehler verhindert, dass das Bild angezeigt wird. Wenn das Attribut `src` keinen gültigen Pfad zu einem Bild enthält, wird stattdessen der Alternativtext angezeigt:
 
-   ![The words: my test image](alt-text-example.png)
+   ![Die Worte: my test image](alt-text-example.png)
 
-Der von Ihnen geschriebene Alternativtext sollte dem Leser genügend Informationen geben, damit er eine gute Vorstellung davon hat, was das Bild vermittelt. In diesem Beispiel ist unser aktueller Text "Mein Testbild" nicht gut, da er keine beschreibenden Informationen über das Bild vermittelt. Eine viel bessere Alternative für unser Firefox-Logo wäre "Das Firefox-Logo: ein flammender Fuchs, der die Erde umgibt."
-
-> [!NOTE]
-> Elemente wie `<img>` haben keinen Inhalt oder Schließ-Tag und werden daher **leere** (oder **{{Glossary("void_element", "void")}}**) Elemente genannt. Sie werden manchmal mit einem **nachgestellten Schrägstrich** am Ende ihres einzigen Tags geschrieben (`<img />`), aber das ist optional.
-
-Lassen Sie nun Ihr Bild anzeigen.
-
-1. Erstellen Sie im Ordner `first-website` einen neuen Ordner namens `images`, und legen Sie das von Ihnen gewählte Bild aus dem vorherigen Beispiel in diesem Ordner ab.
-2. Geben Sie im Wert des `src`-Attributs des `<img>`-Tags den Pfad zu Ihrem Bild ein. Es befindet sich in einem Ordner namens `images`, der sich im selben Verzeichnis wie Ihre `index.html`-Datei befindet, daher wird der Pfad `images/` plus der Name Ihres Bildes sein. Wenn Ihr Bild beispielsweise `firefox-icon.png` hieße, würde Ihr `src`-Attribut folgendermaßen aussehen: `src="images/firefox-icon.png"`.
-3. Ersetzen Sie den Wert des `alt`-Attributs — `My test image` — durch einen Text, der Ihr Bild besser beschreibt.
-4. Öffnen Sie Ihre `index.html`-Datei in einem Webbrowser. Sie sollten Ihr Bild angezeigt sehen. Wenn nicht, überprüfen Sie Ihr `<img>`-Element anhand unseres Codes; stellen Sie sicher, dass es keine fehlende Syntax wie Anführungszeichen gibt. Vergewissern Sie sich, dass der Bilddateiname korrekt ist.
-
-Wenn das Bild sehr groß ist und daher nicht auf den Bildschirm passt, machen Sie sich keine Sorgen. Wir werden dieses Problem im nächsten Artikel beheben.
+Der Alternativtext sollte genügend Informationen enthalten, damit Leser eine gute Vorstellung davon bekommen, was das Bild vermittelt. In diesem Beispiel ist der aktuelle Text „My test image“ ungeeignet, weil er das Bild nicht beschreibt. Eine deutlich bessere Alternative für unser Firefox-Logo wäre „Das Firefox-Logo: ein flammender Fuchs, der die Erde umschließt.“
 
 > [!NOTE]
-> Erfahren Sie mehr über die Verwendung eines `alt`-Attributs für Bilder in verschiedenen Situationen in unserem [Tutorial zu barrierefreien Multimedia-Inhalten](/de/docs/Learn_web_development/Core/Accessibility/Multimedia) und [Ein alt Entscheidungsbaum](https://www.w3.org/WAI/tutorials/images/decision-tree/).
+> Elemente wie `<img>` haben weder Inhalt noch ein schließendes Tag und werden daher als **leere** (oder **{{Glossary("void_element", "Void-")}}**)Elemente bezeichnet. Manchmal werden sie mit einem **abschließenden Schrägstrich** am Ende ihres einzigen Tags geschrieben (`<img />`); dieser ist jedoch optional.
 
-## Text mit Markup versehen
+Sorgen wir nun dafür, dass Ihr Bild angezeigt wird.
 
-Dieser Abschnitt behandelt einige wesentliche HTML-Elemente, die Sie für die Auszeichnung von Text verwenden werden.
+1. Erstellen Sie im Ordner `first-website` einen neuen Ordner namens `images` und legen Sie das Bild, das Sie im vorherigen Beispiel ausgewählt haben, darin ab.
+2. Tragen Sie im Attribut `src` des Tags `<img>` den Pfad zu Ihrem Bild ein. Es liegt im Ordner `images`, der sich im selben Verzeichnis wie Ihre Datei `index.html` befindet. Der Pfad besteht daher aus `images/` und dem Namen Ihres Bildes. Wenn Ihr Bild beispielsweise `firefox-icon.png` heißt, sieht Ihr Attribut `src` so aus: `src="images/firefox-icon.png"`.
+3. Ersetzen Sie den Wert des Attributs `alt` – `My test image` – durch einen Text, der Ihr Bild besser beschreibt.
+4. Öffnen Sie Ihre Datei `index.html` in einem Webbrowser. Ihr Bild sollte angezeigt werden. Falls nicht, vergleichen Sie Ihr `<img>`-Element mit unserem Code. Achten Sie darauf, dass keine Bestandteile der Syntax fehlen, etwa die Anführungszeichen, und dass der Dateiname des Bildes stimmt.
+
+Wenn das Bild sehr groß ist und deshalb nicht auf den Bildschirm passt, ist das kein Problem. Wir beheben das im nächsten Artikel.
 
 > [!NOTE]
-> Scrimbas [Die Grundlagen von semantischem HTML](https://scrimba.com/the-frontend-developer-career-path-c0j/~0xid?via=mdn) <sup>[_MDN-Lernpartner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup> ist eine interaktive Lektion, die eine nützliche Beschreibung von HTML bietet, mit besonderem Schwerpunkt darauf, warum der _semantische_ Aspekt davon wichtig ist.
+> Mehr über die Verwendung des Attributs `alt` für Bilder in unterschiedlichen Situationen erfahren Sie in unserem [Tutorial zu barrierefreien Multimedia-Inhalten](/de/docs/Learn_web_development/Core/Accessibility/Multimedia) und in [An alt Decision Tree](https://www.w3.org/WAI/tutorials/images/decision-tree/).
+
+## Text auszeichnen
+
+In diesem Abschnitt lernen Sie einige wichtige HTML-Elemente kennen, mit denen Sie Text auszeichnen können.
+
+> [!NOTE]
+> [The basics of semantic HTML](https://scrimba.com/the-frontend-developer-career-path-c0j/~0xid?via=mdn) von Scrimba <sup>[_MDN-Lernpartner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup> ist eine interaktive Lektion, die HTML verständlich erklärt und besonders darauf eingeht, warum der _semantische_ Aspekt wichtig ist.
 
 ### Überschriften
 
-Überschriftselemente ermöglichen es Ihnen, bestimmte Teile Ihres Inhalts als Überschriften oder Unterüberschriften festzulegen. Auf die gleiche Weise, wie ein Buch einen Haupttitel, Kapitelüberschriften und Untertitel hat, kann ein HTML-Dokument dies auch. HTML enthält 6 Überschriftsstufen, {{htmlelement("Heading_Elements", "&lt;h1&gt;–&lt;h6&gt;")}}, obwohl Sie im Allgemeinen nur 3 bis 4 verwenden werden:
+Mit Überschriftenelementen können Sie festlegen, dass bestimmte Teile Ihres Inhalts Überschriften oder Zwischenüberschriften sind. So wie ein Buch einen Haupttitel, Kapitelüberschriften und Untertitel hat, kann auch ein HTML-Dokument entsprechend gegliedert sein. HTML bietet sechs Überschriftenebenen, {{htmlelement("Heading_Elements", "&lt;h1&gt;–&lt;h6&gt;")}}, von denen Sie üblicherweise höchstens drei oder vier verwenden:
 
 ```html
 <!-- 4 heading levels: -->
@@ -153,30 +153,30 @@ Dieser Abschnitt behandelt einige wesentliche HTML-Elemente, die Sie für die Au
 ```
 
 > [!NOTE]
-> Alles in HTML zwischen `<!--` und `-->` ist ein **HTML-Kommentar**. Der Browser ignoriert Kommentare beim Rendern des Codes. Mit anderen Worten, sie sind nicht auf der Seite sichtbar — nur im Code. HTML-Kommentare sind eine Möglichkeit für Sie, Anmerkungen zu Ihrem Code oder Ihrer Logik hinzuzufügen, die nützlich für andere sein könnten, die am gleichen Code arbeiten, oder für Sie selbst, wenn Sie nach 6 Monaten zurückkehren und sich nicht erinnern können, was Sie gemacht haben.
+> Alles, was in HTML zwischen `<!--` und `-->` steht, ist ein **HTML-Kommentar**. Der Browser ignoriert Kommentare beim Darstellen des Codes. Sie sind also nicht auf der Seite sichtbar, sondern nur im Code. Mit HTML-Kommentaren können Sie Anmerkungen zu Ihrem Code oder dessen Logik hinzufügen. Das kann für andere hilfreich sein, die am selben Code arbeiten – oder für Sie selbst, wenn Sie nach sechs Monaten darauf zurückkommen und sich nicht mehr erinnern, was Sie gemacht haben.
 
-Fügen Sie den Titel Ihrer Seite in die HTML-Seite ein, direkt oberhalb Ihres {{htmlelement("img")}}-Elements, und umschließen Sie ihn mit `<h1> ... </h1>`-Tags. Speichern Sie die Datei und betrachten Sie die Wirkung in einem Browser.
+Fügen Sie den Titel Ihrer Seite direkt oberhalb Ihres {{htmlelement("img")}}-Elements in die HTML-Seite ein und umschließen Sie ihn mit den Tags `<h1> ... </h1>`. Speichern Sie die Datei und betrachten Sie die Seite in einem Browser, um die Wirkung zu sehen.
 
 ### Absätze
 
-Absatz-{{htmlelement("p")}}-Elemente sind zum Umfassen von Absatztext gedacht; Sie werden diese häufig verwenden, wenn Sie regulären Textinhalt auszeichnen:
+{{htmlelement("p")}}-Elemente enthalten Textabsätze. Sie werden sie häufig verwenden, wenn Sie gewöhnliche Textinhalte auszeichnen:
 
 ```html
 <p>This is a single paragraph</p>
 ```
 
-Fügen Sie Ihren Beispieltext aus dem vorherigen Artikel in einen oder mehrere Absätze ein, die direkt unter Ihrem {{htmlelement("img")}}-Element platziert werden. Speichern Sie es und betrachten Sie Ihre Seite in einem Browser.
+Fügen Sie Ihren Beispieltext aus dem vorherigen Artikel in einen oder mehrere Absätze direkt unterhalb Ihres {{htmlelement("img")}}-Elements ein. Speichern Sie die Datei und betrachten Sie Ihre Seite in einem Browser.
 
 ### Listen
 
-Ein großer Teil der Web-Inhalte besteht aus Listen, und HTML hat spezielle Elemente dafür. Das Markieren von Listen besteht immer aus mindestens 2 Elementen. Die häufigsten Listentypen sind geordnete und ungeordnete Listen:
+Viele Inhalte im Web sind Listen, und HTML bietet dafür spezielle Elemente. Zum Auszeichnen einer Liste sind immer mindestens zwei Elemente erforderlich. Die häufigsten Listentypen sind ungeordnete und geordnete Listen:
 
-1. **Ungeordnete Listen** sind für Listen, bei denen die Reihenfolge der Elemente keine Rolle spielt, z.B. eine Einkaufsliste. Diese werden in ein {{htmlelement("ul")}}-Element umschlossen.
-2. **Geordnete Listen** sind für Listen, bei denen die Reihenfolge der Elemente eine Rolle spielt, wie z.B. eine Liste von Kochanweisungen in einem Rezept. Diese werden in ein {{htmlelement("ol")}}-Element umschlossen.
+1. **Ungeordnete Listen** eignen sich für Listen, bei denen die Reihenfolge der Einträge keine Rolle spielt, etwa eine Einkaufsliste. Sie werden von einem {{htmlelement("ul")}}-Element umschlossen.
+2. **Geordnete Listen** eignen sich für Listen, bei denen die Reihenfolge der Einträge wichtig ist, etwa die Zubereitungsschritte eines Rezepts. Sie werden von einem {{htmlelement("ol")}}-Element umschlossen.
 
-Jedes Element in den Listen wird in einem {{htmlelement("li")}}- (Listenelement) eingeschlossen.
+Jeder Eintrag einer Liste steht in einem {{htmlelement("li")}}-Element (Listeneintrag).
 
-Zum Beispiel, wenn wir aus einem Teil des folgenden Absatzfragments eine Liste machen wollten:
+Wenn wir beispielsweise einen Teil des folgenden Absatzes in eine Liste umwandeln möchten:
 
 ```html
 <p>
@@ -185,7 +185,7 @@ Zum Beispiel, wenn wir aus einem Teil des folgenden Absatzfragments eine Liste m
 </p>
 ```
 
-Könnten wir das Markup in Folgendes ändern:
+Können wir das Markup wie folgt ändern:
 
 ```html
 <p>At Mozilla, we're a global community of</p>
@@ -199,26 +199,26 @@ Könnten wir das Markup in Folgendes ändern:
 <p>working together…</p>
 ```
 
-Versuchen Sie, eine geordnete oder ungeordnete Liste zu Ihrer Beispielseite hinzuzufügen, und betrachten Sie das Ergebnis in einem Browser.
+Versuchen Sie, Ihrer Beispielseite eine geordnete oder ungeordnete Liste hinzuzufügen, und betrachten Sie das Ergebnis in einem Browser.
 
-## Erstellen von Links
+## Links erstellen
 
-Links sind sehr wichtig — sie sind das, was das Web zu einem Netzwerk macht! Um einen Link hinzuzufügen, müssen wir ein {{htmlelement("a")}}-Element verwenden, wobei "a" für "Anker" (Englisch: anchor) steht. Um Text innerhalb Ihres Absatzes in einen Link zu verwandeln, befolgen Sie diese Schritte:
+Links sind sehr wichtig – sie machen das Web erst zum Web! Um einen Link hinzuzufügen, benötigen wir ein {{htmlelement("a")}}-Element. Das „a“ steht für „anchor“ (Anker). Gehen Sie wie folgt vor, um Text innerhalb Ihres Absatzes in einen Link umzuwandeln:
 
-1. Wählen Sie einen Text aus. Wir haben den Text "Mozilla Manifesto" ausgewählt.
-2. Umschließen Sie den Text mit einem {{htmlelement("a")}}-Element, wie unten gezeigt:
+1. Wählen Sie einen Text aus. Wir haben „Mozilla Manifesto“ gewählt.
+2. Umschließen Sie den Text wie unten gezeigt mit einem {{htmlelement("a")}}-Element:
 
    ```html
    <a>Mozilla Manifesto</a>
    ```
 
-3. Geben Sie dem {{htmlelement("a")}}-Element ein `href`-Attribut, wie unten gezeigt:
+3. Geben Sie dem {{htmlelement("a")}}-Element wie unten gezeigt ein Attribut `href`:
 
    ```html
    <a href="">Mozilla Manifesto</a>
    ```
 
-4. Füllen Sie den Wert dieses Attributs mit der Webadresse aus, auf die Sie den Link verweisen möchten:
+4. Tragen Sie als Wert dieses Attributs die Webadresse ein, auf die der Link verweisen soll:
 
    ```html
    <a href="https://www.mozilla.org/en-US/about/manifesto/">
@@ -226,25 +226,26 @@ Links sind sehr wichtig — sie sind das, was das Web zu einem Netzwerk macht! U
    </a>
    ```
 
-Sie könnten unerwartete Ergebnisse erhalten, wenn Sie den `https://`- oder `http://`-Teil am Anfang der Webadresse, der _Protokoll_ genannt wird, weglassen. Nachdem Sie einen Link erstellt haben, klicken Sie darauf, um sicherzustellen, dass er Sie dorthin sendet, wo Sie es wollen.
+Wenn Sie den als _Protokoll_ bezeichneten Teil `https://` oder `http://` am Anfang der Webadresse weglassen, kann das zu unerwarteten Ergebnissen führen. Klicken Sie nach dem Erstellen auf den Link, um zu prüfen, ob er Sie zum gewünschten Ziel führt.
 
-> [!NOTE] > `href` mag anfangs wie eine eher obskure Wahl für einen Attributnamen erscheinen. Es steht für _**h**ypertext **ref**erence_.
+> [!NOTE]
+> `href` wirkt als Attributname zunächst vielleicht etwas ungewöhnlich. Es steht für _**h**ypertext **ref**erence_.
 
-Fügen Sie jetzt einen Link zu Ihrer Seite hinzu, falls Sie dies noch nicht getan haben.
+Fügen Sie Ihrer Seite jetzt einen Link hinzu, falls Sie das noch nicht getan haben.
 
 ## Fazit
 
-Wenn Sie alle Anweisungen in diesem Artikel befolgt haben, sollten Sie eine Seite haben, die wie die unten abgebildete aussieht (Sie können sie auch [hier ansehen](https://mdn.github.io/beginner-html-site/)):
+Wenn Sie alle Anweisungen in diesem Artikel befolgt haben, sollte Ihre Seite ungefähr so aussehen wie die folgende (Sie können sie auch [hier ansehen](https://mdn.github.io/beginner-html-site/)):
 
-![Ein Screenshot einer Webseite, der ein Firefox-Logo zeigt, eine Überschrift mit der Aufschrift "Mozilla ist cool", und zwei Absätze mit Beispieltext](finished-test-page-small.png)
+![Screenshot einer Webseite mit einem Firefox-Logo, der Überschrift „Mozilla is cool“ und zwei Absätzen mit Beispieltext](finished-test-page-small.png)
 
-Wenn Sie nicht weiterkommen, können Sie Ihre Arbeit jederzeit mit unserem [fertigen Beispielcode](https://github.com/mdn/beginner-html-site/blob/main/index.html) auf GitHub vergleichen.
+Falls Sie nicht weiterkommen, können Sie Ihre Arbeit jederzeit mit unserem [fertigen Beispielcode](https://github.com/mdn/beginner-html-site/blob/main/index.html) auf GitHub vergleichen.
 
-Hier haben wir nur an der Oberfläche von HTML gekratzt. Sie werden viel mehr in unserem [Inhalte mit HTML strukturieren](/de/docs/Learn_web_development/Core/Structuring_content) Kernmodul später im Kurs lernen.
+Wir haben hier nur an der Oberfläche von HTML gekratzt. Im weiteren Verlauf des Kurses erfahren Sie in unserem Kernmodul [Inhalte mit HTML strukturieren](/de/docs/Learn_web_development/Core/Structuring_content) noch viel mehr darüber.
 
-## Weitere Ressourcen
+## Siehe auch
 
-- [Lernen Sie HTML und CSS](https://scrimba.com/learn-html-and-css-c0p?via=mdn), Scrimba <sup>[_MDN-Lernpartner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup>
-  - : [Scrimba's](https://scrimba.com?via=mdn) _Kurs HTML und CSS lernen_ lehrt Ihnen HTML und CSS durch den Bau und die Bereitstellung von fünf großartigen Projekten, mit unterhaltsamen interaktiven Lektionen und Herausforderungen, geleitet von sachkundigen Lehrern.
+- [HTML und CSS lernen](https://scrimba.com/learn-html-and-css-c0p?via=mdn), Scrimba <sup>[_MDN-Lernpartner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup>
+  - : Im Kurs _Learn HTML and CSS_ von [Scrimba](https://scrimba.com?via=mdn) lernen Sie HTML und CSS, indem Sie fünf spannende Projekte erstellen und veröffentlichen. Dazu gibt es unterhaltsame interaktive Lektionen und Aufgaben von erfahrenen Lehrkräften.
 
 {{PreviousMenuNext("Learn_web_development/Getting_started/Your_first_website/What_will_your_website_look_like", "Learn_web_development/Getting_started/Your_first_website/Styling_the_content", "Learn_web_development/Getting_started/Your_first_website")}}
