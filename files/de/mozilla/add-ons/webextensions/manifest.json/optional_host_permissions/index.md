@@ -2,7 +2,7 @@
 title: optional_host_permissions
 slug: Mozilla/Add-ons/WebExtensions/manifest.json/optional_host_permissions
 l10n:
-  sourceCommit: a46ee9267e4c49ce85c780b76c0f08fc389a2553
+  sourceCommit: e21e38d7e664b58b5ff6f050dc4f43e247d98d11
 ---
 
 <table class="fullwidth-table standard-table">
@@ -12,11 +12,11 @@ l10n:
       <td><code>Array</code></td>
     </tr>
     <tr>
-      <th scope="row">Verpflichtend</th>
+      <th scope="row">Erforderlich</th>
       <td>Nein</td>
     </tr>
     <tr>
-      <th scope="row">Manifestversion</th>
+      <th scope="row">Manifest-Version</th>
       <td>3 oder höher</td>
     </tr>
     <tr>
@@ -33,14 +33,14 @@ l10n:
   </tbody>
 </table>
 
-Verwenden Sie den Schlüssel `optional_host_permissions`, um Laufzeitanfragen für den Zugriff zu aktivieren (Zugriff, der dem Nutzer nach der Installation Ihrer Erweiterung gewährt wird) für die APIs in Ihrer Erweiterung, die Hostdaten lesen oder modifizieren, wie z.B. {{WebExtAPIRef("cookies")}}, {{WebExtAPIRef("webRequest")}} und {{WebExtAPIRef("tabs")}}. Dieser Schlüssel ist ein Array von Zeichenfolgen.
+Verwenden Sie den Schlüssel `optional_host_permissions`, um zur Laufzeit Berechtigungen für den Zugriff anzufordern, die der Benutzer nach der Installation Ihrer Erweiterung erteilt. Diese Berechtigungen gelten für APIs Ihrer Erweiterung, die Host-Daten lesen oder ändern, etwa {{WebExtAPIRef("cookies")}}, {{WebExtAPIRef("webRequest")}} und {{WebExtAPIRef("tabs")}}. Der Wert dieses Schlüssels ist ein Array von [Match Patterns](/de/docs/Mozilla/Add-ons/WebExtensions/Match_patterns).
 
-Weitere Informationen zur Definition von Hosts finden Sie unter [`host_permissions`](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/host_permissions).
+Weitere Informationen zum Definieren von Hosts finden Sie unter [`host_permissions`](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/host_permissions).
 
-Verwenden Sie die {{webextapiref("permissions")}} API, um zur Laufzeit eine optionale Host-Berechtigung anzufordern. Das Anfordern einer Host-Berechtigung kann dem Benutzer einen Dialog anzeigen, in dem er gefragt wird, ob er die Berechtigung für Ihre Erweiterung erteilen möchte.
+Verwenden Sie die API {{webextapiref("permissions")}}, um zur Laufzeit eine optionale Host-Berechtigung anzufordern. Dabei wird dem Benutzer möglicherweise ein Dialog angezeigt, in dem er gefragt wird, ob er Ihrer Erweiterung die Berechtigung erteilen möchte.
 
 > [!NOTE]
-> [Benutzer können sich für optionale Host-Berechtigungen entscheiden oder diese ablehnen](https://support.mozilla.org/en-US/kb/manage-optional-permissions-extensions) auf der **Berechtigungen**-Registerkarte im Firefox Add-ons Manager. Erweiterungen, die optionale Host-Berechtigungen verwenden, können prüfen, welche Berechtigungen vom Benutzer erteilt wurden, mit {{webextapiref("permissions.getAll()")}} und können auf {{webextapiref("permissions.onAdded")}} und {{webextapiref("permissions.onRemoved")}} lauschen, um zu wissen, wann ein Benutzer Berechtigungen erteilt oder widerruft.
+> [Benutzer können optionale Host-Berechtigungen aktivieren oder deaktivieren](https://support.mozilla.org/en-US/kb/manage-optional-permissions-extensions), und zwar auf der Registerkarte **Berechtigungen** der Erweiterung im Firefox-Add-ons-Manager. Erweiterungen, die optionale Host-Berechtigungen verwenden, können mit {{webextapiref("permissions.getAll()")}} prüfen, welche Berechtigungen der Benutzer erteilt hat, und mit {{webextapiref("permissions.onAdded")}} und {{webextapiref("permissions.onRemoved")}} erkennen, wann ein Benutzer Berechtigungen erteilt oder widerruft.
 
 ## Beispiel
 
@@ -48,7 +48,7 @@ Verwenden Sie die {{webextapiref("permissions")}} API, um zur Laufzeit eine opti
  "optional_host_permissions": ["*://developer.mozilla.org/*"]
 ```
 
-Ermöglicht Ihrer Erweiterung eine Laufzeitanfrage für privilegierten Zugriff auf Seiten unter `developer.mozilla.org` zu stellen.
+Ermöglicht Ihrer Erweiterung, zur Laufzeit privilegierten Zugriff auf Seiten unter `developer.mozilla.org` anzufordern.
 
 ## Browser-Kompatibilität
 

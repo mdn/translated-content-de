@@ -2,39 +2,39 @@
 title: scripting.RegisteredContentScript
 slug: Mozilla/Add-ons/WebExtensions/API/scripting/RegisteredContentScript
 l10n:
-  sourceCommit: 05aab3e51dc609cbd66be67516e45d20feeefd0c
+  sourceCommit: e21e38d7e664b58b5ff6f050dc4f43e247d98d11
 ---
 
-Dieses Objekt enthält Details zu einem Skript, das registriert werden soll oder bereits registriert ist.
+Dieses Objekt enthält Angaben zu einem Script, das registriert werden soll oder bereits registriert ist.
 
 ## Typ
 
-Werte dieses Typs sind Objekte. Sie enthalten folgende Eigenschaften:
+Werte dieses Typs sind Objekte. Sie enthalten die folgenden Eigenschaften:
 
 - `allFrames` {{optional_inline}}
-  - : `boolean`. Wenn auf `true` gesetzt, wird das Skript in alle Frames eingefügt, auch wenn der Frame nicht der oberste Frame im Tab ist. Jeder Frame wird unabhängig auf URL-Anforderungen überprüft; es wird nicht in untergeordnete Frames eingefügt, wenn die URL-Anforderungen nicht erfüllt sind. Standardmäßig `false`, was bedeutet, dass nur der obere Frame berücksichtigt wird.
+  - : `boolean`. Wenn `true` angegeben ist, wird das Script in alle Frames eingefügt, auch wenn ein Frame nicht der oberste Frame im Tab ist. Jeder Frame wird unabhängig darauf geprüft, ob er die URL-Anforderungen erfüllt. Das Script wird nicht in untergeordnete Frames eingefügt, wenn deren URLs die Anforderungen nicht erfüllen. Der Standardwert ist `false`; damit wird nur der oberste Frame berücksichtigt.
 - `css` {{optional_inline}}
-  - : `array` von `string`. Die Liste der CSS-Dateien, die in passende Seiten eingefügt werden sollen. Diese werden in der Reihenfolge eingefügt, in der sie in diesem Array erscheinen.
+  - : `array` von `string`. Die Liste der CSS-Dateien, die in passende Seiten eingefügt werden. Sie werden in der Reihenfolge eingefügt, in der sie in diesem Array stehen.
 - `cssOrigin` {{optional_inline}}
-  - : `string`. Der Stil-Ursprung für die Injektion, entweder `"user"`, um das CSS als Benutzer-Stile einzufügen, oder `"author"`, um es als Autor-Stile einzufügen. Standardmäßig `"author"`. Diese Eigenschaft ist in Firefox und Safari nicht case-sensitiv.
+  - : `string`. Der Stilursprung für das Einfügen: entweder `"user"`, um das CSS als Benutzer-Stylesheet hinzuzufügen, oder `"author"`, um es als Autoren-Stylesheet hinzuzufügen. Der Standardwert ist `"author"`. Bei dieser Eigenschaft wird in Firefox und Safari nicht zwischen Groß- und Kleinschreibung unterschieden.
 - `excludeMatches` {{optional_inline}}
-  - : `array` von `string`. Array von Seiten, von denen dieses Inhaltskript ausgeschlossen ist, in die es ansonsten eingefügt würde.
+  - : `array` von `string`. Ein Array von [Match-Patterns](/de/docs/Mozilla/Add-ons/WebExtensions/Match_patterns), die Seiten definieren, in die dieses Content Script andernfalls eingefügt würde, von denen es aber ausgeschlossen ist.
 - `id`
-  - : `string`. Die ID des Inhaltskripts, die im API-Aufruf angegeben wurde.
+  - : `string`. Die ID des Content Scripts, die beim API-Aufruf angegeben wurde.
 - `js` {{optional_inline}}
-  - : `array` von `string`. Array der Pfade zu JavaScript-Dateien im Erweiterungspaket, die in passende Seiten eingefügt werden sollen. Skripte werden in der Reihenfolge eingefügt, in der sie in diesem Array erscheinen.
+  - : `array` von `string`. Ein Array von Pfaden zu JavaScript-Dateien im Erweiterungspaket, die in passende Seiten eingefügt werden. Die Scripts werden in der Reihenfolge eingefügt, in der sie in diesem Array stehen.
 - `matches` {{optional_inline}}
-  - : `array` von `string`. Array der Seiten, in die dieses Inhaltskript eingefügt wird. Muss für {{WebExtAPIRef("scripting.registerContentScripts()")}} angegeben werden.
+  - : `array` von `string`. Ein Array von [Match-Patterns](/de/docs/Mozilla/Add-ons/WebExtensions/Match_patterns), die die Seiten definieren, in die dieses Content Script eingefügt wird. Muss für {{WebExtAPIRef("scripting.registerContentScripts()")}} angegeben werden.
 - `matchOriginAsFallback` {{optional_inline}}
-  - : `boolean`. Gibt an, ob Code auf `about:`, `data:` und `blob:` Seiten eingefügt wird, wenn ihr Ursprung dem Muster in `matches` entspricht, auch wenn der Dokumenten-Ursprung undurchsichtig ist (aufgrund der Verwendung von CSP oder iframe-Sandbox). Die Match-Muster in `matches` müssen ein Wildcard-Pfad-Glob angeben. Standardmäßig `false`.
+  - : `boolean`. Gibt an, ob Code in `about:`-, `data:`- und `blob:`-Seiten eingefügt wird, wenn deren Ursprung dem Muster in `matches` entspricht, selbst wenn der Dokumentursprung undurchsichtig ist (aufgrund der Verwendung von CSP oder einer iframe-Sandbox). Die Match-Patterns in `matches` müssen einen Pfad mit Platzhalter angeben. Der Standardwert ist `false`.
 - `persistAcrossSessions` {{optional_inline}}
-  - : `boolean`. Gibt an, ob dieses Inhaltskript über Browserneustarts und Updates sowie Erweiterungsneustarts hinweg bestehen bleibt. Standardmäßig `true`.
+  - : `boolean`. Gibt an, ob dieses Content Script nach Browserneustarts, Browseraktualisierungen und Neustarts der Erweiterung erhalten bleibt. Der Standardwert ist `true`.
     > [!NOTE]
-    > Wenn eine Erweiterung aktualisiert wird, werden Inhaltskripte gelöscht. Um Skripte wiederherzustellen, fügen Sie Code zum {{WebExtAPIRef("runtime.onInstalled")}} Ereignishandler der Erweiterung hinzu, der auf den Grund `"update"` reagiert.
+    > Wenn eine Erweiterung aktualisiert wird, werden Content Scripts entfernt. Um sie wiederherzustellen, fügen Sie dem Event-Handler für {{WebExtAPIRef("runtime.onInstalled")}} der Erweiterung Code hinzu, der auf den Grund `"update"` reagiert.
 - `runAt` {{optional_inline}}
-  - : {{WebExtAPIRef("extensionTypes.RunAt")}}. Gibt an, wann die JavaScript-Dateien in die Webseite eingefügt werden. Der Standardwert ist `document_idle`. In Firefox beeinflusst `runAt` auch den Punkt, an dem das CSS eingefügt wird. In Chrome beeinflusst `runAt` nicht den Einfügepunkt des CSS.
+  - : {{WebExtAPIRef("extensionTypes.RunAt")}}. Gibt an, wann JavaScript-Dateien in die Webseite eingefügt werden. Der Standardwert ist `document_idle`. In Firefox beeinflusst `runAt` auch den Zeitpunkt, zu dem das CSS eingefügt wird. In Chrome beeinflusst `runAt` den Zeitpunkt des Einfügens von CSS nicht.
 - `world` {{optional_inline}}
-  - : {{WebExtAPIRef("scripting.ExecutionWorld")}}. Die Ausführungsumgebung, in der ein Skript ausgeführt wird. Der Standardwert ist `ISOLATED`.
+  - : {{WebExtAPIRef("scripting.ExecutionWorld")}}. Die Ausführungsumgebung, in der ein Script ausgeführt wird. Der Standardwert ist `ISOLATED`.
 
 {{WebExtExamples}}
 
@@ -43,4 +43,4 @@ Werte dieses Typs sind Objekte. Sie enthalten folgende Eigenschaften:
 {{Compat}}
 
 > [!NOTE]
-> Diese API basiert auf Chromium's [`chrome.scripting`](https://developer.chrome.com/docs/extensions/reference/api/scripting#type-RegisteredContentScript) API.
+> Diese API basiert auf Chromiums API [`chrome.scripting`](https://developer.chrome.com/docs/extensions/reference/api/scripting#type-RegisteredContentScript).

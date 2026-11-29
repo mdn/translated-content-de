@@ -2,7 +2,7 @@
 title: optional_permissions
 slug: Mozilla/Add-ons/WebExtensions/manifest.json/optional_permissions
 l10n:
-  sourceCommit: 674fbb492c76a45adf433810f0f5737a0405bd9c
+  sourceCommit: e21e38d7e664b58b5ff6f050dc4f43e247d98d11
 ---
 
 <table class="fullwidth-table standard-table">
@@ -31,23 +31,27 @@ l10n:
   </tbody>
 </table>
 
-Verwenden Sie den Schlüssel `optional_permissions`, um Berechtigungen aufzulisten, die Ihre Erweiterung zur Laufzeit anfordern soll, nachdem sie installiert wurde.
+Verwenden Sie den Schlüssel `optional_permissions`, um Berechtigungen aufzulisten, die Sie zur Laufzeit anfordern möchten, nachdem Ihre Erweiterung installiert wurde.
 
-Der Schlüssel [`permissions`](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions) listet Berechtigungen auf, die Ihre Erweiterung benötigt, bevor sie installiert werden kann. Im Gegensatz dazu listet `optional_permissions` Berechtigungen auf, die Ihre Erweiterung bei der Installation nicht benötigt, aber danach anfordern kann. Verwenden Sie zum Anfordern einer Berechtigung die API {{webextapiref("permissions.request()")}}. Beim Anfordern einer Berechtigung wird dem Benutzer ein Dialogfeld angezeigt, in dem er aufgefordert wird, Ihrer Erweiterung die Berechtigung zu erteilen, sofern nicht alle angeforderten Berechtigungen ohne Nachfrage erteilt werden.
+Der Schlüssel [`permissions`](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions) listet Berechtigungen auf, die Ihre Erweiterung vor der Installation benötigt. Im Gegensatz dazu listet `optional_permissions` Berechtigungen auf, die Ihre Erweiterung bei der Installation nicht benötigt, aber nach der Installation anfordern kann. Verwenden Sie die API {{webextapiref("permissions.request()")}}, um eine Berechtigung anzufordern. Dabei wird den Nutzern ein Dialog angezeigt, in dem sie aufgefordert werden, Ihrer Erweiterung die Berechtigung zu erteilen, sofern nicht alle angeforderten Berechtigungen ohne Nachfrage erteilt werden.
 
-Hinweise dazu, wie Sie Berechtigungsanfragen zur Laufzeit so gestalten, dass Benutzer ihnen mit höherer Wahrscheinlichkeit zustimmen, finden Sie unter [Berechtigungen zur Laufzeit anfordern](https://extensionworkshop.com/documentation/develop/request-the-right-permissions/#request_permissions_at_runtime).
+Hinweise dazu, wie Sie Berechtigungsanfragen zur Laufzeit gestalten können, damit Nutzer sie mit größerer Wahrscheinlichkeit genehmigen, finden Sie unter [Berechtigungen zur Laufzeit anfordern](https://extensionworkshop.com/documentation/develop/request-the-right-permissions/#request_permissions_at_runtime).
 
 > [!NOTE]
-> Benutzer können [optionale Berechtigungen im Firefox-Add-ons-Manager verwalten](https://support.mozilla.org/en-US/kb/manage-optional-permissions-extensions). Erweiterungen, die optionale Berechtigungen verwenden, können mit {{webextapiref("permissions.getAll()")}} prüfen, welche Berechtigungen der Benutzer erteilt hat, und über {{webextapiref("permissions.onAdded")}} und {{webextapiref("permissions.onRemoved")}} erkennen, wann ein Benutzer Berechtigungen erteilt oder widerruft.
+> Nutzer können [optionale Berechtigungen im Firefox-Add-ons-Manager verwalten](https://support.mozilla.org/en-US/kb/manage-optional-permissions-extensions). Erweiterungen, die optionale Berechtigungen verwenden, können mit {{webextapiref("permissions.getAll()")}} prüfen, welche Berechtigungen Nutzer erteilt haben, und mit {{webextapiref("permissions.onAdded")}} und {{webextapiref("permissions.onRemoved")}} erkennen, wann Nutzer Berechtigungen erteilen oder widerrufen.
 
 Der Schlüssel kann Host-Berechtigungen und API-Berechtigungen enthalten.
 
 ## Host-Berechtigungen
 
-Dies sind dieselben Host-Berechtigungen, die Sie im Schlüssel [`permissions`](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions#host_permissions) angeben können.
+Diese werden als [Übereinstimmungsmuster](/de/docs/Mozilla/Add-ons/WebExtensions/Match_patterns) angegeben, genau wie die Host-Berechtigungen, die Sie im Schlüssel [`permissions`](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions#host_permissions) angeben können.
 
 > [!NOTE]
-> Bei Verwendung von Manifest V3 oder höher sollten optionale Host-Berechtigungen mit dem Manifest-Schlüssel [`optional_host_permissions`](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/optional_host_permissions) angegeben werden. Firefox hat `optional_host_permissions` mit Version 128 eingeführt (siehe [Bug 1766026](https://bugzil.la/1766026)) und erlaubt weiterhin die Verwendung von `optional_permissions` zur Angabe optionaler Hosts. Die Verwendung von `optional_host_permissions` wird jedoch empfohlen.
+> Wenn Sie Manifest V3 oder höher verwenden, sollten optionale Host-Berechtigungen mit dem Manifest-Schlüssel [`optional_host_permissions`](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/optional_host_permissions) angegeben werden.
+>
+> Firefox hat `optional_host_permissions` mit Version 128 eingeführt; siehe [Bug 1766026](https://bugzil.la/1766026). Firefox erlaubt weiterhin die Verwendung von `optional_permissions` zur Angabe optionaler Hosts, aber diese Unterstützung ist [veraltet](https://bugzil.la/1897580). Daher wird die Verwendung von `optional_host_permissions` empfohlen.
+>
+> In Chrome (Manifest V3) können Sie optionale Hosts nicht in `optional_permissions` angeben und müssen `optional_host_permissions` verwenden.
 
 ## API-Berechtigungen
 
@@ -89,16 +93,16 @@ Die optionalen API-Berechtigungen sind:
 - `tabGroups`
 - `tabs`
 - `topSites`
-- `userScripts` ([nur optional](#berechtigungen,_die_nur_optional_angefordert_werden_können))
+- `userScripts` ([nur optional](#ausschließlich_optionale_berechtigungen))
 - `webNavigation`
 - `webRequest`
 - `webRequestBlocking`
 - `webRequestFilterResponse`
 - `webRequestFilterResponse.serviceWorkerScript`
 
-Einzelheiten zur Unterstützung in den jeweiligen Browsern finden Sie in der Kompatibilitätstabelle.
+Informationen zur browserspezifischen Unterstützung finden Sie in der Kompatibilitätstabelle.
 
-Die folgenden optionalen Berechtigungen werden ohne Nachfrage beim Benutzer erteilt:
+Diese optionalen Berechtigungen werden ohne Nachfrage erteilt:
 
 - `activeTab`
 - `cookies`
@@ -110,13 +114,13 @@ Die folgenden optionalen Berechtigungen werden ohne Nachfrage beim Benutzer erte
 - `webRequestFilterResponse`
 - `webRequestFilterResponse.serviceWorkerScript`
 
-### Berechtigungen, die nur optional angefordert werden können
+### Ausschließlich optionale Berechtigungen
 
-Optionale Berechtigungen können im Allgemeinen im Schlüssel [`permissions`](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions#api_permissions) verwendet und somit bei der Installation angefordert werden. Einige Browser unterstützen jedoch Berechtigungen, die nur optional angefordert werden können, also ausschließlich zur Laufzeit. In Firefox kann der Benutzer solche Berechtigungen beispielsweise über die [Optionsseite der Erweiterung](/de/docs/Mozilla/Add-ons/WebExtensions/user_interface/Options_pages) oder mithilfe von {{webextapiref("permissions.request()")}} erteilen. Berechtigungen, die nur optional angefordert werden können, müssen über die API {{webextapiref("permissions.request()")}} einzeln und ohne weitere Berechtigungen angefordert werden.
+Optionale Berechtigungen können im Allgemeinen im Schlüssel [`permissions`](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions#api_permissions) verwendet und damit bei der Installation angefordert werden. Einige Browser unterstützen jedoch Berechtigungen, die ausschließlich optional sind und nur zur Laufzeit angefordert werden können. In Firefox können Nutzer solche Berechtigungen beispielsweise über die [Optionsseite der Erweiterung](/de/docs/Mozilla/Add-ons/WebExtensions/user_interface/Options_pages) oder mithilfe von {{webextapiref("permissions.request()")}} erteilen. Ausschließlich optionale Berechtigungen müssen über die API {{webextapiref("permissions.request()")}} einzeln und ohne weitere Berechtigungen angefordert werden.
 
-Die API-Berechtigungen, die nur optional angefordert werden können, sind:
+Die ausschließlich optionalen API-Berechtigungen sind:
 
-- `userScripts` (siehe [Berechtigung für userScripts](/de/docs/Mozilla/Add-ons/WebExtensions/API/userScripts#permissions))
+- `userScripts` (siehe [userScripts-Berechtigung](/de/docs/Mozilla/Add-ons/WebExtensions/API/userScripts#permissions))
 
 ## Beispiele
 
@@ -124,7 +128,7 @@ Die API-Berechtigungen, die nur optional angefordert werden können, sind:
  "optional_permissions": ["*://developer.mozilla.org/*"]
 ```
 
-Ermöglicht der Erweiterung, privilegierten Zugriff auf Seiten unter developer.mozilla.org anzufordern. Dies gilt nur für Manifest V2.
+Ermöglicht der Erweiterung ausschließlich in Manifest V2, privilegierten Zugriff auf Seiten unter developer.mozilla.org anzufordern.
 
 ```json
   "optional_permissions": ["tabs"]
@@ -136,7 +140,7 @@ Ermöglicht der Erweiterung, Zugriff auf die privilegierten Teile der `tabs`-API
   "optional_permissions": ["*://developer.mozilla.org/*", "tabs"]
 ```
 
-Ermöglicht der Erweiterung, beide oben genannten Berechtigungen anzufordern. Dies gilt nur für Manifest V2.
+Ermöglicht der Erweiterung ausschließlich in Manifest V2, beide oben genannten Berechtigungen anzufordern.
 
 ## Browser-Kompatibilität
 
