@@ -1,29 +1,33 @@
 ---
-title: Tabellen stylen
+title: Tabellen gestalten
 slug: Learn_web_development/Core/Styling_basics/Tables
 l10n:
-  sourceCommit: 1b7c3c1e03f14c3878e4d8518b0f1a89bedfdc9c
+  sourceCommit: 369d5bee61f35000c07a81bcd8aa3c4c202a1fcc
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Styling_basics/Test_your_skills/Images", "Learn_web_development/Core/Styling_basics/Home_color_scheme_search", "Learn_web_development/Core/Styling_basics")}}
 
-Das Stylen einer HTML-Tabelle ist nicht die glamouröseste Aufgabe der Welt, aber manchmal müssen wir alle es tun. Dieser Artikel erklärt, wie man HTML-Tabellen ansprechend gestaltet, wobei einige spezifische Techniken zum Stylen von Tabellen hervorgehoben werden.
+Eine HTML-Tabelle zu gestalten ist nicht gerade die aufregendste Aufgabe der Welt, aber manchmal muss es sein. Dieser Artikel erklärt, wie Sie HTML-Tabellen ansprechend gestalten können, und stellt einige konkrete Techniken dafür vor.
 
 <table>
   <tbody>
     <tr>
       <th scope="row">Voraussetzungen:</th>
       <td>
-        <a href="/de/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax">Grundlegende HTML-Syntax</a> und <a href="/de/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics">HTML-Tabellen</a>, CSS <a href="/de/docs/Learn_web_development/Core/Styling_basics/Values_and_units">Werte und Einheiten</a> und <a href="/de/docs/Learn_web_development/Core/Styling_basics/Sizing">Größenanpassung</a>.
+        <a href="/de/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax"
+          >Grundlegende HTML-Syntax</a
+        > und <a href="/de/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics"
+          >HTML-Tabellen</a
+        > sowie CSS-<a href="/de/docs/Learn_web_development/Core/Styling_basics/Values_and_units">Werte und Einheiten</a> und <a href="/de/docs/Learn_web_development/Core/Styling_basics/Sizing">Größenfestlegung</a>.
       </td>
     </tr>
     <tr>
       <th scope="row">Lernziele:</th>
       <td>
         <ul>
-          <li>Handhabung von Abständen in Tabellen, einschließlich des Zusammenfallens von Rändern.</li>
-          <li>Klar hervorheben verschiedener Tabellensegmente einschließlich Überschriften, Titel, Kopfzeile, Körper und Fußzeile.</li>
-          <li>Wie man Zebra-Streifen implementiert und warum sie nützlich sind.</li>
+          <li>Abstände in Tabellen festlegen, einschließlich des Zusammenfallens von Rahmen.</li>
+          <li>Verschiedene Tabellenbereiche klar hervorheben, darunter Überschriften, Tabellenbeschriftung, Tabellenkopf, Tabellenkörper und Tabellenfuß.</li>
+          <li>Zebrastreifen umsetzen und verstehen, warum sie nützlich sind.</li>
         </ul>
       </td>
     </tr>
@@ -32,7 +36,7 @@ Das Stylen einer HTML-Tabelle ist nicht die glamouröseste Aufgabe der Welt, abe
 
 ## Eine typische HTML-Tabelle
 
-Beginnen wir mit dem Blick auf eine typische HTML-Tabelle. Nun, ich sage typisch — die meisten HTML-Tabellenbeispiele handeln von Schuhen, dem Wetter oder Mitarbeitern; wir haben uns entschieden, es interessanter zu machen und haben es auf berühmte Punkbands aus dem Vereinigten Königreich bezogen. Das Markup sieht folgendermaßen aus:
+Sehen wir uns zunächst eine typische HTML-Tabelle an. Wobei „typisch“ relativ ist: Die meisten Beispiele für HTML-Tabellen handeln von Schuhen, dem Wetter oder Mitarbeitenden. Wir wollten es etwas interessanter machen und haben uns für bekannte Punkbands aus Großbritannien entschieden. Das Markup sieht so aus:
 
 ```html live-sample___unstyled live-sample___punk-style live-sample___best-practice-style
 <table>
@@ -106,11 +110,11 @@ Beginnen wir mit dem Blick auf eine typische HTML-Tabelle. Nun, ich sage typisch
 </table>
 ```
 
-Die Tabelle ist ordentlich markiert, leicht zu stylen und zugänglich, dank Features wie [`scope`](/de/docs/Web/HTML/Reference/Elements/th#scope), {{htmlelement("caption")}}, {{htmlelement("thead")}}, {{htmlelement("tbody")}} usw. Leider sieht sie nicht sehr gut aus. Mit nur der Standard-Browser-Styling wirkt sie gedrängt, schwer lesbar und ein wenig langweilig:
+Dank Merkmalen wie [`scope`](/de/docs/Web/HTML/Reference/Elements/th#scope), {{htmlelement("caption")}}, {{htmlelement("thead")}} und {{htmlelement("tbody")}} ist die Tabelle sauber strukturiert, leicht zu gestalten und barrierefrei. Leider sieht sie noch nicht besonders gut aus. Mit den Standardeinstellungen des Browsers wirkt sie gedrängt, ist schwer zu lesen und etwas langweilig:
 
 {{embedlivesample("unstyled", "", "200")}}
 
-Wir müssen etwas CSS verwenden, um das zu beheben. Sie können eine Tabelle auf jede gewünschte Weise mit CSS stylen. Zum Beispiel haben wir dieses eher "punkige" Design erstellt:
+Das ändern wir mit CSS. Sie können eine Tabelle mit CSS ganz nach Ihren Vorstellungen gestalten. Wir haben beispielsweise dieses ziemlich „punkige“ Design erstellt:
 
 ```css hidden live-sample___punk-style
 /* font import */
@@ -220,25 +224,25 @@ caption {
 
 {{embedlivesample("punk-style", "", "500")}}
 
-Dieses Design ist jedoch ziemlich grell. In diesem Artikel werden wir Sie dazu bringen, es mit einigen Best Practices für Tabellendesign zu kennzeichnen — wie sie in [Web Typography: designing tables to be read not looked at](https://alistapart.com/article/web-typography-tables/) erläutert werden.
+Dieses Design ist allerdings recht grell. In diesem Artikel gestalten wir die Tabelle stattdessen anhand einiger bewährter Vorgehensweisen für das Tabellendesign, wie sie in [Web Typography: designing tables to be read not looked at](https://alistapart.com/article/web-typography-tables/) beschrieben werden.
 
-## Beginnen mit dem Styling unserer Tabelle
+## Erste Schritte bei der Gestaltung unserer Tabelle
 
-Lassen Sie uns gemeinsam durch das Styling unseres Tabellenbeispiels arbeiten.
+Gestalten wir die Beispieltabelle gemeinsam Schritt für Schritt.
 
-1. Machen Sie zunächst eine lokale Kopie des [früher gezeigten](#eine_typische_html-tabelle) Muster-Markups und speichern Sie es in einem Arbeitsverzeichnis irgendwo auf Ihrem lokalen Computer.
-2. Erstellen Sie als Nächstes eine neue Datei namens `style.css` und speichern Sie sie im selben Verzeichnis wie Ihre anderen Dateien.
-3. Verknüpfen Sie das CSS mit dem HTML, indem Sie die folgende Zeile HTML in Ihren {{htmlelement("head")}} einfügen:
+1. Erstellen Sie zunächst eine lokale Kopie des [oben gezeigten Beispiel-Markups](#eine_typische_html-tabelle) und speichern Sie sie in einem Arbeitsverzeichnis auf Ihrem Computer.
+2. Erstellen Sie anschließend eine neue Datei namens `style.css` und speichern Sie sie im selben Verzeichnis wie Ihre anderen Dateien.
+3. Binden Sie das CSS in das HTML ein, indem Sie die folgende HTML-Zeile in Ihr {{htmlelement("head")}}-Element einfügen:
 
    ```html
    <link href="style.css" rel="stylesheet" />
    ```
 
-Laden Sie Ihr HTML in einen Browser, um zu sehen, wie es standardmäßig aussieht.
+Laden Sie Ihre HTML-Datei in einen Browser, um zu sehen, wie die Tabelle standardmäßig aussieht.
 
-## Aktualisierung der Schriftart
+## Die Schriftart anpassen
 
-Beginnen Sie Ihr CSS, indem Sie die folgende Regel hinzufügen:
+Beginnen Sie Ihre CSS-Datei mit der folgenden Regel:
 
 ```css
 html {
@@ -248,7 +252,7 @@ html {
 
 ## Abstände
 
-Das Erste, was wir bei unserer Tabelle ändern müssen, sind die Abstände — das Standard-Tabellenstyling ist so gedrängt! Um dies zu tun, fügen Sie dem Ende Ihrer `style.css` Datei das folgende CSS hinzu:
+Als Erstes müssen wir die Abstände in unserer Tabelle verbessern – die Standardgestaltung ist viel zu gedrängt! Fügen Sie dazu das folgende CSS am Ende Ihrer Datei `style.css` hinzu:
 
 ```css
 table {
@@ -264,20 +268,20 @@ td {
 }
 ```
 
-Die wichtigsten Punkte sind wie folgt:
+Die wichtigsten Punkte sind:
 
-- Ein {{cssxref("table-layout")}} Wert von `fixed` ist im Allgemeinen eine gute Idee, den Sie für Ihre Tabelle festlegen sollten, da er die Tabelle standardmäßig etwas vorhersehbarer macht. Normalerweise neigen Tabellenspalten dazu, entsprechend dem Inhalt, den sie enthalten, dimensioniert zu werden, was zu seltsamen Ergebnissen führen kann. Mit `table-layout: fixed` können Sie Ihre Spalten entsprechend der Breite ihrer Überschriften dimensionieren und dann deren Inhalt angemessen behandeln. Chris Coyier beschreibt diese Technik ausführlicher in [Fixed Table Layouts](https://css-tricks.com/fixing-tables-long-strings/).
+- Für {{cssxref("table-layout")}} ist der Wert `fixed` bei Tabellen in der Regel eine gute Wahl, weil sich die Tabelle dadurch berechenbarer verhält. Normalerweise richtet sich die Breite von Tabellenspalten danach, wie viel Inhalt sie enthalten. Das kann zu merkwürdigen Ergebnissen führen. Mit `table-layout: fixed` können Sie die Spalten anhand der Breite ihrer Überschriften bemessen und anschließend ihre Inhalte entsprechend behandeln. Chris Coyier erläutert diese Technik ausführlicher in [Fixed Table Layouts](https://css-tricks.com/fixing-tables-long-strings/).
 
-- Wir haben das feste Layout mit einer {{cssxref("width")}} von `90%` und einem {{cssxref("margin")}} von `10px auto` kombiniert. Diese Einstellungen bedeuten, dass die Tabelle größtenteils das Ansichtsfenster ausfüllt und horizontal zentriert ist.
+- Wir haben das feste Layout mit einer {{cssxref("width")}} von `90%` und einem {{cssxref("margin")}} von `10px auto` kombiniert. Dadurch füllt die Tabelle den Viewport größtenteils aus und wird horizontal zentriert.
 
-- Ein {{cssxref("border-collapse")}} Wert von `collapse` ist Standardbest-Practice für jedes Tabellendesignvorhaben. Standardmäßig, wenn Sie Ränder an Tabellenelementen festlegen, haben sie alle Abstände zwischen sich, wie das untenstehende Bild zeigt: ![a 2 by 2 table with default spacing between the borders showing no border collapse](no-border-collapse.png) Dies sieht nicht sehr schön aus (obwohl es vielleicht das Aussehen ist, das Sie wollen, wer weiß?). Mit `border-collapse: collapse;` gesetzt, fallen die Ränder auf einen zusammen, was viel besser aussieht: ![a 2 by 2 table with border-collapse property set to collapse showing borders collapse into one](border-collapse.png)
-- Wir haben ein wenig {{cssxref("padding")}} auf den {{htmlelement("th")}} und {{htmlelement("td")}} Elementen gesetzt — dies gibt den Datenelementen etwas Raum zum Atmen und macht die Tabelle viel besser lesbar.
+- Für {{cssxref("border-collapse")}} gilt `collapse` als bewährte Standardeinstellung bei der Tabellengestaltung. Wenn Sie Rahmen für Tabellenelemente festlegen, befindet sich standardmäßig zwischen diesen Rahmen ein Abstand, wie die folgende Abbildung zeigt: ![Eine Tabelle mit zwei Zeilen und zwei Spalten, deren Rahmen durch die standardmäßigen Abstände getrennt sind](no-border-collapse.png) Das sieht nicht besonders gut aus – es sei denn, genau diesen Effekt möchten Sie erzielen. Mit `border-collapse: collapse;` fallen die Rahmen zu einem einzigen Rahmen zusammen, was deutlich besser aussieht: ![Eine Tabelle mit zwei Zeilen und zwei Spalten, deren Rahmen durch die Eigenschaft border-collapse mit dem Wert collapse zusammenfallen](border-collapse.png)
+- Wir haben für die Elemente {{htmlelement("th")}} und {{htmlelement("td")}} etwas {{cssxref("padding")}} festgelegt. Dadurch erhalten die Daten mehr Platz und die Tabelle wird deutlich besser lesbar.
 
-Speichern Sie Ihren Code und aktualisieren Sie Ihren Browser, um die Ergebnisse zu sehen.
+Speichern Sie Ihren Code und aktualisieren Sie die Seite im Browser, um das Ergebnis zu sehen.
 
 ## Ausrichtung
 
-Als Nächstes kümmern wir uns um die Ausrichtung der verschiedenen Datentypen in ihren Zellen. Best Practice verlangt, dass Sie Text linksbündig und Zahlen rechtsbündig ausrichten; das folgende CSS wird dies erreichen, fügen Sie es also jetzt am Ende Ihrer CSS-Datei hinzu.
+Als Nächstes richten wir die verschiedenen Datentypen innerhalb ihrer Zellen aus. Als bewährte Vorgehensweise gilt, Text linksbündig und Zahlen rechtsbündig auszurichten. Das folgende CSS erledigt dies; fügen Sie es jetzt am Ende Ihrer CSS-Datei hinzu.
 
 ```css
 tr :nth-child(2),
@@ -301,25 +305,25 @@ tfoot tr :nth-child(2) {
 }
 ```
 
-Wir haben die {{cssxref(":nth-child")}} Pseudoklasse hier verwendet; ein nützlicher Selektor, der es Ihnen ermöglicht, ein spezifisch nummeriertes Kind eines Elements oder eine spezifische Sequenz auszuwählen. Hier verwenden wir sie, um spezifische `<td>` Elemente innerhalb der <th> Elemente auszuwählen.
+Mit der Pseudoklasse {{cssxref(":nth-child")}} wählen wir Elemente anhand ihrer Position unter ihren Geschwisterelementen aus. Beispielsweise ist `tr :nth-child(2)` gleichbedeutend mit `tr *:nth-child(2)`. Das Leerzeichen ist ein [Nachfahren-Kombinator](/de/docs/Web/CSS/Reference/Selectors/Descendant_combinator). Der Selektor erfasst daher jeden Nachfahren eines `<tr>`-Elements, der das zweite Kind seines Elternelements ist. In der ersten Deklaration des vorherigen Beispiels ist dies die zweite Zelle jeder Zeile.
 
-Beachten Sie, wie wir auch spezifische Breiten an den Tabellenzeilen festgelegt haben, wobei die Zeilen, die Text enthalten, wesentlich breiter gesetzt werden als die Zeilen, die Zahlen enthalten. Dies ist eine gute Idee — die Zeilen, die mehr Inhalt enthalten, benötigen mehr Platz, um ihnen die größtmögliche Chance zu geben, ihren Inhalt in einer Zeile zu halten. Die Zeilen, die weniger Inhalt enthalten, benötigen nicht viel Platz, um ihre Daten darzustellen, und tatsächlich, wenn Sie ihnen viel Platz geben, gehen die Daten in dem Raum verloren und sind daher schwieriger zu lesen.
+Beachten Sie außerdem, dass wir für die Tabellenzeilen bestimmte Breiten festgelegt haben: Zeilen mit Text sind deutlich breiter als Zeilen mit Zahlen. Das ist sinnvoll, denn Zeilen mit mehr Inhalt benötigen mehr Platz, damit ihr Inhalt möglichst in einer einzigen Zeile dargestellt werden kann. Zeilen mit weniger Inhalt brauchen dagegen nicht so viel Platz. Geben Sie ihnen zu viel Raum, wirken die Daten darin verloren und sind schwerer zu lesen.
 
-Wir sollten auch sicherstellen, dass unsere Datenelemente am oberen Rand ihrer Zellen ausgerichtet sind, anstelle der Mitte. Um dies zu erreichen, können wir die {{cssxref("vertical-align")}} Eigenschaft verwenden. Aktualisieren Sie Ihre bestehende `th, td` Regel zu folgendem:
+Außerdem sollten die Daten am oberen Rand ihrer Zellen statt mittig ausgerichtet sein. Dafür verwenden wir die Eigenschaft {{cssxref("vertical-align")}}. Ändern Sie Ihre bestehende `th, td`-Regel wie folgt:
 
 ```css
 th,
 td {
   vertical-align: top;
-  padding: 0.3em;
+  padding: 0.6em;
 }
 ```
 
-Speichern und aktualisieren Sie erneut, um die Wirkung Ihrer neuesten CSS-Updates zu sehen.
+Speichern Sie die Datei erneut und aktualisieren Sie die Seite, um die Wirkung Ihrer letzten CSS-Änderungen zu sehen.
 
-## Hinzufügen von Rändern
+## Rahmen hinzufügen
 
-Die Tabelle sieht schon viel besser aus, aber wir sollten noch einige Ränder hinzufügen, um visuelle Trennung zwischen dem Tabellen-`<caption>`, den Daten und der Gesamtszeile am Boden zu schaffen. Dazu fügen Sie Ihrer CSS die folgenden Regeln hinzu:
+Die Tabelle sieht schon viel besser aus. Nun sollten wir mit Rahmen eine sichtbare Trennung zwischen der Tabellenbeschriftung (`<caption>`), den Daten und der Summenzeile am Ende schaffen. Fügen Sie dazu die folgenden Regeln zu Ihrem CSS hinzu:
 
 ```css
 tfoot {
@@ -327,7 +331,7 @@ tfoot {
 }
 ```
 
-Aktualisieren Sie als Nächstes Ihre bestehende `table` Regel auf folgendes:
+Ändern Sie anschließend Ihre bestehende `table`-Regel wie folgt:
 
 ```css
 table {
@@ -340,11 +344,11 @@ table {
 }
 ```
 
-Speichern und aktualisieren Sie; Ihre Tabelle sollte nun ziemlich lesbar aussehen!
+Speichern Sie die Datei und aktualisieren Sie die Seite. Ihre Tabelle sollte jetzt schon gut lesbar sein!
 
-## Zebra-Streifen
+## Zebrastreifen
 
-Wir wollten einen separaten Abschnitt zeigen, wie Sie **Zebra-Streifen** implementieren — abwechselnde Farbzeilen, die die unterschiedlichen Datenzeilen in Ihrer Tabelle einfacher zu parsen und zu lesen machen. Fügen Sie das folgende CSS am Ende Ihrer `style.css` Datei hinzu:
+In diesem Abschnitt zeigen wir Ihnen, wie Sie **Zebrastreifen** umsetzen: abwechselnd eingefärbte Zeilen, durch die sich die Datenzeilen Ihrer Tabelle leichter erfassen und lesen lassen. Fügen Sie das folgende CSS am Ende Ihrer Datei `style.css` hinzu:
 
 ```css
 tbody tr:nth-child(odd) {
@@ -352,13 +356,15 @@ tbody tr:nth-child(odd) {
 }
 ```
 
-Früher haben Sie gesehen, wie der {{cssxref(":nth-child")}} Selektor verwendet wurde, um spezifische Kind-Elemente auszuwählen. Es kann auch eine Formel als Parameter übergeben werden, sodass es eine Sequenz von Elementen auswählt. Die Formel `2n+1` würde alle ungeraden Kinder (1, 3, 5, usw.) auswählen und die Formel `2n` würde alle geraden Kinder (2, 4, 6, usw.) auswählen. Wir haben das `odd` Schlüsselwort in unserem Code verwendet, was eine Abkürzung für die `2n+1` Formel ist (`even` ist eine Abkürzung für `2n`).
+Die [Selektoren für die Ausrichtung](#ausrichtung) wenden `:nth-child()` auf Elemente innerhalb eines `<tr>`-Elements an. Bei `tbody tr:nth-child(odd)` ist die Pseudoklasse dagegen an `tr` gebunden. Damit werden Zeilen innerhalb eines `<tbody>`-Elements ausgewählt, die unter ihren Geschwisterelementen an einer ungeraden Position stehen.
 
-Vergessen Sie nicht, zu speichern und zu aktualisieren, um das Ergebnis zu sehen.
+Das Schlüsselwort `odd` ist eine Kurzform für die Formel `2n+1`, die auf die Positionen 1, 3, 5 usw. zutrifft. Das Schlüsselwort `even` steht entsprechend für `2n` und trifft auf die Positionen 2, 4, 6 usw. zu.
 
-## Das Caption stylen
+Vergessen Sie nicht, die Datei wieder zu speichern und die Seite zu aktualisieren, um das Ergebnis zu sehen.
 
-Es gibt noch eine letzte Sache, die wir mit unserer Tabelle tun müssen — das Caption stylen. Fügen Sie dazu folgendes zum Ende Ihrer `style.css` Datei hinzu:
+## Die Tabellenbeschriftung gestalten
+
+Eine letzte Aufgabe bleibt noch: die Tabellenbeschriftung gestalten. Fügen Sie dazu Folgendes am Ende Ihrer Datei `style.css` hinzu:
 
 ```css
 caption {
@@ -369,11 +375,11 @@ caption {
 }
 ```
 
-Hier gibt es nichts Bemerkenswertes, außer der {{cssxref("caption-side")}} Eigenschaft, die den Wert `bottom` erhalten hat. Dies bewirkt, dass das Caption am unteren Rand der Tabelle positioniert wird.
+Hier gibt es nichts Außergewöhnliches – mit Ausnahme der Eigenschaft {{cssxref("caption-side")}}, die den Wert `bottom` erhalten hat. Dadurch wird die Tabellenbeschriftung unterhalb der Tabelle angezeigt.
 
-## Fertige Tabelle
+## Die fertige Tabelle
 
-Ihr fertiges Tabellendesign sollte folgendermaßen aussehen:
+Ihre fertige Tabelle sollte so aussehen:
 
 ```css hidden live-sample___best-practice-style
 html {
@@ -433,19 +439,19 @@ caption {
 
 {{embedlivesample("best-practice-style", "", "520")}}
 
-## Schnelle Tipps zum Tabellenstyling
+## Kurztipps zur Tabellengestaltung
 
-Bevor wir fortfahren, dachten wir, dass wir Ihnen eine schnelle Liste der nützlichsten oben illustrierten Punkte geben:
+Bevor wir weitermachen, hier noch einmal die wichtigsten Punkte aus den obigen Beispielen:
 
-- Machen Sie Ihr Tabellen-Markup so einfach wie möglich und halten Sie die Dinge flexibel.
-- Verwenden Sie {{cssxref("table-layout", "table-layout: fixed")}}, um ein festeres Tabellenlayout zu erstellen, das es Ihnen ermöglicht, die Spaltenbreiten leicht durch das Festlegen von {{cssxref("width")}} an ihren Überschriften ({{htmlelement("th")}}) zu setzen.
-- Verwenden Sie {{cssxref("border-collapse", "border-collapse: collapse")}}, um die Ränder von Tabellenelementen ineinanderfallen zu lassen und ein ordentlicheres und einfacher zu kontrollierendes Aussehen zu erzeugen.
-- Verwenden Sie {{htmlelement("thead")}}, {{htmlelement("tbody")}} und {{htmlelement("tfoot")}}, um Ihre Tabelle in logische Abschnitte zu unterteilen und zusätzliche Stellen zu schaffen, an denen Sie CSS anwenden können, sodass es einfacher ist, Stile aufeinander zu schichten, wenn erforderlich.
-- Verwenden Sie Zebra-Streifen, um alternative Zeilen einfacher lesbar zu machen.
-- Verwenden Sie {{cssxref("text-align")}}, um Ihre {{htmlelement("th")}} und {{htmlelement("td")}} Texte auszurichten, um die Dinge ordentlicher und einfacher zu folgen zu machen.
+- Halten Sie das Markup Ihrer Tabelle so einfach wie möglich und bleiben Sie flexibel.
+- Verwenden Sie {{cssxref("table-layout", "table-layout: fixed")}} für ein berechenbareres Tabellenlayout. So können Sie die Spaltenbreiten einfach festlegen, indem Sie {{cssxref("width")}} auf die jeweiligen Überschriften ({{htmlelement("th")}}) anwenden.
+- Verwenden Sie {{cssxref("border-collapse", "border-collapse: collapse")}}, damit die Rahmen von Tabellenelementen zusammenfallen. Das ergibt ein ordentlicheres Erscheinungsbild, das sich leichter steuern lässt.
+- Gliedern Sie Ihre Tabelle mit {{htmlelement("thead")}}, {{htmlelement("tbody")}} und {{htmlelement("tfoot")}} in logische Bereiche. So haben Sie zusätzliche Ansatzpunkte für CSS und können bei Bedarf Formatierungen leichter übereinanderlegen.
+- Verwenden Sie Zebrastreifen, damit sich aufeinanderfolgende Zeilen leichter unterscheiden und lesen lassen.
+- Verwenden Sie {{cssxref("text-align")}}, um Text in {{htmlelement("th")}}- und {{htmlelement("td")}}-Elementen auszurichten. Das macht die Tabelle übersichtlicher und leichter erfassbar.
 
 ## Zusammenfassung
 
-Nachdem wir nun das Styling von Tabellen hinter uns haben, brauchen wir etwas anderes, um unsere Zeit zu beschäftigen. Der nächste Artikel beschäftigt sich mit dem Debuggen von CSS — wie man Probleme löst wie Layouts, die nicht so aussehen, wie sie sollten, oder Eigenschaften, die nicht angewendet werden, wenn Sie denken, dass sie es sollten. Dies beinhaltet Informationen zur Nutzung der Entwicklertools des Browsers, um Lösungen für Ihre Probleme zu finden.
+Nachdem wir uns mit der Gestaltung von Tabellen beschäftigt haben, wenden wir uns als Nächstes einem anderen Thema zu. Im folgenden Artikel geht es um die Fehlersuche in CSS: Wie lösen Sie Probleme, wenn Layouts nicht wie erwartet aussehen oder Eigenschaften nicht angewendet werden? Dazu erfahren Sie auch, wie Sie mit den Entwicklerwerkzeugen des Browsers Lösungen finden.
 
 {{PreviousMenuNext("Learn_web_development/Core/Styling_basics/Test_your_skills/Images", "Learn_web_development/Core/Styling_basics/Home_color_scheme_search", "Learn_web_development/Core/Styling_basics")}}

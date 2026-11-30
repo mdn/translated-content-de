@@ -1,12 +1,12 @@
 ---
-title: HTML-Element `<q>` für kurze Zitate im Fließtext
+title: "`<q>`: HTML-Element für kurze Zitate"
 short-title: <q>
 slug: Web/HTML/Reference/Elements/q
 l10n:
-  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
+  sourceCommit: bdd7e8cebc90c7350d2ccbe488b59f16889224b3
 ---
 
-Das **`<q>`**-Element von [HTML](/de/docs/Web/HTML) kennzeichnet ein kurzes Zitat im Fließtext. Die meisten modernen Browser setzen den Text dazu in Anführungszeichen. Dieses Element ist für kurze Zitate gedacht, die keinen Absatzumbruch erfordern. Verwenden Sie für längere Zitate das Element {{HTMLElement("blockquote")}}.
+Das **`<q>`**-Element von [HTML](/de/docs/Web/HTML) kennzeichnet einen kurzen, in den Fließtext eingebetteten Zitattext. Die meisten modernen Browser setzen den Text dazu in Anführungszeichen. Dieses Element ist für kurze Zitate ohne Absatzumbrüche gedacht; für längere Zitate verwenden Sie das Element {{HTMLElement("blockquote")}}.
 
 {{InteractiveExample("HTML Demo: &lt;q&gt;", "tabbed-shorter")}}
 
@@ -31,7 +31,7 @@ q {
 Dieses Element unterstützt die [globalen Attribute](/de/docs/Web/HTML/Reference/Global_attributes).
 
 - `cite`
-  - : Der Wert dieses Attributs ist eine URL, die ein Quelldokument oder eine Nachricht für die zitierten Informationen angibt. Das Attribut soll auf Informationen verweisen, die den Kontext oder die Quelle des Zitats erläutern.
+  - : Der Wert dieses Attributs ist eine URL, die ein Quelldokument oder eine Nachricht für die zitierte Information angibt. Das Attribut soll auf Informationen verweisen, die den Kontext oder die Quelle des Zitats erläutern.
 
 ## Beispiele
 
@@ -63,28 +63,28 @@ Dieses Element unterstützt die [globalen Attribute](/de/docs/Web/HTML/Reference
           >Flussinhalt</a
         >,
         <a href="/de/docs/Web/HTML/Guides/Content_categories#phrasing_content"
-          >Textinhalt</a
+          >Formulierungsinhalt</a
         >, wahrnehmbarer Inhalt.
       </td>
     </tr>
     <tr>
-      <th scope="row">Zulässiger Inhalt</th>
+      <th scope="row">Erlaubter Inhalt</th>
       <td>
         <a href="/de/docs/Web/HTML/Guides/Content_categories#phrasing_content"
-          >Textinhalt</a
+          >Formulierungsinhalt</a
         >.
       </td>
     </tr>
     <tr>
       <th scope="row">Weglassen von Tags</th>
-      <td>Keines; sowohl das öffnende als auch das schließende Tag sind erforderlich.</td>
+      <td>Keines; sowohl das Start- als auch das End-Tag sind erforderlich.</td>
     </tr>
     <tr>
-      <th scope="row">Zulässige Elternelemente</th>
+      <th scope="row">Erlaubte Elternelemente</th>
       <td>
         Jedes Element, das
         <a href="/de/docs/Web/HTML/Guides/Content_categories#phrasing_content"
-          >Textinhalt</a
+          >Formulierungsinhalt</a
         >
         akzeptiert.
       </td>
@@ -100,7 +100,7 @@ Dieses Element unterstützt die [globalen Attribute](/de/docs/Web/HTML/Reference
       </td>
     </tr>
     <tr>
-      <th scope="row">Zulässige ARIA-Rollen</th>
+      <th scope="row">Erlaubte ARIA-Rollen</th>
       <td>Alle</td>
     </tr>
     <tr>
@@ -122,3 +122,4 @@ Dieses Element unterstützt die [globalen Attribute](/de/docs/Web/HTML/Reference
 
 - Das Element {{HTMLElement("blockquote")}} für längere Zitate.
 - Das Element {{HTMLElement("cite")}} für Quellenangaben.
+- Die CSS-Eigenschaft {{cssxref("quotes")}} zum Festlegen von Anführungszeichen.

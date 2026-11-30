@@ -1,75 +1,75 @@
 ---
-title: Kaskadenschichten
+title: Kaskadenebenen
 slug: Learn_web_development/Core/Styling_basics/Cascade_layers
 l10n:
-  sourceCommit: d805adc1604ad27fbee00598dc81bcdfe5635bd3
+  sourceCommit: cc56ba76ab5d87e7e0ffb7c900a8527cbb223ab0
 ---
 
-Diese Lektion soll Ihnen [Kaskadenschichten](/de/docs/Web/CSS/Reference/At-rules/@layer) näherbringen, eine fortgeschrittene Funktion, die auf den grundlegenden Konzepten der [CSS-Kaskade](/de/docs/Web/CSS/Guides/Cascade/Introduction) und der [CSS-Spezifität](/de/docs/Web/CSS/Guides/Cascade/Specificity) aufbaut.
+In dieser Lektion lernen Sie [Kaskadenebenen](/de/docs/Web/CSS/Reference/At-rules/@layer) kennen. Diese fortgeschrittene Funktion baut auf den grundlegenden Konzepten der [CSS-Kaskade](/de/docs/Web/CSS/Guides/Cascade/Introduction) und der [CSS-Spezifität](/de/docs/Web/CSS/Guides/Cascade/Specificity) auf.
 
-Wenn Sie neu in CSS sind, kann es zunächst weniger relevant und etwas akademischer erscheinen als andere Teile des Kurses, sich mit dieser Lektion zu beschäftigen. Dennoch ist es hilfreich, die Grundlagen der Kaskadenschichten zu kennen, falls Sie in Ihren Projekten darauf stoßen. Je mehr Sie mit CSS arbeiten, desto mehr wird das Verständnis für Kaskadenschichten und deren Nutzung Ihnen helfen, viele Schwierigkeiten bei der Verwaltung einer Codebasis mit CSS von verschiedenen Parteien, Plugins und Entwicklungsteams zu vermeiden.
+Wenn Sie neu bei CSS sind, erscheint Ihnen diese Lektion möglicherweise zunächst weniger relevant und etwas theoretischer als andere Teile des Kurses. Dennoch ist es hilfreich, die Grundlagen von Kaskadenebenen zu kennen, falls Sie ihnen in Ihren Projekten begegnen. Je mehr Sie mit CSS arbeiten, desto eher ersparen Ihnen das Verständnis von Kaskadenebenen und der gezielte Einsatz ihrer Möglichkeiten Schwierigkeiten bei der Verwaltung einer Codebasis, die CSS von verschiedenen Beteiligten, Plugins und Entwicklungsteams enthält.
 
-Kaskadenschichten sind am relevantesten, wenn Sie mit CSS aus mehreren Quellen arbeiten, bei denen es zu widersprüchlichen CSS-Selektoren und konkurrierenden Spezifitäten kommt, oder wenn Sie in Erwägung ziehen, {{cssxref("important", "!important")}} zu verwenden.
+Kaskadenebenen sind besonders relevant, wenn Sie mit CSS aus mehreren Quellen arbeiten und dabei widersprüchliche CSS-Selektoren und konkurrierende Spezifitäten auftreten oder wenn Sie erwägen, {{cssxref("important", "!important")}} zu verwenden.
 
 <table>
   <tbody>
     <tr>
       <th scope="row">Voraussetzungen:</th>
-      <td>Eine Vorstellung davon, wie CSS funktioniert, einschließlich Kaskade und Spezifität (studieren Sie
-        <a href="/de/docs/Learn_web_development/Core/Styling_basics">CSS-Grundlagen für die Stilgestaltung</a> und <a href="/de/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts">Umgang mit Konflikten</a>).
+      <td>Grundkenntnisse der Funktionsweise von CSS, einschließlich Kaskade und Spezifität (lesen Sie
+        <a href="/de/docs/Learn_web_development/Core/Styling_basics">Grundlagen der CSS-Stilgestaltung</a> und <a href="/de/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts">Umgang mit Konflikten</a>).
       </td>
     </tr>
     <tr>
-      <th scope="row">Ziel:</th>
+      <th scope="row">Lernziel:</th>
       <td>
-        Erlernen, wie Kaskadenschichten funktionieren.
+        Verstehen, wie Kaskadenebenen funktionieren.
       </td>
     </tr>
   </tbody>
 </table>
 
-Für jede auf ein Element angewendete CSS-Eigenschaft kann es nur einen Wert geben. Sie können alle auf ein Element angewendeten Eigenschaftswerte anzeigen, indem Sie das Element in den Entwickler-Tools Ihres Browsers inspizieren. Das "Styles"-Panel des Tools zeigt alle auf das inspizierte Element angewendeten Eigenschaftswerte zusammen mit dem passenden Selektor und der CSS-Quelldatei an. Der Selektor aus dem Ursprung mit Vorrang hat seine Werte auf das übereinstimmende Element angewendet.
+Für jede CSS-Eigenschaft, die auf ein Element angewendet wird, kann es nur einen Wert geben. Sie können alle auf ein Element angewendeten Eigenschaftswerte sehen, indem Sie das Element in den Entwicklertools Ihres Browsers untersuchen. Der Bereich „Styles“ zeigt alle Eigenschaftswerte für das untersuchte Element sowie den passenden Selektor und die CSS-Quelldatei an. Die Werte des Selektors aus dem Ursprung mit Vorrang werden auf das passende Element angewendet.
 
-Zusätzlich zu den angewendeten Stilen zeigt das Styles-Panel durchgestrichene Werte an, die dem ausgewählten Element entsprachen, jedoch aufgrund der Kaskade, Spezifität oder Quellreihenfolge nicht angewendet wurden. Durchgestrichene Stile können aus demselben Ursprung mit Vorrang, aber mit niedrigerer Spezifität stammen, oder mit übereinstimmendem Ursprung und Spezifität, jedoch weiter oben in der Codebasis gefunden werden. Für jeden angewendeten Eigenschaftswert können mehrere Deklarationen aus vielen verschiedenen Quellen durchgestrichen sein. Wenn Sie einen durchgestrichenen Stil sehen, der einen Selektor mit höherer Spezifität hat, bedeutet das, dass dem Wert der Ursprung oder die Wichtigkeit fehlt.
+Neben den angewendeten Stilen zeigt der Bereich „Styles“ auch durchgestrichene Werte an, die zwar zum ausgewählten Element passen, aufgrund der Kaskade, der Spezifität oder der Reihenfolge im Quellcode aber nicht angewendet wurden. Durchgestrichene Stile können aus demselben Ursprung mit Vorrang stammen, aber eine geringere Spezifität haben. Sie können auch denselben Ursprung und dieselbe Spezifität aufweisen, jedoch früher in der Codebasis stehen. Für einen angewendeten Eigenschaftswert kann es mehrere durchgestrichene Deklarationen aus vielen verschiedenen Quellen geben. Wenn ein durchgestrichener Stil einen Selektor mit höherer Spezifität hat, fehlt ihm der nötige Vorrang aufgrund seines Ursprungs oder seiner Wichtigkeit.
 
-Wenn die Komplexität einer Seite zunimmt, erhöht sich häufig auch die Anzahl der Stylesheets, was die Quellreihenfolge der Stylesheets sowohl wichtiger als auch komplexer macht. Kaskadenschichten vereinfachen die Pflege von Stylesheets über solche Codebasen hinweg. Kaskadenschichten sind explizite Spezifitätscontainer, die eine einfachere und größere Kontrolle über die letztendlich angewendeten CSS-Deklarationen bieten und es Webentwicklern ermöglichen, Abschnitte von CSS zu priorisieren, ohne gegen die Spezifität kämpfen zu müssen.
+Mit zunehmender Komplexität einer Website steigt häufig auch die Anzahl der Stylesheets. Dadurch wird ihre Reihenfolge im Quellcode zugleich wichtiger und schwerer zu verwalten. Kaskadenebenen vereinfachen die Pflege von Stylesheets in solchen Codebasen. Sie sind ausdrücklich definierte Container für Spezifität, die eine einfachere und bessere Kontrolle darüber bieten, welche CSS-Deklarationen letztlich angewendet werden. So können Webentwickler Bereiche des CSS priorisieren, ohne gegen die Spezifität ankämpfen zu müssen.
 
-Um Kaskadenschichten zu verstehen, müssen Sie die CSS-Kaskade gut verstehen. Die folgenden Abschnitte bieten eine kurze Zusammenfassung der wichtigen Konzepte der Kaskade.
+Um Kaskadenebenen zu verstehen, müssen Sie die CSS-Kaskade gut kennen. Die folgenden Abschnitte wiederholen kurz die wichtigsten Konzepte der Kaskade.
 
-## Übersicht über das Kaskadenkonzept
+## Wiederholung: das Konzept der Kaskade
 
-Das 'C' in CSS steht für "Cascading". Es ist die Methode, durch die Stile zusammenkaskadieren. Der Benutzeragent durchläuft mehrere klar definierte Schritte, um die Werte zu bestimmen, die jeder Eigenschaft für jedes Element zugewiesen werden. Wir werden diese Schritte hier kurz auflisten und dann auf Schritt 4, **Kaskadenschichten**, näher eingehen, der das Thema dieser Lektion ist:
+Das „C“ in CSS steht für „Cascading“. Damit ist das Verfahren gemeint, nach dem Stile innerhalb der Kaskade zusammenwirken. Der User Agent durchläuft mehrere klar definierte Schritte, um den Wert jeder Eigenschaft für jedes Element zu bestimmen. Wir führen diese Schritte hier zunächst kurz auf und gehen anschließend näher auf Schritt 4, **Kaskadenebenen**, ein – das eigentliche Thema dieser Lektion:
 
-1. **Relevanz:** Finden Sie alle Deklarationsblöcke mit einem passenden Selektor für jedes Element.
-2. **Wichtigkeit:** Sortieren Sie die Regeln anhand der normalen oder wichtigen Bedeutung. Wichtige Stile sind diejenigen, die das {{cssxref("important", "!important")}}-Flag gesetzt haben.
-3. **Ursprung:** Sortieren Sie innerhalb jedes der beiden Wichtigkeitseimer die Regeln nach Autor-, Benutzer- oder Benutzeragentenursprung.
-4. **Kaskadenschichten:** Sortieren Sie innerhalb jedes der sechs Ursprung-Bedeutungseimer anhand der Kaskadenschicht. Die Schichtenreihenfolge für normale Deklarationen geht von der zuerst erstellten Schicht bis zur letzten, gefolgt von ungelagerten normalen Stilen. Diese Reihenfolge ist für wichtige Stile umgekehrt, wobei ungelagerte wichtige Stile die niedrigste Priorität haben.
-5. **Spezifität:** Bei konkurrierenden Stilen in der Ursprungsmischung mit Vorrang sortieren Sie Deklarationen nach [Spezifität](/de/docs/Web/CSS/Guides/Cascade/Specificity).
-6. **Näherung zur Einbettung von Bereichen**: Wenn zwei Selektoren in der Ursprungsmischung mit Vorrang dieselbe Spezifität haben, gewinnt der Eigenschaftswert innerhalb der umschlossenen Regeln, der die geringste Anzahl an Sprüngen in der DOM-Hierarchie zur Einbettungswurzel hat. Siehe [wie `@scope`-Konflikte gelöst werden](/de/docs/Web/CSS/Reference/At-rules/@scope#how_scope_conflicts_are_resolved) für weitere Details und ein Beispiel.
-7. **Erscheinungsreihenfolge:** Wenn zwei Selektoren in der Ursprungsmischung mit Vorrang dieselbe Spezifität und Bereichsnähe haben, gewinnt der Eigenschaftswert vom zuletzt deklarierten Selektor mit der höchsten Spezifität.
+1. **Relevanz:** Alle Deklarationsblöcke finden, deren Selektor auf das jeweilige Element passt.
+2. **Wichtigkeit:** Regeln danach sortieren, ob sie normal oder wichtig sind. Wichtige Stile sind solche, bei denen {{cssxref("important", "!important")}} gesetzt ist.
+3. **Ursprung:** Regeln innerhalb jeder der beiden Wichtigkeitsgruppen nach ihrem Ursprung als Autor-, Benutzer- oder User-Agent-Stil sortieren.
+4. **Kaskadenebenen:** Innerhalb jeder der sechs Gruppen aus Ursprung und Wichtigkeit nach Kaskadenebene sortieren. Bei normalen Deklarationen reicht die Ebenenreihenfolge von der zuerst erstellten bis zur zuletzt erstellten Ebene; danach folgen normale Stile ohne Ebene. Für wichtige Stile ist diese Reihenfolge umgekehrt: Wichtige Stile ohne Ebene haben den geringsten Vorrang.
+5. **Spezifität:** Konkurrierende Stile in der Ursprungsebene mit Vorrang nach ihrer [Spezifität](/de/docs/Web/CSS/Guides/Cascade/Specificity) sortieren.
+6. **Nähe zum Geltungsbereich**: Wenn zwei Selektoren in der Ursprungsebene mit Vorrang dieselbe Spezifität haben, gewinnt der Eigenschaftswert aus den Regeln mit Geltungsbereich, bei denen die Wurzel des Geltungsbereichs über die wenigsten Schritte in der DOM-Hierarchie erreicht wird. Weitere Einzelheiten und ein Beispiel finden Sie unter [Wie Konflikte bei `@scope` aufgelöst werden](/de/docs/Web/CSS/Reference/At-rules/@scope#how_scope_conflicts_are_resolved).
+7. **Reihenfolge des Auftretens:** Wenn zwei Selektoren in der Ursprungsebene mit Vorrang dieselbe Spezifität und dieselbe Nähe zum Geltungsbereich haben, gewinnt der Eigenschaftswert des zuletzt deklarierten Selektors mit der höchsten Spezifität.
 
-Für jeden Schritt rücken nur die Deklarationen vor, die "noch im Rennen" sind, um im nächsten Schritt "mitzukämpfen". Wenn nur eine Deklaration im Rennen ist, "gewinnt" sie, und die nachfolgenden Schritte sind hinfällig.
+Bei jedem Schritt gehen nur die Deklarationen weiter, die noch „im Rennen“ sind, und „konkurrieren“ im nächsten Schritt. Ist nur noch eine Deklaration im Rennen, „gewinnt“ sie; die folgenden Schritte spielen dann keine Rolle mehr.
 
 ### Ursprung und Kaskade
 
-Es gibt drei Arten von [Kaskaden-Ursprungstypen](/de/docs/Web/CSS/Guides/Cascade/Introduction#origin_types): Benutzeragenten-Stylesheets, Benutzer-Stylesheets und Autoren-Stylesheets. Der Browser sortiert jede Deklaration in sechs Ursprungseimer nach Ursprung und Wichtigkeit. Es gibt acht Ebenen der Priorität: die sechs Ursprungseimer, Eigenschaften, die sich im Übergang befinden, und Eigenschaften, die animiert werden. Die Prioritätsreihenfolge reicht von normalen Benutzeragentenstilen, die die niedrigste Priorität haben, zu Stilen innerhalb aktuell angewendeter Animationen, zu wichtigen Benutzeragentenstilen und dann zu Stilen, die im Übergang sind, die die höchste Priorität haben:
+Es gibt drei [Arten von Kaskadenursprüngen](/de/docs/Web/CSS/Guides/Cascade/Introduction#origin_types): User-Agent-Stylesheets, Benutzer-Stylesheets und Autor-Stylesheets. Der Browser ordnet jede Deklaration anhand ihres Ursprungs und ihrer Wichtigkeit einer von sechs Ursprungsgruppen zu. Insgesamt gibt es acht Vorrangstufen: die sechs Ursprungsgruppen sowie Eigenschaften, die gerade animiert werden, und Eigenschaften, für die gerade eine Transition läuft. Die Reihenfolge reicht von normalen User-Agent-Stilen mit dem geringsten Vorrang über Stile in laufenden Animationen und wichtige User-Agent-Stile bis zu Stilen in laufenden Transitions mit dem höchsten Vorrang:
 
-1. normale Benutzeragentenstile
+1. normale User-Agent-Stile
 2. normale Benutzerstile
-3. normale Autorenstile
-4. Stile, die animiert werden
-5. wichtige Autorenstile
+3. normale Autorstile
+4. Stile in laufenden Animationen
+5. wichtige Autorstile
 6. wichtige Benutzerstile
-7. wichtige Benutzeragentenstile
-8. Stile, die im Übergang sind
+7. wichtige User-Agent-Stile
+8. Stile in laufenden Transitions
 
-Der "Benutzeragent" ist der Browser. Der "Benutzer" ist der Website-Besucher. Der "Autor" sind Sie, der Entwickler. Stile, die direkt auf ein Element mit dem {{HTMLElement('style')}}-Element deklariert werden, sind Autorenstile. Abgesehen von animierten und im Übergang befindlichen Stilen haben normale Benutzeragentenstile die niedrigste Priorität; wichtige Benutzeragentenstile haben die höchste.
+Der „User Agent“ ist der Browser. Der „Benutzer“ ist die Person, die die Website besucht. Der „Autor“ sind Sie als Entwickler. Stile, die mithilfe des Elements {{HTMLElement('style')}} direkt für ein Element deklariert werden, sind Autorstile. Lässt man animierte Stile und Stile in Transitions außer Betracht, haben normale User-Agent-Stile den geringsten und wichtige User-Agent-Stile den höchsten Vorrang.
 
 ### Ursprung und Spezifität
 
-Für jede Eigenschaft ist die Deklaration, die "gewinnt", diejenige aus dem Ursprung mit Vorrang basierend auf dem Gewicht (normal oder wichtig). Wenn wir die Schichten für den Moment ignorieren, wird der Wert aus dem Ursprung mit der höchsten Priorität angewendet. Wenn der gewinnende Ursprung mehr als eine Eigenschaftsdeklaration für ein Element hat, werden die [Spezifität](/de/docs/Web/CSS/Guides/Cascade/Specificity) der Selektoren für diese konkurrierenden Eigenschaftswerte verglichen. Die Spezifität wird niemals zwischen Selektoren aus verschiedenen Ursprüngen verglichen.
+Für jede Eigenschaft „gewinnt“ die Deklaration aus dem Ursprung, der aufgrund seiner Gewichtung als normal oder wichtig Vorrang hat. Lassen wir Ebenen vorerst außer Acht, wird der Wert aus dem Ursprung mit dem höchsten Vorrang angewendet. Enthält der siegreiche Ursprung mehr als eine Eigenschaftsdeklaration für ein Element, wird die [Spezifität](/de/docs/Web/CSS/Guides/Cascade/Specificity) der Selektoren für diese konkurrierenden Eigenschaftswerte verglichen. Die Spezifität von Selektoren aus unterschiedlichen Ursprüngen wird niemals miteinander verglichen.
 
-Im folgenden Beispiel gibt es zwei Links. Der erste hat keine angewendeten Autorenstile, daher werden nur Benutzeragentenstile angewendet (und Ihre persönlichen Benutzerstile, falls vorhanden). Der zweite hat {{cssxref("text-decoration")}} und {{cssxref("color")}} durch Autorenstile gesetzt, obwohl der Selektor im Autorenstylesheet eine Spezifität von [`0-0-0`](/de/docs/Web/CSS/Guides/Cascade/Specificity#selector_weight_categories) hat. Der Grund, warum Autorenstile "gewinnen", liegt darin, dass, wenn es zu widersprüchlichen Stilen aus verschiedenen Ursprüngen kommt, die Regeln aus dem Ursprung mit Vorrang angewendet werden, unabhängig von der Spezifität in dem Ursprung, der keinen Vorrang hat.
+Im folgenden Beispiel gibt es zwei Links. Auf den ersten werden keine Autorstile angewendet, sondern nur User-Agent-Stile (und gegebenenfalls Ihre persönlichen Benutzerstile). Für den zweiten werden {{cssxref("text-decoration")}} und {{cssxref("color")}} durch Autorstile festgelegt, obwohl der Selektor im Autor-Stylesheet eine Spezifität von [`0-0-0`](/de/docs/Web/CSS/Guides/Cascade/Specificity#selector_weight_categories) hat. Die Autorstile „gewinnen“, weil bei widersprüchlichen Stilen aus verschiedenen Ursprüngen die Regeln aus dem Ursprung mit Vorrang angewendet werden – unabhängig von der Spezifität im Ursprung ohne Vorrang.
 
 ```html live-sample___basic-cascade
 <p><a href="https://example.org">User agent styles</a></p>
@@ -85,96 +85,96 @@ Im folgenden Beispiel gibt es zwei Links. Der erste hat keine angewendeten Autor
 
 {{EmbedLiveSample("basic-cascade")}}
 
-Der "konkurrierende" Selektor im Benutzeragenten-Stylesheet zum Zeitpunkt dieses Schreibens ist `a:any-link`, der ein Spezifitätsgewicht von `0-1-1` hat. Auch wenn dies höher ist als der `0-0-0` Selektor im Autoren-Stylesheet, spielt es keine Rolle: Die Spezifitätsgewichte von Autoren- und Benutzeragentenursprüngen werden niemals verglichen. Erfahren Sie mehr darüber, [wie das Spezifitätsgewicht berechnet wird](/de/docs/Web/CSS/Guides/Cascade/Specificity#how_is_specificity_calculated).
+Zum Zeitpunkt der Erstellung dieses Artikels lautet der „konkurrierende“ Selektor im User-Agent-Stylesheet `a:any-link` und hat ein Spezifitätsgewicht von `0-1-1`. Das ist zwar höher als das des Selektors `0-0-0` im Autor-Stylesheet, spielt aber keine Rolle – auch dann nicht, wenn der Selektor in Ihrem aktuellen User Agent anders lautet. Die Spezifitätsgewichte aus Autor- und User-Agent-Ursprung werden niemals verglichen. Erfahren Sie mehr darüber, [wie das Spezifitätsgewicht berechnet wird](/de/docs/Web/CSS/Guides/Cascade/Specificity#how_is_specificity_calculated).
 
-Ursprungsvorrang gewinnt immer über Selektorspezifität. Wenn eine Elementeneigenschaft mit einer normalen Stil-Deklaration in mehreren Ursprüngen gestylt ist, wird das Autoren-Stylesheet immer die redundanten normalen Eigenschaften überschreiben, die in einem Benutzer- oder Benutzeragent-Stylesheet deklariert sind. Wenn der Stil wichtig ist, gewinnt das Benutzeragenten-Stylesheet immer gegenüber Autoren- und Benutzerstilen. Der Ursprungsvorrang der Kaskade stellt sicher, dass Spezifitätskonflikte zwischen Ursprüngen nie stattfinden.
+Der Vorrang des Ursprungs setzt sich immer gegen die Spezifität des Selektors durch. Wenn eine Eigenschaft eines Elements in mehreren Ursprüngen durch normale Stildeklarationen gestaltet wird, überschreibt das Autor-Stylesheet stets entsprechende normale Eigenschaften aus einem Benutzer- oder User-Agent-Stylesheet. Ist ein Stil wichtig, haben die Stile des User-Agent-Stylesheets immer Vorrang vor Benutzer- und Autorstilen. Durch den Vorrang des Kaskadenursprungs entstehen zwischen Ursprüngen keine Spezifitätskonflikte.
 
-Eine letzte Anmerkung, bevor wir fortfahren: Die Reihenfolge des Erscheinens wird nur relevant, wenn konkurrierende Deklarationen im Ursprung des Vorrangs dieselbe Spezifität haben.
+Bevor wir fortfahren, ist noch eines wichtig: Die Reihenfolge des Auftretens spielt nur dann eine Rolle, wenn konkurrierende Deklarationen im Ursprung mit Vorrang dieselbe Spezifität haben.
 
-## Überblick über Kaskadenschichten
+## Überblick über Kaskadenebenen
 
-Wir verstehen jetzt den "Ursprungsvorrang der Kaskade", aber was ist "Kaskadenschichtenvorrang"? Wir werden diese Frage beantworten, indem wir darauf eingehen, was Kaskadenschichten sind, wie sie geordnet sind und wie Stile Kaskadenschichten zugewiesen werden. Wir behandeln [reguläre Schichten](#erstellen_von_kaskadenschichten), [verschachtelte Schichten](#überblick_über_verschachtelte_kaskadenschichten) und anonyme Schichten. Lassen Sie uns zuerst darüber sprechen, was Kaskadenschichten sind und welche Probleme sie lösen.
+Was „Vorrang des Kaskadenursprungs“ bedeutet, wissen wir nun. Aber was bedeutet „Vorrang einer Kaskadenebene“? Um diese Frage zu beantworten, betrachten wir, was Kaskadenebenen sind, wie sie angeordnet werden und wie Stile ihnen zugewiesen werden. Wir behandeln [reguläre Ebenen](#kaskadenebenen_erstellen), [verschachtelte Ebenen](#überblick_über_verschachtelte_kaskadenebenen) und anonyme Ebenen. Zunächst sehen wir uns an, welche Probleme Kaskadenebenen lösen.
 
-### Vorrangreihenfolge von Kaskadenschichten
+### Vorrangreihenfolge von Kaskadenebenen
 
-Ähnlich wie wir sechs Prioritätsebenen basierend auf Ursprung und Wichtigkeit haben, ermöglichen Kaskadenschichten, eine Ebene unterhalb des Ursprungsniveaus innerhalb eines Ursprungs zu schaffen.
+Ähnlich wie die sechs Prioritätsstufen auf Grundlage von Ursprung und Wichtigkeit ermöglichen uns Kaskadenebenen, innerhalb eines Ursprungs weitere Prioritätsstufen zu schaffen.
 
-Innerhalb jedes der sechs Ursprungseimer kann es mehrere Kaskadenschichten geben. Die [Reihenfolge der Schichtenerstellung](/de/docs/Web/CSS/Reference/At-rules/@layer) ist von großer Bedeutung. Es ist die Reihenfolge der Erstellung, die die Vorrangsreihenfolge zwischen den Schichten innerhalb eines Ursprungs festlegt.
+Jede der sechs Ursprungsgruppen kann mehrere Kaskadenebenen enthalten. Die [Reihenfolge, in der die Ebenen erstellt werden](/de/docs/Web/CSS/Reference/At-rules/@layer), ist dabei sehr wichtig. Sie bestimmt die Vorrangreihenfolge der Ebenen innerhalb eines Ursprungs.
 
-In normalen Ursprungseimern werden die Schichten in der Reihenfolge der Erstellung jeder Schicht sortiert. Die Vorrangsreihenfolge reicht von der ersten erstellten Schicht bis zur letzten, gefolgt von ungelagerten normalen Stilen.
+In den Gruppen normaler Stile werden die Ebenen nach ihrer Erstellungsreihenfolge sortiert. Der Vorrang steigt von der zuerst erstellten bis zur zuletzt erstellten Ebene; danach folgen normale Stile ohne Ebene.
 
-Diese Reihenfolge wird für wichtige Stile umgekehrt. Alle ungelagerten wichtigen Stile kaskadieren zusammen in einer impliziten Schicht, die Vorrang vor allen sich nicht im Übergang befindenden normalen Stilen hat. Die ungelagerten wichtigen Stile haben eine geringere Priorität als alle wichtigen Schichten in Schichten. Die wichtigen Stile in früher deklarierten Schichten haben Vorrang vor wichtigen Stilen in nachträglichen deklarierten Schichten innerhalb desselben Ursprungs.
+Für wichtige Stile ist diese Reihenfolge umgekehrt. Alle wichtigen Stile ohne Ebene werden gemeinsam in einer impliziten Ebene kaskadiert und haben Vorrang vor allen normalen Stilen, für die gerade keine Transition läuft. Gegenüber wichtigen Stilen in Ebenen haben wichtige Stile ohne Ebene jedoch einen geringeren Vorrang. Innerhalb desselben Ursprungs haben wichtige Stile in früher deklarierten Ebenen Vorrang vor wichtigen Stilen in später deklarierten Ebenen.
 
-Für den Rest dieses Tutorials werden wir unsere Diskussion auf Autorenstile beschränken, aber beachten Sie, dass Schichten auch in Benutzer- und Benutzeragenten-Stylesheets existieren können.
+Im weiteren Verlauf dieses Tutorials beschränken wir uns auf Autorstile. Beachten Sie jedoch, dass Ebenen auch in Benutzer- und User-Agent-Stylesheets vorkommen können.
 
-### Probleme, die Kaskadenschichten lösen können
+### Probleme, die Kaskadenebenen lösen können
 
-Große Codebasen können Stile von mehreren Teams, Komponentenbibliotheken, Frameworks und Drittanbietern haben. Egal, wie viele Stylesheets eingebunden sind, all diese Stile kaskadieren zusammen in einem einzigen Ursprung: dem _Autoren_-Stylesheet.
+In großen Codebasen können Stile von mehreren Teams, Komponentenbibliotheken, Frameworks und Drittanbietern stammen. Unabhängig davon, wie viele Stylesheets eingebunden sind, werden all diese Stile innerhalb eines einzigen Ursprungs kaskadiert: dem _Autor_-Stylesheet.
 
-Stile aus vielen Quellen zusammen kaskadieren zu lassen, insbesondere von Teams, die nicht zusammenarbeiten, kann Probleme verursachen. Verschiedene Teams haben möglicherweise unterschiedliche Vorgehensweisen; eines hat vielleicht eine Best Practice, die Spezifität zu reduzieren, während ein anderes Standardmäßig `id` in jedem Selektor einfügt.
+Wenn Stile aus vielen Quellen gemeinsam kaskadiert werden, kann das Probleme verursachen – insbesondere, wenn die beteiligten Teams nicht zusammenarbeiten. Teams können unterschiedliche Vorgehensweisen haben: Ein Team achtet vielleicht darauf, die Spezifität möglichst gering zu halten, während ein anderes standardmäßig in jeden Selektor eine `id` aufnimmt.
 
-Spezifitätskonflikte können schnell eskalieren. Ein Webentwickler kann eine "schnelle Lösung" schaffen, indem er ein `!important`-Flag hinzufügt. Auch wenn dies wie eine einfache Lösung erscheinen mag, wird der Spezifitätskrieg oft nur von normalen zu wichtigen Deklarationen verschoben.
+Spezifitätskonflikte können schnell eskalieren. Ein Webentwickler könnte als „schnelle Lösung“ `!important` hinzufügen. Das mag einfach erscheinen, verlagert den Spezifitätskonflikt aber häufig nur von normalen zu wichtigen Deklarationen.
 
-Auf die gleiche Weise, wie Kaskadenursprünge ein Gleichgewicht zwischen Benutzer-, Benutzeragenten- und Autorenstilen schaffen, bieten Kaskadenschichten eine strukturierte Möglichkeit, Bedenken innerhalb eines einzigen Ursprungs zu organisieren und auszugleichen, als ob jede Schicht innerhalb eines Ursprungs ein Sub-Ursprung wäre. Eine Schicht kann für jedes Team, jede Komponente und jeden Drittanbieter erstellt werden, mit der Stil-Priorität basierend auf der Schichtreihenfolge.
+So wie Kaskadenursprünge ein Kräfteverhältnis zwischen Benutzer-, User-Agent- und Autorstilen herstellen, bieten Kaskadenebenen eine strukturierte Möglichkeit, Anforderungen innerhalb eines einzelnen Ursprungs zu organisieren und gegeneinander abzuwägen – als wäre jede Ebene ein eigener Teilursprung. Für jedes Team, jede Komponente und jeden Drittanbieter kann eine Ebene erstellt werden. Der Vorrang der Stile richtet sich dann nach der Reihenfolge der Ebenen.
 
-Regeln innerhalb einer Schicht kaskadieren zusammen, ohne mit Stilregeln außerhalb der Schicht zu konkurrieren. Kaskadenschichten ermöglichen die Priorisierung ganzer Stylesheets über andere Stylesheets, ohne sich über die Spezifität zwischen diesen Sub-Ursprüngen Sorgen machen zu müssen.
+Regeln innerhalb einer Ebene werden gemeinsam kaskadiert, ohne mit Stilregeln außerhalb dieser Ebene zu konkurrieren. Mit Kaskadenebenen lassen sich ganze Stylesheets gegenüber anderen Stylesheets priorisieren, ohne dass Sie sich um die Spezifität zwischen diesen Teilursprüngen kümmern müssen.
 
-Schichtenvorrang schlägt immer Selektorspezifität. Stile in Schichten mit Vorrang "gewinnen" über Schichten mit weniger Vorrang. Die Spezifität eines Selektors in einer verlierenden Schicht ist irrelevant. Spezifität ist immer noch wichtig für konkurrierende Eigenschaftswerte innerhalb einer Schicht, aber es gibt keine Spezifitätsprobleme zwischen Schichten, da nur die Schicht mit der höchsten Priorität für jede Eigenschaft berücksichtigt wird.
+Der Vorrang einer Ebene setzt sich immer gegen die Spezifität eines Selektors durch. Stile in Ebenen mit höherem Vorrang „gewinnen“ gegenüber Stilen in Ebenen mit geringerem Vorrang. Die Spezifität eines Selektors in einer unterlegenen Ebene ist unerheblich. Für konkurrierende Eigenschaftswerte innerhalb einer Ebene spielt die Spezifität weiterhin eine Rolle. Zwischen Ebenen entsteht jedoch kein Spezifitätskonflikt, weil für jede Eigenschaft nur die Ebene mit dem höchsten Vorrang berücksichtigt wird.
 
-### Probleme, die verschachtelte Kaskadenschichten lösen können
+### Probleme, die verschachtelte Kaskadenebenen lösen können
 
-Kaskadenschichten ermöglichen die Erstellung von verschachtelten Schichten. Jede Kaskadenschicht, sogar eine anonyme, kann verschachtelte Schichten enthalten.
+Kaskadenebenen können verschachtelte Ebenen enthalten. Jede Kaskadenebene kann solche Ebenen aufnehmen.
 
-Beispielsweise kann eine Komponentenbibliothek in eine `components`-Schicht importiert werden. Eine reguläre Kaskadenschicht fügt die Komponentenbibliothek dem Autorenursprung hinzu, wodurch Konflikte in der Spezifität mit anderen Autorenstilen beseitigt werden. Innerhalb der `components`-Schicht kann ein Entwickler verschiedene Themen definieren und jede als separate verschachtelte Schicht anlegen. Die Reihenfolge dieser verschachtelten Themaschichten kann basierend auf Medienabfragen (siehe den Abschnitt [Schichtenerstellung und Medienabfragen](#schichtenerstellung_und_medienabfragen) unten) definiert werden, wie z.B. Viewport-Größe oder [Ausrichtung](/de/docs/Web/CSS/Reference/At-rules/@media/orientation). Diese verschachtelten Schichten bieten eine Möglichkeit, Themen zu erstellen, die nicht basierend auf Spezifität in Konflikt geraten.
+Beispielsweise kann eine Komponentenbibliothek in eine Ebene `components` importiert werden. Eine reguläre Kaskadenebene fügt die Komponentenbibliothek dem Autor-Ursprung hinzu und beseitigt dadurch Spezifitätskonflikte mit anderen Autorstilen. Innerhalb der Ebene `components` kann ein Entwickler verschiedene Themes definieren, jeweils als eigene verschachtelte Ebene. Die Reihenfolge dieser verschachtelten Theme-Ebenen kann von Media Queries abhängen (siehe den Abschnitt [Erstellen von Ebenen und Media Queries](#erstellen_von_ebenen_und_media_queries)), etwa von der Größe des Viewports oder der [Ausrichtung](/de/docs/Web/CSS/Reference/At-rules/@media/orientation). Mit solchen verschachtelten Ebenen lassen sich Themes erstellen, die nicht aufgrund ihrer Spezifität miteinander in Konflikt geraten.
 
-Die Fähigkeit, Schichten zu verschachteln, ist sehr nützlich für jeden, der an der Entwicklung von Komponentenbibliotheken, Frameworks, Drittanbieterwidgets und Themen arbeitet.
+Die Möglichkeit, Ebenen zu verschachteln, ist besonders nützlich für alle, die Komponentenbibliotheken, Frameworks, Widgets von Drittanbietern oder Themes entwickeln.
 
-Die Möglichkeit, verschachtelte Schichten zu erstellen, beseitigt auch die Sorge, dass Schichtnamen in Konflikt geraten. Wir werden dies im Abschnitt [verschachtelte Schicht](#überblick_über_verschachtelte_kaskadenschichten) behandeln.
+Durch verschachtelte Ebenen müssen Sie sich außerdem weniger Sorgen über kollidierende Ebenennamen machen. Darauf gehen wir im Abschnitt über [verschachtelte Ebenen](#überblick_über_verschachtelte_kaskadenebenen) ein.
 
-> "Autoren können Schichten erstellen, um Elementstandards, Drittanbieterbibliotheken, Themen, Komponenten, Überschreibungen und andere Stylingaspekte darzustellen – und sind in der Lage, den Kaskadenfluss der Schichten auf eine explizite Weise umzuordnen, ohne Selektoren oder Spezifität innerhalb jeder Schicht zu ändern oder sich auf die Reihenfolge des Erscheinens zu verlassen, um Konflikte über Schichten hinweg zu lösen."
+> „Autoren können Ebenen erstellen, um Standardwerte für Elemente, Bibliotheken von Drittanbietern, Themes, Komponenten, Überschreibungen und andere Aspekte der Stilgestaltung abzubilden. Sie können die Kaskadenreihenfolge der Ebenen ausdrücklich ändern, ohne die Selektoren oder die Spezifität innerhalb der einzelnen Ebenen zu verändern oder sich bei Konflikten zwischen Ebenen auf die Reihenfolge des Auftretens verlassen zu müssen.“
 >
-> —[Kaskadierungs- und Vererbungsspezifikation](https://drafts.csswg.org/css-cascade-5/#layering).
+> — [Spezifikation zu Kaskadierung und Vererbung](https://drafts.csswg.org/css-cascade-5/#layering).
 
-## Erstellen von Kaskadenschichten
+## Kaskadenebenen erstellen
 
-Schichten können auf eine der folgenden Weisen erstellt werden:
+Ebenen können auf eine der folgenden Arten erstellt werden:
 
-- Die {{cssxref("@layer")}}-Anweisungsregel, die Schichten mit `@layer` gefolgt von den Namen einer oder mehrerer Schichten deklariert. Dies erstellt benannte Schichten, ohne ihnen Stile zuzuweisen.
-- Die Blockregel `@layer`, in der alle Stile innerhalb eines Blocks einer benannten oder unbenannten Schicht hinzugefügt werden.
-- Die {{cssxref("@import")}}-Regel mit dem `layer`-Schlüsselwort oder der `layer()`-Funktion, die den Inhalt der importierten Datei dieser Schicht zuweist.
+- Mit der Anweisung des At-Rules {{cssxref("@layer")}}: Auf `@layer` folgen die Namen einer oder mehrerer Ebenen. Dadurch werden benannte Ebenen erstellt, ohne ihnen Stile zuzuweisen.
+- Mit dem Block-At-Rule `@layer`: Alle Stile innerhalb des Blocks werden einer benannten oder unbenannten Ebene hinzugefügt.
+- Mit der Regel {{cssxref("@import")}} und dem Schlüsselwort `layer` oder der Funktion `layer()`: Der Inhalt der importierten Datei wird der jeweiligen Ebene zugewiesen.
 
-Alle drei Methoden erstellen eine Schicht, wenn eine Schicht mit diesem Namen noch nicht initialisiert wurde. Wenn im `@layer`-At-Regel oder `@import` mit `layer()` kein Schichtname angegeben ist, wird eine neue anonyme (unbenannte) Schicht erstellt.
+Alle drei Methoden erstellen eine Ebene, sofern noch keine Ebene dieses Namens initialisiert wurde. Wird beim At-Rule `@layer` oder bei `@import` mit `layer()` kein Ebenenname angegeben, entsteht eine neue anonyme (unbenannte) Ebene.
 
 > [!NOTE]
-> Die Vorrangreihenfolge der Schichten ist die Reihenfolge, in der sie erstellt werden. Stile, die sich nicht in einer Schicht befinden, oder "ungelagerte Stile", kaskadieren zusammen in eine abschließende implizite Schicht.
+> Die Vorrangreihenfolge der Ebenen entspricht der Reihenfolge, in der sie erstellt werden. Stile außerhalb einer Ebene, auch „Stile ohne Ebene“ genannt, werden gemeinsam in einer abschließenden impliziten Ebene kaskadiert.
 
-Schauen wir uns die drei Methoden zur Erstellung einer Schicht genauer an, bevor wir verschachtelte Schichten besprechen.
+Bevor wir verschachtelte Ebenen behandeln, sehen wir uns die drei Möglichkeiten zum Erstellen einer Ebene genauer an.
 
-### Die @layer-Anweisungsregel für benannte Schichten
+### Die @layer-Anweisung für benannte Ebenen
 
-Die Reihenfolge der Schichten wird durch die Reihenfolge bestimmt, in der die Schichten in Ihrem CSS erscheinen. Das Deklarieren von Schichten mit `@layer` gefolgt von den Namen einer oder mehrerer Schichten, ohne Stile zuzuweisen, ist eine Möglichkeit, die [Vorrangsreihenfolge der Schichten](#bestimmen_des_vorrangs_basierend_auf_der_reihenfolge_der_schichten) zu definieren.
+Die Reihenfolge der Ebenen wird durch die Reihenfolge bestimmt, in der sie in Ihrem CSS erscheinen. Eine Möglichkeit, die [Ebenenreihenfolge](#den_vorrang_anhand_der_ebenenreihenfolge_bestimmen) festzulegen, besteht darin, mit `@layer` und den Namen einer oder mehrerer Ebenen Ebenen zu deklarieren, ohne ihnen Stile zuzuweisen.
 
-Die {{cssxref("@layer")}}-CSS-Anweisungsregel wird verwendet, um eine Kaskadenschicht zu deklarieren und die Vorrangsreihenfolge festzulegen, wenn es mehrere Kaskadenschichten gibt. Die folgende Anweisung erklärt drei Schichten in der aufgeführten Reihenfolge:
+Das CSS-At-Rule {{cssxref("@layer")}} dient dazu, eine Kaskadenebene zu deklarieren und bei mehreren Kaskadenebenen die Vorrangreihenfolge festzulegen. Das folgende At-Rule deklariert drei Ebenen in der angegebenen Reihenfolge:
 
 ```css
 @layer theme, layout, utilities;
 ```
 
-Sie möchten oft, dass Ihre erste Zeile im CSS diese `@layer`-Deklaration ist (mit Schichtnamen, die für Ihre Website sinnvoll sind), um die volle Kontrolle über die Schichtreihenfolge zu haben.
+Häufig ist es sinnvoll, diese `@layer`-Deklaration als erste Zeile Ihres CSS zu verwenden – natürlich mit Ebenennamen, die zu Ihrer Website passen. So behalten Sie die volle Kontrolle über die Ebenenreihenfolge.
 
-Wenn die obige Anweisung die erste Zeile im CSS einer Website ist, wird die Schichtreihenfolge `theme`, `layout` und `utilities` sein. Wenn einige Schichten vor der obigen Anweisung erstellt wurden, und wenn Schichten mit diesen Namen nicht bereits existieren, werden diese drei Schichten erstellt und am Ende der Liste der bestehenden Schichten hinzugefügt. Wenn jedoch eine Schicht mit demselben Namen bereits existiert, erstellt die obige Anweisung nur zwei neue Schichten. Zum Beispiel, wenn `layout` bereits existierte, werden nur `theme` und `utilities` erstellt, aber die Reihenfolge der Schichten wird in diesem Fall `layout`, `theme` und `utilities` sein.
+Ist die obige Anweisung die erste Zeile des CSS einer Website, lautet die Ebenenreihenfolge `theme`, `layout`, `utilities`. Wurden zuvor bereits andere Ebenen erstellt, werden diese drei Ebenen am Ende der bestehenden Ebenenliste hinzugefügt, sofern noch keine Ebenen mit diesen Namen existieren. Gibt es jedoch bereits eine Ebene mit demselben Namen, erstellt die Anweisung nur zwei neue Ebenen. Wenn etwa `layout` bereits existiert, werden nur `theme` und `utilities` neu erstellt. Die Ebenenreihenfolge lautet dann `layout`, `theme`, `utilities`.
 
-### Die @layer-Blockregel für benannte und anonyme Schichten
+### Das @layer-Block-At-Rule für benannte und anonyme Ebenen
 
-Schichten können durch die Blockregel `@layer` erstellt werden. Wenn eine `@layer`-Regel von einem Bezeichner und einem Stilblock gefolgt wird, wird der Bezeichner verwendet, um die Schicht zu benennen, und die Stile in dieser Regel werden den Stilen der Schicht hinzugefügt. Wenn eine Schicht mit dem angegebenen Namen noch nicht existiert, wird eine neue Schicht erstellt. Wenn eine Schicht mit dem angegebenen Namen bereits existiert, werden die Stile der bereits bestehenden Schicht hinzugefügt. Wenn beim Erstellen eines Stilblocks mit `@layer` kein Name angegeben wird, werden die Stile der Regel einer neuen anonymen Schicht hinzugefügt.
+Ebenen können auch mit dem Block-At-Rule `@layer` erstellt werden. Folgt auf `@layer` ein Bezeichner und ein Block mit Stilen, dient der Bezeichner als Ebenenname; die Stile des At-Rules werden dieser Ebene hinzugefügt. Gibt es noch keine Ebene mit diesem Namen, wird eine neue erstellt. Existiert sie bereits, werden die Stile der bestehenden Ebene hinzugefügt. Wird beim Erstellen eines Stilblocks mit `@layer` kein Name angegeben, werden die Stile des At-Rules einer neuen anonymen Ebene hinzugefügt.
 
-Im folgenden Beispiel haben wir vier `@layer`-Blockregeln und eine `@layer`-Anweisungsregel verwendet. Dieses CSS macht in der aufgelisteten Reihenfolge Folgendes:
+Im folgenden Beispiel verwenden wir vier `@layer`-Block-At-Rules und eine `@layer`-Anweisung. Dieses CSS bewirkt in der aufgeführten Reihenfolge Folgendes:
 
-1. Erstellt eine benannte `layout`-Schicht
-2. Erstellt eine unbenannte, anonyme Schicht
-3. Erklärt eine Liste von drei Schichten und erstellt nur zwei neue Schichten, `theme` und `utilities`, weil `layout` bereits existiert
-4. Fügt zusätzliche Stile zur bereits bestehenden `layout`-Schicht hinzu
-5. Erstellt eine zweite unbenannte, anonyme Schicht
+1. Es erstellt eine benannte Ebene `layout`.
+2. Es erstellt eine unbenannte, anonyme Ebene.
+3. Es deklariert eine Liste von drei Ebenen, erstellt aber nur die beiden neuen Ebenen `theme` und `utilities`, weil `layout` bereits existiert.
+4. Es fügt der bestehenden Ebene `layout` weitere Stile hinzu.
+5. Es erstellt eine zweite unbenannte, anonyme Ebene.
 
 ```css
 /* file: layers1.css */
@@ -216,22 +216,22 @@ body {
 }
 ```
 
-In dem oben genannten CSS haben wir fünf Schichten erstellt: `layout`, `<anonymous(01)>`, `theme`, `utilities` und `<anonymous(02)>` – in dieser Reihenfolge – mit einer sechsten impliziten Schicht ungedeckter Stile, die im `body`-Stilblock enthalten sind. Die Reihenfolge der Schichten ist die Reihenfolge, in der die Schichten erstellt werden, wobei die implizite Schicht ungedeckter Stile immer die letzte ist. Es gibt keine Möglichkeit, die Reihenfolge der Schichten nach Erstellung zu ändern.
+Im obigen CSS haben wir fünf Ebenen erstellt: `layout`, `<anonymous(01)>`, `theme`, `utilities` und `<anonymous(02)>` – in dieser Reihenfolge. Hinzu kommt eine sechste, implizite Ebene für die Stile ohne Ebene im Stilblock von `body`. Die Ebenenreihenfolge entspricht der Erstellungsreihenfolge; die implizite Ebene mit Stilen ohne Ebene steht dabei immer an letzter Stelle. Ist eine Ebene einmal erstellt, lässt sich ihre Position in der Reihenfolge nicht mehr ändern.
 
-Wir haben einige Stile in der benannten Schicht `layout` zugewiesen. Wenn eine benannte Schicht nicht bereits existiert, wird die Benennung in einer `@layer`-Regel, unabhängig davon, ob dieser Schicht Stile zugeordnet werden oder nicht, die Schicht erstellen; dies fügt die Schicht am Ende der Serie existierender Schichtnamen hinzu. Wenn die benannte Schicht bereits existiert, werden alle Stile innerhalb des benannten Blocks der vorher bestehenden Schicht hinzugefügt – das Zuweisen von Stilen in einem Block durch die Wiederverwendung eines bestehenden Schichtnamens erstellt keine neue Schicht.
+Der Ebene `layout` haben wir einige Stile zugewiesen. Existiert eine benannte Ebene noch nicht, wird sie erstellt, sobald ihr Name in einem `@layer`-At-Rule angegeben wird – unabhängig davon, ob ihr dabei Stile zugewiesen werden. Die neue Ebene wird am Ende der bestehenden Ebenenliste hinzugefügt. Existiert die benannte Ebene bereits, werden alle Stile des benannten Blocks an die Stile dieser Ebene angehängt. Wenn Sie den Namen einer bestehenden Ebene für einen weiteren Stilblock erneut verwenden, entsteht keine neue Ebene.
 
-Anonyme Schichten werden durch das Zuweisen von Stilen zu einer Schicht ohne Namensnennung erstellt. Stile können einer unbenannten Schicht nur zum Zeitpunkt ihrer Erstellung hinzugefügt werden.
+Anonyme Ebenen entstehen, indem Sie einer Ebene Stile zuweisen, ohne sie zu benennen. Einer unbenannten Ebene können Stile nur bei ihrer Erstellung hinzugefügt werden.
 
 > [!NOTE]
-> Die nachfolgende Verwendung von `@layer` ohne Schichtname erstellt zusätzliche unbenannte Schichten; sie fügt keine Stile zu einer bereits bestehenden unbenannten Schicht hinzu.
+> Jede weitere Verwendung von `@layer` ohne Ebenennamen erstellt eine zusätzliche unbenannte Ebene. Die Stile werden nicht an eine bereits bestehende unbenannte Ebene angehängt.
 
-Die `@layer`-Regel erstellt eine Schicht, benannt oder nicht, oder fügt Stile zu einer Schicht hinzu, wenn die benannte Schicht bereits existiert. Wir nannten die erste anonyme Schicht `<anonymous(01)>` und die zweite `<anonymous(02)>`; dies dient nur zur Erklärung. Es handelt sich tatsächlich um unbenannte Schichten. Es gibt keine Möglichkeit, auf sie zu verweisen oder zusätzliche Stile zu ihnen hinzuzufügen.
+Das At-Rule `@layer` erstellt eine benannte oder unbenannte Ebene oder fügt einer bereits vorhandenen benannten Ebene Stile hinzu. Die erste anonyme Ebene nennen wir hier `<anonymous(01)>`, die zweite `<anonymous(02)>` – lediglich, damit wir sie erläutern können. Tatsächlich haben diese Ebenen keinen Namen. Es gibt keine Möglichkeit, auf sie zu verweisen oder ihnen später weitere Stile hinzuzufügen.
 
-Alle Deklarationen außerhalb einer Schicht werden in einer impliziten Schicht zusammengefasst. Im obigen Beispiel wurde die erste Deklaration `color: #333333` auf `body` gesetzt. Diese wurde außerhalb jeder Schicht deklariert. Normale ungelagerte Deklarationen haben Vorrang über normale gelagerte Deklarationen, selbst wenn die ungelagerten Stile eine geringere Spezifität haben und zuerst in der Erscheinungsreihenfolge festgelegt wurden. Dies erklärt, warum selbst wenn das ungelagerte CSS zuerst im Codeblock deklariert wurde, die implizite Schicht, die diese ungelagerten Stile enthält, Vorrang hat als ob sie die zuletzt deklarierte Schicht wäre.
+Alle außerhalb von Ebenen deklarierten Stile werden in einer impliziten Ebene zusammengefasst. Im obigen Beispielcode setzt die erste Deklaration für `body` die Eigenschaft `color: #333333`. Sie steht außerhalb jeder Ebene. Normale Deklarationen ohne Ebene haben Vorrang vor normalen Deklarationen in Ebenen, selbst wenn die Stile ohne Ebene eine geringere Spezifität haben und im Quellcode früher stehen. Obwohl das CSS ohne Ebene im Codeblock zuerst deklariert wurde, hat die implizite Ebene mit diesen Stilen also Vorrang – so, als wäre sie die zuletzt deklarierte Ebene.
 
-In der Zeile `@layer theme, layout, utilities;`, in der eine Reihe von Schichten deklariert wurde, wurden nur die Schichten `theme` und `utilities` erstellt; `layout` wurde bereits in der ersten Zeile erstellt. Beachten Sie, dass diese Deklaration die Reihenfolge der bereits erstellten Schichten nicht ändert. Es gibt derzeit keine Möglichkeit, Schichten nach ihrer Deklaration umzuordnen.
+In der Zeile `@layer theme, layout, utilities;`, die mehrere Ebenen deklariert, werden nur `theme` und `utilities` erstellt; `layout` wurde bereits in der ersten Zeile erstellt. Beachten Sie, dass diese Deklaration die Reihenfolge bestehender Ebenen nicht ändert. Derzeit gibt es keine Möglichkeit, bereits deklarierte Ebenen neu anzuordnen.
 
-Im folgenden Beispiel weisen wir zwei Schichten Stile zu und erstellen und benennen sie dabei. Da sie bereits existieren, als sie zum ersten Mal verwendet wurden, ändert ihre Deklaration in der letzten Linie nichts.
+Im folgenden Beispiel weisen wir zwei Ebenen Stile zu und erstellen und benennen sie dabei. Da sie schon bei ihrer ersten Verwendung erstellt werden, bewirkt ihre Deklaration in der letzten Zeile nichts mehr.
 
 ```html live-sample___layer-order
 <h1>Is this heading underlined?</h1>
@@ -258,11 +258,11 @@ Im folgenden Beispiel weisen wir zwei Schichten Stile zu und erstellen und benen
 
 {{EmbedLiveSample("layer-order")}}
 
-Versuchen Sie, die letzte Zeile `@layer site, page;` an den Anfang zu verschieben. Was passiert?
+Versuchen Sie, die letzte Zeile, `@layer site, page;`, an den Anfang zu verschieben. Was geschieht?
 
-#### Schichtenerstellung und Medienabfragen
+#### Erstellen von Ebenen und Media Queries
 
-Wenn Sie eine Schicht mithilfe von [Medienabfragen](/de/docs/Web/CSS/Guides/Media_queries/Using) oder [Featureabfragen](/de/docs/Web/CSS/Guides/Conditional_rules/Using_feature_queries) definieren, und das Medium nicht übereinstimmt oder das Feature nicht unterstützt wird, wird die Schicht nicht erstellt. Das folgende Beispiel zeigt, wie das Ändern der Größe Ihres Geräts oder Browsers die Schichtenreihenfolge ändern kann. In diesem Beispiel erstellen wir die `site`-Schicht nur in breiteren Browsern. Wir weisen dann Stile den Schichten `page` und `site` in dieser Reihenfolge zu.
+Wenn Sie eine Ebene mithilfe von [Media Queries](/de/docs/Web/CSS/Guides/Media_queries/Using) oder [Feature Queries](/de/docs/Web/CSS/Guides/Conditional_rules/Using_feature_queries) definieren, wird die Ebene nicht erstellt, falls die Medienbedingung nicht zutrifft oder das Feature nicht unterstützt wird. Das folgende Beispiel zeigt, wie eine Änderung der Geräte- oder Browsergröße die Ebenenreihenfolge beeinflussen kann. Hier erstellen wir die Ebene `site` zunächst nur in breiteren Browserfenstern. Anschließend weisen wir den Ebenen `page` und `site` in dieser Reihenfolge Stile zu.
 
 ```html live-sample___media-order
 <h1>Is this heading underlined?</h1>
@@ -290,15 +290,15 @@ Wenn Sie eine Schicht mithilfe von [Medienabfragen](/de/docs/Web/CSS/Guides/Medi
 
 {{EmbedLiveSample("media-order")}}
 
-In breiten Bildschirmen wird die `site`-Schicht in der ersten Zeile deklariert, was bedeutet, dass `site` weniger Vorrang als `page` hat. Andernfalls hat `site` Vorrang über `page`, weil es später in schmalen Bildschirmen deklariert wurde. Wenn das nicht funktioniert, versuchen Sie, die `50em` im Medienabfrage auf `10em` oder `100em` zu ändern.
+Auf breiten Bildschirmen wird die Ebene `site` bereits in der ersten Zeile deklariert. Daher hat `site` einen geringeren Vorrang als `page`. Andernfalls hat `site` Vorrang vor `page`, weil die Ebene auf schmalen Bildschirmen später deklariert wird. Falls Sie den Unterschied nicht sehen, versuchen Sie, `50em` in der Media Query in `10em` oder `100em` zu ändern.
 
-### Importieren von Stylesheets in benannte und anonyme Schichten mit @import
+### Stylesheets mit @import in benannte und anonyme Ebenen importieren
 
-Die {{cssxref("@import")}}-Regel ermöglicht es Benutzern, Stilregeln aus anderen Stylesheets entweder direkt in eine CSS-Datei oder in ein {{htmlelement('style')}}-Element zu importieren.
+Mit der Regel {{cssxref("@import")}} können Stilregeln aus anderen Stylesheets entweder direkt in eine CSS-Datei oder in ein Element {{htmlelement('style')}} importiert werden.
 
-Beim Import von Stylesheets muss die `@import`-Anweisung vor ^CSS-Stilen im Stylesheet oder `<style>`-Block definiert werden. Die `@import`-Anweisung muss zuerst kommen, vor allen Stilen, kann jedoch von einer `@layer`-Anweisungsregel vorangehen, die eine oder mehrere Schichten erstellt, ohne diesen Schichten Stile zuzuweisen. (`@import` kann auch von einer {{cssxref("@charset")}}-Regel vorangehen.)
+Beim Importieren von Stylesheets muss die `@import`-Anweisung vor allen CSS-Stilen im Stylesheet oder `<style>`-Block stehen. Vor `@import` darf jedoch ein `@layer`-At-Rule stehen, das eine oder mehrere Ebenen erstellt, ohne ihnen Stile zuzuweisen. (Auch eine {{cssxref("@charset")}}-Regel darf vor `@import` stehen.)
 
-Sie können ein Stylesheet in eine benannte Schicht, eine verschachtelte benannte Schicht oder eine anonyme Schicht importieren. Die folgende Schicht importiert die Stylesheets in eine `components`-Schicht, eine verschachtelte `dialog`-Schicht innerhalb der `components`-Schicht und eine unbenannte Schicht, jeweils:
+Sie können ein Stylesheet in eine benannte Ebene, eine benannte verschachtelte Ebene oder eine anonyme Ebene importieren. Die folgenden Anweisungen importieren die Stylesheets der Reihe nach in die Ebene `components`, in die darin verschachtelte Ebene `dialog` und in eine unbenannte Ebene:
 
 ```css
 @import "components-lib.css" layer(components);
@@ -306,14 +306,14 @@ Sie können ein Stylesheet in eine benannte Schicht, eine verschachtelte benannt
 @import "marketing.css" layer();
 ```
 
-Sie können mehr als eine CSS-Datei in eine einzige Schicht importieren. Die folgende Deklaration importiert zwei separate Dateien in eine einzelne `social`-Schicht:
+Sie können mehrere CSS-Dateien in eine einzige Ebene importieren. Die folgende Deklaration importiert zwei separate Dateien in die Ebene `social`:
 
 ```css
 @import "comments.css" layer(social);
 @import "sm-icons.css" layer(social);
 ```
 
-Sie können Stile im Import und Schichten basierend auf spezifischen Bedingungen mit [Medienabfragen](/de/docs/Web/CSS/Guides/Media_queries/Using) und [Featureabfragen](/de/docs/Web/CSS/Guides/Conditional_rules/Using_feature_queries) erstellen. Die folgende importiert ein Stylesheet in eine `international`-Schicht nur, wenn der Browser `display: ruby` unterstützt, und die importierte Datei hängt von der Bildschirmbreite ab.
+Mit [Media Queries](/de/docs/Web/CSS/Guides/Media_queries/Using) und [Feature Queries](/de/docs/Web/CSS/Guides/Conditional_rules/Using_feature_queries) können Sie Stile importieren und Ebenen nur unter bestimmten Bedingungen erstellen. Im folgenden Beispiel wird ein Stylesheet nur dann in die Ebene `international` importiert, wenn der Browser `display: ruby` unterstützt. Welche Datei importiert wird, hängt zudem von der Bildschirmbreite ab.
 
 ```css
 @import "ruby-narrow.css" layer(international) supports(display: ruby)
@@ -323,42 +323,42 @@ Sie können Stile im Import und Schichten basierend auf spezifischen Bedingungen
 ```
 
 > [!NOTE]
-> Es gibt kein Äquivalent zur {{HTMLElement('link')}}-Methode des Verlinkens von Stylesheets. Verwenden Sie `@import`, um ein Stylesheet in eine Schicht zu importieren, wenn Sie `@layer` nicht im Stylesheet verwenden können.
+> Für das Verknüpfen von Stylesheets mit {{HTMLElement('link')}} gibt es kein entsprechendes Verfahren zum Zuweisen einer Ebene. Verwenden Sie `@import`, um ein Stylesheet in eine Ebene zu importieren, wenn Sie `@layer` nicht innerhalb des Stylesheets verwenden können.
 
-## Überblick über verschachtelte Kaskadenschichten
+## Überblick über verschachtelte Kaskadenebenen
 
-Verschachtelte Schichten sind Schichten innerhalb einer benannten oder anonymen Schicht. Jede Kaskadenschicht, sogar eine anonyme, kann verschachtelte Schichten enthalten. In eine andere Schicht importierte Schichten werden zu verschachtelten Schichten innerhalb dieser Schicht.
+Verschachtelte Ebenen sind Ebenen innerhalb einer benannten oder anonymen Ebene. Jede Kaskadenebene – auch eine anonyme – kann verschachtelte Ebenen enthalten. Ebenen, die in eine andere Ebene importiert werden, werden zu deren verschachtelten Ebenen.
 
-### Vorteile der Verschachtelung von Schichten
+### Vorteile verschachtelter Ebenen
 
-Die Möglichkeit, Schichten zu verschachteln, ermöglicht es Teams, Kaskadenschichten zu erstellen, ohne sich darüber Sorgen zu machen, ob andere Teams sie in eine Schicht importieren. Ebenso ermöglicht es die Verschachtelung, dass Sie Drittanbieter-Stylesheets in eine Schicht importieren können, ohne sich Sorgen zu machen, ob dieses Stylesheet selbst Schichten hat. Da Schichten verschachtelt werden können, müssen Sie sich nicht um konfligierende Schichtnamen zwischen externen und internen Stylesheets sorgen.
+Dank der Verschachtelung können Teams Kaskadenebenen erstellen, ohne sich darum sorgen zu müssen, ob andere Teams diese in eine weitere Ebene importieren. Ebenso können Sie Stylesheets von Drittanbietern in eine Ebene importieren, ohne sich Gedanken darüber zu machen, ob das importierte Stylesheet selbst Ebenen enthält. Da Ebenen verschachtelt werden können, sind gleichlautende Ebenennamen in externen und internen Stylesheets kein Problem.
 
-### Erstellen von verschachtelten Kaskadenschichten
+### Verschachtelte Kaskadenebenen erstellen
 
-Verschachtelte Schichten können mit denselben Methoden wie regelmäßige Schichten erstellt werden. Beispielsweise können sie mit `@layer`-Regel gefolgt von den Namen einer oder mehrerer Schichten erstellt werden, unter Verwendung einer Punktnotation. Mehrere Punkte und Schichtnamen bedeuten mehrere Verschachtelungen.
+Verschachtelte Ebenen lassen sich mit denselben Methoden wie reguläre Ebenen erstellen. Beispielsweise können Sie ein `@layer`-At-Rule verwenden, auf das die Namen einer oder mehrerer Ebenen in Punktnotation folgen. Mehrere Punkte und Ebenennamen stehen für mehrere Verschachtelungsstufen.
 
-Wenn Sie eine Blockregel `@layer` innerhalb einer anderen Blockregel `@layer` verschachteln, mit oder ohne Name, wird der verschachtelte Block zu einer verschachtelten Schicht. Ebenso, wenn ein Stylesheet mit einer `@import`-Deklaration importiert wird, die das `layer`-Schlüsselwort oder die `layer()`-Funktion enthält, werden die Stile dieser benannten oder anonymen Schicht zugewiesen. Wenn die `@import`-Anweisung Schichten enthält, werden diese Schichten zu verschachtelten Schichten innerhalb dieser anonymen oder benannten Schicht.
+Wenn Sie ein `@layer`-Block-At-Rule innerhalb eines anderen `@layer`-Block-At-Rules verschachteln, wird der innere Block zu einer verschachtelten Ebene – unabhängig davon, ob er einen Namen hat. Wird ein Stylesheet mit einer `@import`-Deklaration importiert, die das Schlüsselwort `layer` oder die Funktion `layer()` enthält, werden die Stile entsprechend einer benannten oder anonymen Ebene zugewiesen. Enthält das mit `@import` importierte Stylesheet selbst Ebenen, werden diese zu verschachtelten Ebenen innerhalb der benannten oder anonymen Zielebene.
 
-Lassen Sie uns das folgende Beispiel ansehen:
+Sehen wir uns das folgende Beispiel an:
 
 ```css
 @import "components-lib.css" layer(components);
 @import "narrow-theme.css" layer(components.narrow);
 ```
 
-In der ersten Zeile importieren wir `components-lib.css` in die `components`-Schicht. Wenn diese Datei Schichten enthält, benannt oder nicht, werden diese Schichten zu verschachtelten Schichten innerhalb der `components`-Schicht.
+In der ersten Zeile importieren wir `components-lib.css` in die Ebene `components`. Enthält diese Datei Ebenen – benannte oder unbenannte –, werden sie zu verschachtelten Ebenen innerhalb von `components`.
 
-Die zweite Zeile importiert `narrow-theme.css` in die `narrow`-Schicht, die eine Unter-Schicht der `components`-Schicht ist. Die verschachtelte `components.narrow` wird als letzte Schicht innerhalb der `components`-Schicht erstellt, es sei denn, `components-lib.css` enthält bereits eine `narrow`-Schicht, in diesem Fall wird der Inhalt von `narrow-theme.css` zur verschachtelten `components.narrow`-Schicht hinzugefügt. Zusätzliche verschachtelte benannte Schichten können zur `components`-Schicht mit dem Muster `components.<layerName>` hinzugefügt werden. Wie bereits erwähnt, können unbenannte Schichten erstellt, aber nicht nachträglich zugegriffen werden.
+Die zweite Zeile importiert `narrow-theme.css` in die Ebene `narrow`, eine Unterebene von `components`. Die verschachtelte Ebene `components.narrow` wird als letzte Ebene innerhalb von `components` erstellt, sofern `components-lib.css` nicht bereits eine Ebene `narrow` enthält. In diesem Fall würde der Inhalt von `narrow-theme.css` an die bestehende verschachtelte Ebene `components.narrow` angehängt. Weitere benannte verschachtelte Ebenen können nach dem Muster `components.<layerName>` zur Ebene `components` hinzugefügt werden. Wie bereits erwähnt, können unbenannte Ebenen erstellt werden, später aber nicht mehr gezielt angesprochen werden.
 
-Schauen wir uns ein weiteres Beispiel an, in dem wir [import `layers1.css` in eine benannte Schicht](#the_layer_block_at-rule_for_named_and_anonymous_layers) mit der folgenden Anweisung:
+Betrachten wir ein weiteres Beispiel, in dem wir [`layers1.css` mit der folgenden Anweisung in eine benannte Ebene importieren](#the_layer_block_at-rule_for_named_and_anonymous_layers):
 
 ```css
 @import "layers1.css" layer(example);
 ```
 
-Dies wird eine einzige Schicht namens `example` erstellen, die einige Deklarationen und fünf verschachtelte Schichten enthält – `example.layout`, `example.<anonymous(01)>`, `example.theme`, `example.utilities` und `example.<anonymous(02)>`.
+Dadurch entsteht eine einzelne Ebene namens `example`, die einige Deklarationen und fünf verschachtelte Ebenen enthält: `example.layout`, `example.<anonymous(01)>`, `example.theme`, `example.utilities` und `example.<anonymous(02)>`.
 
-Um Stile zu einer benannten verschachtelten Schicht hinzuzufügen, verwenden Sie die Punktnotation:
+Um einer benannten verschachtelten Ebene Stile hinzuzufügen, verwenden Sie die Punktnotation:
 
 ```css
 @layer example.layout {
@@ -368,11 +368,11 @@ Um Stile zu einer benannten verschachtelten Schicht hinzuzufügen, verwenden Sie
 }
 ```
 
-## Bestimmen des Vorrangs basierend auf der Reihenfolge der Schichten
+## Den Vorrang anhand der Ebenenreihenfolge bestimmen
 
-Die Reihenfolge der Schichten bestimmt ihren Vorrang. Daher ist die Reihenfolge der Schichten sehr wichtig. Auf die gleiche Weise, wie die Kaskade nach Ursprung und Wichtigkeit sortiert, sortiert die Kaskade jede CSS-Deklaration nach Ursprungsschicht und Wichtigkeit.
+Die Reihenfolge der Ebenen bestimmt ihren Vorrang. Sie ist daher sehr wichtig. So wie die Kaskade nach Ursprung und Wichtigkeit sortiert, sortiert sie jede CSS-Deklaration nach Ursprungsebene und Wichtigkeit.
 
-### Vorrangsreihenfolge von regulären Kaskadenschichten
+### Vorrangreihenfolge regulärer Kaskadenebenen
 
 ```css
 @import "A.css" layer(firstLayer);
@@ -380,32 +380,32 @@ Die Reihenfolge der Schichten bestimmt ihren Vorrang. Daher ist die Reihenfolge 
 @import "C.css";
 ```
 
-Der obige Code erstellt zwei benannte Schichten (C.css-Stile werden der impliziten Schicht ungedeckter Stile hinzugefügt). Lassen Sie uns annehmen, dass die drei Dateien (`A.css`, `B.css` und `C.css`) keine zusätzlichen Schichten enthalten. Die folgende Liste zeigt, wo Stile, die in- und außerhalb dieser Dateien deklariert sind, von der geringsten (1) bis zur höchsten (10) Priorität sortiert werden.
+Der obige Code erstellt zwei benannte Ebenen (die Stile aus C.css werden der impliziten Ebene für Stile ohne Ebene hinzugefügt). Nehmen wir an, dass keine der drei Dateien (`A.css`, `B.css` und `C.css`) weitere Ebenen enthält. Die folgende Liste zeigt, wie Stile aus diesen Dateien und Stile außerhalb davon nach aufsteigendem Vorrang sortiert werden – vom geringsten (1) bis zum höchsten (10):
 
-1. `firstLayer` normale Stile (`A.css`)
-2. `secondLayer` normale Stile (`B.css`)
-3. ungelagerte normale Stile (`C.css`)
-4. Inline normale Stile
-5. animierte Stile
-6. ungelagerte wichtige Stile (`C.css`)
-7. `secondLayer` wichtige Stile (`B.css`)
-8. `firstLayer` wichtige Stile (`A.css`)
-9. Inline wichtige Stile
-10. Übergangsstile
+1. normale Stile in `firstLayer` (`A.css`)
+2. normale Stile in `secondLayer` (`B.css`)
+3. normale Stile ohne Ebene (`C.css`)
+4. normale Inline-Stile
+5. Stile in laufenden Animationen
+6. wichtige Stile ohne Ebene (`C.css`)
+7. wichtige Stile in `secondLayer` (`B.css`)
+8. wichtige Stile in `firstLayer` (`A.css`)
+9. wichtige Inline-Stile
+10. Stile in laufenden Transitions
 
-Normale Stile, die innerhalb von Schichten deklariert werden, erhalten die niedrigste Priorität und werden nach der Reihenfolge sortiert, in der die Schichten erstellt wurden. Normale Stile in der zuerst erstellten Schicht haben die geringste Priorität und normale Stile in der zuletzt erstellten Schicht haben die höchste Priorität unter den Schichten. Mit anderen Worten, normale Stile, die innerhalb `firstLayer` deklariert werden, werden durch nachfolgende Stilsetzungen auf der Liste überschrieben, wenn Konflikte existieren.
+Normale Stile innerhalb von Ebenen erhalten die niedrigste Priorität und werden nach der Erstellungsreihenfolge der Ebenen sortiert. Normale Stile in der zuerst erstellten Ebene haben den geringsten Vorrang; normale Stile in der zuletzt erstellten Ebene haben unter den Ebenen den höchsten Vorrang. Anders ausgedrückt: Normale Stile in `firstLayer` werden bei Konflikten von allen späteren passenden Stilen in der Liste überschrieben.
 
-Als nächstes kommen alle Stile, die außerhalb von Schichten deklariert werden. Die Stile in `C.css` wurden nicht in eine Schicht importiert und überschreiben alle widersprüchlichen Stile aus `firstLayer` und `secondLayer`. Stile, die nicht in einer Schicht deklariert sind, haben immer mehr Vorrang als Stile, die _in_ einer Schicht deklariert sind (mit Ausnahme von wichtigen Stilen).
+Danach folgen Stile, die außerhalb von Ebenen deklariert wurden. Die Stile aus `C.css` wurden in keine Ebene importiert und überschreiben daher widersprüchliche Stile aus `firstLayer` und `secondLayer`. Stile ohne Ebene haben stets Vorrang vor Stilen, die _innerhalb_ einer Ebene deklariert wurden – mit Ausnahme wichtiger Stile.
 
-Inline-Stile werden mit dem [`style`-Attribut](/de/docs/Web/HTML/Reference/Global_attributes/style) deklariert. Normale Stile, die auf diese Weise deklariert werden, haben Vorrang über normale Stile, die in den ungelagerten und gelagerten Stylesheets (`firstLayer – A.css`, `secondLayer – B.css` und `C.css`) zu finden sind.
+Inline-Stile werden mit dem [Attribut `style`](/de/docs/Web/HTML/Reference/Global_attributes/style) deklariert. Auf diese Weise deklarierte normale Stile haben Vorrang vor normalen Stilen in Stylesheets mit und ohne Ebene (`firstLayer – A.css`, `secondLayer – B.css` und `C.css`).
 
-Animierte Stile haben mehr Vorrang als alle normalen Stile, einschließlich Inline normaler Stile.
+Stile in laufenden Animationen haben Vorrang vor allen normalen Stilen, einschließlich normaler Inline-Stile.
 
-Wichtige Stile, das heißt, Eigenschaftswerte, die das `!important`-Flag enthalten, haben Vorrang über alle zuvor genannten Stile in unserer Liste. Sie sind in umgekehrter Reihenfolge normaler Stile sortiert. Alle wichtigen Stile, die außerhalb einer Schicht deklariert sind, haben weniger Vorrang als diejenigen innerhalb einer Schicht. Wichtige Stile, die in Schichten gefunden werden, sind ebenfalls nach der Reihenfolge der Schichtenerstellung sortiert. Für wichtige Stile hat die zuletzt erstellte Schicht den geringsten Vorrang und die zuerst erstellte Schicht den höchsten Vorrang unter den erklärten Schichten.
+Wichtige Stile, also Eigenschaftswerte mit `!important`, haben Vorrang vor allen bisher genannten Stilen. Sie werden in umgekehrter Reihenfolge zu normalen Stilen sortiert. Wichtige Stile außerhalb einer Ebene haben einen geringeren Vorrang als wichtige Stile innerhalb einer Ebene. Auch wichtige Stile in Ebenen werden nach der Erstellungsreihenfolge der Ebenen sortiert. Bei wichtigen Stilen hat die zuletzt erstellte Ebene den geringsten und die zuerst erstellte Ebene den höchsten Vorrang unter den deklarierten Ebenen.
 
-Wichtige Inline-Stile haben wiederum mehr Vorrang als wichtige Stile, die anderswo deklariert wurden.
+Wichtige Inline-Stile haben wiederum Vorrang vor wichtigen Stilen, die an anderer Stelle deklariert wurden.
 
-Übergängliche Stile haben den höchsten Vorrang. Wenn ein normaler Eigenschaftswert im Übergang ist, hat er Vorrang über alle anderen Eigenschaftswertdeklarationen, sogar über wichtige Inline-Stile; jedoch nur während des Übergangs.
+Stile in laufenden Transitions haben den höchsten Vorrang. Während für einen normalen Eigenschaftswert eine Transition läuft, hat er Vorrang vor allen anderen Deklarationen dieser Eigenschaft – sogar vor wichtigen Inline-Stilen. Das gilt jedoch nur für die Dauer der Transition.
 
 ```html live-sample___layer-precedence
 <div>
@@ -453,37 +453,37 @@ h1 {
 
 {{EmbedLiveSample("layer-precedence")}}
 
-In diesem Beispiel werden zwei Schichten (`A` und `B`) zunächst mit einer `@layer`-Anweisungsregel ohne Stile definiert. Die Schichtstile werden in zwei `@layer`-Blockregeln definiert, die nach der `h1` CSS-Regel erscheinen, die außerhalb jeder Schicht deklariert ist.
+In diesem Beispiel werden zunächst zwei Ebenen (`A` und `B`) mit einer `@layer`-Anweisung ohne Stile definiert. Die Stile der Ebenen stehen in zwei `@layer`-Block-At-Rules nach der CSS-Regel für `h1`, die außerhalb jeder Ebene deklariert wurde.
 
-Die Inline-Stile, die dem `h1`-Element mithilfe des `style`-Attributs hinzugefügt wurden, setzen einen normalen `color`- und einen wichtigen `background-color`. Normale Inline-Stile überschreiben alle in Schichten und ungelagerten normalen Stile deklarierten Stile. Wichtige Inline-Stile überschreiben alle in Schichten und ungelagerten, sowohl normalen als auch wichtigen Autorenstile. Es gibt keinen Weg für Autorenstile, wichtige Inline-Stile zu überschreiben.
+Die Inline-Stile, die dem Element `h1` über das Attribut `style` hinzugefügt wurden, legen einen normalen Wert für `color` und einen wichtigen Wert für `background-color` fest. Normale Inline-Stile überschreiben alle normalen Stile mit und ohne Ebene. Wichtige Inline-Stile überschreiben alle normalen und wichtigen Autorstile mit und ohne Ebene. Autorstile können wichtige Inline-Stile nicht überschreiben.
 
-Der normale `text-decoration` und der wichtige `box-shadow` sind nicht Teil der `style` Inline-Stile und können daher überschrieben werden. Für normale, nicht Inline-Stile haben ungelagerte Stile Vorrang. Für wichtige Stile spielt die Schichtreihenfolge auch eine Rolle. Während normale ungelagerte Stile alle in einer Schicht gesetzten normalen Stile überschreiben, hat bei wichtigen Stilen die Vorrangsreihenfolge umgekehrt; ungelagerte wichtige Stile haben weniger Vorrang als gelagerte Stile.
+Der normale Wert für `text-decoration` und der wichtige Wert für `box-shadow` gehören nicht zu den Inline-Stilen im Attribut `style` und können daher überschrieben werden. Bei normalen Stilen, die keine Inline-Stile sind, haben Stile ohne Ebene Vorrang. Für wichtige Stile spielt auch die Ebenenreihenfolge eine Rolle. Während normale Stile ohne Ebene alle normalen Stile in Ebenen überschreiben, ist die Vorrangreihenfolge bei wichtigen Stilen umgekehrt: Wichtige Stile ohne Ebene haben einen geringeren Vorrang als wichtige Stile in Ebenen.
 
-Die beiden Stile, die nur innerhalb von Schichten deklariert sind, sind `font-style`, mit normaler Wichtigkeit, und `font-weight` mit einem `!important`-Flag. Für normale Stile hat die Schicht `B`, die zuletzt deklariert wurde, Vorrang vor den Stilen in der früher deklarierten Schicht `A`. Für normale Stile haben später deklarierte Schichten Vorrang gegenüber früher deklarierten Schichten. Die Vorrangsreihenfolge ist für wichtige Stile umgekehrt. Für die wichtigen `font-weight`-Deklarationen hat die Schicht `A`, da sie zuerst deklariert wurde, Vorrang über die zuletzt deklarierte Schicht `B`.
+Die beiden Eigenschaften, die ausschließlich innerhalb von Ebenen festgelegt werden, sind `font-style` als normaler Stil und `font-weight` mit `!important`. Bei normalen Stilen überschreibt die zuletzt deklarierte Ebene `B` die Stile der zuvor deklarierten Ebene `A`. Spätere Ebenen haben für normale Stile Vorrang vor früheren Ebenen. Bei wichtigen Stilen ist es umgekehrt. Für die wichtigen `font-weight`-Deklarationen hat die zuerst deklarierte Ebene `A` Vorrang vor der zuletzt deklarierten Ebene `B`.
 
-Sie können die Schichtreihenfolge ändern, indem Sie die erste Zeile von `@layer A, B;` zu `@layer B, A;` ändern. Versuchen Sie das. Welche Stile werden davon verändert und welche bleiben gleich? Warum?
+Sie können die Ebenenreihenfolge umkehren, indem Sie die erste Zeile von `@layer A, B;` in `@layer B, A;` ändern. Probieren Sie es aus: Welche Stile ändern sich, welche bleiben gleich? Warum?
 
-Die Reihenfolge der Schichten wird durch die Reihenfolge, in der die Schichten in Ihrem CSS erscheinen, festgelegt. In unserer ersten Zeile haben wir Schichten deklariert, ohne Stile zuzuweisen, unter Verwendung `@layer` gefolgt von den Namen unserer Schichten, endend mit einem Semikolon. Hätten wir diese Zeile weggelassen, wären die Ergebnisse gleich gewesen. Warum? Wir haben Stilregeln in den benannten `@layer`-Blöcken in der Reihenfolge A dann B zugewiesen. Die beiden Schichten wurden in dieser ersten Zeile erstellt. Wären sie nicht, hätten diese Regelblöcke sie in dieser Reihenfolge erstellt.
+Die Ebenenreihenfolge wird durch die Reihenfolge bestimmt, in der die Ebenen in Ihrem CSS erscheinen. In der ersten Zeile haben wir mit `@layer`, den Ebenennamen und einem abschließenden Semikolon Ebenen deklariert, ohne ihnen Stile zuzuweisen. Hätten wir diese Zeile weggelassen, wäre das Ergebnis gleich geblieben. Warum? Wir haben die Stilregeln in benannten `@layer`-Blöcken in der Reihenfolge A, dann B zugewiesen. Die beiden Ebenen wurden bereits durch die erste Zeile erstellt. Ohne diese Zeile hätten die Regelblöcke sie in derselben Reihenfolge erstellt.
 
-Wir haben diese erste Zeile aus zwei Gründen eingefügt: Erstens, damit Sie die Zeile einfach editieren und die Reihenfolge umkehren können, und zweitens, weil oft das Deklarieren der Schichtenreihenfolge ein guter Praxistipp für die Verwaltung Ihrer Schichtenreihenfolge ist.
+Wir haben die erste Zeile aus zwei Gründen aufgenommen: Erstens können Sie sie leicht bearbeiten und so die Reihenfolge vertauschen. Zweitens ist es für die Verwaltung der Ebenenreihenfolge häufig sinnvoll, diese gleich zu Beginn ausdrücklich zu deklarieren.
 
 Zusammengefasst:
 
-- Die Vorrangsreihenfolge der Schichten ist die Reihenfolge, in der die Schichten erstellt werden.
-- Sobald sie erstellt sind, gibt es keine Möglichkeit, die Schichtenreihenfolge zu ändern.
-- Schichtvorrang für normale Stile ist die Reihenfolge, in der die Schichten erstellt werden.
-- Ungelagerte normale Stile haben Vorrang über normale gelagerte Stile.
-- Schichtvorrang für wichtige Stile ist umgekehrt, wobei früher erstellte Schichten Vorrang haben.
-- Alle gelagerten wichtigen Stile haben Vorrang über ungelagerte wichtige (und normale) Stile.
-- Normale Inline-Stile haben Vorrang über alle normalen Stile, in Schichten oder nicht.
-- Wichtige Inline-Stile haben Vorrang über alle anderen Stile, außer über Stile, die im Übergang sind.
-- Es gibt keinen Weg für Autorenstile, wichtige Inline-Stile zu überschreiben (außer im Übergang, was vorübergehend ist).
+- Die Vorrangreihenfolge der Ebenen entspricht ihrer Erstellungsreihenfolge.
+- Nach dem Erstellen lässt sich die Ebenenreihenfolge nicht mehr ändern.
+- Bei normalen Stilen steigt der Vorrang mit der Erstellungsreihenfolge der Ebenen.
+- Normale Stile ohne Ebene haben Vorrang vor normalen Stilen in Ebenen.
+- Bei wichtigen Stilen ist die Vorrangreihenfolge der Ebenen umgekehrt: Früher erstellte Ebenen haben Vorrang.
+- Alle wichtigen Stile in Ebenen haben Vorrang vor wichtigen (und normalen) Stilen ohne Ebene.
+- Normale Inline-Stile haben Vorrang vor allen anderen normalen Stilen, ob mit oder ohne Ebene.
+- Wichtige Inline-Stile haben Vorrang vor allen anderen Stilen, mit Ausnahme von Stilen in laufenden Transitions.
+- Autorstile können wichtige Inline-Stile nicht überschreiben. Eine vorübergehende Ausnahme bilden Transitions.
 
-### Vorrangsreihenfolge von verschachtelten Kaskadenschichten
+### Vorrangreihenfolge verschachtelter Kaskadenebenen
 
-Die Vorrangsreihenfolge der Kaskade für verschachtelte Schichten ist ähnlich wie die von regulären Schichten, aber innerhalb der Schicht enthalten. Die Vorrangsreihenfolge basiert auf der Reihenfolge der verschachtelten Schichtenerstellung. Nicht-verschachtelte Stile in einer Schicht haben Vorrang über verschachtelte normale Stile, wobei die Vorrangsreihenfolge für wichtige Stile umgekehrt ist. Spezifitätsgewicht zwischen verschachtelten Schichten spielt keine Rolle, obwohl es für konkurrierende Stile innerhalb einer verschachtelten Schicht eine Rolle spielt.
+Die Vorrangreihenfolge verschachtelter Ebenen ähnelt der regulärer Ebenen, gilt aber innerhalb der übergeordneten Ebene. Sie richtet sich nach der Erstellungsreihenfolge der verschachtelten Ebenen. Nicht verschachtelte Stile innerhalb einer Ebene haben Vorrang vor normalen Stilen in ihren verschachtelten Ebenen; für wichtige Stile gilt die umgekehrte Reihenfolge. Das Spezifitätsgewicht spielt zwischen verschachtelten Ebenen keine Rolle, wohl aber bei widersprüchlichen Stilen innerhalb derselben verschachtelten Ebene.
 
-Das folgende Beispiel erstellt und fügt der Schicht `components`, der verschachtelten Schicht `components.narrow` und der verschachtelten Schicht `components.wide` Stile hinzu:
+Das folgende Beispiel erstellt die Ebene `components` sowie ihre verschachtelten Ebenen `components.narrow` und `components.wide` und fügt ihnen Stile hinzu:
 
 ```html hidden
 <div>Text</div>
@@ -534,13 +534,13 @@ div {
 
 {{EmbedLiveSample("Precedence order of nested cascade layers", "100%", "250")}}
 
-Hier eine Zusammenfassung der verwendeten Eigenschaften und warum jede Deklaration angewendet wird:
+Hier sehen Sie eine Zusammenfassung der verwendeten Eigenschaften und der Gründe, warum die jeweiligen Deklarationen angewendet werden:
 
-- `background-color`: Da ungelagerte normale Stile Vorrang vor gelagerten normalen Stilen haben, gewinnt die Farbe `wheat`.
-- `border`: Da innerhalb einer Schicht nicht-verschachtelte Stile Vorrang über verschachtelte normale Stile haben, gewinnt die Farbe `red`.
-- `color`: Bei wichtigen Stilen haben gelagerte Stile Vorrang vor ungelagerten Stilen, wobei wichtige Stile in früher erklärten Schichten Vorrang vor später erklärten Schichten haben. In diesem Beispiel ist die Reihenfolge der verschachtelten Schichtenerstellung `components.narrow`, dann `components.wide`, sodass wichtige Stile in `components.narrow` Vorrang über wichtige Stile in `components.wide` haben, d.h. die Farbe `purple` gewinnt.
-- `border-radius`: Die Eigenschaft wurde nur in den verschachtelten Schichten gesetzt, sodass nach Deklarationsreihenfolge `20%`-Radius gewinnt.
+- `background-color`: Da normale Stile ohne Ebene Vorrang vor normalen Stilen in Ebenen haben, gewinnt die Farbe `wheat`.
+- `border`: Da innerhalb einer Ebene nicht verschachtelte Stile Vorrang vor normalen Stilen in verschachtelten Ebenen haben, gewinnt die Farbe `red`.
+- `color`: Bei wichtigen Stilen haben Stile in Ebenen Vorrang vor Stilen ohne Ebene. Wichtige Stile in früher deklarierten Ebenen haben zudem Vorrang vor wichtigen Stilen in später deklarierten Ebenen. In diesem Beispiel wird `components.narrow` vor `components.wide` erstellt. Daher haben wichtige Stile in `components.narrow` Vorrang vor denen in `components.wide`, und die Farbe `purple` gewinnt.
+- `border-radius`: Diese Eigenschaft wird nur in den verschachtelten Ebenen festgelegt. Aufgrund der Deklarationsreihenfolge gewinnt daher der Radius `20%`.
 
 ## Zusammenfassung
 
-Wenn Sie den Großteil dieses Artikels verstanden haben, herzlichen Glückwunsch – Sie sind nun mit den grundlegenden Mechanismen von CSS-Kaskadenschichten vertraut.
+Wenn Sie den Großteil dieses Artikels verstanden haben: gut gemacht! Sie kennen nun die grundlegende Funktionsweise von CSS-Kaskadenebenen.

@@ -2,77 +2,78 @@
 title: Reguläre Ausdrücke
 slug: Web/JavaScript/Guide/Regular_expressions
 l10n:
-  sourceCommit: a7acf4c7a38f1df8f5d0dee1f17672968ac979d5
+  sourceCommit: d6269fe413cf1c8c16db981afb9ad2d97f64f226
 ---
 
 {{PreviousNext("Web/JavaScript/Guide/Representing_dates_times", "Web/JavaScript/Guide/Indexed_collections")}}
 
-Reguläre Ausdrücke sind Muster, die verwendet werden, um Zeichenkombinationen in Zeichenfolgen zu finden.
-In JavaScript sind reguläre Ausdrücke auch Objekte. Diese Muster werden mit den Methoden {{jsxref("RegExp/exec", "exec()")}} und {{jsxref("RegExp/test", "test()")}} von {{jsxref("RegExp")}}, und mit den Methoden {{jsxref("String/match", "match()")}}, {{jsxref("String/matchAll", "matchAll()")}}, {{jsxref("String/replace", "replace()")}}, {{jsxref("String/replaceAll", "replaceAll()")}}, {{jsxref("String/search", "search()")}}, und {{jsxref("String/split", "split()")}} von {{jsxref("String")}} verwendet.
-Dieses Kapitel beschreibt JavaScript-Reguläre Ausdrücke. Es bietet einen kurzen Überblick über jedes Syntaxelement. Für eine detaillierte Erklärung der Semantik lesen Sie die [Reguläre Ausdrücke](/de/docs/Web/JavaScript/Reference/Regular_expressions)-Referenz.
+Reguläre Ausdrücke sind Muster, mit denen Zeichenkombinationen in Zeichenfolgen gefunden werden.
+In JavaScript sind reguläre Ausdrücke außerdem Objekte. Diese Muster werden mit den Methoden {{jsxref("RegExp/exec", "exec()")}} und {{jsxref("RegExp/test", "test()")}} von {{jsxref("RegExp")}} sowie mit den Methoden {{jsxref("String/match", "match()")}}, {{jsxref("String/matchAll", "matchAll()")}}, {{jsxref("String/replace", "replace()")}}, {{jsxref("String/replaceAll", "replaceAll()")}}, {{jsxref("String/search", "search()")}} und {{jsxref("String/split", "split()")}} von {{jsxref("String")}} verwendet.
+Dieses Kapitel beschreibt reguläre Ausdrücke in JavaScript. Es bietet einen kurzen Überblick über jedes Syntaxelement. Eine ausführliche Erklärung der jeweiligen Semantik finden Sie in der Referenz zu [regulären Ausdrücken](/de/docs/Web/JavaScript/Reference/Regular_expressions).
 
-## Erstellen eines regulären Ausdrucks
+## Einen regulären Ausdruck erstellen
 
-Sie erstellen einen regulären Ausdruck auf zwei Arten:
+Sie können einen regulären Ausdruck auf zwei Arten erstellen:
 
-- Verwenden eines regulären Ausdrucksliterals, das aus einem Muster besteht, das zwischen Schrägstrichen eingeschlossen ist, wie folgt:
+- Mit einem Literal für reguläre Ausdrücke, das aus einem von Schrägstrichen umschlossenen Muster besteht:
 
   ```js
   const re = /ab+c/;
   ```
 
-  Reguläre Ausdrucksliterale bieten eine Kompilierung des regulären Ausdrucks, wenn das Skript geladen wird.
-  Wenn der reguläre Ausdruck konstant bleibt, kann dies die Leistung verbessern.
+  Die Syntax eines Literals für reguläre Ausdrücke wird beim Parsen des Skripts überprüft.
+  Wenn der reguläre Ausdruck unverändert bleibt, ist diese Form kürzer und statisch analysierbar.
 
-- Oder durch Aufrufen der Konstruktorfunktion des {{jsxref("RegExp")}} Objekts, wie folgt:
+- Oder durch Aufruf der Konstruktorfunktion des {{jsxref("RegExp")}}-Objekts:
 
   ```js
   const re = new RegExp("ab+c");
   ```
 
-  Die Verwendung der Konstruktorfunktion bietet eine Laufzeitkompilierung des regulären Ausdrucks.
-  Verwenden Sie die Konstruktorfunktion, wenn Sie wissen, dass sich das Muster des regulären Ausdrucks ändern wird, oder wenn Sie das Muster nicht kennen und es aus einer anderen Quelle, wie z.B. Benutzereingaben, beziehen.
+  Der Konstruktor überprüft das Muster, wenn er aufgerufen wird.
+  Verwenden Sie die Konstruktorfunktion, wenn ein Teil des Musters von einer externen Datenquelle wie einer Benutzereingabe abhängt und daher nicht explizit im Quellcode angegeben werden kann.
 
-## Schreiben eines regulären Ausdrucksmusters
+## Ein Muster für reguläre Ausdrücke schreiben
 
-Ein reguläres Ausdrucksmuster besteht aus einfachen Zeichen, wie z.B. `/abc/`, oder einer Kombination aus einfachen und speziellen Zeichen, wie z.B. `/ab*c/` oder `/Chapter (\d+)\.\d*/`.
-Das letzte Beispiel enthält Klammern, die als Gedächtnisstütze verwendet werden.
-Das mit diesem Teil des Musters gefundene Match wird für die spätere Verwendung gespeichert, wie im [Verwenden von Gruppen](/de/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences#using_groups) beschrieben.
+Ein Muster für reguläre Ausdrücke besteht aus einfachen Zeichen wie `/abc/` oder aus einer Kombination einfacher und spezieller Zeichen wie `/ab*c/` oder `/Chapter (\d+)\.\d*/`.
 
-### Verwenden einfacher Muster
+### Einfache Muster verwenden
 
-Einfache Muster bestehen aus Zeichen, für die Sie eine direkte Übereinstimmung finden möchten. Zum Beispiel stimmt das Muster `/abc/` nur dann mit Zeichenkombinationen in Zeichenfolgen überein, wenn die exakte Sequenz `"abc"` auftritt (alle Zeichen zusammen und in dieser Reihenfolge).
-Ein solches Match wäre in den Zeichenfolgen `"Hi, do you know your abc's?"` und `"The latest airplane designs evolved from slabcraft."` erfolgreich.
-In beiden Fällen liegt das Match mit dem Teilstring `"abc"` vor.
-In der Zeichenfolge `"Grab crab"` gibt es keinen Match, da sie zwar den Teilstring `"ab c"` enthält, nicht aber den genauen Teilstring `"abc"`.
+Einfache Muster bestehen aus Zeichen, für die Sie eine direkte Übereinstimmung finden möchten. Das Muster `/abc/` findet beispielsweise nur dann eine Übereinstimmung in einer Zeichenfolge, wenn die exakte Zeichenfolge `"abc"` vorkommt (alle Zeichen zusammen und in dieser Reihenfolge).
+In den Zeichenfolgen `"Hi, do you know your abc's?"` und `"The latest airplane designs evolved from slabcraft."` wird eine solche Übereinstimmung gefunden.
+In beiden Fällen ist die Teilzeichenfolge `"abc"` die Übereinstimmung.
+In der Zeichenfolge `"Grab crab"` wird keine Übereinstimmung gefunden: Sie enthält zwar die Teilzeichenfolge `"ab c"`, aber nicht die exakte Teilzeichenfolge `"abc"`.
 
-### Verwenden von Sonderzeichen
+> [!NOTE]
+> Code, der einfache Regex-Muster verwendet, kann häufig stattdessen String-Methoden wie {{jsxref("String.prototype.includes()")}} oder {{jsxref("String.prototype.startsWith()")}} verwenden. Diese Methoden nehmen Zeichenfolgen direkt entgegen, sodass Sie sich keine Gedanken über das [Escapen](#escaping) spezieller Zeichen machen müssen.
 
-Wenn die Suche nach einem Match mehr als eine direkte Übereinstimmung erfordert, z.B. das Finden von einem oder mehreren `b`s oder das Finden von Leerzeichen, können Sie Sonderzeichen im Muster verwenden.
-Zum Beispiel, um _ein einzelnes `"a"` gefolgt von null oder mehr `"b"`s gefolgt von `"c"`_ zu finden, würden Sie das Muster `/ab*c/` verwenden: Das `*` nach `"b"` bedeutet "0 oder mehr Vorkommen des vorhergehenden Elements."
-In der Zeichenfolge `"cbbabbbbcdebc"` würde dieses Muster mit dem Teilstring `"abbbbc"` übereinstimmen.
+### Spezielle Zeichen verwenden
 
-Die folgenden Seiten bieten Listen der verschiedenen Sonderzeichen, die in jede Kategorie passen, zusammen mit Beschreibungen und Beispielen.
+Wenn bei der Suche mehr als eine direkte Übereinstimmung erforderlich ist, etwa um ein oder mehrere b-Zeichen oder Leerraum zu finden, können Sie spezielle Zeichen in das Muster aufnehmen.
+Um beispielsweise _ein einzelnes `"a"`, gefolgt von null oder mehr `"b"`-Zeichen und anschließend einem `"c"`_ zu finden, verwenden Sie das Muster `/ab*c/`: Das `*` nach `"b"` bedeutet „0 oder mehr Vorkommen des vorangehenden Elements“.
+In der Zeichenfolge `"cbbabbbbcdebc"` findet dieses Muster die Teilzeichenfolge `"abbbbc"`.
 
-- [Assertions](/de/docs/Web/JavaScript/Guide/Regular_expressions/Assertions) Leitfaden
-  - : Assertions umfassen Grenzen, die die Anfänge und Enden von Zeilen und Wörtern anzeigen, und andere Muster, die auf irgendeine Weise angeben, dass ein Match möglich ist (einschließlich Look-ahead, Look-behind und bedingter Ausdrücke).
-- [Zeichenklassen](/de/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes) Leitfaden
-  - : Unterscheiden verschiedene Arten von Zeichen. Zum Beispiel, Unterscheidung zwischen Buchstaben und Ziffern.
-- [Gruppen und Rückverweise](/de/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences) Leitfaden
-  - : Gruppen fassen mehrere Muster als Ganzes zusammen, und erfassende Gruppen bieten zusätzliche Submatch-Informationen, wenn ein reguläres Ausdrucksmuster zur Übereinstimmung mit einer Zeichenkette verwendet wird. Rückverweise beziehen sich auf eine zuvor erfasste Gruppe im gleichen regulären Ausdruck.
-- [Quantoren](/de/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers) Leitfaden
-  - : Geben die Anzahl von Zeichen oder Ausdrücken an, die übereinstimmen sollen.
+Die folgenden Seiten enthalten Listen der verschiedenen speziellen Zeichen jeder Kategorie sowie Beschreibungen und Beispiele.
 
-Wenn Sie alle Sonderzeichen, die in regulären Ausdrücken verwendet werden können, in einer einzigen Tabelle ansehen möchten, klicken Sie auf folgendes:
+- Leitfaden zu [Assertions](/de/docs/Web/JavaScript/Guide/Regular_expressions/Assertions)
+  - : Assertions umfassen Begrenzungen, die den Anfang und das Ende von Eingaben, Zeilen und Wörtern kennzeichnen, sowie Lookahead- und Lookbehind-Assertions, die den umgebenden Text prüfen.
+- Leitfaden zu [Zeichenklassen](/de/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes)
+  - : Unterscheiden verschiedene Zeichentypen, beispielsweise Buchstaben und Ziffern.
+- Leitfaden zu [Gruppen und Rückverweisen](/de/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences)
+  - : Gruppen fassen mehrere Muster zu einer Einheit zusammen. Capturing Groups liefern zusätzliche Informationen über Teilübereinstimmungen, wenn mit einem regulären Ausdruck nach Übereinstimmungen in einer Zeichenfolge gesucht wird. Rückverweise beziehen sich auf eine zuvor erfasste Gruppe innerhalb desselben regulären Ausdrucks.
+- Leitfaden zu [Quantifizierern](/de/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers)
+  - : Geben an, wie oft Zeichen oder Ausdrücke übereinstimmen sollen.
+
+Die folgende Tabelle fasst die Syntax zusammen, die in den einzelnen Leitfäden behandelt wird:
 
 <table class="standard-table">
   <caption>
-    Sonderzeichen in regulären Ausdrücken.
+    Spezielle Zeichen in regulären Ausdrücken.
   </caption>
   <thead>
     <tr>
       <th scope="col">Zeichen / Konstrukte</th>
-      <th scope="col">Entsprechender Artikel</th>
+      <th scope="col">Zugehöriger Artikel</th>
     </tr>
   </thead>
   <tbody>
@@ -134,7 +135,7 @@ Wenn Sie alle Sonderzeichen, die in regulären Ausdrücken verwendet werden kön
         <p>
           <a
             href="/de/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers"
-            >Quantoren</a
+            >Quantifizierer</a
           >
         </p>
       </td>
@@ -143,58 +144,53 @@ Wenn Sie alle Sonderzeichen, die in regulären Ausdrücken verwendet werden kön
 </table>
 
 > [!NOTE]
-> [Ein größeres Spickzettel ist ebenfalls verfügbar](/de/docs/Web/JavaScript/Guide/Regular_expressions/Cheatsheet) (nur Zusammenstellung von Teilen dieser Einzelartikel).
+> [Eine umfangreichere Kurzübersicht ist ebenfalls verfügbar](/de/docs/Web/JavaScript/Guide/Regular_expressions/Cheatsheet) (sie fasst lediglich Teile der einzelnen Artikel zusammen).
 
 ### Escaping
 
-Wenn Sie eines der Sonderzeichen wörtlich benutzen müssen (tatsächlich nach einem `"*"` suchen, zum Beispiel), sollten Sie es durch einen Backslash davor schützen. Zum Beispiel, um nach `"a"` gefolgt von `"*"` gefolgt von `"b"` zu suchen, würden Sie `/a\*b/` verwenden — der Backslash "escaped" das `"*"`, macht es wörtlich statt speziell.
+Wenn Sie eines der speziellen Zeichen wörtlich verwenden müssen (etwa um tatsächlich nach einem `"*"` zu suchen), sollten Sie es mit einem vorangestellten Backslash escapen. Um beispielsweise nach `"a"`, gefolgt von `"*"` und danach `"b"`, zu suchen, verwenden Sie `/a\*b/` – der Backslash „escapt“ das `"*"`, sodass es wörtlich statt als spezielles Zeichen interpretiert wird.
 
 > [!NOTE]
-> In vielen Fällen, wenn Sie versuchen ein Sonderzeichen zu matchen, können Sie es in einer [Zeichenklasse](/de/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes) einschließen als Alternative zum Escapen, zum Beispiel `/a[*]b/`.
+> Wenn Sie ein spezielles Zeichen finden möchten, können Sie es in vielen Fällen alternativ zum Escapen in eine [Zeichenklasse](/de/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes) einschließen, beispielsweise `/a[*]b/`.
 
-Ähnlich, wenn Sie einen regulären Ausdrucksliteral schreiben und einen Schrägstrich ("/") matchen müssen, müssen Sie diesen escapen (sonst beendet er das Muster).
-Zum Beispiel, um nach der Zeichenfolge "/example/" gefolgt von einem oder mehreren alphabetischen Zeichen zu suchen, verwenden Sie `/\/example\/[a-z]+/i` — die Backslashes vor jedem Schrägstrich machen sie wörtlich.
+Wenn Sie ein Literal für reguläre Ausdrücke schreiben und einen Schrägstrich ("/") außerhalb einer Zeichenklasse finden möchten, müssen Sie ihn ebenfalls escapen (andernfalls beendet er das Muster).
+Um beispielsweise nach der Zeichenfolge "/example/" zu suchen, auf die ein oder mehrere alphabetische Zeichen folgen, verwenden Sie `/\/example\/[a-z]+/i` – die Backslashes vor den Schrägstrichen sorgen dafür, dass diese wörtlich interpretiert werden.
 
-Um einen wörtlichen Rückschrägstrich zu matchen, müssen Sie den Rückschrägstrich escapen.
-Zum Beispiel, um die Zeichenfolge "C:\\" zu matchen, wobei "C" ein beliebiger Buchstabe sein kann, verwenden Sie `/[A-Z]:\\/` — der erste Backslash escapt den nachfolgenden, so dass der Ausdruck nach einem einzigen wörtlichen Backslash sucht.
+Um einen wörtlichen Backslash zu finden, müssen Sie den Backslash escapen.
+Um beispielsweise die Zeichenfolge "C:\\" zu finden, wobei "C" ein beliebiger ASCII-Großbuchstabe sein kann, verwenden Sie `/[A-Z]:\\/` – der erste Backslash escapt den darauf folgenden, sodass der Ausdruck nach einem einzelnen wörtlichen Backslash sucht.
 
-Wenn Sie den `RegExp`-Konstruktor mit einem Stringliteral verwenden, denken Sie daran, dass der Backslash ein Escapezeichen in Stringliteralen ist, also müssen Sie ihn auf der Stringliteralebene escapen, um ihn im regulären Ausdruck zu verwenden.
-`/a\*b/` und `new RegExp("a\\*b")` erstellen denselben Ausdruck, der nach "a" gefolgt von einem wörtlichen "\*" gefolgt von "b" sucht.
+Wenn Sie den `RegExp`-Konstruktor mit einem String-Literal verwenden, beachten Sie, dass der Backslash in String-Literalen ein Escape-Zeichen ist. Damit er im regulären Ausdruck verwendet werden kann, müssen Sie ihn daher auf der Ebene des String-Literals escapen.
+`/a\*b/` und `new RegExp("a\\*b")` erzeugen denselben Ausdruck, der nach "a", gefolgt von einem wörtlichen "\*" und danach "b", sucht.
 
-Die Funktion {{jsxref("RegExp.escape()")}} gibt einen neuen String zurück, in dem alle Sonderzeichen in der Regex-Syntax escapt sind. Dies ermöglicht Ihnen, `new RegExp(RegExp.escape("a*b"))` zu verwenden, um einen regulären Ausdruck zu erstellen, der nur die Zeichenfolge `"a*b"` matched.
+Die Funktion {{jsxref("RegExp.escape()")}} gibt eine neue Zeichenfolge zurück, in der alle speziellen Zeichen der Regex-Syntax escaped sind. So können Sie mit `new RegExp(RegExp.escape("a*b"))` einen regulären Ausdruck erstellen, der die wörtliche Teilzeichenfolge `"a*b"` findet.
 
-### Verwenden von Klammern
+## Reguläre Ausdrücke in JavaScript verwenden
 
-Klammern um einen beliebigen Teil des regulären Ausdrucksmusters führen dazu, dass dieser Teil des übereinstimmenden Teilstrings gespeichert wird.
-Einmal gespeichert, kann der Teilstring für andere Zwecke abgerufen werden. Siehe [Gruppen und Rückverweise](/de/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences#using_groups) für mehr Details.
+Reguläre Ausdrücke werden mit den {{jsxref("RegExp")}}-Methoden {{jsxref("RegExp/test", "test()")}} und {{jsxref("RegExp/exec", "exec()")}} sowie mit den {{jsxref("String")}}-Methoden {{jsxref("String/match", "match()")}}, {{jsxref("String/matchAll", "matchAll()")}}, {{jsxref("String/replace", "replace()")}}, {{jsxref("String/replaceAll", "replaceAll()")}}, {{jsxref("String/search", "search()")}} und {{jsxref("String/split", "split()")}} verwendet.
 
-## Verwendung regulärer Ausdrücke in JavaScript
+| Methode                                         | Beschreibung                                                                                                                    |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| {{jsxref("RegExp/exec", "exec()")}}             | Sucht in einer Zeichenfolge nach einer Übereinstimmung. Gibt bei Erfolg ein Array mit Informationen zurück, andernfalls `null`. |
+| {{jsxref("RegExp/test", "test()")}}             | Prüft, ob eine Übereinstimmung in einer Zeichenfolge vorliegt. Gibt `true` oder `false` zurück.                                 |
+| {{jsxref("String/match", "match()")}}           | Gibt ein Array mit allen Übereinstimmungen einschließlich der Capturing Groups zurück oder `null`, wenn keine gefunden wird.    |
+| {{jsxref("String/matchAll", "matchAll()")}}     | Gibt einen Iterator mit allen Übereinstimmungen einschließlich der Capturing Groups zurück.                                     |
+| {{jsxref("String/search", "search()")}}         | Prüft, ob eine Übereinstimmung in einer Zeichenfolge vorliegt. Gibt deren Index zurück oder `-1`, wenn die Suche fehlschlägt.   |
+| {{jsxref("String/replace", "replace()")}}       | Sucht in einer Zeichenfolge nach einer Übereinstimmung und ersetzt die gefundene Teilzeichenfolge durch eine andere.            |
+| {{jsxref("String/replaceAll", "replaceAll()")}} | Sucht in einer Zeichenfolge nach allen Übereinstimmungen und ersetzt die gefundenen Teilzeichenfolgen durch eine andere.        |
+| {{jsxref("String/split", "split()")}}           | Zerlegt eine Zeichenfolge mithilfe eines regulären Ausdrucks oder einer festen Zeichenfolge in ein Array von Teilzeichenfolgen. |
 
-Reguläre Ausdrücke werden mit den {{jsxref("RegExp")}}-Methoden {{jsxref("RegExp/test", "test()")}} und {{jsxref("RegExp/exec", "exec()")}} sowie mit den {{jsxref("String")}}-Methoden {{jsxref("String/match", "match()")}}, {{jsxref("String/matchAll", "matchAll()")}}, {{jsxref("String/replace", "replace()")}}, {{jsxref("String/replaceAll", "replaceAll()")}}, {{jsxref("String/search", "search()")}}, und {{jsxref("String/split", "split()")}} verwendet.
+Wenn Sie wissen möchten, ob ein Muster in einer Zeichenfolge vorkommt, verwenden Sie `test()`. Um seine Position zu finden, verwenden Sie `search()`. Um den übereinstimmenden Text zu erhalten, verwenden Sie `exec()` oder `match()`.
+Bei einer erfolgreichen Suche geben `exec()` und `match()` ein Array zurück und können die [veralteten statischen Eigenschaften von `RegExp`](/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp#static_properties) aktualisieren.
+Wenn keine Übereinstimmung gefunden wird, gibt die Methode `exec()` `null` zurück (was zu `false` konvertiert wird).
 
-| Methode                                         | Beschreibung                                                                                                                                  |
-| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| {{jsxref("RegExp/exec", "exec()")}}             | Führt eine Suche nach einem Match in einer Zeichenkette aus. Sie gibt ein Array mit Informationen oder `null` bei Fehlanpassung zurück.       |
-| {{jsxref("RegExp/test", "test()")}}             | Prüft auf einen Match in einer Zeichenkette. Sie gibt `true` oder `false` zurück.                                                             |
-| {{jsxref("String/match", "match()")}}           | Gibt ein Array zurück, das alle Matches, einschließlich erfassender Gruppen, enthält, oder `null`, wenn kein Match gefunden wird.             |
-| {{jsxref("String/matchAll", "matchAll()")}}     | Gibt einen Iterator zurück, der alle Matches einschließlich erfassender Gruppen enthält.                                                      |
-| {{jsxref("String/search", "search()")}}         | Prüft auf einen Match in einer Zeichenkette. Sie gibt den Index des Matches zurück, oder `-1`, wenn die Suche fehlschlägt.                    |
-| {{jsxref("String/replace", "replace()")}}       | Führt eine Suche nach einem Match in einer Zeichenkette aus und ersetzt den übereinstimmenden Teilstring durch einen Ersetzungsteilstring.    |
-| {{jsxref("String/replaceAll", "replaceAll()")}} | Führt eine Suche nach allen Matches in einer Zeichenkette aus und ersetzt die übereinstimmenden Teilstrings durch einen Ersetzungsteilstring. |
-| {{jsxref("String/split", "split()")}}           | Verwendet einen regulären Ausdruck oder einen festen String, um eine Zeichenkette in ein Array von Teilstrings zu zerlegen.                   |
-
-Wenn Sie wissen möchten, ob ein Muster in einer Zeichenkette gefunden wird, verwenden Sie die Methoden `test()` oder `search()`; für mehr Informationen (aber langsamere Ausführung) verwenden Sie die Methoden `exec()` oder `match()`.
-Wenn Sie `exec()` oder `match()` verwenden und der Match erfolgreich ist, geben diese Methoden ein Array zurück und aktualisieren die Eigenschaften des zugehörigen regulären Ausdrucksobjekts und auch des vordefinierten regulären Ausdrucksobjekts `RegExp`.
-Wenn der Match fehlschlägt, gibt die Methode `exec()` `null` zurück (was zu `false` führt).
-
-Im folgenden Beispiel verwendet das Skript die Methode `exec()`, um einen Match in einer Zeichenkette zu finden.
+Im folgenden Beispiel verwendet das Skript die Methode `exec()`, um eine Übereinstimmung in einer Zeichenfolge zu finden.
 
 ```js
 const myRe = /d(b+)d/g;
 const myArray = myRe.exec("cdbbdbsbz");
 ```
 
-Wenn Sie nicht auf die Eigenschaften des regulären Ausdrucks zugreifen müssen, ist eine alternative Möglichkeit, `myArray` zu erstellen, mit diesem Skript:
+Wenn Sie nicht auf die Eigenschaften des regulären Ausdrucks zugreifen müssen, können Sie `myArray` alternativ mit diesem Skript erstellen:
 
 ```js
 const myArray = /d(b+)d/g.exec("cdbbdbsbz");
@@ -203,16 +199,16 @@ const myArray = /d(b+)d/g.exec("cdbbdbsbz");
 // while /d(b+)d/g.exec('cdbbdbsbz') outputs [ 'dbbd', 'bb', index: 1, input: 'cdbbdbsbz' ]
 ```
 
-(Siehe [Verwenden des globalen Suchflags mit `exec()`](#using_the_global_search_flag_with_exec) für weitere Informationen über die unterschiedlichen Verhaltensweisen.)
+(Weitere Informationen zu den unterschiedlichen Verhaltensweisen finden Sie unter [Das globale Such-Flag mit `exec()` verwenden](#using_the_global_search_flag_with_exec).)
 
-Wenn Sie den regulären Ausdruck aus einem String konstruieren möchten, ist eine weitere Alternative dieses Skript:
+Wenn Sie den regulären Ausdruck aus einer Zeichenfolge erstellen möchten, ist dieses Skript eine weitere Alternative:
 
 ```js
 const myRe = new RegExp("d(b+)d", "g");
 const myArray = myRe.exec("cdbbdbsbz");
 ```
 
-Mit diesen Skripten ist der Match erfolgreich und gibt das Array zurück und aktualisiert die in der folgenden Tabelle gezeigten Eigenschaften.
+Bei diesen Skripten ist die Suche erfolgreich: Sie geben das Array zurück und aktualisieren die in der folgenden Tabelle aufgeführten Eigenschaften.
 
 <table class="standard-table">
   <caption>
@@ -230,47 +226,45 @@ Mit diesen Skripten ist der Match erfolgreich und gibt das Array zurück und akt
     <tr>
       <td rowspan="4"><code>myArray</code></td>
       <td></td>
-      <td>Der übereinstimmende String und alle gespeicherten Teilstrings.</td>
+      <td>Die gefundene Zeichenfolge und alle erfassten Teilzeichenfolgen.</td>
       <td><code>['dbbd', 'bb', index: 1, input: 'cdbbdbsbz']</code></td>
     </tr>
     <tr>
       <td><code>index</code></td>
-      <td>Der 0-basierte Index des Matches in der Eingabezeichenfolge.</td>
+      <td>Der nullbasierte Index der Übereinstimmung in der Eingabezeichenfolge.</td>
       <td><code>1</code></td>
     </tr>
     <tr>
       <td><code>input</code></td>
-      <td>Die ursprüngliche Zeichenkette.</td>
+      <td>Die ursprüngliche Zeichenfolge.</td>
       <td><code>'cdbbdbsbz'</code></td>
     </tr>
     <tr>
       <td><code>[0]</code></td>
-      <td>Die zuletzt übereinstimmenden Zeichen.</td>
+      <td>Die zuletzt gefundenen Zeichen.</td>
       <td><code>'dbbd'</code></td>
     </tr>
     <tr>
       <td rowspan="2"><code>myRe</code></td>
       <td><code>lastIndex</code></td>
-      <td>Der Index, an dem der nächste Match beginnen soll.
-        (Diese Eigenschaft wird nur gesetzt, wenn der reguläre Ausdruck die g-Option verwendet, die in
-        <a href="#advanced_searching_with_flags">Erweitertes Suchen mit Flags</a> beschrieben wird.)
+      <td>Der Index, ab dem die nächste Suche beginnt. Die Methode <code>exec()</code> aktualisiert diese Eigenschaft nur, wenn der reguläre Ausdruck das Flag <code>g</code> oder <code>y</code> verwendet, wie unter <a href="#advanced_searching_with_flags">Erweiterte Suche mit Flags</a> beschrieben.
       </td>
       <td><code>5</code></td>
     </tr>
     <tr>
       <td><code>source</code></td>
       <td>
-        Der Text des Musters. Wird zum Zeitpunkt der Erstellung des regulären Ausdrucks aktualisiert, nicht bei der Ausführung.
+        Der Text des Musters. Er wird beim Erstellen des regulären Ausdrucks festgelegt, nicht bei dessen Ausführung.
       </td>
       <td><code>'d(b+)d'</code></td>
     </tr>
   </tbody>
 </table>
 
-Wie in der zweiten Form dieses Beispiels gezeigt, können Sie einen regulären Ausdruck, der mit einem Objektinitialisierer erstellt wurde, ohne ihn einer Variablen zuzuweisen, verwenden.
-Wenn Sie dies jedoch tun, ist jedes Vorkommen ein neuer regulärer Ausdruck.
-Aus diesem Grund können Sie, wenn Sie diese Form ohne Zuordnung zu einer Variablen verwenden, die Eigenschaften dieses regulären Ausdrucks später nicht mehr zugreifen.
-Zum Beispiel, nehmen wir an, Sie haben dieses Skript:
+Wie die zweite Variante dieses Beispiels zeigt, können Sie ein Literal für reguläre Ausdrücke verwenden, ohne es einer Variablen zuzuweisen.
+Dabei ist jedoch jedes Vorkommen ein neuer regulärer Ausdruck.
+Wenn Sie diese Form ohne Zuweisung zu einer Variablen verwenden, können Sie daher später nicht auf die Eigenschaften dieses regulären Ausdrucks zugreifen.
+Angenommen, Sie haben dieses Skript:
 
 ```js
 const myRe = /d(b+)d/g;
@@ -280,7 +274,7 @@ console.log(`The value of lastIndex is ${myRe.lastIndex}`);
 // "The value of lastIndex is 5"
 ```
 
-Haben Sie jedoch dieses Skript:
+Wenn Sie hingegen dieses Skript haben:
 
 ```js
 const myArray = /d(b+)d/g.exec("cdbbdbsbz");
@@ -289,26 +283,26 @@ console.log(`The value of lastIndex is ${/d(b+)d/g.lastIndex}`);
 // "The value of lastIndex is 0"
 ```
 
-Die Vorkommen von `/d(b+)d/g` in den beiden Anweisungen sind unterschiedliche reguläre Ausdrucksobjekte und haben daher unterschiedliche Werte für ihre `lastIndex`-Eigenschaft.
-Wenn Sie die Eigenschaften eines regulären Ausdrucks zugreifen müssen, der mit einem Objektinitialisierer erstellt wurde, sollten Sie ihn zuerst einer Variablen zuweisen.
+Die Vorkommen von `/d(b+)d/g` in den beiden Anweisungen sind unterschiedliche Objekte für reguläre Ausdrücke und haben daher unterschiedliche Werte für ihre Eigenschaft `lastIndex`.
+Wenn Sie später auf die Eigenschaften desselben regulären Ausdrucks zugreifen müssen, sollten Sie ihn zuerst einer Variablen zuweisen.
 
-### Erweitertes Suchen mit Flags
+### Erweiterte Suche mit Flags
 
-Reguläre Ausdrücke haben optionale Flags, die Funktionen wie globale Suchvorgänge und die Suche ohne Berücksichtigung der Groß-/Kleinschreibung ermöglichen.
-Diese Flags können einzeln oder zusammen in beliebiger Reihenfolge verwendet werden und sind Teil des regulären Ausdrucks.
+Reguläre Ausdrücke verfügen über optionale Flags, die Funktionen wie die globale Suche und die Suche ohne Berücksichtigung der Groß- und Kleinschreibung ermöglichen.
+Jedes Flag kann einmal und in beliebiger Reihenfolge vorkommen. Die Flags `u` und `v` schließen sich gegenseitig aus.
 
-| Flag | Beschreibung                                                                                  | Entsprechende Eigenschaft                       |
-| ---- | --------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| `d`  | Erzeugt Indizes für Teilstring-Matches.                                                       | {{jsxref("RegExp/hasIndices", "hasIndices")}}   |
-| `g`  | Globale Suche.                                                                                | {{jsxref("RegExp/global", "global")}}           |
-| `i`  | Suche ohne Berücksichtigung der Groß-/Kleinschreibung.                                        | {{jsxref("RegExp/ignoreCase", "ignoreCase")}}   |
-| `m`  | Lässt `^` und `$` den Anfang und das Ende jeder Zeile matchen statt die des gesamten Strings. | {{jsxref("RegExp/multiline", "multiline")}}     |
-| `s`  | Erlaubt `.` das Matchen von Zeilenumbrüchen.                                                  | {{jsxref("RegExp/dotAll", "dotAll")}}           |
-| `u`  | "Unicode"; behandelt ein Muster als eine Folge von Unicode-Codepunkten.                       | {{jsxref("RegExp/unicode", "unicode")}}         |
-| `v`  | Eine Erweiterung des `u`-Modus mit mehr Unicode-Funktionen.                                   | {{jsxref("RegExp/unicodeSets", "unicodeSets")}} |
-| `y`  | Führt eine "sticky" Suche durch, die am aktuellen Standpunkt in der Zielzeichenfolge beginnt. | {{jsxref("RegExp/sticky", "sticky")}}           |
+| Flag | Beschreibung                                                                                          | Zugehörige Eigenschaft                          |
+| ---- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `d`  | Erzeugt Indizes für Übereinstimmungen von Teilzeichenfolgen.                                          | {{jsxref("RegExp/hasIndices", "hasIndices")}}   |
+| `g`  | Globale Suche.                                                                                        | {{jsxref("RegExp/global", "global")}}           |
+| `i`  | Suche ohne Berücksichtigung der Groß- und Kleinschreibung.                                            | {{jsxref("RegExp/ignoreCase", "ignoreCase")}}   |
+| `m`  | Bewirkt, dass `^` und `$` den Anfang und das Ende jeder Zeile statt der gesamten Zeichenfolge finden. | {{jsxref("RegExp/multiline", "multiline")}}     |
+| `s`  | Ermöglicht, dass `.` auch Zeilenumbruchzeichen findet.                                                | {{jsxref("RegExp/dotAll", "dotAll")}}           |
+| `u`  | „Unicode“; behandelt ein Muster als Folge von Unicode-Codepunkten.                                    | {{jsxref("RegExp/unicode", "unicode")}}         |
+| `v`  | Eine Erweiterung des `u`-Modus mit zusätzlichen Unicode-Funktionen.                                   | {{jsxref("RegExp/unicodeSets", "unicodeSets")}} |
+| `y`  | Führt eine „sticky“-Suche durch, die an der aktuellen Position in der Zielzeichenfolge beginnt.       | {{jsxref("RegExp/sticky", "sticky")}}           |
 
-Um ein Flag mit dem regulären Ausdruck einzuschließen, verwenden Sie diese Syntax:
+Um einem regulären Ausdruck ein Flag hinzuzufügen, verwenden Sie folgende Syntax:
 
 ```js
 const re = /pattern/flags;
@@ -320,9 +314,9 @@ oder
 const re = new RegExp("pattern", "flags");
 ```
 
-Beachten Sie, dass die Flags ein integraler Bestandteil eines regulären Ausdrucks sind. Sie können später nicht hinzugefügt oder entfernt werden.
+Beachten Sie, dass Flags ein fester Bestandteil eines regulären Ausdrucks sind. Sie können später weder hinzugefügt noch entfernt werden.
 
-Zum Beispiel erstellt `re = /\w+\s/g` einen regulären Ausdruck, der nach einem oder mehreren Zeichen gefolgt von einem Leerzeichen sucht, und sucht diese Kombination im gesamten String.
+Beispielsweise erstellt `re = /\w+\s/g` einen regulären Ausdruck, der nach einem oder mehreren Wortzeichen gefolgt von einem Leerraumzeichen sucht – und zwar in der gesamten Zeichenfolge.
 
 ```js
 const re = /\w+\s/g;
@@ -333,28 +327,28 @@ console.log(myArray);
 // ["fee ", "fi ", "fo "]
 ```
 
-Sie könnten die Zeile ersetzen:
+Sie könnten die folgende Zeile:
 
 ```js
 const re = /\w+\s/g;
 ```
 
-mit:
+durch diese ersetzen:
 
 ```js
 const re = new RegExp("\\w+\\s", "g");
 ```
 
-und das gleiche Ergebnis erhalten.
+und dasselbe Ergebnis erhalten.
 
-Das `m`-Flag wird verwendet, um anzugeben, dass eine mehrzeilige Eingabezeichenfolge als mehrere Zeilen behandelt werden soll.
-Wenn das `m`-Flag verwendet wird, matchen `^` und `$` am Anfang oder Ende jeder Zeile innerhalb der Eingabezeichenfolge statt am Anfang oder Ende des gesamten Strings.
+Mit dem Flag `m` legen Sie fest, dass eine mehrzeilige Eingabezeichenfolge als mehrere Zeilen behandelt wird.
+Wenn das Flag `m` verwendet wird, finden `^` und `$` den Anfang beziehungsweise das Ende einer beliebigen Zeile innerhalb der Eingabezeichenfolge statt des Anfangs beziehungsweise Endes der gesamten Zeichenfolge.
 
-Die Flags `i`, `m` und `s` können für bestimmte Teile einer Regex mithilfe der [Modifier](/de/docs/Web/JavaScript/Reference/Regular_expressions/Modifier)-Syntax aktiviert oder deaktiviert werden.
+Die Flags `i`, `m` und `s` können mithilfe der [Modifier-Syntax](/de/docs/Web/JavaScript/Reference/Regular_expressions/Modifier) für bestimmte Teile eines regulären Ausdrucks aktiviert oder deaktiviert werden.
 
-#### Verwenden des globalen Suchflags mit exec()
+#### Das globale Such-Flag mit exec() verwenden
 
-Die Methode {{jsxref("RegExp.prototype.exec()")}} mit dem `g`-Flag gibt jedes Match und seine Position iterativ zurück.
+Die Methode {{jsxref("RegExp.prototype.exec()")}} gibt mit dem Flag `g` nacheinander jede Übereinstimmung und ihre Position zurück.
 
 ```js
 const str = "fee fi fo fum";
@@ -366,44 +360,44 @@ console.log(re.exec(str)); // ["fo ", index: 7, input: "fee fi fo fum"]
 console.log(re.exec(str)); // null
 ```
 
-Im Gegensatz dazu gibt die Methode {{jsxref("String.prototype.match()")}} alle Matches auf einmal zurück, jedoch ohne ihre Position.
+Im Gegensatz dazu gibt die Methode {{jsxref("String.prototype.match()")}} alle Übereinstimmungen auf einmal zurück, jedoch ohne ihre Positionen.
 
 ```js
 console.log(str.match(re)); // ["fee ", "fi ", "fo "]
 ```
 
-#### Verwenden von Unicode-Regulären Ausdrücken
+#### Reguläre Unicode-Ausdrücke verwenden
 
-Das `u`-Flag wird verwendet, um "unicode" reguläre Ausdrücke zu erstellen; das heißt, reguläre Ausdrücke, die das Matchen gegen Unicode-Text unterstützen. Ein wichtiges Merkmal, das im unicode-Modus aktiviert ist, sind [Unicode Property Escapes](/de/docs/Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape). Zum Beispiel könnte der folgende reguläre Ausdruck verwendet werden, um gegen ein beliebiges Unicode-"Wort" zu matchen:
+Die Flags `u` und `v` aktivieren den Unicode-bewussten Modus, der die Eingabe als Folge von Unicode-Codepunkten behandelt. In diesem Modus können Sie [Unicode-Property-Escapes](/de/docs/Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape) verwenden. Der folgende reguläre Ausdruck könnte beispielsweise verwendet werden, um ein beliebiges Unicode-„Wort“ zu finden:
 
 ```js
-/\p{L}*/u;
+/\p{L}+/u;
 ```
 
-Unicode-Reguläre Ausdrücke haben auch ein anderes Ausführungsverhalten. [`RegExp.prototype.unicode`](/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode) enthält mehr Erklärungen dazu.
+Reguläre Unicode-Ausdrücke unterscheiden sich auch in ihrem Verhalten bei der Ausführung. [`RegExp.prototype.unicode`](/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode) enthält weitere Erläuterungen dazu.
 
 ## Beispiele
 
 > [!NOTE]
-> Mehrere Beispiele sind auch verfügbar in:
+> Weitere Beispiele finden Sie auch:
 >
-> - Den Referenzseiten für {{jsxref("RegExp/exec", "exec()")}}, {{jsxref("RegExp/test", "test()")}}, {{jsxref("String/match", "match()")}}, {{jsxref("String/matchAll", "matchAll()")}}, {{jsxref("String/search", "search()")}}, {{jsxref("String/replace", "replace()")}}, {{jsxref("String/split", "split()")}}
-> - Den Leitfaden-Artikeln: [Zeichenklassen](/de/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes), [Assertions](/de/docs/Web/JavaScript/Guide/Regular_expressions/Assertions), [Gruppen und Rückverweise](/de/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences), [Quantoren](/de/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers)
+> - auf den Referenzseiten zu {{jsxref("RegExp/exec", "exec()")}}, {{jsxref("RegExp/test", "test()")}}, {{jsxref("String/match", "match()")}}, {{jsxref("String/matchAll", "matchAll()")}}, {{jsxref("String/search", "search()")}}, {{jsxref("String/replace", "replace()")}}, {{jsxref("String/split", "split()")}}
+> - in den Leitfäden zu [Zeichenklassen](/de/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes), [Assertions](/de/docs/Web/JavaScript/Guide/Regular_expressions/Assertions), [Gruppen und Rückverweisen](/de/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences) sowie [Quantifizierern](/de/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers)
 
-### Verwenden von Sonderzeichen zur Eingabenüberprüfung
+### Eingaben mithilfe spezieller Zeichen überprüfen
 
-Im folgenden Beispiel wird vom Benutzer erwartet, dass er eine Telefonnummer eingibt.
-Wenn der Benutzer die Taste "Überprüfen" drückt, überprüft das Skript die Gültigkeit der Nummer.
-Wenn die Nummer gültig ist (die Zeichenfolge, die durch den regulären Ausdruck festgelegt ist, übereinstimmt), zeigt das Skript eine Nachricht an, die dem Benutzer dankt und die Nummer bestätigt.
-Wenn die Nummer ungültig ist, informiert das Skript den Benutzer, dass die Telefonnummer ungültig ist.
+Im folgenden Beispiel wird erwartet, dass der Benutzer eine Telefonnummer eingibt.
+Wenn der Benutzer auf die Schaltfläche „Check“ klickt, prüft das Skript, ob die Nummer gültig ist.
+Wenn die Nummer gültig ist (also mit der durch den regulären Ausdruck festgelegten Zeichenfolge übereinstimmt), zeigt das Skript eine Nachricht an, die dem Benutzer dankt und die Nummer bestätigt.
+Wenn die Nummer ungültig ist, teilt das Skript dem Benutzer mit, dass die Telefonnummer nicht gültig ist.
 
 Der reguläre Ausdruck sucht nach:
 
 1. dem Anfang der Datenzeile: `^`
-2. gefolgt von drei numerischen Zeichen `\d{3}` ODER `|` einer öffnenden Klammer `\(`, gefolgt von drei Ziffern `\d{3}`, gefolgt von einer schließenden Klammer `\)`, in einer nicht-erfassenden Gruppe `(?:)`
-3. gefolgt von einem Bindestrich, Schrägstrich oder Dezimalpunkt in einer erfassenden Gruppe `()`
+2. gefolgt von drei Ziffern `\d{3}` ODER `|` einer öffnenden Klammer `\(`, gefolgt von drei Ziffern `\d{3}` und einer schließenden Klammer `\)`; dies steht in einer nicht erfassenden Gruppe `(?:)`
+3. gefolgt von einem Bindestrich, Schrägstrich oder Punkt in einer Capturing Group `()`
 4. gefolgt von drei Ziffern `\d{3}`
-5. gefolgt von der gematchten Gruppe `\1`, die gespeichert wurde
+5. gefolgt von der in der (ersten) Capturing Group erfassten Übereinstimmung `\1`
 6. gefolgt von vier Ziffern `\d{4}`
 7. gefolgt vom Ende der Datenzeile: `$`
 
@@ -452,12 +446,12 @@ form.addEventListener("submit", (event) => {
 ## Werkzeuge
 
 - [RegExr](https://regexr.com/)
-  - : Ein Online-Tool, um reguläre Ausdrücke zu lernen, zu erstellen und zu testen.
+  - : Ein Online-Werkzeug zum Erlernen, Erstellen und Testen regulärer Ausdrücke.
 - [Regex tester](https://regex101.com/)
-  - : Ein Online-Regex-Builder/Debugger
+  - : Ein Online-Werkzeug zum Erstellen und Debuggen regulärer Ausdrücke.
 - [Regex interactive tutorial](https://regexlearn.com/)
-  - : Eine Online-interaktive Tutorials, Spickzettel und Playground.
+  - : Interaktive Online-Tutorials, eine Kurzübersicht und eine Testumgebung.
 - [Regex visualizer](https://extendsclass.com/regex-tester.html)
-  - : Ein Online-Visueller-Regex-Tester.
+  - : Ein visuelles Online-Werkzeug zum Testen regulärer Ausdrücke.
 
 {{PreviousNext("Web/JavaScript/Guide/Representing_dates_times", "Web/JavaScript/Guide/Indexed_collections")}}

@@ -2,10 +2,10 @@
 title: Assertions
 slug: Web/JavaScript/Guide/Regular_expressions/Assertions
 l10n:
-  sourceCommit: f4174abd45aefde55b6d45144c57ec3c2dc037a1
+  sourceCommit: d6269fe413cf1c8c16db981afb9ad2d97f64f226
 ---
 
-Assertions umfassen Grenzen, die den Anfang und das Ende von Zeilen und Wörtern kennzeichnen, sowie andere Muster, die auf bestimmte Weise angeben, ob eine Übereinstimmung möglich ist. Dazu gehören Lookahead-, Lookbehind- und bedingte Ausdrücke.
+Assertions umfassen Begrenzungen, die den Anfang und das Ende der Eingabe, von Zeilen und von Wörtern kennzeichnen, sowie Lookahead- und Lookbehind-Assertions, die den umgebenden Text prüfen.
 
 {{InteractiveExample("JavaScript Demo: RegExp Assertions", "taller")}}
 
@@ -27,7 +27,7 @@ console.log(text.match(regexpFoxQuality));
 
 ## Typen
 
-### Assertions für Grenzen
+### Begrenzungs-Assertions
 
 <table class="standard-table">
   <thead>
@@ -42,7 +42,7 @@ console.log(text.match(regexpFoxQuality));
       <td>
         <p>
           <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Input_boundary_assertion"><strong>Assertion für den Anfang der Eingabe:</strong></a>
-          Entspricht dem Anfang der Eingabe. Wenn das Flag <a href="/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp/multiline"><code>multiline</code></a> (m) aktiviert ist,
+          Entspricht dem Anfang der Eingabe. Wenn das <a href="/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp/multiline"><code>multiline</code></a>-Flag (m) aktiviert ist,
           entspricht es auch der Position unmittelbar nach einem Zeilenumbruchzeichen. Beispielsweise
           entspricht <code>/^A/</code> nicht dem „A“ in „an A“, aber dem
           ersten „A“ in „An A“.
@@ -64,8 +64,8 @@ console.log(text.match(regexpFoxQuality));
       <td>
         <p>
           <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Input_boundary_assertion"><strong>Assertion für das Ende der Eingabe:</strong></a>
-          Entspricht dem Ende der Eingabe. Wenn das Flag <a href="/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp/multiline"><code>multiline</code></a> (m) aktiviert ist, entspricht es auch
-          der Position unmittelbar vor einem Zeilenumbruchzeichen. Beispielsweise
+          Entspricht dem Ende der Eingabe. Wenn das <a href="/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp/multiline"><code>multiline</code></a>-Flag (m) aktiviert ist,
+          entspricht es auch der Position unmittelbar vor einem Zeilenumbruchzeichen. Beispielsweise
           entspricht <code>/t$/</code> nicht dem „t“ in „eater“, aber dem „t“
           in „eat“.
         </p>
@@ -75,7 +75,7 @@ console.log(text.match(regexpFoxQuality));
       <td><code>\A</code></td>
       <td>
         <p>
-          <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion"><strong>Assertion für den Anfang des Buffers:</strong></a> Entspricht dem Anfang der gesamten Zeichenfolge, unabhängig davon, ob das Flag <code>m</code> gesetzt ist.
+          <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion"><strong>Assertion für den Anfang des Buffers:</strong></a> Entspricht dem Anfang der gesamten Zeichenfolge, unabhängig davon, ob das <code>m</code>-Flag gesetzt ist.
           Nur im <a href="/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode-aware_mode">Unicode-bewussten Modus</a> gültig.
         </p>
       </td>
@@ -84,7 +84,7 @@ console.log(text.match(regexpFoxQuality));
       <td><code>\z</code></td>
       <td>
         <p>
-          <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion"><strong>Assertion für das Ende des Buffers:</strong></a> Entspricht dem Ende der gesamten Zeichenfolge, unabhängig davon, ob das Flag <code>m</code> gesetzt ist.
+          <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion"><strong>Assertion für das Ende des Buffers:</strong></a> Entspricht dem Ende der gesamten Zeichenfolge, unabhängig davon, ob das <code>m</code>-Flag gesetzt ist.
           Nur im <a href="/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode-aware_mode">Unicode-bewussten Modus</a> gültig.
         </p>
       </td>
@@ -102,32 +102,30 @@ console.log(text.match(regexpFoxQuality));
       <td><code>\b</code></td>
       <td>
         <p>
-          <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Word_boundary_assertion"><strong>Assertion für eine Wortgrenze:</strong></a>
+          <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Word_boundary_assertion"><strong>Wortgrenzen-Assertion:</strong></a>
           Entspricht einer Wortgrenze. Das ist eine Position, an der vor oder nach
-          einem Wortzeichen kein weiteres Wortzeichen steht, beispielsweise
-          zwischen einem Buchstaben und einem Leerzeichen. Beachten Sie, dass
-          die gefundene Wortgrenze nicht Teil der Übereinstimmung ist. Mit anderen
-          Worten: Die Länge einer gefundenen Wortgrenze beträgt null.
+          einem Wortzeichen kein weiteres Wortzeichen steht, etwa zwischen einem
+          Buchstaben und einem Leerzeichen oder vor dem ersten Buchstaben der Eingabe.
         </p>
         <p>Beispiele:</p>
         <ul>
           <li><code>/\bm/</code> entspricht dem „m“ in „moon“.</li>
           <li>
-            <code>/oo\b/</code> entspricht nicht dem „oo“ in „moon“, weil auf
-            „oo“ mit „n“ ein Wortzeichen folgt.
+            <code>/oo\b/</code> entspricht nicht dem „oo“ in „moon“, da auf „oo“
+            das Wortzeichen „n“ folgt.
           </li>
           <li>
-            <code>/oon\b/</code> entspricht dem „oon“ in „moon“, weil „oon“
-            am Ende der Zeichenfolge steht und somit kein Wortzeichen darauf folgt.
+            <code>/oon\b/</code> entspricht dem „oon“ in „moon“, da „oon“ am
+            Ende der Zeichenfolge steht und somit kein Wortzeichen darauf folgt.
           </li>
           <li>
-            <code>/\w\b\w/</code> findet niemals eine Übereinstimmung, da auf ein
-            Wortzeichen nicht zugleich ein Nicht-Wortzeichen und ein Wortzeichen
+            <code>/\w\b\w/</code> findet niemals eine Übereinstimmung, da auf
+            ein Wortzeichen nicht zugleich ein Nicht-Wortzeichen und ein Wortzeichen
             folgen können.
           </li>
         </ul>
         <p>
-          Wie Sie ein Rückschrittzeichen (<code>[\b]</code>) finden, erfahren Sie unter
+          Informationen zum Abgleichen eines Backspace-Zeichens (<code>[\b]</code>) finden Sie unter
           <a
             href="/de/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes"
             >Zeichenklassen</a
@@ -141,21 +139,21 @@ console.log(text.match(regexpFoxQuality));
         <p>
           <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Word_boundary_assertion"><strong>Assertion für eine Nicht-Wortgrenze:</strong></a>
           Entspricht einer Position, die keine Wortgrenze ist. An dieser Position
-          sind das vorherige und das nächste Zeichen vom gleichen Typ: Entweder
+          sind das vorherige und das nächste Zeichen vom selben Typ: Entweder
           sind beide Wortzeichen oder beide Nicht-Wortzeichen, beispielsweise
-          zwischen zwei Buchstaben oder zwischen zwei Leerzeichen. Anfang und
-          Ende einer Zeichenfolge gelten als Nicht-Wortzeichen. Wie eine gefundene
-          Wortgrenze ist auch eine gefundene Nicht-Wortgrenze nicht Teil der
-          Übereinstimmung. Beispielsweise entspricht <code>/\Bon/</code> dem
-          „on“ in „at noon“ und <code>/ye\B/</code> dem „ye“ in
-          „possibly yesterday“.
+          zwischen zwei Buchstaben oder zwei Leerzeichen. Der Anfang und das Ende
+          einer Zeichenfolge gelten als Nicht-Wortzeichen. Wie eine übereinstimmende
+          Wortgrenze ist auch eine übereinstimmende Nicht-Wortgrenze nicht Teil
+          der Übereinstimmung. Beispielsweise entspricht
+          <code>/\Bon/</code> dem „on“ in „at noon“ und
+          <code>/ye\B/</code> dem „ye“ in „possibly yesterday“.
         </p>
       </td>
     </tr>
   </tbody>
 </table>
 
-### Andere Assertions
+### Weitere Assertions
 
 > [!NOTE]
 > Das Zeichen `?` kann auch als Quantifizierer verwendet werden.
@@ -173,11 +171,11 @@ console.log(text.match(regexpFoxQuality));
       <td>
         <p>
           <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Lookahead_assertion"><strong>Lookahead-Assertion:</strong></a>
-          Entspricht „x“ nur, wenn darauf „y“ folgt. Beispielsweise entspricht
-          <code>/Jack(?=Sprat)/</code> „Jack“ nur, wenn darauf „Sprat“ folgt.<br /><code
+          Entspricht „x“ nur dann, wenn auf „x“ ein „y“ folgt. Beispielsweise entspricht
+          <code>/Jack(?=Sprat)/</code> „Jack“ nur dann, wenn darauf „Sprat“ folgt.<br /><code
             >/Jack(?=Sprat|Frost)/</code
           >
-          entspricht „Jack“ nur, wenn darauf „Sprat“ oder „Frost“ folgt. Weder
+          entspricht „Jack“ nur dann, wenn darauf „Sprat“ oder „Frost“ folgt. Weder
           „Sprat“ noch „Frost“ ist jedoch Teil des Übereinstimmungsergebnisses.
         </p>
       </td>
@@ -187,10 +185,10 @@ console.log(text.match(regexpFoxQuality));
       <td>
         <p>
           <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Lookahead_assertion"><strong>Negative Lookahead-Assertion:</strong></a>
-          Entspricht „x“ nur, wenn darauf nicht „y“ folgt. Beispielsweise
-          entspricht <code>/\d+(?!\.)/</code> einer Zahl nur, wenn darauf kein
+          Entspricht „x“ nur dann, wenn auf „x“ kein „y“ folgt. Beispielsweise
+          entspricht <code>/\d+(?!\.)/</code> einer Ziffernfolge, auf die kein
           Dezimalpunkt folgt. <code
-            >/\d+(?!\.)/.exec('3.141')</code
+            >/\d+(?!\.)/.exec("3.141")</code
           >
           entspricht „141“, aber nicht „3“.
         </p>
@@ -201,11 +199,11 @@ console.log(text.match(regexpFoxQuality));
       <td>
         <p>
           <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Lookbehind_assertion"><strong>Lookbehind-Assertion:</strong></a>
-          Entspricht „x“ nur, wenn davor „y“ steht. Beispielsweise entspricht
-          <code>/(?&#x3C;=Jack)Sprat/</code> „Sprat“ nur, wenn davor „Jack“
-          steht. <code>/(?&#x3C;=Jack|Tom)Sprat/</code> entspricht „Sprat“
-          nur, wenn davor „Jack“ oder „Tom“ steht. Weder „Jack“ noch „Tom“
-          ist jedoch Teil des Übereinstimmungsergebnisses.
+          Entspricht „x“ nur dann, wenn davor ein „y“ steht. Beispielsweise
+          entspricht <code>/(?&#x3C;=Jack)Sprat/</code> „Sprat“ nur dann, wenn
+          davor „Jack“ steht. <code>/(?&#x3C;=Jack|Tom)Sprat/</code> entspricht
+          „Sprat“ nur dann, wenn davor „Jack“ oder „Tom“ steht. Weder „Jack“ noch
+          „Tom“ ist jedoch Teil des Übereinstimmungsergebnisses.
         </p>
       </td>
     </tr>
@@ -214,11 +212,11 @@ console.log(text.match(regexpFoxQuality));
       <td>
         <p>
           <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Lookbehind_assertion"><strong>Negative Lookbehind-Assertion:</strong></a>
-          Entspricht „x“ nur, wenn davor nicht „y“ steht. Beispielsweise
-          entspricht <code>/(?&#x3C;!-)\d+/</code> einer Zahl nur, wenn davor
-          kein Minuszeichen steht. <code>/(?&#x3C;!-)\d+/.exec('3')</code>
-          entspricht „3“. Bei <code>/(?&#x3C;!-)\d+/.exec('-3')</code> wird
-          keine Übereinstimmung gefunden, da vor der Zahl ein Minuszeichen steht.
+          Entspricht „x“ nur dann, wenn davor kein „y“ steht. Beispielsweise
+          entspricht <code>/(?&#x3C;!-)\d+/</code> einer Ziffernfolge, vor der
+          kein Minuszeichen steht. <code>/(?&#x3C;!-)\d+/.exec("3")</code>
+          entspricht „3“. <code>/(?&#x3C;!-)\d+/.exec("-3")</code> findet keine
+          Übereinstimmung, da vor der einzigen Ziffer ein Minuszeichen steht.
         </p>
       </td>
     </tr>
@@ -227,13 +225,13 @@ console.log(text.match(regexpFoxQuality));
 
 ## Beispiele
 
-### Allgemeines Beispiel für Assertions für Grenzen
+### Allgemeiner Überblick über Begrenzungs-Assertions
 
 <!-- cSpell:ignore greon -->
 
 ```js
 // Using Regex boundaries to fix buggy string.
-buggyMultiline = `tey, ihe light-greon apple
+let buggyMultiline = `tey, ihe light-greon apple
 tangs on ihe greon traa`;
 
 // 1) Use ^ to fix the matching at the beginning of the string, and right after newline.
@@ -244,37 +242,36 @@ console.log(1, buggyMultiline); // fix 'tey' => 'hey' and 'tangs' => 'hangs' but
 buggyMultiline = buggyMultiline.replace(/aa$/gim, "ee.");
 console.log(2, buggyMultiline); // fix 'traa' => 'tree.'.
 
-// 3) Use \b to match characters right on border between a word and a space.
+// 3) Use \b to match "i" at the start of a word.
 buggyMultiline = buggyMultiline.replace(/\bi/gim, "t");
 console.log(3, buggyMultiline); // fix 'ihe' => 'the' but do not touch 'light'.
 
-// 4) Use \B to match characters inside borders of an entity.
-fixedMultiline = buggyMultiline.replace(/\Bo/gim, "e");
+// 4) Use \B to match "o" inside a word.
+const fixedMultiline = buggyMultiline.replace(/\Bo/gim, "e");
 console.log(4, fixedMultiline); // fix 'greon' => 'green' but do not touch 'on'.
 ```
 
-### Den Anfang der Eingabe mit dem Steuerzeichen ^ finden
+### Den Anfang der Eingabe mit ^ abgleichen
 
-Verwenden Sie `^`, um eine Übereinstimmung am Anfang der Eingabe zu finden. In diesem Beispiel können wir mit dem regulären Ausdruck `/^A/` die Früchte ermitteln, deren Namen mit „A“ beginnen. Um die passenden Früchte auszuwählen, können wir die Methode [`filter`](/de/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) mit einer [Pfeilfunktion](/de/docs/Web/JavaScript/Reference/Functions/Arrow_functions) verwenden.
+Verwenden Sie `^`, um den Anfang der Eingabe abzugleichen. In diesem Beispiel können wir mit dem regulären Ausdruck `/^A/` die Früchte ermitteln, die mit „A“ beginnen. Zur Auswahl der passenden Früchte können wir die Methode [`filter`](/de/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) mit einer [Arrow-Funktion](/de/docs/Web/JavaScript/Reference/Functions/Arrow_functions) verwenden.
 
 ```js
 const fruits = ["Apple", "Watermelon", "Orange", "Avocado", "Strawberry"];
 
-// Select fruits started with 'A' by /^A/ Regex.
-// Here '^' control symbol used only in one role: Matching beginning of an input.
+// Select fruits that start with 'A'. Here '^' matches the beginning of input.
 
 const fruitsStartsWithA = fruits.filter((fruit) => /^A/.test(fruit));
 console.log(fruitsStartsWithA); // [ 'Apple', 'Avocado' ]
 ```
 
-Im zweiten Beispiel wird `^` sowohl verwendet, um eine Übereinstimmung am Anfang der Eingabe zu finden, als auch, um innerhalb von [Zeichenklassen](/de/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes) eine negierte oder komplementäre Zeichenklasse zu erstellen.
+Im zweiten Beispiel wird `^` sowohl zum Abgleichen des Anfangs der Eingabe als auch zum Erstellen einer [negierten Zeichenklasse](/de/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes) verwendet.
 
 ```js
 const fruits = ["Apple", "Watermelon", "Orange", "Avocado", "Strawberry"];
 
-// Selecting fruits that do not start by 'A' with a /^[^A]/ regex.
-// In this example, two meanings of '^' control symbol are represented:
-// 1) Matching beginning of the input
+// Select fruits that do not start with 'A' using /^[^A]/.
+// In this example, '^' has two meanings:
+// 1) Matching the beginning of input
 // 2) A negated or complemented character class: [^A]
 // That is, it matches anything that is not enclosed in the square brackets.
 
@@ -283,16 +280,16 @@ const fruitsStartsWithNotA = fruits.filter((fruit) => /^[^A]/.test(fruit));
 console.log(fruitsStartsWithNotA); // [ 'Watermelon', 'Orange', 'Strawberry' ]
 ```
 
-Weitere Beispiele finden Sie in der Referenz zur [Assertion für Eingabegrenzen](/de/docs/Web/JavaScript/Reference/Regular_expressions/Input_boundary_assertion).
+Weitere Beispiele finden Sie in der Referenz zur [Assertion für die Eingabegrenze](/de/docs/Web/JavaScript/Reference/Regular_expressions/Input_boundary_assertion).
 
-### Eine Wortgrenze finden
+### Eine Wortgrenze abgleichen
 
-In diesem Beispiel suchen wir nach Fruchtnamen, die ein Wort enthalten, das auf „en“ oder „ed“ endet.
+In diesem Beispiel gleichen wir Fruchtnamen ab, die ein Wort enthalten, das auf „en“ oder „ed“ endet.
 
 ```js
 const fruitsWithDescription = ["Red apple", "Orange orange", "Green Avocado"];
 
-// Select descriptions that contains 'en' or 'ed' words endings:
+// Select descriptions that contain a word ending in 'en' or 'ed'
 const enEdSelection = fruitsWithDescription.filter((description) =>
   /(?:en|ed)\b/.test(description),
 );
@@ -300,11 +297,11 @@ const enEdSelection = fruitsWithDescription.filter((description) =>
 console.log(enEdSelection); // [ 'Red apple', 'Green Avocado' ]
 ```
 
-Weitere Beispiele finden Sie in der Referenz zur [Assertion für Wortgrenzen](/de/docs/Web/JavaScript/Reference/Regular_expressions/Word_boundary_assertion).
+Weitere Beispiele finden Sie in der Referenz zur [Wortgrenzen-Assertion](/de/docs/Web/JavaScript/Reference/Regular_expressions/Word_boundary_assertion).
 
 ### Lookahead-Assertion
 
-In diesem Beispiel suchen wir nach dem Wort „First“, aber nur, wenn darauf das Wort „test“ folgt. „test“ wird dabei nicht in das Übereinstimmungsergebnis aufgenommen.
+In diesem Beispiel gleichen wir das Wort „First“ nur dann ab, wenn darauf das Wort „test“ folgt. „test“ wird jedoch nicht in das Übereinstimmungsergebnis aufgenommen.
 
 ```js
 const regex = /First(?= test)/g;
@@ -319,7 +316,7 @@ Weitere Beispiele finden Sie in der Referenz zur [Lookahead-Assertion](/de/docs/
 
 ### Einfache negative Lookahead-Assertion
 
-Beispielsweise entspricht `/\d+(?!\.)/` einer Zahl nur, wenn darauf kein Dezimalpunkt folgt. `/\d+(?!\.)/.exec('3.141')` entspricht „141“, aber nicht „3“.
+Beispielsweise entspricht `/\d+(?!\.)/` einer Ziffernfolge, auf die kein Dezimalpunkt folgt. In `"3.141"` entspricht der Ausdruck `"141"`. In `"12.34"` entspricht er `"1"`, da das nächste Zeichen `"2"` ist.
 
 ```js
 console.log(/\d+(?!\.)/g.exec("3.141")); // [ '141', index: 2, input: '3.141' ]
@@ -327,7 +324,7 @@ console.log(/\d+(?!\.)/g.exec("3.141")); // [ '141', index: 2, input: '3.141' ]
 
 Weitere Beispiele finden Sie in der Referenz zur [Lookahead-Assertion](/de/docs/Web/JavaScript/Reference/Regular_expressions/Lookahead_assertion).
 
-### Unterschiedliche Bedeutung der Kombination '?!' in Assertions und Zeichenklassen
+### Unterschiedliche Bedeutung der Kombination „?!“ in Assertions und Zeichenklassen
 
 Die Kombination `?!` hat in Assertions wie `/x(?!y)/` eine andere Bedeutung als in [Zeichenklassen](/de/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes) wie `[^?!]`.
 
@@ -360,13 +357,13 @@ Weitere Beispiele finden Sie in der Referenz zur [Lookbehind-Assertion](/de/docs
 
 ## Siehe auch
 
-- Leitfaden zu [regulären Ausdrücken](/de/docs/Web/JavaScript/Guide/Regular_expressions)
-- Leitfaden zu [Zeichenklassen](/de/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes)
-- Leitfaden zu [Quantifizierern](/de/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers)
-- Leitfaden zu [Gruppen und Rückverweisen](/de/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences)
+- [Reguläre Ausdrücke](/de/docs/Web/JavaScript/Guide/Regular_expressions) – Leitfaden
+- [Zeichenklassen](/de/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes) – Leitfaden
+- [Quantifizierer](/de/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers) – Leitfaden
+- [Gruppen und Rückreferenzen](/de/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences) – Leitfaden
 - [`RegExp`](/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp)
-- Referenz zu [regulären Ausdrücken](/de/docs/Web/JavaScript/Guide/Regular_expressions)
-- [Assertion für Eingabegrenzen: `^`, `$`](/de/docs/Web/JavaScript/Reference/Regular_expressions/Input_boundary_assertion)
+- [Reguläre Ausdrücke](/de/docs/Web/JavaScript/Reference/Regular_expressions) – Referenz
+- [Assertion für die Eingabegrenze: `^`, `$`](/de/docs/Web/JavaScript/Reference/Regular_expressions/Input_boundary_assertion)
 - [Lookahead-Assertion: `(?=...)`, `(?!...)`](/de/docs/Web/JavaScript/Reference/Regular_expressions/Lookahead_assertion)
 - [Lookbehind-Assertion: `(?<=...)`, `(?<!...)`](/de/docs/Web/JavaScript/Reference/Regular_expressions/Lookbehind_assertion)
-- [Assertion für Wortgrenzen: `\b`, `\B`](/de/docs/Web/JavaScript/Reference/Regular_expressions/Word_boundary_assertion)
+- [Wortgrenzen-Assertion: `\b`, `\B`](/de/docs/Web/JavaScript/Reference/Regular_expressions/Word_boundary_assertion)
