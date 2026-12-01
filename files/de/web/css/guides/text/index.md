@@ -3,10 +3,10 @@ title: CSS-Text
 short-title: Text
 slug: Web/CSS/Guides/Text
 l10n:
-  sourceCommit: a32e2ce750837a97815278ef91aa07d3d3f73719
+  sourceCommit: 285647d260f10a9b5dc307fe97f93c9f9ae58eb6
 ---
 
-Das Modul **CSS-Text** definiert, wie Text verarbeitet wird, etwa durch Zeilenumbrüche, Blocksatz und Ausrichtung, den Umgang mit Leerraum sowie Texttransformationen.
+Das Modul **CSS-Text** legt fest, wie Text verarbeitet wird, etwa durch Zeilenumbrüche, Blocksatz und Ausrichtung, den Umgang mit Leerraum und die Umwandlung von Text.
 
 ## Referenz
 
@@ -35,18 +35,19 @@ Das Modul **CSS-Text** definiert, wie Text verarbeitet wird, etwa durch Zeilenum
 - {{cssxref("text-wrap-style")}}
 - {{cssxref("white-space")}}
 - {{cssxref("white-space-collapse")}}
+- {{cssxref("white-space-trim")}}
 - {{cssxref("word-break")}}
 - {{cssxref("word-spacing")}}
 - {{cssxref("wrap-inside")}}
 
-Die Spezifikation definiert außerdem die Eigenschaften `hyphenate-limit-last`, `hyphenate-limit-zone`, `line-padding`, `text-align-all`, `text-group-align`, `text-spacing`, `word-space-transform`, `wrap-after` und `wrap-before`, die noch von keinem Browser unterstützt werden.
+Die Spezifikation definiert außerdem die Eigenschaften `hyphenate-limit-last`, `hyphenate-limit-zone`, `line-padding`, `text-align-all`, `text-group-align`, `text-spacing`, `word-space-transform`, `wrap-after` und `wrap-before`, die bislang von keinem Browser unterstützt werden.
 
 ## Leitfäden
 
 - [Text umbrechen und Zeilenumbrüche einfügen](/de/docs/Web/CSS/Guides/Text/Wrapping_breaking_text)
-  - : Ein Leitfaden zu den verschiedenen Möglichkeiten, mit überlaufendem Text in CSS umzugehen.
+  - : Ein Leitfaden zu den verschiedenen Möglichkeiten, in CSS mit überlaufendem Text umzugehen.
 - [Umgang mit Leerraum](/de/docs/Web/CSS/Guides/Text/Whitespace)
-  - : Ein Leitfaden zu den verschiedenen CSS-Eigenschaften, die die Darstellung von Leerraum im DOM steuern, einschließlich möglicher Fallstricke und deren Vermeidung.
+  - : Ein Leitfaden zu den verschiedenen CSS-Eigenschaften, die die Darstellung von Leerraum im DOM steuern, sowie zu möglichen Fallstricken und deren Vermeidung.
 
 ## Verwandte Konzepte
 
