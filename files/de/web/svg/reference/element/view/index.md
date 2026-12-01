@@ -2,10 +2,10 @@
 title: <view>
 slug: Web/SVG/Reference/Element/view
 l10n:
-  sourceCommit: 27bb49e1849433e05c964c8a645c448f184380ce
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<view>`**-Element [SVG](/de/docs/Web/SVG) definiert eine bestimmte Ansicht eines SVG-Dokuments. Eine spezielle Ansicht kann angezeigt werden, indem auf das [`id`](/de/docs/Web/HTML/Reference/Global_attributes/id) des `<view>`-Elements als Ziel-Fragment einer URL verwiesen wird.
+Das **`<view>`**-[SVG](/de/docs/Web/SVG)-Element definiert eine bestimmte Ansicht eines SVG-Dokuments. Eine bestimmte Ansicht kann angezeigt werden, indem die [`id`](/de/docs/Web/HTML/Reference/Global_attributes/id) des `<view>`-Elements als Zielfragment einer URL referenziert wird.
 
 ## Verwendungskontext
 
@@ -13,19 +13,32 @@ Das **`<view>`**-Element [SVG](/de/docs/Web/SVG) definiert eine bestimmte Ansich
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA-Attribute
+
+- [ARIA-Attribute](/de/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+Das Attribut `role` kann für dieses Element nicht verwendet werden.
+
+### Spezifische Attribute
+
 - {{SVGAttr("preserveAspectRatio")}}
-  - : Dieses Attribut definiert, wie das SVG-Fragment verzerrt werden muss, wenn es in einen Container mit einem anderen {{Glossary("aspect_ratio", "Seitenverhältnis")}} eingebettet ist.
-    _Werttyp_: (`none` | `xMinYMin` | `xMidYMin` | `xMaxYMin` | `xMinYMid` | `xMidYMid` | `xMaxYMid` | `xMinYMax` | `xMidYMax` | `xMaxYMax`) (`meet` | `slice`)?; _Standardwert_: `xMidYMid meet`; _Animierbar_: **ja**
+  - : Dieses Attribut legt fest, wie das SVG-Fragment verzerrt werden muss, wenn es in einen Container mit einem anderen {{Glossary("aspect_ratio", "Seitenverhältnis")}} eingebettet wird.
+    _Wertetyp_: (`none` | `xMinYMin` | `xMidYMin` | `xMaxYMin` | `xMinYMid` | `xMidYMid` | `xMaxYMid` | `xMinYMax` | `xMidYMax` | `xMaxYMax`) (`meet` | `slice`)?; _Standardwert_: `xMidYMid meet`; _Animierbar_: **ja**
 - {{SVGAttr("viewBox")}}
-  - : Dieses Attribut definiert die Begrenzung des SVG-Viewports für das Musterfragment.
-    _Werttyp_: **[\<list-of-numbers>](/de/docs/Web/SVG/Guides/Content_type#list-of-ts)**; _Standardwert_: keiner; _Animierbar_: **ja**
+  - : Dieses Attribut definiert die Begrenzung des SVG-Ansichtsbereichs für das Musterfragment.
+    _Wertetyp_: **[\<list-of-numbers>](/de/docs/Web/SVG/Guides/Content_type#list-of-ts)**; _Standardwert_: keiner; _Animierbar_: **ja**
 - {{SVGAttr("zoomAndPan")}} {{deprecated_inline}}
   - : Dieses Attribut gibt an, ob das SVG-Dokument vergrößert und verschoben werden kann.
-    _Werttyp_: **disable | magnify**; _Standardwert_: magnify; _Animierbar_: **nein**
+    _Wertetyp_: **disable | magnify**; _Standardwert_: magnify; _Animierbar_: **nein**
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGViewElement`](/de/docs/Web/API/SVGViewElement)-Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGViewElement`](/de/docs/Web/API/SVGViewElement).
 
 ## Beispiel
 

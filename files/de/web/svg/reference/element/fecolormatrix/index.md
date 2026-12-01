@@ -2,13 +2,13 @@
 title: <feColorMatrix>
 slug: Web/SVG/Reference/Element/feColorMatrix
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<feColorMatrix>`** [SVG](/de/docs/Web/SVG) Filter-Element ändert Farben basierend auf einer Transformationsmatrix. Jeder Pixel-Farbwert `[R,G,B,A]` wird mittels [Matrixmultiplikation](https://en.wikipedia.org/wiki/Matrix_multiplication) mit einer 5x5-Farbmatrix multipliziert, um eine neue Farbe `[R',G',B',A']` zu erzeugen.
+Das SVG-Filterelement **`<feColorMatrix>`** verändert Farben anhand einer Transformationsmatrix. Der Farbwert `[R,G,B,A]` jedes Pixels wird mit einer 5 × 5-Farbmatrix [multipliziert](https://en.wikipedia.org/wiki/Matrix_multiplication), um einen neuen Farbwert `[R',G',B',A']` zu erzeugen.
 
 > [!NOTE]
-> Das Prime-Symbol **`'`** wird in der Mathematik verwendet, um das Ergebnis einer Transformation anzuzeigen.
+> Das Strichsymbol **`'`** kennzeichnet in der Mathematik das Ergebnis einer Transformation.
 
 ```plain
 | R' |     | r1 r2 r3 r4 r5 |   | R |
@@ -18,7 +18,7 @@ Das **`<feColorMatrix>`** [SVG](/de/docs/Web/SVG) Filter-Element ändert Farben 
 | 1  |     | 0  0  0  0  1  |   | 1 |
 ```
 
-Vereinfacht ausgedrückt wird unten gezeigt, wie jeder Farbkanal des neuen Pixels berechnet wird. Die letzte Zeile wird ignoriert, da ihre Werte konstant sind.
+Vereinfacht dargestellt wird jeder Farbkanal des neuen Pixels wie folgt berechnet. Die letzte Zeile wird ignoriert, da ihre Werte konstant sind.
 
 ```plain
 R' = r1*R + r2*G + r3*B + r4*A + r5
@@ -27,26 +27,26 @@ B' = b1*R + b2*G + b3*B + b4*A + b5
 A' = a1*R + a2*G + a3*B + a4*A + a5
 ```
 
-Nehmen wir den Rotanteil im neuen Pixel, oder `R'`:
+Betrachten wir den Rotanteil des neuen Pixels, also `R'`:
 
-Er ist die Summe von:
+Er ergibt sich aus der Summe von:
 
-- `r1` mal dem alten Rotwert des Pixels `R`,
-- `r2` mal dem alten Grünwert des Pixels `G`,
-- `r3` mal dem alten Blauwert des Pixels `B`,
-- `r4` mal dem alten Alphawert des Pixels `A`,
-- plus einem Verschiebungswert `r5`.
+- `r1` mal dem Rotanteil `R` des ursprünglichen Pixels,
+- `r2` mal dem Grünanteil `G` des ursprünglichen Pixels,
+- `r3` mal dem Blauanteil `B` des ursprünglichen Pixels,
+- `r4` mal dem Alphawert `A` des ursprünglichen Pixels,
+- zuzüglich einer Verschiebung um `r5`.
 
-Diese spezifizierten Beträge können beliebige reelle Zahlen sein, obwohl der finale **R'**-Wert zwischen 0 und 1 begrenzt wird. Das Gleiche gilt für **G'**, **B'** und **A'**.
+Diese Werte können beliebige reelle Zahlen sein. Das endgültige **R'** wird jedoch auf den Bereich zwischen 0 und 1 begrenzt. Dasselbe gilt für **G'**, **B'** und **A'**.
 
 ```plain
 R'      =      r1 * R      +        r2 * G      +       r3 * B      +       r4 * A       +       r5
 New red = [ r1 * old red ] + [ r2 * old green ] + [ r3 * old Blue ] + [ r4 * old Alpha ] + [ shift of r5 ]
 ```
 
-Wenn wir zum Beispiel wollen, dass ein komplett schwarzes Bild röter wird, können wir `r5` zu einer positiven reellen Zahl _x_ machen, was die Rötung auf jedem Pixel des neuen Bildes um _x_ erhöht.
+Wenn Sie beispielsweise ein vollständig schwarzes Bild rötlicher machen möchten, können Sie für `r5` eine positive reelle Zahl _x_ festlegen. Dadurch erhöht sich der Rotanteil jedes Pixels im neuen Bild um _x_.
 
-Eine **Einheitsmatrix** sieht folgendermaßen aus:
+Eine **Einheitsmatrix** sieht so aus:
 
 ```plain
      R G B A W
@@ -56,24 +56,31 @@ B' | 0 0 1 0 0 |
 A' | 0 0 0 1 0 |
 ```
 
-In dieser wird jeder neue Wert genau 1-mal mit seinem alten Wert multipliziert, ohne dass etwas hinzugefügt wird. Es wird empfohlen, die Manipulationen der Matrix hier zu beginnen.
+Bei ihr entspricht jeder neue Wert genau dem jeweiligen ursprünglichen Wert, ohne dass etwas hinzugefügt wird. Es empfiehlt sich, bei der Bearbeitung der Matrix von dieser Ausgangsbasis auszugehen.
 
-Wie andere Filter-Primitiven behandelt sie Farbkomponenten standardmäßig im `linearRGB` {{Glossary("color_space", "Farbraum")}}. Sie können {{svgattr("color-interpolation-filters")}} verwenden, um stattdessen `sRGB` zu verwenden.
+Wie andere Filterprimitive verarbeitet dieses Element Farbkomponenten standardmäßig im {{Glossary("color_space", "Farbraum")}} `linearRGB`. Mit {{svgattr("color-interpolation-filters")}} können Sie stattdessen `sRGB` verwenden.
 
-## Nutzungskontext
+## Verwendungskontext
 
 {{svginfo}}
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("in")}}
-- {{SVGAttr("type")}}: Werte umfassen `matrix`, `saturate`, `hueRotate` und `luminanceToAlpha`
-- {{SVGAttr("values")}}: Der Wert für den im `type`-Attribut gesetzten Matrixtyp
-- [Filter-Primitive-Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
+- {{SVGAttr("type")}}: Mögliche Werte sind `matrix`, `saturate`, `hueRotate` und `luminanceToAlpha`
+- {{SVGAttr("values")}}: Der Wert für den im Attribut `type` festgelegten Matrixtyp
+- [Attribute für Filterprimitive](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGFEColorMatrixElement`](/de/docs/Web/API/SVGFEColorMatrixElement) Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGFEColorMatrixElement`](/de/docs/Web/API/SVGFEColorMatrixElement).
 
 ## Beispiel
 
@@ -173,7 +180,7 @@ Dieses Element implementiert die [`SVGFEColorMatrixElement`](/de/docs/Web/API/SV
 
 ## Siehe auch
 
-- [SVG-Filter-Primitive-Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes)
+- [Attribute für SVG-Filterprimitive](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes)
 - {{SVGElement("filter")}}
 - {{SVGElement("animate")}}
 - {{SVGElement("set")}}

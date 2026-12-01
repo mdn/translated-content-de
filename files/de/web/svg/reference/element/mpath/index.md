@@ -2,10 +2,10 @@
 title: <mpath>
 slug: Web/SVG/Reference/Element/mpath
 l10n:
-  sourceCommit: 1ea9b498e0af377455459fbbe33164091fb75f61
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<mpath>`** [SVG](/de/docs/Web/SVG)-Unterelement für das {{SVGElement("animateMotion")}}-Element ermöglicht es, ein externes {{SVGElement("path")}}-Element als Definition eines Bewegungspfads zu referenzieren.
+Das [SVG](/de/docs/Web/SVG)-Unterelement **`<mpath>`** des Elements {{SVGElement("animateMotion")}} ermöglicht es, ein externes {{SVGElement("path")}}-Element als Definition eines Bewegungspfads zu referenzieren.
 
 ## Verwendungskontext
 
@@ -13,12 +13,19 @@ Das **`<mpath>`** [SVG](/de/docs/Web/SVG)-Unterelement für das {{SVGElement("an
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("href")}}
 - {{SVGAttr("xlink:href")}} {{deprecated_inline}}
 
-## DOM-Interface
+## DOM-Schnittstelle
 
-Dieses Element implementiert das [`SVGMPathElement`](/de/docs/Web/API/SVGMPathElement)-Interface.
+Dieses Element implementiert die Schnittstelle [`SVGMPathElement`](/de/docs/Web/API/SVGMPathElement).
 
 ## Beispiel
 

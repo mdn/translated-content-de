@@ -2,18 +2,18 @@
 title: <feDisplacementMap>
 slug: Web/SVG/Reference/Element/feDisplacementMap
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<feDisplacementMap>`** [SVG](/de/docs/Web/SVG) Filterprimitiv verwendet die Pixelwerte des Bildes aus {{SVGAttr("in2")}}, um das Bild aus {{SVGAttr("in")}} räumlich zu verschieben.
+Das **`<feDisplacementMap>`**-[SVG](/de/docs/Web/SVG)-Filterprimitiv verwendet die Pixelwerte des Bildes aus {{SVGAttr("in2")}}, um das Bild aus {{SVGAttr("in")}} räumlich zu verschieben.
 
-Die Formel für die Transformation sieht folgendermaßen aus:
+Die Formel für die Transformation lautet:
 
 `P'(x,y) ← P(x + scale * (XC(x,y) - 0.5), y + scale * (YC(x,y) - 0.5))`
 
-wobei `P(x,y)` das Eingabebild ist, {{SVGAttr("in")}}, und `P'(x,y)` das Ziel. `XC(x,y)` und `YC(x,y)` sind die Komponentenwerte des Kanals, der durch {{SVGAttr("xChannelSelector")}} und {{SVGAttr("yChannelSelector")}} bezeichnet wird.
+Dabei ist `P(x,y)` das Eingabebild {{SVGAttr("in")}} und `P'(x,y)` das Ausgabebild. `XC(x,y)` und `YC(x,y)` sind die Komponentenwerte der durch {{SVGAttr("xChannelSelector")}} bzw. {{SVGAttr("yChannelSelector")}} festgelegten Kanäle.
 
-Wie andere Filterprimitive behandelt es Farbkomponenten standardmäßig im `linearRGB` {{Glossary("color_space", "Farbraum")}}. Sie können {{svgattr("color-interpolation-filters")}} verwenden, um stattdessen `sRGB` zu nutzen.
+Wie andere Filterprimitive verarbeitet es Farbkomponenten standardmäßig im `linearRGB`-{{Glossary("color_space", "Farbraum")}}. Mit {{svgattr("color-interpolation-filters")}} können Sie stattdessen `sRGB` verwenden.
 
 ## Verwendungskontext
 
@@ -21,16 +21,23 @@ Wie andere Filterprimitive behandelt es Farbkomponenten standardmäßig im `line
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("in")}}
 - {{SVGAttr("in2")}}
 - {{SVGAttr("scale")}}
 - {{SVGAttr("xChannelSelector")}}
 - {{SVGAttr("yChannelSelector")}}
-- [Filter-Primitive-Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
+- [Attribute für Filterprimitive](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGFEDisplacementMapElement`](/de/docs/Web/API/SVGFEDisplacementMapElement) Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGFEDisplacementMapElement`](/de/docs/Web/API/SVGFEDisplacementMapElement).
 
 ## Beispiel
 
@@ -70,7 +77,7 @@ Dieses Element implementiert die [`SVGFEDisplacementMapElement`](/de/docs/Web/AP
 
 ## Siehe auch
 
-- [SVG-Filter-Primitive-Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes)
+- [Attribute für SVG-Filterprimitive](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes)
 - {{SVGElement("filter")}}
 - {{SVGElement("animate")}}
 - {{SVGElement("set")}}

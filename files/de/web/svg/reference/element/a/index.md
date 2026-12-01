@@ -2,12 +2,12 @@
 title: <a>
 slug: Web/SVG/Reference/Element/a
 l10n:
-  sourceCommit: 8ae90c06d95ae6d0ccae0feb06ccab676fafbd24
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<a>`**-Element von [SVG](/de/docs/Web/SVG) erstellt einen Hyperlink zu anderen Webseiten, Dateien, Stellen auf derselben Seite, E-Mail-Adressen oder anderen URLs. Es ist dem {{htmlelement("a")}}-Element von HTML sehr ähnlich.
+Das **`<a>`**-Element von [SVG](/de/docs/Web/SVG) erstellt einen Hyperlink zu anderen Webseiten, Dateien, Stellen auf derselben Seite, E-Mail-Adressen oder anderen URLs. Es ist dem HTML-Element {{htmlelement("a")}} sehr ähnlich.
 
-Das SVG-Element `<a>` ist ein Container. Daher können Sie einen Link nicht nur um Text (wie in HTML), sondern auch um beliebige Formen legen.
+Das SVG-Element `<a>` ist ein Container. Sie können damit einen Link um Text (wie in HTML), aber auch um eine beliebige Form legen.
 
 ## Verwendungskontext
 
@@ -15,26 +15,37 @@ Das SVG-Element `<a>` ist ein Container. Daher können Sie einen Link nicht nur 
 
 ## Attribute
 
+### Globale Attribute
+
+- [Core-Attribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Event-Attribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA-Attribute
+
+- [ARIA-Attribute](/de/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("download")}}
-  - : Weist Browser an, eine {{Glossary("URL", "URL")}} herunterzuladen, statt sie aufzurufen. Benutzer werden dadurch aufgefordert, die Ressource als lokale Datei zu speichern.
+  - : Weist Browser an, eine {{Glossary("URL", "URL")}} herunterzuladen, statt sie aufzurufen. Die Benutzer werden dadurch aufgefordert, die Ressource als lokale Datei zu speichern.
     _Werttyp_: **\<string>**; _Standardwert_: _keiner_; _Animierbar_: **nein**
 - {{SVGAttr("href")}}
-  - : Die {{Glossary("URL", "URL")}} oder das URL-Fragment, auf die bzw. das der Hyperlink verweist.
+  - : Die {{Glossary("URL", "URL")}} oder das URL-Fragment, auf das der Hyperlink verweist.
     _Werttyp_: **[\<URL>](/de/docs/Web/SVG/Guides/Content_type#url)**; _Standardwert_: _keiner_; _Animierbar_: **ja**
 - {{SVGAttr("hreflang")}}
-  - : Die menschliche Sprache der URL oder des URL-Fragments, auf die bzw. das der Hyperlink verweist.
+  - : Die menschliche Sprache der URL oder des URL-Fragments, auf das der Hyperlink verweist.
     _Werttyp_: **\<string>**; _Standardwert_: _keiner_; _Animierbar_: **nein**
 - [`interestfor`](/de/docs/Web/HTML/Reference/Elements/a#interestfor) {{experimental_inline}} {{non-standard_inline}}
-  - : Definiert das `<a>`-Element als **Interest Invoker**. Sein Wert ist die `id` eines Zielelements, das auf irgendeine Weise beeinflusst wird (normalerweise eingeblendet oder ausgeblendet), wenn Interesse am Invoker-Element gezeigt wird oder verloren geht (beispielsweise durch Bewegen des Mauszeigers darüber bzw. davon weg oder durch Fokussieren bzw. Aufheben des Fokus). Weitere Informationen und Beispiele finden Sie unter [Interest Invoker verwenden](/de/docs/Web/API/Popover_API/Using_interest_invokers).
+  - : Definiert das `<a>`-Element als **interest invoker**. Sein Wert ist die `id` eines Zielelements, das in irgendeiner Weise beeinflusst wird (normalerweise wird es ein- oder ausgeblendet), wenn Interesse am auslösenden Element gezeigt wird oder verloren geht (beispielsweise wenn der Mauszeiger darüber- oder davon wegbewegt wird oder wenn das Element den Fokus erhält oder verliert). Weitere Einzelheiten und Beispiele finden Sie unter [Interest invokers verwenden](/de/docs/Web/API/Popover_API/Using_interest_invokers).
     _Werttyp_: **\<string>**; _Standardwert_: _keiner_; _Animierbar_: **nein**
 - {{SVGAttr("ping")}} {{experimental_inline}}
-  - : Eine durch Leerzeichen getrennte Liste von URLs, an die der Browser beim Aufrufen des Hyperlinks im Hintergrund {{HTTPMethod("POST")}}-Anfragen mit dem Inhalt `PING` sendet. Wird üblicherweise für Tracking verwendet. Eine breiter unterstützte Funktion für dieselben Anwendungsfälle ist [`Navigator.sendBeacon()`](/de/docs/Web/API/Navigator/sendBeacon).
+  - : Eine durch Leerzeichen getrennte Liste von URLs, an die der Browser im Hintergrund {{HTTPMethod("POST")}}-Anfragen mit dem Body `PING` sendet, wenn dem Hyperlink gefolgt wird. Wird typischerweise zum Tracking verwendet. Eine breiter unterstützte Funktion für dieselben Anwendungsfälle ist [`Navigator.sendBeacon()`](/de/docs/Web/API/Navigator/sendBeacon).
     _Werttyp_: **[\<list-of-URLs>](/de/docs/Web/SVG/Guides/Content_type#list-of-ts)**; _Standardwert_: _keiner_; _Animierbar_: **nein**
 - {{SVGAttr("referrerpolicy")}}
   - : Welcher [Referrer](/de/docs/Web/HTTP/Reference/Headers/Referer) beim Abrufen der {{Glossary("URL", "URL")}} gesendet wird.
     _Werttyp_: `no-referrer` | `no-referrer-when-downgrade` | `same-origin` | `origin` | `strict-origin` | `origin-when-cross-origin` | `strict-origin-when-cross-origin` | `unsafe-url`; _Standardwert_: _keiner_; _Animierbar_: **nein**
 - {{SVGAttr("rel")}}
-  - : Die Beziehung zwischen dem Zielobjekt und dem Linkobjekt.
+  - : Die Beziehung des Zielobjekts zum Linkobjekt.
     _Werttyp_: **[\<list-of-Link-Types>](/de/docs/Web/HTML/Reference/Attributes/rel)**; _Standardwert_: _keiner_; _Animierbar_: **nein**
 - {{SVGAttr("target")}}
   - : Wo die verlinkte {{Glossary("URL", "URL")}} angezeigt wird.
@@ -43,7 +54,7 @@ Das SVG-Element `<a>` ist ein Container. Daher können Sie einen Link nicht nur 
   - : Ein {{Glossary("MIME_type", "MIME-Typ")}} für die verlinkte URL.
     _Werttyp_: **\<string>**; _Standardwert_: _keiner_; _Animierbar_: **nein**
 - {{SVGAttr("xlink:href")}} {{deprecated_inline}}
-  - : Die URL oder das URL-Fragment, auf die bzw. das der Hyperlink verweist. Kann für die Abwärtskompatibilität mit älteren Browsern erforderlich sein.
+  - : Die URL oder das URL-Fragment, auf das der Hyperlink verweist. Kann für die Abwärtskompatibilität mit älteren Browsern erforderlich sein.
     _Werttyp_: **[\<URL>](/de/docs/Web/SVG/Guides/Content_type#url)**; _Standardwert_: _keiner_; _Animierbar_: **ja**
 
 ## DOM-Schnittstelle
@@ -103,7 +114,7 @@ svg|a:active {
 {{EmbedLiveSample('Example', 100, 100)}}
 
 > [!WARNING]
-> Da dieses Element denselben Tag-Namen wie das [HTML-Element `<a>`](/de/docs/Web/HTML/Reference/Elements/a) hat, kann die Auswahl von `a` mit CSS oder [`querySelector`](/de/docs/Web/API/Document/querySelector) den falschen Elementtyp erfassen. Verwenden Sie die Regel {{cssxref("@namespace")}}, um die beiden zu unterscheiden.
+> Da dieses Element denselben Tag-Namen wie [das HTML-Element `<a>`](/de/docs/Web/HTML/Reference/Elements/a) hat, kann die Auswahl von `a` mit CSS oder [`querySelector`](/de/docs/Web/API/Document/querySelector) auf die falsche Art von Element zutreffen. Verwenden Sie die Regel {{cssxref("@namespace")}}, um die beiden zu unterscheiden.
 
 ## Spezifikationen
 

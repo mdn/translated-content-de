@@ -2,7 +2,7 @@
 title: <textPath>
 slug: Web/SVG/Reference/Element/textPath
 l10n:
-  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
 Das **`<textPath>`**-Element von [SVG](/de/docs/Web/SVG) wird verwendet, um Text entlang der Form eines {{SVGElement("path")}}-Elements darzustellen.
@@ -14,14 +14,25 @@ Der Text muss vom `<textPath>`-Element umschlossen sein. Dessen {{SVGAttr("href"
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA-Attribute
+
+- [ARIA-Attribute](/de/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("href")}}
-  - : Die URL zum Pfad oder zur Grundform, entlang derer der Text dargestellt werden soll. Wenn das `path`-Attribut gesetzt ist, hat `href` keine Wirkung.
+  - : Die URL des Pfads oder der Grundform, entlang dessen bzw. derer der Text dargestellt werden soll. Wenn das `path`-Attribut gesetzt ist, hat `href` keine Wirkung.
     _Wertetyp_: [**\<URL>**](/de/docs/Web/SVG/Guides/Content_type#url); _Standardwert_: keiner; _Animierbar_: **ja**
 - {{SVGAttr("lengthAdjust")}}
-  - : Legt fest, worauf die Längenanpassung des Textes angewendet wird: auf den Abstand zwischen den Glyphen oder sowohl auf den Abstand als auch auf die Glyphen selbst.
+  - : Legt fest, worauf die Längenanpassung beim Text angewendet wird: auf die Abstände zwischen den Glyphen oder sowohl auf die Abstände als auch auf die Glyphen selbst.
     _Wertetyp_: `spacing` | `spacingAndGlyphs`; _Standardwert_: `spacing`; _Animierbar_: **ja**
 - {{SVGAttr("method")}}
-  - : Legt fest, mit welcher Methode einzelne Glyphen entlang des Pfads dargestellt werden.
+  - : Legt fest, mit welcher Methode die einzelnen Glyphen entlang des Pfads dargestellt werden.
     _Wertetyp_: `align` | `stretch`; _Standardwert_: `align`; _Animierbar_: **ja**
 - {{SVGAttr("path")}}
   - : Der Pfad, entlang dessen der Text dargestellt werden soll.
@@ -30,7 +41,7 @@ Der Text muss vom `<textPath>`-Element umschlossen sein. Dessen {{SVGAttr("href"
   - : Legt fest, auf welcher Seite des Pfads der Text dargestellt werden soll.
     _Wertetyp_: `left` | `right`; _Standardwert_: `left`; _Animierbar_: **ja**
 - {{SVGAttr("spacing")}}
-  - : Legt fest, wie der Abstand zwischen Glyphen gehandhabt wird.
+  - : Legt fest, wie die Abstände zwischen den Glyphen behandelt werden.
     _Wertetyp_: `auto` | `exact`; _Standardwert_: `exact`; _Animierbar_: **ja**
 - {{SVGAttr("startOffset")}}
   - : Legt fest, wie weit der Textanfang vom Anfang des Pfads versetzt sein soll.
@@ -41,7 +52,7 @@ Der Text muss vom `<textPath>`-Element umschlossen sein. Dessen {{SVGAttr("href"
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die Schnittstelle [`SVGTextPathElement`](/de/docs/Web/API/SVGTextPathElement).
+Dieses Element implementiert die [`SVGTextPathElement`](/de/docs/Web/API/SVGTextPathElement)-Schnittstelle.
 
 ## Beispiel
 

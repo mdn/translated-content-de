@@ -2,12 +2,12 @@
 title: <feMerge>
 slug: Web/SVG/Reference/Element/feMerge
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<feMerge>`** [SVG](/de/docs/Web/SVG) Element ermöglicht es, Filtereffekte gleichzeitig anstelle von sequenziell anzuwenden. Dies wird erreicht, indem andere Filter ihre Ausgabe über das {{ SVGAttr("result") }} Attribut speichern und diese dann in einem {{ SVGElement("feMergeNode") }} Kind abgerufen wird.
+Das **`<feMerge>`**-Element von [SVG](/de/docs/Web/SVG) ermöglicht es, Filtereffekte gleichzeitig statt nacheinander anzuwenden. Dazu speichern andere Filter ihre Ausgabe über das Attribut {{ SVGAttr("result") }}, auf die anschließend in einem untergeordneten {{ SVGElement("feMergeNode") }}-Element zugegriffen wird.
 
-Wie andere Filter-Primitiven, verarbeitet es Farbkomponenten standardmäßig im `linearRGB` {{Glossary("color_space", "Farbraum")}}. Sie können {{svgattr("color-interpolation-filters")}} verwenden, um stattdessen `sRGB` zu nutzen.
+Wie andere Filterprimitiven verarbeitet es Farbkomponenten standardmäßig im {{Glossary("color_space", "Farbraum")}} `linearRGB`. Mit {{svgattr("color-interpolation-filters")}} können Sie stattdessen `sRGB` verwenden.
 
 ## Verwendungskontext
 
@@ -15,11 +15,18 @@ Wie andere Filter-Primitiven, verarbeitet es Farbkomponenten standardmäßig im 
 
 ## Attribute
 
-- [Filterprimitive Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
+- [Attribute für Filterprimitiven](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGFEMergeElement`](/de/docs/Web/API/SVGFEMergeElement) Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGFEMergeElement`](/de/docs/Web/API/SVGFEMergeElement).
 
 ## Beispiel
 
@@ -61,9 +68,9 @@ Dieses Element implementiert die [`SVGFEMergeElement`](/de/docs/Web/API/SVGFEMer
 
 ## Siehe auch
 
-- [SVG-Filterprimitiven-Attribute](/de/docs/Web/SVG/Reference/Attribute#filters_attributes)
-- {{SVGAttr("flood-color")}} Attribut
-- {{SVGAttr("flood-opacity")}} Attribut
+- [Attribute für SVG-Filterprimitiven](/de/docs/Web/SVG/Reference/Attribute#filters_attributes)
+- Attribut {{SVGAttr("flood-color")}}
+- Attribut {{SVGAttr("flood-opacity")}}
 - {{SVGElement("filter")}}
 - {{SVGElement("feBlend")}}
 - {{SVGElement("feColorMatrix")}}

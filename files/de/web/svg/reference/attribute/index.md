@@ -3,12 +3,12 @@ title: SVG-Attributreferenz
 short-title: Attributes
 slug: Web/SVG/Reference/Attribute
 l10n:
-  sourceCommit: 8ae90c06d95ae6d0ccae0feb06ccab676fafbd24
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-SVG-Elemente lassen sich mit Attributen verändern, die beeinflussen, wie ein Element verarbeitet oder dargestellt wird.
+SVG-Elemente können durch Attribute verändert werden, die beeinflussen, wie ein Element verarbeitet oder gerendert wird.
 
-Nachfolgend finden Sie eine Liste aller in SVG verfügbaren Attribute sowie Links zur Referenzdokumentation. Dort erfahren Sie, welche Elemente die Attribute unterstützen und wie sie funktionieren.
+Im Folgenden finden Sie eine Liste aller in SVG verfügbaren Attribute sowie Links zur Referenzdokumentation. Dort erfahren Sie, welche Elemente die Attribute unterstützen und wie sie funktionieren.
 
 ## SVG-Attribute von A bis Z
 
@@ -297,20 +297,33 @@ Nachfolgend finden Sie eine Liste aller in SVG verfügbaren Attribute sowie Link
 
 ### Kernattribute
 
-Die Kernattribute sind globale Attribute.
+Die Kernattribute sind globale Attribute und können für jedes SVG-Element verwendet werden:
 
 - {{SVGAttr("autofocus")}}
-- {{SVGAttr("id")}}
 - {{SVGAttr("class")}}
-- {{SVGAttr("style")}}
+- {{SVGAttr("data-*")}}
+- {{SVGAttr("id")}}
 - {{SVGAttr("lang")}}
+- {{SVGAttr("style")}}
 - {{SVGAttr("tabindex")}}
-- {{SVGAttr("xml:lang")}}
 - {{SVGAttr("xml:space")}}
+
+Das Attribut {{SVGAttr("xml:lang")}} kann auch für SVG-Elemente in XML-Dokumenten verwendet werden. Wenn sowohl `lang` als auch `xml:lang` für ein Element festgelegt sind, müssen ihre Werte übereinstimmen (ohne Berücksichtigung der Groß- und Kleinschreibung von ASCII-Buchstaben).
+
+### ARIA-Attribute
+
+Zu den ARIA-Attributen gehören das Attribut `role` sowie die in WAI-ARIA definierten `aria-*`-Zustände und -Eigenschaften.
+
+Die folgenden SVG-Elemente unterstützen ARIA-Attribute: `a`, `circle`, `ellipse`, `foreignObject`, `g`, `image`, `line`, `path`, `polygon`, `polyline`, `rect`, `svg`, `switch`, `symbol`, `text`, `textPath`, `tspan`, `use` und `view`.
+Die Elemente `switch` und `view` unterstützen `aria-*`-Attribute, aber das Attribut `role` kann für sie nicht verwendet werden.
+
+ARIA-Attribute haben auf andere SVG-Elemente keine Auswirkung, da diese Elemente nie gezeichnet werden und deshalb nicht im Barrierefreiheitsbaum enthalten sind.
+
+Weitere Informationen finden Sie in der [Referenz der ARIA-Attribute](/de/docs/Web/Accessibility/ARIA/Reference/Attributes) und der [Referenz der ARIA-Rollen](/de/docs/Web/Accessibility/ARIA/Reference/Roles).
 
 ### Attribute für die bedingte Verarbeitung
 
-Diese Attribute steuern, ob die Elemente, für die sie festgelegt sind, verarbeitet werden.
+Die Attribute für die bedingte Verarbeitung steuern, ob die Elemente verarbeitet werden, für die sie festgelegt sind.
 
 - {{SVGAttr("requiredExtensions")}}
 - {{SVGAttr("requiredFeatures")}}
@@ -330,9 +343,9 @@ Mit XLink-Attributen kann auf Ressourcen verwiesen werden.
 
 ### Präsentationsattribute
 
-SVG-Präsentationsattribute sind SVG-Attribute, die auf SVG-Elementen auch als CSS-Eigenschaften verwendet werden können.
-Sie legen CSS-Eigenschaftswerte für ein Element mit einer Spezifität von `0` fest. Daher können andere vom Autor definierte Stile in einem Stylesheet oder im Attribut {{SVGAttr("style")}} sie überschreiben.
-Die Werte von Präsentationsattributen werden als CSS-Werte und nicht als Deklarationen geparst; sie können daher kein `!important` enthalten.
+SVG-Präsentationsattribute sind SVG-Attribute, die auch als CSS-Eigenschaften für SVG-Elemente verwendet werden können.
+Sie legen CSS-Eigenschaftswerte für ein Element mit einer Spezifität von `0` fest. Daher können andere Autorenstile in einem Stylesheet oder im Attribut {{SVGAttr("style")}} sie überschreiben.
+Die Werte von Präsentationsattributen werden als CSS-Werte und nicht als Deklarationen geparst. Daher können sie kein `!important` enthalten.
 
 Die meisten Präsentationsattribute werden vererbt, wenn sie als CSS-Eigenschaften verwendet werden (beispielsweise {{cssxref("fill")}} und {{cssxref("stroke")}}).
 Die wichtigste Ausnahme sind [Geometrieeigenschaften](#geometrieeigenschaften): Ihre CSS-Gegenstücke werden nicht vererbt.
@@ -413,10 +426,10 @@ Die wichtigste Ausnahme sind [Geometrieeigenschaften](#geometrieeigenschaften): 
 
 #### Geometrieeigenschaften
 
-Geometrieeigenschaften beschreiben die Position und Abmessungen von SVG-Formen.
+Geometrieeigenschaften beschreiben die Position und die Abmessungen von SVG-Formen.
 In [SVG 2](https://svgwg.org/svg2-draft/geometry.html) bilden sie eine definierte Teilmenge der Präsentationsattribute, deren CSS-Gegenstücke nicht vererbt werden.
 
-Jede Geometrieeigenschaft kann nur bei bestimmten Elementen als Präsentationsattribut verwendet werden.
+Jede Geometrieeigenschaft ist als Präsentationsattribut nur für bestimmte Elemente anwendbar.
 Beispielsweise definiert {{SVGAttr("r")}} den Radius eines {{SVGElement("circle")}}, hat aber keine Auswirkung auf Elemente wie {{SVGElement("rect")}}.
 
 Die SVG-Geometrieeigenschaften sind:
@@ -432,22 +445,22 @@ Die SVG-Geometrieeigenschaften sind:
 - {{cssxref("width")}}
 - {{cssxref("height")}}
 
-Welche Eigenschaften für welche Elemente gelten, erfahren Sie auf der jeweiligen Attributseite und in der Liste auf der Seite zum Element {{SVGElement("g")}}.
+Welche Eigenschaft für welches Element gilt, erfahren Sie auf der Attributseite der jeweiligen Eigenschaft und in der Liste auf der Seite zum Element {{SVGElement("g")}}.
 
 ### Filterattribute
 
-- Attribute von Filterprimitiven (Präsentationsattribute)
+- Attribute für Filterprimitive (Präsentationsattribute)
   - : {{SVGAttr("height")}}, {{SVGAttr("result")}}, {{SVGAttr("width")}}, {{SVGAttr("x")}}, {{SVGAttr("y")}}
-- Attribute von Transferfunktionen
+- Attribute für Übertragungsfunktionen
   - : {{SVGAttr("type")}}, {{SVGAttr("tableValues")}}, {{SVGAttr("slope")}}, {{SVGAttr("intercept")}}, {{SVGAttr("amplitude")}}, {{SVGAttr("exponent")}}, {{SVGAttr("offset")}}
 
 ### Animationsattribute
 
 - Attribute für das Zielelement einer Animation
   - : {{SVGAttr("href")}}
-- Attribute für das Zielattribut einer Animation
+- Attribute zur Angabe des Zielattributs einer Animation
   - : {{SVGAttr("attributeType")}}, {{SVGAttr("attributeName")}}
-- Attribute für den zeitlichen Ablauf einer Animation
+- Attribute für die zeitliche Steuerung von Animationen
   - : {{SVGAttr("begin")}}, {{SVGAttr("dur")}}, {{SVGAttr("end")}}, {{SVGAttr("min")}}, {{SVGAttr("max")}}, {{SVGAttr("restart")}}, {{SVGAttr("repeatCount")}}, {{SVGAttr("repeatDur")}}, {{SVGAttr("fill")}}
 - Attribute für Animationswerte
   - : {{SVGAttr("calcMode")}}, {{SVGAttr("values")}}, {{SVGAttr("keyTimes")}}, {{SVGAttr("keySplines")}}, {{SVGAttr("from")}}, {{SVGAttr("to")}}, {{SVGAttr("by")}}
@@ -456,11 +469,11 @@ Welche Eigenschaften für welche Elemente gelten, erfahren Sie auf der jeweilige
 
 ### Ereignisattribute
 
-Alle HTML- und SVG-Elemente unterstützen die im Mixin [`GlobalEventHandlers`](/de/docs/Web/HTML/Reference/Global_attributes#list_of_global_event_handler_attributes) definierten Attribute für Ereignisbehandler.
+Alle HTML- und SVG-Elemente unterstützen die im Mixin [`GlobalEventHandlers`](/de/docs/Web/HTML/Reference/Global_attributes#list_of_global_event_handler_attributes) definierten Ereignisbehandlungsattribute.
 
-Attribute für Ereignisbehandler wie [`onblur`](/de/docs/Web/API/Element/blur_event) und [`onauxclick`](/de/docs/Web/API/Element/auxclick_event) gelten zwar für alle Elemente, haben aber möglicherweise keine Wirkung. Beispielsweise kann das Attribut [`oncuechange`](/de/docs/Web/API/HTMLTrackElement/cuechange_event) auf jedes Element angewendet werden, ist aber nur für das Element {{htmlelement("track")}} relevant.
+Ereignisbehandlungsattribute wie [`onblur`](/de/docs/Web/API/Element/blur_event) und [`onauxclick`](/de/docs/Web/API/Element/auxclick_event) können zwar für alle Elemente verwendet werden, haben aber möglicherweise keine Auswirkung. Beispielsweise kann das Attribut [`oncuechange`](/de/docs/Web/API/HTMLTrackElement/cuechange_event) für jedes Element verwendet werden, ist aber nur für das Element {{htmlelement("track")}} relevant.
 
-Von der Verwendung von Attributen für Ereignisbehandler wird abgeraten. Sie gelten als unsicher und können durch [Content Security Policies (CSP)](/de/docs/Web/Security/Practical_implementation_guides/CSP) blockiert werden. Verwenden Sie stattdessen den Ereignisnamen in der Methode [`addEventListener()`](/de/docs/Web/API/EventTarget/addEventListener).
+Von der Verwendung von Ereignisbehandlungsattributen wird abgeraten. Sie gelten als unsicher und können durch [Content Security Policies (CSP)](/de/docs/Web/Security/Practical_implementation_guides/CSP) blockiert werden. Verwenden Sie stattdessen den Ereignisnamen innerhalb eines Aufrufs der Methode [`addEventListener()`](/de/docs/Web/API/EventTarget/addEventListener).
 
 ## Siehe auch
 

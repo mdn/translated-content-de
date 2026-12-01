@@ -2,10 +2,10 @@
 title: <feOffset>
 slug: Web/SVG/Reference/Element/feOffset
 l10n:
-  sourceCommit: 0cc1adcc7df8f3f7072ef5454036f449e0f923cd
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<feOffset>`** [SVG](/de/docs/Web/SVG) Filter-Primitive ermöglicht das Verschieben eines Eingabebildes relativ zu seiner aktuellen Position. Das gesamte Eingabebild wird um die in den Attributen {{SVGAttr("dx")}} und {{SVGAttr("dy")}} angegebenen Werte verschoben.
+Das **`<feOffset>`**-[SVG](/de/docs/Web/SVG)-Filterprimitiv ermöglicht es, ein Eingabebild relativ zu seiner aktuellen Position zu verschieben. Das gesamte Eingabebild wird um die in den Attributen {{SVGAttr("dx")}} und {{SVGAttr("dy")}} angegebenen Werte verschoben.
 
 ## Verwendungskontext
 
@@ -13,10 +13,17 @@ Das **`<feOffset>`** [SVG](/de/docs/Web/SVG) Filter-Primitive ermöglicht das Ve
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("in")}}
 - {{SVGAttr("dx")}}
 - {{SVGAttr("dy")}}
-- [Filter-Primitive-Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
+- [Filterprimitiv-Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
 
 ## DOM-Schnittstelle
 

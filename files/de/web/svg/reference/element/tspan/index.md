@@ -2,13 +2,13 @@
 title: <tspan>
 slug: Web/SVG/Reference/Element/tspan
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<tspan>`** [SVG](/de/docs/Web/SVG)-Element definiert einen Teiltext innerhalb eines {{SVGElement('text')}}-Elements oder eines anderen `<tspan>`-Elements. Es ermöglicht die Anpassung des Stils und/oder der Position dieses Teiltexts nach Bedarf.
+Das **`<tspan>`**-[SVG](/de/docs/Web/SVG)-Element definiert einen Textabschnitt innerhalb eines {{SVGElement('text')}}-Elements oder eines anderen `<tspan>`-Elements. Damit lassen sich Stil und/oder Position dieses Textabschnitts nach Bedarf anpassen.
 
 > [!NOTE]
-> Das `<tspan>`-Element umbricht standardmäßig nicht; um dies zu erreichen, muss es mit der {{CSSXRef("white-space")}} CSS-Eigenschaft gestylt werden.
+> Das `<tspan>`-Element bricht Text standardmäßig nicht um. Damit ein Umbruch erfolgt, muss es mit der CSS-Eigenschaft {{CSSXRef("white-space")}} formatiert werden.
 
 ## Verwendungskontext
 
@@ -16,31 +16,42 @@ Das **`<tspan>`** [SVG](/de/docs/Web/SVG)-Element definiert einen Teiltext inner
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA-Attribute
+
+- [ARIA-Attribute](/de/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("x")}}
-  - : Die x-Koordinate des Startpunkts der Textbasislinie oder die x-Koordinate jedes einzelnen Glyphs, wenn eine Liste von Werten angegeben wird.
+  - : Die x-Koordinate des Anfangspunkts der Textgrundlinie oder, wenn eine Werteliste angegeben wird, die x-Koordinate jedes einzelnen Glyphen.
     _Wertetyp_: Liste von ([**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage)); _Standardwert_: `0`; _Animierbar_: **ja**
 - {{SVGAttr("y")}}
-  - : Die y-Koordinate des Startpunkts der Textbasislinie oder die y-Koordinate jedes einzelnen Glyphs, wenn eine Liste von Werten angegeben wird.
+  - : Die y-Koordinate des Anfangspunkts der Textgrundlinie oder, wenn eine Werteliste angegeben wird, die y-Koordinate jedes einzelnen Glyphen.
     _Wertetyp_: Liste von ([**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage)); _Standardwert_: `0`; _Animierbar_: **ja**
 - {{SVGAttr("dx")}}
-  - : Verschiebt die Textposition horizontal von einem vorherigen Textelement oder verschiebt die Position jedes einzelnen Glyphs, wenn eine Liste von Werten angegeben wird.
-    _Wertetyp_: Liste von ([**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage)); _Standardwert_: _none_; _Animierbar_: **ja**
+  - : Verschiebt die Textposition horizontal relativ zu einem vorherigen Textelement oder, wenn eine Werteliste angegeben wird, die Position jedes einzelnen Glyphen.
+    _Wertetyp_: Liste von ([**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage)); _Standardwert_: _keiner_; _Animierbar_: **ja**
 - {{SVGAttr("dy")}}
-  - : Verschiebt die Textposition vertikal von einem vorherigen Textelement oder verschiebt die Position jedes einzelnen Glyphs, wenn eine Liste von Werten angegeben wird.
-    _Wertetyp_: Liste von ([**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage)); _Standardwert_: _none_; _Animierbar_: **ja**
+  - : Verschiebt die Textposition vertikal relativ zu einem vorherigen Textelement oder, wenn eine Werteliste angegeben wird, die Position jedes einzelnen Glyphen.
+    _Wertetyp_: Liste von ([**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage)); _Standardwert_: _keiner_; _Animierbar_: **ja**
 - {{SVGAttr("rotate")}}
-  - : Dreht die Ausrichtung jedes einzelnen Glyphs. Kann Glyphen individuell drehen.
-    _Wertetyp_: [**\<list-of-number>**](/de/docs/Web/SVG/Guides/Content_type#list-of-ts); _Standardwert_: none; _Animierbar_: **ja**
+  - : Dreht die Ausrichtung jedes einzelnen Glyphen. Glyphen können einzeln gedreht werden.
+    _Wertetyp_: [**\<list-of-number>**](/de/docs/Web/SVG/Guides/Content_type#list-of-ts); _Standardwert_: keiner; _Animierbar_: **ja**
 - {{SVGAttr("lengthAdjust")}}
-  - : Wie der Text gedehnt oder komprimiert wird, um in die Breite zu passen, die durch das `textLength`-Attribut definiert ist.
+  - : Legt fest, wie der Text gestreckt oder gestaucht wird, damit er in die durch das Attribut `textLength` festgelegte Breite passt.
     _Wertetyp_: `spacing` | `spacingAndGlyphs`; _Standardwert_: `spacing`; _Animierbar_: **ja**
 - {{SVGAttr("textLength")}}
-  - : Eine Breite, an die der Text angepasst werden soll.
-    _Wertetyp_: [**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage); _Standardwert_: _none_; _Animierbar_: **ja**
+  - : Eine Breite, auf die der Text skaliert werden soll.
+    _Wertetyp_: [**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage); _Standardwert_: _keiner_; _Animierbar_: **ja**
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGTSpanElement`](/de/docs/Web/API/SVGTSpanElement)-Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGTSpanElement`](/de/docs/Web/API/SVGTSpanElement).
 
 ## Beispiel
 

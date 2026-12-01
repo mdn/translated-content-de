@@ -2,13 +2,13 @@
 title: <script>
 slug: Web/SVG/Reference/Element/script
 l10n:
-  sourceCommit: 298079b550c76f20de6611c4ecdde4c30dc68b2b
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Mit dem **`<script>`**-Element von [SVG](/de/docs/Web/SVG) können Sie einem SVG-Dokument Skripte hinzufügen.
+Das **`<script>`**-Element von [SVG](/de/docs/Web/SVG) ermöglicht es Ihnen, einem SVG-Dokument Skripte hinzuzufügen.
 
 > [!NOTE]
-> Das `script`-Element von SVG entspricht zwar dem HTML-Element {{HTMLElement('script')}}, unterscheidet sich aber in einigen Punkten: Es verwendet beispielsweise das Attribut {{SVGAttr('href')}} statt [`src`](/de/docs/Web/HTML/Reference/Elements/script#src) und unterstützt bislang keine ECMAScript-Module. Weitere Informationen finden Sie unten unter Browser-Kompatibilität.
+> Das `script`-Element von SVG entspricht zwar dem HTML-Element {{HTMLElement('script')}}, weist aber einige Unterschiede auf: Es verwendet beispielsweise das Attribut {{SVGAttr('href')}} anstelle von [`src`](/de/docs/Web/HTML/Reference/Elements/script#src) und unterstützt bislang keine ECMAScript-Module. Weitere Informationen finden Sie unten unter „Browser-Kompatibilität“.
 
 ## Verwendungskontext
 
@@ -16,14 +16,21 @@ Mit dem **`<script>`**-Element von [SVG](/de/docs/Web/SVG) können Sie einem SVG
 
 ## Attribute
 
+### Globale Attribute
+
+- [Core-Attribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Event-Attribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
 - `async` {{experimental_inline}}
-  - : Wenn das Attribut `async` vorhanden ist, wird das externe Skript parallel zum Parsen geladen und ausgeführt, sobald es verfügbar ist. Dies entspricht dem Attribut [`async`](/de/docs/Web/HTML/Reference/Elements/script#async) des HTML-Elements {{HTMLElement('script')}}.
+  - : Wenn das Attribut `async` vorhanden ist, wird das externe Skript parallel zum Parsen geladen und ausgewertet, sobald es verfügbar ist. Dies entspricht dem Attribut [`async`](/de/docs/Web/HTML/Reference/Elements/script#async) des HTML-Elements {{HTMLElement('script')}}.
     _Wertetyp_: **boolean**; _Standardwert_: _keiner_; _Animierbar_: **nein**
 - [`crossorigin`](/de/docs/Web/HTML/Reference/Elements/script#crossorigin)
-  - : Dieses Attribut legt die [CORS-Einstellungen](/de/docs/Web/HTML/Reference/Attributes/crossorigin) fest, wie sie für das HTML-Element {{HTMLElement('script')}} definiert sind.
+  - : Dieses Attribut legt die [CORS-Einstellungen](/de/docs/Web/HTML/Reference/Attributes/crossorigin) wie beim HTML-Element {{HTMLElement('script')}} fest.
     _Wertetyp_: [**[ anonymous | use-credentials ]?**](/de/docs/Web/CSS/Reference/Values/string); _Standardwert_: `?`; _Animierbar_: **ja**
 - `defer` {{experimental_inline}}
-  - : Wenn das Attribut `defer` vorhanden ist, wird das externe Skript ausgeführt, nachdem das Dokument geparst wurde, aber bevor das Ereignis [`DOMContentLoaded`](/de/docs/Web/API/Document/DOMContentLoaded_event) ausgelöst wird. Dies entspricht dem Attribut [`defer`](/de/docs/Web/HTML/Reference/Elements/script#defer) des HTML-Elements {{HTMLElement('script')}}.
+  - : Wenn das Attribut `defer` vorhanden ist, wird das externe Skript ausgeführt, nachdem das Dokument geparst wurde, aber bevor [`DOMContentLoaded`](/de/docs/Web/API/Document/DOMContentLoaded_event) ausgelöst wird. Dies entspricht dem Attribut [`defer`](/de/docs/Web/HTML/Reference/Elements/script#defer) des HTML-Elements {{HTMLElement('script')}}.
     _Wertetyp_: **boolean**; _Standardwert_: _keiner_; _Animierbar_: **nein**
 - {{SVGAttr("fetchpriority")}} {{experimental_inline}} {{non-standard_inline}}
   - : Gibt einen Hinweis auf die relative Priorität beim Laden eines externen Skripts.
@@ -34,7 +41,7 @@ Mit dem **`<script>`**-Element von [SVG](/de/docs/Web/SVG) können Sie einem SVG
       - : Lädt das externe Skript mit niedriger Priorität im Vergleich zu anderen externen Skripten.
     - `auto`
       - : Legt keine bevorzugte Ladepriorität fest.
-        Dieser Wert wird verwendet, wenn kein Wert oder ein ungültiger Wert angegeben ist.
+        Dieser Wert wird verwendet, wenn kein oder ein ungültiger Wert angegeben ist.
         Dies ist der Standardwert.
 - {{SVGAttr("href")}}
   - : Die {{Glossary("URL", "URL")}} des zu ladenden Skripts.

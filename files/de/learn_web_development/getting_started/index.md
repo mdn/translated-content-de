@@ -1,28 +1,28 @@
 ---
-title: Einstiegsmodule
+title: Module für den Einstieg
 slug: Learn_web_development/Getting_started
 l10n:
-  sourceCommit: 6a5c619dfad295ca9a9d317a4088908cfd33e686
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
-Willkommen zu **Einstieg**! Wenn Sie ein kompletter Anfänger sind (d.h. Sie haben noch keinen Code-Editor installiert oder Code geschrieben), dann sind Sie hier richtig. Die Einstiegsmodule führen Sie durch die Installation der benötigten Software, machen Sie mit Ihrer Entwicklungsumgebung vertraut, helfen Ihnen beim ersten Versuch, eine einfache Website zu erstellen, und beim Verständnis einiger grundlegender Konzepte der Webentwicklung.
+Willkommen beim **Einstieg**! Wenn Sie noch ganz am Anfang stehen – also noch keinen Code-Editor installiert und noch keinen Code geschrieben haben –, sind Sie hier richtig. Die Einstiegsmodule führen Sie durch die Installation der benötigten Software und machen Sie mit Ihrer Entwicklungsumgebung vertraut. Sie erstellen eine erste einfache Website und lernen einige grundlegende Konzepte der Webentwicklung kennen.
 
 ## Voraussetzungen
 
-Es gibt kein Vorwissen, das erforderlich ist, um diesen Kurs zu beginnen. Beachten Sie auch, dass wir das Erlernen dieser Themen nicht als Voraussetzung ansehen, bevor Sie mit den [Kernmodulen](/de/docs/Learn_web_development/Core) fortfahren, aber wir glauben, dass es den Lernenden leichter fällt, wenn sie sich zuerst mit diesen Themen befassen.
+Für diesen Kurs benötigen Sie keine Vorkenntnisse. Sie müssen diese Themen auch nicht beherrschen, bevor Sie mit den [Kernmodulen](/de/docs/Learn_web_development/Core) fortfahren. Wir glauben jedoch, dass Ihnen das Lernen leichter fällt, wenn Sie sich zunächst etwas Zeit dafür nehmen.
 
 ## Module
 
-- [Einrichtung der Umgebung](/de/docs/Learn_web_development/Getting_started/Environment_setup)
-  - : Im Modul _Einrichtung der Umgebung_ zeigen wir Ihnen, welche Tools Sie für einfache Webentwicklung benötigen, wie Sie diese richtig installieren und helfen Ihnen, wichtige Aspekte Ihrer Umgebung, wie Dateisysteme und die Kommandozeile, zu verstehen.
+- [Entwicklungsumgebung einrichten](/de/docs/Learn_web_development/Getting_started/Environment_setup)
+  - : Im Modul _Entwicklungsumgebung einrichten_ zeigen wir Ihnen, welche Werkzeuge Sie für einfache Webentwicklungsprojekte benötigen und wie Sie diese installieren. Außerdem lernen Sie wichtige Aspekte Ihrer Entwicklungsumgebung kennen, etwa Dateisysteme und die Kommandozeile.
 - [Ihre erste Website](/de/docs/Learn_web_development/Getting_started/Your_first_website)
-  - : Dieses Modul führt Sie in die Praxis der Webentwicklung ein. Sie werden die Ressourcen sammeln und den Code schreiben, um eine einfache Webseite zu erstellen und zu veröffentlichen.
+  - : Dieses Modul führt Sie in die praktische Webentwicklung ein. Sie stellen die benötigten Dateien zusammen und schreiben den Code, um eine einfache Webseite zu erstellen und zu veröffentlichen.
 - [Webstandards](/de/docs/Learn_web_development/Getting_started/Web_standards)
-  - : Dieses Modul behandelt die Grundlagen, wie das Web auf hoher Ebene funktioniert — einschließlich des für die Kommunikation verwendeten Modells, der involvierten Kerntechnologien, wie diese Technologien erstellt werden und wie ein Webbrowser Websites rendert und einem Benutzer anzeigt.
-- [Soft Skills](/de/docs/Learn_web_development/Getting_started/Soft_skills)
-  - : Dieses Modul bietet Empfehlungen zu Soft Skills, die Sie verbessern können, während Sie Webentwicklung erlernen, und die gute Eigenschaften darstellen, um in die Branche einzusteigen. Sie helfen immens dabei, die richtigen Einstellungen fürs Lernen, Recherchieren und Zusammenarbeiten zu entwickeln und erhöhen die Chancen, eingestellt zu werden.
+  - : Dieses Modul vermittelt einen Überblick darüber, wie das Web funktioniert: vom Kommunikationsmodell über die wichtigsten Technologien und ihre Entstehung bis hin zur Darstellung von Websites durch Webbrowser.
+- [Überfachliche Kompetenzen](/de/docs/Learn_web_development/Getting_started/Soft_skills)
+  - : Dieses Modul empfiehlt überfachliche Kompetenzen, die Sie beim Erlernen der Webentwicklung ausbauen können und die Ihnen beim Berufseinstieg helfen. Sie unterstützen Sie dabei, die richtige Haltung zum Lernen, Recherchieren und Zusammenarbeiten zu entwickeln, und verbessern Ihre Chancen auf eine Anstellung.
 
 ## Siehe auch
 
-- [Der Karrierepfad für Frontend-Entwickler](https://scrimba.com/the-frontend-developer-career-path-c0j?via=mdn) <sup>[_MDN Lernpartner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup>
-  - : [Scrimbas](https://scrimba.com?via=mdn) _Frontend Developer Career Path_ lehrt alles, was Sie wissen müssen, um ein kompetenter Frontend-Webentwickler zu werden, mit unterhaltsamen interaktiven Lektionen und Herausforderungen, kompetenten Lehrern und einer unterstützenden Community. Gehen Sie von Null zum ersten Frontend-Job! Viele der Kurskomponenten sind als eigenständige kostenlose Versionen verfügbar.
+- [Der Frontend Developer Path](https://scrimba.com/frontend-path-c0j?via=mdn) <sup>[_MDN-Lernpartner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup>
+  - : Der _Frontend Developer Path_ von [Scrimba](https://scrimba.com?via=mdn) vermittelt Ihnen alles, was Sie benötigen, um kompetent in der Frontend-Webentwicklung zu arbeiten: mit interaktiven Lektionen und Aufgaben, fachkundigen Lehrkräften und einer unterstützenden Community. Beginnen Sie ohne Vorkenntnisse und arbeiten Sie auf Ihre erste Frontend-Stelle hin! Viele Kursbestandteile sind auch einzeln kostenlos verfügbar.

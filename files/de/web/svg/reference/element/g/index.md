@@ -2,12 +2,12 @@
 title: <g>
 slug: Web/SVG/Reference/Element/g
 l10n:
-  sourceCommit: 6220f771788093b57a7fd05340f6dfd7824efc63
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<g>`** [SVG](/de/docs/Web/SVG)-Element ist ein Container, der verwendet wird, um andere SVG-Elemente zu gruppieren.
+Das **`<g>`**-Element von [SVG](/de/docs/Web/SVG) ist ein Container zum Gruppieren anderer SVG-Elemente.
 
-Transformationen, die auf das `<g>`-Element angewendet werden, werden an seinen Kindelementen durchgeführt, und die meisten seiner Präsentationsattribute werden von seinen Kindern geerbt. Es kann auch mehrere Elemente gruppieren, die später mit dem {{SVGElement("use")}}-Element referenziert werden können.
+Transformationen, die auf das `<g>`-Element angewendet werden, wirken sich auf seine Kindelemente aus. Die meisten seiner Darstellungsattribute werden an seine Kindelemente vererbt. Außerdem können damit mehrere Elemente gruppiert werden, um später mit dem {{SVGElement("use")}}-Element auf sie zu verweisen.
 
 ## Verwendungskontext
 
@@ -15,22 +15,34 @@ Transformationen, die auf das `<g>`-Element angewendet werden, werden an seinen 
 
 ## Attribute
 
-Dieses Element enthält nur globale Attribute.
+### Globale Attribute
 
-Die meisten der [Präsentationsattribute](/de/docs/Web/SVG/Reference/Attribute#presentation_attributes), die auf das Element angewendet werden, werden von seinen Kindern geerbt. Jedoch sind [Geometrie-Eigenschaften](/de/docs/Web/SVG/Reference/Attribute#geometry_properties) nur als Präsentationsattribute auf ihren vorgesehenen Elementen gültig — sie haben keine Wirkung auf ein `<g>`-Element und werden nicht an seine Kinder weitergegeben.
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
 
-Diese nicht vererbten Attribute umfassen:
+### ARIA-Attribute
+
+- [ARIA-Attribute](/de/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### Spezifische Attribute
+
+- [Darstellungsattribute](/de/docs/Web/SVG/Reference/Attribute#presentation_attributes)
+
+Die meisten [Darstellungsattribute](/de/docs/Web/SVG/Reference/Attribute#presentation_attributes), die auf das Element angewendet werden, werden an seine Kindelemente vererbt.
+[Geometrieeigenschaften](/de/docs/Web/SVG/Reference/Attribute#geometry_properties) sind als Darstellungsattribute jedoch nur für die jeweils vorgesehenen Elemente gültig – sie haben keine Wirkung auf ein `<g>`-Element und werden nicht an seine Kindelemente weitergegeben.
+
+Zu diesen nicht vererbten Attributen gehören:
 
 - {{SVGAttr("cx")}}, {{SVGAttr("cy")}}, {{SVGAttr("r")}}: {{SVGElement("circle")}}, {{SVGElement("ellipse")}}
 - {{SVGAttr("rx")}}, {{SVGAttr("ry")}}: {{SVGElement("ellipse")}}, {{SVGElement("rect")}}
 - {{SVGAttr("d")}}: {{SVGElement("path")}}
 - {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}: {{SVGElement("foreignObject")}}, {{SVGElement("image")}}, {{SVGElement("rect")}}, {{SVGElement("svg")}}, {{SVGElement("symbol")}}, {{SVGElement("use")}}
 
-Nicht-Präsentationsattribute, selbst diejenigen, die auf `<g>` gültig sind (wie {{SVGAttr("id")}} oder {{SVGAttr("class")}}), werden ebenfalls nicht vererbt.
+Attribute, die keine Darstellungsattribute sind, werden ebenfalls nicht vererbt – selbst wenn sie für `<g>` gültig sind (wie {{SVGAttr("id")}} oder {{SVGAttr("class")}}).
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGGElement`](/de/docs/Web/API/SVGGElement)-Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGGElement`](/de/docs/Web/API/SVGGElement).
 
 ## Beispiel
 

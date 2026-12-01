@@ -2,15 +2,15 @@
 title: <feDropShadow>
 slug: Web/SVG/Reference/Element/feDropShadow
 l10n:
-  sourceCommit: f8939dd06d7b120f77c4b4c70cac591d0eb20beb
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<feDropShadow>`** [SVG](/de/docs/Web/SVG) Filter-Primitive erzeugt einen Schlagschatten des Eingabebildes. Es kann nur innerhalb eines {{SVGElement('filter')}} Elements verwendet werden.
+Das **`<feDropShadow>`**-Filterprimitiv von [SVG](/de/docs/Web/SVG) erzeugt einen Schlagschatten für das Eingabebild. Es kann nur innerhalb eines {{SVGElement('filter')}}-Elements verwendet werden.
 
 > [!NOTE]
-> Die Farbe und Deckkraft des Schattens können durch die Präsentationsattribute {{SVGAttr('flood-color')}} und {{SVGAttr('flood-opacity')}} geändert werden.
+> Farbe und Deckkraft des Schlagschattens können mit den Präsentationsattributen {{SVGAttr('flood-color')}} und {{SVGAttr('flood-opacity')}} geändert werden.
 
-Wie andere Filter-Primitives verarbeitet es Farbkomponenten standardmäßig im Farbraum `linearRGB`. Sie können {{svgattr("color-interpolation-filters")}} verwenden, um stattdessen `sRGB` zu nutzen.
+Wie andere Filterprimitive verarbeitet es Farbkomponenten standardmäßig im {{Glossary("color_space", "Farbraum")}} `linearRGB`. Mit {{svgattr("color-interpolation-filters")}} können Sie stattdessen `sRGB` verwenden.
 
 ## Verwendungskontext
 
@@ -18,18 +18,25 @@ Wie andere Filter-Primitives verarbeitet es Farbkomponenten standardmäßig im F
 
 ## Attribute
 
-- {{SVGAttr("dx")}}: Dieses Attribut definiert den x-Versatz des Schattens.
-  _Wertetyp_: [**\<number>**](/de/docs/Web/SVG/Guides/Content_type#number); _Standardwert_: `2`; _Animierbar_: **ja**
-- {{SVGAttr("dy")}}: Dieses Attribut definiert den y-Versatz des Schattens.
-  _Wertetyp_: [**\<number>**](/de/docs/Web/SVG/Guides/Content_type#number); _Standardwert_: `2`; _Animierbar_: **ja**
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
+- {{SVGAttr("dx")}}: Dieses Attribut definiert den x-Versatz des Schlagschattens.
+  _Werttyp_: [**\<number>**](/de/docs/Web/SVG/Guides/Content_type#number); _Standardwert_: `2`; _Animierbar_: **ja**
+- {{SVGAttr("dy")}}: Dieses Attribut definiert den y-Versatz des Schlagschattens.
+  _Werttyp_: [**\<number>**](/de/docs/Web/SVG/Guides/Content_type#number); _Standardwert_: `2`; _Animierbar_: **ja**
 - {{SVGAttr("in")}}
-- {{SVGAttr("stdDeviation")}}: Dieses Attribut definiert die Standardabweichung für die Unschärfeoperation im Schatten.
-  _Wertetyp_: [**\<number-optional-number>**](/de/docs/Web/SVG/Guides/Content_type#number-optional-number); _Standardwert_: `2`; _Animierbar_: **ja**
-- [Filter-Primitive-Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
+- {{SVGAttr("stdDeviation")}}: Dieses Attribut definiert die Standardabweichung für die Weichzeichnung des Schlagschattens.
+  _Werttyp_: [**\<number-optional-number>**](/de/docs/Web/SVG/Guides/Content_type#number-optional-number); _Standardwert_: `2`; _Animierbar_: **ja**
+- [Attribute für Filterprimitive](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGFEDropShadowElement`](/de/docs/Web/API/SVGFEDropShadowElement) Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGFEDropShadowElement`](/de/docs/Web/API/SVGFEDropShadowElement).
 
 ## Beispiel
 
@@ -78,5 +85,5 @@ svg {
 
 ## Siehe auch
 
-- [SVG Filter-Primitive-Attribute](/de/docs/Web/SVG/Reference/Attribute#filters_attributes) einschließlich {{SVGAttr('height')}}, {{SVGAttr('in')}}, {{SVGAttr('result')}}, {{SVGAttr('x')}}, {{SVGAttr('y')}}, und {{SVGAttr('width')}}.
-- [SVG Präsentationsattribute](/de/docs/Web/SVG/Reference/Attribute#presentation_attributes), einschließlich {{SVGAttr('flood-color')}}, und {{SVGAttr('flood-opacity')}}.
+- [Attribute für SVG-Filterprimitive](/de/docs/Web/SVG/Reference/Attribute#filters_attributes), darunter {{SVGAttr('height')}}, {{SVGAttr('in')}}, {{SVGAttr('result')}}, {{SVGAttr('x')}}, {{SVGAttr('y')}} und {{SVGAttr('width')}}.
+- [SVG-Präsentationsattribute](/de/docs/Web/SVG/Reference/Attribute#presentation_attributes), darunter {{SVGAttr('flood-color')}} und {{SVGAttr('flood-opacity')}}.

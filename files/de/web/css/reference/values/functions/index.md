@@ -3,10 +3,10 @@ title: CSS-Wertfunktionen
 short-title: Functions
 slug: Web/CSS/Reference/Values/Functions
 l10n:
-  sourceCommit: 08a5a4313166a8f36f8c0c1320ac970423239b9a
+  sourceCommit: 8ccbb2a6a7f6df549f6e594c420051b3caa145e9
 ---
 
-**CSS-Wertfunktionen** sind Anweisungen, die eine spezielle Datenverarbeitung oder Berechnungen aufrufen, um einen [CSS](/de/docs/Web/CSS)-[Wert](/de/docs/Web/CSS/Guides/Values_and_units) für eine CSS-Eigenschaft zurückzugeben. CSS-Wertfunktionen repräsentieren komplexere [Datentypen](/de/docs/Web/CSS/Reference/Values/Data_types) und können Eingabeargumente annehmen, um den Rückgabewert zu berechnen.
+**CSS-Wertfunktionen** sind Ausdrücke, die spezielle Datenverarbeitungen oder Berechnungen ausführen und einen [CSS-Wert](/de/docs/Web/CSS/Guides/Values_and_units) für eine [CSS](/de/docs/Web/CSS)-Eigenschaft zurückgeben. CSS-Wertfunktionen stellen komplexere [Datentypen](/de/docs/Web/CSS/Reference/Values/Data_types) dar und können Eingabeargumente verwenden, um den Rückgabewert zu berechnen.
 
 ## Syntax
 
@@ -16,16 +16,16 @@ selector {
 }
 ```
 
-Die Wertsyntax beginnt mit dem **Namen der Funktion**, gefolgt von einer öffnenden Klammer `(`. Darauf folgen die Argumente, und die Funktion wird mit einer schließenden Klammer `)` abgeschlossen.
+Die Wertsyntax beginnt mit dem **Namen der Funktion**, gefolgt von einer öffnenden Klammer `(`. Danach folgen die Argumente; eine schließende Klammer `)` beendet die Funktion.
 
-Funktionen können mehrere Argumente annehmen, die ähnlich wie CSS-Eigenschaftswerte formatiert sind. Leerraum ist zulässig, innerhalb der Klammern jedoch optional. In einigen funktionalen Notationen werden mehrere Argumente durch Kommas getrennt, während andere Leerzeichen verwenden.
+Funktionen können mehrere Argumente annehmen, die ähnlich wie CSS-Eigenschaftswerte formatiert sind. Leerraum innerhalb der Klammern ist zulässig, aber optional. In manchen Funktionsschreibweisen werden mehrere Argumente durch Kommas getrennt, in anderen durch Leerzeichen.
 
 > [!NOTE]
-> Die CSS-Wertfunktionen werden als Eigenschaftswerte verwendet und sollten nicht mit Pseudoklassen verwechselt werden. Die [funktionalen Pseudoklassen](/de/docs/Web/CSS/Reference/Selectors/Pseudo-classes#functional_pseudo-classes), [sprachlichen Pseudoklassen](/de/docs/Web/CSS/Reference/Selectors/Pseudo-classes#linguistic_pseudo-classes) und mehrere [baumstrukturelle Pseudoklassen](/de/docs/Web/CSS/Reference/Selectors/Pseudo-classes#tree-structural_pseudo-classes) benötigen Parameterwerte, sind jedoch keine Wertfunktionen. Auch die bedingten at-rules sind keine Wertfunktionen; die Klammern werden zur Gruppierung verwendet.
+> CSS-Wertfunktionen werden als Eigenschaftswerte verwendet und sollten nicht mit Pseudoklassen verwechselt werden. [Funktionale Pseudoklassen](/de/docs/Web/CSS/Reference/Selectors/Pseudo-classes#functional_pseudo-classes), [sprachbezogene Pseudoklassen](/de/docs/Web/CSS/Reference/Selectors/Pseudo-classes#linguistic_pseudo-classes) und mehrere [baumstrukturelle Pseudoklassen](/de/docs/Web/CSS/Reference/Selectors/Pseudo-classes#tree-structural_pseudo-classes) benötigen Parameterwerte, sind aber keine Wertfunktionen. Auch bedingte At-Regeln sind keine Wertfunktionen; dort dienen die Klammern zur Gruppierung.
 
 ## Transformationsfunktionen
 
-Der CSS-[Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) {{CSSxRef("&lt;transform-function&gt;")}} repräsentiert Transformationen des Erscheinungsbilds. Er wird als Wert der Eigenschaft {{CSSxRef("transform")}} verwendet.
+Der CSS-[Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) {{CSSxRef("&lt;transform-function&gt;")}} stellt eine Transformation des Erscheinungsbilds dar. Er wird als Wert der Eigenschaft {{CSSxRef("transform")}} verwendet.
 
 ### Verschiebungsfunktionen
 
@@ -56,17 +56,17 @@ Der CSS-[Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) {{CSSxRef("&lt;
 ### Skalierungsfunktionen
 
 - {{CSSxRef("transform-function/scaleX", "scaleX()")}}
-  - : Skaliert ein Element horizontal nach oben oder unten.
+  - : Vergrößert oder verkleinert ein Element horizontal.
 - {{CSSxRef("transform-function/scaleY", "scaleY()")}}
-  - : Skaliert ein Element vertikal nach oben oder unten.
+  - : Vergrößert oder verkleinert ein Element vertikal.
 - {{CSSxRef("transform-function/scaleZ", "scaleZ()")}}
-  - : Skaliert ein Element entlang der z-Achse nach oben oder unten.
+  - : Vergrößert oder verkleinert ein Element entlang der z-Achse.
 - {{CSSxRef("transform-function/scale", "scale()")}}
-  - : Skaliert ein Element in der 2D-Ebene nach oben oder unten.
+  - : Vergrößert oder verkleinert ein Element in der 2D-Ebene.
 - {{CSSxRef("transform-function/scale3d", "scale3d()")}}
-  - : Skaliert ein Element im 3D-Raum nach oben oder unten.
+  - : Vergrößert oder verkleinert ein Element im 3D-Raum.
 
-### Scherfunktionen
+### Scherungsfunktionen
 
 - {{CSSxRef("transform-function/skewX", "skewX()")}}
   - : Schert ein Element in horizontaler Richtung.
@@ -85,40 +85,40 @@ Der CSS-[Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) {{CSSxRef("&lt;
 ### Perspektivfunktionen
 
 - {{CSSxRef("transform-function/perspective", "perspective()")}}
-  - : Legt den Abstand zwischen dem Benutzer und der z=0-Ebene fest.
+  - : Legt den Abstand zwischen dem Betrachter und der z=0-Ebene fest.
 
 ## Mathematische Funktionen
 
-Die mathematischen Funktionen ermöglichen das Schreiben numerischer CSS-Werte als mathematische Ausdrücke.
+Mit mathematischen Funktionen lassen sich numerische CSS-Werte als mathematische Ausdrücke schreiben.
 
-Jede der folgenden Seiten enthält detaillierte Informationen über die Syntax einer mathematischen Funktion, Daten zur Browser-Kompatibilität, Beispiele und mehr. Eine umfassende Einführung in mathematische CSS-Funktionen finden Sie unter [Verwenden mathematischer CSS-Funktionen](/de/docs/Web/CSS/Guides/Values_and_units/Using_math_functions).
+Jede der folgenden Seiten enthält ausführliche Informationen zur Syntax der jeweiligen mathematischen Funktion, Daten zur Browser-Kompatibilität, Beispiele und mehr. Eine umfassende Einführung finden Sie unter [CSS-Mathematikfunktionen verwenden](/de/docs/Web/CSS/Guides/Values_and_units/Using_math_functions).
 
-### Grundlegende Arithmetik
+### Grundrechenarten
 
 - {{cssxref("calc()")}}
-  - : Führt grundlegende arithmetische Berechnungen mit numerischen Werten aus.
+  - : Führt grundlegende arithmetische Berechnungen mit numerischen Werten durch.
 - {{cssxref("calc-size()")}}
-  - : Führt Berechnungen mit intrinsischen Größenwerten wie `auto`, `fit-content` und `max-content` aus, die von der Funktion `calc()` nicht unterstützt werden.
+  - : Führt Berechnungen mit intrinsischen Größenwerten wie `auto`, `fit-content` und `max-content` durch, die von `calc()` nicht unterstützt werden.
 
 ### Vergleichsfunktionen
 
 - {{cssxref("min()")}}
-  - : Berechnet den kleinsten Wert einer Werteliste.
+  - : Berechnet den kleinsten Wert aus einer Liste von Werten.
 - {{cssxref("max()")}}
-  - : Berechnet den größten Wert einer Werteliste.
+  - : Berechnet den größten Wert aus einer Liste von Werten.
 - {{cssxref("clamp()")}}
-  - : Berechnet den mittleren von Minimal-, Mittel- und Maximalwert.
+  - : Berechnet den mittleren Wert aus einem Mindestwert, einem bevorzugten Wert und einem Höchstwert.
 
 ### Funktionen für abgestufte Werte
 
 - {{cssxref("round()")}}
-  - : Berechnet eine gerundete Zahl basierend auf einer Rundungsstrategie.
+  - : Berechnet anhand einer Rundungsstrategie eine gerundete Zahl.
 - {{cssxref("mod()")}}
-  - : Berechnet beim Dividieren einer Zahl durch eine andere einen Modulo mit demselben Vorzeichen wie der Divisor.
+  - : Berechnet beim Teilen einer Zahl durch eine andere den Modulo-Wert (mit demselben Vorzeichen wie der Divisor).
 - {{cssxref("progress()")}}
-  - : Berechnet die Position eines Werts zwischen zwei anderen Werten – einem Startwert und einem Endwert. Das Ergebnis repräsentiert den Fortschritt zwischen Start- und Endwert, wobei 0 der Start und 1 das Ende ist.
+  - : Berechnet die Position eines Werts zwischen zwei anderen Werten – einem Start- und einem Endwert. Das Ergebnis gibt den Fortschritt zwischen Start- und Endwert an: 0 steht für den Start und 1 für das Ende.
 - {{cssxref("rem()")}}
-  - : Berechnet beim Dividieren einer Zahl durch eine andere einen Rest mit demselben Vorzeichen wie der Dividend.
+  - : Berechnet beim Teilen einer Zahl durch eine andere den Rest (mit demselben Vorzeichen wie der Dividend).
 
 ### Trigonometrische Funktionen
 
@@ -129,22 +129,22 @@ Jede der folgenden Seiten enthält detaillierte Informationen über die Syntax e
 - {{cssxref("tan()")}}
   - : Berechnet den trigonometrischen Tangens einer Zahl.
 - {{cssxref("asin()")}}
-  - : Berechnet den trigonometrischen Arkussinus einer Zahl.
+  - : Berechnet den Arkussinus einer Zahl.
 - {{cssxref("acos()")}}
-  - : Berechnet den trigonometrischen Arkuskosinus einer Zahl.
+  - : Berechnet den Arkuskosinus einer Zahl.
 - {{cssxref("atan()")}}
-  - : Berechnet den trigonometrischen Arkustangens einer Zahl.
+  - : Berechnet den Arkustangens einer Zahl.
 - {{cssxref("atan2()")}}
-  - : Berechnet den trigonometrischen Arkustangens zweier Zahlen in einer Ebene.
+  - : Berechnet den Arkustangens aus zwei Zahlen in einer Ebene.
 
 ### Exponentialfunktionen
 
 - {{cssxref("pow()")}}
-  - : Berechnet die Basis potenziert mit einer Zahl.
+  - : Berechnet eine Basis potenziert mit einer Zahl.
 - {{cssxref("sqrt()")}}
   - : Berechnet die Quadratwurzel einer Zahl.
 - {{cssxref("hypot()")}}
-  - : Berechnet die Quadratwurzel der Summe der Quadrate ihrer Argumente.
+  - : Berechnet die Quadratwurzel aus der Summe der Quadrate ihrer Argumente.
 - {{cssxref("log()")}}
   - : Berechnet den Logarithmus einer Zahl.
 - {{cssxref("exp()")}}
@@ -153,100 +153,102 @@ Jede der folgenden Seiten enthält detaillierte Informationen über die Syntax e
 ### Zufallswertfunktionen
 
 - {{cssxref("random")}}
-  - : Erzeugt einen Zufallswert zwischen einem Minimal- und einem Maximalwert.
+  - : Erzeugt einen Zufallswert zwischen einem Mindest- und einem Höchstwert.
+- {{cssxref("random-item")}}
+  - : Wählt einen zufälligen Wert aus einer Liste von Werten aus.
 
-### Vorzeichenbezogene Funktionen
+### Vorzeichenfunktionen
 
 - {{cssxref("abs()")}}
   - : Berechnet den Absolutwert einer Zahl.
 - {{cssxref("sign()")}}
-  - : Berechnet das Vorzeichen (positiv oder negativ) der Zahl.
+  - : Bestimmt das Vorzeichen (positiv oder negativ) einer Zahl.
 
 ## Filterfunktionen
 
-Der CSS-[Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) {{cssxref("filter-function")}} repräsentiert einen grafischen Effekt, der das Erscheinungsbild eines Eingabebildes verändern kann. Er wird in den Eigenschaften {{CSSxRef("filter")}} und {{CSSxRef("backdrop-filter")}} verwendet.
+Der CSS-[Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) {{cssxref("filter-function")}} stellt einen grafischen Effekt dar, der das Erscheinungsbild eines Eingabebilds verändern kann. Er wird in den Eigenschaften {{CSSxRef("filter")}} und {{CSSxRef("backdrop-filter")}} verwendet.
 
 - {{CSSxRef("filter-function/blur", "blur()")}}
-  - : Erhöht die Gaußsche Unschärfe des Bildes.
+  - : Erhöht die gaußsche Unschärfe eines Bilds.
 - {{CSSxRef("filter-function/brightness", "brightness()")}}
   - : Hellt ein Bild auf oder dunkelt es ab.
 - {{CSSxRef("filter-function/contrast", "contrast()")}}
-  - : Erhöht oder verringert den Bildkontrast.
+  - : Erhöht oder verringert den Kontrast eines Bilds.
 - {{CSSxRef("filter-function/drop-shadow", "drop-shadow()")}}
-  - : Wendet einen Schlagschatten hinter einem Bild an.
+  - : Fügt hinter einem Bild einen Schlagschatten hinzu.
 - {{CSSxRef("filter-function/grayscale", "grayscale()")}}
-  - : Konvertiert ein Bild in Graustufen.
+  - : Wandelt ein Bild in Graustufen um.
 - {{CSSxRef("filter-function/hue-rotate", "hue-rotate()")}}
-  - : Ändert den gesamten Farbton eines Bildes.
+  - : Verändert den gesamten Farbton eines Bilds.
 - {{CSSxRef("filter-function/invert", "invert()")}}
-  - : Invertiert die Farben eines Bildes.
+  - : Kehrt die Farben eines Bilds um.
 - {{CSSxRef("filter-function/opacity", "opacity()")}}
-  - : Fügt einem Bild Transparenz hinzu.
+  - : Macht ein Bild transparent.
 - {{CSSxRef("filter-function/saturate", "saturate()")}}
-  - : Ändert die gesamte Sättigung eines Bildes.
+  - : Verändert die gesamte Farbsättigung eines Bilds.
 - {{CSSxRef("filter-function/sepia", "sepia()")}}
-  - : Erhöht den Sepia-Anteil eines Bildes.
+  - : Verstärkt den Sepiaeffekt eines Bilds.
 
 ## Farbfunktionen
 
-Der CSS-[Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) {{CSSxRef("color_value","&lt;color&gt;")}} spezifiziert verschiedene Farbdarstellungen.
+Der CSS-[Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) {{CSSxRef("color_value","&lt;color&gt;")}} legt verschiedene Farbdarstellungen fest.
 
 - {{CSSxRef("color_value/rgb", "rgb()")}}
   - : Definiert eine Farbe anhand ihrer Rot-, Grün-, Blau- und Alpha-Komponenten (Transparenz).
 - {{CSSxRef("color_value/hsl", "hsl()")}}
   - : Definiert eine Farbe anhand ihrer Farbton-, Sättigungs-, Helligkeits- und Alpha-Komponenten (Transparenz).
 - {{CSSxRef("color_value/hwb", "hwb()")}}
-  - : Definiert eine Farbe anhand ihrer Farbton-, Weiß- und Schwarz-Komponenten.
+  - : Definiert eine Farbe anhand ihrer Farbton-, Weißanteil- und Schwarzanteil-Komponenten.
 - {{CSSxRef("color_value/lch", "lch()")}}
   - : Definiert eine Farbe anhand ihrer Helligkeits-, Chroma- und Farbton-Komponenten.
 - {{CSSxRef("color_value/oklch", "oklch()")}}
   - : Definiert eine Farbe anhand ihrer Helligkeits-, Chroma-, Farbton- und Alpha-Komponenten (Transparenz).
 - {{CSSxRef("color_value/lab", "lab()")}}
-  - : Definiert eine Farbe anhand ihrer Helligkeit, ihres Abstands auf der a-Achse und ihres Abstands auf der b-Achse im Lab-Farbraum.
+  - : Definiert eine Farbe anhand ihrer Helligkeit sowie ihrer Abstände auf der a- und der b-Achse im Lab-Farbraum.
 - {{CSSxRef("color_value/oklab", "oklab()")}}
-  - : Definiert eine Farbe anhand ihrer Helligkeit, ihres Abstands auf der a-Achse, ihres Abstands auf der b-Achse im Lab-Farbraum und Alpha (Transparenz).
+  - : Definiert eine Farbe anhand ihrer Helligkeit, ihrer Abstände auf der a- und der b-Achse im Lab-Farbraum sowie ihres Alpha-Werts (Transparenz).
 - {{CSSxRef("color_value/color", "color()")}}
-  - : Gibt einen bestimmten, explizit angegebenen Farbraum statt des impliziten sRGB-Farbraums an.
+  - : Gibt einen bestimmten Farbraum anstelle des impliziten sRGB-Farbraums an.
 - {{CSSxRef("color_value/color-mix", "color-mix()")}}
-  - : Mischt zwei Farbwerte in einem angegebenen Farbraum um einen angegebenen Anteil.
+  - : Mischt zwei Farbwerte in einem bestimmten Farbraum in einem festgelegten Verhältnis.
 - {{CSSxRef("color_value/contrast-color", "contrast-color()")}}
-  - : Gibt für eine angegebene Farbe eine Farbe mit maximalem Farbkontrast zurück.
+  - : Gibt eine Farbe mit maximalem Farbkontrast zu einer angegebenen Farbe zurück.
 - {{CSSxRef("color_value/device-cmyk", "device-cmyk()")}}
   - : Definiert CMYK-Farben geräteabhängig.
 - {{CSSXref("color_value/alpha", "alpha()")}}
-  - : Gibt eine Farbe mit einem modifizierten Alpha-Kanal (Transparenz) zurück.
+  - : Gibt eine Farbe mit verändertem Alpha-Kanal (Transparenz) zurück.
 - {{CSSXref("color_value/light-dark", "light-dark()")}}
-  - : Gibt abhängig vom aktuellen Farbschema eine von zwei bereitgestellten Farben zurück.
+  - : Gibt abhängig vom aktuellen Farbschema eine von zwei angegebenen Farben zurück.
 - {{cssxref("dynamic-range-limit-mix()")}}
-  - : Erstellt eine benutzerdefinierte maximale Leuchtdichtebegrenzung, die eine Mischung verschiedener {{cssxref("dynamic-range-limit")}}-Schlüsselwörter in angegebenen Prozentwerten ist.
+  - : Erstellt eine benutzerdefinierte Obergrenze für die Leuchtdichte, indem verschiedene {{cssxref("dynamic-range-limit")}}-Schlüsselwörter in festgelegten Prozentanteilen gemischt werden.
 
 ## Bildfunktionen
 
-Der CSS-[Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) {{cssxref("image")}} stellt grafische Darstellungen von Bildern oder Farbverläufen bereit.
+Der CSS-[Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) {{cssxref("image")}} ermöglicht die grafische Darstellung von Bildern oder Farbverläufen.
 
-### Verlaufsfunktionen
+### Farbverlaufsfunktionen
 
 - {{CSSxRef("gradient/linear-gradient","linear-gradient()")}}
-  - : Lineare Farbverläufe wechseln Farben schrittweise entlang einer imaginären Linie.
+  - : Lineare Farbverläufe lassen Farben entlang einer gedachten Linie allmählich ineinander übergehen.
 - {{CSSxRef("gradient/radial-gradient","radial-gradient()")}}
-  - : Radiale Farbverläufe wechseln Farben schrittweise von einem Mittelpunkt (Ursprung) aus.
+  - : Radiale Farbverläufe lassen Farben von einem Mittelpunkt (Ursprung) aus allmählich ineinander übergehen.
 - {{CSSxRef("gradient/conic-gradient", "conic-gradient()")}}
-  - : Konische Farbverläufe wechseln Farben schrittweise um einen Kreis herum.
+  - : Konische Farbverläufe lassen Farben entlang eines Kreises allmählich ineinander übergehen.
 - {{CSSxRef("gradient/repeating-linear-gradient","repeating-linear-gradient()")}}
-  - : Ähnelt `linear-gradient()` und akzeptiert dieselben Argumente, wiederholt die Farbstopps jedoch unendlich in alle Richtungen, um seinen gesamten Container abzudecken.
+  - : Ähnelt `linear-gradient()` und nimmt dieselben Argumente an, wiederholt die Farbstopps jedoch unbegrenzt in alle Richtungen, um den gesamten Container auszufüllen.
 - {{CSSxRef("gradient/repeating-radial-gradient","repeating-radial-gradient()")}}
-  - : Ähnelt `radial-gradient()` und akzeptiert dieselben Argumente, wiederholt die Farbstopps jedoch unendlich in alle Richtungen, um seinen gesamten Container abzudecken.
+  - : Ähnelt `radial-gradient()` und nimmt dieselben Argumente an, wiederholt die Farbstopps jedoch unbegrenzt in alle Richtungen, um den gesamten Container auszufüllen.
 - {{CSSxRef("gradient/repeating-conic-gradient","repeating-conic-gradient()")}}
-  - : Ähnelt `conic-gradient()` und akzeptiert dieselben Argumente, wiederholt die Farbstopps jedoch unendlich in alle Richtungen, um seinen gesamten Container abzudecken.
+  - : Ähnelt `conic-gradient()` und nimmt dieselben Argumente an, wiederholt die Farbstopps jedoch unbegrenzt in alle Richtungen, um den gesamten Container auszufüllen.
 
 ### Bildfunktionen
 
 - {{CSSxRef("image/image","image()")}}
-  - : Definiert ein {{cssxref("image")}} ähnlich wie der Typ {{cssxref("url_value", "&lt;url&gt;")}}, jedoch mit zusätzlichen Funktionen, einschließlich der Angabe der Schreibrichtung des Bildes und von Fallback-Bildern für den Fall, dass das bevorzugte Bild nicht unterstützt wird.
+  - : Definiert einen {{cssxref("image")}}-Wert ähnlich dem Typ {{cssxref("url_value", "&lt;url&gt;")}}, bietet jedoch zusätzliche Möglichkeiten: Sie können unter anderem die Ausrichtung des Bilds und Ersatzbilder für den Fall festlegen, dass das bevorzugte Bild nicht unterstützt wird.
 - {{CSSxRef("image/image-set","image-set()")}}
-  - : Wählt aus einer gegebenen Menge das passendste CSS-Bild aus, vor allem für Bildschirme mit hoher Pixeldichte.
+  - : Wählt aus einer angegebenen Menge das am besten geeignete CSS-Bild aus, insbesondere für Bildschirme mit hoher Pixeldichte.
 - {{cssxref("cross-fade()")}}
-  - : Überblendet zwei oder mehr Bilder mit einer definierten Transparenz.
+  - : Überblendet zwei oder mehr Bilder mit einer festgelegten Transparenz.
 - {{cssxref("element()")}}
   - : Definiert einen {{cssxref("image")}}-Wert, der aus einem beliebigen HTML-Element erzeugt wird.
 - {{CSSxRef("image/paint", "paint()")}}
@@ -254,111 +256,111 @@ Der CSS-[Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) {{cssxref("imag
 
 ## Zählerfunktionen
 
-CSS-Zählerfunktionen werden im Allgemeinen mit der Eigenschaft {{CSSxRef("content")}} verwendet, obwohl sie theoretisch überall verwendet werden können, wo ein {{CSSxRef("&lt;string&gt;")}} unterstützt wird.
+CSS-Zählerfunktionen werden in der Regel mit der Eigenschaft {{CSSxRef("content")}} verwendet. Theoretisch können sie jedoch überall eingesetzt werden, wo {{CSSxRef("&lt;string&gt;")}} unterstützt wird.
 
 - {{cssxref("counter()")}}
-  - : Gibt eine Zeichenkette zurück, die den aktuellen Wert des benannten Zählers darstellt, falls vorhanden.
+  - : Gibt eine Zeichenfolge zurück, die den aktuellen Wert des benannten Zählers darstellt, sofern dieser vorhanden ist.
 - {{cssxref("counters()")}}
-  - : Ermöglicht verschachtelte Zähler und gibt eine verkettete Zeichenkette zurück, die die aktuellen Werte der benannten Zähler darstellt, falls vorhanden.
+  - : Ermöglicht verschachtelte Zähler und gibt eine zusammengesetzte Zeichenfolge mit den aktuellen Werten der benannten Zähler zurück, sofern diese vorhanden sind.
 - {{cssxref("symbols()")}}
-  - : Definiert die Zählerstile inline, direkt als Wert einer Eigenschaft.
+  - : Definiert Zählerstile direkt als Wert einer Eigenschaft.
 
 ## Formfunktionen
 
 ### Grundformen
 
-Der CSS-[Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) {{cssxref("basic-shape")}} repräsentiert eine grafische Form. Er wird in den Eigenschaften {{CSSxRef("clip-path")}}, {{CSSxRef("offset-path")}} und {{CSSxRef("shape-outside")}} verwendet.
+Der CSS-[Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) {{cssxref("basic-shape")}} stellt eine grafische Form dar. Er wird in den Eigenschaften {{CSSxRef("clip-path")}}, {{CSSxRef("offset-path")}} und {{CSSxRef("shape-outside")}} verwendet.
 
 - {{CSSxRef("basic-shape/circle","circle()")}}
-  - : Definiert eine Kreisform.
+  - : Definiert einen Kreis.
 - {{CSSxRef("basic-shape/ellipse","ellipse()")}}
-  - : Definiert eine Ellipsenform.
+  - : Definiert eine Ellipse.
 - {{CSSxRef("basic-shape/inset","inset()")}}
-  - : Definiert eine rechteckige Ausschnittsform.
+  - : Definiert ein eingerücktes Rechteck.
 - {{CSSxRef("basic-shape/rect","rect()")}}
-  - : Definiert eine Rechteckform anhand der Abstände von den oberen und linken Kanten des Referenzrahmens.
+  - : Definiert ein Rechteck anhand der Abstände vom oberen und linken Rand der Referenzbox.
 - {{CSSxRef("basic-shape/xywh","xywh()")}}
-  - : Definiert eine Rechteckform anhand der angegebenen Abstände von den oberen und linken Kanten des Referenzrahmens sowie der Breite und Höhe des Rechtecks.
+  - : Definiert ein Rechteck anhand der angegebenen Abstände vom oberen und linken Rand der Referenzbox sowie der Breite und Höhe des Rechtecks.
 - {{CSSxRef("basic-shape/polygon","polygon()")}}
-  - : Definiert eine Polygonform.
+  - : Definiert ein Polygon.
 - {{CSSxRef("basic-shape/path", "path()")}}
-  - : Akzeptiert eine SVG-Pfadzeichenkette, um das Zeichnen einer Form zu ermöglichen.
+  - : Nimmt eine SVG-Pfadzeichenfolge entgegen, anhand der eine Form gezeichnet werden kann.
 - {{CSSxRef("basic-shape/shape", "shape()")}}
-  - : Akzeptiert eine durch Kommas getrennte Liste von Befehlen, die die zu zeichnende Form definieren.
+  - : Nimmt eine durch Kommas getrennte Liste von Befehlen entgegen, die die zu zeichnende Form definieren.
 
-### Andere Formfunktionen
+### Weitere Formfunktionen
 
 - {{cssxref("ray()")}}
-  - : Gültig mit {{cssxref("offset-path")}}; definiert das Liniensegment, dem ein animiertes Element folgen kann.
+  - : Kann mit {{cssxref("offset-path")}} verwendet werden und definiert das Liniensegment, dem ein animiertes Element folgen kann.
 - {{CSSxRef("superellipse()")}}
-  - : Definiert die Krümmung einer Ellipse; kann zur Angabe eines {{cssxref("corner-shape-value")}} verwendet werden, das mit {{cssxref("corner-shape")}} und dessen [Bestandteil-](/de/docs/Web/CSS/Reference/Properties/corner-shape#constituent_properties) und [zugehörigen](/de/docs/Web/CSS/Reference/Properties/corner-shape#properties_that_follow_corner-shape) Eigenschaften verwendet wird.
+  - : Definiert die Krümmung einer Ellipse. Die Funktion kann verwendet werden, um einen {{cssxref("corner-shape-value")}} für {{cssxref("corner-shape")}} sowie dessen [Bestandteil-](/de/docs/Web/CSS/Reference/Properties/corner-shape#constituent_properties) und [verwandte Eigenschaften](/de/docs/Web/CSS/Reference/Properties/corner-shape#properties_that_follow_corner-shape) festzulegen.
 
 ## Referenzfunktionen
 
-Die folgenden Funktionen werden als Wert von Eigenschaften verwendet, um auf einen an anderer Stelle definierten Wert zu verweisen:
+Die folgenden Funktionen werden als Eigenschaftswerte verwendet, um auf einen an anderer Stelle definierten Wert zu verweisen:
 
 - {{cssxref("attr()")}}
-  - : Verwendet die auf dem HTML-Element definierten Attribute.
+  - : Verwendet die für ein HTML-Element definierten Attribute.
 - {{cssxref("env()")}}
-  - : Verwendet die vom User-Agent als Umgebungsvariable definierten Werte.
+  - : Verwendet eine vom User-Agent definierte Umgebungsvariable.
 - {{cssxref("if()")}}
-  - : Legt einen Eigenschaftswert abhängig vom Ergebnis einer [Style-Abfrage](/de/docs/Web/CSS/Guides/Containment/Container_size_and_style_queries#container_style_queries), [Media-Abfrage](/de/docs/Web/CSS/Guides/Media_queries/Using) oder [Feature-Abfrage](/de/docs/Web/CSS/Guides/Conditional_rules/Using_feature_queries) bedingt fest.
+  - : Legt einen Eigenschaftswert abhängig vom Ergebnis einer [Style-Query](/de/docs/Web/CSS/Guides/Containment/Container_size_and_style_queries#container_style_queries), [Media-Query](/de/docs/Web/CSS/Guides/Media_queries/Using) oder [Feature-Query](/de/docs/Web/CSS/Guides/Conditional_rules/Using_feature_queries) fest.
 - {{cssxref("url_function", "url()")}}
   - : Verwendet eine Datei von der angegebenen URL.
 - {{cssxref("var()")}}
-  - : Verwendet den Wert der benutzerdefinierten Eigenschaft anstelle eines beliebigen Teils eines Werts einer anderen Eigenschaft.
+  - : Verwendet den Wert einer benutzerdefinierten Eigenschaft anstelle eines Teils des Werts einer anderen Eigenschaft.
 
 ## Grid-Funktionen
 
 Die folgenden Funktionen werden verwendet, um ein [CSS-Grid](/de/docs/Web/CSS/Guides/Grid_layout) zu definieren:
 
 - {{cssxref("fit-content()")}}
-  - : Beschränkt eine gegebene Größe gemäß der Formel `min(maximum size, max(minimum size, argument))` auf eine verfügbare Größe.
+  - : Begrenzt eine angegebene Größe anhand der Formel `min(maximum size, max(minimum size, argument))` auf eine verfügbare Größe.
 - {{cssxref("minmax()")}}
   - : Definiert einen Größenbereich, der größer oder gleich _min_ und kleiner oder gleich _max_ ist.
 - {{cssxref("repeat()")}}
-  - : Repräsentiert ein wiederholtes Fragment der Track-Liste und ermöglicht eine große Anzahl von Spalten oder Zeilen mit einem wiederkehrenden Muster.
+  - : Stellt einen wiederholten Abschnitt der Spurenliste dar und ermöglicht so eine große Anzahl von Spalten oder Zeilen mit einem wiederkehrenden Muster.
 
 ## Schriftfunktionen
 
-CSS-Schriftfunktionen werden mit der Eigenschaft {{CSSxRef("font-variant-alternates")}} verwendet, um die Verwendung alternativer Glyphen zu steuern.
+CSS-Schriftfunktionen werden mit der Eigenschaft {{CSSxRef("font-variant-alternates")}} verwendet, um den Einsatz alternativer Glyphen zu steuern.
 
 - {{CSSxRef("font-variant-alternates#stylistic", "stylistic()")}}
-  - : Aktiviert stilistische Alternativen für einzelne Zeichen. Der Parameter ist ein schriftspezifischer Name, der einer Zahl zugeordnet ist. Er entspricht dem OpenType-Wert `salt`, etwa `salt 2`.
+  - : Aktiviert stilistische Alternativen für einzelne Zeichen. Der Parameter ist ein schriftspezifischer Name, dem eine Zahl zugeordnet ist. Er entspricht dem OpenType-Wert `salt`, beispielsweise `salt 2`.
 - {{CSSxRef("font-variant-alternates#styleset", "styleset()")}}
-  - : Aktiviert stilistische Alternativen für Gruppen von Zeichen. Der Parameter ist ein schriftspezifischer Name, der einer Zahl zugeordnet ist. Er entspricht dem OpenType-Wert `ssXY`, etwa `ss02`.
+  - : Aktiviert stilistische Alternativen für Zeichengruppen. Der Parameter ist ein schriftspezifischer Name, dem eine Zahl zugeordnet ist. Er entspricht dem OpenType-Wert `ssXY`, beispielsweise `ss02`.
 - {{CSSxRef("font-variant-alternates#character-variant", "character-variant()")}}
-  - : Aktiviert bestimmte stilistische Alternativen für Zeichen. Sie ähnelt `styleset()`, erzeugt jedoch keine kohärenten Glyphen für eine Zeichengruppe; einzelne Zeichen erhalten unabhängige und nicht notwendigerweise kohärente Stile. Der Parameter ist ein schriftspezifischer Name, der einer Zahl zugeordnet ist. Er entspricht dem OpenType-Wert `cvXY`, etwa `cv02`.
+  - : Aktiviert bestimmte stilistische Alternativen für Zeichen. Die Funktion ähnelt `styleset()`, erzeugt aber keine aufeinander abgestimmten Glyphen für eine Zeichengruppe; einzelne Zeichen erhalten unabhängige und nicht notwendigerweise aufeinander abgestimmte Stile. Der Parameter ist ein schriftspezifischer Name, dem eine Zahl zugeordnet ist. Er entspricht dem OpenType-Wert `cvXY`, beispielsweise `cv02`.
 - {{CSSxRef("font-variant-alternates#swash", "swash()")}}
-  - : Aktiviert [Schwung-Glyphen](https://en.wikipedia.org/wiki/Swash_%28typography%29). Der Parameter ist ein schriftspezifischer Name, der einer Zahl zugeordnet ist. Er entspricht den OpenType-Werten `swsh` und `cswh`, etwa `swsh 2` und `cswh 2`.
+  - : Aktiviert [Schwungbuchstaben](https://en.wikipedia.org/wiki/Swash_%28typography%29). Der Parameter ist ein schriftspezifischer Name, dem eine Zahl zugeordnet ist. Er entspricht den OpenType-Werten `swsh` und `cswh`, beispielsweise `swsh 2` und `cswh 2`.
 - {{CSSxRef("font-variant-alternates#ornaments", "ornaments()")}}
-  - : Aktiviert Ornamente wie [Fleurons](https://en.wikipedia.org/wiki/Fleuron_%28typography%29) und andere Dingbat-Glyphen. Der Parameter ist ein schriftspezifischer Name, der einer Zahl zugeordnet ist. Er entspricht dem OpenType-Wert `ornm`, etwa `ornm 2`.
+  - : Aktiviert Ornamente wie [Fleurons](https://en.wikipedia.org/wiki/Fleuron_%28typography%29) und andere Zierglyphen. Der Parameter ist ein schriftspezifischer Name, dem eine Zahl zugeordnet ist. Er entspricht dem OpenType-Wert `ornm`, beispielsweise `ornm 2`.
 - {{CSSxRef("font-variant-alternates#annotation", "annotation()")}}
-  - : Aktiviert Annotationen wie eingekreiste Ziffern oder invertierte Zeichen. Der Parameter ist ein schriftspezifischer Name, der einer Zahl zugeordnet ist. Er entspricht dem OpenType-Wert `nalt`, etwa `nalt 2`.
+  - : Aktiviert Anmerkungszeichen wie eingekreiste Ziffern oder invertierte Zeichen. Der Parameter ist ein schriftspezifischer Name, dem eine Zahl zugeordnet ist. Er entspricht dem OpenType-Wert `nalt`, beispielsweise `nalt 2`.
 
 ## Easing-Funktionen
 
-Der CSS-[Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) {{cssxref("easing-function")}} repräsentiert eine mathematische Funktion. Er wird in Übergangs- und Animationseigenschaften verwendet:
+Der CSS-[Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) {{cssxref("easing-function")}} stellt eine mathematische Funktion dar. Er wird in Übergangs- und Animationseigenschaften verwendet:
 
 - {{cssxref("easing-function/linear", "linear()")}}
   - : Easing-Funktion, die zwischen ihren Punkten linear interpoliert.
 - {{cssxref("easing-function/cubic-bezier", "cubic-bezier()")}}
-  - : Easing-Funktion, die eine kubische Bézier-Kurve definiert.
+  - : Easing-Funktion, die eine kubische Bézierkurve definiert.
 - {{cssxref("easing-function/steps", "steps()")}}
-  - : Iteration entlang einer angegebenen Anzahl von Stopps während des Übergangs, wobei jeder Stopp für gleich lange Zeit angezeigt wird.
+  - : Durchläuft eine festgelegte Anzahl von Stufen während des Übergangs, wobei jede Stufe gleich lange angezeigt wird.
 
 ## Animationsfunktionen
 
-Die folgenden Funktionen werden als Wert verschiedener Eigenschaften von {{CSSxRef("animation-timeline")}} verwendet:
+Die folgenden Funktionen werden als Werte verschiedener {{CSSxRef("animation-timeline")}}-Eigenschaften verwendet:
 
 - {{cssxref("animation-timeline/scroll", "scroll()")}}
-  - : Setzt {{cssxref("animation-timeline")}} eines Elements auf eine _anonyme Scroll-Fortschrittszeitachse_.
+  - : Setzt die {{cssxref("animation-timeline")}} eines Elements auf eine _anonyme Scroll-Fortschritts-Timeline_.
 - {{cssxref("animation-timeline/view", "view()")}}
-  - : Setzt {{cssxref("animation-timeline")}} eines Elements auf eine _anonyme View-Fortschrittszeitachse_.
+  - : Setzt die {{cssxref("animation-timeline")}} eines Elements auf eine _anonyme Ansichtsfortschritts-Timeline_.
 
 ## Funktionen zur Ankerpositionierung
 
-Die Funktionen zur Ankerpositionierung werden verwendet, wenn ankerpositionierte Elemente relativ zur Position und Größe ihrer zugehörigen Ankerelemente positioniert und dimensioniert werden.
+Funktionen zur Ankerpositionierung werden verwendet, um ankerpositionierte Elemente relativ zur Position und Größe ihrer zugehörigen Ankerelemente zu positionieren und zu dimensionieren.
 
 - {{cssxref("anchor()")}}
   - : Gibt eine Länge relativ zur Position der Kanten des zugehörigen Ankerelements eines ankerpositionierten Elements zurück.
@@ -367,12 +369,12 @@ Die Funktionen zur Ankerpositionierung werden verwendet, wenn ankerpositionierte
 
 ## Funktionen zur Baumzählung
 
-Die folgenden Funktionen geben einen ganzzahligen Wert basierend auf dem DOM-Baum zurück, anstatt auf dem flachen Baum, wie es die meisten CSS-Werte tun:
+Die folgenden Funktionen geben einen Ganzzahlwert auf Grundlage des DOM-Baums zurück, statt wie die meisten CSS-Werte den flachen Baum zu verwenden:
 
 - {{cssxref("sibling-index()")}}
-  - : Gibt eine ganze Zahl zurück, die die Position des ausgewählten Elements unter seinen Geschwistern widerspiegelt.
+  - : Gibt eine Ganzzahl zurück, die die Position des ausgewählten Elements unter seinen Geschwisterelementen angibt.
 - {{cssxref("sibling-count()")}}
-  - : Gibt eine ganze Zahl zurück, die die Gesamtzahl der Geschwister einschließlich des ausgewählten Elements widerspiegelt.
+  - : Gibt eine Ganzzahl zurück, die die Gesamtzahl der Geschwisterelemente einschließlich des ausgewählten Elements angibt.
 
 ## Alphabetischer Index der Funktionen
 
@@ -445,6 +447,7 @@ Die folgenden Funktionen geben einen ganzzahligen Wert basierend auf dem DOM-Bau
 - {{cssxref("progress")}}
 - {{cssxref("gradient/radial-gradient", "radial-gradient()")}}
 - {{cssxref("random")}}
+- {{cssxref("random-item")}}
 - {{cssxref("ray")}}
 - {{cssxref("basic-shape/rect", "rect()")}}
 - {{cssxref("rem")}}
@@ -493,5 +496,5 @@ Die folgenden Funktionen geben einen ganzzahligen Wert basierend auf dem DOM-Bau
 
 ## Siehe auch
 
-- [CSS-Werte und -Einheiten](/de/docs/Web/CSS/Guides/Values_and_units)-Modul
+- Modul [CSS-Werte und -Einheiten](/de/docs/Web/CSS/Guides/Values_and_units)
 - [Lernen: Werte und Einheiten](/de/docs/Learn_web_development/Core/Styling_basics/Values_and_units)

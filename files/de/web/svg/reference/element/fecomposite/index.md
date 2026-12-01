@@ -2,12 +2,12 @@
 title: <feComposite>
 slug: Web/SVG/Reference/Element/feComposite
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<feComposite>`** [SVG](/de/docs/Web/SVG) Filter-Primitiv führt die Kombination von zwei Eingabebildern pixelweise im Bildraum unter Verwendung einer der Porter-Duff-Zusammensetzungsoperationen durch: `over`, `in`, `atop`, `out`, `xor`, `lighter` oder `arithmetic`.
+Das **`<feComposite>`**-[SVG](/de/docs/Web/SVG)-Filterprimitiv kombiniert zwei Eingabebilder pixelweise im Bildraum. Dazu verwendet es eine der Porter-Duff-Kompositionsoperationen: `over`, `in`, `atop`, `out`, `xor`, `lighter` oder `arithmetic`.
 
-Wie andere Filter-Primitiven verarbeitet es Farbkomponenten standardmäßig im `linearRGB` {{Glossary("color_space", "Farbraum")}}. Sie können {{svgattr("color-interpolation-filters")}} verwenden, um stattdessen `sRGB` zu nutzen.
+Wie andere Filterprimitive verarbeitet es Farbkomponenten standardmäßig im {{Glossary("color_space", "Farbraum")}} `linearRGB`. Mit {{svgattr("color-interpolation-filters")}} können Sie stattdessen `sRGB` verwenden.
 
 Die folgende Tabelle zeigt jede dieser Operationen anhand eines Bildes des MDN-Logos, das mit einem roten Kreis kombiniert wird:
 
@@ -19,64 +19,69 @@ Die folgende Tabelle zeigt jede dieser Operationen anhand eines Bildes des MDN-L
     </tr>
     <tr>
       <td>
-        <p>over <img src="operation_over.png" alt="over operator" /></p>
+        <p>over <img src="operation_over.png" alt="Operator over" /></p>
       </td>
       <td>
-        Die durch das {{SVGAttr("in")}}-Attribut definierte Quellgrafik (das MDN-Logo) wird über die durch das
-        {{SVGAttr("in2")}}-Attribut definierte Zielgrafik (der Kreis) gelegt.
+        Die durch das Attribut {{SVGAttr("in")}} definierte Quellgrafik
+        (das MDN-Logo) wird über die durch das Attribut {{SVGAttr("in2")}}
+        definierte Zielgrafik (den Kreis) gelegt.
         <p>
-          Dies ist die <em>Standardoperation</em>, die verwendet wird, wenn keine
-          Operation oder eine nicht unterstützte Operation angegeben wird.
+          Dies ist die <em>Standardoperation</em>. Sie wird verwendet, wenn
+          keine Operation oder eine nicht unterstützte Operation angegeben ist.
         </p>
       </td>
     </tr>
     <tr>
       <td>
-        <p>in <img src="operation_in.png" alt="in operator" /></p>
+        <p>in <img src="operation_in.png" alt="Operator in" /></p>
       </td>
       <td>
-        Die Teile der durch das <code>in</code>-Attribut definierten Quellgrafik,
-        die die durch das <code>in2</code>-Attribut definierte Zielgrafik
-        überlappen, ersetzen die Zielgrafik.
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <p>out <img src="operation_out.png" alt="out operator" /></p>
-      </td>
-      <td>
-        Die Teile der durch das <code>in</code>-Attribut definierten Quellgrafik,
-        die außerhalb der durch das <code>in2</code>-Attribut definierten Zielgrafik
-        liegen, werden angezeigt.
+        Die Teile der durch das Attribut <code>in</code> definierten Quellgrafik,
+        die sich mit der durch das Attribut <code>in2</code> definierten
+        Zielgrafik überschneiden, ersetzen die Zielgrafik.
       </td>
     </tr>
     <tr>
       <td>
-        <p>atop <img src="operation_atop.png" alt="atop operator" /></p>
+        <p>out <img src="operation_out.png" alt="Operator out" /></p>
       </td>
       <td>
-        Die Teile der Quellgrafik, die im <code>in</code>-Attribut definiert sind und die Zielgrafik überlappen, die im <code>in2</code>-Attribut definiert ist, ersetzen die Zielgrafik. Die Teile der Zielgrafik, die nicht mit der Quellgrafik überlappen, bleiben unangetastet.
+        Die Teile der durch das Attribut <code>in</code> definierten Quellgrafik,
+        die außerhalb der durch das Attribut <code>in2</code> definierten
+        Zielgrafik liegen, werden angezeigt.
       </td>
     </tr>
     <tr>
       <td>
-        <p>xor <img src="operation_xor.png" alt="xor operator" /></p>
+        <p>atop <img src="operation_atop.png" alt="Operator atop" /></p>
       </td>
       <td>
-        Die nicht überlappenden Bereiche der Quellgrafik, die im
-        <code>in</code>-Attribut definiert sind, und der Zielgrafik, die im
-        <code>in2</code>-Attribut definiert sind, werden kombiniert.
+        Die Teile der durch das Attribut <code>in</code> definierten Quellgrafik,
+        die sich mit der durch das Attribut <code>in2</code> definierten
+        Zielgrafik überschneiden, ersetzen die Zielgrafik. Die Teile der
+        Zielgrafik, die sich nicht mit der Quellgrafik überschneiden, bleiben
+        unverändert.
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>xor <img src="operation_xor.png" alt="Operator xor" /></p>
+      </td>
+      <td>
+        Die nicht überlappenden Bereiche der durch das Attribut
+        <code>in</code> definierten Quellgrafik und der durch das Attribut
+        <code>in2</code> definierten Zielgrafik werden kombiniert.
       </td>
     </tr>
     <tr>
       <td>
         <p>
-          lighter <img src="operation_lighter.png" alt="lighter operator" />
+          lighter <img src="operation_lighter.png" alt="Operator lighter" />
         </p>
       </td>
       <td>
-        Die Summe der im <code>in</code>-Attribut definierten Quellgrafik
-        und der im <code>in2</code>-Attribut definierten Zielgrafik wird
+        Die Summe der durch das Attribut <code>in</code> definierten Quellgrafik
+        und der durch das Attribut <code>in2</code> definierten Zielgrafik wird
         angezeigt.
       </td>
     </tr>
@@ -84,28 +89,29 @@ Die folgende Tabelle zeigt jede dieser Operationen anhand eines Bildes des MDN-L
       <td>
         <p>
           arithmetic
-          <img src="operation_arithmetic.png" alt="arithmetic operator" />
+          <img src="operation_arithmetic.png" alt="Operator arithmetic" />
         </p>
       </td>
       <td>
         <p>
-          Die <code>arithmetic</code>-Operation ist nützlich zur Kombination des
-          Outputs aus den {{SVGElement("feDiffuseLighting")}} und
-          {{SVGElement("feSpecularLighting")}} Filtern mit Texturdaten. Wenn die
-          <code>arithmetic</code>-Operation ausgewählt wird, wird jedes Ergebnis-
-          pixel nach der folgenden Formel berechnet:
+          Die Operation <code>arithmetic</code> eignet sich dazu, die Ausgabe
+          der Filter {{SVGElement("feDiffuseLighting")}} und
+          {{SVGElement("feSpecularLighting")}} mit Texturdaten zu kombinieren.
+          Wenn die Operation <code>arithmetic</code> ausgewählt ist, wird jeder
+          Ergebnispixel anhand der folgenden Formel berechnet:
         </p>
         <pre class="brush: plain">result = k1*i1*i2 + k2*i1 + k3*i2 + k4</pre>
-        <p>Wobei:</p>
+        <p>Dabei gilt:</p>
         <ul>
           <li>
-            <code>i1</code> und <code>i2</code> die entsprechenden Pixelkanalwerte des Eingabebildes anzeigen, die
-            {{SVGAttr("in")}} und {{SVGAttr("in2")}} zugeordnet sind
+            <code>i1</code> und <code>i2</code> bezeichnen die entsprechenden
+            Pixelkanalwerte der Eingabebilder, die {{SVGAttr("in")}} bzw.
+            {{SVGAttr("in2")}} zugeordnet sind.
           </li>
           <li>
             {{SVGAttr("k1")}}, {{SVGAttr("k2")}},
-            {{SVGAttr("k3")}}, und {{SVGAttr("k4")}} die
-            Werte der Attribute mit dem gleichen Namen darstellen.
+            {{SVGAttr("k3")}} und {{SVGAttr("k4")}} bezeichnen die Werte
+            der gleichnamigen Attribute.
           </li>
         </ul>
       </td>
@@ -119,22 +125,29 @@ Die folgende Tabelle zeigt jede dieser Operationen anhand eines Bildes des MDN-L
 
 ## Attribute
 
-- {{SVGAttr("in")}}: Erste Eingabe für das gegebene Filter-Primitiv.
-- {{SVGAttr("in2")}}: Zweite Eingabe für das gegebene Filter-Primitiv (funktioniert genauso wie das `in`-Attribut).
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
+- {{SVGAttr("in")}}: Erste Eingabe für das jeweilige Filterprimitiv.
+- {{SVGAttr("in2")}}: Zweite Eingabe für das jeweilige Filterprimitiv (funktioniert genauso wie das Attribut `in`).
 - {{SVGAttr("operator")}}: `over` | `in` | `out` | `atop` | `xor` | `lighter` | `arithmetic`
-- {{SVGAttr("k1")}}, {{SVGAttr("k2")}}, {{SVGAttr("k3")}}, {{SVGAttr("k4")}}: Werte, die zur Berechnung des Ergebnispixels in Filter-Primitiven des `arithmetic` {{SVGAttr("operator")}} verwendet werden.
-- [Filter-Primitiv-Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
+- {{SVGAttr("k1")}}, {{SVGAttr("k2")}}, {{SVGAttr("k3")}}, {{SVGAttr("k4")}}: Werte zur Berechnung des Ergebnispixels bei Filterprimitiven mit dem {{SVGAttr("operator")}} `arithmetic`.
+- [Attribute für Filterprimitive](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGFECompositeElement`](/de/docs/Web/API/SVGFECompositeElement) Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGFECompositeElement`](/de/docs/Web/API/SVGFECompositeElement).
 
 ## Beispiel
 
-Dieses Beispiel definiert Filter für jede der unterstützten Operationen (`over`, `atop`, `lighter`, etc.), die ein Eingabe-`SourceGraphic` mit einem Bild des MDN-Logos zusammensetzen. Die Filter werden jeweils auf ein Kreiselement angewendet, das dann als `SourceGraphic` verwendet wird.
+Dieses Beispiel definiert Filter für jede der unterstützten Operationen (`over`, `atop`, `lighter` usw.). Die Filter kombinieren jeweils ein Eingabebild `SourceGraphic` mit einem Bild des MDN-Logos. Jeder Filter wird auf ein Kreiselement angewendet, das dabei als `SourceGraphic` dient.
 
 > [!NOTE]
-> `BackgroundImage` kann in modernen Browsern nicht als Zusammensetzungsquelle verwendet werden, daher können wir keinen Filter definieren, der alle zufällig unter dem Filter befindlichen Pixel als eine der Quellen verwendet. Der hier gewählte Ansatz ist ein [Workaround, da wir `BackgroundImage` nicht verwenden können](/de/docs/Web/SVG/Reference/Attribute/in#workaround_for_backgroundimage).
+> `BackgroundImage` kann in modernen Browsern nicht als Quelle für die Komposition verwendet werden. Daher können wir keinen Filter definieren, der die jeweils unter dem Filter liegenden Pixel als eine seiner Quellen verwendet. Der hier verwendete Ansatz ist eine [Umgehungslösung, weil wir `BackgroundImage` nicht verwenden können](/de/docs/Web/SVG/Reference/Attribute/in#workaround_for_backgroundimage).
 
 ### SVG
 
@@ -266,7 +279,7 @@ svg {
 
 ## Siehe auch
 
-- [SVG-Filter-Primitiv-Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes)
+- [Attribute für SVG-Filterprimitive](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes)
 - {{SVGElement("filter")}}
 - {{SVGElement("animate")}}
 - {{SVGElement("set")}}
@@ -285,4 +298,4 @@ svg {
 - {{SVGElement("feSpecularLighting")}}
 - {{SVGElement("feTile")}}
 - {{SVGElement("feTurbulence")}}
-- [SVG Anleitung: Filtereffekte](/de/docs/Web/SVG/Tutorials/SVG_from_scratch/Filter_effects)
+- [SVG-Tutorial: Filtereffekte](/de/docs/Web/SVG/Tutorials/SVG_from_scratch/Filter_effects)

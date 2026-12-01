@@ -2,12 +2,12 @@
 title: <polygon>
 slug: Web/SVG/Reference/Element/polygon
 l10n:
-  sourceCommit: 3e543cdfe8dddfb4774a64bf3decdcbab42a4111
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<polygon>`** [SVG](/de/docs/Web/SVG)-Element definiert eine geschlossene Form, die aus einer Reihe von verbundenen geraden Liniensegmenten besteht. Der letzte Punkt ist mit dem ersten Punkt verbunden.
+Das **`<polygon>`**-Element von [SVG](/de/docs/Web/SVG) definiert eine geschlossene Form aus miteinander verbundenen geraden Liniensegmenten. Der letzte Punkt wird mit dem ersten verbunden.
 
-Für offene Formen siehe das {{SVGElement("polyline")}}-Element.
+Informationen zu offenen Formen finden Sie beim Element {{SVGElement("polyline")}}.
 
 ## Verwendungskontext
 
@@ -15,16 +15,27 @@ Für offene Formen siehe das {{SVGElement("polyline")}}-Element.
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA-Attribute
+
+- [ARIA-Attribute](/de/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr('points')}}
-  - : Dieses Attribut definiert die Liste der Punkte (Paare von `x,y` absoluten Koordinaten), die erforderlich sind, um das Polygon zu zeichnen.
+  - : Dieses Attribut definiert die Liste der Punkte (Paare absoluter `x,y`-Koordinaten), die zum Zeichnen des Polygons erforderlich sind.
     _Wertetyp_: [**\<number>**](/de/docs/Web/SVG/Guides/Content_type#number)+; _Standardwert_: `""`; _Animierbar_: **ja**
 - {{SVGAttr("pathLength")}}
-  - : Dieses Attribut ermöglicht es, die Gesamtlänge für den Pfad in Benutzereinheiten anzugeben.
-    _Wertetyp_: [**\<number>**](/de/docs/Web/SVG/Guides/Content_type#number); _Standardwert_: _none_; _Animierbar_: **ja**
+  - : Mit diesem Attribut lässt sich die Gesamtlänge des Pfads in Benutzereinheiten angeben.
+    _Wertetyp_: [**\<number>**](/de/docs/Web/SVG/Guides/Content_type#number); _Standardwert_: _keiner_; _Animierbar_: **ja**
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGPolygonElement`](/de/docs/Web/API/SVGPolygonElement)-Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGPolygonElement`](/de/docs/Web/API/SVGPolygonElement).
 
 ## Beispiel
 
@@ -58,9 +69,9 @@ svg {
 
 ## Siehe auch
 
-- [SVG-Präsentationsattribute](/de/docs/Web/SVG/Reference/Attribute#presentation_attributes) einschließlich {{SVGAttr("fill")}} und {{SVGAttr("stroke")}}
+- [SVG-Präsentationsattribute](/de/docs/Web/SVG/Reference/Attribute#presentation_attributes), darunter {{SVGAttr("fill")}} und {{SVGAttr("stroke")}}
 
-- **Andere SVG-Basisformen:**
+- **Weitere SVG-Grundformen:**
   - {{ SVGElement('circle') }}
   - {{ SVGElement('ellipse') }}
   - {{ SVGElement('line') }}

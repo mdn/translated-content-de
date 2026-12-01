@@ -3,10 +3,10 @@ title: CSS-Funktion `random()`
 short-title: random()
 slug: Web/CSS/Reference/Values/random
 l10n:
-  sourceCommit: bbbce8b9761fb821c0688f0e40a4673b52bc3648
+  sourceCommit: 8ccbb2a6a7f6df549f6e594c420051b3caa145e9
 ---
 
-Die **`random()`**-[Funktion](/de/docs/Web/CSS/Reference/Values/Functions) in [CSS](/de/docs/Web/CSS) erzeugt einen Zufallswert innerhalb eines angegebenen Bereichs. Optional lassen sich die möglichen Werte auf Intervalle einer bestimmten Schrittweite zwischen den Bereichsgrenzen beschränken. Sie kann verwendet werden, wenn innerhalb eines Eigenschaftswerts ein {{CSSxRef("&lt;length&gt;")}}, {{CSSxRef("&lt;frequency&gt;")}}, {{cssxref("angle")}}, {{CSSxRef("&lt;time&gt;")}}, {{CSSxRef("&lt;resolution&gt;")}}, {{CSSxRef("&lt;percentage&gt;")}}, {{CSSxRef("&lt;number&gt;")}} oder {{CSSxRef("&lt;integer&gt;")}} angegeben wird.
+Die **CSS-Funktion `random()`** erzeugt einen Zufallswert innerhalb eines angegebenen Bereichs. Optional können die möglichen Werte auf Intervalle einer bestimmten Schrittweite beschränkt werden. Sie kann verwendet werden, wenn innerhalb eines Eigenschaftswerts ein {{CSSxRef("&lt;length&gt;")}}, {{CSSxRef("&lt;frequency&gt;")}}, {{cssxref("angle")}}, {{CSSxRef("&lt;time&gt;")}}, {{CSSxRef("&lt;resolution&gt;")}}, {{CSSxRef("&lt;percentage&gt;")}}, {{CSSxRef("&lt;number&gt;")}} oder {{CSSxRef("&lt;integer&gt;")}} angegeben wird.
 
 {{InteractiveExample("CSS Demo: random()")}}
 
@@ -60,49 +60,49 @@ random(--my-base, 1em, 3rem, 2px)
 Die Funktion `random(seed, min, max, step)` akzeptiert zwei bis vier durch Kommas getrennte Ausdrücke als Parameter.
 
 - {{cssxref("random-key")}} {{optional_inline}}
-  - : Steuert, welche `random()`-Funktionen im Dokument einen gemeinsamen Zufallsbasiswert (_Seed_) verwenden und welche unterschiedliche Werte erhalten.
+  - : Steuert, welche `random()`-Funktionen im Dokument einen gemeinsamen Zufallsbasiswert, auch _Seed_ genannt, verwenden und welche unterschiedliche Werte erhalten.
 
 - `<calc-sum>, <calc-sum>`
-  - : Definieren den Minimal- beziehungsweise Maximalwert. Sie werden als Werte vom Typ `<number>`, `<dimension>` oder `<percentage>` oder als Berechnungen angegeben, deren Ergebnis einem dieser Typen entspricht. Beide Werte müssen sich demselben [Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) zuordnen lassen. Ist der Maximalwert kleiner als der Minimalwert, gibt die Funktion den ersten `<calc-sum>`-Wert zurück.
+  - : Definieren den Mindest- beziehungsweise Höchstwert. Sie werden als `<number>`-, `<dimension>`- oder `<percentage>`-Werte oder als Berechnungen angegeben, deren Ergebnis einem dieser Typen entspricht. Beide Werte müssen sich zum selben [Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) auflösen lassen. Ist der Höchstwert kleiner als der Mindestwert, gibt die Funktion den ersten `<calc-sum>`-Wert zurück.
 
 - `<calc-sum>` {{optional_inline}}
-  - : Gibt eine Schrittweite an. Wenn sie angegeben ist, entspricht der zurückgegebene Wert dem Minimalwert oder dem Minimalwert plus einem Vielfachen der Schrittweite, ohne den Maximalwert zu überschreiten. Der Datentyp muss mit dem des Minimal- und Maximalwerts übereinstimmen.
+  - : Gibt eine Schrittweite an. Falls angegeben, ist der zurückgegebene Wert der Mindestwert oder der Mindestwert zuzüglich eines Vielfachen der Schrittweite, höchstens jedoch der Höchstwert. Der Wert muss denselben Datentyp wie der Mindest- und Höchstwert haben.
 
 ### Rückgabewert
 
-Gibt einen zufälligen Wert vom Typ `<number>`, `<dimension>` oder `<percentage>` zwischen dem Minimal- und dem Maximalwert einschließlich der Grenzwerte zurück. Der Typ entspricht dem der `<calc-sum>`-Parameter.
+Gibt einen zufälligen `<number>`-, `<dimension>`- oder `<percentage>`-Wert zwischen dem Mindest- und Höchstwert einschließlich dieser beiden Grenzen zurück. Der Rückgabewert hat denselben Typ wie die `<calc-sum>`-Parameter.
 
 ## Beschreibung
 
-Die Funktion `random(SEED, MIN, MAX, STEP)` legt den Minimal- und Maximalwert sowie optional eine Schrittweite fest, die vom Minimalwert ausgeht. Die Funktion erzeugt ein zufälliges Ergebnis innerhalb des angegebenen Bereichs. Der Seed, ein [optionaler `<random-key>`-Parameter](#random-key), ermöglicht es, Zufallsbasiswerte zwischen verschiedenen Eigenschaften und Elementen gemeinsam zu verwenden oder voneinander zu unterscheiden.
+Die Funktion `random(SEED, MIN, MAX, STEP)` legt den Mindest- und Höchstwert sowie optional eine Schrittweite fest, ausgehend vom Mindestwert. Sie erzeugt ein zufälliges Ergebnis innerhalb des angegebenen Bereichs. Der Seed, ein [optionaler `<random-key>`-Parameter](#random-key), ermöglicht es, Zufallsbasiswerte zwischen verschiedenen Eigenschaften und Elementen gemeinsam zu verwenden oder voneinander zu unterscheiden.
 
-Damit die Funktion gültig ist, müssen der angegebene Minimalwert, Maximalwert und die Schrittweite denselben Datentyp haben. Die Einheiten der zwei bis drei `<calc-sum>`-Parameter müssen nicht identisch sein. Sie müssen jedoch demselben Datentyp angehören, etwa {{cssxref("number")}}, {{cssxref("percentage")}}, {{cssxref("length")}}, {{cssxref("angle")}}, {{cssxref("time")}} oder {{cssxref("frequency")}}.
+Damit die Funktion gültig ist, müssen der angegebene Mindestwert, Höchstwert und die Schrittweite denselben Datentyp haben. Die Einheiten der zwei oder drei `<calc-sum>`-Parameter müssen nicht identisch sein. Sie müssen jedoch demselben Datentyp angehören, etwa {{cssxref("number")}}, {{cssxref("percentage")}}, {{cssxref("length")}}, {{cssxref("angle")}}, {{cssxref("time")}} oder {{cssxref("frequency")}}.
 
 ### Zufallsbasiswert
 
-Der Zufallsbasiswert funktioniert wie ein {{Glossary("RNG", "Seed für die Zufallserzeugung")}}. Er ist eine Ausgangszahl, aus der das endgültige Zufallsergebnis erzeugt wird. Wenn zwei `random()`-Funktionen denselben Basiswert verwenden, ändern sich ihre Ergebnisse gemeinsam nach einem vorhersagbaren Muster. Bei unterschiedlichen Basiswerten sind ihre Ergebnisse vollständig voneinander unabhängig.
+Der Zufallsbasiswert funktioniert wie ein {{Glossary("RNG", "Seed für die Zufallserzeugung")}}. Er ist ein Ausgangswert, aus dem das endgültige Zufallsergebnis erzeugt wird. Wenn zwei `random()`-Funktionen denselben Basiswert verwenden, ändern sich ihre Ergebnisse gemeinsam nach einem vorhersagbaren Muster. Bei unterschiedlichen Basiswerten sind ihre Ergebnisse vollständig voneinander unabhängig.
 
-Der optionale erste Parameter `<random-key>` steuert, wie der Zufallsbasiswert gemeinsam verwendet wird. Er kann `auto`, ein Schlüsselwort für den Geltungsbereich (`element-scoped`, `property-scoped` oder `property-index-scoped`), ein benutzerdefiniertes {{cssxref("dashed-ident")}}, `fixed <number>` oder ein `<dashed-ident>` in Kombination mit einem Schlüsselwort für den Geltungsbereich sein.
+Der optionale erste Parameter `<random-key>` steuert, wie der Zufallsbasiswert gemeinsam verwendet wird. Er kann `auto`, ein Gültigkeitsbereichsschlüsselwort (`element-scoped`, `property-scoped` oder `property-index-scoped`), ein benutzerdefinierter {{cssxref("dashed-ident")}}, `fixed <number>` oder ein `<dashed-ident>` in Kombination mit einem Gültigkeitsbereichsschlüsselwort sein.
 
 - `auto`
-  - : Der Standardwert. Bewirkt, dass die Zufallsfunktion unabhängige Zufallswerte erzeugt. Der Name des Zufallscaches und damit das Ergebnis unterscheiden sich zwischen jeder `random()`-Instanz in einem Wert mit mehreren Komponenten, zwischen verschiedenen Eigenschaften und zwischen verschiedenen Elementen. Dies entspricht der Angabe `element-scoped property-index-scoped`.
+  - : Der Standardwert. Bewirkt, dass die Zufallsfunktion unabhängige Zufallswerte erzeugt. Der Name des Zufallscaches und damit das Ergebnis unterscheiden sich zwischen jeder `random()`-Instanz in einem Wert mit mehreren Komponenten, zwischen verschiedenen Eigenschaften und zwischen verschiedenen Elementen. Dies entspricht der Angabe von `element-scoped property-index-scoped`.
 - `element-scoped`
-  - : Fügt dem Namen des Zufallscaches eine elementspezifische Kennung hinzu. Wird dies auf mehrere Eigenschaften angewendet (z. B. `width` und `height`), verwenden beide Eigenschaften denselben Wert, aber jedes Element (z. B. `<div>`) erhält unterschiedliche Zufallswerte.
+  - : Fügt dem Namen des Zufallscaches eine elementspezifische Kennung hinzu. Wird dies auf mehrere Eigenschaften angewendet (z. B. `width` und `height`), verwenden beide Eigenschaften denselben Wert, aber jedes Element (z. B. `<div>`) erhält andere Zufallswerte.
 - `property-scoped`
-  - : Fügt dem Namen des Zufallscaches den Eigenschaftsnamen hinzu. Wird dies auf mehrere Eigenschaften angewendet (z. B. `width` und `height`), erhalten die Eigenschaften unterschiedliche Zufallswerte, aber jedes Element (z. B. `<div>`) verwendet dieselben Zufallswerte.
+  - : Fügt dem Namen des Zufallscaches den Eigenschaftsnamen hinzu. Wird dies auf mehrere Eigenschaften angewendet (z. B. `width` und `height`), erhalten beide Eigenschaften unterschiedliche Zufallswerte, aber jedes Element (z. B. `<div>`) verwendet dieselben Zufallswerte.
 - `property-index-scoped`
   - : Fügt dem Namen des Zufallscaches den Eigenschaftsnamen und den Index der `random()`-Funktion unter allen Zufallsfunktionen hinzu, die im selben Eigenschaftswert verwendet werden. Dadurch erhält jede Instanz innerhalb derselben Deklaration einen anderen Zufallswert.
 - {{cssxref("dashed-ident")}}
-  - : Ein benutzerdefinierter Name für den Schlüssel des Zufallscaches (z. B. `--my-random-key`). Wird er allein verwendet, teilen sich alle Elemente und Eigenschaften mit derselben Kennung denselben Zufallsbasiswert. In Kombination mit einem `*-scoped`-Schlüsselwort bestimmt dieses Schlüsselwort, wie der Wert gemeinsam verwendet wird.
+  - : Ein benutzerdefinierter Name für den Schlüssel des Zufallscaches (z. B. `--my-random-key`). Wird er allein verwendet, nutzen alle Elemente und Eigenschaften mit derselben Kennung denselben Zufallsbasiswert. In Kombination mit einem `*-scoped`-Schlüsselwort bestimmt dieses Schlüsselwort, wie der Wert gemeinsam verwendet wird.
 - `fixed <number>`
   - : Umgeht den Namen des Zufallscaches und verwendet `<number>` als Seed-Wert. Dieser liegt zwischen `0` und `1`, wobei 0 eingeschlossen und 1 ausgeschlossen ist.
 
-#### Schlüsselwörter für den Geltungsbereich
+#### Gültigkeitsbereichsschlüsselwörter
 
-Allein verwendet steuern die Schlüsselwörter für den Geltungsbereich die gemeinsame Verwendung ohne benutzerdefinierten Namen:
+Allein verwendet steuern die Gültigkeitsbereichsschlüsselwörter die gemeinsame Verwendung ohne benutzerdefinierten Namen:
 
-- `property-scoped` verwendet pro Eigenschaft über alle Elemente hinweg einen gemeinsamen Basiswert.
-- `element-scoped` gibt jedem Element pro Eigenschaft einen eigenen Basiswert.
+- `property-scoped` verwendet einen gemeinsamen Basiswert für alle Elemente, jeweils pro Eigenschaft.
+- `element-scoped` gibt jedem Element einen eigenen Basiswert, jeweils pro Eigenschaft.
 - `property-index-scoped` funktioniert wie `property-scoped`, unterscheidet `random()`-Aufrufe aber zusätzlich anhand ihrer Position innerhalb einer Kurzschreibweise.
 
 Das Schlüsselwort `property-scoped` macht `.a`, `.b` und `.c` zu identischen Rechtecken, da jedes Element denselben `width`-Wert und denselben `height`-Wert erhält:
@@ -116,9 +116,9 @@ Das Schlüsselwort `property-scoped` macht `.a`, `.b` und `.c` zu identischen Re
 }
 ```
 
-Mit `element-scoped` erhielte jedes Element unabhängig festgelegte Werte für `width` und `height`.
+Mit `element-scoped` hätte jedes Element unabhängig ermittelte `width`- und `height`-Werte.
 
-Das Schlüsselwort `property-index-scoped` ist bei Kurzschreibweisen nützlich, wenn jede Position einen eigenen gemeinsam verwendeten Wert benötigt:
+Das Schlüsselwort `property-index-scoped` ist bei Kurzschreibweisen nützlich, wenn für jede Position ein eigener gemeinsam verwendeter Wert benötigt wird:
 
 ```css
 .a,
@@ -131,11 +131,11 @@ Das Schlüsselwort `property-index-scoped` ist bei Kurzschreibweisen nützlich, 
 }
 ```
 
-Alle drei Elemente erhalten denselben oberen Rand, denselben rechten Rand und so weiter. Die vier Randwerte unterscheiden sich jedoch voneinander.
+Alle drei Elemente erhalten denselben oberen Abstand, denselben rechten Abstand und so weiter. Die vier Abstandswerte unterscheiden sich jedoch voneinander.
 
 #### Benutzerdefinierte Namen
 
-Ein allein verwendetes `<dashed-ident>` (z. B. `--custom-name`) stellt seinen Basiswert global bereit: Jeder `random()`-Aufruf im Dokument mit derselben Kennung erhält dasselbe Ergebnis. Dadurch werden `.a`, `.b` und `.c` zu identischen Quadraten, da jeder `width`- und `height`-Wert zum selben Wert aufgelöst wird:
+Ein allein verwendeter `<dashed-ident>` (z. B. `--custom-name`) teilt seinen Basiswert global: Jeder `random()`-Aufruf im Dokument mit derselben Kennung erhält dasselbe Ergebnis. Dadurch werden `.a`, `.b` und `.c` zu identischen Quadraten, da jeder `width`- und `height`-Wert zum selben Wert aufgelöst wird:
 
 ```css
 .a,
@@ -146,7 +146,7 @@ Ein allein verwendetes `<dashed-ident>` (z. B. `--custom-name`) stellt seinen Ba
 }
 ```
 
-Kombinieren Sie ein `<dashed-ident>` mit einem Schlüsselwort für den Geltungsbereich, um die gemeinsame Verwendung einzuschränken. Mit `property-scoped` bleibt der Wert über Elemente hinweg gemeinsam, wird aber nach Eigenschaften getrennt:
+Kombinieren Sie einen `<dashed-ident>` mit einem Gültigkeitsbereichsschlüsselwort, um diese gemeinsame Verwendung einzuschränken. Mit `property-scoped` bleibt der Wert elementübergreifend gleich, wird aber nach Eigenschaft unterschieden:
 
 ```css
 .a,
@@ -157,7 +157,7 @@ Kombinieren Sie ein `<dashed-ident>` mit einem Schlüsselwort für den Geltungsb
 }
 ```
 
-`element-scoped` verknüpft dagegen `width` und `height` innerhalb jedes Elements, gibt aber jedem Element einen eigenen Wert. Dadurch werden `.a`, `.b` und `.c` zu Quadraten unterschiedlicher Größe:
+Mit `element-scoped` bleiben dagegen `width` und `height` innerhalb jedes Elements miteinander verknüpft, während jedes Element einen eigenen Wert erhält. So werden `.a`, `.b` und `.c` zu Quadraten unterschiedlicher Größe:
 
 ```css
 .a,
@@ -170,7 +170,7 @@ Kombinieren Sie ein `<dashed-ident>` mit einem Schlüsselwort für den Geltungsb
 
 #### Automatisches Verhalten
 
-Wenn der erste Parameter weggelassen oder ausdrücklich auf `auto` gesetzt wird, wird aus dem Eigenschaftsnamen und der Position automatisch eine Kennung erzeugt. Dieses Verhalten kann dazu führen, dass Zufallsbasiswerte unerwartet gemeinsam verwendet werden.
+Wird der erste Parameter weggelassen oder ausdrücklich auf `auto` gesetzt, wird aus dem Eigenschaftsnamen und der Position automatisch eine Kennung erzeugt. Dieses Verhalten kann dazu führen, dass Zufallsbasiswerte unerwartet gemeinsam verwendet werden.
 
 ```css
 .foo {
@@ -188,21 +188,21 @@ Wenn der erste Parameter weggelassen oder ausdrücklich auf `auto` gesetzt wird,
 }
 ```
 
-Wenn `<random-key>` den Standardwert hat oder ausdrücklich auf `auto` gesetzt ist, erzeugt der User-Agent nach festen Regeln anhand des Eigenschaftsnamens und der Reihenfolge automatisch einen Seed-Namen, auch _Kennung zur gemeinsamen Verwendung generierter Werte_ genannt. Deshalb können `random()`-Funktionen denselben Seed-Namen und somit denselben Zufallsbasiswert erhalten. In diesem Beispiel ist die Kennung für die `random()`-Funktion im `width`-Eigenschaftswert bei `.foo` und `.foo:hover` identisch. Der Wert ändert sich daher zwischen den Zuständen nicht. Ebenso haben die ersten beiden `random()`-Funktionen in beiden `margin`-Deklarationen jeweils dieselbe Kennung. Die ersten beiden Werte der `margin`-Kurzschreibweise bleiben deshalb beim Darüberfahren mit der Maus unverändert: Der obere und der rechte Rand von `bar` bleiben gleich, während der untere und der linke Rand unabhängige Zufallswerte erhalten. Wenn jede `random()`-Funktion einen unabhängigen Wert erhalten soll, geben Sie jeweils ein eindeutiges {{cssxref("dashed-ident")}} an.
+Wenn für `<random-key>` der Standardwert gilt oder ausdrücklich `auto` angegeben wird, erzeugt der User Agent nach festen Regeln auf Grundlage des Eigenschaftsnamens und der Reihenfolge automatisch einen Seed-Namen, auch _Kennung für die gemeinsame Verwendung erzeugter Werte_ genannt. Deshalb können `random()`-Funktionen denselben Seed-Namen und damit denselben Zufallsbasiswert erhalten. In diesem Beispiel ist die erzeugte Kennung für die `random()`-Funktion im `width`-Eigenschaftswert bei `.foo` und `.foo:hover` gleich. Der Wert ändert sich daher zwischen den Zuständen nicht. Ebenso haben die jeweils ersten beiden `random()`-Funktionen in beiden `margin`-Deklarationen dieselbe erzeugte Kennung. Das bedeutet, dass sich die ersten beiden Werte der `margin`-Kurzschreibweise beim Darüberfahren mit der Maus nicht ändern: Der obere und rechte Abstand von `bar` bleiben gleich, während der untere und linke Abstand unabhängige Zufallswerte erhalten. Um für jede `random()`-Funktion einen unabhängigen Wert zu erhalten, geben Sie jeweils einen eindeutigen {{cssxref("dashed-ident")}} an.
 
 ### Benutzerdefinierte Eigenschaften
 
-Wie bei allen CSS-Funktionen bleibt eine `random()`-Funktion innerhalb des Werts einer benutzerdefinierten Eigenschaft eine Funktion. Sie verhält sich wie eine Textersetzung und speichert keinen einzelnen Rückgabewert.
+Wie bei allen CSS-Funktionen bleibt der Wert eine Funktion, wenn `random()` im Wert einer benutzerdefinierten Eigenschaft enthalten ist. Er verhält sich wie eine Textersetzung und speichert keinen einzelnen Rückgabewert.
 
 ```css
 --random-size: random(1px, 100px);
 ```
 
-In diesem Beispiel „speichert“ die benutzerdefinierte Eigenschaft `--random-size` das zufällig erzeugte Ergebnis nicht. Beim Parsen von `var(--random-size)` wird der Ausdruck praktisch durch `random(1px, 100px)` ersetzt. Jede Verwendung erzeugt damit einen neuen `random()`-Funktionsaufruf mit einem eigenen Basiswert, der vom jeweiligen Kontext abhängt.
+In diesem Beispiel „speichert“ die benutzerdefinierte Eigenschaft `--random-size` das zufällig erzeugte Ergebnis nicht. Beim Parsen von `var(--random-size)` wird der Ausdruck faktisch durch `random(1px, 100px)` ersetzt. Somit entsteht bei jeder Verwendung ein neuer `random()`-Funktionsaufruf mit einem eigenen Basiswert, der vom jeweiligen Kontext abhängt.
 
-Anders verhält es sich bei der Verwendung von `random()`, wenn eine benutzerdefinierte Eigenschaft mit {{cssxref("@property")}} registriert wird. Registrierte benutzerdefinierte Eigenschaften berechnen Zufallswerte und speichern sie.
+Anders verhält es sich, wenn `random()` bei der Registrierung einer benutzerdefinierten Eigenschaft mit {{cssxref("@property")}} verwendet wird. Registrierte benutzerdefinierte Eigenschaften berechnen Zufallswerte und speichern sie.
 
-Da `--defaultSize` im folgenden Beispiel registriert ist, werden `.a`, `.b` und `.c` gleich große Quadrate sein. Ihre Farben werden jedoch zufällig sein, da `--random-angle` nicht registriert wurde:
+Da `--defaultSize` im folgenden Beispiel registriert ist, werden `.a`, `.b` und `.c` zu gleich großen Quadraten. Ihre Farben sind jedoch zufällig, da `--random-angle` nicht registriert wurde:
 
 ```css
 @property --defaultSize {
@@ -228,17 +228,17 @@ Da `--defaultSize` im folgenden Beispiel registriert ist, werden `.a`, `.b` und 
 
 ## Barrierefreiheit
 
-Da `random()` einen unbekannten Wert innerhalb eines Bereichs erzeugen kann, haben Sie keine vollständige Kontrolle über das Ergebnis. Dies kann zu Ergebnissen führen, die nicht barrierefrei sind. Wenn Sie beispielsweise mit `random()` eine Textfarbe erzeugen, könnte deren Kontrast zum Hintergrund zu gering sein. Berücksichtigen Sie daher den Kontext, in dem `random()` verwendet wird, und stellen Sie sicher, dass die Ergebnisse stets barrierefrei sind.
+Da `random()` einen unbekannten Wert innerhalb eines Bereichs erzeugen kann, haben Sie keine vollständige Kontrolle über das Ergebnis. Dies kann zu Ergebnissen führen, die nicht barrierefrei sind. Wenn Sie beispielsweise mit `random()` eine Textfarbe erzeugen, kann deren Kontrast zum Hintergrund zu gering sein. Berücksichtigen Sie daher den Kontext, in dem Sie `random()` verwenden, und stellen Sie sicher, dass die Ergebnisse stets barrierefrei sind.
 
 ## Beispiele
 
 ### Grundlegende Verwendung
 
-In diesem Beispiel erzeugen wir zufällige Farben für einige runde Abzeichen, um die grundlegende Verwendung der Funktion `random()` zu zeigen.
+In diesem Beispiel erzeugen wir zufällige Farben für einige runde Abzeichen, um die grundlegende Verwendung der Funktion `random()` zu demonstrieren.
 
 #### HTML
 
-Wir fügen fünf Abzeichen hinzu: eines mit der Klasse `desaturated` und zwei mit der Klasse `unique`.
+Wir fügen fünf Abzeichen ein, eines mit der Klasse `desaturated` und zwei mit der Klasse `unique`.
 
 ```html
 <div class="badge"></div>
@@ -250,7 +250,7 @@ Wir fügen fünf Abzeichen hinzu: eines mit der Klasse `desaturated` und zwei mi
 
 #### CSS
 
-Wir stellen die fünf Abzeichen als Kreise dar. Innerhalb einer {{cssxref("color_value/hsl()")}}-Farbfunktion verwenden wir `random()`, um den {{cssxref("angle")}} des {{cssxref("hue")}} festzulegen. Mit `property-scoped` verwenden das standardmäßige `badge` und das Abzeichen mit `desaturated` denselben Zufallsbasiswert. Letzteres erhält dadurch eine weniger gesättigte Variante desselben {{cssxref("hue")}}. Für die Abzeichen mit `unique` überschreiben wir dies anschließend: Indem der Parameter für die gemeinsame Verwendung des Basiswerts seinen Standardwert `auto` behält, erhalten sie einen tatsächlich zufälligen `hue`.
+Wir stellen die fünf Abzeichen als Kreise dar. Innerhalb einer {{cssxref("color_value/hsl()")}}-Farbfunktion verwenden wir `random()`, um den {{cssxref("angle")}} des {{cssxref("hue")}} festzulegen. Wir setzen `property-scoped`, damit das Standardabzeichen und das Abzeichen mit `desaturated` denselben Zufallsbasiswert verwenden. Letzteres erhält dadurch eine weniger gesättigte Variante desselben {{cssxref("hue")}}. Für die Abzeichen mit `unique` überschreiben wir diese Einstellung: Indem wir für den Parameter zur gemeinsamen Verwendung des Basiswerts den Standardwert `auto` gelten lassen, erhalten sie jeweils einen unabhängigen zufälligen `hue`.
 
 ```css
 .badge {
@@ -284,13 +284,13 @@ Wir stellen die fünf Abzeichen als Kreise dar. Innerhalb einer {{cssxref("color
 
 {{EmbedLiveSample('basic_usage', '100%', '300px')}}
 
-### Gemeinsame Verwendung von Zufallswerten zwischen Eigenschaften
+### Gemeinsame Verwendung von Zufallswerten durch verschiedene Eigenschaften
 
-In diesem Beispiel erstellen wir einen Sternenhintergrund. Damit zeigen wir, wie sich ein `<dashed-ident>` mit `element-scoped` kombinieren lässt, um innerhalb eines Elements einen Zufallsbasiswert zwischen Eigenschaften gemeinsam zu verwenden, ohne ihn zwischen Elementen zu teilen.
+In diesem Beispiel erstellen wir einen sternenübersäten Hintergrund. Damit zeigen wir, wie sich ein `<dashed-ident>` mit `element-scoped` kombinieren lässt, sodass Eigenschaften innerhalb eines einzelnen Elements denselben Zufallsbasiswert verwenden, verschiedene Elemente jedoch nicht.
 
 #### HTML
 
-Wir fügen fünf Partikel hinzu, die alle denselben Klassennamen haben.
+Wir fügen fünf Partikel ein, die alle denselben Klassennamen haben.
 
 ```html
 <div class="particle"></div>
@@ -302,7 +302,7 @@ Wir fügen fünf Partikel hinzu, die alle denselben Klassennamen haben.
 
 #### CSS
 
-Alle Partikel haben dieselben Stile. Wir verwenden die Funktion `random()` für die Werte von {{cssxref("height")}}, {{cssxref("width")}}, {{cssxref("top")}} und {{cssxref("left")}}, um Größe und Position jedes Partikels zufällig festzulegen. Für `height` und `width` kombinieren wir ein `<dashed-ident>` mit `element-scoped`. So wird jeder Partikel zu einem Kreis (seine Höhe entspricht seiner Breite), dessen Größe unabhängig von den anderen bestimmt wird. Bei `top` und `left` bleibt es beim Standardwert `auto`, sodass jede Achse unabhängig positioniert wird.
+Alle Partikel haben dieselben Stile. Für die Werte von {{cssxref("height")}}, {{cssxref("width")}}, {{cssxref("top")}} und {{cssxref("left")}} verwenden wir `random()`, um Größe und Position jedes Partikels zufällig festzulegen. Für `height` und `width` kombinieren wir einen `<dashed-ident>` mit `element-scoped`. So ist jeder Partikel ein Kreis (seine Höhe entspricht seiner Breite), seine Größe wird jedoch unabhängig von den anderen festgelegt. Bei `top` und `left` bleibt es beim Standardwert `auto`, sodass die Position auf jeder Achse unabhängig bestimmt wird.
 
 ```css
 body {
@@ -347,6 +347,8 @@ body {
 
 ## Siehe auch
 
+- {{cssxref("random-item()")}}
+- {{cssxref("random-key")}}
 - {{cssxref("calc()")}}
 - Modul [CSS-Einheiten und -Werte](/de/docs/Web/CSS/Guides/Values_and_units)
 - {{jsxref("Math.random()")}}

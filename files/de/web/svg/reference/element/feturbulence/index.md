@@ -2,29 +2,36 @@
 title: <feTurbulence>
 slug: Web/SVG/Reference/Element/feTurbulence
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<feTurbulence>`** [SVG](/de/docs/Web/SVG) Filter-Primitive erzeugt ein Bild unter Verwendung der [Perlin-Turbulenzfunktion](https://en.wikipedia.org/wiki/Perlin_noise). Es ermöglicht die Synthese künstlicher Texturen wie Wolken oder Marmor. Das resultierende Bild wird den gesamten Unterbereich des Filter-Primitives ausfüllen.
+Das **`<feTurbulence>`**-[SVG](/de/docs/Web/SVG)-Filterprimitiv erzeugt mithilfe der [Perlin-Rauschfunktion](https://en.wikipedia.org/wiki/Perlin_noise) ein Bild. Damit lassen sich künstliche Texturen wie Wolken oder Marmor erzeugen. Das resultierende Bild füllt den gesamten Teilbereich des Filterprimitivs aus.
 
-Wie andere Filter-Primitives behandelt es Farbbestandteile standardmäßig im `linearRGB` {{Glossary("color_space", "Farbraum")}}. Sie können {{svgattr("color-interpolation-filters")}} verwenden, um stattdessen `sRGB` zu nutzen.
+Wie andere Filterprimitive verarbeitet es Farbkomponenten standardmäßig im `linearRGB`-{{Glossary("color_space", "Farbraum")}}. Mit {{svgattr("color-interpolation-filters")}} können Sie stattdessen `sRGB` verwenden.
 
-## Nutzungskontext
+## Verwendungskontext
 
 {{svginfo}}
 
 ## Attribute
+
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
 
 - {{SVGAttr("baseFrequency")}}
 - {{SVGAttr("numOctaves")}}
 - {{SVGAttr("seed")}}
 - {{SVGAttr("stitchTiles")}}
 - {{SVGAttr("type")}}
-- [Filter-Primitive-Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
+- [Attribute für Filterprimitive](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGFETurbulenceElement`](/de/docs/Web/API/SVGFETurbulenceElement) Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGFETurbulenceElement`](/de/docs/Web/API/SVGFETurbulenceElement).
 
 ## Beispiel
 
@@ -64,7 +71,7 @@ Dieses Element implementiert die [`SVGFETurbulenceElement`](/de/docs/Web/API/SVG
 
 ## Siehe auch
 
-- [SVG Filter-Primitive-Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes), einschließlich {{SVGAttr('result')}}.
+- [Attribute für SVG-Filterprimitive](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes), einschließlich {{SVGAttr('result')}}.
 - {{SVGElement("filter")}}
 - {{SVGElement("animate")}}
 - {{SVGElement("set")}}
@@ -83,4 +90,4 @@ Dieses Element implementiert die [`SVGFETurbulenceElement`](/de/docs/Web/API/SVG
 - {{SVGElement("feOffset")}}
 - {{SVGElement("feSpecularLighting")}}
 - {{SVGElement("feTile")}}
-- [SVG Anleitung: Filtereffekte](/de/docs/Web/SVG/Tutorials/SVG_from_scratch/Filter_effects)
+- [SVG-Tutorial: Filtereffekte](/de/docs/Web/SVG/Tutorials/SVG_from_scratch/Filter_effects)

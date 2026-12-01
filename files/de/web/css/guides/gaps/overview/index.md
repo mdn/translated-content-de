@@ -1,26 +1,26 @@
 ---
-title: Übersicht über CSS-Gaps und Eigenschaften für Gap-Dekorationen
-short-title: Gaps und Gap-Dekorationen
+title: Überblick über CSS-Abstände und Eigenschaften für Abstandsdekorationen
+short-title: Abstände und Abstandsdekorationen
 slug: Web/CSS/Guides/Gaps/Overview
 l10n:
-  sourceCommit: e57c161bccdd08db7e46922255e1dc3ea74058d4
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
-Das Modul [CSS-Gaps](/de/docs/Web/CSS/Guides/Gaps) definiert Eigenschaften, mit denen Sie den Abstand zwischen Zeilen und Spalten in CSS-Layouts mit [Grid](/de/docs/Web/CSS/Guides/Grid_layout), [Flexbox](/de/docs/Web/CSS/Guides/Flexible_box_layout) und [mehreren Spalten](/de/docs/Web/CSS/Guides/Multicol_layout) steuern können. Das Modul definiert außerdem Eigenschaften zum Zeichnen dekorativer Linien innerhalb dieser Abstände. Diese Linien werden als _Rules_ oder _Gap-Dekorationen_ bezeichnet.
+Das Modul [CSS-Abstände](/de/docs/Web/CSS/Guides/Gaps) definiert Eigenschaften, mit denen Sie den Abstand zwischen Zeilen und Spalten in CSS-[Grid-](/de/docs/Web/CSS/Guides/Grid_layout), [Flexbox-](/de/docs/Web/CSS/Guides/Flexible_box_layout) und [mehrspaltigen Layouts](/de/docs/Web/CSS/Guides/Multicol_layout) steuern können. Das Modul definiert außerdem Eigenschaften zum Zeichnen dekorativer Linien innerhalb dieser Abstände. Diese Linien werden als _Trennlinien_ oder _Abstandsdekorationen_ bezeichnet.
 
-Dieser Leitfaden stellt Gap-Dekorationen und die Eigenschaften vor, mit denen Sie ihr Erscheinungsbild steuern.
+Dieser Leitfaden stellt Abstandsdekorationen und die Eigenschaften vor, mit denen sich ihr Erscheinungsbild steuern lässt.
 
-## Einführung in Gap-Rules
+## Einführung in Trennlinien innerhalb von Abständen
 
-Mit den [CSS-Gap-Eigenschaften](/de/docs/Web/CSS/Guides/Gaps#properties) können Sie in der Mitte jedes {{Glossary("gutters", "Zwischenraums")}} (oder _Gaps_) in mehrspaltigen, Grid- und Flexbox-Layouts Linien zeichnen. Während {{cssxref("margin")}} und {{cssxref("padding")}} den sichtbaren Abstand um einzelne Boxen festlegen, bestimmen Sie mit den Eigenschaften des CSS-Gaps-Moduls den Abstand zwischen benachbarten Boxen innerhalb eines Layouts. Sie können allen oder nur bestimmten Gaps Rules hinzufügen, deren Breite, Farbe und Einzüge steuern und diese Eigenschaften animieren.
+Mit den [CSS-Eigenschaften für Abstände](/de/docs/Web/CSS/Guides/Gaps#properties) lassen sich Linien in der Mitte jedes {{Glossary("gutters", "Zwischenraums")}} (oder _Abstands_) in mehrspaltigen, Grid- und Flexbox-Layouts zeichnen. Während {{cssxref("margin")}} und {{cssxref("padding")}} den sichtbaren Abstand um einzelne Boxen festlegen, bestimmen die Eigenschaften des Moduls für CSS-Abstände den Abstand zwischen benachbarten Boxen innerhalb eines Layouts. Sie können in jedem Abstand oder nur in ausgewählten Abständen Trennlinien hinzufügen, deren Breite, Farbe und Einzüge steuern und diese Eigenschaften animieren.
 
-Ursprünglich waren Spaltenabstände und ihre Dekorationen auf [mehrspaltige CSS-Layouts](/de/docs/Web/CSS/Guides/Multicol_layout) beschränkt. Sie konnten Breite, Farbe und Stil der Spalten-Rules festlegen, aber alle Rules hatten dasselbe Erscheinungsbild und erstreckten sich über die gesamte Blockdimension.
+Ursprünglich waren Spaltenabstände und ihre Dekorationen auf [mehrspaltige CSS-Layouts](/de/docs/Web/CSS/Guides/Multicol_layout) beschränkt. Sie konnten Breite, Farbe und Stil der Spaltentrennlinien festlegen, aber alle Trennlinien hatten dasselbe Erscheinungsbild und erstreckten sich über die gesamte Blockdimension.
 
-Grid-Layouts unterstützen seit jeher Abstände zwischen Zeilen und Spalten, ursprünglich jedoch keine Dekorationen in diesen Abständen. Bevor Rules auf alle Layouts mit Gaps ausgeweitet wurden, waren zum Zeichnen von Linien zwischen Zeilen und Spalten in Grid- und Flexbox-Layouts Behelfslösungen nötig, etwa Hintergrundbilder, Rahmen um alle Elemente oder sogar absolut positionierte Überlagerungen.
+Grid-Layouts unterstützen seit jeher Abstände zwischen Zeilen und Spalten, zunächst jedoch keine Dekorationen in diesen Abständen. Bevor Trennlinien für alle Layouts mit Abständen verfügbar wurden, waren zum Zeichnen von Linien zwischen Zeilen und Spalten in Grid- und Flexbox-Layouts Behelfslösungen erforderlich, etwa Hintergrundbilder, Rahmen um alle Elemente oder sogar absolut positionierte Overlays.
 
-Mit dem CSS-Gaps-Modul können Sie Spalten- und Zeilenabstände für alle Layout-Container mit Gaps definieren und Rules in der Mitte horizontaler und vertikaler Gaps zeichnen. Diese Rules wirken sich nicht auf das Box-Modell aus.
+Mit dem Modul für CSS-Abstände können Sie Spalten- und Zeilenabstände für alle Layout-Container definieren, die Abstände unterstützen, und Trennlinien in der Mitte sowohl horizontaler als auch vertikaler Abstände zeichnen. Diese Trennlinien beeinflussen das Box-Modell nicht.
 
-Dieses Beispiel zeigt die grundlegenden Funktionen für Gap-Dekorationen: Zwischen den Grid-Zeilen befinden sich lindgrüne Rules, zwischen den Spalten dunkelviolette.
+Dieses Beispiel zeigt die grundlegenden Funktionen für Abstandsdekorationen: Zwischen den Grid-Zeilen und -Spalten verlaufen Trennlinien in `lime` beziehungsweise `darkviolet`.
 
 ```css live-sample___basic live-sample___overlap live-sample___breaking live-sample___ends live-sample___visibility
 .grid {
@@ -75,54 +75,54 @@ Dieses Beispiel zeigt die grundlegenden Funktionen für Gap-Dekorationen: Zwisch
 
 {{EmbedLiveSample("Basic", "", "210")}}
 
-## Die Größe von Gaps festlegen
+## Größe von Abständen festlegen
 
-Mit der Kurzschreibweise {{cssxref("gap")}} und ihren Einzel-Eigenschaften ({{cssxref("column-gap")}} und {{cssxref("row-gap")}}) legen Sie den Abstand zwischen benachbarten Spalten und Zeilen innerhalb eines Layouts fest. So entstehen die Gaps, in denen Rules gezeichnet werden können.
+Mit der Kurzschreibweise {{cssxref("gap")}} und ihren zugehörigen Eigenschaften ({{cssxref("column-gap")}} und {{cssxref("row-gap")}}) können Sie den Abstand zwischen benachbarten Spalten und Zeilen innerhalb eines Layouts festlegen. Dadurch entstehen die Abstände, in denen Trennlinien gezeichnet werden können.
 
-- {{cssxref("column-gap")}}: Ein Wert vom Typ {{cssxref("&lt;line-width&gt;")}} oder {{cssxref("&lt;length-percentage&gt;")}}. Er kann eines der Schlüsselwörter `thin`, `medium` oder `thick` oder ein positiver {{cssxref("length")}}- oder {{cssxref("percentage")}}-Wert sein und legt die Breite des Abstands zwischen Spalten fest. Der Standardwert ist `0` bei Flexbox und Grid sowie `1em` bei mehrspaltigen Layouts.
+- {{cssxref("column-gap")}}: Ein {{cssxref("&lt;line-width&gt;")}}- oder {{cssxref("&lt;length-percentage&gt;")}}-Wert. Dies kann eines der Schlüsselwörter `thin`, `medium` oder `thick` oder ein positiver {{cssxref("length")}}- beziehungsweise {{cssxref("percentage")}}-Wert sein. Die Eigenschaft legt die Breite des Abstands zwischen Spalten fest. Der Standardwert ist `0` in Flexbox- und Grid-Layouts und `1em` in mehrspaltigen Layouts.
 - {{cssxref("row-gap")}}: Verwendet dieselben Werte wie `column-gap` und legt die Breite des Abstands zwischen Zeilen fest.
-- {{cssxref("gap")}}: Legt mit einem oder zwei Werten zugleich `row-gap` und `column-gap` fest, und zwar in dieser Reihenfolge.
+- {{cssxref("gap")}}: Legt mit einem oder zwei Werten gleichzeitig `row-gap` und `column-gap` fest, und zwar in dieser Reihenfolge.
 
-Auch wenn diese Eigenschaften zunächst intuitiv erscheinen, unterscheiden sich die Standardgröße und die Behandlung von [Prozentwerten für Gaps](/de/docs/Web/CSS/Guides/Gaps/Defining_gaps#specifying_gap_values_as_percentages) je nach Layouttyp und danach, ob der Container eine feste Größe hat. Im Leitfaden [CSS-Gaps definieren](/de/docs/Web/CSS/Guides/Gaps/Defining_gaps) erfahren Sie, wie Sie Gaps in Grid-, Flexbox- und mehrspaltigen Layouts dimensionieren und wie Prozentwerte aufgelöst werden.
+Auch wenn diese Eigenschaften zunächst einfach erscheinen, unterscheiden sich die Standardgröße und die Behandlung von [Prozentwerten für Abstände](/de/docs/Web/CSS/Guides/Gaps/Defining_gaps#specifying_gap_values_as_percentages) je nach Layouttyp und danach, ob der Container eine feste Größe hat. Im Leitfaden [CSS-Abstände definieren](/de/docs/Web/CSS/Guides/Gaps/Defining_gaps) erfahren Sie, wie Sie Abstände in Grid-, Flexbox- und mehrspaltigen Layouts festlegen und wie Prozentwerte aufgelöst werden.
 
-## Das Erscheinungsbild von Rules festlegen
+## Erscheinungsbild von Trennlinien festlegen
 
-Die Eigenschaften `column-rule-*` und `row-rule-*` steuern Breite, Farbe und Stil von Rules in Spalten- beziehungsweise Zeilenabständen. Die `rule-*`-Kurzschreibweisen wenden dieselben Werte auf Spalten- und Zeilen-Rules an.
+Die Eigenschaften `column-rule-*` und `row-rule-*` steuern Breite, Farbe und Stil von Trennlinien in Spalten- beziehungsweise Zeilenabständen. Die Kurzschreibweisen `rule-*` wenden dieselben Werte auf Spalten- und Zeilentrennlinien an.
 
-Alle Eigenschaften in diesem Abschnitt akzeptieren eine kommagetrennte Liste von Werten. So können Sie die Gaps innerhalb eines Containers unterschiedlich dekorieren. Mit der Funktion {{cssxref("repeat()")}} innerhalb der Liste können Sie Werte eine bestimmte Anzahl von Malen oder so oft wie nötig wiederholen, um alle Rules zu gestalten.
+Alle Eigenschaften in diesem Abschnitt akzeptieren eine durch Kommas getrennte Werteliste. So können die Abstandsdekorationen innerhalb eines Containers unterschiedlich aussehen. Mit der Funktion {{cssxref("repeat()")}} können Sie innerhalb der Liste Werte eine bestimmte Anzahl von Malen oder so oft wie nötig wiederholen, um alle Trennlinien zu gestalten.
 
-Zu den `column-rule-*`-Eigenschaften gehören:
+Zu den Eigenschaften `column-rule-*` gehören:
 
-- {{cssxref("column-rule")}}: Kurzschreibweise, die {{cssxref("line-width")}}, {{cssxref("line-style")}} und {{cssxref("&lt;color&gt;")}} der Spalten-Rules festlegt.
-- {{cssxref("column-rule-color")}}: Legt die Farben der Spalten-Rules fest. Der Standardwert ist `currentcolor`.
-- {{cssxref("column-rule-style")}}: Legt die Linienstile der Spalten-Rules fest. Mögliche Werte sind `solid`, `dashed`, `dotted`, `double`, `groove`, `ridge`, `inset`, `outset`, `none` und `hidden`.
-- {{cssxref("column-rule-width")}}: Legt die Breiten der Spalten-Rules fest. Mögliche Werte sind `thin`, `medium`, `thick` oder ein positiver {{cssxref("length")}}-Wert.
+- {{cssxref("column-rule")}}: Kurzschreibweise zum Festlegen von {{cssxref("line-width")}}, {{cssxref("line-style")}} und {{cssxref("&lt;color&gt;")}} der Spaltentrennlinien.
+- {{cssxref("column-rule-color")}}: Legt die Farben der Spaltentrennlinien fest. Der Standardwert ist `currentcolor`.
+- {{cssxref("column-rule-style")}}: Legt die Linienstile der Spaltentrennlinien fest. Mögliche Werte sind `solid`, `dashed`, `dotted`, `double`, `groove`, `ridge`, `inset`, `outset`, `none` und `hidden`.
+- {{cssxref("column-rule-width")}}: Legt die Breiten der Spaltentrennlinien fest. Mögliche Werte sind `thin`, `medium` oder `thick` sowie ein positiver {{cssxref("length")}}-Wert.
 
-Die folgenden `row-rule-*`-Eigenschaften verwenden dieselbe Syntax wie ihre `column-rule-*`-Entsprechungen:
+Die folgenden Eigenschaften `row-rule-*` verwenden dieselbe Syntax wie ihre entsprechenden `column-rule-*`-Eigenschaften:
 
-- {{cssxref("row-rule")}}: Kurzschreibweise, die `<line-width>`, `<line-style>` und `<color>` der Zeilen-Dekorationslinie festlegt.
-- {{cssxref("row-rule-color")}}: Die Farben der in Zeilenabständen gezeichneten Rules. Der Standardwert ist `currentcolor`.
-- {{cssxref("row-rule-style")}}: Die Linienstile der in Zeilenabständen gezeichneten Rules.
-- {{cssxref("row-rule-width")}}: Die Breiten der in Zeilenabständen gezeichneten Rules.
+- {{cssxref("row-rule")}}: Kurzschreibweise zum Festlegen von `<line-width>`, `<line-style>` und `<color>` der Zeilentrennlinie.
+- {{cssxref("row-rule-color")}}: Die Farben der Trennlinien in Zeilenabständen. Der Standardwert ist `currentcolor`.
+- {{cssxref("row-rule-style")}}: Die Linienstile der Trennlinien in Zeilenabständen.
+- {{cssxref("row-rule-width")}}: Die Breiten der Trennlinien in Zeilenabständen.
 
-Die folgenden `rule-*`-Kurzschreibweisen akzeptieren dieselben Werte wie die entsprechenden `column-*`-Eigenschaften und wenden dieselbe Werteliste auf beide Achsen an:
+Die folgenden Kurzschreibweisen `rule-*` akzeptieren dieselben Werte wie ihre zugehörigen `column-*`-Eigenschaften und wenden dieselbe Werteliste auf beide Achsen an:
 
 - {{cssxref("rule")}}: Setzt `column-rule` und `row-rule` auf denselben Wert.
 - {{cssxref("rule-color")}}: Setzt `column-rule-color` und `row-rule-color` auf denselben Wert.
 - {{cssxref("rule-style")}}: Setzt `column-rule-style` und `row-rule-style` auf denselben Wert.
 - {{cssxref("rule-width")}}: Setzt `column-rule-width` und `row-rule-width` auf denselben Wert.
 
-Weitere Informationen zum Festlegen von Farben, Breiten und Stilen für Rules sowie zur Verwendung der Funktion `repeat()` finden Sie unter [Rules für CSS-Gaps definieren](/de/docs/Web/CSS/Guides/Gaps/Defining_rules).
+Weitere Informationen zum Festlegen von Farben, Breiten und Stilen der Trennlinien sowie zur Verwendung der Funktion `repeat()` finden Sie unter [CSS-Trennlinien in Abständen definieren](/de/docs/Web/CSS/Guides/Gaps/Defining_rules).
 
-## Rules in Segmente unterteilen
+## Trennlinien in Segmente aufteilen
 
-In Grid- und mehrspaltigen Layouts erstrecken sich Rules standardmäßig über die gesamte Block- und Inline-Dimension des Containers. Mit den `*-rule-break`-Eigenschaften können Sie Linien, die sich über mehrere Zeilen oder Spalten erstrecken, in Segmente unterteilen. Das Verhalten an Kreuzungspunkten legen Sie mit den folgenden Eigenschaften fest:
+In Grid- und mehrspaltigen Layouts erstrecken sich Trennlinien standardmäßig über die gesamte Block- und Inline-Dimension des Containers. Mit den Eigenschaften `*-rule-break` können Linien, die sich über mehrere Zeilen oder Spalten erstrecken, in mehrere Segmente aufgeteilt werden. Mit den folgenden Eigenschaften legen Sie fest, ob Trennlinien an Schnittpunkten unterbrochen werden:
 
-- {{cssxref("column-rule-break")}}: Die Schlüsselwörter `none`, `normal` oder `intersection` geben an, ob Spalten-Rules an Zeilenabständen unterbrochen werden oder durchgehend verlaufen.
-- {{cssxref("row-rule-break")}}: Die Schlüsselwörter `none`, `normal` oder `intersection` geben an, ob Zeilen-Rules an Spaltenabständen unterbrochen werden oder durchgehend verlaufen.
+- {{cssxref("column-rule-break")}}: Die Schlüsselwörter `none`, `normal` und `intersection` legen fest, ob Spaltentrennlinien an Zeilenabständen unterbrochen werden oder durchgehend verlaufen.
+- {{cssxref("row-rule-break")}}: Die Schlüsselwörter `none`, `normal` und `intersection` legen fest, ob Zeilentrennlinien an Spaltenabständen unterbrochen werden oder durchgehend verlaufen.
 - {{cssxref("rule-break")}}: Setzt `column-rule-break` und `row-rule-break` auf denselben Wert.
 
-Im Vergleich zum ersten Beispiel sind die Zeilen-Rules hier an den Spaltenabständen in einzelne Segmente unterteilt, während die Spalten-Rules durchgehend verlaufen:
+Aufbauend auf dem ersten Beispiel haben wir hier die Zeilentrennlinien an den Spaltenabständen in separate Segmente aufgeteilt, während die Spaltentrennlinien durchgehend bleiben:
 
 ```css live-sample___breaking
 .grid {
@@ -141,19 +141,19 @@ Im Vergleich zum ersten Beispiel sind die Zeilen-Rules hier an den Spaltenabstä
 
 {{EmbedLiveSample("Breaking", "", "210")}}
 
-Wenn Linien unterbrochen werden, enden innere Segmente standardmäßig am Rand des Gaps, ohne in ihn hineinzureichen. Segmente, die an den Containerrand angrenzen, werden dagegen bis zum Rand der [Content-Box](/de/docs/Web/CSS/Reference/Values/box-edge#content-box) des Containers gezeichnet.
+Wenn Trennlinien unterbrochen werden, enden innere Segmente standardmäßig am Rand des Abstands, ohne in ihn hineinzuragen. Segmente, die an den Containerrand angrenzen, werden dagegen bis zum Rand der [Content-Box](/de/docs/Web/CSS/Reference/Values/box-edge#content-box) des Containers gezeichnet.
 
-## Die Länge von Rule-Segmenten steuern
+## Länge von Trennliniensegmenten steuern
 
-Mit den `*-rule-inset-*`-Eigenschaften können Sie Rule-Segmente verkürzen oder verlängern. Sie verschieben die Segmentenden relativ zu den Stellen, an denen die Segmente normalerweise beginnen oder enden würden.
+Mit den Eigenschaften `*-rule-inset-*` können Sie Trennliniensegmente verkürzen oder verlängern. Sie verschieben die Segmentenden relativ zu den Positionen, an denen die Segmente normalerweise beginnen oder enden würden.
 
-Standardmäßig werden durchgehende Rules von einem Ende des Containers bis zum anderen gezeichnet. Rules enden am Containerrand, wenn dort keine weiteren Rule-Segmente vorhanden sind; diese Rules haben zwei als _Cap_ bezeichnete Segmentenden. Der Anfang ist der _Cap-Start_-Rand, das Ende der _Cap-End_-Rand.
+Standardmäßig werden durchgehende Trennlinien von einem Ende des Containers bis zum anderen gezeichnet. Wo keine weiteren Trennliniensegmente vorhanden sind, enden sie am Containerrand; diese Trennlinien haben zwei Segmentenden vom Typ _cap_. Der Anfang ist die _cap-start_-Kante, das Ende die _cap-end_-Kante.
 
-Wird eine Rule in Segmente unterteilt, hängt die Art des Randes davon ab, ob er auf andere Rule-Segmente trifft. Spalten-Rules kreuzen Zeilen-Rules an inneren _Verbindungspunkten_. Beginnt oder endet ein Rule-Segment an einem inneren Verbindungspunkt, an dem weitere Rule-Segmente vorhanden sind, handelt es sich um einen _Junction-Start_- beziehungsweise _Junction-End_-Rand.
+Wird eine Trennlinie in Segmente aufgeteilt, hängt der Kantentyp davon ab, ob an der jeweiligen Kante weitere Trennliniensegmente zusammentreffen. Spaltentrennlinien schneiden Zeilentrennlinien an inneren _Verbindungsstellen_. Beginnt oder endet ein Trennliniensegment an einer inneren Verbindungsstelle mit weiteren Segmenten, handelt es sich bei diesen Kanten um _junction-start_- beziehungsweise _junction-end_-Kanten.
 
-Die `*-rule-inset-junction-*`-Eigenschaften bestimmen die Endpunkte an Gap-Verbindungspunkten, an denen weitere Segmente vorhanden sind. Die `*-rule-inset-cap-*`-Eigenschaften verschieben dagegen Endpunkte, an denen keine weiteren Rule-Segmente vorhanden sind. Dazu gehören Endpunkte an den Inline- und Blockrändern des Containers sowie an Kreuzungspunkten, an denen die Eigenschaft {{cssxref("rule-visibility-items")}} verhindert, dass andere Segmente gezeichnet werden.
+Die Eigenschaften `*-rule-inset-junction-*` legen die Endpunkte an Verbindungsstellen innerhalb von Abständen fest, an denen weitere Segmente vorhanden sind. Die Eigenschaften `*-rule-inset-cap-*` passen dagegen Endpunkte an, an denen keine weiteren Trennliniensegmente vorhanden sind. Dazu gehören Endpunkte an den Inline- und Blockkanten des Containers sowie an Schnittpunkten, an denen die Eigenschaft {{cssxref("rule-visibility-items")}} das Zeichnen weiterer Segmente verhindert.
 
-Im folgenden Beispiel verlaufen die Spalten-Rules durchgehend, werden aber mit der Kurzschreibweise {{cssxref("column-rule-inset-cap")}} oben und unten jeweils um `10px` verkürzt. Die Zeilen-Rules werden mit der Eigenschaft `row-rule-break` an den Rändern der Spaltenabstände in Segmente unterteilt. Wir haben `row-rule-inset-cap` auf `-20px` gesetzt, um ihre Cap-Enden um `20px` nach außen zu verlängern. Außerdem haben wir {{cssxref("row-rule-inset-junction")}} auf `10px` gesetzt, um die Segmente an ihren Junction-Enden um `10px` zu verkürzen. Alternativ hätten wir die Kurzschreibweise {{cssxref("row-rule-inset")}} auf `-20px / 10px` setzen können. Damit werden die Einzüge für Cap- und Junction-Enden in dieser Reihenfolge festgelegt.
+Im folgenden Beispiel verlaufen die Spaltentrennlinien durchgehend, werden aber mithilfe der Kurzschreibweise {{cssxref("column-rule-inset-cap")}} oben und unten jeweils um `10px` verkürzt. Die Zeilentrennlinien werden durch die Eigenschaft `row-rule-break` an den Rändern der Spaltenabstände in Segmente aufgeteilt. Wir haben `row-rule-inset-cap` auf `-20px` gesetzt, um ihre Enden vom Typ _cap_ um `20px` nach außen zu verlängern. Außerdem haben wir {{cssxref("row-rule-inset-junction")}} auf `10px` gesetzt, um die Segmente an ihren Verbindungsstellen um `10px` zu verkürzen. Alternativ hätten wir die Kurzschreibweise {{cssxref("row-rule-inset")}} auf `-20px / 10px` setzen können. Damit werden die Einzüge für _cap_-Enden und Verbindungsstellen in dieser Reihenfolge festgelegt.
 
 ```css live-sample___ends
 .grid {
@@ -192,77 +192,77 @@ Im folgenden Beispiel verlaufen die Spalten-Rules durchgehend, werden aber mit d
 
 {{EmbedLiveSample("ends", "", "320")}}
 
-### Eigenschaften für Einzüge von Spalten-Rules
+### Eigenschaften für Einzüge von Spaltentrennlinien
 
-Mit den `column-rule-inset-*`-Eigenschaften können Sie die Cap- und Junction-Ränder von Spaltensegmenten einrücken und so deren Anfang, Ende oder beides steuern.
+Mit den Eigenschaften `column-rule-inset-*` können Sie die Kanten vom Typ _cap_ und an Verbindungsstellen von Spaltensegmenten einrücken und so den Anfang, das Ende oder beides steuern.
 
-#### Eigenschaften für Cap-Einzüge von Spalten-Rules
+#### Eigenschaften für Einzüge an _cap_-Enden von Spaltentrennlinien
 
-Die `column-rule-inset-cap-*`-Eigenschaften legen den Abstand zwischen einem Segmentende und dem Containerrand oder einem Gap-Verbindungspunkt fest, an dem keine weiteren Gap-Dekorationssegmente vorhanden sind. Positive Werte verkürzen das Segment, negative Werte verlängern es. Die Eigenschaften akzeptieren `<inset-value>`-Werte: entweder einen `<length-percentage>`-Wert oder das Schlüsselwort `overlap-join`. Ein `<length-percentage>`-Wert legt den Abstand zwischen dem oberen oder unteren Ende des Spaltensegments und dem angrenzenden Zeilenabstand oder Containerrand fest. Das Schlüsselwort `overlap-join` wird für Cap-Ränder zu `0` aufgelöst. Endet das Segment am Containerrand, werden Prozentwerte zu `0` aufgelöst. Andernfalls beziehen sich Prozentwerte auf die Größe des Zeilenabstands zuzüglich eines durch die Eigenschaft {{cssxref("align-content")}} hinzugefügten Abstands.
+Die Eigenschaften `column-rule-inset-cap-*` legen den Abstand zwischen einem Segmentende und dem Containerrand oder einer Verbindungsstelle innerhalb eines Abstands fest, an der keine weiteren Abstandsdekorationssegmente vorhanden sind. Positive Werte verkürzen das Segment, negative Werte verlängern es. Die Eigenschaften akzeptieren `<inset-value>`-Werte: entweder einen `<length-percentage>`-Wert oder das Schlüsselwort `overlap-join`. Ein `<length-percentage>`-Wert legt den Abstand zwischen der Ober- oder Unterkante des Spaltensegments und dem benachbarten Zeilenabstand beziehungsweise Containerrand fest. Das Schlüsselwort `overlap-join` wird für _cap_-Kanten zu `0` aufgelöst. Endet das Segment am Containerrand, werden Prozentwerte zu `0` aufgelöst. Andernfalls beziehen sich Prozentwerte auf die Größe des Zeilenabstands zuzüglich eines durch die Eigenschaft {{cssxref("align-content")}} hinzugefügten Abstands.
 
-- {{cssxref("column-rule-inset-cap-end")}}: Legt den Abstand zwischen dem Ende des Spalten-Rule-Segments und – je nachdem, ob das Segment am oberen Containerrand oder an einem inneren Verbindungspunkt beginnt – dem Anfangsrand des Containers beziehungsweise dem unteren Rand des Zeilenzwischenraums fest.
+- {{cssxref("column-rule-inset-cap-end")}}: Legt den Abstand zwischen dem Ende des Spaltentrennliniensegments und – je nachdem, ob das Segment am oberen Containerrand oder an einer inneren Verbindungsstelle beginnt – der Anfangskante des Containers beziehungsweise der Unterkante des Zeilenzwischenraums fest.
 
-- {{cssxref("column-rule-inset-cap-start")}}: Legt den Abstand zwischen dem Anfang beziehungsweise oberen Ende des Spalten-Rule-Segments und – je nachdem, ob das Segment am oberen Containerrand oder an einem inneren Verbindungspunkt beginnt – dem Anfangsrand des Containers beziehungsweise dem unteren Rand des Zeilenzwischenraums fest.
+- {{cssxref("column-rule-inset-cap-start")}}: Legt den Abstand zwischen dem Anfang beziehungsweise der Oberkante des Spaltentrennliniensegments und – je nachdem, ob das Segment am oberen Containerrand oder an einer inneren Verbindungsstelle beginnt – der Anfangskante des Containers beziehungsweise der Unterkante des Zeilenzwischenraums fest.
 
-- Kurzschreibweise {{cssxref("column-rule-inset-cap")}}: Legt `column-rule-inset-cap-start` und `column-rule-inset-cap-end` mit einem oder zwei `<inset-value>`-Werten fest. Geben Sie nur einen Wert an, werden beide Eigenschaften darauf gesetzt. Bei zwei Werten legt der erste `column-rule-inset-cap-start` und der zweite `column-rule-inset-cap-end` fest.
+- {{cssxref("column-rule-inset-cap")}} als Kurzschreibweise: Legt sowohl `column-rule-inset-cap-start` als auch `column-rule-inset-cap-end` mit einem oder zwei `<inset-value>`-Werten fest. Wenn Sie nur einen Wert angeben, erhalten beide Eigenschaften diesen Wert. Bei zwei Werten legt der erste `column-rule-inset-cap-start` und der zweite `column-rule-inset-cap-end` fest.
 
-#### Eigenschaften für Junction-Einzüge von Spalten-Rules
+#### Eigenschaften für Einzüge an Verbindungsstellen von Spaltentrennlinien
 
-Die `column-rule-inset-junction-*`-Eigenschaften legen an Verbindungspunkten mit anderen Rule-Segmenten den Abstand zwischen dem Segment und dem Rand des Zeilenzwischenraums fest. Positive Werte verkürzen das Segment; negative Werte und das Schlüsselwort `overlap-join` verlängern es. Prozentwerte beziehen sich auf die Größe des Zeilenabstands zuzüglich eines durch die Eigenschaft {{cssxref("align-content")}} hinzugefügten Abstands.
+Die Eigenschaften `column-rule-inset-junction-*` legen den Abstand zwischen dem Segment und dem Rand des Zeilenzwischenraums an Verbindungsstellen mit anderen Trennliniensegmenten fest. Positive Werte verkürzen das Segment, während negative Werte und das Schlüsselwort `overlap-join` es verlängern. Prozentwerte beziehen sich auf die Größe des Zeilenabstands zuzüglich eines durch die Eigenschaft {{cssxref("align-content")}} hinzugefügten Abstands.
 
-- {{cssxref("column-rule-inset-junction-end")}}: Legt den Abstand zwischen dem Ende beziehungsweise unteren Rand des Spalten-Rule-Segments und dem oberen Rand des darunterliegenden Zeilenzwischenraums fest.
+- {{cssxref("column-rule-inset-junction-end")}}: Legt den Abstand zwischen dem Ende beziehungsweise der Unterkante des Spaltentrennliniensegments und der Oberkante des Zeilenzwischenraums unterhalb des Segments fest.
 
-- {{cssxref("column-rule-inset-junction-start")}}: Legt den Abstand zwischen dem Anfang beziehungsweise oberen Rand des Spalten-Rule-Segments und dem unteren Rand des darüberliegenden Zeilenzwischenraums fest.
+- {{cssxref("column-rule-inset-junction-start")}}: Legt den Abstand zwischen dem Anfang beziehungsweise der Oberkante des Spaltentrennliniensegments und der Unterkante des Zeilenzwischenraums oberhalb des Segments fest.
 
-- Kurzschreibweise {{cssxref("column-rule-inset-junction")}}: Legt `column-rule-inset-junction-start` und `column-rule-inset-junction-end` mit einem oder zwei Werten fest. Geben Sie nur einen Wert an, werden beide Eigenschaften darauf gesetzt. Bei zwei Werten legt der erste `column-rule-inset-junction-start` und der zweite `column-rule-inset-junction-end` fest.
+- {{cssxref("column-rule-inset-junction")}} als Kurzschreibweise: Legt `column-rule-inset-junction-start` und `column-rule-inset-junction-end` mit einem oder zwei Werten fest. Wenn Sie nur einen Wert angeben, erhalten beide Eigenschaften diesen Wert. Bei zwei Werten legt der erste `column-rule-inset-junction-start` und der zweite `column-rule-inset-junction-end` fest.
 
-#### Kurzschreibweisen für Cap- und Junction-Einzüge von Spalten-Rules
+#### Kurzschreibweisen für _cap_-Enden und Verbindungsstellen von Spaltentrennlinien
 
-Mit den `column-rule-inset-*`-Eigenschaften können Sie Cap- und Junction-Einzüge auf denselben Wert setzen. Mit der Kurzschreibweise `column-rule-inset` lassen sich die Ränder dagegen unabhängig voneinander festlegen:
+Mit den Eigenschaften `column-rule-inset-*` können Sie Einzüge an _cap_-Enden und Verbindungsstellen auf denselben Wert setzen. Mit der Kurzschreibweise `column-rule-inset` lassen sich für die Kanten dagegen unabhängige Werte festlegen:
 
 - {{cssxref("column-rule-inset-end")}}: Ein einzelner `<inset-value>`-Wert setzt `column-rule-inset-cap-end` und `column-rule-inset-junction-end` auf denselben Wert.
 
 - {{cssxref("column-rule-inset-start")}}: Ein einzelner `<inset-value>`-Wert setzt `column-rule-inset-cap-start` und `column-rule-inset-junction-start` auf denselben Wert.
 
-- Kurzschreibweise {{cssxref("column-rule-inset")}}: Legt `column-rule-inset-cap-start`, `column-rule-inset-cap-end`, `column-rule-inset-junction-start` und `column-rule-inset-junction-end` mit einem bis vier `<inset-value>`-Werten fest. Wenn die Cap-Einzüge andere Werte als die Junction-Einzüge erhalten sollen, trennen Sie sie durch einen Schrägstrich (`/`). Diese Eigenschaft bietet mehr Kontrolle als die Kurzschreibweisen `column-rule-inset-end` und `column-rule-inset-start`, da Sie Cap- und Junction-Ränder auf unterschiedliche Werte setzen können.
+- {{cssxref("column-rule-inset")}} als Kurzschreibweise: Legt `column-rule-inset-cap-start`, `column-rule-inset-cap-end`, `column-rule-inset-junction-start` und `column-rule-inset-junction-end` mit einem bis vier `<inset-value>`-Werten fest. Wenn sich die Einzüge an _cap_-Enden von denen an Verbindungsstellen unterscheiden sollen, trennen Sie die Werte mit einem Schrägstrich (`/`). Diese Eigenschaft bietet mehr Kontrolle als die Kurzschreibweisen `column-rule-inset-end` und `column-rule-inset-start`, da Sie für _cap_-Kanten und Kanten an Verbindungsstellen unterschiedliche Werte festlegen können.
 
-### Eigenschaften für Einzüge von Zeilen-Rules
+### Eigenschaften für Einzüge von Zeilentrennlinien
 
-Mit den `row-rule-inset-*`-Eigenschaften können Sie Zeilensegmente verkürzen oder verlängern. Sie verschieben die Enden der Zeilensegmente relativ zu den Stellen, an denen die Segmente normalerweise beginnen oder enden würden. Ob der linke oder der rechte Rand der Anfangsrand ist, hängt vom Schreibmodus ab: Bei Sprachen mit Schreibrichtung von links nach rechts, etwa Englisch, ist links der Anfangsrand und rechts der Endrand.
+Mit den Eigenschaften `row-rule-inset-*` können Sie Zeilensegmente verkürzen oder verlängern. Sie verschieben die Enden der Zeilensegmente relativ zu den Positionen, an denen die Segmente normalerweise beginnen oder enden würden. Ob die linke oder die rechte Kante die Anfangskante ist, hängt vom Schreibmodus ab: In von links nach rechts geschriebenen Sprachen wie Englisch ist die linke Kante der Anfang und die rechte Kante das Ende.
 
-#### Eigenschaften für Cap-Einzüge von Zeilen-Rules
+#### Eigenschaften für Einzüge an _cap_-Enden von Zeilentrennlinien
 
-Wie die `column-rule-inset-cap-*`-Eigenschaften legen auch die `row-rule-inset-cap-*`-Eigenschaften den Abstand zwischen dem Cap-Rand eines Segments und dem Containerrand oder einem Gap-Verbindungspunkt fest, an dem keine weiteren Segmente vorhanden sind. Die `<length-percentage>`-Werte bestimmen den Abstand zwischen dem linken oder rechten Segmentrand und dem rechten oder linken Rand des Spaltenzwischenraums an inneren Verbindungspunkten ohne weiteres Gap-Dekorationssegment beziehungsweise dem linken oder rechten Containerrand. Prozentwerte beziehen sich auf die Größe des angrenzenden Spaltenabstands zuzüglich eines durch die Eigenschaft {{cssxref("justify-content")}} hinzugefügten Abstands. Liegt das Segmentende am Containerrand, werden Prozentwerte zu `0` aufgelöst. Auch der Wert `overlap-join` wird zu `0` aufgelöst.
+Wie die Eigenschaften `column-rule-inset-cap-*` legen auch die Eigenschaften `row-rule-inset-cap-*` den Abstand zwischen einer Segmentkante vom Typ _cap_ und dem Container oder einer Verbindungsstelle innerhalb eines Abstands fest, an der keine weiteren Segmente vorhanden sind. `<length-percentage>`-Werte legen den Abstand zwischen der linken oder rechten Kante des Segments und der rechten oder linken Kante des Spaltenzwischenraums an inneren Verbindungsstellen ohne weiteres Abstandsdekorationssegment beziehungsweise dem linken oder rechten Containerrand fest. Prozentwerte beziehen sich auf die Größe des angrenzenden Spaltenabstands zuzüglich eines durch die Eigenschaft {{cssxref("justify-content")}} hinzugefügten Abstands. Liegt das Segmentende am Containerrand, werden Prozentwerte zu `0` aufgelöst. Auch der Wert `overlap-join` wird zu `0` aufgelöst.
 
-- {{cssxref("row-rule-inset-cap-end")}}: Legt den Abstand zwischen dem Ende des Zeilensegments und dem Containerrand oder dem Rand eines Spaltenabstands fest, an dem kein weiteres Gap-Dekorationssegment vorhanden ist. Ob dies der linke oder der rechte Segmentrand ist, hängt vom Schreibmodus ab.
+- {{cssxref("row-rule-inset-cap-end")}}: Legt den Abstand zwischen dem Ende des Zeilensegments und dem Containerrand oder dem Rand eines Spaltenabstands fest, an dem kein weiteres Abstandsdekorationssegment vorhanden ist. Ob es sich dabei um die linke oder rechte Kante des Segments handelt, hängt vom Schreibmodus ab.
 
-- {{cssxref("row-rule-inset-cap-start")}}: Entspricht `row-rule-inset-cap-end`, gilt jedoch für den Anfangsrand statt für den Endrand des Segments.
+- {{cssxref("row-rule-inset-cap-start")}}: Entspricht `row-rule-inset-cap-end`, gilt jedoch für die Anfangs- statt für die Endkante des Segments.
 
-- Kurzschreibweise {{cssxref("row-rule-inset-cap")}}: Ein oder zwei `<inset-value>`-Werte legen `row-rule-inset-cap-start` und `row-rule-inset-cap-end` fest. Geben Sie nur einen Wert an, werden beide Eigenschaften darauf gesetzt. Bei zwei Werten wird `row-rule-inset-cap-start` auf den ersten und `row-rule-inset-cap-end` auf den zweiten Wert gesetzt.
+- {{cssxref("row-rule-inset-cap")}} als Kurzschreibweise: Ein oder zwei `<inset-value>`-Werte legen `row-rule-inset-cap-start` und `row-rule-inset-cap-end` fest. Wenn Sie nur einen Wert angeben, erhalten beide Eigenschaften diesen Wert. Bei zwei Werten wird `row-rule-inset-cap-start` auf den ersten und `row-rule-inset-cap-end` auf den zweiten Wert gesetzt.
 
-#### Eigenschaften für Junction-Einzüge von Zeilen-Rules
+#### Eigenschaften für Einzüge an Verbindungsstellen von Zeilentrennlinien
 
-Die `row-rule-inset-junction-*`-Eigenschaften legen an Verbindungspunkten mit anderen Rule-Segmenten den Abstand zwischen dem Segment und dem Rand des Spaltenzwischenraums fest. Positive Werte verkürzen die Segmente; negative Werte und das Schlüsselwort `overlap-join` verlängern sie. Prozentwerte beziehen sich auf die Größe des Spaltenabstands zuzüglich eines durch die Eigenschaft {{cssxref("justify-content")}} hinzugefügten Abstands.
+Die Eigenschaften `row-rule-inset-junction-*` legen den Abstand zwischen dem Segment und dem Rand des Spaltenzwischenraums an Verbindungsstellen mit anderen Trennliniensegmenten fest. Positive Werte verkürzen die Segmente, während negative Werte und das Schlüsselwort `overlap-join` sie verlängern. Prozentwerte beziehen sich auf die Größe des Spaltenabstands zuzüglich eines durch die Eigenschaft {{cssxref("justify-content")}} hinzugefügten Abstands.
 
-- {{cssxref("row-rule-inset-junction-end")}}: Legt den Abstand zwischen dem Segmentende und dem Anfang des Spaltenabstands fest. Ob `end` die linke oder rechte Seite des Segments bezeichnet, hängt vom Schreibmodus ab.
+- {{cssxref("row-rule-inset-junction-end")}}: Legt den Abstand zwischen dem Ende des Segments und dem Anfang des Spaltenabstands fest. Ob `end` die linke oder rechte Seite des Segments bezeichnet, hängt vom Schreibmodus ab.
 
-- {{cssxref("row-rule-inset-junction-start")}}: Legt den Abstand zwischen dem Segmentanfang und dem Ende des Spaltenabstands fest.
+- {{cssxref("row-rule-inset-junction-start")}}: Legt den Abstand zwischen dem Anfang des Segments und dem Ende des Spaltenabstands fest.
 
-- Kurzschreibweise {{cssxref("row-rule-inset-junction")}}: Ein oder zwei `<inset-value>`-Werte legen `row-rule-inset-junction-start` und `row-rule-inset-junction-end` fest. Geben Sie nur einen Wert an, werden beide Eigenschaften darauf gesetzt. Bei zwei Werten legt der erste `row-rule-inset-junction-start` und der zweite `row-rule-inset-junction-end` fest.
+- {{cssxref("row-rule-inset-junction")}} als Kurzschreibweise: Ein oder zwei `<inset-value>`-Werte legen `row-rule-inset-junction-start` und `row-rule-inset-junction-end` fest. Wenn Sie nur einen Wert angeben, erhalten beide Eigenschaften diesen Wert. Bei zwei Werten legt der erste `row-rule-inset-junction-start` und der zweite `row-rule-inset-junction-end` fest.
 
-#### Kurzschreibweisen für Cap- und Junction-Einzüge von Zeilen-Rules
+#### Kurzschreibweisen für _cap_-Enden und Verbindungsstellen von Zeilentrennlinien
 
-Mit den `row-rule-inset-*`-Eigenschaften können Sie Cap- und Junction-Einzüge auf denselben Wert setzen. Mit der Kurzschreibweise `row-rule-inset` lassen sich die Ränder von Zeilensegmenten dagegen unabhängig voneinander festlegen:
+Mit den Eigenschaften `row-rule-inset-*` können Sie Einzüge an _cap_-Enden und Verbindungsstellen auf denselben Wert setzen. Mit der Kurzschreibweise `row-rule-inset` lassen sich für die Kanten von Zeilensegmenten dagegen unabhängige Werte festlegen:
 
 - {{cssxref("row-rule-inset-end")}}: Setzt `row-rule-inset-cap-end` und `row-rule-inset-junction-end` auf denselben `<inset-value>`-Wert.
 
 - {{cssxref("row-rule-inset-start")}}: Setzt `row-rule-inset-cap-start` und `row-rule-inset-junction-start` auf denselben `<inset-value>`-Wert.
 
-- Kurzschreibweise {{cssxref("row-rule-inset")}}: Legt `row-rule-inset-cap-start`, `row-rule-inset-cap-end`, `row-rule-inset-junction-start` und `row-rule-inset-junction-end` mit einem bis vier `<inset-value>`-Werten fest. Wenn die Cap-Einzüge andere Werte als die Junction-Einzüge erhalten sollen, trennen Sie sie durch einen Schrägstrich (`/`). Diese Eigenschaft bietet mehr Kontrolle als die Kurzschreibweisen `row-rule-inset-end` und `row-rule-inset-start`, da Sie Anfangs- und Endränder von Cap- und Junction-Bereichen der Zeilensegmente auf unterschiedliche Werte setzen können.
+- {{cssxref("row-rule-inset")}} als Kurzschreibweise: Legt `row-rule-inset-cap-start`, `row-rule-inset-cap-end`, `row-rule-inset-junction-start` und `row-rule-inset-junction-end` mit einem bis vier `<inset-value>`-Werten fest. Wenn sich die Einzüge an _cap_-Enden von denen an Verbindungsstellen unterscheiden sollen, trennen Sie die Werte mit einem Schrägstrich (`/`). Diese Eigenschaft bietet mehr Kontrolle als die Kurzschreibweisen `row-rule-inset-end` und `row-rule-inset-start`, da Sie für die Anfangs- und Endkanten an _cap_-Enden und Verbindungsstellen unterschiedliche Werte festlegen können.
 
 ### Kurzschreibweisen für Spalten und Zeilen
 
-Wenn Sie Spalten- und Zeileneinzüge auf dieselben Werte setzen möchten, können Sie eine `rule-inset-*`-Kurzschreibweise verwenden:
+Wenn Sie Einzüge für Spalten und Zeilen auf dieselben Werte setzen möchten, können Sie eine `rule-inset-*`-Kurzschreibweise verwenden. Dazu gehören:
 
 - {{cssxref("rule-inset-cap")}}: Setzt `column-rule-inset-cap` und `row-rule-inset-cap` auf denselben Wert.
 
@@ -272,15 +272,15 @@ Wenn Sie Spalten- und Zeileneinzüge auf dieselben Werte setzen möchten, könne
 
 - {{cssxref("rule-inset-start")}}: Setzt `column-rule-inset-start` und `row-rule-inset-start` auf denselben Wert.
 
-- {{cssxref("rule-inset")}}: Setzt `column-rule-inset` und `row-rule-inset` auf dieselben Werte. Legt `rule-inset-cap-start`, `rule-inset-cap-end`, `rule-inset-junction-start` und `rule-inset-junction-end` mit einem bis vier `<inset-value>`-Werten fest. Wenn die Cap-Einzüge andere Werte als die Junction-Einzüge erhalten sollen, trennen Sie sie durch einen Schrägstrich (`/`).
+- {{cssxref("rule-inset")}}: Setzt `column-rule-inset` und `row-rule-inset` auf dieselben Werte. Die Eigenschaft legt `rule-inset-cap-start`, `rule-inset-cap-end`, `rule-inset-junction-start` und `rule-inset-junction-end` mit einem bis vier `<inset-value>`-Werten fest. Wenn sich die Einzüge an _cap_-Enden von denen an Verbindungsstellen unterscheiden sollen, trennen Sie die Werte mit einem Schrägstrich (`/`).
 
-Weitere Informationen zum Festlegen von Einzügen für CSS-Gap-Rules, einschließlich der Unterteilung von Rules in Segmente und der Steuerung von Einzügen an Cap- und Junction-Rändern, finden Sie unter [Rule-Einzüge definieren](/de/docs/Web/CSS/Guides/Gaps/Rule_insets).
+Weitere Informationen zu Einzügen von CSS-Trennlinien innerhalb von Abständen, einschließlich der Aufteilung von Trennlinien in Segmente und der Steuerung von Einzügen an _cap_-Enden und Verbindungsstellen, finden Sie unter [Einzüge von Trennlinien definieren](/de/docs/Web/CSS/Guides/Gaps/Rule_insets).
 
-## Die Sichtbarkeit von Rules steuern
+## Sichtbarkeit von Trennlinien steuern
 
-Sie können festlegen, ob Rule-Segmente in Bereichen von Gaps gezeichnet werden, die an leere Bereiche angrenzen.
+Sie können festlegen, ob Trennliniensegmente in Bereichen von Abständen gezeichnet werden, die an leere Flächen angrenzen.
 
-Beachten Sie in diesem Beispiel, dass neben den leeren Grid-Bereichen keine Rule-Segmente gezeichnet werden.
+Beachten Sie in diesem Beispiel, dass neben den leeren Grid-Bereichen keine Trennliniensegmente gezeichnet werden.
 
 ```css live-sample___visibility
 .grid {
@@ -310,17 +310,17 @@ Beachten Sie in diesem Beispiel, dass neben den leeren Grid-Bereichen keine Rule
 
 {{EmbedLiveSample("visibility", "", "340")}}
 
-Die folgenden Eigenschaften steuern, ob Rule-Segmente neben leeren Bereichen gezeichnet werden:
+Die folgenden Eigenschaften steuern, ob Trennliniensegmente neben leeren Bereichen gezeichnet werden:
 
-- {{cssxref("column-rule-visibility-items")}}: Legt fest, wo Segmente unterbrochener Spalten-Rules gezeichnet werden: in allen Spaltenabständen, nur wenn mindestens einer der angrenzenden Spaltenbereiche ein Element enthält oder nur wenn beide angrenzenden Spaltenbereiche jeweils ein Element enthalten. Gültige Werte sind die Schlüsselwörter `all`, `around`, `between` und `normal`.
-- {{cssxref("row-rule-visibility-items")}}: Entspricht `column-rule-visibility-items`, gilt jedoch für Zeilen-Rule-Segmente.
+- {{cssxref("column-rule-visibility-items")}}: Legt fest, wo unterbrochene Spaltentrennliniensegmente gezeichnet werden: in allen Spaltenabständen, nur wenn mindestens einer der beiden angrenzenden Spaltenbereiche ein Element enthält, oder nur wenn beide angrenzenden Spaltenbereiche ein Element enthalten. Gültige Werte sind die Schlüsselwörter `all`, `around`, `between` und `normal`.
+- {{cssxref("row-rule-visibility-items")}}: Entspricht `column-rule-visibility-items`, gilt jedoch für Zeilentrennliniensegmente.
 - {{cssxref("rule-visibility-items")}}: Setzt `column-rule-visibility-items` und `row-rule-visibility-items` auf denselben Wert.
 
-## Die Überlappung von Rules steuern
+## Überlappung von Trennlinien steuern
 
-Wenn Zeilen- und Spalten-Rules durchgehend verlaufen, überlappen sie sich an ihren Kreuzungspunkten. In Segmente unterteilte Rules überlappen sich ebenfalls, wenn ihre Junction-Einzüge auf `overlap-join` gesetzt sind. Auch negative Einzüge können dazu führen, dass sich Rule-Segmente überlappen – abhängig von der Größe des Gaps, der Größe der Rule und dem Einzugswert. Mit der Eigenschaft {{cssxref("rule-overlap")}} steuern Sie, ob Zeilen-Rules über Spalten-Rules gezeichnet werden oder umgekehrt.
+Wenn Zeilen- und Spaltentrennlinien durchgehend verlaufen, überlappen sie sich an ihren Schnittpunkten. In Segmente aufgeteilte Trennlinien überlappen sich ebenfalls, wenn ihre Einzüge an Verbindungsstellen auf `overlap-join` gesetzt sind. Abhängig von der Größe des Abstands, der Breite der Trennlinie und dem Einzugswert können auch negative Einzüge dazu führen, dass sich Trennliniensegmente überlappen. Mit der Eigenschaft {{cssxref("rule-overlap")}} können Sie festlegen, ob Zeilentrennlinien über Spaltentrennlinien gezeichnet werden oder umgekehrt.
 
-In dieser Erweiterung des ersten Beispiels auf dieser Seite haben wir festgelegt, dass Spalten-Rules an Kreuzungspunkten über Zeilen-Rules gezeichnet werden.
+Aufbauend auf dem ersten Beispiel auf dieser Seite haben wir festgelegt, dass Spaltentrennlinien an Schnittpunkten über den Zeilentrennlinien gezeichnet werden.
 
 ```css live-sample___overlap
 .grid {
@@ -338,12 +338,12 @@ In dieser Erweiterung des ersten Beispiels auf dieser Seite haben wir festgelegt
 
 {{EmbedLiveSample("overlap", "", "210")}}
 
-- {{cssxref("rule-overlap")}}: Legt mit dem Schlüsselwort `row-over-column` oder `column-over-row` die Zeichenreihenfolge an Stellen fest, an denen Zeilen- und Spalten-Rules überlappen.
+- {{cssxref("rule-overlap")}}: Legt mit dem Schlüsselwort `row-over-column` oder `column-over-row` die Zeichenreihenfolge an Stellen fest, an denen sich Zeilen- und Spaltentrennlinien überlappen.
 
 ## Siehe auch
 
-- [CSS-Gaps definieren](/de/docs/Web/CSS/Guides/Gaps/Defining_gaps)
-- [CSS-Rules definieren](/de/docs/Web/CSS/Guides/Gaps/Defining_rules)
-- Modul [CSS-Gaps](/de/docs/Web/CSS/Guides/Gaps)
+- [CSS-Abstände definieren](/de/docs/Web/CSS/Guides/Gaps/Defining_gaps)
+- [CSS-Trennlinien definieren](/de/docs/Web/CSS/Guides/Gaps/Defining_rules)
+- Modul [CSS-Abstände](/de/docs/Web/CSS/Guides/Gaps)
 - [Elemente in einem Flex-Container ausrichten](/de/docs/Web/CSS/Guides/Flexible_box_layout/Aligning_items)
 - [Box-Ausrichtung im Grid-Layout](/de/docs/Web/CSS/Guides/Box_alignment/In_grid_layout)

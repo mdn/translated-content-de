@@ -2,23 +2,34 @@
 title: <path>
 slug: Web/SVG/Reference/Element/path
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<path>`** [SVG](/de/docs/Web/SVG)-Element ist das generische Element zur Definition einer Form. Alle grundlegenden Formen können mit einem path-Element erstellt werden.
+Das **`<path>`**-Element von [SVG](/de/docs/Web/SVG) ist das allgemeine Element zum Definieren einer Form. Alle Grundformen können mit einem path-Element erstellt werden.
 
-## Nutzungskontext
+## Verwendungskontext
 
 {{svginfo}}
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA-Attribute
+
+- [ARIA-Attribute](/de/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("d")}}
-  - : Dieses Attribut definiert die Form des Pfades.
+  - : Dieses Attribut definiert die Form des Pfads.
     _Wertetyp_: **\<string>**; _Standardwert_: `''`; _Animierbar_: **ja**
 - {{SVGAttr("pathLength")}}
-  - : Dieses Attribut ermöglicht es Autoren, die Gesamtlänge des Pfades in Benutzereinheiten anzugeben.
-    _Wertetyp_: [**\<number>**](/de/docs/Web/SVG/Guides/Content_type#number); _Standardwert_: _none_; _Animierbar_: **ja**
+  - : Mit diesem Attribut können Autoren die Gesamtlänge des Pfads in Benutzereinheiten angeben.
+    _Wertetyp_: [**\<number>**](/de/docs/Web/SVG/Guides/Content_type#number); _Standardwert_: _keiner_; _Animierbar_: **ja**
 
 ## DOM-Schnittstelle
 
@@ -58,4 +69,4 @@ svg {
 ## Siehe auch
 
 - SVG-Grundformen: {{ SVGElement('circle') }}, {{ SVGElement('ellipse') }}, {{ SVGElement('line') }}, {{ SVGElement('polygon') }}, {{ SVGElement('polyline') }}, {{ SVGElement('rect') }}
-- [Das MDN SVG "Erste Schritte" Tutorial: Pfad](/de/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths)
+- [Das MDN-SVG-Tutorial „Erste Schritte“: Pfade](/de/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths)

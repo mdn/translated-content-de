@@ -2,41 +2,41 @@
 title: Ihre erste Website
 slug: Learn_web_development/Getting_started/Your_first_website
 l10n:
-  sourceCommit: 3e543cdfe8dddfb4774a64bf3decdcbab42a4111
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{PreviousMenuNext("Learn_web_development/Getting_started/Environment_setup/Command_line", "Learn_web_development/Getting_started/Your_first_website/What_will_your_website_look_like", "Learn_web_development/Getting_started")}}
 
-Dieses Modul führt Sie in die praktischen Aspekte der Webentwicklung ein. Sie werden die Assets sammeln und den Code schreiben, um eine einfache Webseite zu erstellen und sie dann zu veröffentlichen, damit sie weltweit sichtbar ist.
+Dieses Modul führt Sie in die praktische Webentwicklung ein. Sie stellen die benötigten Ressourcen zusammen und schreiben den Code für eine einfache Webseite. Anschließend veröffentlichen Sie sie, damit alle sie sehen können.
 
-Es erfordert viel Arbeit, um eine professionelle Website zu erstellen. Wenn Sie neu in der Webentwicklung sind, empfehlen wir, klein anzufangen. Sie werden nicht sofort ein weiteres Facebook bauen, aber es ist nicht schwierig, Ihre eigene einfache Website online zu erstellen. Deshalb beginnen wir hier.
+Eine professionelle Website zu erstellen, ist viel Arbeit. Wenn Sie neu in der Webentwicklung sind, empfehlen wir Ihnen daher, klein anzufangen. Sie werden nicht gleich das nächste Facebook entwickeln, aber eine eigene einfache Website online zu stellen, ist nicht schwer. Damit beginnen wir.
 
 ## Voraussetzungen
 
-Dieses Modul setzt kein Vorwissen über Webtechnologien voraus, aber Sie sollten sich bereits mit der Bedienung Ihres Betriebssystems auskennen, einschließlich der Verwendung des Dateisystems und des Surfens im Internet. Sie sollten einen Code-Editor und mehrere Webbrowser installiert haben.
+Dieses Modul setzt keine Vorkenntnisse über Webtechnologien voraus. Sie sollten jedoch bereits mit Ihrem Betriebssystem vertraut sein, einschließlich der Arbeit mit dem Dateisystem und des Surfens im Web. Außerdem sollten Sie einen Code-Editor und mehrere Webbrowser installiert haben.
 
-Falls dies nicht der Fall ist, empfehlen wir, zunächst das [Einrichtungsmodul](/de/docs/Learn_web_development/Getting_started/Environment_setup) zu durchlaufen.
+Falls das noch nicht der Fall ist, empfehlen wir Ihnen, zuerst das Modul [Entwicklungsumgebung einrichten](/de/docs/Learn_web_development/Getting_started/Environment_setup) durchzuarbeiten.
 
 ## Tutorials
 
-- [Wie wird Ihre Website aussehen?](/de/docs/Learn_web_development/Getting_started/Your_first_website/What_will_your_website_look_like)
-  - : Bevor Sie damit beginnen, den Code für Ihre Website zu schreiben, sollten Sie sie zunächst planen. Welche Informationen möchten Sie präsentieren? Welche Schriftarten und Farben verwenden Sie? Hier skizzieren wir eine einfache Methode, die Sie befolgen können, um den Inhalt und das Design Ihrer Website zu planen.
+- [Wie soll Ihre Website aussehen?](/de/docs/Learn_web_development/Getting_started/Your_first_website/What_will_your_website_look_like)
+  - : Bevor Sie anfangen, den Code für Ihre Website zu schreiben, sollten Sie sie planen. Welche Informationen möchten Sie präsentieren? Welche Schriftarten und Farben verwenden Sie? Hier stellen wir Ihnen eine einfache Methode vor, mit der Sie Inhalt und Design Ihrer Website planen können.
 
-- [Erstellung des Inhalts](/de/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content)
-  - : HTML (**H**yper**T**ext **M**arkup **L**anguage) ist der Code, der verwendet wird, um eine Webseite und deren Inhalt zu strukturieren. Beispielsweise kann der Inhalt in einem Satz von Absätzen, einer Liste mit Aufzählungspunkten oder unter Verwendung von Bildern und Datentabellen strukturiert werden. Dieser Artikel bietet ein grundlegendes Verständnis von HTML und dessen Funktionen und zeigt Ihnen, wie Sie die grundlegenden Inhalte für Ihre erste Website erstellen.
+- [Inhalte erstellen](/de/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content)
+  - : HTML (**H**yper**T**ext **M**arkup **L**anguage) ist der Code, mit dem eine Webseite und ihre Inhalte strukturiert werden. Inhalte können beispielsweise in Absätze, eine Aufzählung oder mithilfe von Bildern und Datentabellen gegliedert werden. Dieser Artikel vermittelt Ihnen ein grundlegendes Verständnis von HTML und seinen Funktionen und zeigt Ihnen, wie Sie die grundlegenden Inhalte Ihrer ersten Website erstellen.
 
-- [Stil des Inhalts](/de/docs/Learn_web_development/Getting_started/Your_first_website/Styling_the_content)
-  - : CSS (Cascading Style Sheets) ist der Code, der Webinhalte gestaltet. _Stil des Inhalts_ führt Sie durch das, was Sie für den Anfang benötigen. Wir beantworten Fragen wie: Wie mache ich Text rot? Wie bringe ich Inhalt dazu, an einem bestimmten Ort im (Webseiten-)Layout angezeigt zu werden? Wie dekoriere ich meine Webseite mit Hintergrundbildern und -farben?
+- [Inhalte gestalten](/de/docs/Learn_web_development/Getting_started/Your_first_website/Styling_the_content)
+  - : CSS (Cascading Style Sheets) ist der Code, mit dem Webinhalte gestaltet werden. _Inhalte gestalten_ erklärt, was Sie für den Einstieg benötigen. Wir beantworten Fragen wie: Wie färbe ich Text rot? Wie platziere ich Inhalte an einer bestimmten Stelle im Layout der Webseite? Wie gestalte ich meine Webseite mit Hintergrundbildern und Farben?
 
 - [Interaktivität hinzufügen](/de/docs/Learn_web_development/Getting_started/Your_first_website/Adding_interactivity)
-  - : JavaScript ist eine Programmiersprache, die Webseiten Interaktivität hinzufügt. Dies geschieht in Spielen, im Verhalten von Antworten, wenn Tasten gedrückt werden, oder bei der Dateneingabe in Formulare, mit dynamischem Styling, mit Animation usw. Dieser Artikel hilft Ihnen beim Einstieg in JavaScript und vertieft Ihr Verständnis dessen, was möglich ist.
+  - : JavaScript ist eine Programmiersprache, die Websites interaktiv macht. Das zeigt sich beispielsweise in Spielen, in Reaktionen auf Tastenklicks oder Formulareingaben, in dynamischer Gestaltung und in Animationen. Dieser Artikel hilft Ihnen beim Einstieg in JavaScript und zeigt Ihnen, welche Möglichkeiten es bietet.
 
-- [Veröffentlichen Ihrer Website](/de/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website)
-  - : Sobald Sie den Code geschrieben und die Dateien organisiert haben, die Ihre Website ausmachen, müssen Sie alles online stellen, damit andere darauf zugreifen können. Dieser Artikel erklärt, wie Sie Ihre Beispiel-Website mit wenig Aufwand online stellen.
+- [Ihre Website veröffentlichen](/de/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website)
+  - : Sobald Sie den Code geschrieben und die Dateien Ihrer Website organisiert haben, müssen Sie alles online stellen, damit andere Ihre Website finden können. Dieser Artikel erklärt, wie Sie Ihre Beispiel-Website mit wenig Aufwand online stellen.
 
 {{PreviousMenuNext("Learn_web_development/Getting_started/Environment_setup/Command_line", "Learn_web_development/Getting_started/Your_first_website/What_will_your_website_look_like", "Learn_web_development/Getting_started")}}
 
 ## Siehe auch
 
-- [Der Karrierepfad des Frontend-Entwicklers](https://scrimba.com/the-frontend-developer-career-path-c0j?via=mdn) <sup>[_MDN-Partner für Lerninhalte_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup>
-  - : [Scrimba's](https://scrimba.com/?via=mdn) _Frontend Developer Career Path_ vermittelt alles, was Sie wissen müssen, um ein kompetenter Frontend-Webentwickler zu werden, mit unterhaltsamen interaktiven Lektionen und Herausforderungen, kompetenten Lehrern und einer unterstützenden Gemeinschaft. Gehen Sie von null bis zur Landung Ihres ersten Frontend-Jobs! Viele der Kurskomponenten sind als eigenständige kostenlose Versionen verfügbar.
+- [Der Frontend Developer Path](https://scrimba.com/frontend-path-c0j?via=mdn) <sup>[_MDN-Lernpartner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup>
+  - : Der _Frontend Developer Path_ von [Scrimba](https://scrimba.com/?via=mdn) vermittelt Ihnen alles, was Sie brauchen, um als Frontend-Webentwickler kompetent zu arbeiten: mit unterhaltsamen interaktiven Lektionen und Aufgaben, fachkundigen Lehrkräften und einer unterstützenden Community. Beginnen Sie bei null und arbeiten Sie auf Ihren ersten Job in der Frontend-Entwicklung hin! Viele Bestandteile des Kurses sind auch einzeln und kostenlos verfügbar.

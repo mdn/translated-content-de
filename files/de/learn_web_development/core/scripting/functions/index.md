@@ -3,12 +3,12 @@ title: Funktionen – wiederverwendbare Codeblöcke
 short-title: Functions
 slug: Learn_web_development/Core/Scripting/Functions
 l10n:
-  sourceCommit: 1a2a5b56a689b441ebf3be91b90f15746c5a5a01
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Scripting/Test_your_skills/Loops","Learn_web_development/Core/Scripting/Build_your_own_function", "Learn_web_development/Core/Scripting")}}
 
-Ein weiteres grundlegendes Konzept beim Programmieren sind **Funktionen**. Mit ihnen können Sie Code für eine bestimmte Aufgabe in einem definierten Block zusammenfassen und diesen Code bei Bedarf mit einem kurzen Aufruf ausführen – statt ihn jedes Mal erneut zu schreiben. In diesem Artikel behandeln wir grundlegende Konzepte wie die Syntax von Funktionen, ihre Definition und ihren Aufruf sowie Gültigkeitsbereiche und Parameter.
+Ein weiteres grundlegendes Konzept beim Programmieren sind **Funktionen**. Sie ermöglichen es Ihnen, Code für eine bestimmte Aufgabe in einem definierten Block zu speichern und ihn bei Bedarf mit einem einzigen kurzen Aufruf auszuführen – statt denselben Code immer wieder schreiben zu müssen. In diesem Artikel befassen wir uns mit grundlegenden Konzepten rund um Funktionen: ihrer Syntax, ihrer Definition und ihrem Aufruf sowie Gültigkeitsbereichen und Parametern.
 
 <table>
   <tbody>
@@ -20,14 +20,14 @@ Ein weiteres grundlegendes Konzept beim Programmieren sind **Funktionen**. Mit i
       <th scope="row">Lernziele:</th>
       <td>
         <ul>
-          <li>Der Zweck von Funktionen: wiederverwendbare Codeblöcke zu erstellen, die bei Bedarf aufgerufen werden können.</li>
+          <li>Der Zweck von Funktionen: wiederverwendbare Codeblöcke erstellen, die bei Bedarf aufgerufen werden können.</li>
           <li>Funktionen werden in JavaScript überall verwendet.</li>
-          <li>Einige Funktionen sind im Browser integriert, andere werden von Entwicklerinnen und Entwicklern definiert.</li>
+          <li>Einige Funktionen sind im Browser integriert, andere werden selbst definiert.</li>
           <li>Der Unterschied zwischen Funktionen und Methoden.</li>
           <li>Funktionen aufrufen.</li>
           <li>Anonyme Funktionen und Arrow-Funktionen.</li>
-          <li>Funktionsparameter definieren und beim Funktionsaufruf Argumente übergeben.</li>
-          <li>Globaler Gültigkeitsbereich und Funktions- beziehungsweise Blockgültigkeitsbereich.</li>
+          <li>Funktionsparameter definieren und beim Aufruf Argumente übergeben.</li>
+          <li>Globaler Gültigkeitsbereich und Gültigkeitsbereich von Funktionen und Blöcken.</li>
           <li>Verstehen, was Callback-Funktionen sind.</li>
         </ul>
       </td>
@@ -37,15 +37,15 @@ Ein weiteres grundlegendes Konzept beim Programmieren sind **Funktionen**. Mit i
 
 ## Wo finde ich Funktionen?
 
-In JavaScript begegnen Ihnen Funktionen überall. Tatsächlich haben wir im bisherigen Kurs ständig Funktionen verwendet, ohne viel über sie zu sprechen. Jetzt ist es an der Zeit, Funktionen ausdrücklich zu betrachten und ihre Syntax kennenzulernen.
+In JavaScript begegnen Ihnen Funktionen überall. Tatsächlich haben wir im bisherigen Kurs bereits durchgehend Funktionen verwendet, aber noch kaum darüber gesprochen. Jetzt ist es an der Zeit, Funktionen ausdrücklich zu behandeln und ihre Syntax kennenzulernen.
 
-Fast immer, wenn Sie in JavaScript eine Struktur mit einem Klammerpaar – `()` – verwenden und es sich **nicht** um eine Sprachkonstruktion wie eine [for-Schleife](/de/docs/Learn_web_development/Core/Scripting/Loops#the_standard_for_loop), eine [while- oder do...while-Schleife](/de/docs/Learn_web_development/Core/Scripting/Loops#while_and_do...while) oder eine [if...else-Anweisung](/de/docs/Learn_web_development/Core/Scripting/Conditionals#if...else_statements) handelt, verwenden Sie eine Funktion.
+Fast immer, wenn Sie eine JavaScript-Konstruktion mit einem Klammerpaar – `()` – verwenden und es sich **nicht** um eine gängige Sprachkonstruktion wie eine [for-Schleife](/de/docs/Learn_web_development/Core/Scripting/Loops#the_standard_for_loop), eine [while- oder do...while-Schleife](/de/docs/Learn_web_development/Core/Scripting/Loops#while_and_do...while) oder eine [if...else-Anweisung](/de/docs/Learn_web_development/Core/Scripting/Conditionals#if...else_statements) handelt, verwenden Sie eine Funktion.
 
-## Integrierte Browserfunktionen
+## Im Browser integrierte Funktionen
 
-In diesem Kurs haben wir bereits häufig integrierte Browserfunktionen verwendet.
+In diesem Kurs haben wir bereits häufig im Browser integrierte Funktionen verwendet.
 
-Zum Beispiel jedes Mal, wenn wir einen Textstring bearbeitet haben:
+Jedes Mal, wenn wir beispielsweise eine Zeichenfolge bearbeitet haben:
 
 ```js
 const myText = "I am a string";
@@ -75,22 +75,22 @@ const myNumber = Math.random();
 // 0 and up to but not including 1, and returns that number
 ```
 
-Dabei haben wir jeweils eine _Funktion_ verwendet!
+Haben wir eine _Funktion_ verwendet!
 
 > [!NOTE]
-> Sie können diese Zeilen in die JavaScript-Konsole Ihres Browsers eingeben, um sich bei Bedarf noch einmal mit ihrer Funktionsweise vertraut zu machen.
+> Sie können diese Zeilen in die JavaScript-Konsole Ihres Browsers eingeben, um sich bei Bedarf ihre Funktionsweise noch einmal anzusehen.
 
-JavaScript bietet viele integrierte Funktionen, mit denen Sie nützliche Aufgaben erledigen können, ohne den gesamten Code selbst zu schreiben. Ein Teil des Codes, den Sie beim **Aufrufen** einer integrierten Browserfunktion ausführen, ließe sich nicht einmal in JavaScript schreiben. Viele dieser Funktionen greifen auf internen Browsercode zu, der größtenteils in systemnahen Sprachen wie C++ statt in Websprachen wie JavaScript geschrieben ist.
+Die JavaScript-Sprache verfügt über viele integrierte Funktionen, mit denen Sie nützliche Aufgaben erledigen können, ohne den gesamten Code selbst schreiben zu müssen. Tatsächlich ließe sich ein Teil des Codes, der beim **Aufrufen** einer integrierten Browserfunktion ausgeführt wird, gar nicht in JavaScript schreiben. Viele dieser Funktionen greifen auf Teile des zugrunde liegenden Browsercodes zu. Dieser ist größtenteils in systemnahen Sprachen wie C++ geschrieben, nicht in Websprachen wie JavaScript.
 
-Beachten Sie, dass nicht alle integrierten Browserfunktionen zum Kern der Sprache JavaScript gehören. Einige sind Teil von Browser-APIs, die die Standardsprache um zusätzliche Funktionen erweitern (weitere Erläuterungen finden Sie in [diesem früheren Abschnitt unseres Kurses](/de/docs/Learn_web_development/Core/Scripting/What_is_JavaScript#so_what_can_it_really_do)). Die Verwendung von Browser-APIs sehen wir uns in einem späteren Modul genauer an.
+Beachten Sie, dass nicht alle integrierten Browserfunktionen zur JavaScript-Kernsprache gehören. Einige sind Bestandteil von Browser-APIs, die die Standardsprache um weitere Funktionen ergänzen (weitere Erläuterungen finden Sie in [diesem früheren Abschnitt unseres Kurses](/de/docs/Learn_web_development/Core/Scripting/What_is_JavaScript#so_what_can_it_really_do)). In einem späteren Modul werden wir uns eingehender mit Browser-APIs beschäftigen.
 
 ## Funktionen und Methoden
 
-**Funktionen**, die zu Objekten gehören, heißen **Methoden**. Objekte lernen Sie später in diesem Modul kennen. Zunächst möchten wir nur einen möglichen Unterschied zwischen den Begriffen klären, denn in anderen Webressourcen werden Ihnen beide begegnen.
+**Funktionen**, die zu Objekten gehören, heißen **Methoden**. Objekte lernen Sie später in diesem Modul kennen. Zunächst möchten wir lediglich mögliche Unklarheiten über den Unterschied zwischen Methoden und Funktionen beseitigen – in weiterführenden Webressourcen werden Ihnen wahrscheinlich beide Begriffe begegnen.
 
-Der bisher verwendete integrierte Code umfasst sowohl **Funktionen** als auch **Methoden**. Eine vollständige Liste der integrierten Funktionen sowie der integrierten Objekte und ihrer Methoden finden Sie in [unserer JavaScript-Referenz](/de/docs/Web/JavaScript/Reference/Global_Objects).
+Der bisher verwendete integrierte Code umfasst sowohl **Funktionen** als auch **Methoden**. Eine vollständige Liste der integrierten Funktionen sowie der integrierten Objekte und ihrer Methoden finden Sie [in unserer JavaScript-Referenz](/de/docs/Web/JavaScript/Reference/Global_Objects).
 
-Im bisherigen Kurs haben Sie außerdem viele **selbst definierte Funktionen** gesehen: Funktionen, die in Ihrem Code und nicht im Browser definiert sind. Immer wenn auf einen selbst gewählten Namen unmittelbar Klammern folgten, haben Sie eine solche Funktion verwendet. Im Beispiel mit den [100 zufälligen Kreisen](/de/docs/Learn_web_development/Core/Scripting/Loops#looping_code_example) aus unserem Artikel über Schleifen haben wir eine selbst definierte Funktion `draw()` verwendet, die so aussieht:
+Im bisherigen Kurs haben Sie auch viele **selbst definierte Funktionen** gesehen – Funktionen, die in Ihrem Code und nicht im Browser definiert sind. Immer wenn auf einen selbst gewählten Namen unmittelbar Klammern folgten, haben Sie eine selbst definierte Funktion verwendet. Im Beispiel mit den [100 zufälligen Kreisen](/de/docs/Learn_web_development/Core/Scripting/Loops#looping_code_example) aus unserem Artikel über Schleifen haben wir eine selbst definierte Funktion `draw()` verwendet, die so aussieht:
 
 ```js
 function draw() {
@@ -104,13 +104,13 @@ function draw() {
 }
 ```
 
-Diese Funktion zeichnet 100 zufällige Kreise in ein {{htmlelement("canvas")}}-Element. Wenn wir das erneut tun möchten, können wir die Funktion so aufrufen, statt jedes Mal den gesamten Code neu zu schreiben:
+Diese Funktion zeichnet 100 zufällige Kreise in ein {{htmlelement("canvas")}}-Element. Jedes Mal, wenn wir das tun möchten, können wir die Funktion wie folgt aufrufen, statt den gesamten Code erneut zu schreiben:
 
 ```js
 draw();
 ```
 
-Funktionen können beliebigen Code enthalten, auch Aufrufe anderer Funktionen. Beispielsweise ruft die oben gezeigte Funktion `draw()` dreimal die Funktion `random()` auf. `random()` wird durch den folgenden Code definiert:
+Funktionen können beliebigen Code enthalten, auch Aufrufe anderer Funktionen. Die oben gezeigte Funktion `draw()` ruft beispielsweise die Funktion `random()` dreimal auf. `random()` ist durch folgenden Code definiert:
 
 ```js
 function random(number) {
@@ -118,11 +118,11 @@ function random(number) {
 }
 ```
 
-Wir brauchten diese Funktion, weil die im Browser integrierte Funktion [`Math.random()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Math/random) nur eine zufällige Dezimalzahl zwischen 0 und 1 erzeugt. Wir wollten dagegen eine zufällige ganze Zahl zwischen 0 und einer angegebenen Zahl.
+Wir benötigten diese Funktion, weil die im Browser integrierte Funktion [`Math.random()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Math/random) nur eine zufällige Dezimalzahl zwischen 0 und 1 erzeugt. Wir wollten dagegen eine zufällige ganze Zahl zwischen 0 und einer angegebenen Zahl.
 
 ## Funktionen aufrufen
 
-Wahrscheinlich ist Ihnen das inzwischen klar. Der Vollständigkeit halber: Um eine definierte Funktion tatsächlich zu verwenden, müssen Sie sie ausführen, also **aufrufen**. Dazu schreiben Sie ihren Namen in den Code und setzen Klammern dahinter.
+Wahrscheinlich ist Ihnen das inzwischen klar. Der Vollständigkeit halber: Damit Sie eine definierte Funktion verwenden können, müssen Sie sie ausführen – oder **aufrufen**. Dazu schreiben Sie den Funktionsnamen an der entsprechenden Stelle im Code, gefolgt von Klammern.
 
 ```js
 function myFunction() {
@@ -134,13 +134,13 @@ myFunction();
 ```
 
 > [!NOTE]
-> Diese Art, eine Funktion zu erstellen, wird auch _Funktionsdeklaration_ genannt. Funktionsdeklarationen werden immer durch Hoisting verfügbar gemacht. Deshalb können Sie die Funktion bereits oberhalb ihrer Definition aufrufen.
+> Diese Art, eine Funktion zu erstellen, wird auch als _Funktionsdeklaration_ bezeichnet. Sie wird immer vorgezogen („hoisted“). Das bedeutet, dass Sie die Funktion bereits vor ihrer Definition aufrufen können.
 
 ## Funktionsargumente und -parameter
 
-Manche Funktionen benötigen beim Aufruf **Argumente**: Werte, die innerhalb der Klammern stehen müssen, damit die Funktion ihre Aufgabe erfüllen kann.
+Einige Funktionen benötigen beim Aufruf **Argumente** – Werte, die Sie innerhalb der Funktionsklammern angeben müssen, damit die Funktion ihre Aufgabe erfüllen kann.
 
-Häufig hören Sie auch den Begriff **Parameter**, der besonders in informellen Gesprächen oft gleichbedeutend mit _Argumenten_ verwendet wird. Die Begriffe haben jedoch unterschiedliche Bedeutungen: Parameter sind die Variablen in der Definition einer Funktion. Argumente sind die Werte, die beim Funktionsaufruf für diese Parameter übergeben werden.
+Sie werden auch den Begriff **Parameter** hören, der häufig mit _Argumenten_ gleichgesetzt wird. In informellen Gesprächen ist das oft unproblematisch, technisch bezeichnen die Begriffe jedoch Unterschiedliches: Parameter sind die Variablen, die in einer Funktionsdefinition aufgeführt sind. Argumente sind die Werte, die beim Funktionsaufruf für diese Parameter übergeben werden.
 
 Sehen wir uns einige Beispiele an. Die Funktion [`Math.random()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Math/random) benötigt keine Argumente. Bei jedem Aufruf gibt sie eine Zufallszahl zwischen 0 und 1 zurück:
 
@@ -148,7 +148,7 @@ Sehen wir uns einige Beispiele an. Die Funktion [`Math.random()`](/de/docs/Web/J
 const myNumber = Math.random();
 ```
 
-Die String-Funktion [`replace()`](/de/docs/Web/JavaScript/Reference/Global_Objects/String/replace) benötigt dagegen zwei Argumente: die im ursprünglichen String zu suchende Zeichenfolge und die Zeichenfolge, durch die sie ersetzt werden soll:
+Die Funktion [`replace()`](/de/docs/Web/JavaScript/Reference/Global_Objects/String/replace) für Zeichenfolgen benötigt dagegen zwei Argumente: die Teilzeichenfolge, nach der in der ursprünglichen Zeichenfolge gesucht werden soll, und die Teilzeichenfolge, durch die sie ersetzt werden soll:
 
 ```js
 const myText = "I am a string";
@@ -156,11 +156,11 @@ const newString = myText.replace("string", "sausage");
 ```
 
 > [!NOTE]
-> Mehrere Parameter oder Argumente trennen Sie durch Kommas.
+> Wenn Sie mehrere Parameter oder Argumente angeben, trennen Sie sie durch Kommas.
 
 ### Optionale Parameter
 
-Manche Parameter sind optional. Beim Aufruf der Funktion müssen Sie dann kein entsprechendes Argument angeben. In diesem Fall verwendet die Funktion üblicherweise einen Standardwert. Beispielsweise ist der Parameter der Array-Funktion [`join()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Array/join) optional:
+Manche Parameter sind optional. Für sie müssen Sie beim Funktionsaufruf kein Argument angeben. Wenn Sie keines angeben, verwendet die Funktion normalerweise einen Standardwert. Beispielsweise ist der Parameter der Array-Funktion [`join()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Array/join) optional:
 
 ```js
 const myArray = ["I", "love", "chocolate", "frogs"];
@@ -173,11 +173,11 @@ console.log(madeAnotherString);
 // returns 'I,love,chocolate,frogs'
 ```
 
-Wenn Sie kein Argument für das Verbindungs- beziehungsweise Trennzeichen angeben, wird standardmäßig ein Komma verwendet.
+Wenn Sie kein Argument für ein Verbindungs- oder Trennzeichen angeben, wird standardmäßig ein Komma verwendet.
 
 ### Standardwerte für Parameter
 
-Wenn Sie selbst eine Funktion schreiben und optionale Parameter definieren möchten, können Sie einen Standardwert festlegen: Schreiben Sie dazu nach dem Parameternamen `=` und anschließend den Standardwert.
+Wenn Sie selbst eine Funktion schreiben und optionale Parameter definieren möchten, können Sie Standardwerte festlegen. Schreiben Sie dazu nach dem Parameternamen `=`, gefolgt vom Standardwert:
 
 ```js
 function hello(name = "Chris") {
@@ -206,19 +206,19 @@ Sie können aber auch eine Funktion ohne Namen erstellen:
 });
 ```
 
-Das ist eine **anonyme Funktion**, weil sie keinen Namen hat. Anonyme Funktionen sehen Sie häufig dort, wo eine Funktion eine andere Funktion als Argument erwartet. In solchen Fällen wird oft eine anonyme Funktion als Argument übergeben.
+Eine solche Funktion heißt **anonyme Funktion**, weil sie keinen Namen hat. Anonyme Funktionen begegnen Ihnen häufig, wenn eine Funktion eine andere Funktion als Argument erwartet. In diesem Fall wird die anonyme Funktion oft als Argument übergeben.
 
 > [!NOTE]
-> Diese Art, eine Funktion zu erstellen, wird auch _Funktionsausdruck_ genannt. Anders als Funktionsdeklarationen werden Funktionsausdrücke nicht durch Hoisting verfügbar gemacht.
+> Diese Art, eine Funktion zu erstellen, wird auch als _Funktionsausdruck_ bezeichnet. Anders als Funktionsdeklarationen werden Funktionsausdrücke nicht vorgezogen („hoisted“).
 
 ### Beispiel für eine anonyme Funktion
 
-Angenommen, Sie möchten Code ausführen, wenn jemand etwas in ein Textfeld eingibt. Dazu können Sie die Funktion [`addEventListener()`](/de/docs/Web/API/EventTarget/addEventListener) des Textfelds aufrufen. Diese Funktion erwartet mindestens zwei Argumente:
+Angenommen, Sie möchten Code ausführen, wenn eine Person etwas in ein Textfeld eingibt. Dazu können Sie die Funktion [`addEventListener()`](/de/docs/Web/API/EventTarget/addEventListener) des Textfelds aufrufen. Diese Funktion erwartet mindestens zwei Argumente:
 
-- Den Namen des Ereignisses, auf das reagiert werden soll – in diesem Fall [`keydown`](/de/docs/Web/API/Element/keydown_event).
-- Eine Funktion, die beim Eintreten des Ereignisses ausgeführt werden soll.
+- Den Namen des Events, auf das reagiert werden soll – in diesem Fall [`keydown`](/de/docs/Web/API/Element/keydown_event).
+- Eine Funktion, die ausgeführt wird, wenn das Event eintritt.
 
-Wenn eine Taste gedrückt wird, ruft der Browser die angegebene Funktion auf und übergibt ihr einen Parameter mit Informationen über das Ereignis, darunter die gedrückte Taste:
+Wenn eine Taste gedrückt wird, ruft der Browser die übergebene Funktion auf und übergibt ihr einen Parameter mit Informationen zum Event, einschließlich der gedrückten Taste:
 
 ```js
 function logKey(event) {
@@ -238,7 +238,7 @@ textBox.addEventListener("keydown", function (event) {
 
 ### Arrow-Funktionen
 
-Für eine solche anonyme Funktion gibt es eine alternative Schreibweise: die **Arrow-Funktion**. Statt `function(event)` schreiben Sie `(event) =>`:
+Wenn Sie eine solche anonyme Funktion übergeben, können Sie alternativ eine **Arrow-Funktion** verwenden. Statt `function(event)` schreiben Sie `(event) =>`:
 
 ```js
 textBox.addEventListener("keydown", (event) => {
@@ -254,7 +254,7 @@ textBox.addEventListener("keydown", event => {
 });
 ```
 
-Wenn Ihre Funktion nur aus einer einzigen Zeile mit einer `return`-Anweisung besteht, können Sie außerdem die geschweiften Klammern und das Schlüsselwort `return` weglassen. Der Ausdruck wird dann implizit zurückgegeben. Im folgenden Beispiel verwenden wir die Methode {{jsxref("Array.prototype.map()","map()")}} von `Array`, um jeden Wert des ursprünglichen Arrays zu verdoppeln:
+Wenn Ihre Funktion nur aus einer einzigen Zeile mit einer `return`-Anweisung besteht, können Sie außerdem die geschweiften Klammern und das Schlüsselwort `return` weglassen. Der Ausdruck wird dann implizit zurückgegeben. Im folgenden Beispiel verwenden wir die Methode {{jsxref("Array.prototype.map()","map()")}} von `Array`, um jeden Wert im ursprünglichen Array zu verdoppeln:
 
 ```js-nolint
 const originals = [1, 2, 3];
@@ -264,9 +264,9 @@ const doubled = originals.map(item => item * 2);
 console.log(doubled); // [2, 4, 6]
 ```
 
-Die Methode `map()` übergibt jedes Element des Arrays an die angegebene Funktion, nimmt deren Rückgabewert entgegen und fügt ihn einem neuen Array hinzu.
+Die Methode `map()` übergibt jedes Element des Arrays an die angegebene Funktion. Anschließend übernimmt sie deren Rückgabewert in ein neues Array.
 
-Die Arrow-Funktion ist sehr knapp. Mit einer gewöhnlichen anonymen Callback-Funktion sähe unser `map()`-Code so aus:
+Die Arrow-Funktion ist sehr kompakt. Mit einer regulären anonymen Callback-Funktion sähe unser `map()`-Code so aus:
 
 ```js
 const doubled = originals.map(function (item) {
@@ -274,7 +274,7 @@ const doubled = originals.map(function (item) {
 });
 ```
 
-Mit derselben kompakten Syntax können Sie auch das Beispiel mit `addEventListener()` umschreiben:
+Mit derselben kompakten Arrow-Funktionssyntax können Sie auch das Beispiel mit `addEventListener()` umschreiben:
 
 ```js-nolint
 textBox.addEventListener("keydown", (event) =>
@@ -282,12 +282,12 @@ textBox.addEventListener("keydown", (event) =>
 );
 ```
 
-In diesem Fall wird der Rückgabewert von `console.log()`, nämlich `undefined`, implizit von der Callback-Funktion zurückgegeben.
+In diesem Fall wird der Wert von `console.log()` – also `undefined` – implizit aus der Callback-Funktion zurückgegeben.
 
-Wir empfehlen Arrow-Funktionen, weil sie Ihren Code kürzer und besser lesbar machen können. Weitere Informationen finden Sie im [Abschnitt über Arrow-Funktionen im JavaScript-Leitfaden](/de/docs/Web/JavaScript/Guide/Functions#arrow_functions) und auf unserer [Referenzseite zu Arrow-Funktionen](/de/docs/Web/JavaScript/Reference/Functions/Arrow_functions).
+Wir empfehlen Arrow-Funktionen, da sie Ihren Code kürzer und lesbarer machen können. Weitere Informationen finden Sie im [Abschnitt über Arrow-Funktionen im JavaScript-Leitfaden](/de/docs/Web/JavaScript/Guide/Functions#arrow_functions) und auf unserer [Referenzseite zu Arrow-Funktionen](/de/docs/Web/JavaScript/Reference/Functions/Arrow_functions).
 
 > [!NOTE]
-> Zwischen Arrow-Funktionen und gewöhnlichen Funktionen gibt es einige subtile Unterschiede. Sie gehen über den Rahmen dieser Einführung hinaus und dürften in den hier besprochenen Fällen keine Rolle spielen. Weitere Informationen finden Sie in der [Referenzdokumentation zu Arrow-Funktionen](/de/docs/Web/JavaScript/Reference/Functions/Arrow_functions).
+> Zwischen Arrow-Funktionen und regulären Funktionen gibt es einige feine Unterschiede. Sie gehen über den Rahmen dieses einführenden Tutorials hinaus und dürften für die hier besprochenen Fälle keine Rolle spielen. Weitere Informationen finden Sie in der [Referenzdokumentation zu Arrow-Funktionen](/de/docs/Web/JavaScript/Reference/Functions/Arrow_functions).
 
 ### Interaktives Beispiel für eine Arrow-Funktion
 
@@ -317,19 +317,19 @@ div {
 }
 ```
 
-Das Ergebnis – geben Sie etwas in das Textfeld ein und beobachten Sie die Ausgabe:
+Das Ergebnis – geben Sie etwas in das Textfeld ein und sehen Sie sich die Ausgabe an:
 
 {{EmbedLiveSample("Arrow function live sample", 100, 100)}}
 
 ## Gültigkeitsbereiche von Funktionen und Namenskonflikte
 
-Sprechen wir über {{Glossary("scope", "Gültigkeitsbereiche")}}, ein wichtiges Konzept beim Umgang mit Funktionen. Wenn Sie eine Funktion erstellen, befinden sich die darin definierten Variablen und anderen Elemente in einem eigenen **Gültigkeitsbereich**. Sie sind damit von Code außerhalb der Funktion getrennt und können von dort aus nicht erreicht werden.
+Sprechen wir nun über den {{Glossary("scope", "Gültigkeitsbereich")}} – ein wichtiges Konzept im Zusammenhang mit Funktionen. Wenn Sie eine Funktion erstellen, befinden sich die darin definierten Variablen und anderen Elemente in einem eigenen **Gültigkeitsbereich**. Sie sind damit gewissermaßen in einem separaten Bereich eingeschlossen und für Code außerhalb der Funktion nicht erreichbar.
 
-Die oberste Ebene außerhalb aller Funktionen heißt **globaler Gültigkeitsbereich**. Dort definierte Werte sind von überall im Code aus zugänglich.
+Der Bereich außerhalb sämtlicher Funktionen auf der obersten Ebene heißt **globaler Gültigkeitsbereich**. Werte, die dort definiert sind, können überall im Code verwendet werden.
 
-JavaScript funktioniert vor allem aus Sicherheits- und Organisationsgründen so. Manchmal sollen Variablen nicht von überall im Code aus zugänglich sein. Externe Skripte könnten Ihren Code beeinflussen und Probleme verursachen, wenn sie dieselben Variablennamen verwenden. Solche Konflikte können absichtlich oder versehentlich entstehen.
+JavaScript funktioniert vor allem aus Gründen der Sicherheit und der Organisation so. Manchmal sollen Variablen nicht von überall im Code aus zugänglich sein. Externe Skripte könnten Ihren Code beeinträchtigen und Probleme verursachen, wenn sie dieselben Variablennamen verwenden. Das kann absichtlich oder versehentlich geschehen.
 
-Angenommen, eine HTML-Datei bindet zwei externe JavaScript-Dateien ein. In beiden sind eine Variable und eine Funktion mit jeweils demselben Namen definiert:
+Angenommen, eine HTML-Datei bindet zwei externe JavaScript-Dateien ein, die beide eine Variable und eine Funktion mit demselben Namen definieren:
 
 ```html
 <!-- Excerpt from the HTML -->
@@ -358,25 +358,25 @@ function greeting() {
 
 Sie können sich dieses Beispiel [live auf GitHub ansehen](https://mdn.github.io/learning-area/javascript/building-blocks/functions/conflict.html) (siehe auch den [Quellcode](https://github.com/mdn/learning-area/tree/main/javascript/building-blocks/functions)). Öffnen Sie es in einem separaten Browser-Tab, bevor Sie die folgende Erklärung lesen.
 
-- Wenn das Beispiel im Browser angezeigt wird, erscheint zunächst ein Hinweisfenster mit `Hello Chris: welcome to our company.`. Das bedeutet, dass der Aufruf von `greeting()` im internen Skript die Funktion `greeting()` aus der ersten Skriptdatei ausgeführt hat.
+- Wenn das Beispiel im Browser angezeigt wird, erscheint zunächst ein Hinweisfenster mit `Hello Chris: welcome to our company.` Das bedeutet, dass der Aufruf von `greeting()` im internen Skript die Funktion `greeting()` aus der ersten Skriptdatei ausgeführt hat.
 
-- Das zweite Skript wird dagegen überhaupt nicht geladen und ausgeführt. In der Konsole erscheint der Fehler `Uncaught SyntaxError: Identifier 'name' has already been declared`. Der Grund: Die Konstante `name` wurde bereits in `first.js` deklariert. Dieselbe Konstante kann im selben Gültigkeitsbereich nicht zweimal deklariert werden. Da das zweite Skript nicht geladen wurde, steht die Funktion `greeting()` aus `second.js` nicht für Aufrufe zur Verfügung.
+- Das zweite Skript wird dagegen überhaupt nicht geladen und ausgeführt. In der Konsole erscheint der Fehler `Uncaught SyntaxError: Identifier 'name' has already been declared`. Der Grund: Die Konstante `name` wurde bereits in `first.js` deklariert. Dieselbe Konstante kann im selben Gültigkeitsbereich nicht zweimal deklariert werden. Weil das zweite Skript nicht geladen wurde, steht die Funktion `greeting()` aus `second.js` nicht zum Aufrufen zur Verfügung.
 
-- Wenn wir die Zeile `const name = "Zaptec";` aus `second.js` entfernen und die Seite neu laden würden, liefen beide Skripte. Im Hinweisfenster stünde nun `Our company is called Chris.`. Wird eine Funktion _erneut deklariert_, gilt die letzte Deklaration in der Reihenfolge des Quellcodes. Die vorherigen Deklarationen werden dadurch praktisch überschrieben.
+- Wenn wir die Zeile `const name = "Zaptec";` aus `second.js` entfernen und die Seite neu laden, werden beide Skripte ausgeführt. Im Hinweisfenster steht dann `Our company is called Chris.` Wird eine Funktion _erneut deklariert_, gilt die letzte Deklaration in der Reihenfolge des Quellcodes. Die vorherigen Deklarationen werden damit praktisch überschrieben.
 
-Wenn Sie Teile Ihres Codes in Funktionen abgrenzen, vermeiden Sie solche Probleme. Das gilt als bewährte Vorgehensweise.
+Wenn Sie Teile Ihres Codes in Funktionen kapseln, vermeiden Sie solche Probleme. Das gilt als bewährte Vorgehensweise.
 
-Stellen Sie sich das wie ein Mehrfamilienhaus vor:
+Das lässt sich mit einem Wohnhaus vergleichen:
 
-- Jede Wohnung ist privat und nur für die Menschen zugänglich, die darin wohnen. Ähnlich verhält es sich mit dem Gültigkeitsbereich einer Funktion: Code innerhalb einer Funktion kann auf die dort definierten Variablen und Funktionen zugreifen, Code außerhalb dagegen nicht. Hätten alle Zugang zu den Wohnungen der anderen, gäbe es Probleme – Gegenstände könnten verschoben, beschädigt oder gestohlen werden!
+- Jede Wohnung ist den Menschen vorbehalten, die dort wohnen. Ähnlich verhält es sich mit dem Gültigkeitsbereich einer Funktion: Code innerhalb der Funktion kann auf die darin definierten Variablen und Funktionen zugreifen, Code außerhalb dagegen nicht. Wenn alle Zugang zu jeder Wohnung hätten, könnte es Probleme geben – Gegenstände könnten verschoben, beschädigt oder gestohlen werden!
 
-- Das Gebäude kann außerdem Gemeinschaftsbereiche wie einen Pool, einen Fitnessraum oder einen Aufenthaltsraum haben, die allen offenstehen. Das entspricht dem globalen Gültigkeitsbereich: Auf alles, was dort deklariert ist, kann jede Funktion zugreifen. Dass alle die Gemeinschaftsräume nutzen können, ist sinnvoll.
+- Das Gebäude kann auch Gemeinschaftsbereiche haben, etwa einen Pool, einen Fitnessraum oder einen Aufenthaltsraum, die allen zugänglich sind. Das entspricht dem globalen Gültigkeitsbereich: Alles, was dort deklariert ist, steht jeder Funktion zur Verfügung. Alle können die gemeinsam genutzten Bereiche verwenden.
 
 ### Mit Gültigkeitsbereichen experimentieren
 
-Sehen wir uns ein konkretes Beispiel an, um Gültigkeitsbereiche zu veranschaulichen.
+Sehen wir uns ein konkretes Beispiel für Gültigkeitsbereiche an.
 
-1. Erstellen Sie zunächst eine neue HTML-Datei auf Ihrem lokalen Dateisystem und fügen Sie den folgenden Code ein:
+1. Erstellen Sie zunächst eine neue HTML-Datei auf Ihrem lokalen Dateisystem und fügen Sie folgenden Code ein:
 
    ```html
    <!doctype html>
@@ -408,26 +408,26 @@ Sehen wir uns ein konkretes Beispiel an, um Gültigkeitsbereiche zu veranschauli
    </html>
    ```
 
-   Der Code enthält zwei Funktionen namens `a()` und `b()` sowie drei Variablen – `x`, `y` und `z`. Zwei der Variablen sind innerhalb der Funktionen definiert, eine im globalen Gültigkeitsbereich. Außerdem gibt es eine dritte Funktion namens `output()`, die ein Argument entgegennimmt und dessen Wert in einem Absatz auf der Seite ausgibt.
+   Der Code enthält zwei Funktionen namens `a()` und `b()` sowie drei Variablen – `x`, `y` und `z`. Zwei der Variablen sind innerhalb der Funktionen definiert, eine im globalen Gültigkeitsbereich. Außerdem enthält der Code eine dritte Funktion namens `output()`, die ein Argument entgegennimmt und es in einem Absatz auf der Seite ausgibt.
 
 2. Öffnen Sie das Beispiel in einem Browser und in Ihrem Texteditor.
 
-3. Öffnen Sie die JavaScript-Konsole in den Entwicklertools Ihres Browsers. Geben Sie dort den folgenden Befehl ein:
+3. Öffnen Sie die JavaScript-Konsole in den Entwicklertools Ihres Browsers. Geben Sie dort folgenden Befehl ein:
 
    ```js
    output(x);
    ```
 
-   Der Wert der Variablen `x` sollte im Browserfenster erscheinen.
+   Der Wert der Variablen `x` sollte im Browserfenster ausgegeben werden.
 
-4. Versuchen Sie nun, Folgendes in die Konsole einzugeben:
+4. Geben Sie nun Folgendes in die Konsole ein:
 
    ```js
    output(y);
    output(z);
    ```
 
-   Beide Aufrufe sollten in der Konsole einen Fehler wie „[ReferenceError: y is not defined](/de/docs/Web/JavaScript/Reference/Errors/Not_defined)“ auslösen. Warum? Wegen des Funktionsgültigkeitsbereichs: `y` und `z` sind auf die Funktionen `a()` und `b()` beschränkt. Deshalb kann `output()` nicht auf sie zugreifen, wenn die Funktion aus dem globalen Gültigkeitsbereich aufgerufen wird.
+   Beide Aufrufe sollten in der Konsole einen Fehler wie „[ReferenceError: y is not defined](/de/docs/Web/JavaScript/Reference/Errors/Not_defined)“ auslösen. Warum? Wegen des Gültigkeitsbereichs der Funktionen: `y` und `z` sind innerhalb der Funktionen `a()` beziehungsweise `b()` eingeschlossen. Wenn `output()` aus dem globalen Gültigkeitsbereich aufgerufen wird, kann es nicht auf sie zugreifen.
 
 5. Was passiert aber, wenn `output()` innerhalb einer anderen Funktion aufgerufen wird? Ändern Sie `a()` und `b()` so, dass sie wie folgt aussehen:
 
@@ -443,14 +443,14 @@ Sehen wir uns ein konkretes Beispiel an, um Gültigkeitsbereiche zu veranschauli
    }
    ```
 
-   Speichern Sie den Code und laden Sie die Seite im Browser neu. Rufen Sie dann `a()` und `b()` über die JavaScript-Konsole auf:
+   Speichern Sie den Code, laden Sie die Seite im Browser neu und rufen Sie dann `a()` und `b()` über die JavaScript-Konsole auf:
 
    ```js
    a();
    b();
    ```
 
-   Die Werte von `y` und `z` sollten im Browserfenster erscheinen. Das funktioniert, weil `output()` innerhalb der anderen Funktionen aufgerufen wird, also in demselben Gültigkeitsbereich, in dem die auszugebenden Variablen definiert sind. `output()` selbst ist von überall aus verfügbar, da die Funktion im globalen Gültigkeitsbereich definiert ist.
+   Die Werte von `y` und `z` sollten im Browserfenster ausgegeben werden. Das funktioniert, weil `output()` innerhalb der anderen Funktionen aufgerufen wird – in demselben Gültigkeitsbereich, in dem die auszugebenden Variablen definiert sind. `output()` selbst ist überall verfügbar, da die Funktion im globalen Gültigkeitsbereich definiert ist.
 
 6. Ändern Sie Ihren Code nun wie folgt:
 
@@ -466,14 +466,14 @@ Sehen wir uns ein konkretes Beispiel an, um Gültigkeitsbereiche zu veranschauli
    }
    ```
 
-7. Speichern und laden Sie die Seite erneut. Versuchen Sie dann noch einmal Folgendes in der JavaScript-Konsole:
+7. Speichern Sie die Datei, laden Sie die Seite erneut und geben Sie noch einmal Folgendes in die JavaScript-Konsole ein:
 
    ```js
    a();
    b();
    ```
 
-   Sowohl `a()` als auch `b()` sollten den Wert von `x` im Browserfenster ausgeben. Das funktioniert, obwohl die Aufrufe von `output()` nicht im selben Gültigkeitsbereich stehen wie die Definition von `x`: `x` ist eine globale Variable und daher überall im Code verfügbar.
+   Sowohl `a()` als auch `b()` sollten den Wert von `x` im Browserfenster ausgeben. Das funktioniert, obwohl die Aufrufe von `output()` nicht in demselben Gültigkeitsbereich stehen wie die Definition von `x`: `x` ist eine globale Variable und daher überall im Code verfügbar.
 
 8. Ändern Sie Ihren Code abschließend wie folgt:
 
@@ -489,7 +489,7 @@ Sehen wir uns ein konkretes Beispiel an, um Gültigkeitsbereiche zu veranschauli
    }
    ```
 
-9. Speichern und laden Sie die Seite erneut. Versuchen Sie dann noch einmal Folgendes in der JavaScript-Konsole:
+9. Speichern Sie die Datei, laden Sie die Seite erneut und geben Sie noch einmal Folgendes in die JavaScript-Konsole ein:
 
    ```js
    a();
@@ -499,11 +499,11 @@ Sehen wir uns ein konkretes Beispiel an, um Gültigkeitsbereiche zu veranschauli
    Diesmal lösen die Aufrufe von `a()` und `b()` in der Konsole den lästigen Fehler [ReferenceError: _variable name_ is not defined](/de/docs/Web/JavaScript/Reference/Errors/Not_defined) aus. Die Aufrufe von `output()` befinden sich nicht in denselben Funktionsgültigkeitsbereichen wie die Variablen, die sie ausgeben sollen. Für diese Aufrufe sind die Variablen daher nicht sichtbar.
 
 > [!NOTE]
-> Der Fehler [ReferenceError: "x" is not defined](/de/docs/Web/JavaScript/Reference/Errors/Not_defined) gehört zu den häufigsten Fehlern, denen Sie begegnen werden. Wenn er auftritt und Sie sicher sind, dass Sie die betreffende Variable definiert haben, prüfen Sie, in welchem Gültigkeitsbereich sie sich befindet.
+> Der Fehler [ReferenceError: "x" is not defined](/de/docs/Web/JavaScript/Reference/Errors/Not_defined) gehört zu den häufigsten Fehlern, denen Sie begegnen werden. Wenn er auftritt und Sie sicher sind, dass Sie die betreffende Variable definiert haben, prüfen Sie ihren Gültigkeitsbereich.
 
-#### Ein Exkurs zu Gültigkeitsbereichen in Schleifen und bedingten Anweisungen
+#### Ein Exkurs zu Gültigkeitsbereichen in Schleifen und Bedingungen
 
-Bei mit `let` und `const` deklarierten Werten funktionieren die Gültigkeitsbereiche innerhalb von [bedingten Anweisungen](/de/docs/Learn_web_development/Core/Scripting/Conditionals) und [Schleifen](/de/docs/Learn_web_development/Core/Scripting/Loops) ähnlich wie Funktionsgültigkeitsbereiche. Wenn Sie beispielsweise dem obigen Beispiel die folgenden Blöcke hinzufügen:
+Auch Werte, die mit `let` oder `const` innerhalb von [Bedingungen](/de/docs/Learn_web_development/Core/Scripting/Conditionals) und [Schleifen](/de/docs/Learn_web_development/Core/Scripting/Loops) deklariert werden, sind auf den jeweiligen Block beschränkt. Das funktioniert ähnlich wie der Gültigkeitsbereich einer Funktion. Wenn Sie dem obigen Beispiel etwa folgende Blöcke hinzufügen:
 
 ```js
 if (x === 1) {
@@ -517,9 +517,9 @@ for (let i = 0; i <= 1; i++) {
 }
 ```
 
-Dann würden Aufrufe von `output(c)`, `output(d)`, `output(e)` oder `output(f)` denselben zuvor gesehenen Fehler **„ReferenceError: [variable-name] is not defined“** auslösen. Die Funktion `output()` kann nicht auf diese Variablen zugreifen, weil sie auf ihre jeweiligen Gültigkeitsbereiche beschränkt sind.
+Dann würden die Aufrufe `output(c)`, `output(d)`, `output(e)` und `output(f)` denselben Fehler **„ReferenceError: [variable-name] is not defined“** auslösen wie zuvor. Die Funktion `output()` kann auf diese Variablen nicht zugreifen, weil sie auf ihre jeweiligen Gültigkeitsbereiche beschränkt sind.
 
-Das ältere Schlüsselwort `var` verhält sich anders. Wenn `c`, `d`, `e` und `f` mit `var` deklariert würden:
+Das ältere Schlüsselwort `var` verhält sich anders. Würden `c`, `d`, `e` und `f` mit `var` deklariert:
 
 ```js
 if (x === 1) {
@@ -533,18 +533,18 @@ for (let i = 0; i <= 1; i++) {
 }
 ```
 
-Dann würden ihre Deklarationen durch Hoisting im globalen Gültigkeitsbereich verfügbar. Ihre Ausgabe, beispielsweise mit `output(c)`, würde daher funktionieren. Der Gültigkeitsbereich von Variablen, die innerhalb von Funktionen mit `var` deklariert werden, bleibt allerdings auf diese Funktionen beschränkt.
+Dann würden sie in den globalen Gültigkeitsbereich vorgezogen. Sie könnten daher beispielsweise mit `output(c)` ausgegeben werden. Variablen, die mit `var` innerhalb von Funktionen deklariert werden, bleiben allerdings auf die jeweilige Funktion beschränkt.
 
-Diese Uneinheitlichkeit kann Verwirrung und Fehler verursachen. Sie ist ein weiterer Grund, `let` und `const` statt `var` zu verwenden.
+Diese Uneinheitlichkeit kann zu Verwirrung und Fehlern führen. Sie ist ein weiterer Grund, `let` und `const` statt `var` zu verwenden.
 
 ## Zusammenfassung
 
-In diesem Artikel haben wir die grundlegenden Konzepte von Funktionen kennengelernt. Damit sind Sie auf den nächsten Artikel vorbereitet, in dem wir eine eigene Funktion Schritt für Schritt erstellen.
+In diesem Artikel haben Sie die grundlegenden Konzepte hinter Funktionen kennengelernt. Damit sind Sie auf den nächsten Artikel vorbereitet, in dem wir praktisch vorgehen und Schritt für Schritt eine eigene Funktion erstellen.
 
 ## Siehe auch
 
-- [Ausführlicher Leitfaden zu Funktionen](/de/docs/Web/JavaScript/Guide/Functions) – behandelt einige fortgeschrittene Funktionen, auf die wir hier nicht eingegangen sind.
+- [Ausführlicher Leitfaden zu Funktionen](/de/docs/Web/JavaScript/Guide/Functions) – behandelt einige fortgeschrittene Funktionen, die hier nicht berücksichtigt wurden.
 - [Referenz zu Funktionen](/de/docs/Web/JavaScript/Reference/Functions)
-- [Mit Funktionen weniger Code schreiben](https://scrimba.com/the-frontend-developer-career-path-c0j/~04g?via=mdn), Scrimba <sup>[_MDN-Lernpartner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup> – eine interaktive Lektion mit einer hilfreichen Einführung in Funktionen.
+- [Mit Funktionen weniger Code schreiben](https://scrimba.com/frontend-path-c0j/~04g?via=mdn), Scrimba <sup>[_MDN-Lernpartner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup> – eine interaktive Lektion mit einer hilfreichen Einführung in Funktionen.
 
 {{PreviousMenuNext("Learn_web_development/Core/Scripting/Test_your_skills/Loops","Learn_web_development/Core/Scripting/Build_your_own_function", "Learn_web_development/Core/Scripting")}}

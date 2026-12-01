@@ -2,15 +2,15 @@
 title: <symbol>
 slug: Web/SVG/Reference/Element/symbol
 l10n:
-  sourceCommit: a9063bb88f28dc2a9b32e39f060ab6930663da52
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<symbol>`** [SVG](/de/docs/Web/SVG)-Element wird verwendet, um grafische Vorlageobjekte zu definieren, die von einem {{SVGElement("use")}}-Element instanziiert werden können.
+Das **`<symbol>`**-Element von [SVG](/de/docs/Web/SVG) wird verwendet, um grafische Vorlagenobjekte zu definieren, die mit einem {{SVGElement("use")}}-Element instanziiert werden können.
 
-Die Verwendung von `<symbol>`-Elementen für Grafiken, die mehrfach im selben Dokument verwendet werden, fügt Struktur und Semantik hinzu. Dokumente, die reich an Struktur sind, können grafisch, als Sprache oder als Braille dargestellt werden und fördern somit die Barrierefreiheit.
+Die Verwendung von `<symbol>`-Elementen für Grafiken, die innerhalb desselben Dokuments mehrfach verwendet werden, verleiht dem Dokument Struktur und Semantik. Strukturreiche Dokumente können grafisch, als Sprache oder in Brailleschrift ausgegeben werden und fördern so die Barrierefreiheit.
 
 > [!NOTE]
-> Ein `<symbol>`-Element selbst ist nicht zur Darstellung vorgesehen. Nur Instanzen eines `<symbol>`-Elements (d.h. ein Verweis auf ein `<symbol>` durch ein {{SVGElement("use")}}-Element) werden dargestellt. Das bedeutet, dass einige Browser möglicherweise die direkte Anzeige eines `<symbol>`-Elements verweigern könnten, selbst wenn die CSS-Eigenschaft {{cssxref('display')}} etwas anderes angibt.
+> Ein `<symbol>`-Element selbst ist nicht zur Darstellung vorgesehen. Dargestellt werden nur Instanzen eines `<symbol>`-Elements (d.h. Verweise auf ein `<symbol>` durch ein {{SVGElement("use")}}-Element). Das bedeutet, dass manche Browser die direkte Darstellung eines `<symbol>`-Elements verweigern könnten, selbst wenn die CSS-Eigenschaft {{cssxref('display')}} etwas anderes vorgibt.
 
 ## Verwendungskontext
 
@@ -18,11 +18,22 @@ Die Verwendung von `<symbol>`-Elementen für Grafiken, die mehrfach im selben Do
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA-Attribute
+
+- [ARIA-Attribute](/de/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("height")}}
   - : Dieses Attribut bestimmt die Höhe des Symbols.
     _Wertetyp_: [**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage); _Standardwert_: `auto`; _Animierbar_: **ja**
 - {{SVGAttr("preserveAspectRatio")}}
-  - : Dieses Attribut definiert, wie das SVG-Fragment deformiert werden muss, wenn es in ein Container mit einem anderen {{Glossary("aspect_ratio", "Seitenverhältnis")}} eingebettet wird.
+  - : Dieses Attribut legt fest, wie das SVG-Fragment verzerrt werden muss, wenn es in einen Container mit einem anderen {{Glossary("aspect_ratio", "Seitenverhältnis")}} eingebettet wird.
     _Wertetyp_: (`none` | `xMinYMin` | `xMidYMin` | `xMaxYMin` | `xMinYMid` | `xMidYMid` | `xMaxYMid` | `xMinYMax` | `xMidYMax` | `xMaxYMax`) (`meet` | `slice`)?; _Standardwert_: `xMidYMid meet`; _Animierbar_: **ja**
 - {{SVGAttr("refX")}}
   - : Dieses Attribut bestimmt die x-Koordinate des Referenzpunkts des Symbols.
@@ -45,7 +56,7 @@ Die Verwendung von `<symbol>`-Elementen für Grafiken, die mehrfach im selben Do
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGSymbolElement`](/de/docs/Web/API/SVGSymbolElement)-Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGSymbolElement`](/de/docs/Web/API/SVGSymbolElement).
 
 ## Beispiel
 

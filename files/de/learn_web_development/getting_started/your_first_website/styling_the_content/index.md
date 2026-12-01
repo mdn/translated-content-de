@@ -1,30 +1,30 @@
 ---
-title: "CSS: Stilgestaltung des Inhalts"
-short-title: Den Inhalt stilisieren
+title: "CSS: Inhalte gestalten"
+short-title: Inhalte gestalten
 slug: Learn_web_development/Getting_started/Your_first_website/Styling_the_content
 l10n:
-  sourceCommit: b5ee197a87ea18acbc4dd9544efa8c0e46253785
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{PreviousMenuNext("Learn_web_development/Getting_started/Your_first_website/Creating_the_content", "Learn_web_development/Getting_started/Your_first_website/Adding_interactivity", "Learn_web_development/Getting_started/Your_first_website")}}
 
-CSS (Cascading Style Sheets) ist der Code, der Webinhalte stilisiert. Dieser Artikel führt Sie durch ein grundlegendes Verständnis von CSS – wie es funktioniert und wie Sie das Aussehen und das Gefühl der Inhaltsstruktur verbessern, die Sie im vorherigen Artikel erstellt haben.
+CSS (Cascading Style Sheets) ist der Code, mit dem Webinhalte gestaltet werden. Dieser Artikel vermittelt Ihnen ein grundlegendes Verständnis von CSS: wie es funktioniert und wie Sie das Erscheinungsbild der Inhaltsstruktur verbessern können, die Sie im vorherigen Artikel erstellt haben.
 
 <table>
   <tbody>
     <tr>
       <th scope="row">Voraussetzungen:</th>
       <td>
-        Grundlegende Vertrautheit mit Ihrem Computer-Betriebssystem, der grundlegenden Software, die Sie zum Erstellen einer Website verwenden, und Dateisystemen.
+        Grundlegende Vertrautheit mit dem Betriebssystem Ihres Computers, der grundlegenden Software, mit der Sie eine Website erstellen werden, und Dateisystemen.
       </td>
     </tr>
     <tr>
       <th scope="row">Lernziele:</th>
       <td>
         <ul>
-          <li>Der Zweck und die Funktion von CSS.</li>
-          <li>Die grundlegenden Bestandteile der CSS-Syntax – Regelsets, Selektoren, Deklarationen, Eigenschaften, Eigenschaftswerte.</li>
-          <li>Häufige CSS-Funktionalität einschließlich Box-Modell, Farbund Schriftartenänderung und Positionierung von HTML-Elementen.</li>
+          <li>Zweck und Funktionsweise von CSS.</li>
+          <li>Die grundlegenden Bestandteile der CSS-Syntax: Regelsätze, Selektoren, Deklarationen, Eigenschaften und Eigenschaftswerte.</li>
+          <li>Häufig verwendete CSS-Funktionen, darunter das Box-Modell, das Ändern von Farben und Schriftarten sowie das Positionieren von HTML-Elementen.</li>
         </ul>
       </td>
     </tr>
@@ -33,9 +33,9 @@ CSS (Cascading Style Sheets) ist der Code, der Webinhalte stilisiert. Dieser Art
 
 ## Was ist CSS?
 
-Wie HTML ist CSS keine Programmiersprache. Es ist auch keine Auszeichnungssprache. **CSS ist eine Stylesheetsprache.** CSS wird verwendet, um HTML-Elemente zu stylen: Sie wählen die Elemente aus, die Sie stylen möchten, und setzen Werte für deren Stileigenschaften, die definieren, wie sie aussehen werden.
+Wie HTML ist CSS keine Programmiersprache. Es ist auch keine Auszeichnungssprache. **CSS ist eine Stylesheet-Sprache.** CSS wird verwendet, um HTML-Elemente zu gestalten: Sie wählen die Elemente aus, die Sie gestalten möchten, und legen Werte für ihre Stileigenschaften fest. Diese bestimmen, wie die Elemente aussehen.
 
-Lassen Sie uns noch einmal das grundlegende HTML-Beispiel aus dem Artikel [Creating the content](/de/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content) betrachten:
+Betrachten wir noch einmal das einfache HTML-Beispiel aus dem Artikel [Inhalte erstellen](/de/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content):
 
 ```html live-sample___basic-html live-sample___basic-css
 <p>Instructions for life:</p>
@@ -47,11 +47,11 @@ Lassen Sie uns noch einmal das grundlegende HTML-Beispiel aus dem Artikel [Creat
 </ul>
 ```
 
-Dies wird allein wie folgt gerendert:
+Für sich genommen wird es wie folgt dargestellt:
 
 {{EmbedLiveSample("basic-html", "100%", "140px")}}
 
-Wenn wir etwas CSS hinzufügen, können wir das Aussehen des HTML ändern. Das folgende Snippet wählt das {{htmlelement("p")}}-Element aus und verleiht ihm eine andere [Schriftart](/de/docs/Web/CSS/Reference/Properties/font-family) und eine rote Textfarbe {{cssxref("color")}}. Es wählt dann alle {{htmlelement("li")}}-Elemente aus und gibt jedem einen grün-gelben {{cssxref("background-color")}}, einen 1-Pixel-dicken schwarzen {{cssxref("border")}} und einen 5-Pixel [unteren Rand](/de/docs/Web/CSS/Reference/Properties/margin-bottom):
+Wenn wir CSS hinzufügen, können wir das Aussehen des HTML ändern. Der folgende Codeausschnitt wählt das Element {{htmlelement("p")}} aus und gibt ihm eine andere [Schriftart](/de/docs/Web/CSS/Reference/Properties/font-family) und eine rote Textfarbe über {{cssxref("color")}}. Anschließend wählt er alle {{htmlelement("li")}}-Elemente aus und gibt jedem einen grünlich-gelben {{cssxref("background-color")}}-Wert, einen 1 Pixel breiten, durchgezogenen schwarzen {{cssxref("border")}} und einen 5 Pixel großen [unteren Außenabstand](/de/docs/Web/CSS/Reference/Properties/margin-bottom):
 
 ```css live-sample___basic-css
 p {
@@ -66,20 +66,20 @@ li {
 }
 ```
 
-Mit dem auf das HTML angewendeten CSS wird das Demo jetzt so gerendert:
+Mit dem auf das HTML angewendeten CSS sieht das Beispiel nun so aus:
 
 {{EmbedLiveSample("basic-css", "100%", "160px")}}
 
-Wie Sie sehen können, konnten wir mit nur etwas CSS das Erscheinungsbild einer einfach aussehenden Liste ändern.
+Wie Sie sehen, konnten wir das Aussehen einer schlichten Liste mit nur wenig CSS verändern.
 
-CSS hat viele weitere Funktionen, von der Angabe von Hintergrundbildern und Verläufen bis hin zur Steuerung von Typografie und Scrollverhalten sowie zur Hinzufügung von Animationen und dem Aufbau kompletter Webseitenlayouts.
+CSS bietet viele weitere Möglichkeiten: von Hintergrundbildern und Farbverläufen über die Steuerung von Typografie und Scrollverhalten bis hin zu Animationen und dem Aufbau vollständiger Webseitenlayouts.
 
 ## CSS auf Ihr HTML anwenden
 
-Wenn Sie CSS verwenden, ist das Erste, was Sie sicherstellen müssen, dass Ihr CSS erfolgreich auf Ihr HTML angewendet wird. In diesem Abschnitt fügen wir Ihrem `first-website` ein CSS-**Stylesheet** hinzu und wenden es auf Ihre Seite an.
+Bei der Verwendung von CSS sollten Sie zunächst sicherstellen, dass es erfolgreich auf Ihr HTML angewendet wird. In diesem Abschnitt fügen wir Ihrer `first-website` ein CSS-**Stylesheet** hinzu und wenden es auf Ihre Seite an.
 
-1. Erstellen Sie in Ihrem `first-website`-Ordner einen weiteren neuen Ordner namens `styles`.
-2. Verwenden Sie einen Texteditor, um das folgende CSS in eine neue Datei einzufügen, die Ihren `<p>`-Elementen eine rote Textfarbe verleiht. Es ist nützlich, mit etwas derartigem zu beginnen, um zu testen, ob Ihr Stylesheet korrekt auf Ihr HTML angewendet wird.
+1. Erstellen Sie in Ihrem Ordner `first-website` einen weiteren neuen Ordner namens `styles`.
+2. Fügen Sie mit einem Texteditor das folgende CSS in eine neue Datei ein. Dadurch erhalten Ihre `<p>`-Elemente eine rote Textfarbe. Mit einer solchen einfachen Änderung lässt sich gut prüfen, ob Ihr Stylesheet korrekt auf Ihr HTML angewendet wird.
 
    ```css
    p {
@@ -87,26 +87,26 @@ Wenn Sie CSS verwenden, ist das Erste, was Sie sicherstellen müssen, dass Ihr C
    }
    ```
 
-3. Speichern Sie die Datei im `styles`-Ordner mit dem Dateinamen `style.css`.
-4. Öffnen Sie Ihre `index.html`-Datei. Fügen Sie die folgende Zeile in den HTML-Kopfbereich (zwischen den {{HTMLElement("head")}} und `</head>`-Tags) ein:
+3. Speichern Sie die Datei im Ordner `styles` unter dem Dateinamen `style.css`.
+4. Öffnen Sie Ihre Datei `index.html`. Fügen Sie die folgende Zeile in den HTML-Head ein (zwischen den Tags {{HTMLElement("head")}} und `</head>`):
 
    ```html
    <link href="styles/style.css" rel="stylesheet" />
    ```
 
-5. Speichern Sie `index.html` und laden Sie es in Ihrem Browser. Es sollte in etwa so aussehen:
+5. Speichern Sie `index.html` und laden Sie die Datei in Ihrem Browser. Sie sollten ungefähr Folgendes sehen:
 
-![Ein Mozilla-Logo und einige Absätze. Der Absatztext wurde von unserem CSS rot gefärbt.](website-screenshot-styled.png)
+![Ein Mozilla-Logo und einige Absätze. Der Absatztext wurde durch unser CSS rot gestaltet.](website-screenshot-styled.png)
 
-Wenn Ihr Absatztext rot ist, herzlichen Glückwunsch! Ihr CSS funktioniert. Wenn nicht, gehen Sie die obigen Schritte durch und überprüfen Sie sorgfältig, ob Sie jeden Schritt korrekt befolgt haben.
+Wenn Ihr Absatztext rot ist: Glückwunsch! Ihr CSS funktioniert. Falls nicht, gehen Sie die obigen Schritte noch einmal durch und prüfen Sie sorgfältig, ob Sie jeden Schritt korrekt ausgeführt haben.
 
 ## Grundlagen der CSS-Syntax
 
-Im vorhergehenden CSS-Beispiel wird `p` als **Selektor** bezeichnet – er wählt das/die zu stylende(n) Element(e) aus. Insbesondere wählt `p` alle Absätze im HTML aus. Die Zeile innerhalb der geschweiften Klammern (`{ }`) wird als **Deklaration** bezeichnet – sie setzt einen Wert für eine bestimmte Eigenschaft. In diesem Fall ist die **Eigenschaft** `color`, die die Textfarbe der Absätze steuert, und der gesetzte **Eigenschaftswert** ist `red`.
+Im vorherigen CSS-Beispiel wird `p` als **Selektor** bezeichnet: Er wählt die Elemente aus, die gestaltet werden sollen. Konkret wählt `p` alle Absätze im HTML aus. Die Zeile innerhalb der geschweiften Klammern (`{ }`) heißt **Deklaration**. Sie legt einen Wert für eine bestimmte Eigenschaft fest. In diesem Fall ist die **Eigenschaft** `color`, die die Textfarbe der Absätze steuert; der festgelegte **Eigenschaftswert** ist `red`.
 
-Die gesamte Struktur wird als **Regelset** bezeichnet. (Der Begriff _Regelset_ wird oft einfach als _Regel_ bezeichnet.)
+Die gesamte Struktur heißt **Regelsatz**. (Der Begriff _Regelsatz_ wird oft einfach als _Regel_ bezeichnet.)
 
-Schauen wir uns ein anderes Regelset an, diesmal mit mehreren Deklarationen:
+Sehen wir uns einen weiteren Regelsatz an, diesmal mit mehreren Deklarationen:
 
 ```css
 p {
@@ -116,9 +116,9 @@ p {
 }
 ```
 
-Innerhalb eines Regelsets müssen Sie ein Semikolon (`;`) verwenden, um eine Deklaration von der nächsten zu trennen. Innerhalb jeder Deklaration müssen Sie einen Doppelpunkt (`:`) verwenden, um die Eigenschaft und deren Wert zu trennen.
+Innerhalb eines Regelsatzes müssen Sie Deklarationen durch Semikolons (`;`) voneinander trennen. Innerhalb jeder Deklaration müssen Sie die Eigenschaft und ihren Wert durch einen Doppelpunkt (`:`) trennen.
 
-Sie können auch mehrere Selektoren in einer Regel einschließen, getrennt durch Kommas, um mehrere Elemente auszuwählen. Zum Beispiel:
+Sie können auch mehrere Selektoren, durch Kommas getrennt, in eine Regel aufnehmen, um mehrere Elemente auszuwählen. Zum Beispiel:
 
 ```css
 p,
@@ -128,17 +128,17 @@ p,
 }
 ```
 
-In dieser CSS-Regel haben wir einen **Element**- (oder **Typ**-) Selektor, der ein bestimmtes HTML-Element auswählt. Wir haben auch zwei andere Selektorarten eingeschlossen, die für den Rest dieses Tutorials nicht relevant sind. Wenn Sie neugierig darauf sind, was sie tun, werfen Sie einen Blick auf unseren [Grundlagen der Selektoren-Leitfaden](/de/docs/Learn_web_development/Core/Styling_basics/Basic_selectors).
+In dieser CSS-Regel haben wir einen **Element**- oder **Typselektor** verwendet, der ein bestimmtes HTML-Element auswählt. Außerdem sind zwei weitere Selektortypen enthalten, die für den Rest dieses Tutorials nicht relevant sind. Wenn Sie wissen möchten, was sie bewirken, lesen Sie unseren Leitfaden zu [grundlegenden Selektoren](/de/docs/Learn_web_development/Core/Styling_basics/Basic_selectors).
 
 > [!NOTE]
-> Scrimbas [Write your first lines of CSS!](https://scrimba.com/the-frontend-developer-career-path-c0j/~015?via=mdn) <sup>[_MDN learning partner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup> bietet eine nützliche interaktive Einführung in die CSS-Syntax.
+> [Schreiben Sie Ihre ersten CSS-Zeilen!](https://scrimba.com/frontend-path-c0j/~015?via=mdn) von Scrimba <sup>[_MDN-Lernpartner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup> bietet eine hilfreiche interaktive Einführung in die CSS-Syntax.
 
-## Verbesserung des Textes
+## Den Text verbessern
 
-Lassen Sie uns zu unserem Beispiel zurückkehren und CSS verwenden, um das Aussehen des Textes zu verbessern. Wir werden eine neue Schriftart für die Seite festlegen und einige Texteinstellungen für verschiedene Elemente ändern.
+Kehren wir zu unserem Beispiel zurück und verbessern wir mit CSS das Aussehen des Textes. Wir legen eine neue Schriftart für die Seite fest und ändern einige Texteinstellungen für verschiedene Elemente.
 
-1. Finden Sie zuerst den [Ausgabe von Google Fonts](/de/docs/Learn_web_development/Getting_started/Your_first_website/What_will_your_website_look_like#choosing_a_font), den Sie zuvor gespeichert haben. Wenn Sie noch keine Schriftart ausgewählt haben, folgen Sie dem Link und tun Sie dies jetzt.
-2. Fügen Sie die {{htmlelement("link")}}-Elemente in Ihrem `index.html` im {{HTMLElement("head")}} kurz vor dem schließenden `</head>`-Tag ein. Sie sollten in etwa so aussehen:
+1. Suchen Sie zuerst den [Code von Google Fonts](/de/docs/Learn_web_development/Getting_started/Your_first_website/What_will_your_website_look_like#choosing_a_font), den Sie zuvor gespeichert haben. Falls Sie noch keine Schriftart ausgewählt haben, folgen Sie dem Link und wählen Sie jetzt eine aus.
+2. Fügen Sie die {{htmlelement("link")}}-Elemente in den {{HTMLElement("head")}}-Bereich Ihrer `index.html` ein, direkt vor dem schließenden `</head>`-Tag. Sie sollten ungefähr so aussehen:
 
    ```html
    <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -148,9 +148,9 @@ Lassen Sie uns zu unserem Beispiel zurückkehren und CSS verwenden, um das Ausse
      rel="stylesheet" />
    ```
 
-   Dieser Code verbindet Ihre Seite mit einem Stylesheet, das von dem Google Fonts-Dienst gehostet wird, der Ihre ausgewählte Schriftart lädt.
+   Dieser Code verknüpft Ihre Seite mit einem vom Dienst Google Fonts bereitgestellten Stylesheet, das die von Ihnen gewählte Schriftart lädt.
 
-3. Gehen Sie als Nächstes zu Ihrer `style.css`-Datei und löschen Sie die vorhandene Regel. Wir wollen nicht mehr, dass unsere Absätze rot sind.
+3. Öffnen Sie als Nächstes Ihre Datei `style.css` und löschen Sie die vorhandene Regel. Unsere Absätze sollen nicht mehr rot sein.
 4. Fügen Sie die folgenden Zeilen zu `style.css` hinzu:
 
    ```css
@@ -163,17 +163,17 @@ Lassen Sie uns zu unserem Beispiel zurückkehren und CSS verwenden, um das Ausse
    ```
 
    > [!NOTE]
-   > Alles in CSS zwischen `/*` und `*/` ist ein **CSS-Kommentar**, der vom Browser ignoriert wird. CSS-Kommentare sind eine Möglichkeit für Sie, hilfreiche Anmerkungen zu Ihrem Code oder Ihrer Logik einzufügen, ohne die Darstellung Ihrer Webseite zu beeinflussen.
+   > Alles, was in CSS zwischen `/*` und `*/` steht, ist ein **CSS-Kommentar** und wird vom Browser ignoriert. Mit CSS-Kommentaren können Sie hilfreiche Anmerkungen zu Ihrem Code oder Ihrer Logik hinzufügen, ohne die Darstellung Ihrer Webseite zu beeinflussen.
 
-5. Ersetzen Sie die `font-family`-Platzhalterzeile durch die `font-family`-Zeile aus Ihrem Google Fonts-Code, zum Beispiel:
+5. Ersetzen Sie die Platzhalterzeile für `font-family` durch die `font-family`-Zeile aus Ihrem Google-Fonts-Code, zum Beispiel:
 
    ```css
    font-family: "Roboto", sans-serif;
    ```
 
-   Die Eigenschaft `font-family` setzt die Schriftart(en), die Sie auf Ihr HTML anwenden möchten. Diese Regel definiert eine globale Basis-Schriftart und Schriftgröße für die gesamte Seite. Alle Elemente innerhalb des {{HTMLElement("html")}}-Elements erben die gleiche `font-size` und `font-family`.
+   Mit der Eigenschaft `font-family` legen Sie fest, welche Schriftart oder Schriftarten auf Ihr HTML angewendet werden sollen. Diese Regel definiert eine globale Grundschriftart und Schriftgröße für die gesamte Seite. Alle Elemente innerhalb des {{HTMLElement("html")}}-Elements erben dieselben Werte für `font-size` und `font-family`.
 
-6. Jetzt setzen wir einige Schrift- und Textstile auf unsere [`<h1>`](/de/docs/Web/HTML/Reference/Elements/Heading_Elements), {{htmlelement("li")}} und {{htmlelement("p")}}-Elemente. Wir werden neue {{cssxref("font-size")}}-Werte für jedes Element festlegen. Wir zentrieren auch die Überschrift mithilfe von {{cssxref("text-align")}} und vergrößern die {{cssxref("line-height")}} und {{cssxref("letter-spacing")}} der Absätze und Listenelemente, um den Hauptinhalt lesbarer zu machen.
+6. Legen wir nun einige Schrift- und Textstile für unsere Elemente [`<h1>`](/de/docs/Web/HTML/Reference/Elements/Heading_Elements), {{htmlelement("li")}} und {{htmlelement("p")}} fest. Wir setzen für jedes Element neue {{cssxref("font-size")}}-Werte. Außerdem zentrieren wir die Überschrift mit {{cssxref("text-align")}} und erhöhen {{cssxref("line-height")}} und {{cssxref("letter-spacing")}} für die Absätze und Listeneinträge, damit der Seiteninhalt besser lesbar wird.
 
    ```css
    h1 {
@@ -189,39 +189,39 @@ Lassen Sie uns zu unserem Beispiel zurückkehren und CSS verwenden, um das Ausse
    }
    ```
 
-7. Speichern Sie Ihren Code und laden Sie Ihr HTML in einem Browser (aktualisieren Sie ihn, wenn Sie ihn von vorher geöffnet hatten). Ihr Work-in-Progress sollte in etwa so aussehen:
+7. Speichern Sie Ihren Code und laden Sie Ihr HTML in einem Browser. Falls die Seite bereits geöffnet ist, aktualisieren Sie sie. Ihr Zwischenstand sollte ungefähr so aussehen:
 
-   ![Ein Mozilla-Logo und einige Absätze. Eine serifenlose Schriftart wurde eingestellt, die Schriftgrößen, Zeilenhöhe und der Buchstabenabstand sind angepasst, und die Hauptseite wurde zentriert](website-screenshot-font-small.png)
+   ![Ein Mozilla-Logo und einige Absätze. Eine serifenlose Schriftart wurde festgelegt, Schriftgrößen, Zeilenhöhe und Zeichenabstand wurden angepasst und die Hauptüberschrift wurde zentriert.](website-screenshot-font-small.png)
 
    > [!NOTE]
-   > Versuchen Sie, die `px`-Werte anzupassen, bis Sie Schriftgrößen finden, die Ihnen für Ihre Überschrift und Ihren Fließtext gefallen.
+   > Probieren Sie verschiedene `px`-Werte aus, bis Sie Schriftgrößen gefunden haben, die Ihnen für die Überschrift und den Fließtext gefallen.
 
-## CSS dreht sich alles um Boxen
+## Bei CSS dreht sich vieles um Boxen
 
-Etwas, das Ihnen an CSS auffallen wird, wenn Sie es häufiger verwenden, ist, dass sich vieles um Boxen dreht. Die meisten HTML-Elemente auf einer Seite können als Boxen betrachtet werden, die auf (oder neben) anderen Boxen sitzen. Sie können Werte auf diesen Boxen festlegen für Größe, Farbe, Positionierung usw. Dies wird als [**Box-Modell**](/de/docs/Learn_web_development/Core/Styling_basics/Box_model) bezeichnet.
+Wenn Sie CSS häufiger verwenden, werden Sie feststellen, dass sich vieles um Boxen dreht. Die meisten HTML-Elemente auf einer Seite können Sie sich als Boxen vorstellen, die über oder neben anderen Boxen liegen. Für diese Boxen können Sie Werte wie Größe, Farbe und Position festlegen. Dieses Konzept wird als [**Box-Modell**](/de/docs/Learn_web_development/Core/Styling_basics/Box_model) bezeichnet.
 
-![Drei Boxen, die ineinander liegen. Von außen nach innen sind sie mit Margin, Border und Padding beschriftet](box-model.png)
+![Drei ineinanderliegende Boxen. Von außen nach innen sind sie mit margin, border und padding beschriftet.](box-model.png)
 
 Jede Box, die auf Ihrer Seite Platz einnimmt, hat Eigenschaften wie:
 
-- {{cssxref("padding")}}: Der Raum um den Inhalt. Im vorherigen Beispiel ist dies der Raum um den Absatztext.
-- {{cssxref("border")}}: Die solide Linie direkt außerhalb des Paddings.
-- {{cssxref("margin")}}: Der Raum außerhalb des Rahmens.
+- {{cssxref("padding")}}: Der Abstand um den Inhalt. Im vorherigen Beispiel ist das der Abstand um den Absatztext.
+- {{cssxref("border")}}: Die durchgezogene Linie unmittelbar außerhalb des Innenabstands.
+- {{cssxref("margin")}}: Der Abstand außerhalb des Rahmens.
 
-In diesem Abschnitt verwenden wir auch die folgenden Eigenschaften, von denen einige Ihnen bereits bekannt sind:
+In diesem Abschnitt verwenden wir außerdem die folgenden Eigenschaften, von denen Sie einige bereits kennen:
 
 - {{cssxref("width")}}: Die Breite eines Elements.
 - {{cssxref("background-color")}}: Die Farbe hinter dem Inhalt und dem Innenabstand eines Elements.
-- {{cssxref("color")}}: Die Farbe des Inhalts eines Elements (üblicherweise Text).
-- {{cssxref("text-shadow")}}: Ein Schlagschatten auf dem Text innerhalb eines Elements.
-- {{cssxref("display")}}: Der Anzeigemodus eines Elements (bezieht sich im Wesentlichen darauf, wie es auf der Webseite erscheint oder angeordnet ist).
+- {{cssxref("color")}}: Die Farbe des Inhalts eines Elements (normalerweise Text).
+- {{cssxref("text-shadow")}}: Ein Schlagschatten für den Text innerhalb eines Elements.
+- {{cssxref("display")}}: Der Darstellungsmodus eines Elements (also im Wesentlichen, wie es auf der Webseite erscheint oder angeordnet wird).
 
-In den folgenden Abschnitten:
+Gehen Sie in jedem der folgenden Abschnitte so vor:
 
-1. Fügen Sie den bereitgestellten CSS-Code am Ende Ihrer `style.css`-Datei hinzu.
-2. Speichern Sie die Datei und aktualisieren Sie Ihren Browser, um zu sehen, wie das CSS die HTML-Darstellung beeinflusst hat.
-3. Lesen Sie die bereitgestellte Erklärung, um zu verstehen, wie das CSS funktioniert.
-4. Wenn Sie experimentierfreudig sind, versuchen Sie, die Eigenschaftswerte zu ändern, um Ihre Seite weiter anzupassen.
+1. Fügen Sie den angegebenen CSS-Code am Ende Ihrer Datei `style.css` ein.
+2. Speichern Sie die Datei und aktualisieren Sie Ihren Browser, um zu sehen, wie sich das CSS auf die Darstellung des HTML auswirkt.
+3. Lesen Sie die zugehörige Erklärung, um zu verstehen, wie das CSS funktioniert.
+4. Wenn Sie experimentierfreudig sind, ändern Sie die Eigenschaftswerte, um Ihre Seite weiter anzupassen.
 
 ## Die Seitenfarbe ändern
 
@@ -233,11 +233,11 @@ html {
 }
 ```
 
-Diese Regel legt eine Hintergrundfarbe für die gesamte Seite fest. Ändern Sie den Farbcode in die Farbe, die Sie in [Wie wird Ihre Website aussehen?](/de/docs/Learn_web_development/Getting_started/Your_first_website/What_will_your_website_look_like#choosing_a_theme_color) gewählt haben.
+Diese Regel legt eine Hintergrundfarbe für die gesamte Seite fest. Ändern Sie den Farbcode in die Farbe, die Sie unter [Wie soll Ihre Website aussehen?](/de/docs/Learn_web_development/Getting_started/Your_first_website/What_will_your_website_look_like#choosing_a_theme_color) ausgewählt haben.
 
-## Das Styling des Körpers
+## Den Body gestalten
 
-Fügen Sie als nächstes diese Regel hinzu:
+Fügen Sie als Nächstes diese Regel hinzu:
 
 ```css
 body {
@@ -249,17 +249,17 @@ body {
 }
 ```
 
-Der obige Code setzt neue Werte für mehrere Eigenschaften des {{htmlelement("body")}}-Elements. Lassen Sie uns diese Zeilenweise durchgehen:
+Der obige Code legt neue Werte für mehrere Eigenschaften des {{htmlelement("body")}}-Elements fest. Gehen wir sie Zeile für Zeile durch:
 
-- `width: 600px;`: Dies zwingt den Körper, immer 600 Pixel breit zu sein.
-- `margin: 0 auto;`: Wenn Sie zwei Werte für eine Eigenschaft wie `margin` oder `padding` setzen, betrifft der erste Wert die obere _und_ untere Seite des Elements (setzt es in diesem Fall auf `0`); der zweite Wert betrifft die linke _und_ rechte Seite. `auto` ist ein spezieller Wert, der den verfügbaren horizontalen Platz gleichmäßig zwischen links und rechts aufteilt.
-- `background-color: #FF9500;`: Dies setzt die Hintergrundfarbe des Elements. Unser Projekt verwendet ein rötliches Orange für die `<body>`-Hintergrundfarbe, um mit dem dunklen Blau zu kontrastieren, das für das {{htmlelement("html")}}-Element verwendet wird.
-- `padding: 0 20px 20px 20px;`: Dies setzt vier Werte für das Padding. Das Ziel ist es, etwas Platz um den Inhalt zu schaffen. In diesem Beispiel gibt es kein Padding am oberen Rand des Körpers und 20 Pixel auf der rechten, unteren und linken Seite. Die Werte setzen oben, rechts, unten und links das Padding, in dieser Reihenfolge.
-- `border: 5px solid black;`: Dies setzt die Werte für die Breite, den Stil und die Farbe des Rahmens. In diesem Fall handelt es sich um einen 5-Pixel-breiten, durchgehenden schwarzen Rahmen um alle Seiten des Körpers.
+- `width: 600px;`: Dadurch ist der Body immer 600 Pixel breit.
+- `margin: 0 auto;`: Wenn Sie für eine Eigenschaft wie `margin` oder `padding` zwei Werte festlegen, gilt der erste Wert für die obere _und_ untere Seite des Elements (hier `0`); der zweite Wert gilt für die linke _und_ rechte Seite. `auto` ist ein spezieller Wert, der den verfügbaren horizontalen Platz gleichmäßig auf links und rechts verteilt.
+- `background-color: #FF9500;`: Dadurch wird die Hintergrundfarbe des Elements festgelegt. In unserem Projekt verwenden wir für den Hintergrund von `<body>` ein rötliches Orange als Kontrast zum Dunkelblau des {{htmlelement("html")}}-Elements.
+- `padding: 0 20px 20px 20px;`: Dadurch werden vier Werte für den Innenabstand festgelegt. Ziel ist es, etwas Platz um den Inhalt zu schaffen. In diesem Beispiel hat der Body oben keinen Innenabstand und rechts, unten und links jeweils 20 Pixel. Die Werte legen den Innenabstand in der Reihenfolge oben, rechts, unten und links fest.
+- `border: 5px solid black;`: Dadurch werden Breite, Stil und Farbe des Rahmens festgelegt. In diesem Fall ist es ein 5 Pixel breiter, durchgezogener schwarzer Rahmen um alle Seiten des Body.
 
-### Ein Exkurs zu Kurzschreibweise-Eigenschaften
+### Ein Exkurs zu Kurzschreibweisen für Eigenschaften
 
-CSS-Eigenschaftswerte, die mehrere Eigenschaften auf einmal setzen, werden als **Kurzschreibweise-Eigenschaften** bezeichnet. Zum Beispiel ist `padding: 0 20px 20px 20px` äquivalent zu den folgenden vier Eigenschaften:
+CSS-Eigenschaften, mit deren Werten mehrere Eigenschaften auf einmal festgelegt werden, heißen **Kurzschreibweisen für Eigenschaften**. Beispielsweise entspricht `padding: 0 20px 20px 20px` den folgenden vier Eigenschaften:
 
 ```css
 padding-top: 0;
@@ -269,11 +269,11 @@ padding-left: 20px;
 ```
 
 > [!NOTE]
-> Scrimbas [Margin/padding shorthand](https://scrimba.com/frontend-path-c0j/~0g?via=mdn) <sup>[_MDN learning partner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup> ist eine interaktive Lektion, die eine praktische Einführung in die Verwendung der Kurzschreibweise von Margin und Padding bietet.
+> [Kurzschreibweise für margin und padding](https://scrimba.com/frontend-path-c0j/~0g?via=mdn) von Scrimba <sup>[_MDN-Lernpartner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup> ist eine interaktive Lektion, die die Verwendung dieser Kurzschreibweisen anhand praktischer Beispiele erklärt.
 
-## Positionierung und Styling des Hauptseitentitels
+## Die Hauptüberschrift positionieren und gestalten
 
-Fügen Sie nun dies hinzu:
+Fügen Sie nun Folgendes hinzu:
 
 ```css
 h1 {
@@ -284,20 +284,20 @@ h1 {
 }
 ```
 
-Vielleicht haben Sie bemerkt, dass oben im Körper eine hässliche Lücke ist. Das passiert, weil Browsernieren standardmäßiges Styling auf das `<h1>`-Element anwenden. Das mag wie eine schlechte Idee erscheinen, aber der Zweck ist es, eine grundlegende Lesbarkeit für nicht gestaltete Seiten bereitzustellen. Um die Lücke zu beseitigen, überschreiben wir das Standardstyling des Browsers mit der Einstellung `margin: 0;`.
+Möglicherweise ist Ihnen ein unschöner Abstand am oberen Rand des Body aufgefallen. Er entsteht, weil Browser auf das `<h1>`-Element Standardstile anwenden. Das mag ungünstig erscheinen, soll aber für eine grundlegende Lesbarkeit von Seiten ohne eigene Stile sorgen. Um den Abstand zu entfernen, überschreiben wir den Standardstil des Browsers mit `margin: 0;`.
 
-Als nächstes setzen wir das obere und untere Padding der Überschrift auf 20 Pixel und setzen die Überschriftentextfarbe auf die gleiche Farbe wie die HTML-Hintergrundfarbe.
+Anschließend setzen wir den oberen und unteren Innenabstand der Überschrift auf 20 Pixel und geben dem Überschriftentext dieselbe Farbe wie dem HTML-Hintergrund.
 
-Schließlich wendet `text-shadow` einen Schatten auf den Textinhalt des Elements an:
+Schließlich fügt `text-shadow` dem Textinhalt des Elements einen Schatten hinzu:
 
-- Der erste Pixelwert setzt den **horizontalen Versatz** des Schattens vom Text: wie weit er sich quer bewegt.
-- Der zweite Pixelwert setzt den **vertikalen Versatz** des Schattens vom Text: wie weit er sich nach unten bewegt.
-- Der dritte Pixelwert setzt den **Unschärferadius** des Schattens. Ein größerer Wert erzeugt einen verschwommen aussehenden Schatten.
-- Der vierte Wert setzt die Grundfarbe des Schattens.
+- Der erste Pixelwert legt den **horizontalen Versatz** des Schattens zum Text fest: wie weit er seitlich verschoben wird.
+- Der zweite Pixelwert legt den **vertikalen Versatz** des Schattens zum Text fest: wie weit er nach unten verschoben wird.
+- Der dritte Pixelwert legt den **Unschärferadius** des Schattens fest. Ein größerer Wert erzeugt einen weicheren Schatten.
+- Der vierte Wert legt die Grundfarbe des Schattens fest.
 
-## Bild zentrieren
+## Das Bild zentrieren
 
-Fügen Sie schließlich diese Regel ein:
+Fügen Sie zum Schluss diese Regel ein:
 
 ```css
 img {
@@ -307,28 +307,28 @@ img {
 }
 ```
 
-Als nächstes zentrieren wir das Bild, um es besser aussehen zu lassen. Wir können denselben `margin: 0 auto`-Trick wie beim Körper verwenden, aber es gibt Unterschiede, die eine zusätzliche Einstellung erfordern, damit das CSS funktioniert.
+Nun zentrieren wir das Bild, damit es besser aussieht. Wir können denselben Trick mit `margin: 0 auto` verwenden wie beim Body. Allerdings gibt es Unterschiede, weshalb eine zusätzliche Einstellung nötig ist, damit das CSS funktioniert.
 
-Das {{htmlelement("body")}}-Element ist ein **Block**-Element, was bedeutet, dass es Platz auf der Seite einnimmt und Margin-, Padding- und andere Box-Eigenschaften akzeptieren kann. {{htmlelement("img")}} (Bild)-Elemente hingegen sind **Inline**-Elemente: Standardmäßig akzeptieren sie keine Margin-Werte auf dieselbe Weise wie Block-Elemente. Damit der automatische Margin-Trick für dieses Bild funktioniert, müssen wir ihm Block-Level-Verhalten geben, indem wir `display: block;` verwenden.
+Das {{htmlelement("body")}}-Element ist ein **Blockelement**. Das bedeutet, dass es auf der Seite Platz einnimmt und Außenabstände, Innenabstände sowie andere Box-Eigenschaften annehmen kann. {{htmlelement("img")}}-Elemente (Bilder) sind dagegen **Inline-Elemente**: Standardmäßig verhalten sich ihre Außenabstände nicht wie die von Blockelementen. Damit der Trick mit den automatischen Außenabständen für dieses Bild funktioniert, müssen wir ihm mit `display: block;` das Verhalten eines Blockelements geben.
 
-Schließlich setzen wir die {{cssxref("max-width")}}-Eigenschaft auf `100%`, um sicherzustellen, dass, wenn das Bild größer ist als die für den Körper festgelegte `width` (600 Pixel), es auf `600px` begrenzt wird und sich nicht weiter ausdehnt.
+Abschließend setzen wir die Eigenschaft {{cssxref("max-width")}} auf `100%`. So stellen wir sicher, dass das Bild, falls es breiter als die für den Body festgelegte `width` (600 Pixel) ist, auf `600px` begrenzt wird und nicht darüber hinausreicht.
 
 > [!NOTE]
-> Seien Sie nicht allzu besorgt, wenn Sie `display: block;` und die Unterschiede zwischen einem Blockelement und einem Inline-Element oder `max-width: 100%;` nicht vollständig verstehen. Diese werden mehr Sinn machen, während Sie Ihr CSS-Studium fortsetzen.
+> Machen Sie sich keine Sorgen, wenn Sie `display: block;`, die Unterschiede zwischen Block- und Inline-Elementen oder `max-width: 100%;` noch nicht vollständig verstehen. Wenn Sie sich weiter mit CSS beschäftigen, werden diese Konzepte klarer.
 
 ## Fazit
 
-Wenn Sie alle Anweisungen in diesem Artikel befolgt haben, sollten Sie eine Seite haben, die in etwa so aussieht:
+Wenn Sie alle Anweisungen in diesem Artikel befolgt haben, sollte Ihre Seite ungefähr so aussehen:
 
-![Ein Mozilla-Logo, zentriert, und eine Überschrift und Absätze. Es sieht jetzt schön stilisiert aus, mit einem blauen Hintergrund für die gesamte Seite und einem orangefarbenen Hintergrund für den zentrierten Hauptinhaltsstreifen.](website-screenshot-final.png)
+![Ein zentriertes Mozilla-Logo sowie eine Überschrift und Absätze. Die Seite ist nun ansprechend gestaltet: mit blauem Hintergrund für die gesamte Seite und orangefarbenem Hintergrund für den zentrierten Hauptinhaltsbereich.](website-screenshot-final.png)
 
-Sie können [unsere Version hier ansehen](https://mdn.github.io/beginner-html-site-styled/). Wenn Sie stecken bleiben, können Sie Ihre Arbeit immer mit unserem [fertigen Beispielcode auf GitHub](https://github.com/mdn/beginner-html-site-styled/blob/main/styles/style.css) vergleichen.
+Sie können sich [unsere Version hier ansehen](https://mdn.github.io/beginner-html-site-styled/). Falls Sie nicht weiterkommen, können Sie Ihre Arbeit jederzeit mit unserem [fertigen Beispielcode auf GitHub](https://github.com/mdn/beginner-html-site-styled/blob/main/styles/style.css) vergleichen.
 
-In diesem Artikel haben wir nur die Oberfläche von CSS angekratzt. Sie lernen viel mehr in unserem [Grundlagen der CSS-Styling](/de/docs/Learn_web_development/Core/Styling_basics) Kernmodul später im Kurs.
+In diesem Artikel haben wir CSS nur oberflächlich behandelt. Später im Kurs erfahren Sie im Kernmodul [Grundlagen der CSS-Gestaltung](/de/docs/Learn_web_development/Core/Styling_basics) noch viel mehr darüber.
 
 ## Siehe auch
 
-- [Learn HTML and CSS](https://scrimba.com/learn-html-and-css-c0p?via=mdn), Scrimba <sup>[_MDN learning partner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup>
-  - : Der _Learn HTML and CSS_ Kurs von [Scrimba](https://scrimba.com?via=mdn) lehrt Ihnen HTML und CSS durch den Aufbau und die Bereitstellung von fünf großartigen Projekten mit unterhaltsamen interaktiven Lektionen und Herausforderungen, die von sachkundigen Lehrern unterrichtet werden.
+- [HTML und CSS lernen](https://scrimba.com/learn-html-and-css-c0p?via=mdn), Scrimba <sup>[_MDN-Lernpartner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup>
+  - : Im Kurs _HTML und CSS lernen_ von [Scrimba](https://scrimba.com?via=mdn) lernen Sie HTML und CSS, indem Sie fünf tolle Projekte erstellen und veröffentlichen. Dazu gibt es unterhaltsame interaktive Lektionen und Aufgaben, die von erfahrenen Lehrkräften vermittelt werden.
 
 {{PreviousMenuNext("Learn_web_development/Getting_started/Your_first_website/Creating_the_content", "Learn_web_development/Getting_started/Your_first_website/Adding_interactivity", "Learn_web_development/Getting_started/Your_first_website")}}

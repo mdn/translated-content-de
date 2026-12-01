@@ -2,10 +2,10 @@
 title: <mask>
 slug: Web/SVG/Reference/Element/mask
 l10n:
-  sourceCommit: 450708eb6ad17ff17f6c3b393de91909260ecd26
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<mask>`** [SVG](/de/docs/Web/SVG)-Element definiert eine Maske für das Zusammensetzen des aktuellen Objekts in den Hintergrund. Eine Maske wird mithilfe der {{SVGAttr("mask")}}-Eigenschaft und der CSS-{{cssxref("mask-image")}}-Eigenschaft verwendet/referenziert.
+Das **`<mask>`**-Element von [SVG](/de/docs/Web/SVG) definiert eine Maske, mit der das aktuelle Objekt mit dem Hintergrund zusammengesetzt wird. Eine Maske wird über die Eigenschaft {{SVGAttr("mask")}} oder die CSS-Eigenschaft {{cssxref("mask-image")}} verwendet bzw. referenziert.
 
 ## Verwendungskontext
 
@@ -13,31 +13,38 @@ Das **`<mask>`** [SVG](/de/docs/Web/SVG)-Element definiert eine Maske für das Z
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("height")}}
   - : Dieses Attribut definiert die Höhe des Maskierungsbereichs.
-    _Wertetyp_: [**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length); _Standardwert_: `120%`; _Animierbar_: **ja**
+    _Werttyp_: [**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length); _Standardwert_: `120%`; _Animierbar_: **ja**
 - {{SVGAttr("mask-type")}}
-  - : Dieses Attribut definiert den Maskenmodus für den Inhalt des `<mask>`.
-    _Wertetyp_: `alpha` | `luminance`; _Standardwert_: `luminance`; _Animierbar_: **ja**
+  - : Dieses Attribut definiert den Maskenmodus für den Inhalt von `<mask>`.
+    _Werttyp_: `alpha` | `luminance`; _Standardwert_: `luminance`; _Animierbar_: **ja**
 - {{SVGAttr("maskContentUnits")}}
-  - : Dieses Attribut definiert das Koordinatensystem für den Inhalt des `<mask>`.
-    _Wertetyp_: `userSpaceOnUse` | `objectBoundingBox`; _Standardwert_: `userSpaceOnUse`; _Animierbar_: **ja**
+  - : Dieses Attribut definiert das Koordinatensystem für den Inhalt von `<mask>`.
+    _Werttyp_: `userSpaceOnUse` | `objectBoundingBox`; _Standardwert_: `userSpaceOnUse`; _Animierbar_: **ja**
 - {{SVGAttr("maskUnits")}}
-  - : Dieses Attribut definiert das Koordinatensystem für die Attribute {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}} und {{SVGAttr("height")}} auf dem `<mask>`.
-    _Wertetyp_: `userSpaceOnUse` | `objectBoundingBox`; _Standardwert_: `objectBoundingBox`; _Animierbar_: **ja**
+  - : Dieses Attribut definiert das Koordinatensystem für die Attribute {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}} und {{SVGAttr("height")}} von `<mask>`.
+    _Werttyp_: `userSpaceOnUse` | `objectBoundingBox`; _Standardwert_: `objectBoundingBox`; _Animierbar_: **ja**
 - {{SVGAttr("x")}}
-  - : Dieses Attribut definiert die x-Achsenkoordinate der oberen linken Ecke des Maskierungsbereichs.
-    _Wertetyp_: [**\<coordinate>**](/de/docs/Web/SVG/Guides/Content_type#coordinate); _Standardwert_: `-10%`; _Animierbar_: **ja**
+  - : Dieses Attribut definiert die x-Koordinate der oberen linken Ecke des Maskierungsbereichs.
+    _Werttyp_: [**\<coordinate>**](/de/docs/Web/SVG/Guides/Content_type#coordinate); _Standardwert_: `-10%`; _Animierbar_: **ja**
 - {{SVGAttr("y")}}
-  - : Dieses Attribut definiert die y-Achsenkoordinate der oberen linken Ecke des Maskierungsbereichs.
-    _Wertetyp_: [**\<coordinate>**](/de/docs/Web/SVG/Guides/Content_type#coordinate); _Standardwert_: `-10%`; _Animierbar_: **ja**
+  - : Dieses Attribut definiert die y-Koordinate der oberen linken Ecke des Maskierungsbereichs.
+    _Werttyp_: [**\<coordinate>**](/de/docs/Web/SVG/Guides/Content_type#coordinate); _Standardwert_: `-10%`; _Animierbar_: **ja**
 - {{SVGAttr("width")}}
   - : Dieses Attribut definiert die Breite des Maskierungsbereichs.
-    _Wertetyp_: [**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length); _Standardwert_: `120%`; _Animierbar_: **ja**
+    _Werttyp_: [**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length); _Standardwert_: `120%`; _Animierbar_: **ja**
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGMaskElement`](/de/docs/Web/API/SVGMaskElement)-Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGMaskElement`](/de/docs/Web/API/SVGMaskElement).
 
 ## Beispiel
 
@@ -81,6 +88,6 @@ svg {
 
 ## Siehe auch
 
-- CSS-{{cssxref("mask-type")}}-Eigenschaft
-- Andere SVG-Elemente für Clipping und Maskierung: {{SVGElement("clipPath")}}
-- CSS-Eigenschaften für Clipping und Maskierung: {{cssxref("mask")}}, {{cssxref("mask-image")}}, {{cssxref("mask-mode")}}, {{cssxref("mask-repeat")}}, {{cssxref("mask-position")}}, {{cssxref("mask-clip")}}, {{cssxref("mask-origin")}}, {{cssxref("mask-composite")}}, {{cssxref("mask-size")}}
+- CSS-Eigenschaft {{cssxref("mask-type")}}
+- Weitere SVG-Elemente zum Beschneiden und Maskieren: {{SVGElement("clipPath")}}
+- CSS-Eigenschaften zum Beschneiden und Maskieren: {{cssxref("mask")}}, {{cssxref("mask-image")}}, {{cssxref("mask-mode")}}, {{cssxref("mask-repeat")}}, {{cssxref("mask-position")}}, {{cssxref("mask-clip")}}, {{cssxref("mask-origin")}}, {{cssxref("mask-composite")}}, {{cssxref("mask-size")}}

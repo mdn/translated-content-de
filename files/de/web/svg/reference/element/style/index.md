@@ -2,13 +2,13 @@
 title: <style>
 slug: Web/SVG/Reference/Element/style
 l10n:
-  sourceCommit: f69b6693212029ce4b9fa0c753729044577af548
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<style>`** [SVG](/de/docs/Web/SVG)-Element ermöglicht das Einbetten von Stylesheets direkt in SVG-Inhalte.
+Das **`<style>`**-Element in [SVG](/de/docs/Web/SVG) ermöglicht es, Stylesheets direkt in SVG-Inhalte einzubetten.
 
 > [!NOTE]
-> Das `style`-Element von SVG hat dieselben Attribute wie das entsprechende Element in HTML (siehe HTML's {{HTMLElement("style")}}-Element).
+> Das `style`-Element in SVG hat dieselben Attribute wie das entsprechende Element in HTML (siehe das HTML-Element {{HTMLElement("style")}}).
 
 ## Verwendungskontext
 
@@ -16,19 +16,26 @@ Das **`<style>`** [SVG](/de/docs/Web/SVG)-Element ermöglicht das Einbetten von 
 
 ## Attribute
 
+### Globale Attribute
+
+- [Core-Attribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Event-Attribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("type")}}
-  - : Dieses Attribut definiert den Typ der zu verwendenden Stylesheet-Sprache als einen Medientyp-String.
-    _Wertetyp_: {{Glossary("MIME_type", "**`<media-type>`**")}}; _Standardwert_: `text/css`; _Animiert_: **nein**
+  - : Dieses Attribut definiert den Typ der zu verwendenden Stylesheet-Sprache als Medientyp-Zeichenfolge.
+    _Werttyp_: {{Glossary("MIME_type", "**`<media-type>`**")}}; _Standardwert_: `text/css`; _Animierbar_: **nein**
 - {{SVGAttr("media")}}
-  - : Dieses Attribut definiert, auf welches {{cssxref('@media', 'Medium')}} der Stil angewendet wird.
-    _Wertetyp_: [**`<media-query-list>`**](/de/docs/Web/CSS/Reference/At-rules/@media#syntax); _Standardwert_: `all`; _Animiert_: **nein**
+  - : Dieses Attribut definiert, für welche {{cssxref('@media', 'media')}} der Stil gilt.
+    _Werttyp_: [**`<media-query-list>`**](/de/docs/Web/CSS/Reference/At-rules/@media#syntax); _Standardwert_: `all`; _Animierbar_: **nein**
 - {{SVGAttr("title")}}
-  - : Dieses Attribut ist der Titel des Stylesheets, der verwendet werden kann, um zwischen [alternativen Stylesheets](/de/docs/Web/HTML/Reference/Attributes/rel/alternate_stylesheet) zu wechseln.
-    _Wertetyp_: [**`<string>`**](/de/docs/Web/CSS/Reference/Values/string); _Standardwert_: _kein_; _Animiert_: **nein**
+  - : Dieses Attribut enthält den Titel des Stylesheets, der zum Wechseln zwischen [alternativen Stylesheets](/de/docs/Web/HTML/Reference/Attributes/rel/alternate_stylesheet) verwendet werden kann.
+    _Werttyp_: [**`<string>`**](/de/docs/Web/CSS/Reference/Values/string); _Standardwert_: _keiner_; _Animierbar_: **nein**
 
-## DOM-Interface
+## DOM-Schnittstelle
 
-Dieses Element implementiert das [`SVGStyleElement`](/de/docs/Web/API/SVGStyleElement)-Interface.
+Dieses Element implementiert die Schnittstelle [`SVGStyleElement`](/de/docs/Web/API/SVGStyleElement).
 
 ## Beispiel
 
@@ -66,4 +73,4 @@ svg {
 
 ## Siehe auch
 
-- {{HTMLElement("style", "&lt;style&gt; Element in HTML")}}
+- {{HTMLElement("style", "&lt;style&gt; element in HTML")}}

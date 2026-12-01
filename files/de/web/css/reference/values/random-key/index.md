@@ -3,10 +3,10 @@ title: CSS-Typ `<random-key>`
 short-title: <random-key>
 slug: Web/CSS/Reference/Values/random-key
 l10n:
-  sourceCommit: bbbce8b9761fb821c0688f0e40a4673b52bc3648
+  sourceCommit: 8ccbb2a6a7f6df549f6e594c420051b3caa145e9
 ---
 
-Der **`<random-key>`**-[CSS](/de/docs/Web/CSS)-[Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) repräsentiert einen Seed-Wert, der steuert, welche Zufallsbasiswerte oder _Seeds_ innerhalb eines Dokuments gemeinsam verwendet werden.
+Der **`<random-key>`**-[CSS-Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) stellt einen Seed-Wert dar, der steuert, welche Funktionen innerhalb eines Dokuments zufällige Basiswerte, auch _Seeds_ genannt, gemeinsam nutzen.
 
 ## Zugehörige Funktionen
 
@@ -42,33 +42,33 @@ Dieser Datentyp wird durch einen der folgenden Werte angegeben:
   - : Gibt an, dass ein unabhängiger Zufallswert erzeugt werden soll. Dies ist der Standardwert und entspricht der Angabe von `element-scoped property-index-scoped`.
 
 - `element-scoped`
-  - : Gibt an, dass dem Namen des Zufallscaches ein elementspezifischer Bezeichner hinzugefügt wird.
+  - : Gibt an, dass dem Namen des Zufallswert-Caches eine elementspezifische Kennung hinzugefügt wird.
 
 - `property-scoped`
-  - : Gibt an, dass dem Namen des Zufallscaches ein eigenschaftsspezifischer Bezeichner hinzugefügt wird.
+  - : Gibt an, dass dem Namen des Zufallswert-Caches eine eigenschaftsspezifische Kennung hinzugefügt wird.
 
 - `property-index-scoped`
-  - : Gibt an, dass dem Namen des Zufallscaches der Eigenschaftsname und der Index der enthaltenden Funktion hinzugefügt werden.
+  - : Gibt an, dass der Name der Eigenschaft und der Index der betreffenden Funktion dem Namen des Zufallswert-Caches hinzugefügt werden.
 
 - {{cssxref("dashed-ident")}}
-  - : Gibt einen benutzerdefinierten Namen für den Schlüssel des Zufallscaches an, der von allen Elementen und Eigenschaften mit demselben Bezeichner gemeinsam verwendet wird. Wird er mit einem `*-scoped`-Schlüsselwort kombiniert, bestimmt das Schlüsselwort, wie die Werte gemeinsam verwendet werden.
+  - : Gibt einen benutzerdefinierten Namen für den Schlüssel des Zufallswert-Caches an. Er wird von allen Elementen und Eigenschaften mit derselben Kennung gemeinsam genutzt. In Kombination mit einem `*-scoped`-Schlüsselwort bestimmt das Schlüsselwort, wie Werte gemeinsam genutzt werden.
 
 - `fixed <number>`
-  - : Gibt den Wert des Seeds als Zahl zwischen `0` und `1` an, wobei `0` eingeschlossen und `1` ausgeschlossen ist.
+  - : Gibt den Seed-Wert als Zahl zwischen `0` (einschließlich) und `1` (ausschließlich) an.
 
 ## Beschreibung
 
-Der Datentyp `<random-key>` stellt einen Seed-Wert bereit, der steuert, welche Zufallsfunktionen in einem Dokument einen Seed-Wert gemeinsam verwenden und welche unterschiedliche Werte erhalten.
+Der Datentyp `<random-key>` stellt einen Seed-Wert bereit, der steuert, welche Zufallsfunktionen in einem Dokument einen Seed-Wert gemeinsam nutzen und welche unterschiedliche Werte erhalten.
 
-Zufallsbasiswerte funktionieren wie {{Glossary("RNG", "Seeds für Zufallszahlen")}}. Sie sind Ausgangszahlen, mit denen zufällige Ergebnisse erzeugt werden. Wenn mehrere Funktionen denselben Seed verwenden, variieren ihre Ergebnisse gemeinsam nach einem vorhersehbaren Muster. Haben sie unterschiedliche Basiswerte, sind ihre Ergebnisse vollständig voneinander unabhängig.
+Zufällige Basiswerte funktionieren wie {{Glossary("RNG", "Seeds für Zufallszahlen")}}. Sie sind Ausgangszahlen, aus denen zufällige Ergebnisse erzeugt werden. Wenn mehrere Funktionen denselben Seed verwenden, verändern sich ihre Ergebnisse gemeinsam nach einem vorhersagbaren Muster. Bei unterschiedlichen Basiswerten sind ihre Ergebnisse vollständig voneinander unabhängig.
 
-Der Datentyp `<random-key>` wird als Parameter in Zufallsfunktionen verwendet, um zu steuern, wie Zufallsbasiswerte gemeinsam verwendet werden. Als Wert sind `auto`, ein Schlüsselwort für den Geltungsbereich (`element-scoped`, `property-scoped` oder `property-index-scoped`), ein benutzerdefinierter {{cssxref("dashed-ident")}}, `fixed <number>` oder ein `<dashed-ident>` in Kombination mit einem Schlüsselwort für den Geltungsbereich möglich.
+Der Datentyp `<random-key>` wird als Parameter in Zufallsfunktionen verwendet, um zu steuern, wie zufällige Basiswerte gemeinsam genutzt werden. Er kann `auto`, ein Schlüsselwort für den Geltungsbereich (`element-scoped`, `property-scoped` oder `property-index-scoped`), ein benutzerdefinierter {{cssxref("dashed-ident")}}, `fixed <number>` oder ein `<dashed-ident>` in Kombination mit einem Schlüsselwort für den Geltungsbereich sein.
 
 ### Das Schlüsselwort `auto`
 
-Der Wert `auto` ist der Standardwert. Er bewirkt, dass sich die Namen und Ergebnisse des Zufallscaches zwischen allen `random()`-Instanzen in einem Wert mit mehreren Komponenten, zwischen verschiedenen Eigenschaften und zwischen verschiedenen Elementen unterscheiden. Dies entspricht der Angabe von `element-scoped property-index-scoped`.
+Der Wert `auto` ist der Standardwert. Er bewirkt, dass sich die Namen des Zufallswert-Caches und die Ergebnisse zwischen einzelnen `random()`-Aufrufen in einem Wert mit mehreren Bestandteilen sowie zwischen verschiedenen Eigenschaften und Elementen unterscheiden. Dies entspricht der Angabe von `element-scoped property-index-scoped`.
 
-Wenn `<random-key>` auf `auto` gesetzt oder weggelassen wird (wodurch standardmäßig `auto` gilt), erzeugt der User Agent nach festen Regeln anhand des Eigenschaftsnamens und der Reihenfolge automatisch einen Seed-Namen, auch _generierter Bezeichner für gemeinsam verwendete Werte_ genannt. Dadurch können Zufallsbasiswerte gemeinsam verwendet werden. Mehrere Zufallsfunktionen können denselben Seed-Namen und damit denselben Zufallsbasiswert erhalten.
+Wenn `<random-key>` auf `auto` gesetzt oder weggelassen wird (wodurch standardmäßig `auto` gilt), erzeugt der User Agent anhand fester Regeln, die auf dem Eigenschaftsnamen und der Reihenfolge beruhen, automatisch einen Seed-Namen, auch _Kennung für gemeinsam genutzte erzeugte Werte_ genannt. Dadurch können zufällige Basiswerte gemeinsam genutzt werden: Mehrere Zufallsfunktionen können denselben Seed-Namen und damit denselben zufälligen Basiswert erhalten.
 
 ```css live-sample___auto
 .a,
@@ -81,13 +81,13 @@ Wenn `<random-key>` auf `auto` gesetzt oder weggelassen wird (wodurch standardm�
 }
 ```
 
-In diesem Beispiel erhalten die Elemente `.a`, `.b` und `.c` jeweils unabhängige Werte für jede Eigenschaft. Auch die Eigenschaften sind voneinander unabhängig.
+In diesem Beispiel erhalten die Elemente `.a`, `.b` und `.c` für jede Eigenschaft jeweils unabhängige Werte. Auch die Eigenschaften sind voneinander unabhängig.
 
 {{EmbedLiveSample("Auto", "100%", 300)}}
 
 ### Das Schlüsselwort `element-scoped`
 
-Das Schlüsselwort `element-scoped` gibt jedem Element pro Eigenschaft einen eigenen Basiswert. Dieser Parameter fügt dem Namen des Zufallscaches einen elementspezifischen Bezeichner hinzu. Wird er auf mehrere Eigenschaften angewendet (z. B. `width` und `height`), verwenden beide Eigenschaften denselben Wert, während jedes Element (z. B. `<div>`) andere Zufallswerte erhält.
+Das Schlüsselwort `element-scoped` gibt jedem Element einen eigenen Basiswert. Dieser Parameter fügt dem Namen des Zufallswert-Caches eine elementspezifische Kennung hinzu. Wird er für mehrere Eigenschaften verwendet (z. B. `width` und `height`), nutzen diese Eigenschaften denselben Wert, während jedes Element (z. B. `<div>`) andere Zufallswerte erhält.
 
 ```html hidden live-sample___auto live-sample___element live-sample___property live-sample___both live-sample___custom
 <div class="container">
@@ -108,13 +108,13 @@ Das Schlüsselwort `element-scoped` gibt jedem Element pro Eigenschaft einen eig
 }
 ```
 
-In diesem Beispiel erhält jedes der Elemente `.a`, `.b` und `.c` für `width` und `height` denselben Wert; zwischen den Elementen unterscheiden sich die Werte jedoch. Der Rahmen hat jeweils dieselbe Farbe wie der Text, aber die Farben unterscheiden sich von Box zu Box.
+In diesem Beispiel erhält jedes der Elemente `.a`, `.b` und `.c` jeweils denselben Wert für `width` und `height`; zwischen den Elementen unterscheiden sich die Werte jedoch. Auch Rahmen und Text haben innerhalb jedes Elements dieselbe Farbe, während sich die Farben der einzelnen Kästen unterscheiden.
 
 {{EmbedLiveSample("Element", "100%", 300)}}
 
 ### Das Schlüsselwort `property-scoped`
 
-Das Schlüsselwort `property-scoped` fügt dem Namen des Zufallscaches den Eigenschaftsnamen hinzu. Wird es auf mehrere Eigenschaften angewendet (z. B. `width` und `height`), erhält jede Eigenschaft einen anderen Zufallswert, aber jedes Element (z. B. `<div>`) verwendet dieselben Zufallswerte.
+Das Schlüsselwort `property-scoped` fügt dem Namen des Zufallswert-Caches den Eigenschaftsnamen hinzu. Wird es für mehrere Eigenschaften verwendet (z. B. `width` und `height`), erhält jede Eigenschaft einen anderen Zufallswert, aber jedes Element (z. B. `<div>`) verwendet dieselben Zufallswerte.
 
 ```css live-sample___property
 .a,
@@ -128,15 +128,15 @@ Das Schlüsselwort `property-scoped` fügt dem Namen des Zufallscaches den Eigen
 }
 ```
 
-In diesem Beispiel macht das Schlüsselwort `property-scoped` `.a`, `.b` und `.c` zu identischen Rechtecken: Jedes Element erhält dieselben Werte für `width`, `height`, `border-color` und `color`, während die Werte für Abmessungen und Farben voneinander unabhängig sind.
+In diesem Beispiel macht das Schlüsselwort `property-scoped` `.a`, `.b` und `.c` zu identischen Rechtecken: Jedes Element erhält dieselben Werte für `width`, `height`, `border-color` und `color`, während die Abmessungen und Farbwerte voneinander unabhängig sind.
 
 {{EmbedLiveSample("Property", "100%", 300)}}
 
 ### Das Schlüsselwort `property-index-scoped`
 
-Das Schlüsselwort `property-index-scoped` fügt dem Namen des Zufallscaches den Eigenschaftsnamen und den Index der `random()`-Funktion unter allen Zufallsfunktionen hinzu, die im selben Eigenschaftswert verwendet werden. So erhält jede Instanz innerhalb derselben Deklaration einen anderen Zufallswert. Das Schlüsselwort `property-index-scoped` funktioniert wie `property-scoped`, stellt aber für jede Position innerhalb einer Kurzschreibweise-Eigenschaft einen anderen Seed bereit.
+Das Schlüsselwort `property-index-scoped` fügt dem Namen des Zufallswert-Caches den Eigenschaftsnamen und den Index der `random()`-Funktion unter allen Zufallsfunktionen im selben Eigenschaftswert hinzu. So erhalten mehrere Aufrufe innerhalb derselben Deklaration jeweils unterschiedliche Zufallswerte. `property-index-scoped` funktioniert wie `property-scoped`, stellt aber für jede Position innerhalb einer Kurzschreibweise einen anderen Seed bereit.
 
-Das Schlüsselwort `property-index-scoped` ist bei Kurzschreibweisen nützlich, wenn jede Position einen eigenen gemeinsam verwendeten Wert benötigt:
+Das Schlüsselwort `property-index-scoped` ist bei Kurzschreibweisen nützlich, wenn jede Position einen eigenen gemeinsam genutzten Wert benötigt:
 
 ```css live-sample___both
 .a,
@@ -201,11 +201,11 @@ Alle drei Elemente erhalten denselben oberen Rahmen, denselben rechten Rahmen un
 
 {{EmbedLiveSample("both", "100%", 300)}}
 
-### Benutzerdefinierte Bezeichner
+### Benutzerdefinierte Kennungen
 
-Der Seed kann auch ein {{cssxref("dashed-ident")}} sein. Damit wird ein benutzerdefinierter Name für den Schlüssel des Zufallscaches angegeben (z. B. `--my-random-key`). Wird er allein verwendet, nutzen alle Elemente und Eigenschaften mit demselben Bezeichner denselben Zufallsbasiswert. In Kombination mit einem `*-scoped`-Schlüsselwort bestimmt das Schlüsselwort, wie die Werte gemeinsam verwendet werden.
+Der Seed kann auch ein {{cssxref("dashed-ident")}} sein. Damit wird ein benutzerdefinierter Name für den Schlüssel des Zufallswert-Caches festgelegt (z. B. `--my-random-key`). Wird die Kennung allein verwendet, nutzen alle Elemente und Eigenschaften mit derselben Kennung denselben zufälligen Basiswert. In Kombination mit einem `*-scoped`-Schlüsselwort bestimmt das Schlüsselwort, wie Werte gemeinsam genutzt werden.
 
-Allein verwendet, stellt `<dashed-ident>` seinen Basiswert global bereit: Jeder Aufruf einer Zufallsfunktion mit demselben Bezeichner an beliebiger Stelle im Dokument erhält dasselbe Ergebnis. Wenn Sie beispielsweise identische `random()`-Funktionen – mit demselben `--custom-name` sowie denselben Minimal- und Maximalwerten – für verschiedene Eigenschaften verwenden, geben alle Funktionen dieselben Werte zurück. Ebenso geben alle `random-item()`-Funktionen dasselbe Element zurück, wenn sie denselben `<dashed-ident>` und dieselbe Optionsliste verwenden.
+Ein allein verwendetes `<dashed-ident>` stellt seinen Basiswert dokumentweit zur Verfügung: Jeder Aufruf einer Zufallsfunktion mit derselben Kennung erhält überall im Dokument dasselbe Ergebnis. Wenn Sie beispielsweise identische `random()`-Funktionen – mit demselben `--custom-name` sowie denselben Mindest- und Höchstwerten – für verschiedene Eigenschaften verwenden, geben alle Funktionen denselben Wert zurück. Verwenden Sie dasselbe `<dashed-ident>` in `random-item()`-Funktionen mit derselben Liste von Optionen, geben alle Funktionen dasselbe Element zurück.
 
 ```css live-sample___custom
 .a,
@@ -221,7 +221,7 @@ Allein verwendet, stellt `<dashed-ident>` seinen Basiswert global bereit: Jeder 
 }
 ```
 
-Dadurch werden `.a`, `.b` und `.c` zu identischen Quadraten: Jeder Wert für `width` und `height` wird zum selben Wert aufgelöst, Padding und Rahmen betragen jeweils `10%` dieses Werts, und {{cssxref("color")}} hat denselben Wert wie {{cssxref("border-color")}}.
+Dadurch werden `.a`, `.b` und `.c` zu identischen Quadraten: Jeder Wert für `width` und `height` ergibt denselben Wert, Padding und Rahmen betragen jeweils `10%` dieses Werts, und {{cssxref("color")}} hat denselben Wert wie {{cssxref("border-color")}}.
 
 {{EmbedLiveSample("Custom", "100%", 300)}}
 

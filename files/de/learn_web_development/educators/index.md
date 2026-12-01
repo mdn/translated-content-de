@@ -2,46 +2,46 @@
 title: Ressourcen für Lehrkräfte
 slug: Learn_web_development/Educators
 l10n:
-  sourceCommit: 974d1679140c0fe8051e468c63dd5ce4f76cd281
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
-Lehrkräfte können den Abschnitt _Learn web development_ von MDN als Kursmaterial verwenden, wenn sie Programme, Einheiten und Bewertungsanforderungen für ein webbezogenes Universitätsstudium, einen Hochschulkurs, einen Coding-Schulkurs oder Ähnliches erstellen. Jeder Artikel enthält am Anfang einen Abschnitt _Lernziele_, der die in diesem Artikel behandelten Themen beschreibt.
+Lehrkräfte können den MDN-Bereich _Webentwicklung lernen_ als Kursmaterial verwenden, wenn sie Lehrpläne, Unterrichtseinheiten und Prüfungsanforderungen für ein webbezogenes Universitätsstudium, einen Hochschulkurs, einen Kurs an einer Programmierschule oder Ähnliches erstellen. Jeder Artikel enthält zu Beginn einen Abschnitt _Lernziele_, der die darin behandelten Themen beschreibt.
 
-Zusätzlich bieten wir eine separate [MDN-Lehrplan](/en-US/curriculum/) Ressource an, die alle Lerninhalte und Ergebnisse zusammenfasst, die in _Learn web development_ vermittelt werden; verwenden Sie dies, wenn Sie Ihren eigenen Front-End-Entwicklungslehrplan erstellen und sicherstellen möchten, dass Sie auf dem richtigen Weg sind und keine wichtigen Themen fehlen.
+Zusätzlich stellen wir mit dem [MDN-Lehrplan](/en-US/curriculum/) eine separate Ressource bereit, die alle in _Webentwicklung lernen_ behandelten Themen und Lernziele zusammenfasst. Nutzen Sie diese Ressource, wenn Sie einen eigenen Lehrplan für die Frontend-Entwicklung erstellen und sicherstellen möchten, dass Sie auf dem richtigen Weg sind und keine wichtigen Themen übersehen.
 
-Das MDN-Team verpflichtet sich, das in _Learn web development_ enthaltene Material jährlich zu überprüfen, um sicherzustellen, dass es mit den Best Practices der Front-End-Entwicklung aktuell bleibt. Indem Sie Ihre Kurse darauf basieren, können Sie sicherstellen, dass Ihr Unterricht auf dem neuesten Stand ist.
+Das MDN-Team überprüft die Inhalte von _Webentwicklung lernen_ jährlich, um sicherzustellen, dass sie den aktuellen Best Practices der Frontend-Entwicklung entsprechen. Wenn Sie Ihre Kurse darauf aufbauen, können Sie sicher sein, dass Ihre Lehrinhalte auf dem neuesten Stand sind.
 
-Diese Seite bietet Anleitung und Ressourcen, um es Ihnen zu erleichtern, die Lerninhalte von MDN für Ihren Unterricht anzupassen.
+Diese Seite bietet Hinweise und Ressourcen, die Ihnen helfen, die Lerninhalte von MDN für Ihren Unterricht anzupassen.
 
-## Auswahl eines geeigneten Umfangs
+## Einen geeigneten Umfang wählen
 
-Unsere [Kernmodule](/de/docs/Learn_web_development/Core) umfassen grundlegende Konzepte zu Webstandards, HTML, CSS, JavaScript, Barrierefreiheit, Designtheorie und Versionskontrolle. Wir glauben, dass die enthaltenen Themen das Mindestmaß darstellen, das jeder neue Webentwickler kennen sollte, bevor er in der Branche startet.
+Unsere [Kernmodule](/de/docs/Learn_web_development/Core) behandeln grundlegende Konzepte von Webstandards, HTML, CSS, JavaScript, Barrierefreiheit, Designtheorie und Versionsverwaltung. Wir sind der Ansicht, dass alle angehenden Webentwicklerinnen und Webentwickler diese Themen kennen sollten, bevor sie in die Branche einsteigen.
 
-Sie könnten jedoch zusätzliche Themenanforderungen für Ihren Kurs haben, in diesem Fall könnten Sie:
+Möglicherweise muss Ihr Kurs jedoch weitere Themen abdecken. In diesem Fall können Sie:
 
-- In Betracht ziehen, einige der Lernziele unserer [Einsteigermodule](/de/docs/Learn_web_development/Getting_started) einzubeziehen, wie beispielsweise Soft Skills wie Teamarbeit, Recherche und Techniken für Bewerbungsgespräche sowie das Kennenlernen eines typischen Webentwicklungs-Toolsets.
-- Die Technologieabdeckung in den Kernmodulen mit einigen [Erweiterungen](/de/docs/Learn_web_development/Extensions) erweitern. Wir werden im Laufe der Zeit mehr Erweiterungen veröffentlichen. Sie könnten in Erwägung ziehen, Ihre eigenen Erweiterungen zu schreiben und sie zusammen mit unserem Material zu nutzen.
+- Einige Lernziele aus unseren [Einstiegsmodulen](/de/docs/Learn_web_development/Getting_started) aufnehmen, etwa soziale Kompetenzen wie Teamarbeit sowie Recherche- und Bewerbungstechniken oder den Umgang mit typischen Werkzeugen der Webentwicklung.
+- Die in den Kernmodulen behandelten Technologien durch einige [Erweiterungen](/de/docs/Learn_web_development/Extensions) ergänzen. Wir möchten im Laufe der Zeit weitere Erweiterungen veröffentlichen. Sie können auch eigene Erweiterungen schreiben und zusammen mit unserem Material verwenden.
 
-## Verwendung eines effektiven Lernpfades
+## Einen effektiven Lernpfad nutzen
 
-Beim Unterrichten von Schülern ist es wichtig, ihnen eine klare Abfolge der Themen zu bieten, die sie lernen müssen, mit klaren Lernzielen und regelmäßigen Bewertungen, um sicherzustellen, dass sie auf dem richtigen Weg sind.
+Bei der Lehre ist es wichtig, den Lernenden einen klaren Weg durch die erforderlichen Themen aufzuzeigen – mit eindeutigen Lernzielen und regelmäßigen Leistungsüberprüfungen, damit sie wissen, ob sie auf dem richtigen Weg sind.
 
-Unsere [Kernmodule](/de/docs/Learn_web_development/Core) bieten einen Pfad durch die Grundlagen der Front-End-Webentwicklung und enthalten _Test your skills_- und _Challenge_-Artikel, um zu prüfen, ob die Schüler die wichtigen Informationen behalten haben, die sie benötigen.
+Unsere [Kernmodule](/de/docs/Learn_web_development/Core) bieten einen Lernpfad durch die Grundlagen der Frontend-Webentwicklung. Sie enthalten außerdem Artikel der Reihen _Testen Sie Ihre Fähigkeiten_ und _Herausforderung_, mit denen Sie überprüfen können, ob die Lernenden die wichtigen Informationen behalten haben.
 
-Sie könnten Ihre Schüler durch den bereitgestellten Pfad führen, wie er ist, oder Sie möchten ihn für Ihre Bedürfnisse anpassen, indem Sie:
+Sie können Ihre Lernenden dem vorgegebenen Lernpfad folgen lassen oder ihn an Ihre Bedürfnisse anpassen, indem Sie beispielsweise:
 
-- An geeigneten Stellen eigene Fertigkeitstests/Bewertungen hinzufügen. Wir empfehlen, die Schüler durch eine Kombination aus theoriebasierter Prüfung und praktischen realen Projekten zu bewerten, um die Schüler ihr Wissen in die Praxis umsetzen zu lassen.
-- Die Lernziele anders gruppieren. Zum Beispiel möchten Sie vielleicht mit den Grundlagen der HTML-Dokumentstruktur beginnen, dann schnell mit einigen CSS-Grundlagen wie dem Boxmodell und der Textstilierung fortfahren. Im nächsten Schritt könnten Sie komplexere HTML-Features wie Bilder und Formularfelder einführen, das CSS mit Flexbox und Media Queries erweitern und etwas grundlegendes DOM-Scripting einführen.
-- Den Schülern ein Repository mit ihren Projektarbeiten zur Verfügung stellen, das als Portfolio veröffentlicht werden kann, um potenziellen Arbeitgebern den Nachweis ihrer Fähigkeiten zu zeigen.
+- An geeigneten Stellen eigene Kompetenztests und Leistungsüberprüfungen ergänzen. Wir empfehlen, sowohl theoretische Prüfungen als auch praxisnahe Projekte einzusetzen, damit die Lernenden ihr Wissen anwenden.
+- Die Lernziele anders gruppieren. Sie könnten beispielsweise mit den Grundlagen der HTML-Dokumentstruktur beginnen und anschließend einige CSS-Grundlagen wie das Boxmodell und die Textgestaltung behandeln. Im nächsten Schritt könnten Sie komplexere HTML-Funktionen wie Bilder und Formularfelder vorstellen, die CSS-Kenntnisse um Flexbox und Media Queries erweitern und eine erste Einführung in DOM-Skripting geben.
+- Den Lernenden ein Repository für ihre Projektarbeiten bereitstellen, das sie als Portfolio veröffentlichen können, um potenziellen Arbeitgebern ihre Fähigkeiten zu zeigen.
 
-Sie könnten auch in Erwägung ziehen, eine fortschrittliche schlüsselfertige Lösung wie einen interaktiven Videokurs zu verwenden. Wir würden [The Frontend Developer Career Path](https://scrimba.com/the-frontend-developer-career-path-c0j?via=mdn) von unserem Lernpartner [Scrimba](https://scrimba.com/?via=mdn) empfehlen, der alle Lernziele im MDN-Lehrplan Kern und mehr lehrt.
+Sie können auch eine fortgeschrittene, sofort einsetzbare Lösung wie einen interaktiven Videokurs in Betracht ziehen. Wir empfehlen [The Frontend Developer Path](https://scrimba.com/frontend-path-c0j?via=mdn) von unserem Lernpartner [Scrimba](https://scrimba.com/?via=mdn). Der Kurs vermittelt alle Lernziele des Kernbereichs des MDN-Lehrplans und darüber hinaus weitere Inhalte.
 
 > [!NOTE]
-> Scrimba bietet verschiedene Lizenzangebote an — siehe [Scrimba für Teams](https://scrimba.com/teams?via=mdn-edu).
+> Scrimba bietet verschiedene Lizenzmodelle an – siehe [Scrimba für Teams](https://scrimba.com/teams?via=mdn-edu).
 
-Der Frontend Developer Career Path bietet spannende interaktive Lektionen und Herausforderungen, erfahrene Lehrkräfte und eine unterstützende Gemeinschaft; er zielt darauf ab, den Schülern alles zu geben, was sie benötigen, um ihren ersten Junior-Entwickler-Job zu landen. Viele der Kurskomponenten sind als eigenständige, kostenlose Versionen verfügbar.
+The Frontend Developer Path bietet unterhaltsame interaktive Lektionen und Herausforderungen, fachkundige Lehrkräfte und eine unterstützende Community. Ziel ist es, den Lernenden alles mitzugeben, was sie für ihre erste Stelle als Junior-Entwicklerin oder Junior-Entwickler benötigen. Viele Bestandteile des Kurses sind auch einzeln und kostenlos verfügbar.
 
 ## Siehe auch
 
 - [MDN-Lehrplan](/en-US/curriculum/)
-- [Vollständiger Download des MDN-Lehrplans](https://github.com/mdn/curriculum/releases/latest/download/MDN-Curriculum.pdf) (PDF)
+- [Vollständigen MDN-Lehrplan herunterladen](https://github.com/mdn/curriculum/releases/latest/download/MDN-Curriculum.pdf) (PDF)

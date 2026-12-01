@@ -2,10 +2,10 @@
 title: <linearGradient>
 slug: Web/SVG/Reference/Element/linearGradient
 l10n:
-  sourceCommit: 6aeb1ae589087f90e99bdeffd57c258ebfc81b29
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<linearGradient>`** [SVG](/de/docs/Web/SVG) Element ermöglicht es Autoren, lineare Verläufe zu definieren, die auf andere SVG-Elemente angewendet werden können.
+Mit dem [SVG](/de/docs/Web/SVG)-Element **`<linearGradient>`** können Sie lineare Farbverläufe definieren, die auf andere SVG-Elemente angewendet werden.
 
 ## Verwendungskontext
 
@@ -13,41 +13,48 @@ Das **`<linearGradient>`** [SVG](/de/docs/Web/SVG) Element ermöglicht es Autore
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("gradientUnits")}}
-  - : Dieses Attribut definiert das Koordinatensystem für die Attribute `x1`, `x2`, `y1`, `y2`.
+  - : Dieses Attribut definiert das Koordinatensystem für die Attribute `x1`, `x2`, `y1` und `y2`.
     _Werttyp_: `userSpaceOnUse` | `objectBoundingBox`; _Standardwert_: `objectBoundingBox`; _Animierbar_: **ja**
 - {{SVGAttr("gradientTransform")}}
-  - : Dieses Attribut bietet eine zusätzliche [Transformation](/de/docs/Web/SVG/Reference/Attribute/transform) des Gradient-Koordinatensystems.
-    _Werttyp_: [**\<transform-list>**](/de/docs/Web/SVG/Guides/Content_type#transform-list); _Standardwert_: _Identity-Transformation_; _Animierbar_: **ja**
+  - : Dieses Attribut legt eine zusätzliche [Transformation](/de/docs/Web/SVG/Reference/Attribute/transform) für das Koordinatensystem des Farbverlaufs fest.
+    _Werttyp_: [**\<transform-list>**](/de/docs/Web/SVG/Guides/Content_type#transform-list); _Standardwert_: _Identitätstransformation_; _Animierbar_: **ja**
 - {{SVGAttr("href")}}
-  - : Dieses Attribut definiert eine Referenz zu einem anderen `<linearGradient>` Element, das als Vorlage verwendet wird.
+  - : Dieses Attribut definiert einen Verweis auf ein anderes `<linearGradient>`-Element, das als Vorlage verwendet wird.
     _Werttyp_: [**\<URL>**](/de/docs/Web/SVG/Guides/Content_type#url); _Standardwert_: keiner; _Animierbar_: **ja**
 - {{SVGAttr("spreadMethod")}}
-  - : Dieses Attribut gibt an, wie sich der Verlauf verhält, wenn er innerhalb der Grenzen der das Gradient enthaltenden Form beginnt oder endet.
+  - : Dieses Attribut gibt an, wie sich der Farbverlauf verhält, wenn er innerhalb der Grenzen der Form beginnt oder endet, die den Farbverlauf enthält.
     _Werttyp_: `pad` | `reflect` | `repeat`; _Standardwert_: `pad`; _Animierbar_: **ja**
 - {{SVGAttr("x1")}}
-  - : Dieses Attribut definiert die x-Koordinate des Startpunkts des Vektorverlaufs, entlang dem der lineare Verlauf gezeichnet wird.
+  - : Dieses Attribut definiert die x-Koordinate des Startpunkts des Vektors, entlang dessen der lineare Farbverlauf gezeichnet wird.
     _Werttyp_: [**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length); _Standardwert_: `0%`; _Animierbar_: **ja**
 - {{SVGAttr("x2")}}
-  - : Dieses Attribut definiert die x-Koordinate des Endpunkts des Vektorverlaufs, entlang dem der lineare Verlauf gezeichnet wird.
+  - : Dieses Attribut definiert die x-Koordinate des Endpunkts des Vektors, entlang dessen der lineare Farbverlauf gezeichnet wird.
     _Werttyp_: [**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length); _Standardwert_: `100%`; _Animierbar_: **ja**
 - {{SVGAttr("xlink:href")}} {{deprecated_inline}}
-  - : Eine [\<IRI>](/de/docs/Web/SVG/Guides/Content_type#iri) Referenz zu einem anderen `<linearGradient>` Element, das als Vorlage verwendet wird.
+  - : Ein [\<IRI>](/de/docs/Web/SVG/Guides/Content_type#iri)-Verweis auf ein anderes `<linearGradient>`-Element, das als Vorlage verwendet wird.
     _Werttyp_: [**\<IRI>**](/de/docs/Web/SVG/Guides/Content_type#iri); _Standardwert_: keiner; _Animierbar_: **ja**
 - {{SVGAttr("y1")}}
-  - : Dieses Attribut definiert die y-Koordinate des Startpunkts des Vektorverlaufs, entlang dem der lineare Verlauf gezeichnet wird.
+  - : Dieses Attribut definiert die y-Koordinate des Startpunkts des Vektors, entlang dessen der lineare Farbverlauf gezeichnet wird.
     _Werttyp_: [**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length); _Standardwert_: `0%`; _Animierbar_: **ja**
 - {{SVGAttr("y2")}}
-  - : Dieses Attribut definiert die y-Koordinate des Endpunkts des Vektorverlaufs, entlang dem der lineare Verlauf gezeichnet wird.
+  - : Dieses Attribut definiert die y-Koordinate des Endpunkts des Vektors, entlang dessen der lineare Farbverlauf gezeichnet wird.
     _Werttyp_: [**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length); _Standardwert_: `0%`; _Animierbar_: **ja**
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGLinearGradientElement`](/de/docs/Web/API/SVGLinearGradientElement) Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGLinearGradientElement`](/de/docs/Web/API/SVGLinearGradientElement).
 
 ## Beispiel
 
-### Einfacher linearer Verlauf
+### Einfacher linearer Farbverlauf
 
 ```css hidden
 html,
@@ -76,9 +83,9 @@ svg {
 
 {{EmbedLiveSample('Basic linear gradient', 150, '100%')}}
 
-### Wiederholter geneigter Verlauf
+### Sich wiederholender schräger Farbverlauf
 
-In diesem Beispiel haben die beiden {{SVGElement("rect")}} Elemente unterschiedliche Seitenverhältnisse, aber der Winkel des Verlaufs ist derselbe.
+In diesem Beispiel haben die beiden {{SVGElement("rect")}}-Elemente unterschiedliche Seitenverhältnisse, der Winkel des Farbverlaufs ist jedoch gleich.
 
 ```css hidden
 html,

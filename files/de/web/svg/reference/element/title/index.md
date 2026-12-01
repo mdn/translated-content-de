@@ -1,16 +1,16 @@
 ---
-title: <title> — das SVG-Zugänglichkeitsnamens-Element
+title: <title> — das Element für den barrierefreien Namen in SVG
 slug: Web/SVG/Reference/Element/title
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<title>`** [SVG](/de/docs/Web/SVG) Element bietet eine zugängliche, kurze Textbeschreibung für jedes SVG [Containerelement](/de/docs/Web/SVG/Reference/Element#container_elements) oder [Grafikelement](/de/docs/Web/SVG/Reference/Element#graphics_elements).
+Das **`<title>`**-Element in [SVG](/de/docs/Web/SVG) stellt eine kurze, barrierefreie Textbeschreibung für ein SVG-[Containerelement](/de/docs/Web/SVG/Reference/Element#container_elements) oder [Grafikelement](/de/docs/Web/SVG/Reference/Element#graphics_elements) bereit.
 
-Text in einem `<title>` Element wird nicht als Teil der Grafik gerendert, aber Browser zeigen ihn normalerweise als Tooltip an. Wenn ein Element durch sichtbaren Text beschrieben werden kann, wird empfohlen, diesen Text mit einem [`aria-labelledby`](/de/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) Attribut zu referenzieren, anstatt das `<title>` Element zu verwenden.
+Text in einem `<title>`-Element wird nicht als Teil der Grafik gerendert, aber Browser zeigen ihn üblicherweise als Tooltip an. Wenn ein Element durch sichtbaren Text beschrieben werden kann, empfiehlt es sich, mit dem Attribut [`aria-labelledby`](/de/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) auf diesen Text zu verweisen, statt das `<title>`-Element zu verwenden.
 
 > [!NOTE]
-> Zur Rückwärtskompatibilität mit SVG 1.1 sollten `<title>` Elemente das erste Kindelement ihres Elternteils sein.
+> Aus Gründen der Abwärtskompatibilität mit SVG 1.1 sollten `<title>`-Elemente das erste Kindelement ihres Elternelements sein.
 
 ## Verwendungskontext
 
@@ -18,11 +18,14 @@ Text in einem `<title>` Element wird nicht als Teil der Grafik gerendert, aber B
 
 ## Attribute
 
-Dieses Element beinhaltet nur globale Attribute.
+Dieses Element unterstützt nur die folgenden globalen Attribute:
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGTitleElement`](/de/docs/Web/API/SVGTitleElement) Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGTitleElement`](/de/docs/Web/API/SVGTitleElement).
 
 ## Beispiel
 

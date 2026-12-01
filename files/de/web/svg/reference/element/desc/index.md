@@ -2,14 +2,14 @@
 title: <desc>
 slug: Web/SVG/Reference/Element/desc
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<desc>`** [SVG](/de/docs/Web/SVG) Element bietet eine zugängliche, ausführliche Beschreibung in Textform für jedes SVG [Container-Element](/de/docs/Web/SVG/Reference/Element#container_elements) oder [Grafik-Element](/de/docs/Web/SVG/Reference/Element#graphics_elements).
+Das **`<desc>`**-Element von [SVG](/de/docs/Web/SVG) stellt eine barrierefrei zugängliche, ausführliche Textbeschreibung für ein beliebiges SVG-[Containerelement](/de/docs/Web/SVG/Reference/Element#container_elements) oder [Grafikelement](/de/docs/Web/SVG/Reference/Element#graphics_elements) bereit.
 
-Text in einem `<desc>`-Element wird nicht als Teil der Grafik gerendert. Wenn das Element durch sichtbaren Text beschrieben werden kann, ist es möglich, diesen Text mit dem [`aria-describedby`](/de/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby) Attribut zu referenzieren. Wenn `aria-describedby` verwendet wird, hat es Vorrang vor `<desc>`.
+Text in einem `<desc>`-Element wird nicht als Teil der Grafik dargestellt. Wenn sich das Element durch sichtbaren Text beschreiben lässt, kann mit dem Attribut [`aria-describedby`](/de/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby) auf diesen Text verwiesen werden. Wenn `aria-describedby` verwendet wird, hat es Vorrang vor `<desc>`.
 
-Der versteckte Text eines `<desc>`-Elements kann auch mit dem sichtbaren Text anderer Elemente durch die Verwendung mehrerer IDs in einem `aria-describedby` Wert verknüpft werden. In diesem Fall muss das `<desc>`-Element eine ID zur Referenzierung bereitstellen.
+Der verborgene Text eines `<desc>`-Elements kann mithilfe mehrerer IDs im Wert von `aria-describedby` auch mit dem sichtbaren Text anderer Elemente kombiniert werden. In diesem Fall muss das `<desc>`-Element eine ID bereitstellen, über die darauf verwiesen werden kann.
 
 ## Verwendungskontext
 
@@ -17,11 +17,14 @@ Der versteckte Text eines `<desc>`-Elements kann auch mit dem sichtbaren Text an
 
 ## Attribute
 
-Dieses Element enthält nur globale Attribute.
+Dieses Element unterstützt nur die folgenden globalen Attribute:
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGDescElement`](/de/docs/Web/API/SVGDescElement) Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGDescElement`](/de/docs/Web/API/SVGDescElement).
 
 ## Beispiel
 

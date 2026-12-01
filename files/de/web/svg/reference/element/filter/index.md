@@ -2,16 +2,23 @@
 title: <filter>
 slug: Web/SVG/Reference/Element/filter
 l10n:
-  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<filter>`**-Element von [SVG](/de/docs/Web/SVG) definiert einen benutzerdefinierten Filtereffekt, indem es einzelne Filterprimitiven gruppiert. Es wird selbst nie gerendert, sondern muss über das Attribut {{SVGAttr("filter")}} für SVG-Elemente oder über die {{Glossary("CSS", "CSS")}}-Eigenschaft {{cssxref("filter")}} für SVG- und HTML-Elemente verwendet werden.
+Das **`<filter>`**-Element von [SVG](/de/docs/Web/SVG) definiert einen benutzerdefinierten Filtereffekt, indem es einzelne Filterprimitive gruppiert. Es wird selbst nie gerendert, sondern muss über das Attribut {{SVGAttr("filter")}} auf SVG-Elementen oder über die {{Glossary("CSS", "CSS")}}-Eigenschaft {{cssxref("filter")}} auf SVG- oder HTML-Elementen verwendet werden.
 
 ## Verwendungskontext
 
 {{svginfo}}
 
 ## Attribute
+
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
 
 - {{SVGAttr("x")}}
 - {{SVGAttr("y")}}
@@ -22,7 +29,7 @@ Das **`<filter>`**-Element von [SVG](/de/docs/Web/SVG) definiert einen benutzerd
 - {{SVGAttr("xlink:href")}} {{deprecated_inline}}
 
 > [!NOTE]
-> Bei `<filter>` haben die Attribute `x` und `y` standardmäßig den Wert `-10%`, die Attribute `width` und `height` den Wert `120%`. Der Grund dafür ist, dass viele Filtereffekte, etwa {{svgelement("feGaussianBlur")}}, über die Grenzen des gefilterten Elements hinausreichen. Die Standardgröße stellt sicher, dass der Filtereffekt nicht abgeschnitten wird.
+> Bei `<filter>` haben die Attribute `x` und `y` standardmäßig den Wert `-10%`, die Attribute `width` und `height` den Wert `120%`. Der Grund dafür ist, dass viele Filtereffekte, etwa {{svgelement("feGaussianBlur")}}, über die Grenzen des gefilterten Elements hinausragen. Die Standardgrößen stellen sicher, dass der Filtereffekt nicht abgeschnitten wird.
 
 ## DOM-Schnittstelle
 

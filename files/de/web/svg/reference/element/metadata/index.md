@@ -2,22 +2,25 @@
 title: <metadata>
 slug: Web/SVG/Reference/Element/metadata
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<metadata>`** [SVG](/de/docs/Web/SVG)-Element fügt SVG-Inhalten Metadaten hinzu. Metadaten sind strukturierte Informationen über Daten. Die Inhalte von `<metadata>` sollten Elemente aus anderen {{Glossary("XML", "XML")}}-{{Glossary("namespace", "Namensräumen")}} wie {{Glossary("RDF", "RDF")}}, [FOAF](<https://en.wikipedia.org/wiki/FOAF_(ontology)>), usw. sein.
+Das **`<metadata>`**-Element von [SVG](/de/docs/Web/SVG) fügt SVG-Inhalten Metadaten hinzu. Metadaten sind strukturierte Informationen über Daten. Der Inhalt von `<metadata>` sollte aus Elementen anderer {{Glossary("XML", "XML")}}-{{Glossary("namespace", "Namensräume")}} wie {{Glossary("RDF", "RDF")}}, [FOAF](<https://en.wikipedia.org/wiki/FOAF_(ontology)>) usw. bestehen.
 
-## Nutzungskontext
+## Verwendungskontext
 
 {{svginfo}}
 
 ## Attribute
 
-Dieses Element enthält nur globale Attribute.
+Dieses Element umfasst nur die folgenden globalen Attribute:
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGMetadataElement`](/de/docs/Web/API/SVGMetadataElement)-Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGMetadataElement`](/de/docs/Web/API/SVGMetadataElement).
 
 ## Beispiel
 

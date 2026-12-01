@@ -2,10 +2,10 @@
 title: <feDistantLight>
 slug: Web/SVG/Reference/Element/feDistantLight
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<feDistantLight>`** [SVG](/de/docs/Web/SVG)-Element definiert eine entfernte Lichtquelle, die in einer Beleuchtungsfilterprimitive verwendet werden kann: {{SVGElement("feDiffuseLighting")}} oder {{SVGElement("feSpecularLighting")}}.
+Das **`<feDistantLight>`**-Element von [SVG](/de/docs/Web/SVG) definiert eine entfernte Lichtquelle, die innerhalb einer Lichtfilter-Primitive verwendet werden kann: {{SVGElement("feDiffuseLighting")}} oder {{SVGElement("feSpecularLighting")}}.
 
 ## Verwendungskontext
 
@@ -13,12 +13,19 @@ Das **`<feDistantLight>`** [SVG](/de/docs/Web/SVG)-Element definiert eine entfer
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("azimuth")}}
 - {{SVGAttr("elevation")}}
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGFEDistantLightElement`](/de/docs/Web/API/SVGFEDistantLightElement)-Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGFEDistantLightElement`](/de/docs/Web/API/SVGFEDistantLightElement).
 
 ## Spezifikationen
 

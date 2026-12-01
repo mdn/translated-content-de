@@ -2,10 +2,10 @@
 title: <feFlood>
 slug: Web/SVG/Reference/Element/feFlood
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<feFlood>`** [SVG](/de/docs/Web/SVG) Filter-Primitive füllt die Filtersubregion mit der durch {{SVGAttr("flood-color")}} und {{SVGAttr("flood-opacity")}} definierten Farbe und Deckkraft.
+Die **`<feFlood>`**-[SVG](/de/docs/Web/SVG)-Filterprimitive füllt den Filterteilbereich mit der Farbe und Deckkraft, die durch {{SVGAttr("flood-color")}} und {{SVGAttr("flood-opacity")}} festgelegt sind.
 
 ## Verwendungskontext
 
@@ -13,13 +13,20 @@ Das **`<feFlood>`** [SVG](/de/docs/Web/SVG) Filter-Primitive füllt die Filtersu
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("flood-color")}}
 - {{SVGAttr("flood-opacity")}}
-- [Filter-Primitive Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
+- [Attribute von Filterprimitiven](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGFEFloodElement`](/de/docs/Web/API/SVGFEFloodElement) Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGFEFloodElement`](/de/docs/Web/API/SVGFEFloodElement).
 
 ## Beispiel
 
@@ -57,7 +64,7 @@ Dieses Element implementiert die [`SVGFEFloodElement`](/de/docs/Web/API/SVGFEFlo
 
 ## Siehe auch
 
-- [SVG Filter-Primitive Attribute](/de/docs/Web/SVG/Reference/Attribute#filters_attributes)
+- [Attribute von SVG-Filterprimitiven](/de/docs/Web/SVG/Reference/Attribute#filters_attributes)
 - {{SVGElement("filter")}}
 - {{SVGElement("animate")}}
 - {{SVGElement("set")}}
@@ -76,4 +83,4 @@ Dieses Element implementiert die [`SVGFEFloodElement`](/de/docs/Web/API/SVGFEFlo
 - {{SVGElement("feSpecularLighting")}}
 - {{SVGElement("feTile")}}
 - {{SVGElement("feTurbulence")}}
-- [SVG Tutorial: Filtereffekte](/de/docs/Web/SVG/Tutorials/SVG_from_scratch/Filter_effects)
+- [SVG-Tutorial: Filtereffekte](/de/docs/Web/SVG/Tutorials/SVG_from_scratch/Filter_effects)

@@ -2,15 +2,15 @@
 title: <feGaussianBlur>
 slug: Web/SVG/Reference/Element/feGaussianBlur
 l10n:
-  sourceCommit: b5d9771ca01f4758b40e87347b78f26fa84ca155
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<feGaussianBlur>`** [SVG](/de/docs/Web/SVG) Filter-Primitiv verwischt das Eingabebild um den in {{SVGAttr("stdDeviation")}} angegebenen Betrag, der die Glockenkurve definiert.
+Das **`<feGaussianBlur>`**-[SVG](/de/docs/Web/SVG)-Filterprimitiv zeichnet das Eingabebild mit der in {{SVGAttr("stdDeviation")}} angegebenen Stärke weich. Dieser Wert bestimmt die Gaußsche Glockenkurve.
 
-Wie andere Filter-Primitiven behandelt es Farbkomponenten standardmäßig im `linearRGB` {{Glossary("color_space", "Farbraum")}}. Sie können {{svgattr("color-interpolation-filters")}} verwenden, um stattdessen `sRGB` zu verwenden.
+Wie andere Filterprimitive verarbeitet es Farbkomponenten standardmäßig im {{Glossary("color_space", "Farbraum")}} `linearRGB`. Mit {{svgattr("color-interpolation-filters")}} können Sie stattdessen `sRGB` verwenden.
 
-Ein Gaußscher Weichzeichner kann über die Grenzen des Eingabebildes hinausgehen. Die {{SVGElement("filter")}}-Element-Attribute {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}} und {{SVGAttr("height")}} definieren die Filterregion, in der die verschwommene Ausgabe gerendert wird; Pixel außerhalb dieser Region werden abgeschnitten. Standardmäßig sind `x` und `y` `-10%` und `width` und `height` sind `120%`, was einen Rand für die Verbreitung des Unschärfeeffekts bietet. Für größere {{SVGAttr("stdDeviation")}}-Werte erweitern Sie die Filterregion weiter.
-Zum Beispiel:
+Eine Gaußsche Weichzeichnung kann über die Grenzen des Eingabebilds hinausreichen. Die Attribute {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}} und {{SVGAttr("height")}} des {{SVGElement("filter")}}-Elements legen den Filterbereich fest, innerhalb dessen das weichgezeichnete Ergebnis gerendert wird. Pixel außerhalb dieses Bereichs werden abgeschnitten. Standardmäßig betragen `x` und `y` jeweils `-10%` und `width` und `height` jeweils `120%`. Dadurch bleibt ein Rand, in den sich die Weichzeichnung ausbreiten kann. Vergrößern Sie den Filterbereich bei höheren Werten für {{SVGAttr("stdDeviation")}} entsprechend.
+Beispiel:
 
 ```svg
 <filter x="-30%" y="-30%" width="160%" height="160%">
@@ -22,16 +22,23 @@ Zum Beispiel:
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("in")}}
 - {{SVGAttr("stdDeviation")}}
 - {{SVGAttr("edgeMode")}}
-- [Filterprimitive-Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
+- [Attribute für Filterprimitive](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGFEGaussianBlurElement`](/de/docs/Web/API/SVGFEGaussianBlurElement) Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGFEGaussianBlurElement`](/de/docs/Web/API/SVGFEGaussianBlurElement).
 
-## Beispiel
+## Beispiele
 
 ### Einfaches Beispiel
 
@@ -94,7 +101,7 @@ Dieses Element implementiert die [`SVGFEGaussianBlurElement`](/de/docs/Web/API/S
 
 ## Siehe auch
 
-- [SVG-Filterprimitive-Attribute](/de/docs/Web/SVG/Reference/Attribute#filters_attributes)
+- [Attribute für SVG-Filterprimitive](/de/docs/Web/SVG/Reference/Attribute#filters_attributes)
 - {{SVGElement("filter")}}
 - {{SVGElement("feBlend")}}
 - {{SVGElement("feColorMatrix")}}
@@ -111,4 +118,4 @@ Dieses Element implementiert die [`SVGFEGaussianBlurElement`](/de/docs/Web/API/S
 - {{SVGElement("feSpecularLighting")}}
 - {{SVGElement("feTile")}}
 - {{SVGElement("feTurbulence")}}
-- [SVG-Tutorial: Filter-Effekte](/de/docs/Web/SVG/Tutorials/SVG_from_scratch/Filter_effects)
+- [SVG-Tutorial: Filtereffekte](/de/docs/Web/SVG/Tutorials/SVG_from_scratch/Filter_effects)

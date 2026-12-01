@@ -3,83 +3,83 @@ title: Inhalte mit HTML strukturieren
 short-title: HTML
 slug: Learn_web_development/Core/Structuring_content
 l10n:
-  sourceCommit: 456c370394c0cd8869feb60c4e9926f35422beaf
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{NextMenu("Learn_web_development/Core/Structuring_content/Basic_HTML_syntax", "Learn_web_development/Core")}}
 
-HTML ist die Technologie, die den Inhalt und die Struktur jeder Website definiert. Bei korrekter Verwendung sollte sie auch die Semantik (Bedeutung) der Inhalte maschinenlesbar definieren. Dies ist entscheidend für Barrierefreiheit, Suchmaschinenoptimierung und die Nutzung der integrierten Browserfunktionen, damit Inhalte optimal funktionieren. Dieses Modul behandelt die Grundlagen der Sprache, bevor wichtige Bereiche wie Dokumentstruktur, Links, Listen, Bilder, Formulare und mehr betrachtet werden.
+HTML ist die Technologie, die Inhalt und Struktur jeder Website definiert. Richtig geschrieben, sollte HTML auch die Semantik (Bedeutung) der Inhalte maschinenlesbar festlegen. Das ist entscheidend für die Barrierefreiheit, die Suchmaschinenoptimierung und die Nutzung der integrierten Browserfunktionen, damit Inhalte optimal funktionieren. Dieses Modul behandelt zunächst die Grundlagen der Sprache und anschließend wichtige Bereiche wie Dokumentstruktur, Links, Listen, Bilder, Formulare und mehr.
 
 ## Voraussetzungen
 
-Bevor Sie mit diesem Modul beginnen, benötigen Sie keine Vorkenntnisse in HTML. Sie sollten jedoch zumindest grundlegende Erfahrung im Umgang mit Computern und in der passiven Nutzung des Webs haben (d.h. es nur betrachten und Inhalte konsumieren). Sie sollten eine grundlegende Arbeitsumgebung eingerichtet haben (wie unter [Grundlegende Software installieren](/de/docs/Learn_web_development/Getting_started/Environment_setup/Installing_software) beschrieben) und verstehen, wie Dateien erstellt und verwaltet werden (wie unter [Umgang mit Dateien](/de/docs/Learn_web_development/Getting_started/Environment_setup/Dealing_with_files) beschrieben). Beides ist Teil unseres Moduls für absolute Anfänger:innen [Erste Schritte im Web](/de/docs/Learn_web_development/Getting_started/Your_first_website).
+Bevor Sie mit diesem Modul beginnen, benötigen Sie keine HTML-Vorkenntnisse. Sie sollten aber zumindest mit der grundlegenden Bedienung eines Computers und der passiven Nutzung des Webs vertraut sein, also damit, Webseiten anzusehen und Inhalte zu konsumieren. Außerdem sollten Sie eine einfache Arbeitsumgebung eingerichtet haben (wie unter [Grundlegende Software installieren](/de/docs/Learn_web_development/Getting_started/Environment_setup/Installing_software) beschrieben) und wissen, wie Sie Dateien erstellen und verwalten (wie unter [Mit Dateien umgehen](/de/docs/Learn_web_development/Getting_started/Environment_setup/Dealing_with_files) beschrieben). Beide Themen gehören zu unserem Modul [Erste Schritte mit dem Web](/de/docs/Learn_web_development/Getting_started/Your_first_website) für absolute Anfänger.
 
 > [!NOTE]
-> Wenn Sie an einem Computer, Tablet oder anderen Gerät arbeiten, auf dem Sie keine Dateien erstellen können, können Sie versuchen, den Code in einem Online-Editor wie [CodePen](https://codepen.io/) oder [JSFiddle](https://jsfiddle.net/) auszuführen.
+> Wenn Sie an einem Computer, Tablet oder einem anderen Gerät arbeiten, auf dem Sie keine Dateien erstellen können, können Sie den Code in einem Online-Editor wie [CodePen](https://codepen.io/) oder [JSFiddle](https://jsfiddle.net/) ausführen.
 
 ## Tutorials und Herausforderungen
 
 - [Grundlegende HTML-Syntax](/de/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax)
-  - : Behandelt die absoluten Grundlagen von {{Glossary("HTML", "HTML")}}, damit Sie loslegen können — wir definieren Elemente, Attribute und andere wichtige Begriffe und zeigen, wo sie in der Sprache einzuordnen sind. Außerdem zeigen wir, wie eine typische HTML-Seite und ein HTML-Element strukturiert sind, und erklären weitere wichtige grundlegende Sprachfunktionen. Dabei experimentieren wir mit etwas HTML, um Ihr Interesse zu wecken!
-- [Was befindet sich im head? Metadaten von Webseiten](/de/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata)
-  - : Der {{Glossary("Head", "head")}} eines HTML-Dokuments ist der Teil, der beim Laden der Seite **nicht** im Webbrowser angezeigt wird. Er enthält Metadaten wie das {{htmlelement("title")}} der Seite, Verknüpfungen zu {{Glossary("CSS", "CSS")}} (wenn Sie Ihre HTML-Inhalte mit CSS gestalten möchten), Verknüpfungen zu benutzerdefinierten Favicons sowie Metadaten (Daten über das HTML, etwa wer es geschrieben hat und wichtige Schlüsselwörter, die das Dokument beschreiben).
+  - : Behandelt die absoluten Grundlagen von {{Glossary("HTML", "HTML")}}, damit Sie loslegen können: Wir definieren Elemente, Attribute und andere wichtige Begriffe und zeigen, welche Rolle sie in der Sprache spielen. Außerdem zeigen wir, wie eine typische HTML-Seite und ein HTML-Element aufgebaut sind, und erklären weitere wichtige Grundlagen der Sprache. Dabei experimentieren wir auch mit etwas HTML, um Ihr Interesse zu wecken!
+- [Was steht im Head? Metadaten einer Webseite](/de/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata)
+  - : Der {{Glossary("Head", "Head")}} eines HTML-Dokuments ist der Teil, der beim Laden der Seite im Webbrowser **nicht** angezeigt wird. Er enthält Metadaten wie den {{htmlelement("title")}} der Seite, Links zu {{Glossary("CSS", "CSS")}} (wenn Sie Ihre HTML-Inhalte mit CSS gestalten möchten), Links zu benutzerdefinierten Favicons sowie Angaben über das HTML, etwa wer es geschrieben hat und welche wichtigen Schlüsselwörter das Dokument beschreiben.
 - [Überschriften und Absätze](/de/docs/Learn_web_development/Core/Structuring_content/Headings_and_paragraphs)
-  - : Eine der Hauptaufgaben von HTML besteht darin, Text zu strukturieren, sodass ein Browser ein HTML-Dokument so darstellen kann, wie es von seinen Entwickler:innen beabsichtigt ist. Dieser Artikel erklärt, wie HTML zur Bereitstellung einer grundlegenden Seitenstruktur verwendet werden kann, indem Überschriften und Absätze definiert werden.
-- [Hervorhebung und Wichtigkeit](/de/docs/Learn_web_development/Core/Structuring_content/Emphasis_and_importance)
-  - : Der vorherige Artikel erläuterte, warum Semantik in HTML wichtig ist, und konzentrierte sich auf Überschriften und Absätze. Dieser Artikel setzt das Thema Semantik fort und betrachtet HTML-Elemente, die Text hervorheben und ihm Wichtigkeit verleihen (entsprechend Kursiv- und Fettdruck in Printmedien).
+  - : Eine der Hauptaufgaben von HTML ist es, Text so zu strukturieren, dass ein Browser ein HTML-Dokument wie von den Entwicklern beabsichtigt darstellen kann. Dieser Artikel erklärt, wie sich mit HTML eine grundlegende Seitenstruktur durch Überschriften und Absätze schaffen lässt.
+- [Betonung und Wichtigkeit](/de/docs/Learn_web_development/Core/Structuring_content/Emphasis_and_importance)
+  - : Im vorherigen Artikel ging es darum, warum Semantik in HTML wichtig ist. Der Schwerpunkt lag auf Überschriften und Absätzen. Dieser Artikel setzt das Thema Semantik fort und betrachtet HTML-Elemente, die Text hervorheben oder als wichtig kennzeichnen (vergleichbar mit Kursiv- und Fettdruck in gedruckten Medien).
 - [Listen](/de/docs/Learn_web_development/Core/Structuring_content/Lists)
-  - : Listen sind überall im Leben vorhanden – von Ihrer Einkaufsliste über die Wegbeschreibung, der Sie unbewusst täglich folgen, um nach Hause zu gelangen, bis zu den Anweisungslisten, denen Sie in diesen Tutorials folgen! Es überrascht Sie vielleicht nicht, dass HTML eine praktische Sammlung von Elementen bietet, mit denen sich verschiedene Listentypen definieren lassen. Im Web gibt es drei Arten von Listen: ungeordnete, geordnete und Beschreibungslisten. Diese Lektion zeigt Ihnen, wie Sie die verschiedenen Typen verwenden.
+  - : Listen begegnen uns überall: von der Einkaufsliste über die Wegbeschreibung, der Sie auf dem täglichen Heimweg unbewusst folgen, bis hin zu den Anleitungen in diesen Tutorials! Es wird Sie vielleicht nicht überraschen, dass HTML praktische Elemente bietet, mit denen sich verschiedene Arten von Listen definieren lassen. Im Web gibt es drei Arten von Listen: ungeordnete Listen, geordnete Listen und Beschreibungslisten. In dieser Lektion erfahren Sie, wie Sie die verschiedenen Arten verwenden.
 - [Erweiterte Textfunktionen](/de/docs/Learn_web_development/Core/Structuring_content/Advanced_text_features)
-  - : HTML bietet viele weitere Elemente zur Definition von Textsemantik, die wir im Artikel [Hervorhebung und Wichtigkeit](/de/docs/Learn_web_development/Core/Structuring_content/Emphasis_and_importance) nicht behandelt haben. Die in diesem Artikel beschriebenen Elemente sind weniger bekannt, aber dennoch nützlich (und dies ist keineswegs eine vollständige Liste). Hier erfahren Sie mehr über das Auszeichnen von Zitaten, Computercode und anderem verwandten Text, Tief- und Hochstellungen, Kontaktinformationen und mehr.
+  - : HTML bietet viele weitere Elemente zur Definition der Semantik von Text, die wir im Artikel [Betonung und Wichtigkeit](/de/docs/Learn_web_development/Core/Structuring_content/Emphasis_and_importance) nicht behandelt haben. Die hier beschriebenen Elemente sind weniger bekannt, aber dennoch nützlich (und auch diese Aufzählung ist keineswegs vollständig). Sie erfahren, wie Sie Zitate, Computercode und verwandten Text, tief- und hochgestellten Text, Kontaktinformationen und mehr auszeichnen.
 
-- [Einen Brief auszeichnen](/de/docs/Learn_web_development/Core/Structuring_content/Marking_up_a_letter) <sup>Herausforderung</sup>
-  - : Früher oder später lernen wir alle, einen Brief zu schreiben; außerdem ist dies ein nützliches Beispiel, um unsere Fähigkeiten zur Textformatierung zu testen. In dieser Herausforderung erhalten Sie einen Brief, den Sie als Test Ihrer HTML-Textformatierungsfähigkeiten auszeichnen sollen, sowie Hyperlinks und die korrekte Verwendung des HTML-Elements `<head>`.
+- [Einen Brief mit HTML auszeichnen](/de/docs/Learn_web_development/Core/Structuring_content/Marking_up_a_letter) <sup>Herausforderung</sup>
+  - : Früher oder später lernen wir alle, einen Brief zu schreiben. Ein Brief ist auch ein gutes Beispiel, um unsere Fähigkeiten bei der Textformatierung zu testen. In dieser Herausforderung zeichnen Sie einen Brief mit HTML aus und stellen dabei Ihre Kenntnisse der HTML-Textformatierung, von Hyperlinks und der richtigen Verwendung des HTML-Elements `<head>` unter Beweis.
 
 - [Dokumente strukturieren](/de/docs/Learn_web_development/Core/Structuring_content/Structuring_documents)
-  - : Neben der Definition einzelner Teile Ihrer Seite (etwa „ein Absatz“ oder „ein Bild“) bietet HTML auch eine Reihe von Blockelementen, die zum Definieren von Bereichen Ihrer Website verwendet werden (etwa „die Kopfzeile“, „das Navigationsmenü“, „die Hauptinhaltsspalte“). Dieser Artikel untersucht, wie Sie eine grundlegende Website-Struktur planen und das HTML schreiben können, das diese Struktur darstellt.
+  - : HTML definiert nicht nur einzelne Teile einer Seite (wie „einen Absatz“ oder „ein Bild“), sondern bietet auch eine Reihe von Blockelementen, mit denen sich Bereiche einer Website festlegen lassen (wie „der Header“, „das Navigationsmenü“ oder „die Hauptinhaltsspalte“). Dieser Artikel zeigt, wie Sie eine grundlegende Website-Struktur planen und das HTML schreiben, das diese Struktur abbildet.
 
 - [Links erstellen](/de/docs/Learn_web_development/Core/Structuring_content/Creating_links)
-  - : Links (auch Hyperlinks genannt) sind äußerst wichtig — sie machen das Web _zu einem Web_. Dieser Artikel zeigt die Syntax, die zum Erstellen eines Links erforderlich ist, und behandelt bewährte Vorgehensweisen für Links.
+  - : Links (auch Hyperlinks genannt) sind äußerst wichtig – sie machen das Web erst zu einem _Netz_. Dieser Artikel zeigt die Syntax zum Erstellen eines Links und erläutert bewährte Vorgehensweisen für Links.
 
 - [Eine Inhaltsseite strukturieren](/de/docs/Learn_web_development/Core/Structuring_content/Structuring_a_page_of_content) <sup>Herausforderung</sup>
-  - : Eine Inhaltsseite so zu strukturieren, dass sie mit CSS gestaltet werden kann, ist eine sehr wichtige Fähigkeit. In dieser Herausforderung werden daher Ihre Fähigkeiten getestet, darüber nachzudenken, wie eine Seite letztendlich aussehen könnte, und passende strukturelle Semantik auszuwählen, auf der ein Layout aufgebaut werden kann.
-- [HTML-Bilder](/de/docs/Learn_web_development/Core/Structuring_content/HTML_images)
-  - : Zu Beginn bestand das Web nur aus Text, und das war ziemlich langweilig. Glücklicherweise wurde schon bald die Möglichkeit hinzugefügt, Bilder (und andere interessantere Inhaltstypen) in Webseiten einzubetten. In diesem Artikel betrachten wir ausführlich die Verwendung des Elements {{htmlelement("img")}}, einschließlich der Grundlagen, der Beschriftung mit Bildunterschriften mithilfe von {{htmlelement("figure")}} und der Beziehung zu {{Glossary("CSS", "CSS")}}-Hintergrundbildern.
-- [HTML-Video und -Audio](/de/docs/Learn_web_development/Core/Structuring_content/HTML_video_and_audio)
-  - : Nachdem wir nun mit dem Hinzufügen einfacher Bilder zu einer Webseite vertraut sind, besteht der nächste Schritt darin, Video- und Audioplayer zu Ihren HTML-Dokumenten hinzuzufügen! In diesem Artikel sehen wir uns genau dies mit den Elementen {{htmlelement("video")}} und {{htmlelement("audio")}} an; anschließend betrachten wir, wie Sie Untertitel zu Ihren Videos hinzufügen.
-- [Startseite über Krabbeltiere](/de/docs/Learn_web_development/Core/Structuring_content/Splash_page) <sup>Herausforderung</sup>
-  - : In dieser Herausforderung testen wir Ihr Wissen über einige der in den letzten Lektionen behandelten Techniken. Sie fügen einer Startseite über Käfer und andere Krabbeltiere Bilder und Videos hinzu.
+  - : Eine Inhaltsseite so zu strukturieren, dass sie anschließend mit CSS gestaltet werden kann, ist eine wichtige Fähigkeit. In dieser Herausforderung stellen Sie unter Beweis, dass Sie sich das spätere Aussehen einer Seite vorstellen und eine passende semantische Struktur als Grundlage für das Layout wählen können.
+- [Bilder in HTML](/de/docs/Learn_web_development/Core/Structuring_content/HTML_images)
+  - : Anfangs bestand das Web nur aus Text, was ziemlich langweilig war. Zum Glück dauerte es nicht lange, bis sich Bilder (und andere interessantere Inhalte) in Webseiten einbetten ließen. In diesem Artikel sehen wir uns die Verwendung des Elements {{htmlelement("img")}} genauer an: von den Grundlagen über Bildunterschriften mit {{htmlelement("figure")}} bis hin zum Verhältnis zu Hintergrundbildern in {{Glossary("CSS", "CSS")}}.
+- [Video und Audio in HTML](/de/docs/Learn_web_development/Core/Structuring_content/HTML_video_and_audio)
+  - : Nachdem Sie einfache Bilder in eine Webseite einfügen können, sind als Nächstes Video- und Audioplayer für Ihre HTML-Dokumente an der Reihe! In diesem Artikel verwenden wir dafür die Elemente {{htmlelement("video")}} und {{htmlelement("audio")}}. Abschließend sehen wir uns an, wie Sie Ihren Videos Untertitel hinzufügen.
+- [Eine Startseite über Krabbeltiere](/de/docs/Learn_web_development/Core/Structuring_content/Splash_page) <sup>Herausforderung</sup>
+  - : In dieser Herausforderung testen wir Ihr Wissen über einige der Techniken aus den letzten Lektionen: Sie fügen Bilder und ein Video zu einer Startseite über Insekten und andere Krabbeltiere hinzu.
 - [Grundlagen von HTML-Tabellen](/de/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics)
-  - : Dieser Artikel vermittelt Ihnen den Einstieg in HTML-Tabellen und behandelt die Grundlagen wie Zeilen, Zellen, Überschriften, das Überspannen mehrerer Spalten und Zeilen durch Zellen sowie das Gruppieren aller Zellen einer Spalte zu Gestaltungszwecken.
+  - : Dieser Artikel führt Sie in HTML-Tabellen ein. Er behandelt die Grundlagen wie Zeilen, Zellen und Überschriften, das Erstrecken von Zellen über mehrere Spalten und Zeilen sowie das Gruppieren aller Zellen einer Spalte für die Gestaltung.
 - [Barrierefreiheit von HTML-Tabellen](/de/docs/Learn_web_development/Core/Structuring_content/Table_accessibility)
-  - : In diesem Artikel betrachten wir weitere Funktionen für die Barrierefreiheit von HTML-Tabellen, etwa Beschriftungen/Zusammenfassungen, das Gruppieren Ihrer Zeilen in Tabellenkopf-, Tabellenkörper- und Tabellenfußabschnitte sowie die Zuordnung von Spalten und Zeilen.
+  - : In diesem Artikel betrachten wir weitere Möglichkeiten, HTML-Tabellen barrierefrei zu gestalten: Beschriftungen und Zusammenfassungen, die Gruppierung von Zeilen in Tabellenkopf, Tabellenkörper und Tabellenfuß sowie die Zuordnung von Überschriften zu Spalten und Zeilen.
 - [Eine Tabelle mit Planetendaten strukturieren](/de/docs/Learn_web_development/Core/Structuring_content/Planet_data_table) <sup>Herausforderung</sup>
-  - : In dieser Herausforderung stellen wir Ihnen Daten zu den Planeten unseres Sonnensystems zur Verfügung. Ihre Aufgabe ist es, diese in einer barrierefreien HTML-Tabelle zu strukturieren.
-- [Formulare und Schaltflächen in HTML](/de/docs/Learn_web_development/Core/Structuring_content/HTML_forms)
-  - : HTML-Formulare und -Schaltflächen sind leistungsstarke Werkzeuge für die Interaktion mit Benutzer:innen — sie werden meist verwendet, um Daten von Benutzer:innen zu erfassen oder ihnen die Steuerung einer Benutzeroberfläche zu ermöglichen. Dieser Artikel bietet eine Einführung in die Grundlagen von Formularen und Schaltflächen.
+  - : In dieser Herausforderung stellen wir Ihnen Daten zu den Planeten unseres Sonnensystems bereit. Ihre Aufgabe ist es, diese in einer barrierefreien HTML-Tabelle zu strukturieren.
+- [Formulare und Buttons in HTML](/de/docs/Learn_web_development/Core/Structuring_content/HTML_forms)
+  - : HTML-Formulare und Buttons sind leistungsstarke Werkzeuge für die Interaktion mit Benutzern. Meist werden sie verwendet, um Daten von Benutzern zu erfassen oder ihnen die Steuerung einer Benutzeroberfläche zu ermöglichen. Dieser Artikel führt in die Grundlagen von Formularen und Buttons ein.
 - [HTML debuggen](/de/docs/Learn_web_development/Core/Structuring_content/Debugging_HTML)
-  - : HTML zu schreiben ist schön und gut, aber was geschieht, wenn etwas schiefläuft und Sie nicht herausfinden können, wo sich der Fehler im Code befindet? Dieser Artikel stellt Ihnen einige Werkzeuge vor, die Ihnen helfen können, Fehler in HTML zu finden und zu beheben.
+  - : HTML zu schreiben ist eine Sache. Doch was tun Sie, wenn etwas nicht funktioniert und Sie den Fehler im Code nicht finden können? Dieser Artikel stellt Ihnen Werkzeuge vor, mit denen Sie Fehler in HTML finden und beheben können.
 
 ## Testen Sie Ihre Fähigkeiten
 
-Zwischen den Tutorial-Artikeln finden Sie Artikel zum „Testen Sie Ihre Fähigkeiten“, mit denen Sie prüfen können, ob Sie die wichtigsten Informationen behalten haben, bevor Sie fortfahren. Wenn Sie alle zusammen erkunden möchten, finden Sie sie unter [Testen Sie Ihre Fähigkeiten: HTML](/de/docs/Learn_web_development/Core/Structuring_content/Test_your_skills).
+Zwischen den Tutorial-Artikeln finden Sie Artikel zum Testen Ihrer Fähigkeiten. Mit ihnen können Sie überprüfen, ob Sie die wichtigsten Informationen behalten haben, bevor Sie fortfahren. Wenn Sie alle auf einmal durchgehen möchten, finden Sie sie unter [Testen Sie Ihre Fähigkeiten: HTML](/de/docs/Learn_web_development/Core/Structuring_content/Test_your_skills).
 
 ## Zusätzliche Tutorials
 
-Diese Tutorials sind nicht Teil des Lernpfads, aber dennoch interessant — Sie sollten sie als weiterführende Ziele betrachten, die Sie optional bearbeiten können, nachdem Sie die wichtigsten Core-Artikel abgeschlossen haben.
+Diese Tutorials gehören nicht zum Lernpfad, sind aber dennoch interessant. Sie können sie als weiterführende Lernziele betrachten und sich damit beschäftigen, wenn Sie die wichtigsten Core-Artikel abgeschlossen haben.
 
 - [Vektorgrafiken in HTML einbinden](/de/docs/Learn_web_development/Core/Structuring_content/Including_vector_graphics_in_HTML)
-  - : Vektorgrafiken sind in vielen Situationen sehr nützlich — sie haben kleine Dateigrößen und sind stark skalierbar, sodass sie beim Vergrößern oder beim Aufziehen auf eine große Größe nicht verpixeln. In diesem Artikel zeigen wir Ihnen, wie Sie eine solche Grafik in Ihre Webseite einbinden.
-- [Von object zu iframe — allgemeine Einbettungstechnologien](/de/docs/Learn_web_development/Core/Structuring_content/General_embedding_technologies)
-  - : Entwickler:innen denken beim Einbetten meist an Medien wie Bilder, Videos und Audio in Webseiten. In diesem Artikel gehen wir einen etwas anderen Weg und betrachten einige Elemente, mit denen Sie eine Vielzahl von Inhaltstypen in Ihre Webseiten einbetten können: die Elemente {{htmlelement("iframe")}}, {{htmlelement("embed")}} und {{htmlelement("object")}}. Mit diesen Elementen können Sie externe Ressourcen wie andere Webseiten und PDF-Dateien einbetten.
+  - : Vektorgrafiken sind in vielen Situationen sehr nützlich: Sie haben kleine Dateigrößen und lassen sich beliebig skalieren, ohne beim Vergrößern pixelig zu werden. In diesem Artikel zeigen wir Ihnen, wie Sie eine Vektorgrafik in Ihre Webseite einbinden.
+- [Von object bis iframe – allgemeine Einbettungstechniken](/de/docs/Learn_web_development/Core/Structuring_content/General_embedding_technologies)
+  - : Beim Einbetten von Medien in Webseiten denken Entwickler häufig an Bilder, Video und Audio. In diesem Artikel betrachten wir stattdessen einige Elemente, mit denen Sie ganz unterschiedliche Arten von Inhalten in Ihre Webseiten einbetten können: die Elemente {{htmlelement("iframe")}}, {{htmlelement("embed")}} und {{htmlelement("object")}}. Damit können Sie externe Ressourcen wie andere Webseiten und PDF-Dateien einbetten.
 
 ## Siehe auch
 
 - [HTML und CSS lernen](https://scrimba.com/learn-html-and-css-c0p?via=mdn), Scrimba <sup>[_MDN-Lernpartner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup>
-  - : Der Kurs _HTML und CSS lernen_ von [Scrimba](https://scrimba.com?via=mdn) vermittelt Ihnen HTML und CSS durch das Erstellen und Bereitstellen von fünf großartigen Projekten – mit unterhaltsamen interaktiven Lektionen und Herausforderungen, die von sachkundigen Lehrkräften unterrichtet werden.
+  - : Im Kurs _HTML und CSS lernen_ von [Scrimba](https://scrimba.com?via=mdn) lernen Sie HTML und CSS, indem Sie fünf spannende Projekte entwickeln und veröffentlichen. Dazu gibt es unterhaltsame interaktive Lektionen und Herausforderungen, die von fachkundigen Lehrkräften vermittelt werden.
 - [HTML lernen](https://www.codecademy.com/learn/learn-html), Codecademy
-  - : Eine weitere nützliche Ressource zum Erlernen der HTML-Grundlagen.
-- [Die Grundlagen von semantischem HTML](https://scrimba.com/the-frontend-developer-career-path-c0j/~0xid?via=mdn), Scrimba <sup>[_MDN-Lernpartner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup>
-  - : Diese interaktive Lektion bietet eine nützliche Beschreibung von HTML und legt dabei besonderen Wert darauf, warum der _semantische_ Aspekt davon wichtig ist.
+  - : Eine weitere nützliche Ressource, um die Grundlagen von HTML zu lernen.
+- [Die Grundlagen von semantischem HTML](https://scrimba.com/frontend-path-c0j/~0xid?via=mdn), Scrimba <sup>[_MDN-Lernpartner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup>
+  - : Diese interaktive Lektion erklärt HTML und legt besonderen Wert darauf, warum dessen _semantischer_ Aspekt wichtig ist.
 
 {{NextMenu("Learn_web_development/Core/Structuring_content/Basic_HTML_syntax", "Learn_web_development/Core")}}

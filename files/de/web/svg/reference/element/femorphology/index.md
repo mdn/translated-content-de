@@ -2,31 +2,38 @@
 title: <feMorphology>
 slug: Web/SVG/Reference/Element/feMorphology
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<feMorphology>`** [SVG](/de/docs/Web/SVG) Filter-Primitiv wird verwendet, um das Eingabebild zu erodieren oder zu erweitern. Seine Nützlichkeit liegt insbesondere in verdickenden oder verdünnenden Effekten.
+Das **`<feMorphology>`**-Filterprimitiv von [SVG](/de/docs/Web/SVG) wird verwendet, um das Eingabebild zu erodieren oder zu erweitern. Es eignet sich besonders für Effekte, die Formen verdicken oder ausdünnen.
 
-Wie andere Filter-Primitiven verarbeitet es Farbkomponenten standardmäßig im `linearRGB` {{Glossary("color_space", "Farbraum")}}. Sie können {{svgattr("color-interpolation-filters")}} verwenden, um stattdessen `sRGB` zu nutzen.
+Wie andere Filterprimitive verarbeitet es Farbkomponenten standardmäßig im `linearRGB`-{{Glossary("color_space", "Farbraum")}}. Mit {{svgattr("color-interpolation-filters")}} können Sie stattdessen `sRGB` verwenden.
 
-## Anwendungsbereich
+## Verwendungskontext
 
 {{svginfo}}
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("in")}}
 - {{SVGAttr("operator")}}
 - {{SVGAttr("radius")}}
-- [Filter-Primitiv-Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
+- [Attribute von Filterprimitiven](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGFEMorphologyElement`](/de/docs/Web/API/SVGFEMorphologyElement) Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGFEMorphologyElement`](/de/docs/Web/API/SVGFEMorphologyElement).
 
 ## Beispiele
 
-### SVG-Inhalt filtern
+### SVG-Inhalte filtern
 
 #### SVG
 
@@ -63,7 +70,7 @@ text {
 
 {{EmbedLiveSample("Filtering_SVG_content", 340, 180)}}
 
-### HTML-Inhalt filtern
+### HTML-Inhalte filtern
 
 #### SVG
 

@@ -2,10 +2,10 @@
 title: <fePointLight>
 slug: Web/SVG/Reference/Element/fePointLight
 l10n:
-  sourceCommit: 56f3d7018159127dbe92842413fb45d0aa7e8193
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<fePointLight>`** [SVG](/de/docs/Web/SVG) Element definiert eine Lichtquelle, die es ermöglicht, einen Punktlichteeffekt zu erzeugen. Es kann innerhalb einer Beleuchtungsfilter-Primitive verwendet werden: {{SVGElement("feDiffuseLighting")}} oder {{SVGElement("feSpecularLighting")}}.
+Das **`<fePointLight>`**-[SVG](/de/docs/Web/SVG)-Element definiert eine Lichtquelle, mit der sich ein Punktlichteffekt erzeugen lässt. Es kann innerhalb einer Beleuchtungsfilter-Primitive verwendet werden: {{SVGElement("feDiffuseLighting")}} oder {{SVGElement("feSpecularLighting")}}.
 
 ## Verwendungskontext
 
@@ -13,13 +13,20 @@ Das **`<fePointLight>`** [SVG](/de/docs/Web/SVG) Element definiert eine Lichtque
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("x")}}
 - {{SVGAttr("y")}}
 - {{SVGAttr("z")}}
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGFEPointLightElement`](/de/docs/Web/API/SVGFEPointLightElement) Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGFEPointLightElement`](/de/docs/Web/API/SVGFEPointLightElement).
 
 ## Beispiel
 

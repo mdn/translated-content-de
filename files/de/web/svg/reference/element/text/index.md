@@ -2,47 +2,58 @@
 title: <text>
 slug: Web/SVG/Reference/Element/text
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<text>`** [SVG](/de/docs/Web/SVG)-Element zeichnet ein Grafikelement, das aus Text besteht. Es ist möglich, einen Verlauf, ein Muster, einen Clipping-Pfad, eine Maske oder einen Filter auf `<text>` genauso anzuwenden wie auf jedes andere SVG-Grafikelement.
+Das **`<text>`**-Element von [SVG](/de/docs/Web/SVG) zeichnet ein Grafikelement, das aus Text besteht. Wie auf jedes andere SVG-Grafikelement können auch auf `<text>` ein Verlauf, ein Muster, ein Beschneidungspfad, eine Maske oder ein Filter angewendet werden.
 
-Wenn Text in SVG enthalten ist, aber nicht innerhalb eines `<text>`-Elements, wird er nicht gerendert. Dies unterscheidet sich davon, standardmäßig versteckt zu sein, da das Setzen der {{SVGAttr('display')}}-Eigenschaft den Text nicht anzeigen wird.
+Text in einer SVG-Grafik, der sich nicht innerhalb eines `<text>`-Elements befindet, wird nicht gerendert. Das ist etwas anderes, als wenn er standardmäßig ausgeblendet wäre: Das Festlegen der Eigenschaft {{SVGAttr('display')}} macht den Text nicht sichtbar.
 
 > [!NOTE]
-> Das `<text>`-Element umbrecht standardmäßig nicht; um dies zu erreichen, muss es mit der {{CSSXRef("white-space")}}-CSS-Eigenschaft gestylt werden.
+> Das `<text>`-Element führt standardmäßig keinen Zeilenumbruch durch. Damit der Text umgebrochen wird, muss das Element mit der CSS-Eigenschaft {{CSSXRef("white-space")}} formatiert werden.
 
-## Nutzungskontext
+## Verwendungskontext
 
 {{svginfo}}
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA-Attribute
+
+- [ARIA-Attribute](/de/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("x")}}
-  - : Die x-Koordinate des Ausgangspunkts der Textbasislinie oder die x-Koordinate jedes einzelnen Zeichens, wenn eine Liste von Werten angegeben wird.
+  - : Die x-Koordinate des Anfangspunkts der Textgrundlinie oder die x-Koordinate jedes einzelnen Glyphen, wenn eine Werteliste angegeben wird.
     _Wertetyp_: Liste von ([**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage)); _Standardwert_: `0`; _Animierbar_: **ja**
 - {{SVGAttr("y")}}
-  - : Die y-Koordinate des Ausgangspunkts der Textbasislinie oder die y-Koordinate jedes einzelnen Zeichens, wenn eine Liste von Werten angegeben wird.
+  - : Die y-Koordinate des Anfangspunkts der Textgrundlinie oder die y-Koordinate jedes einzelnen Glyphen, wenn eine Werteliste angegeben wird.
     _Wertetyp_: Liste von ([**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage)); _Standardwert_: `0`; _Animierbar_: **ja**
 - {{SVGAttr("dx")}}
-  - : Verschiebt die Textposition horizontal von einem vorherigen Textelement oder verschiebt die Position jedes einzelnen Zeichens, wenn eine Liste von Werten angegeben wird.
-    _Wertetyp_: Liste von ([**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage)); _Standardwert_: _none_; _Animierbar_: **ja**
+  - : Verschiebt die Textposition gegenüber einem vorherigen Textelement horizontal oder die Position jedes einzelnen Glyphen, wenn eine Werteliste angegeben wird.
+    _Wertetyp_: Liste von ([**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage)); _Standardwert_: _keiner_; _Animierbar_: **ja**
 - {{SVGAttr("dy")}}
-  - : Verschiebt die Textposition vertikal von einem vorherigen Textelement oder verschiebt die Position jedes einzelnen Zeichens, wenn eine Liste von Werten angegeben wird.
-    _Wertetyp_: Liste von ([**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage)); _Standardwert_: _none_; _Animierbar_: **ja**
+  - : Verschiebt die Textposition gegenüber einem vorherigen Textelement vertikal oder die Position jedes einzelnen Glyphen, wenn eine Werteliste angegeben wird.
+    _Wertetyp_: Liste von ([**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage)); _Standardwert_: _keiner_; _Animierbar_: **ja**
 - {{SVGAttr("rotate")}}
-  - : Dreht die Ausrichtung jedes einzelnen Zeichens. Kann die Zeichen einzeln rotieren.
-    _Wertetyp_: [**\<list-of-number>**](/de/docs/Web/SVG/Guides/Content_type#list-of-ts); _Standardwert_: none; _Animierbar_: **ja**
+  - : Dreht die Ausrichtung jedes einzelnen Glyphen. Glyphen können einzeln gedreht werden.
+    _Wertetyp_: [**\<list-of-number>**](/de/docs/Web/SVG/Guides/Content_type#list-of-ts); _Standardwert_: keiner; _Animierbar_: **ja**
 - {{SVGAttr("lengthAdjust")}}
-  - : Wie der Text gestreckt oder komprimiert wird, um in die durch das `textLength`-Attribut definierte Breite zu passen.
+  - : Legt fest, wie der Text gestreckt oder gestaucht wird, damit er in die durch das Attribut `textLength` definierte Breite passt.
     _Wertetyp_: `spacing` | `spacingAndGlyphs`; _Standardwert_: `spacing`; _Animierbar_: **ja**
 - {{SVGAttr("textLength")}}
-  - : Eine Breite, in die der Text skaliert werden soll, um zu passen.
-    _Wertetyp_: [**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage); _Standardwert_: _none_; _Animierbar_: **ja**
+  - : Eine Breite, an die der Text durch Skalierung angepasst werden soll.
+    _Wertetyp_: [**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage); _Standardwert_: _keiner_; _Animierbar_: **ja**
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGTextElement`](/de/docs/Web/API/SVGTextElement)-Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGTextElement`](/de/docs/Web/API/SVGTextElement).
 
 ## Beispiel
 

@@ -1,12 +1,12 @@
 ---
-title: "`<url>`-CSS-Typ"
+title: CSS-Datentyp `<url>`
 short-title: <url>
 slug: Web/CSS/Reference/Values/url_value
 l10n:
-  sourceCommit: 37e65fd48969fe85f6a3be0ca203d97848019a35
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
-Der **`<url>`**-[CSS](/de/docs/Web/CSS)-[Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) ist ein Verweis auf eine Ressource.
+Der **`<url>`**-[CSS-Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) verweist auf eine Ressource.
 
 ## Zugehörige Eigenschaften
 
@@ -55,14 +55,14 @@ Dieser Datentyp wird in den Wertdefinitionen der folgenden CSS-Eigenschaften akz
 Der Wert kann eine absolute oder relative URL oder ein Daten-{{Glossary("URI", "URI")}} sein.
 
 - [`<url()>`](/de/docs/Web/CSS/Reference/Values/url_function)
-  - : Die Funktion `url()` akzeptiert eine URL, die als Zeichenfolge in Anführungszeichen oder als URL-Token ohne Anführungszeichen geschrieben werden kann.
+  - : Die Funktion `url()` akzeptiert eine URL, die als Zeichenfolge in Anführungszeichen oder als URL-Token ohne Anführungszeichen angegeben werden kann.
 
 > [!NOTE]
-> Das [CSS-Modul für Werte und Einheiten](/de/docs/Web/CSS/Guides/Values_and_units) führt auch die Funktion `src()` als `<url>`-Wert ein. Derzeit unterstützt kein Browser diese Funktion.
+> Das [CSS-Modul für Werte und Einheiten](/de/docs/Web/CSS/Guides/Values_and_units) führt außerdem die Funktion `src()` als `<url>`-Wert ein. Derzeit unterstützt kein Browser diese Funktion.
 
 ## Beschreibung
 
-Der mit der Funktion [`url()`](/de/docs/Web/CSS/Reference/Values/url_function) geschriebene Datentyp `<url>` stellt eine `URL` dar. Sie verweist auf eine interne oder externe Ressource oder enthält eine Daten-URI-Darstellung der Ressource. Bei der Ressource kann es sich um ein Bild, ein Video, eine CSS-Datei, eine Schriftdatei, ein SVG-Element usw. handeln. URLs können absolut oder relativ sein.
+Der Datentyp `<url>`, der mit der Funktion [`url()`](/de/docs/Web/CSS/Reference/Values/url_function) angegeben wird, stellt eine `URL` dar. Diese verweist auf eine interne oder externe Ressource oder enthält eine Darstellung der Ressource als Daten-URI. Die Ressource kann beispielsweise ein Bild, ein Video, eine CSS-Datei, eine Schriftdatei oder ein SVG-Feature sein. URLs können absolut oder relativ sein.
 
 ```css
 /* Relative URL */
@@ -81,21 +81,21 @@ url("data:image/png;base64,iVBORw0KGgoAAA...")
 
 ### Externe Ressourcen und CORS
 
-Ob externe Ressourcen über den Wert `<url>` eingebunden werden können, hängt von der Implementierung ab und ist aus Sicherheitsgründen häufig eingeschränkt.
+Ob externe Ressourcen über den Wert `<url>` importiert werden können, hängt von der Implementierung ab und ist aus Sicherheitsgründen häufig eingeschränkt.
 
-Je nachdem, auf welche CSS-Eigenschaft ein `<url>`-Wert angewendet wird, der auf eine externe Ressource verweist, kann die Ressource den Beschränkungen von [Cross-Origin Resource Sharing (CORS)](/de/docs/Web/HTTP/Guides/CORS) unterliegen.
+Je nachdem, auf welche CSS-Eigenschaft ein `<url>`-Wert angewendet wird, der auf eine externe Ressource verweist, kann die Ressource Einschränkungen durch [Cross-Origin Resource Sharing (CORS)](/de/docs/Web/HTTP/Guides/CORS) unterliegen.
 
-Bei einigen CSS-Eigenschaften, darunter {{cssxref("mask-image")}}, {{cssxref("filter")}} und {{cssxref("clip-path")}}, sowie bei einigen weiteren Eigenschaften, die auf {{SVGElement("svg")}}-Bildelemente verweisen, kann eine erfolgreiche CORS-Validierung erforderlich sein, wenn dadurch externe Ressourcen anderer Ursprünge im CORS-Modus abgerufen werden. Schlägt die CORS-Validierung fehl, kann die Ressource blockiert und daher nicht zum Rendern verwendet werden.
+Einige CSS-Eigenschaften, darunter {{cssxref("mask-image")}} und {{cssxref("filter")}} sowie {{cssxref("clip-path")}} und einige weitere Eigenschaften bei Verweisen auf {{SVGElement("svg")}}-Bildelemente, erfordern möglicherweise eine erfolgreiche CORS-Prüfung, wenn sie das Abrufen externer Ressourcen anderer Origins im CORS-Modus auslösen. Schlägt die CORS-Prüfung fehl, kann die Ressource blockiert und daher nicht für die Darstellung verwendet werden.
 
-Beachten Sie, dass der Werttyp `<url>` selbst keine CORS-Validierung erzwingt; dies tun einzelne CSS-Eigenschaften.
+Beachten Sie, dass der Werttyp `<url>` selbst keine CORS-Prüfung erzwingt; dies geschieht durch einzelne CSS-Eigenschaften.
 
-Wenn Sie eine HTML-Datei direkt über `file://` öffnen, können Ressourcen aufgrund lokal geltender CORS-Regeln möglicherweise nicht geladen werden. Moderne Browser behandeln `file://` als einen eindeutigen Ursprung. Dadurch können Ressourcen aus anderen Dateien blockiert werden. In diesem Fall können Sie einen [HTTP-Server](/de/docs/Learn_web_development/Howto/Tools_and_setup/set_up_a_local_testing_server) einrichten, um CORS-Fehler zu vermeiden. Das Sicherheitsverhalten von `file://`-URLs variiert außerdem je nach Browser und Dateiberechtigungen des Betriebssystems.
+Wenn Sie eine HTML-Datei direkt über `file://` öffnen, können Ressourcen aufgrund lokal geltender CORS-Regeln möglicherweise nicht geladen werden. Moderne Browser behandeln `file://` als eigenen Origin. Dadurch können Ressourcen aus anderen Dateien blockiert werden. In diesem Fall können Sie einen [HTTP-Server](/de/docs/Learn_web_development/Howto/Tools_and_setup/set_up_a_local_testing_server) bereitstellen, um CORS-Fehler zu vermeiden. Das Sicherheitsverhalten von `file://`-URLs hängt außerdem vom Browser und von den Dateiberechtigungen des Betriebssystems ab.
 
 ## Beispiele
 
 ### Daten-URI
 
-Dieses Beispiel zeigt, wie Sie mithilfe eines Daten-URI ein SVG als Hintergrundbild einbinden.
+Dieses Beispiel zeigt, wie ein SVG mithilfe eines Daten-URI als Hintergrundbild eingebunden wird.
 
 #### HTML
 
@@ -107,7 +107,7 @@ Unser HTML enthält ein einzelnes {{htmlelement("p")}}-Element:
 
 #### CSS
 
-Wir legen grundlegende Stile fest und fügen dann die Eigenschaft {{cssxref("background-image")}} hinzu. Ihr Wert ist eine `url()`-Funktion, die ein `data:`-URI enthält. Damit wird ein SVG als Hintergrundbild festgelegt.
+Wir legen grundlegende Stile fest und fügen dann die Eigenschaft {{cssxref("background-image")}} hinzu. Ihr Wert ist eine `url()`-Funktion mit einem `data:`-URI. Dadurch wird ein SVG als Hintergrundbild festgelegt.
 
 ```css
 p {

@@ -2,45 +2,57 @@
 title: <use>
 slug: Web/SVG/Reference/Element/use
 l10n:
-  sourceCommit: 27bb49e1849433e05c964c8a645c448f184380ce
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<use>`** Element nimmt Knoten aus einem SVG-Dokument und dupliziert sie an anderer Stelle. Der Effekt ist derselbe, als ob die Knoten tief in ein nicht offengelegtes DOM geklont und dann dort eingefügt würden, wo das `<use>` Element ist, ähnlich wie geklonte {{HTMLElement("template")}} Elemente.
+Das Element **`<use>`** entnimmt Knoten aus einem SVG-Dokument und dupliziert sie an anderer Stelle.
+Die Wirkung ist dieselbe, als würden die Knoten tief in ein nicht zugängliches DOM geklont und anschließend an der Stelle des `<use>`-Elements eingefügt – ähnlich wie bei geklonten {{HTMLElement("template")}}-Elementen.
 
-## Einsatzkontext
+## Verwendungskontext
 
 {{svginfo}}
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA-Attribute
+
+- [ARIA-Attribute](/de/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("href")}}
-  - : Die URL zu einem Element/Fragment, das dupliziert werden muss. Siehe [Nutzungshinweise](#nutzungshinweise) für Details zu häufigen Fallstricken.<br/> _Werttyp_: [**`<URL>`**](/de/docs/Web/SVG/Guides/Content_type#url); _Standardwert_: keiner; _Animierbar_: **ja**
+  - : Die URL eines Elements oder Fragments, das dupliziert werden soll. Einzelheiten zu häufigen Fallstricken finden Sie unter [Hinweise zur Verwendung](#hinweise_zur_verwendung).<br/> _Wertetyp_: [**`<URL>`**](/de/docs/Web/SVG/Guides/Content_type#url); _Standardwert_: keiner; _Animierbar_: **ja**
 - {{SVGAttr("xlink:href")}} {{deprecated_inline}}
-  - : Eine [`<IRI>`](/de/docs/Web/SVG/Guides/Content_type#iri) Referenz zu einem Element/Fragment, das dupliziert werden muss. Wenn sowohl {{SVGAttr("href")}} als auch {{SVGAttr("xlink:href")}} vorhanden sind, wird der Wert von {{SVGAttr("href")}} verwendet.<br/> _Werttyp_: [**`<IRI>`**](/de/docs/Web/SVG/Guides/Content_type#iri); _Standardwert_: keiner; _Animierbar_: **ja**
+  - : Eine [`<IRI>`](/de/docs/Web/SVG/Guides/Content_type#iri)-Referenz auf ein Element oder Fragment, das dupliziert werden soll. Wenn sowohl {{SVGAttr("href")}} als auch {{SVGAttr("xlink:href")}} vorhanden sind, wird der Wert von {{SVGAttr("href")}} verwendet.<br/> _Wertetyp_: [**`<IRI>`**](/de/docs/Web/SVG/Guides/Content_type#iri); _Standardwert_: keiner; _Animierbar_: **ja**
     > [!WARNING]
-    > Seit SVG 2 ist das {{SVGAttr("xlink:href")}} Attribut zugunsten von {{SVGAttr("href")}} veraltet. Siehe die {{SVGAttr("xlink:href")}} Seite für weitere Informationen.
+    > Seit SVG 2 ist das Attribut {{SVGAttr("xlink:href")}} zugunsten von {{SVGAttr("href")}} veraltet. Weitere Informationen finden Sie auf der Seite zu {{SVGAttr("xlink:href")}}.
 - {{SVGAttr("x")}}
-  - : Die x-Koordinate einer zusätzlichen, abschließenden Offset-Transformation, die auf das `<use>` Element angewendet wird.<br/> _Werttyp_: [**`<coordinate>`**](/de/docs/Web/SVG/Guides/Content_type#coordinate); _Standardwert_: `0`; _Animierbar_: **ja**
+  - : Die x-Koordinate einer zusätzlichen abschließenden Verschiebung, die auf das `<use>`-Element angewendet wird.<br/> _Wertetyp_: [**`<coordinate>`**](/de/docs/Web/SVG/Guides/Content_type#coordinate); _Standardwert_: `0`; _Animierbar_: **ja**
 - {{SVGAttr("y")}}
-  - : Die y-Koordinate einer zusätzlichen, abschließenden Offset-Transformation, die auf das `<use>` Element angewendet wird.<br/> _Werttyp_: [**`<coordinate>`**](/de/docs/Web/SVG/Guides/Content_type#coordinate); _Standardwert_: `0`; _Animierbar_: **ja**
+  - : Die y-Koordinate einer zusätzlichen abschließenden Verschiebung, die auf das `<use>`-Element angewendet wird.<br/> _Wertetyp_: [**`<coordinate>`**](/de/docs/Web/SVG/Guides/Content_type#coordinate); _Standardwert_: `0`; _Animierbar_: **ja**
 - {{SVGAttr("width")}}
-  - : Die Breite des `<use>` Elements.<br/> _Werttyp_: [**`<length>`**](/de/docs/Web/SVG/Guides/Content_type#length); _Standardwert_: `0`; _Animierbar_: **ja**
+  - : Die Breite des `<use>`-Elements.<br/> _Wertetyp_: [**`<length>`**](/de/docs/Web/SVG/Guides/Content_type#length); _Standardwert_: `0`; _Animierbar_: **ja**
 - {{SVGAttr("height")}}
-  - : Die Höhe des `<use>` Elements.<br/> _Werttyp_: [**`<length>`**](/de/docs/Web/SVG/Guides/Content_type#length); _Standardwert_: `0`; _Animierbar_: **ja**
+  - : Die Höhe des `<use>`-Elements.<br/> _Wertetyp_: [**`<length>`**](/de/docs/Web/SVG/Guides/Content_type#length); _Standardwert_: `0`; _Animierbar_: **ja**
 
 > [!NOTE]
-> `width` und `height` haben keine Wirkung auf `<use>` Elemente, es sei denn, das referenzierte Element hat einen [viewBox](/de/docs/Web/SVG/Reference/Attribute/viewBox) - das heißt, sie haben nur eine Wirkung, wenn `<use>` sich auf ein `<svg>` oder `<symbol>` Element bezieht.
+> `width` und `height` haben bei `<use>`-Elementen keine Wirkung, sofern das referenzierte Element keinen [viewBox](/de/docs/Web/SVG/Reference/Attribute/viewBox) hat. Sie wirken sich also nur aus, wenn `<use>` auf ein `<svg>`- oder `<symbol>`-Element verweist.
 
 > [!NOTE]
-> Ab SVG2 sind `x`, `y`, `width` und `height` _Geometrie-Eigenschaften_, was bedeutet, dass diese Attribute auch als CSS-Eigenschaften für dieses Element verwendet werden können.
+> Seit SVG 2 sind `x`, `y`, `width` und `height` _Geometrieeigenschaften_. Das bedeutet, dass diese Attribute für das Element auch als CSS-Eigenschaften verwendet werden können.
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGUseElement`](/de/docs/Web/API/SVGUseElement) Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGUseElement`](/de/docs/Web/API/SVGUseElement).
 
 ## Beispiel
 
-Das folgende Beispiel zeigt, wie das `<use>` Element verwendet wird, um mehrere Kreise mit unterschiedlichen Füll- und Strichfarben zu zeichnen.
+Das folgende Beispiel zeigt, wie Sie mit dem `<use>`-Element mehrere Kreise mit unterschiedlichen Füll- und Konturfarben zeichnen.
 
 ```css hidden
 html,
@@ -60,17 +72,18 @@ svg {
 
 {{EmbedLiveSample('Example', 200, 200)}}
 
-## Nutzungshinweise
+## Hinweise zur Verwendung
 
-Die meisten Attribute auf `<use>` werden ignoriert, wenn das entsprechende Attribut bereits auf dem durch `<use>` referenzierten Element definiert ist. (Dies unterscheidet sich von der Art und Weise, wie CSS-Stilattributen Vorrang vor früher gesetzten in der Kaskade gegeben wird). **Nur** die Attribute {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}} und {{SVGAttr("href")}} auf dem `<use>` Element werden oder können einen Effekt haben, der nachfolgend beschrieben wird, wenn das referenzierte Element das entsprechende Attribut bereits definiert hat. **Alle anderen Attribute**, die nicht auf dem referenzierten Element gesetzt sind, **werden** jedoch auf das `<use>` Element angewendet.
+Die meisten Attribute auf `<use>` werden ignoriert, wenn das entsprechende Attribut bereits auf dem von `<use>` _referenzierten_ Element definiert ist. (Dies unterscheidet sich davon, wie CSS-Stilattribute zuvor in der Kaskade festgelegte Werte überschreiben.)
+Wenn das referenzierte Element das entsprechende Attribut bereits definiert hat, können **nur** die Attribute {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}} und {{SVGAttr("href")}} auf dem `<use>`-Element eine Wirkung haben, wie weiter unten beschrieben. _Alle anderen Attribute_, die auf dem referenzierten Element nicht gesetzt sind, **werden** jedoch auf das `<use>`-Element angewendet.
 
-Da die geklonten Knoten nicht offenliegen, muss beim Stylen eines `<use>` Elements und seiner geklonten Nachkommen mit [CSS](/de/docs/Web/CSS) Vorsicht walten gelassen werden. CSS-Eigenschaften werden nicht garantiert von dem geklonten DOM geerbt, es sei denn, Sie fordern dies ausdrücklich an, indem Sie [CSS-Vererbung](/de/docs/Web/CSS/Guides/Cascade/Inheritance) verwenden.
+Da die geklonten Knoten nicht zugänglich sind, ist Vorsicht geboten, wenn Sie ein `<use>`-Element und seine geklonten Nachfahren mit [CSS](/de/docs/Web/CSS) gestalten. Es ist nicht garantiert, dass CSS-Eigenschaften vom geklonten DOM geerbt werden, es sei denn, Sie fordern dies ausdrücklich mithilfe der [CSS-Vererbung](/de/docs/Web/CSS/Guides/Cascade/Inheritance) an.
 
-Aus Sicherheitsgründen können Browser die [Same-Origin-Policy](/de/docs/Web/Security/Defenses/Same-origin_policy) auf `<use>` Elemente anwenden und möglicherweise das Laden einer Cross-Origin-URL im {{SVGAttr("href")}} Attribut ablehnen. Derzeit gibt es keine definierte Möglichkeit, eine Cross-Origin-Richtlinie für `<use>` Elemente festzulegen.
+Aus Sicherheitsgründen können Browser die [Same-Origin-Policy](/de/docs/Web/Security/Defenses/Same-origin_policy) auf `<use>`-Elemente anwenden und das Laden einer URL einer anderen Origin im Attribut {{SVGAttr("href")}} verweigern. Derzeit gibt es keine definierte Möglichkeit, eine Cross-Origin-Richtlinie für `<use>`-Elemente festzulegen.
 
-### Laden von Ressourcen aus externen Dateien via `<use>`
+### Ressourcen aus externen Dateien über `<use>` laden
 
-Sie können Knoten aus einer externen SVG-Datei über das `<use>` Element laden, indem Sie den Pfad der Datei gefolgt von einem URL-Fragment angeben, das auf die `id` des zu ladenden Knotens zeigt:
+Sie können Knoten aus einer externen SVG-Datei über das `<use>`-Element laden, indem Sie den Pfad zur Datei angeben, gefolgt von einem URL-Fragment, das auf die `id` des zu ladenden Knotens verweist:
 
 ```html
 <svg>
@@ -78,7 +91,7 @@ Sie können Knoten aus einer externen SVG-Datei über das `<use>` Element laden,
 </svg>
 ```
 
-Historisch gesehen war das URL-Fragment immer erforderlich, selbst wenn Sie nur das gesamte SVG-Dokument laden wollten. In einem solchen Fall würde die `id` auf dem SVG-Wurzelelement enthalten sein:
+Früher war das URL-Fragment immer erforderlich, selbst wenn Sie das gesamte SVG-Dokument laden wollten. In diesem Fall erhielt das SVG-Wurzelelement eine `id`:
 
 ```html
 <svg xmlns="http://www.w3.org/2000/svg" id="my-fragment">
@@ -86,7 +99,7 @@ Historisch gesehen war das URL-Fragment immer erforderlich, selbst wenn Sie nur 
 </svg>
 ```
 
-Moderne Implementierungen wurden jedoch aktualisiert, sodass Sie, wenn Sie das gesamte externe Dokument laden möchten, auf dieses ohne ein URL-Fragment verweisen können (und die `id` ist nicht mehr erforderlich auf dem SVG-Dokumentenwurzelelement):
+Moderne Implementierungen wurden jedoch so aktualisiert, dass Sie auf das gesamte externe Dokument ohne URL-Fragment verweisen können, wenn Sie es vollständig laden möchten. Eine `id` auf dem Wurzelelement des SVG-Dokuments ist dann nicht mehr erforderlich:
 
 ```html
 <svg>
@@ -94,13 +107,13 @@ Moderne Implementierungen wurden jedoch aktualisiert, sodass Sie, wenn Sie das g
 </svg>
 ```
 
-Überprüfen Sie die [Browser-Kompatibilität](#browser-kompatibilität) Tabelle für die Browserunterstützung.
+Informationen zur Browser-Unterstützung finden Sie in der Tabelle zur [Browser-Kompatibilität](#browser-kompatibilität).
 
-### Laden von Ressourcen aus Daten-URIs via `<use>`
+### Ressourcen aus Daten-URIs über `<use>` laden
 
-Das Laden von Ressourcen mit Daten-URIs im `href` Attribut ist aus Sicherheitsgründen veraltet. Dies gilt für `<use href="data:..."` ebenso wie für das Setzen von `href` durch die Verwendung der [`set`](/de/docs/Web/SVG/Reference/Element/set) oder [`setAttribute`](/de/docs/Web/API/Element/setAttribute) Methode.
+Das Laden von Ressourcen über Daten-URIs im Attribut `href` ist aus Sicherheitsgründen veraltet. Dies gilt für `<use href="data:..."` und auch dann, wenn `href` mit der Methode [`set`](/de/docs/Web/SVG/Reference/Element/set) oder [`setAttribute`](/de/docs/Web/API/Element/setAttribute) gesetzt wird.
 
-Auch hier sollten Sie die [Browser-Kompatibilität](#browser-kompatibilität) Tabelle für die Browserunterstützung überprüfen.
+Informationen zur Browser-Unterstützung finden Sie auch hier in der Tabelle zur [Browser-Kompatibilität](#browser-kompatibilität).
 
 ## Spezifikationen
 

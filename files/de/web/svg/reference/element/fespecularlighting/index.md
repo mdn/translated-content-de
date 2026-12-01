@@ -2,14 +2,14 @@
 title: <feSpecularLighting>
 slug: Web/SVG/Reference/Element/feSpecularLighting
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<feSpecularLighting>`** [SVG](/de/docs/Web/SVG) Filter-Primitive beleuchtet eine Quellgrafik, indem der Alphakanal als Bump-Map verwendet wird. Das resultierende Bild ist ein RGBA-Bild basierend auf der Lichtfarbe. Die Lichtberechnung folgt der Standard-Glanzlichtkomponente des [Phong-Beleuchtungsmodells](https://en.wikipedia.org/wiki/Phong_reflection_model). Das resultierende Bild hängt von der Lichtfarbe, der Lichtposition und der Oberflächengeometrie der Eingangs-Bump-Map ab. Das Ergebnis der Lichtberechnung wird hinzugefügt. Das Filter-Primitive nimmt an, dass der Betrachter in der z-Richtung im Unendlichen ist.
+Das [SVG](/de/docs/Web/SVG)-Filterprimitiv **`<feSpecularLighting>`** beleuchtet eine Quellgrafik und verwendet dabei den Alphakanal als Bump-Map. Das resultierende Bild ist ein RGBA-Bild, das auf der Lichtfarbe basiert. Die Beleuchtungsberechnung folgt der spiegelnden Komponente des [Phong-Beleuchtungsmodells](https://en.wikipedia.org/wiki/Phong_reflection_model). Das resultierende Bild hängt von der Lichtfarbe, der Lichtposition und der Oberflächengeometrie der eingegebenen Bump-Map ab. Das Ergebnis der Beleuchtungsberechnung wird addiert. Das Filterprimitiv geht davon aus, dass sich der Betrachter in z-Richtung im Unendlichen befindet.
 
-Dieses Filter-Primitive erzeugt ein Bild, das den spekularen Reflexionsteil der Lichtberechnung enthält. Eine solche Karte soll mit einer Textur unter Verwendung des `add`-Begriffs der arithmetischen Methode {{SVGElement("feComposite")}} kombiniert werden. Mehrere Lichtquellen können simuliert werden, indem mehrere dieser Lichtkarten hinzugefügt werden, bevor sie auf das Texturbild angewendet werden.
+Dieses Filterprimitiv erzeugt ein Bild, das den spiegelnden Reflexionsanteil der Beleuchtungsberechnung enthält. Eine solche Map ist dafür vorgesehen, mithilfe des Terms `add` der arithmetischen {{SVGElement("feComposite")}}-Methode mit einer Textur kombiniert zu werden. Mehrere Lichtquellen lassen sich simulieren, indem mehrere dieser Licht-Maps addiert werden, bevor das Ergebnis auf das Texturbild angewendet wird.
 
-Wie andere Filter-Primitives verarbeitet es Farbkomponenten standardmäßig im `linearRGB` {{Glossary("color_space", "Farbraum")}}. Sie können {{svgattr("color-interpolation-filters")}} verwenden, um stattdessen `sRGB` zu verwenden.
+Wie andere Filterprimitive verarbeitet es Farbkomponenten standardmäßig im {{Glossary("color_space", "Farbraum")}} `linearRGB`. Mit {{svgattr("color-interpolation-filters")}} können Sie stattdessen `sRGB` verwenden.
 
 ## Verwendungskontext
 
@@ -17,16 +17,23 @@ Wie andere Filter-Primitives verarbeitet es Farbkomponenten standardmäßig im `
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("in")}}
 - {{SVGAttr("surfaceScale")}}
 - {{SVGAttr("specularConstant")}}
 - {{SVGAttr("specularExponent")}}
 - {{SVGAttr("kernelUnitLength")}}
-- [Filter-Primitive-Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
+- [Attribute für Filterprimitive](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGFESpecularLightingElement`](/de/docs/Web/API/SVGFESpecularLightingElement) Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGFESpecularLightingElement`](/de/docs/Web/API/SVGFESpecularLightingElement).
 
 ## Beispiel
 
@@ -89,4 +96,4 @@ Dieses Element implementiert die [`SVGFESpecularLightingElement`](/de/docs/Web/A
 - {{SVGElement("feSpotLight")}}
 - {{SVGElement("feTile")}}
 - {{SVGElement("feTurbulence")}}
-- [SVG Tutorial: Filtereffekte](/de/docs/Web/SVG/Tutorials/SVG_from_scratch/Filter_effects)
+- [SVG-Tutorial: Filtereffekte](/de/docs/Web/SVG/Tutorials/SVG_from_scratch/Filter_effects)

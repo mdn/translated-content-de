@@ -2,30 +2,37 @@
 title: <stop>
 slug: Web/SVG/Reference/Element/stop
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<stop>`** [SVG](/de/docs/Web/SVG)-Element definiert eine Farbe und deren Position zur Verwendung in einem Farbverlauf. Dieses Element ist immer ein Kind eines {{SVGElement("linearGradient")}} oder {{SVGElement("radialGradient")}} Elements.
+Das **`<stop>`**-Element von [SVG](/de/docs/Web/SVG) definiert eine Farbe und ihre Position innerhalb eines Farbverlaufs. Dieses Element ist immer ein Kindelement eines {{SVGElement("linearGradient")}}- oder {{SVGElement("radialGradient")}}-Elements.
 
-## Nutzungskontext
+## Verwendungskontext
 
 {{svginfo}}
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("offset")}}
-  - : Dieses Attribut definiert, wo der Farbverlauf-Stopp entlang des Farbverlaufs vektors platziert wird.
-    _Wertetyp_: [**\<number>**](/de/docs/Web/SVG/Guides/Content_type#number) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage); _Standardwert_: `0`; _Animierbar_: **ja**
+  - : Dieses Attribut legt fest, wo der Farbstopp entlang des Farbverlaufsvektors liegt.
+    _Werttyp_: [**\<number>**](/de/docs/Web/SVG/Guides/Content_type#number) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage); _Standardwert_: `0`; _Animierbar_: **ja**
 - {{SVGAttr("stop-color")}}
-  - : Dieses Attribut definiert die Farbe des Farbverlauf-Stopps. Es kann als CSS-Eigenschaft verwendet werden.
-    _Wertetyp_: [**\<color>**](/de/docs/Web/SVG/Guides/Content_type#color); _Standardwert_: `black`; _Animierbar_: **ja**
+  - : Dieses Attribut definiert die Farbe des Farbstopps. Es kann als CSS-Eigenschaft verwendet werden.
+    _Werttyp_: [**\<color>**](/de/docs/Web/SVG/Guides/Content_type#color); _Standardwert_: `black`; _Animierbar_: **ja**
 - {{SVGAttr("stop-opacity")}}
-  - : Dieses Attribut definiert die Deckkraft des Farbverlauf-Stopps. Es kann als CSS-Eigenschaft verwendet werden.
-    _Wertetyp_: [**\<opacity-value>**](/de/docs/Web/SVG/Guides/Content_type#opacity_value); _Standardwert_: `1`; _Animierbar_: **ja**
+  - : Dieses Attribut definiert die Deckkraft des Farbstopps. Es kann als CSS-Eigenschaft verwendet werden.
+    _Werttyp_: [**\<opacity-value>**](/de/docs/Web/SVG/Guides/Content_type#opacity_value); _Standardwert_: `1`; _Animierbar_: **ja**
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGStopElement`](/de/docs/Web/API/SVGStopElement)-Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGStopElement`](/de/docs/Web/API/SVGStopElement).
 
 ## Beispiel
 

@@ -2,12 +2,12 @@
 title: <feConvolveMatrix>
 slug: Web/SVG/Reference/Element/feConvolveMatrix
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<feConvolveMatrix>`** [SVG](/de/docs/Web/SVG) Filterprimitive wendet einen Matrix-Faltungseffekt an. Eine Faltung kombiniert Pixel im Eingabebild mit benachbarten Pixeln, um ein resultierendes Bild zu erzeugen. Eine Vielzahl von Bildoperationen kann durch Faltungen erreicht werden, einschließlich Weichzeichnung, Kantenerkennung, Schärfung, Prägung und Abkantung.
+Das **`<feConvolveMatrix>`**-[SVG](/de/docs/Web/SVG)-Filterprimitiv wendet einen Matrixfaltungseffekt an. Bei einer Faltung werden Pixel des Eingabebilds mit benachbarten Pixeln kombiniert, um ein Ergebnisbild zu erzeugen. Mit Faltungen lassen sich zahlreiche Bildverarbeitungsoperationen durchführen, darunter Weichzeichnen, Kantenerkennung, Schärfen sowie Relief- und Abschrägungseffekte.
 
-Eine Matrixfaltung basiert auf einer n-mal-m-Matrix (dem Faltungskern), die beschreibt, wie ein bestimmter Pixelwert im Eingabebild mit seinen benachbarten Pixelwerten kombiniert wird, um einen resultierenden Pixelwert zu erzeugen. Jeder resultierende Pixel wird bestimmt, indem die Kernmatrix auf den entsprechenden Quellpixel und seine benachbarten Pixel angewendet wird. Die grundlegende Faltungsformel, die auf jeden Farbwert für einen bestimmten Pixel angewendet wird, ist:
+Eine Matrixfaltung basiert auf einer n-mal-m-Matrix (dem Faltungskern), die beschreibt, wie ein Pixelwert im Eingabebild mit den Werten benachbarter Pixel kombiniert wird, um einen resultierenden Pixelwert zu erzeugen. Jeder Ergebnispixel wird bestimmt, indem die Kernelmatrix auf den entsprechenden Quellpixel und seine Nachbarpixel angewendet wird. Die grundlegende Faltungsformel, die auf jeden Farbwert eines Pixels angewendet wird, lautet:
 
 <!-- prettier-ignore-start -->
 <math display="block">
@@ -15,11 +15,11 @@ Eine Matrixfaltung basiert auf einer n-mal-m-Matrix (dem Faltungskern), die besc
 </math>
 <!-- prettier-ignore-end -->
 
-wobei „orderX“ und „orderY“ die X- und Y-Werte für das [`order`](/de/docs/Web/SVG/Reference/Attribute/order) Attribut darstellen und die anderen Variablen sich auf die Attribute [`targetX`](/de/docs/Web/SVG/Reference/Attribute/targetX), [`targetY`](/de/docs/Web/SVG/Reference/Attribute/targetY), [`kernelMatrix`](/de/docs/Web/SVG/Reference/Attribute/kernelMatrix), [`divisor`](/de/docs/Web/SVG/Reference/Attribute/divisor) und [`bias`](/de/docs/Web/SVG/Reference/Attribute/bias) beziehen.
+Dabei stehen „orderX“ und „orderY“ für die X- und Y-Werte des Attributs [`order`](/de/docs/Web/SVG/Reference/Attribute/order). Die übrigen Variablen beziehen sich auf die Attribute [`targetX`](/de/docs/Web/SVG/Reference/Attribute/targetX), [`targetY`](/de/docs/Web/SVG/Reference/Attribute/targetY), [`kernelMatrix`](/de/docs/Web/SVG/Reference/Attribute/kernelMatrix), [`divisor`](/de/docs/Web/SVG/Reference/Attribute/divisor) und [`bias`](/de/docs/Web/SVG/Reference/Attribute/bias).
 
-Beachten Sie in den obigen Formeln, dass die Werte in der Kernmatrix so angewendet werden, dass die Kernmatrix relativ zu den Quell- und Zielbildern um 180 Grad gedreht wird, um mit der Faltungstheorie übereinzustimmen, wie sie in vielen Computer-Grafik-Lehrbüchern beschrieben wird.
+Beachten Sie, dass die Werte der Kernelmatrix in der obigen Formel so angewendet werden, dass die Kernelmatrix gegenüber dem Quell- und dem Zielbild um 180 Grad gedreht ist. Dies entspricht der Faltungstheorie, wie sie in vielen Lehrbüchern zur Computergrafik beschrieben wird.
 
-Um dies zu veranschaulichen, nehmen Sie an, Sie haben ein Eingabebild, das 5 Pixel mal 5 Pixel groß ist, dessen Farbwerte für einen der Farbkanäle wie folgt sind:
+Nehmen wir zur Veranschaulichung ein Eingabebild mit 5 mal 5 Pixeln an, dessen Farbwerte für einen der Farbkanäle wie folgt aussehen:
 
 ```plain
 0    20  40 235 235
@@ -29,7 +29,7 @@ Um dies zu veranschaulichen, nehmen Sie an, Sie haben ein Eingabebild, das 5 Pix
 225 225 255 255 255
 ```
 
-und Sie definieren einen 3-mal-3-Faltungskern wie folgt:
+Außerdem definieren Sie einen 3-mal-3-Faltungskern wie folgt:
 
 ```plain
 1 2 3
@@ -37,7 +37,7 @@ und Sie definieren einen 3-mal-3-Faltungskern wie folgt:
 7 8 9
 ```
 
-Konzentrieren wir uns auf den Farbwert in der zweiten Reihe und der zweiten Spalte des Bildes (Quellpixelwert ist 120). Unter Annahme des einfachsten Falls (bei dem das Pixelraster des Eingabebildes perfekt mit dem Pixelraster des Kerns übereinstimmt) und Annahme von Standardwerten für die Attribute [`divisor`](/de/docs/Web/SVG/Reference/Attribute/divisor), [`targetX`](/de/docs/Web/SVG/Reference/Attribute/targetX) und [`targetY`](/de/docs/Web/SVG/Reference/Attribute/targetY), wird der resultierende Farbwert sein:
+Betrachten wir den Farbwert in der zweiten Zeile und der zweiten Spalte des Bilds (der Wert des Quellpixels beträgt 120). Wenn wir vom einfachsten Fall ausgehen, bei dem das Pixelraster des Eingabebilds genau mit dem Pixelraster des Kernels übereinstimmt, und für die Attribute [`divisor`](/de/docs/Web/SVG/Reference/Attribute/divisor), [`targetX`](/de/docs/Web/SVG/Reference/Attribute/targetX) und [`targetY`](/de/docs/Web/SVG/Reference/Attribute/targetY) die Standardwerte annehmen, ergibt sich folgender Farbwert:
 
 ```plain
 (9*0   + 8*20  + 7*40 +
@@ -45,13 +45,20 @@ Konzentrieren wir uns auf den Farbwert in der zweiten Reihe und der zweiten Spal
  3*200 + 2*220 + 1*240) / (9+8+7+6+5+4+3+2+1)
 ```
 
-Wie bei anderen Filter-Primitives werden die Farbkomponenten standardmäßig im `linearRGB` {{Glossary("color_space", "Farbraum")}} behandelt. Sie können {{svgattr("color-interpolation-filters")}} verwenden, um stattdessen `sRGB` zu nutzen.
+Wie andere Filterprimitive verarbeitet es Farbkomponenten standardmäßig im {{Glossary("color_space", "Farbraum")}} `linearRGB`. Mit {{svgattr("color-interpolation-filters")}} können Sie stattdessen `sRGB` verwenden.
 
-## Nutzungskontext
+## Verwendungskontext
 
 {{svginfo}}
 
 ## Attribute
+
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
 
 - {{SVGAttr("in")}}
 - {{SVGAttr("order")}}
@@ -63,11 +70,11 @@ Wie bei anderen Filter-Primitives werden die Farbkomponenten standardmäßig im 
 - {{SVGAttr("edgeMode")}}
 - {{SVGAttr("kernelUnitLength")}}
 - {{SVGAttr("preserveAlpha")}}
-- [Filterprimitive-Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
+- [Attribute für Filterprimitive](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGFEConvolveMatrixElement`](/de/docs/Web/API/SVGFEConvolveMatrixElement) Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGFEConvolveMatrixElement`](/de/docs/Web/API/SVGFEConvolveMatrixElement).
 
 ## Beispiel
 
@@ -113,7 +120,7 @@ Dieses Element implementiert die [`SVGFEConvolveMatrixElement`](/de/docs/Web/API
 
 ## Siehe auch
 
-- [SVG-Filterprimitive-Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes)
+- [Attribute für SVG-Filterprimitive](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes)
 - {{SVGElement("filter")}}
 - {{SVGElement("animate")}}
 - {{SVGElement("set")}}
@@ -132,4 +139,4 @@ Dieses Element implementiert die [`SVGFEConvolveMatrixElement`](/de/docs/Web/API
 - {{SVGElement("feSpecularLighting")}}
 - {{SVGElement("feTile")}}
 - {{SVGElement("feTurbulence")}}
-- [SVG Anleitung: Filter-Effekte](/de/docs/Web/SVG/Tutorials/SVG_from_scratch/Filter_effects)
+- [SVG-Tutorial: Filtereffekte](/de/docs/Web/SVG/Tutorials/SVG_from_scratch/Filter_effects)

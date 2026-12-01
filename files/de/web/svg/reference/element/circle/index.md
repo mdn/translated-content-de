@@ -2,10 +2,10 @@
 title: <circle>
 slug: Web/SVG/Reference/Element/circle
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<circle>`** [SVG](/de/docs/Web/SVG)-Element ist eine [SVG-Grundform](/de/docs/Web/SVG/Tutorials/SVG_from_scratch/Basic_shapes), die verwendet wird, um Kreise basierend auf einem Mittelpunkt und einem Radius zu zeichnen.
+Das **`<circle>`**-Element von [SVG](/de/docs/Web/SVG) ist eine [SVG-Grundform](/de/docs/Web/SVG/Tutorials/SVG_from_scratch/Basic_shapes), mit der Kreise anhand eines Mittelpunkts und eines Radius gezeichnet werden.
 
 ## Verwendungskontext
 
@@ -13,25 +13,36 @@ Das **`<circle>`** [SVG](/de/docs/Web/SVG)-Element ist eine [SVG-Grundform](/de/
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA-Attribute
+
+- [ARIA-Attribute](/de/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("cx")}}
-  - : Die x-Achsen-Koordinate des Mittelpunkts des Kreises.
-    _Werttyp_: **[\<length>](/de/docs/Web/SVG/Guides/Content_type#length)** | **[\<percentage>](/de/docs/Web/SVG/Guides/Content_type#percentage)**; _Standardwert_: `0`; _Animierbar_: **ja**
+  - : Die x-Koordinate des Kreismittelpunkts.
+    _Wertetyp_: **[\<length>](/de/docs/Web/SVG/Guides/Content_type#length)** | **[\<percentage>](/de/docs/Web/SVG/Guides/Content_type#percentage)**; _Standardwert_: `0`; _Animierbar_: **ja**
 - {{SVGAttr("cy")}}
-  - : Die y-Achsen-Koordinate des Mittelpunkts des Kreises.
-    _Werttyp_: **[\<length>](/de/docs/Web/SVG/Guides/Content_type#length)** | **[\<percentage>](/de/docs/Web/SVG/Guides/Content_type#percentage)**; _Standardwert_: `0`; _Animierbar_: **ja**
+  - : Die y-Koordinate des Kreismittelpunkts.
+    _Wertetyp_: **[\<length>](/de/docs/Web/SVG/Guides/Content_type#length)** | **[\<percentage>](/de/docs/Web/SVG/Guides/Content_type#percentage)**; _Standardwert_: `0`; _Animierbar_: **ja**
 - {{SVGAttr("r")}}
-  - : Der Radius des Kreises. Ein Wert gleich oder kleiner als null deaktiviert die Darstellung des Kreises.
-    _Werttyp_: **[\<length>](/de/docs/Web/SVG/Guides/Content_type#length)** | **[\<percentage>](/de/docs/Web/SVG/Guides/Content_type#percentage)**; _Standardwert_: `0`; _Animierbar_: **ja**
+  - : Der Radius des Kreises. Ein Wert kleiner oder gleich null verhindert, dass der Kreis gerendert wird.
+    _Wertetyp_: **[\<length>](/de/docs/Web/SVG/Guides/Content_type#length)** | **[\<percentage>](/de/docs/Web/SVG/Guides/Content_type#percentage)**; _Standardwert_: `0`; _Animierbar_: **ja**
 - {{SVGAttr("pathLength")}}
   - : Die Gesamtlänge des Kreisumfangs in Benutzereinheiten.
-    _Werttyp_: [**\<number>**](/de/docs/Web/SVG/Guides/Content_type#number); _Standardwert_: _none_; _Animierbar_: **ja**
+    _Wertetyp_: [**\<number>**](/de/docs/Web/SVG/Guides/Content_type#number); _Standardwert_: _keiner_; _Animierbar_: **ja**
 
 > [!NOTE]
-> Ab SVG2 sind `cx`, `cy` und `r` _Geometrieeigenschaften_, was bedeutet, dass diese Attribute auch als CSS-Eigenschaften für dieses Element verwendet werden können.
+> Seit SVG2 sind `cx`, `cy` und `r` _Geometrieeigenschaften_. Das bedeutet, dass diese Attribute für dieses Element auch als CSS-Eigenschaften verwendet werden können.
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGCircleElement`](/de/docs/Web/API/SVGCircleElement)-Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGCircleElement`](/de/docs/Web/API/SVGCircleElement).
 
 ## Beispiel
 
@@ -61,4 +72,4 @@ svg {
 
 ## Siehe auch
 
-- Andere SVG-Grundformen: **{{ SVGElement('ellipse') }}**, {{ SVGElement('line') }}, {{ SVGElement('polygon') }}, {{ SVGElement('polyline') }}, {{ SVGElement('rect') }}
+- Weitere SVG-Grundformen: **{{ SVGElement('ellipse') }}**, {{ SVGElement('line') }}, {{ SVGElement('polygon') }}, {{ SVGElement('polyline') }}, {{ SVGElement('rect') }}

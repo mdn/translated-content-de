@@ -2,16 +2,23 @@
 title: <animateTransform>
 slug: Web/SVG/Reference/Element/animateTransform
 l10n:
-  sourceCommit: 0a6ff1e3b8887f979b66c34cefdb73f846041879
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<animateTransform>`**-Element von [SVG](/de/docs/Web/SVG) animiert ein Transformationsattribut seines Zielelements. Dadurch können Animationen Verschiebungen, Skalierungen, Drehungen und/oder Scherungen steuern.
+Das **`<animateTransform>`**-Element von [SVG](/de/docs/Web/SVG) animiert ein Transformationsattribut seines Zielelements. Dadurch können Animationen Verschiebung, Skalierung, Drehung und/oder Scherung steuern.
 
 ## Verwendungskontext
 
 {{svginfo}}
 
 ## Attribute
+
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
 
 - {{ SVGAttr("by") }}
 - {{ SVGAttr("from") }}

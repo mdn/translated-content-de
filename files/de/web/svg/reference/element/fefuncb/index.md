@@ -2,14 +2,31 @@
 title: <feFuncB>
 slug: Web/SVG/Reference/Element/feFuncB
 l10n:
-  sourceCommit: c2fd97474834e061404b992c8397d4ccc4439a71
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<feFuncB>`** [SVG](/de/docs/Web/SVG)-Filter-Primitive definiert die Transferfunktion für die blaue Komponente der Eingabegrafik des übergeordneten {{SVGElement("feComponentTransfer")}}-Elements.
+Das **`<feFuncB>`**-[SVG](/de/docs/Web/SVG)-Filterprimitiv definiert die Übertragungsfunktion für die blaue Komponente der Eingabegrafik seines übergeordneten {{SVGElement("feComponentTransfer")}}-Elements.
 
 ## Verwendungskontext
 
 {{svginfo}}
+
+## Attribute
+
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
+- {{SVGAttr("type")}}
+- {{SVGAttr("tableValues")}}
+- {{SVGAttr("slope")}}
+- {{SVGAttr("intercept")}}
+- {{SVGAttr("amplitude")}}
+- {{SVGAttr("exponent")}}
+- {{SVGAttr("offset")}}
 
 ## DOM-Schnittstelle
 
@@ -25,9 +42,9 @@ Dieses Element implementiert die [`SVGFEFuncBElement`](/de/docs/Web/API/SVGFEFun
 
 ## Siehe auch
 
-- [SVG-Filter-Primitive-Attribute](/de/docs/Web/SVG/Reference/Attribute#filters_attributes)
-- {{SVGAttr("flood-color")}} Attribut
-- {{SVGAttr("flood-opacity")}} Attribut
+- [Attribute von SVG-Filterprimitiven](/de/docs/Web/SVG/Reference/Attribute#filters_attributes)
+- {{SVGAttr("flood-color")}}-Attribut
+- {{SVGAttr("flood-opacity")}}-Attribut
 - {{SVGElement("filter")}}
 - {{SVGElement("animate")}}
 - {{SVGElement("set")}}

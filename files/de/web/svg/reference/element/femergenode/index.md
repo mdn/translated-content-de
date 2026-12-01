@@ -2,10 +2,10 @@
 title: <feMergeNode>
 slug: Web/SVG/Reference/Element/feMergeNode
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Der **`<feMergeNode>`** [SVG](/de/docs/Web/SVG) bezieht das Ergebnis eines anderen Filters, um von seinem übergeordneten Element {{ SVGElement("feMerge") }} verarbeitet zu werden.
+Das **`<feMergeNode>`**-Element von [SVG](/de/docs/Web/SVG) nimmt das Ergebnis eines anderen Filters entgegen, damit es vom übergeordneten {{ SVGElement("feMerge") }} verarbeitet wird.
 
 ## Verwendungskontext
 
@@ -13,11 +13,18 @@ Der **`<feMergeNode>`** [SVG](/de/docs/Web/SVG) bezieht das Ergebnis eines ander
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("in")}}
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGFEMergeNodeElement`](/de/docs/Web/API/SVGFEMergeNodeElement)-Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGFEMergeNodeElement`](/de/docs/Web/API/SVGFEMergeNodeElement).
 
 ## Beispiel
 

@@ -2,12 +2,12 @@
 title: <defs>
 slug: Web/SVG/Reference/Element/defs
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<defs>`**-Element [SVG](/de/docs/Web/SVG) wird verwendet, um grafische Objekte zu speichern, die zu einem späteren Zeitpunkt genutzt werden. Objekte, die innerhalb eines `<defs>`-Elements erstellt werden, werden nicht direkt gerendert. Um sie anzuzeigen, müssen Sie diese referenzieren (zum Beispiel mit einem {{SVGElement("use")}}-Element).
+Das **`<defs>`**-[SVG](/de/docs/Web/SVG)-Element dient dazu, grafische Objekte zu speichern, die später verwendet werden. Objekte, die innerhalb eines `<defs>`-Elements erstellt werden, werden nicht direkt dargestellt. Um sie anzuzeigen, müssen Sie auf sie verweisen, beispielsweise mit einem {{SVGElement("use")}}-Element.
 
-Grafische Objekte können von überall referenziert werden. Die Definition dieser Objekte innerhalb eines `<defs>`-Elements fördert jedoch das Verständnis des SVG-Inhalts und ist vorteilhaft für die allgemeine Zugänglichkeit des Dokuments.
+Auf grafische Objekte kann von überall aus verwiesen werden. Werden diese Objekte jedoch innerhalb eines `<defs>`-Elements definiert, ist der SVG-Inhalt leichter verständlich und das Dokument insgesamt besser zugänglich.
 
 ## Verwendungskontext
 
@@ -15,11 +15,18 @@ Grafische Objekte können von überall referenziert werden. Die Definition diese
 
 ## Attribute
 
-Dieses Element enthält nur globale Attribute.
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
+- [Präsentationsattribute](/de/docs/Web/SVG/Reference/Attribute#presentation_attributes)
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGDefsElement`](/de/docs/Web/API/SVGDefsElement)-Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGDefsElement`](/de/docs/Web/API/SVGDefsElement).
 
 ## Beispiel
 

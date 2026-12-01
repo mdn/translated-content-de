@@ -2,140 +2,140 @@
 title: Zusammenarbeit und Teamarbeit
 slug: Learn_web_development/Getting_started/Soft_skills/Collaboration_and_teamwork
 l10n:
-  sourceCommit: da7287ff61b6ea4db7f9a5e07be11263b525b7d0
+  sourceCommit: 400b4d3d81d0ab35f3cc035234b754ead18faad9
 ---
 
 {{PreviousMenuNext("Learn_web_development/Getting_started/Soft_skills/Research_and_learning", "Learn_web_development/Getting_started/Soft_skills/Workflows_and_processes", "Learn_web_development/Getting_started/Soft_skills")}}
 
-Als Fachkraft in der Webbranche werden Sie in verschiedenen Projektphasen mit anderen Menschen zusammenarbeiten müssen — beim Sammeln von Ideen, Verfassen von Vorschlägen, Implementieren von Code und mehr.
+Wenn Sie beruflich in der Webbranche tätig sind, werden Sie in verschiedenen Projektphasen mit anderen Menschen zusammenarbeiten müssen – beim Entwickeln von Ideen, Schreiben von Vorschlägen, Implementieren von Code und vielem mehr.
 
-In Webentwicklungsteams findet Zusammenarbeit häufig über Werkzeuge wie Versionskontrollsysteme statt (zum Beispiel [Git](https://git-scm.com) und [GitHub](https://github.com)). Entwickler arbeiten typischerweise an separaten Kopien eines Projekts, überprüfen gegenseitig ihren Code und diskutieren Änderungen mithilfe von Kommentaren. Ein solcher Workflow hilft Teams dabei, Fehler frühzeitig zu erkennen, die Codequalität zu erhalten und sicherzustellen, dass alle die vorgenommenen Änderungen verstehen.
+In Webentwicklungsteams findet die Zusammenarbeit häufig über Werkzeuge wie Versionsverwaltungssysteme statt, zum Beispiel [Git](https://git-scm.com) und [GitHub](https://github.com). Entwickler arbeiten üblicherweise an eigenen Kopien eines Projekts, überprüfen gegenseitig ihren Code und besprechen Änderungen mithilfe von Kommentaren. Eine solche Arbeitsweise hilft Teams, Fehler frühzeitig zu erkennen, die Codequalität zu erhalten und sicherzustellen, dass alle die vorgenommenen Änderungen verstehen.
 
-Dieser Artikel beschreibt, wie Sie mit anderen zusammenarbeiten.
+Dieser Artikel behandelt die Zusammenarbeit mit anderen.
 
 <table>
   <tbody>
     <tr>
       <th scope="row">Voraussetzungen:</th>
       <td>
-        N/A
+        Keine
       </td>
     </tr>
     <tr>
-      <th scope="row">Lernergebnisse:</th>
+      <th scope="row">Lernziele:</th>
       <td>
         <ul>
-          <li>Die Zusammenarbeit mit Teammitgliedern üben, einschließlich des Teilens nützlicher Informationen.</li>
-          <li>Lernen, nützliche Fragen zu stellen und einander zu helfen.</li>
-          <li>Ihre Arbeit veröffentlichen.</li>
-          <li>Den Kreis auf Meetup-Gruppen oder Open-Source-Projekte erweitern, um Menschen zu finden, die helfen und zusammenarbeiten können.</li>
-          <li>Lernen, keine Angst vor Fehlern zu haben, sondern sie als wirksames Lernwerkzeug anzunehmen.</li>
+          <li>Üben Sie die Zusammenarbeit mit Teammitgliedern, einschließlich des Austauschs nützlicher Informationen.</li>
+          <li>Lernen Sie, hilfreiche Fragen zu stellen und sich gegenseitig zu unterstützen.</li>
+          <li>Veröffentlichen Sie Ihre Arbeit.</li>
+          <li>Erweitern Sie Ihr Netzwerk auf Meetup-Gruppen oder Open-Source-Projekte, um Menschen zu finden, denen Sie helfen und mit denen Sie zusammenarbeiten können.</li>
+          <li>Lernen Sie, Misserfolge nicht zu fürchten, sondern sie als wirksames Lernmittel zu nutzen.</li>
         </ul>
       </td>
     </tr>
   </tbody>
 </table>
 
-## Mit anderen arbeiten
+## Mit anderen zusammenarbeiten
 
-Als Webentwickler werden Sie viel Zeit damit verbringen müssen, mit Ihren Kolleginnen und Kollegen zusammenzuarbeiten, unabhängig davon, ob Sie berufstätig sind oder studieren. Ihre Kolleginnen und Kollegen oder Mitstudierenden können für Ihr Lernen eine äußerst wertvolle Hilfe sein, wie wir bereits in [Recherche und Lernen](/de/docs/Learn_web_development/Getting_started/Soft_skills/Research_and_learning#build_a_network_of_contacts) besprochen haben. Sie sollten zumindest sicherstellen, dass Sie sich zunächst gut mit ihnen verstehen.
+Als Webentwickler werden Sie viel Zeit mit anderen zusammenarbeiten, ob Sie nun berufstätig sind oder studieren. Ihre Kollegen oder Mitstudierenden können beim Lernen eine große Hilfe sein, wie bereits unter [Recherchieren und Lernen](/de/docs/Learn_web_development/Getting_started/Soft_skills/Research_and_learning#build_a_network_of_contacts) erläutert. Achten Sie daher zunächst darauf, ein gutes Verhältnis zu ihnen aufzubauen.
 
-Es ist wichtig, Menschen mit dem gleichen Maß an Empathie und Respekt zu behandeln, das Sie sich selbst wünschen würden. Verschiedene Menschen haben unterschiedliche emotionale, soziale und andere Bedürfnisse, aber grundsätzlich sollten Sie in allen Interaktionen höflich, respektvoll und kooperativ sein.
+Es ist wichtig, anderen Menschen mit demselben Maß an Einfühlungsvermögen und Respekt zu begegnen, das Sie sich selbst wünschen. Menschen haben unterschiedliche emotionale und soziale Bedürfnisse. Grundsätzlich sollten Sie aber bei jedem Umgang höflich, respektvoll und kooperativ sein.
 
-## Einem Community-Netzwerk beitreten
+## Teil einer Community werden
 
-Die Webbranche hat ein starkes Gemeinschaftsgefühl, was bedeutet, dass Sie häufig mit Menschen außerhalb Ihrer unmittelbaren Arbeits- oder Studiengruppe interagieren werden, um interessante Themen zu diskutieren oder Probleme zu lösen. Die Webbranche hat eigene Online-Bereiche wie Foren (zum Beispiel Discord-Server), Slack-Kanäle usw. Außerdem gibt es viele Präsenzveranstaltungen, von hochkarätigen Konferenzen bis hin zu kleineren lokalen Meetups.
+Die Webbranche hat ein ausgeprägtes Gemeinschaftsgefühl. Das bedeutet, dass Sie häufig auch mit Menschen außerhalb Ihrer unmittelbaren Arbeits- oder Lerngruppe in Kontakt kommen, um interessante Themen zu besprechen oder Probleme zu lösen. Die Webbranche hat eigene Online-Räume, etwa Foren (zum Beispiel Discord-Server) und Slack-Channels. Außerdem gibt es viele Präsenzveranstaltungen, von großen Konferenzen bis hin zu informellen lokalen Treffen.
 
-Sie sollten sich einigen dieser Gruppen anschließen, Hallo sagen, Menschen kennenlernen, Ressourcen teilen, Fragen stellen und Hilfe anbieten. Menschen in der Community kennenzulernen, hat zahlreiche Vorteile — Sie werden:
+Schließen Sie sich einigen dieser Gruppen an: Stellen Sie sich vor, lernen Sie Menschen kennen, teilen Sie Ressourcen, stellen Sie Fragen und bieten Sie Ihre Hilfe an. Kontakte innerhalb der Community haben zahlreiche Vorteile. Sie können:
 
-- Nützliche Kontakte treffen, die möglicherweise zu Freunden, zukünftigen Kolleginnen und Kollegen oder Arbeitgebern werden.
-- Neue Techniken und Technologien lernen und Hilfe bei technischen Problemen erhalten.
-- Üben, zu erklären, wie Code funktioniert, und Fragen anderer Menschen zu beantworten.
-- Etwas über Ressourcen, Meetups und Neuigkeiten aus der Branche erfahren.
-- Stellenanzeigen begegnen.
-- Informationen über die Unternehmen finden, für die andere Community-Mitglieder arbeiten. Dies kann auch hilfreich sein, um den Arbeitsmarkt zu erkunden und herauszufinden, wo Sie arbeiten möchten.
+- Nützliche Kontakte knüpfen, aus denen Freundschaften oder künftige Arbeitsverhältnisse entstehen können.
+- Neue Techniken und Technologien kennenlernen und Hilfe bei technischen Problemen erhalten.
+- Üben, die Funktionsweise von Code zu erklären und Fragen anderer zu beantworten.
+- Von Ressourcen, Treffen und Neuigkeiten aus der Branche erfahren.
+- Auf Stellenanzeigen stoßen.
+- Mehr über die Unternehmen erfahren, für die andere Community-Mitglieder arbeiten. Das kann Ihnen helfen, den Arbeitsmarkt einzuschätzen und herauszufinden, wo Sie gerne arbeiten würden.
 
-Hier sind einige erste Ideen, wie Sie sich in Community-Netzwerken engagieren können:
+Hier sind einige erste Anregungen, wie Sie sich in Community-Netzwerken einbringen können:
 
-- Recherchieren Sie in Ihrer Umgebung, welche lokalen Meetup-Gruppen es gibt, und besuchen Sie einige davon. Sie können nach Veranstaltungen auf Seiten wie [Meetup.com](https://www.meetup.com/) oder [Eventbrite](https://www.eventbrite.co.uk/) suchen.
-- Schauen Sie sich Ressourcen wie [confs.tech](https://confs.tech/) an, um interessante Tech-Konferenzen zu finden. Falls diese außerhalb Ihres Budgets liegen, versuchen Sie, die Organisatoren zu kontaktieren, um herauszufinden, ob Sie auf der Konferenz ehrenamtlich mitarbeiten können — Sie können dann trotzdem teilnehmen und viele Menschen kennenlernen.
-- Die [freeCodeCamp-Foren](https://forum.freecodecamp.org/) sind ein weiterer großartiger Ort, um Fragen zu stellen und zu beantworten.
-- Schauen Sie beim Discord-Server [Frontend Developers](https://discord.me/frontenddevelopers) vorbei.
-- Verbringen Sie Zeit auf dem [Discord-Server von MDN](/discord).
-- Treten Sie einem freundlichen, entwicklerorientierten {{Glossary("IRC", "IRC")}}-Kanal wie [Libera.Chat](https://web.libera.chat/) bei.
-- Unser Lernpartner Scrimba bietet über seinen Discord-Server eine [starke Community- und Zusammenarbeitserfahrung](https://scrimba.com/the-frontend-developer-career-path-c0j/~0xyi?via=mdn), um seinen Lernenden dabei zu helfen, Erfahrung in der Zusammenarbeit mit anderen zu sammeln.
-- Finden Sie Webentwickler in sozialen Netzwerken, sehen Sie sich an, was sie sagen, und beteiligen Sie sich an Gesprächen.
+- Recherchieren Sie, welche lokalen Gruppen sich persönlich treffen, und besuchen Sie einige ihrer Veranstaltungen. Auf Websites wie [Meetup.com](https://www.meetup.com/) oder [Eventbrite](https://www.eventbrite.co.uk/) können Sie nach Veranstaltungen suchen.
+- Suchen Sie auf Websites wie [confs.tech](https://confs.tech/) nach Technologiekonferenzen, die Sie interessieren. Falls die Teilnahme zu teuer ist, fragen Sie die Veranstalter, ob Sie bei der Konferenz ehrenamtlich mithelfen können. So können Sie trotzdem teilnehmen und viele Menschen kennenlernen.
+- Die [freeCodeCamp-Foren](https://forum.freecodecamp.org/) sind ein weiterer guter Ort, um Fragen zu stellen und zu beantworten.
+- Sehen Sie sich den Discord-Server [Frontend Developers](https://discord.me/frontenddevelopers) an.
+- Besuchen Sie den [Discord-Server von MDN](/discord).
+- Treten Sie einem freundlichen {{Glossary("IRC", "IRC")}}-Channel für Entwickler bei, etwa [Libera.Chat](https://web.libera.chat/).
+- Unser Lernpartner Scrimba bietet über seinen Discord-Server [vielfältige Möglichkeiten für Community und Zusammenarbeit](https://scrimba.com/frontend-path-c0j/~0xyi?via=mdn). Damit möchte Scrimba Lernenden helfen, Erfahrung in der Zusammenarbeit mit anderen zu sammeln.
+- Finden Sie Webentwickler in sozialen Netzwerken, lesen Sie ihre Beiträge und beteiligen Sie sich an Gesprächen.
 
-Wenn Sie nicht sicher sind, wie Sie sich beteiligen sollen, können Sie zunächst bestehende Diskussionen lesen und beobachten, wie erfahrene Personen an Diskussionen teilnehmen.
+Wenn Sie nicht sicher sind, wie Sie sich beteiligen sollen, können Sie zunächst bestehende Diskussionen lesen und beobachten, wie erfahrene Mitglieder miteinander sprechen.
 
 > [!NOTE]
-> Die meisten Communitys veröffentlichen ein Dokument namens **Verhaltenskodex** (oder **Teilnahmerichtlinien**), das ihre Erwartungen an das Verhalten von Personen definiert, die an ihrem Projekt teilnehmen. Diese Richtlinien enthalten üblicherweise eine Definition dessen, was als inakzeptables Verhalten gilt, die Folgen inakzeptablen Verhaltens und Informationen dazu, wie inakzeptables Verhalten gemeldet werden kann. MDN unterliegt beispielsweise den umfassenderen [Mozilla Community Participation Guidelines](https://www.mozilla.org/en-US/about/governance/policies/participation/).
+> Die meisten Communities veröffentlichen einen sogenannten **Code of Conduct** (oder **Teilnahmerichtlinien**), der festlegt, welches Verhalten sie von den Menschen erwarten, die an ihrem Projekt teilnehmen. Diese Richtlinien definieren üblicherweise, welches Verhalten nicht akzeptabel ist, welche Folgen es hat und wie es gemeldet werden kann. Für MDN gelten beispielsweise die übergeordneten [Mozilla Community Participation Guidelines](https://www.mozilla.org/en-US/about/governance/policies/participation/).
 
-## Anderen helfen, Fragen stellen
+## Anderen helfen und Fragen stellen
 
-Wenn eine Kollegin, ein Kollege oder ein Netzwerkkontakt Schwierigkeiten hat, bieten Sie Hilfe an. Webentwickler, die Hilfe leisten, bauen mit deutlich höherer Wahrscheinlichkeit starke Beziehungen auf und erhalten im Gegenzug Hilfe.
+Wenn ein Kollege oder ein Kontakt aus Ihrem Netzwerk Schwierigkeiten hat, bieten Sie Ihre Hilfe an. Webentwickler, die anderen helfen, bauen mit größerer Wahrscheinlichkeit enge Beziehungen auf und erhalten ihrerseits Unterstützung.
 
-- Wenn Sie bereits Erfahrung in dem Bereich haben, mit dem die Person Schwierigkeiten hat, teilen Sie Wissen oder Codebeispiele mit ihr. Etwas zu erklären wird auch Ihr eigenes Verständnis verbessern und Ihnen beim Lernen helfen.
-- Wenn Sie eine Idee haben, wo die Person nützliche Antworten finden könnte, helfen Sie ihr bei der Recherche.
-- Selbst wenn Sie nicht sicher sind, wie die Antwort lautet, bieten Sie an, mit der Person eine Pause zu machen und zuzuhören, während sie das Problem erklärt. Möglicherweise haben Sie nützliche Einsichten, und das Erklären des Problems kann ihr helfen, die Lösung herauszufinden (siehe [Pausen machen und Rubber Ducking](/de/docs/Learn_web_development/Getting_started/Soft_skills/Research_and_learning#taking_breaks_and_rubber_ducking)).
+- Wenn Sie in dem betreffenden Bereich bereits Erfahrung haben, teilen Sie Ihr Wissen oder Codebeispiele. Indem Sie etwas erklären, vertiefen Sie auch Ihr eigenes Verständnis und lernen selbst dazu.
+- Wenn Sie eine Vorstellung davon haben, wo sich hilfreiche Antworten finden lassen, unterstützen Sie die Person bei der Recherche.
+- Selbst wenn Sie die Antwort nicht kennen, können Sie anbieten, gemeinsam eine Pause einzulegen und zuzuhören, während die Person das Problem erklärt. Vielleicht fällt Ihnen dabei etwas Nützliches ein. Auch das Erklären selbst kann der Person helfen, eine Lösung zu finden (siehe [Pausen machen und Rubber Ducking](/de/docs/Learn_web_development/Getting_started/Soft_skills/Research_and_learning#taking_breaks_and_rubber_ducking)).
 
-Helfen Sie lieber unmittelbar Ihren Kolleginnen und Kollegen, anstatt darauf zu warten, dass eine Lehrkraft oder ein erfahrener Entwickler allen hilft. Weniger erfahrene Kolleginnen und Kollegen erhalten schneller Hilfe, und erfahrenere Kolleginnen und Kollegen werden zu Mentoren und erleben die damit verbundene Zufriedenheit.
+Helfen Sie im Zweifelsfall lieber anderen Lernenden oder Teammitgliedern direkt, statt darauf zu warten, dass eine Lehrkraft oder ein erfahrener Entwickler allen einzeln hilft. Weniger erfahrene Personen erhalten so schneller Unterstützung, während erfahrenere Personen eine Mentorenrolle übernehmen und erleben können, wie bereichernd das ist.
 
-Fragen zu stellen und zu beantworten ist eine Kunst. Es ist wichtig, die richtigen Fragen zu stellen, um herauszufinden, was Sie wissen müssen, und zu erklären, was Sie tun, wenn jemand anderes Sie fragt. Wenn Ihnen das nicht leichtfällt, fragen Sie Ihre Kolleginnen und Kollegen, ob Sie Sitzungen mit ihnen einrichten können, in denen sie Fragen stellen und Sie erklären, wie Ihr Code funktioniert — und umgekehrt.
+Fragen zu stellen und zu beantworten ist eine Fähigkeit, die Übung erfordert. Es ist wichtig, passende Fragen zu stellen, um herauszufinden, was Sie wissen müssen, und zu erklären, was Sie tun, wenn Sie jemand danach fragt. Falls Ihnen das noch schwerfällt, fragen Sie andere, ob Sie gemeinsame Übungseinheiten vereinbaren können: Eine Person stellt Fragen, die andere erklärt, wie ihr Code funktioniert, und anschließend tauschen Sie die Rollen.
 
-Peer Reviews sind ebenfalls ein guter Ort, um dies zu üben ([siehe unten](#teamarbeit_und_peer_reviews)).
+Auch gegenseitige Reviews bieten eine gute Gelegenheit, dies zu üben ([siehe unten](#teamarbeit_und_gegenseitige_reviews)).
 
-## Ihre Arbeit veröffentlichen
+## Veröffentlichen Sie Ihre Arbeit
 
-Als allgemeine Regel lohnt es sich sehr, Ihre Arbeit zu veröffentlichen, einschließlich Quellcode, gewonnener Erkenntnisse, Herausforderungen usw. Ihre Kolleginnen und Kollegen werden dies sehr nützlich finden, ebenso wie die breitere Community.
+Grundsätzlich lohnt es sich, Ihre Arbeit zu veröffentlichen – einschließlich des Quellcodes, Ihrer Erkenntnisse und der Herausforderungen, denen Sie begegnet sind. Das kann sowohl anderen Lernenden und Teammitgliedern als auch der gesamten Community sehr helfen.
 
-Wenn Sie eine nützliche Antwort finden, schreiben Sie darüber. Veröffentlichen Sie Ihren Code auf einer Social-Coding-Plattform wie [GitHub](https://github.com/) oder [GitLab](https://about.gitlab.com/) und schreiben Sie Ihre Gedanken in einem Blogbeitrag auf. Teilen Sie Ihre Veröffentlichungen über soziale Medien.
+Wenn Sie eine hilfreiche Antwort finden, schreiben Sie darüber. Veröffentlichen Sie Ihren Code auf einer Plattform für gemeinsames Programmieren wie [GitHub](https://github.com/) oder [GitLab](https://about.gitlab.com/) und halten Sie Ihre Gedanken in einem Blog fest. Teilen Sie Ihre Veröffentlichungen über soziale Medien.
 
-Der Schreibprozess wird Ihnen nicht nur helfen, die Konzepte zu klären, sondern Sie erhalten auch Bestätigung und/oder Feedback aus der Community. Dies könnte Ihnen dabei helfen, sich in der Branche einen Namen zu machen.
+Das Schreiben hilft Ihnen nicht nur, Konzepte besser zu verstehen. Sie erhalten möglicherweise auch Bestätigung und Feedback aus der Community. Außerdem können Sie sich so einen Namen in der Branche machen.
 
-Selbst wenn Sie Ihre Leistungen für unbedeutend halten, wissen Sie wahrscheinlich mehr, als Sie denken, und es wird immer jemanden geben, der sich in einer früheren Phase auf dem Weg zur Beherrschung von Code befindet und Ihre Arbeit nützlich finden wird.
+Selbst wenn Ihnen Ihre Erfolge unbedeutend erscheinen, wissen Sie wahrscheinlich mehr, als Sie denken. Es wird immer jemanden geben, der beim Programmierenlernen noch nicht so weit ist und Ihre Arbeit hilfreich findet.
 
-## An Open Source teilnehmen
+## An Open Source mitwirken
 
-Eine weitere Möglichkeit, Freunde zu finden und Menschen zu beeinflussen, besteht darin, Open-Source-Projekte zu finden und Aktualisierungen anzubieten, die Probleme in der Arbeit anderer beheben. Vorausgesetzt, Sie sind höflich und respektvoll und erklären Ihre Änderungen sowie deren Begründung, werden die Projektverantwortlichen für Ihre Beiträge sehr dankbar sein. Ihre Aktualisierungen verschaffen Ihnen außerdem wertvolle Erfahrung und Übung.
+Eine weitere Möglichkeit, Kontakte zu knüpfen und etwas zu bewirken, ist die Mitarbeit an Open-Source-Projekten. Sie können Änderungen vorschlagen, um Probleme in der Arbeit anderer zu beheben. Wenn Sie dabei höflich und respektvoll sind und Ihre Änderungen samt Begründung erklären, werden die Projektverantwortlichen Ihre Beiträge sehr zu schätzen wissen. Gleichzeitig sammeln Sie durch Ihre Änderungen wertvolle Erfahrung.
 
-Zum Beispiel ist der [Quellcode von MDN](https://github.com/mdn/content) auf GitHub verfügbar, und wir haben viele [Issues](https://github.com/mdn/content/issues), an denen Sie arbeiten könnten.
-Auf MDN gibt es zahlreiche [Community-Ressourcen](/de/docs/MDN/Community), die das Projekt beschreiben und erläutern, wie Beiträge dazu aussehen.
+Der [Quellcode von MDN](https://github.com/mdn/content) ist beispielsweise auf GitHub verfügbar. Dort gibt es viele [Issues](https://github.com/mdn/content/issues), an denen Sie arbeiten könnten.
+Auf MDN finden Sie zahlreiche [Ressourcen zur Community](/de/docs/MDN/Community), die das Projekt beschreiben und erklären, wie Sie dazu beitragen können.
 
-Falls Sie nicht sicher sind, was Open Source ist und warum oder wie Sie damit beginnen sollten, Beiträge zu leisten, sind die folgenden beiden Ressourcen sehr nützlich:
+Falls Sie nicht sicher sind, was Open Source bedeutet oder warum und wie Sie mit der Mitarbeit beginnen sollten, sind die folgenden Ressourcen sehr hilfreich:
 
-- [How to Contribute to Open Source Projects – A Beginner's Guide](https://www.freecodecamp.org/news/how-to-contribute-to-open-source-projects-beginners-guide/)
-- [Open-Source-Etikette](/de/docs/MDN/Community/Open_source_etiquette)
+- [So tragen Sie zu Open-Source-Projekten bei – ein Leitfaden für Einsteiger](https://www.freecodecamp.org/news/how-to-contribute-to-open-source-projects-beginners-guide/)
+- [Verhaltensregeln für Open Source](/de/docs/MDN/Community/Open_source_etiquette)
 
-## Teamarbeit und Peer Reviews
+## Teamarbeit und gegenseitige Reviews
 
-Sie werden häufig in einem Team mit anderen Entwicklern arbeiten müssen, wobei verschiedene Teammitglieder unterschiedliche Funktionen im Team übernehmen. Wir werden die verschiedenen Rollen, denen Sie begegnen werden, sowie gängige Arbeitsstrategien in [Workflows und Prozesse](/de/docs/Learn_web_development/Getting_started/Soft_skills/Workflows_and_processes) betrachten, aber denken Sie zunächst darüber nach, was die Arbeit in einem Team bedeutet:
+Häufig werden Sie in einem Team mit anderen Entwicklern arbeiten, in dem die Mitglieder unterschiedliche Aufgaben übernehmen. Die verschiedenen Rollen und gängige Arbeitsweisen behandeln wir unter [Arbeitsabläufe und Prozesse](/de/docs/Learn_web_development/Getting_started/Soft_skills/Workflows_and_processes). Überlegen Sie zunächst, was Teamarbeit bedeutet:
 
-- Gemeinsame Verantwortung für das Projekt, an dem Sie arbeiten — sowohl für Erfolge als auch für Misserfolge.
-- Gemeinsam planen, nicht nur was Sie tun werden, sondern auch wie Sie zusammenarbeiten werden, um es zu erreichen. Welchen Prozess werden Sie verwenden? Wie werden Sie Erfolg messen? Wie viel Zeit haben Sie; welche Ziele müssen wann erreicht werden?
-- Regelmäßig und offen kommunizieren, um sicherzustellen, dass Probleme früh erkannt werden und alle wissen, was vor sich geht.
-- Stets Empathie für andere Teammitglieder zeigen, insbesondere wenn Dinge nicht nach Plan laufen und Anpassungen erforderlich sind.
-- Einander helfen, erfolgreich zu sein.
+- Gemeinsam Verantwortung für das Projekt zu übernehmen, an dem Sie arbeiten – sowohl für Erfolge als auch für Misserfolge.
+- Gemeinsam nicht nur zu planen, was Sie tun werden, sondern auch, wie Sie zusammenarbeiten, um Ihr Ziel zu erreichen. Welchen Prozess verwenden Sie? Wie messen Sie den Erfolg? Wie viel Zeit steht Ihnen zur Verfügung, und welche Ziele müssen bis wann erreicht werden?
+- Regelmäßig und offen zu kommunizieren, damit Probleme frühzeitig erkannt werden und alle wissen, was vor sich geht.
+- Anderen Teammitgliedern jederzeit mit Einfühlungsvermögen zu begegnen, insbesondere wenn etwas nicht nach Plan läuft und Anpassungen nötig sind.
+- Einander dabei zu helfen, erfolgreich zu sein.
 
-Auch wenn Sie nicht an einem echten Arbeitsprojekt arbeiten — vielleicht führen Sie ein simuliertes Hochschulprojekt durch oder arbeiten an Ihrem eigenen Hobbyprojekt — sollten Sie üben, es wie ein echtes Softwareprojekt zu führen, mit einem Zeitplan, einem Plan und Verantwortlichkeiten. Informieren Sie sich über typische [Softwareentwicklungslebenszyklen](https://www.geeksforgeeks.org/software-engineering/software-development-life-cycle-sdlc/). Erwerben Sie grundlegende Kenntnisse und Werkzeuge zur [Projektplanung](https://en.wikipedia.org/wiki/Project_planning), um Ihre Arbeit schätzen und planen zu können.
+Auch wenn Sie nicht an einem echten beruflichen Projekt arbeiten – vielleicht führen Sie ein Übungsprojekt im Studium durch oder arbeiten an einem eigenen Hobbyprojekt –, sollten Sie üben, es wie ein echtes Softwareprojekt zu organisieren: mit einem Zeitplan, einem Plan und klaren Zuständigkeiten. Informieren Sie sich über typische [Softwareentwicklungszyklen](https://www.geeksforgeeks.org/software-engineering/software-development-life-cycle-sdlc/). Eignen Sie sich grundlegende Kenntnisse und Werkzeuge für die [Projektplanung](https://en.wikipedia.org/wiki/Project_planning) an, um Ihren Arbeitsaufwand einschätzen und Ihre Arbeit planen zu können.
 
-Es ist auch eine gute Idee, mit Peer Reviews zu beginnen — Kolleginnen und Kollegen überprüfen gegenseitig ihre Arbeit und geben Feedback dazu, wie sie verbessert werden könnte. Zu den betrachteten Bereichen können die allgemeine Codequalität und die Einhaltung von Code-Style-Guides, Performance, die Befolgung von Best Practices, Benutzerfreundlichkeit und die Qualität der Dokumentation gehören. Sie können stark davon profitieren, unabhängig davon, ob Sie die überprüfende Person sind oder Ihre Arbeit überprüft wird:
+Es ist außerdem sinnvoll, frühzeitig mit gegenseitigen Reviews zu beginnen: Kollegen prüfen die Arbeit der anderen und geben Feedback dazu, wie sie verbessert werden kann. Dabei können beispielsweise die allgemeine Codequalität und die Einhaltung von Codestilrichtlinien, die Performance, die Beachtung bewährter Verfahren, die Benutzerfreundlichkeit und die Qualität der Dokumentation betrachtet werden. Davon profitieren sowohl die überprüfende Person als auch die Person, deren Arbeit überprüft wird:
 
-- Wenn Sie die Arbeit einer anderen Person überprüfen, bemühen Sie sich um ein Gleichgewicht zwischen Ermutigung und Lob für gute Arbeit sowie kritischem Feedback. Üben Sie, dieses Feedback konstruktiv und respektvoll zu geben. Selbst wenn sie eher trivial erscheinen, sollten Sie immer ein oder zwei Fragen formulieren, wenn Sie die Arbeit von Kolleginnen und Kollegen diskutieren oder überprüfen.
-- Wenn Ihre Arbeit überprüft wird, versuchen Sie, Kritik nicht persönlich zu nehmen, und konzentrieren Sie sich auf die positiven Aspekte und darauf, was Sie lernen können. Gehen Sie von den besten Absichten der überprüfenden Person aus — sie versucht nur zu helfen.
+- Wenn Sie die Arbeit einer anderen Person überprüfen, achten Sie auf ein ausgewogenes Verhältnis zwischen Ermutigung und Lob für gute Arbeit einerseits und kritischem Feedback andererseits. Üben Sie, Feedback konstruktiv und respektvoll zu formulieren. Überlegen Sie sich für die Besprechung oder Überprüfung der Arbeit anderer immer ein oder zwei Fragen, auch wenn diese Ihnen zunächst eher unbedeutend erscheinen.
+- Wenn Ihre Arbeit überprüft wird, versuchen Sie, Kritik nicht persönlich zu nehmen. Konzentrieren Sie sich auf das Positive und darauf, was Sie lernen können. Gehen Sie davon aus, dass die überprüfende Person gute Absichten hat und Ihnen helfen möchte.
 
-## Lernen, Fehler anzunehmen
+## Lernen Sie, Misserfolge anzunehmen
 
-Ein häufiger Grund, warum Studierende und neue Entwickler Experimente und Risiken vermeiden (zum Beispiel beim Starten neuer Projekte oder Erkunden neuer Ideen), ist die Angst vor Misserfolg und davor, wie dieser von Kolleginnen, Kollegen oder Teammitgliedern bewertet werden könnte. Sie sollten sich Zeit nehmen, über Fehler nachzudenken und die Lehren zu erkennen, die sie vermitteln.
+Ein häufiger Grund, warum Lernende und angehende Entwickler vor Experimenten und Risiken zurückschrecken – etwa wenn sie ein neues Projekt beginnen oder neue Ideen ausprobieren –, ist die Angst vor Misserfolgen und davor, wie andere Lernende oder Teammitglieder diese beurteilen könnten. Nehmen Sie sich Zeit, über Fehler nachzudenken und zu erkennen, was Sie daraus lernen können.
 
-Ein Misserfolg ist in Wirklichkeit nur ein kleiner Schritt auf dem Weg zum Erfolg. Alle erfolgreichsten Entwickler sind viele Male gescheitert, und nicht der eigentliche Misserfolg ist entscheidend, sondern wie Sie damit umgehen und welche Lehren Sie daraus ziehen.
+Ein Misserfolg ist nur ein kleiner Schritt auf dem Weg zum Erfolg. Selbst die erfolgreichsten Entwickler sind oft gescheitert. Entscheidend ist nicht der Misserfolg selbst, sondern wie Sie damit umgehen und was Sie daraus lernen.
 
-Hier sind einige praktische Tipps, die helfen, eine sichere Umgebung für das Lernen aus Fehlern zu schaffen:
+Hier sind einige praktische Tipps, wie Sie ein Umfeld schaffen können, in dem es möglich ist, aus Misserfolgen zu lernen:
 
-- Definieren Sie einen sicheren Raum beziehungsweise eine Peer-Gruppe, in der Menschen frei Fragen stellen können — denken Sie daran, dass es keine „dummen Fragen“ gibt, sondern nur Menschen, die keine Fragen stellen. Fördern Sie eine Kultur, in der Kolleginnen und Kollegen einander unterstützen und Fehler nicht hart beurteilt werden.
-- Nutzen Sie Ihr Netzwerk und versuchen Sie, Online- oder Präsenzgruppen zu finden, die Ihnen entweder Hilfe und Rat geben können oder vor denselben Problemen stehen wie Sie und moralische Unterstützung bieten oder gemeinsam experimentieren können.
-- (Für Lehrende) Gestalten Sie die Bewertungsschemata für Ihre Prüfungen so, dass Sie auch dann noch eine angemessene Punktzahl erhalten können, wenn Sie nicht zum richtigen Ergebnis gekommen sind, sofern der Prozess gut dokumentiert ist. Vergeben Sie zusätzliche Punkte für Innovation.
-- Führen Sie während eines Projekts Show-'n'-Tell- oder Einzelgespräche mit Kolleginnen, Kollegen und Mentoren durch, um Feedback und Einblicke dazu zu erhalten, wo Sie falsch liegen, sowie Ratschläge dazu, wie Sie wieder auf den richtigen Weg kommen.
-- Führen Sie Retrospektivbesprechungen durch, um Projekte zu analysieren, zu betrachten, was nicht so gut gelaufen ist, und darüber zu sprechen, wie Sie die Dinge beim nächsten Mal verbessern können.
+- Schaffen Sie einen geschützten Rahmen oder eine Gruppe, in der alle Fragen stellen können. Denken Sie daran: Es gibt keine „dummen Fragen“, sondern nur Menschen, die nicht nachfragen. Fördern Sie eine Kultur, in der sich alle gegenseitig unterstützen und Misserfolge nicht hart beurteilt werden.
+- Nutzen Sie Ihr Netzwerk, um Online-Gruppen oder Gruppen vor Ort zu finden, die Ihnen helfen und Sie beraten können. Suchen Sie auch nach Menschen, die vor denselben Herausforderungen stehen und Ihnen Rückhalt geben oder gemeinsam mit Ihnen experimentieren können.
+- (Für Lehrkräfte) Gestalten Sie die Bewertungskriterien so, dass Lernende auch dann eine angemessene Punktzahl erreichen können, wenn das Ergebnis nicht korrekt ist, sofern sie ihren Lösungsweg gut dokumentiert haben. Vergeben Sie zusätzliche Punkte für innovative Ansätze.
+- Organisieren Sie während eines Projekts Präsentations- und Gesprächsrunden oder Einzelgespräche mit anderen Lernenden und Mentoren. So erhalten Sie Feedback, erkennen mögliche Fehler und bekommen Hinweise, wie Sie wieder auf den richtigen Weg gelangen.
+- Führen Sie Retrospektiven durch, um Projekte zu analysieren, zu besprechen, was nicht gut gelaufen ist, und zu überlegen, wie Sie es beim nächsten Mal besser machen können.
 
 {{PreviousMenuNext("Learn_web_development/Getting_started/Soft_skills/Research_and_learning", "Learn_web_development/Getting_started/Soft_skills/Workflows_and_processes", "Learn_web_development/Getting_started/Soft_skills")}}

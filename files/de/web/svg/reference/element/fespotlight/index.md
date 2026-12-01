@@ -2,16 +2,24 @@
 title: <feSpotLight>
 slug: Web/SVG/Reference/Element/feSpotLight
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<feSpotLight>`** [SVG](/de/docs/Web/SVG)-Element definiert eine Lichtquelle, die verwendet werden kann, um einen Spotlichteffekt zu erzeugen. Es wird innerhalb einer Beleuchtungsfilterprimitiven verwendet: {{SVGElement("feDiffuseLighting")}} oder {{SVGElement("feSpecularLighting")}}.
+Das [SVG](/de/docs/Web/SVG)-Element **`<feSpotLight>`** definiert eine Lichtquelle, mit der sich ein Scheinwerfereffekt erzeugen lässt.
+Es wird innerhalb einer Beleuchtungsfilter-Primitive verwendet: {{SVGElement("feDiffuseLighting")}} oder {{SVGElement("feSpecularLighting")}}.
 
 ## Verwendungskontext
 
 {{svginfo}}
 
 ## Attribute
+
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
 
 - {{SVGAttr("x")}}
 - {{SVGAttr("y")}}
@@ -24,7 +32,7 @@ Das **`<feSpotLight>`** [SVG](/de/docs/Web/SVG)-Element definiert eine Lichtquel
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGFESpotLightElement`](/de/docs/Web/API/SVGFESpotLightElement)-Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGFESpotLightElement`](/de/docs/Web/API/SVGFESpotLightElement).
 
 ## Beispiel
 

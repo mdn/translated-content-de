@@ -2,34 +2,41 @@
 title: <feDiffuseLighting>
 slug: Web/SVG/Reference/Element/feDiffuseLighting
 l10n:
-  sourceCommit: 62476ac3c21417ad3a07e12c9f8eaf92cea8311d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<feDiffuseLighting>`** [SVG](/de/docs/Web/SVG) Filter-Primitive beleuchtet ein Bild unter Verwendung des Alpha-Kanals als Reliefkarte. Das resultierende Bild ist ein undurchsichtiges RGBA-Bild und hängt von der Lichtfarbe, der Lichtposition und der Oberflächengeometrie der Eingangs-Reliefkarte ab.
+Das **`<feDiffuseLighting>`**-[SVG](/de/docs/Web/SVG)-Filterprimitiv beleuchtet ein Bild, indem es den Alphakanal als Bump-Map verwendet. Das resultierende Bild ist ein deckendes RGBA-Bild und hängt von der Lichtfarbe, der Lichtposition und der Oberflächengeometrie der als Eingabe verwendeten Bump-Map ab.
 
-Die von diesem Filter-Primitive erzeugte Lichtkarte kann mit einem Texturbild unter Verwendung des Multiplikationsterms des `arithmetic` Operators des {{SVGElement("feComposite")}} Filter-Primitives kombiniert werden. Mehrere Lichtquellen können simuliert werden, indem mehrere dieser Lichtkarten zusammengefügt werden, bevor sie auf das Texturbild angewendet werden.
+Die von diesem Filterprimitiv erzeugte Beleuchtungskarte kann mithilfe des Multiplikationsterms des `arithmetic`-Operators des Filterprimitivs {{SVGElement("feComposite")}} mit einem Texturbild kombiniert werden. Mehrere Lichtquellen lassen sich simulieren, indem mehrere solcher Beleuchtungskarten addiert werden, bevor sie auf das Texturbild angewendet werden.
 
-Wie andere Filter-Primitives behandelt es standardmäßig Farbkomponenten im `linearRGB` {{Glossary("color_space", "Farbraum")}}. Sie können {{svgattr("color-interpolation-filters")}} verwenden, um stattdessen `sRGB` zu nutzen.
+Wie andere Filterprimitive verarbeitet es Farbkomponenten standardmäßig im {{Glossary("color_space", "Farbraum")}} `linearRGB`. Mit {{svgattr("color-interpolation-filters")}} können Sie stattdessen `sRGB` verwenden.
 
-## Anwendungsbereich
+## Verwendungskontext
 
 {{svginfo}}
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("in")}}
 - {{SVGAttr("surfaceScale")}}
 - {{SVGAttr("diffuseConstant")}}
 - {{SVGAttr("kernelUnitLength")}}
-- [Filter-Primitive-Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
+- [Attribute für Filterprimitive](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGFEDiffuseLightingElement`](/de/docs/Web/API/SVGFEDiffuseLightingElement) Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGFEDiffuseLightingElement`](/de/docs/Web/API/SVGFEDiffuseLightingElement).
 
 ## Beispiel
 
-Das folgende Beispiel zeigt den Effekt des `<feDiffuseLighting>` Elements auf einen Kreis mit jeder verfügbaren Lichtquelle. Jedes Mal kommt das Licht aus der oberen linken Ecke.
+Das folgende Beispiel zeigt die Wirkung des Elements `<feDiffuseLighting>` auf einen Kreis mit jeder der verfügbaren Lichtquellen. Das Licht kommt dabei jeweils aus der oberen linken Ecke.
 
 ```html
 <svg width="440" height="140" xmlns="http://www.w3.org/2000/svg">
@@ -105,7 +112,7 @@ Das folgende Beispiel zeigt den Effekt des `<feDiffuseLighting>` Elements auf ei
 
 Erwartete Darstellung:
 
-![Erwartete Darstellung für das Beispiel](fediffuselighting.png)
+![Erwartete Darstellung des Beispiels](fediffuselighting.png)
 
 Live-Darstellung:
 
@@ -121,7 +128,7 @@ Live-Darstellung:
 
 ## Siehe auch
 
-- [SVG-Filter-Primitiv-Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes)
+- [Attribute für SVG-Filterprimitive](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes)
 - {{SVGElement("filter")}}
 - {{SVGElement("feBlend")}}
 - {{SVGElement("feColorMatrix")}}
@@ -141,4 +148,4 @@ Live-Darstellung:
 - {{SVGElement("feSpotLight")}}
 - {{SVGElement("feTile")}}
 - {{SVGElement("feTurbulence")}}
-- [SVG Lehrgang: Filtereffekte](/de/docs/Web/SVG/Tutorials/SVG_from_scratch/Filter_effects)
+- [SVG-Tutorial: Filtereffekte](/de/docs/Web/SVG/Tutorials/SVG_from_scratch/Filter_effects)

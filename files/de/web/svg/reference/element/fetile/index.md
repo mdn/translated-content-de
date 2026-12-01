@@ -2,10 +2,10 @@
 title: <feTile>
 slug: Web/SVG/Reference/Element/feTile
 l10n:
-  sourceCommit: 56f3d7018159127dbe92842413fb45d0aa7e8193
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<feTile>`** [SVG](/de/docs/Web/SVG)-Filterprimitive ermöglicht es Ihnen, ein Zielrechteck mit einem wiederholten, gekachelten Muster eines Eingabebildes zu füllen. Der Effekt ähnelt dem eines {{SVGElement("pattern")}}.
+Das **`<feTile>`**-[SVG](/de/docs/Web/SVG)-Filterprimitiv ermöglicht es, ein Zielrechteck mit einem wiederholten Kachelmuster eines Eingabebildes zu füllen. Der Effekt ähnelt dem von {{SVGElement("pattern")}}.
 
 ## Verwendungskontext
 
@@ -13,12 +13,19 @@ Das **`<feTile>`** [SVG](/de/docs/Web/SVG)-Filterprimitive ermöglicht es Ihnen,
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("in")}}
-- [Filter-Primitive-Attribute](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
+- [Attribute für Filterprimitive](/de/docs/Web/SVG/Reference/Attribute#filter_primitive_attributes_presentation_attributes): {{SVGAttr("x")}}, {{SVGAttr("y")}}, {{SVGAttr("width")}}, {{SVGAttr("height")}}, {{SVGAttr("result")}}
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGFETileElement`](/de/docs/Web/API/SVGFETileElement)-Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGFETileElement`](/de/docs/Web/API/SVGFETileElement).
 
 ## Beispiel
 

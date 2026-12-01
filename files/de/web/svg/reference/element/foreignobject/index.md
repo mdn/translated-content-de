@@ -2,16 +2,27 @@
 title: <foreignObject>
 slug: Web/SVG/Reference/Element/foreignObject
 l10n:
-  sourceCommit: ac806e34aba086be141689c64dc4dd73636fbd62
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<foreignObject>`** [SVG](/de/docs/Web/SVG) Element beinhaltet Elemente aus einem anderen XML-Namespace. Im Kontext eines Browsers ist es höchstwahrscheinlich (X)HTML.
+Das [SVG](/de/docs/Web/SVG)-Element **`<foreignObject>`** enthält Elemente aus einem anderen XML-Namensraum. Im Kontext eines Browsers handelt es sich dabei meist um (X)HTML.
 
 ## Verwendungskontext
 
 {{svginfo}}
 
 ## Attribute
+
+### Globale Attribute
+
+- [Core-Attribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Event-Attribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA-Attribute
+
+- [ARIA-Attribute](/de/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### Spezifische Attribute
 
 - {{SVGAttr("height")}}
   - : Die Höhe des foreignObject.
@@ -27,11 +38,11 @@ Das **`<foreignObject>`** [SVG](/de/docs/Web/SVG) Element beinhaltet Elemente au
     _Wertetyp_: [**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage); _Standardwert_: `0`; _Animierbar_: **ja**
 
 > [!NOTE]
-> Ab SVG2 sind `x`, `y`, `width` und `height` _Geometrie-Eigenschaften_, was bedeutet, dass diese Attribute auch als CSS-Eigenschaften für dieses Element verwendet werden können.
+> Seit SVG2 sind `x`, `y`, `width` und `height` _Geometrieeigenschaften_. Das bedeutet, dass diese Attribute für dieses Element auch als CSS-Eigenschaften verwendet werden können.
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGForeignObjectElement`](/de/docs/Web/API/SVGForeignObjectElement) Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGForeignObjectElement`](/de/docs/Web/API/SVGForeignObjectElement).
 
 ## Beispiel
 

@@ -2,10 +2,10 @@
 title: <svg>
 slug: Web/SVG/Reference/Element/svg
 l10n:
-  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<svg>`**-Element von [SVG](/de/docs/Web/SVG) ist ein Container, der ein neues Koordinatensystem und einen neuen [Viewport](/de/docs/Web/SVG/Reference/Attribute/viewBox) definiert. Es wird als äußerstes Element von SVG-Dokumenten verwendet, kann aber auch dazu dienen, ein SVG-Fragment in ein SVG- oder HTML-Dokument einzubetten.
+Das **`<svg>`**-[SVG](/de/docs/Web/SVG)-Element ist ein Container, der ein neues Koordinatensystem und einen [Viewport](/de/docs/Web/SVG/Reference/Attribute/viewBox) definiert. Es wird als äußerstes Element von SVG-Dokumenten verwendet, kann aber auch dazu dienen, ein SVG-Fragment in ein SVG- oder HTML-Dokument einzubetten.
 
 Dieses Element dient zum Erstellen _neuer_ SVG-Dokumente. Wenn Sie ein vorhandenes SVG-Dokument über eine URL in ein anderes Dokument einbetten möchten, verwenden Sie {{HTMLElement("img")}}, {{HTMLElement("object")}} oder {{SVGElement("image")}}.
 
@@ -18,8 +18,19 @@ Dieses Element dient zum Erstellen _neuer_ SVG-Dokumente. Wenn Sie ein vorhanden
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA-Attribute
+
+- [ARIA-Attribute](/de/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("baseProfile")}} {{deprecated_inline}}
-  - : Das minimale SVG-Sprachprofil, das das Dokument benötigt.
+  - : Das mindestens erforderliche SVG-Sprachprofil für das Dokument.
     _Werttyp_: **\<string>**; _Standardwert_: keiner; _Animierbar_: **nein**
 - {{SVGAttr("height")}}
   - : Die angezeigte Höhe des rechteckigen Viewports. (Nicht die Höhe seines Koordinatensystems.)
@@ -28,7 +39,7 @@ Dieses Element dient zum Erstellen _neuer_ SVG-Dokumente. Wenn Sie ein vorhanden
   - : Wie das `svg`-Fragment angepasst werden muss, wenn es mit einem anderen {{Glossary("aspect_ratio", "Seitenverhältnis")}} angezeigt wird.
     _Werttyp_: (`none` | `xMinYMin` | `xMidYMin` | `xMaxYMin` | `xMinYMid` | `xMidYMid` | `xMaxYMid` | `xMinYMax` | `xMidYMax` | `xMaxYMax`) (`meet` | `slice`)?; _Standardwert_: `xMidYMid meet`; _Animierbar_: **ja**
 - {{SVGAttr("version")}} {{deprecated_inline}}
-  - : Welche SVG-Version für den Inhalt des Elements verwendet wird.
+  - : Die SVG-Version, die für den Inhalt des Elements verwendet wird.
     _Werttyp_: **[\<number>](/de/docs/Web/SVG/Guides/Content_type#number)**; _Standardwert_: keiner; _Animierbar_: **nein**
 - {{SVGAttr("viewBox")}}
   - : Die SVG-Viewport-Koordinaten für das aktuelle SVG-Fragment.
@@ -44,7 +55,7 @@ Dieses Element dient zum Erstellen _neuer_ SVG-Dokumente. Wenn Sie ein vorhanden
     _Werttyp_: [**\<length>**](/de/docs/Web/SVG/Guides/Content_type#length) | [**\<percentage>**](/de/docs/Web/SVG/Guides/Content_type#percentage); _Standardwert_: `0`; _Animierbar_: **ja**
 
 > [!NOTE]
-> Seit SVG2 sind `x`, `y`, `width` und `height` _Geometrie-Eigenschaften_. Das bedeutet, dass diese Attribute auch als CSS-Eigenschaften verwendet werden können.
+> Seit SVG2 sind `x`, `y`, `width` und `height` _Geometrieeigenschaften_. Das bedeutet, dass diese Attribute auch als CSS-Eigenschaften verwendet werden können.
 
 ## DOM-Schnittstelle
 
@@ -83,7 +94,7 @@ svg {
 
 ### Dynamische Viewport-Einheiten verwenden
 
-In diesem Beispiel werden die Attribute `height` und `width` des `svg`-Elements mit dem dynamischen Viewport-Wert `60vmin` festgelegt. Das entspricht 60 % der Breite oder Höhe des Viewports, je nachdem, welcher Wert kleiner ist.
+In diesem Beispiel werden die Attribute `height` und `width` des `svg`-Elements auf den dynamischen Viewport-Wert `60vmin` gesetzt. Das entspricht 60 % der Breite oder Höhe des Viewports, je nachdem, welcher Wert kleiner ist.
 
 ```html hidden
 <div class="resizer">

@@ -2,15 +2,15 @@
 title: <switch>
 slug: Web/SVG/Reference/Element/switch
 l10n:
-  sourceCommit: 1ea9b498e0af377455459fbbe33164091fb75f61
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<switch>`**-[SVG](/de/docs/Web/SVG)-Element bewertet alle {{SVGAttr("requiredExtensions")}}- und {{SVGAttr("systemLanguage")}}-Attribute seiner direkten Kindelemente der Reihe nach und rendert dann das erste Kindelement, bei dem diese Attribute auf true ausgewertet werden.
+Das **`<switch>`**-Element von [SVG](/de/docs/Web/SVG) wertet die Attribute {{SVGAttr("requiredExtensions")}} und {{SVGAttr("systemLanguage")}} seiner direkten Kindelemente der Reihe nach aus und rendert das erste Kindelement, bei dem diese Attribute als wahr ausgewertet werden.
 
-Andere direkte Kindelemente werden übersprungen und daher nicht gerendert. Wenn ein Kindelement ein Container-Element ist, wie {{SVGElement("g")}}, wird auch dessen Unterbaum verarbeitet/gerendert oder übersprungen/nicht gerendert.
+Die übrigen direkten Kindelemente werden übersprungen und daher nicht gerendert. Ist ein Kindelement ein Containerelement wie {{SVGElement("g")}}, wird auch dessen Unterbaum verarbeitet und gerendert beziehungsweise übersprungen und nicht gerendert.
 
 > [!NOTE]
-> Die Eigenschaften `display` und `visibility` haben keinen Einfluss auf die Verarbeitung des `<switch>`-Elements. Insbesondere hat die Einstellung von `display:none` auf ein Kindelement keinen Einfluss auf die True/False-Auswertung für die `<switch>`-Verarbeitung.
+> Die Eigenschaften `display` und `visibility` haben keinen Einfluss auf die Verarbeitung des `<switch>`-Elements. Insbesondere wirkt sich `display:none` bei einem Kindelement nicht darauf aus, ob es bei der Verarbeitung von `<switch>` als wahr oder falsch bewertet wird.
 
 ## Verwendungskontext
 
@@ -18,19 +18,32 @@ Andere direkte Kindelemente werden übersprungen und daher nicht gerendert. Wenn
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA-Attribute
+
+- [ARIA-Attribute](/de/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+Das Attribut `role` kann für dieses Element nicht verwendet werden.
+
+### Spezifische Attribute
+
 - {{SVGAttr("requiredExtensions")}}
-  - : Eine durch Leerzeichen getrennte Liste von URL-Werten, die auf die Sprach-Erweiterungen verweisen, die der Benutzeragent unterstützen muss, damit das Element gerendert wird.
+  - : Eine durch Leerzeichen getrennte Liste von URL-Werten, die auf Spracherweiterungen verweisen, welche der User Agent unterstützen muss, damit das Element gerendert wird.
 
 - {{SVGAttr("systemLanguage")}}
   - : Eine durch Kommas getrennte Liste unterstützter {{Glossary("BCP_47_language_tag", "Sprachtags")}}.
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGSwitchElement`](/de/docs/Web/API/SVGSwitchElement)-Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGSwitchElement`](/de/docs/Web/API/SVGSwitchElement).
 
 ## Beispiele
 
-Dieses Beispiel zeigt, wie je nach Spracheinstellung des Browsers unterschiedliche Textinhalte angezeigt werden können. Das `<switch>`-Element zeigt das erste seiner Kindelemente an, dessen {{SVGAttr("systemLanguage")}}-Attribut mit der Sprache des Benutzers übereinstimmt, oder das Fallback-Element ohne `systemLanguage`-Attribut, wenn keines von ihnen übereinstimmt.
+Dieses Beispiel zeigt, wie abhängig von den Spracheinstellungen des Browsers unterschiedliche Textinhalte angezeigt werden. Das `<switch>`-Element zeigt das erste seiner Kindelemente an, dessen Attribut {{SVGAttr("systemLanguage")}} mit der Sprache der nutzenden Person übereinstimmt. Wenn keines übereinstimmt, zeigt es das Ersatzelement ohne `systemLanguage`-Attribut an.
 
 ```html
 <svg viewBox="0 -20 100 50">

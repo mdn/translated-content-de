@@ -2,12 +2,12 @@
 title: <clipPath>
 slug: Web/SVG/Reference/Element/clipPath
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<clipPath>`** [SVG](/de/docs/Web/SVG) Element definiert einen Schnittpfad, der durch die {{SVGAttr("clip-path")}} Eigenschaft verwendet wird.
+Das **`<clipPath>`**-Element von [SVG](/de/docs/Web/SVG) definiert einen Beschneidungspfad, der von der Eigenschaft {{SVGAttr("clip-path")}} verwendet wird.
 
-Ein Schnittpfad beschränkt den Bereich, auf den Farbe angewendet werden kann. Konzeptionell werden Teile der Zeichnung, die außerhalb des durch den Schnittpfad begrenzten Bereichs liegen, nicht gezeichnet.
+Ein Beschneidungspfad begrenzt den Bereich, auf den Farbe aufgetragen werden kann. Anschaulich gesprochen werden Teile der Zeichnung, die außerhalb des vom Beschneidungspfad begrenzten Bereichs liegen, nicht gezeichnet.
 
 ## Verwendungskontext
 
@@ -15,13 +15,20 @@ Ein Schnittpfad beschränkt den Bereich, auf den Farbe angewendet werden kann. K
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("clipPathUnits")}}
-  - : Definiert das Koordinatensystem für den Inhalt des `<clipPath>` Elements.
+  - : Definiert das Koordinatensystem für den Inhalt des `<clipPath>`-Elements.
     _Wertetyp_: `userSpaceOnUse` | `objectBoundingBox`; _Standardwert_: `userSpaceOnUse`; _Animierbar_: **ja**
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGClipPathElement`](/de/docs/Web/API/SVGClipPathElement) Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGClipPathElement`](/de/docs/Web/API/SVGClipPathElement).
 
 ## Beispiel
 
@@ -76,9 +83,9 @@ svg {
 
 {{EmbedLiveSample('Example', 100, 100)}}
 
-Ein Schnittpfad ist konzeptionell äquivalent zu einem benutzerdefinierten Ansichtsfenster für das referenzierende Element. Daher beeinflusst es das _Rendering_ eines Elements, jedoch nicht die _inhärente Geometrie_ des Elements. Der Begrenzungsrahmen eines beschnittenen Elements (d.h. eines Elements, das ein `<clipPath>` Element über eine {{SVGAttr("clip-path")}} Eigenschaft referenziert, oder ein Kind des referenzierenden Elements) muss gleich bleiben, als ob es nicht beschnitten wäre.
+Ein Beschneidungspfad entspricht konzeptionell einem benutzerdefinierten Viewport für das Element, das auf ihn verweist. Er beeinflusst somit das _Rendering_ eines Elements, nicht aber dessen _inhärente Geometrie_. Die Bounding Box eines beschnittenen Elements (also eines Elements, das über eine {{SVGAttr("clip-path")}}-Eigenschaft auf ein `<clipPath>`-Element verweist, oder eines untergeordneten Elements dieses Elements) muss dieselbe bleiben, als wäre das Element nicht beschnitten.
 
-Standardmäßig werden {{cssxref("pointer-events")}} nicht auf beschnittene Bereiche verteilt. Zum Beispiel wird ein Kreis mit einem Radius von `10`, der auf einen Kreis mit einem Radius von `5` beschnitten ist, keine "Klick"-Ereignisse außerhalb des kleineren Radius empfangen.
+Standardmäßig werden {{cssxref("pointer-events")}} in beschnittenen Bereichen nicht ausgelöst. Ein Kreis mit einem Radius von `10`, der auf einen Kreis mit einem Radius von `5` beschnitten wird, empfängt beispielsweise außerhalb des kleineren Radius keine „click“-Ereignisse.
 
 ## Spezifikationen
 
@@ -91,6 +98,6 @@ Standardmäßig werden {{cssxref("pointer-events")}} nicht auf beschnittene Bere
 ## Siehe auch
 
 - {{SVGElement("mask")}}
-- Die CSS-Eigenschaft {{cssxref("clip-path")}}
+- CSS-Eigenschaft {{cssxref("clip-path")}}
 - [Einführung in CSS-Clipping](/de/docs/Web/CSS/Guides/Masking/Clipping)
-- [CSS-Masking](/de/docs/Web/CSS/Guides/Masking/Clipping) Modul
+- [CSS-Masking](/de/docs/Web/CSS/Guides/Masking/Clipping)-Modul

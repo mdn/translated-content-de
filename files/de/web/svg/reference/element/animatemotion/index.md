@@ -2,13 +2,13 @@
 title: <animateMotion>
 slug: Web/SVG/Reference/Element/animateMotion
 l10n:
-  sourceCommit: 603d83f1e1cdfd634e2f0b7b939466c7660822d3
+  sourceCommit: 22e5d6f90b94be456957fd055503e6014d173cc5
 ---
 
-Das **`<animateMotion>`** [SVG](/de/docs/Web/SVG)-Element bietet eine Möglichkeit, zu definieren, wie sich ein Element entlang eines Bewegungspfades bewegt.
+Das **`<animateMotion>`**-Element von [SVG](/de/docs/Web/SVG) ermöglicht es, festzulegen, wie sich ein Element entlang eines Bewegungspfads bewegt.
 
 > [!NOTE]
-> Um einen vorhandenen Pfad wiederzuverwenden, ist es notwendig, ein {{SVGElement("mpath")}}-Element innerhalb des `<animateMotion>`-Elements zu verwenden, anstatt das {{SVGAttr("path")}}-Attribut.
+> Um einen vorhandenen Pfad wiederzuverwenden, müssen Sie innerhalb des `<animateMotion>`-Elements ein {{SVGElement("mpath")}}-Element anstelle des {{SVGAttr("path")}}-Attributs verwenden.
 
 ## Verwendungskontext
 
@@ -16,33 +16,40 @@ Das **`<animateMotion>`** [SVG](/de/docs/Web/SVG)-Element bietet eine Möglichke
 
 ## Attribute
 
+### Globale Attribute
+
+- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### Spezifische Attribute
+
 - {{SVGAttr("keyPoints")}}
-  - : Dieses Attribut gibt im Bereich \[0,1] an, wie weit das Objekt für jeden zugehörigen Wert in {{SVGAttr("keyTimes")}} entlang des Pfades ist.
-    _Werttyp_: [**\<number>**](/de/docs/Web/SVG/Guides/Content_type#number)\*; _Standardwert_: keiner; _Animierbar_: **nein**
+  - : Dieses Attribut gibt für jeden zugehörigen Wert in {{SVGAttr("keyTimes")}} im Bereich \[0,1] an, wie weit sich das Objekt entlang des Pfads befindet.
+    _Wertetyp_: [**\<number>**](/de/docs/Web/SVG/Guides/Content_type#number)\*; _Standardwert_: keiner; _Animierbar_: **nein**
 - {{SVGAttr("path")}}
-  - : Dieses Attribut definiert den Bewegungspfad und verwendet dieselbe Syntax wie das {{SVGAttr('d')}}-Attribut.
-    _Werttyp_: **\<string>**; _Standardwert_: keiner; _Animierbar_: **nein**
+  - : Dieses Attribut definiert den Bewegungspfad mit derselben Syntax wie das {{SVGAttr('d')}}-Attribut.
+    _Wertetyp_: **\<string>**; _Standardwert_: keiner; _Animierbar_: **nein**
 - {{SVGAttr("rotate")}}
-  - : Dieses Attribut definiert eine Rotation, die auf das entlang eines Pfades animierte Element angewendet wird, meist um es in Richtung der Animation zu zeigen.
-    _Werttyp_: [**\<number>**](/de/docs/Web/SVG/Guides/Content_type#number) | `auto` | `auto-reverse`; _Standardwert_: `0`; _Animierbar_: **nein**
+  - : Dieses Attribut definiert eine Drehung, die auf das entlang eines Pfads animierte Element angewendet wird, normalerweise damit es in die Bewegungsrichtung zeigt.
+    _Wertetyp_: [**\<number>**](/de/docs/Web/SVG/Guides/Content_type#number) | `auto` | `auto-reverse`; _Standardwert_: `0`; _Animierbar_: **nein**
 
 > [!NOTE]
-> Für `<animateMotion>` ist der Standardwert für das {{SVGAttr("calcMode")}}-Attribut `paced`.
+> Für `<animateMotion>` ist der Standardwert des {{SVGAttr("calcMode")}}-Attributs `paced`.
 
 ### Animationsattribute
 
-- [Animation Timing-Attribute](/de/docs/Web/SVG/Reference/Attribute#animation_timing_attributes)
+- [Attribute für das Timing von Animationen](/de/docs/Web/SVG/Reference/Attribute#animation_timing_attributes)
   - : {{SVGAttr("begin")}}, {{SVGAttr("dur")}}, {{SVGAttr("end")}}, {{SVGAttr("min")}}, {{SVGAttr("max")}}, {{SVGAttr("restart")}}, {{SVGAttr("repeatCount")}}, {{SVGAttr("repeatDur")}}, {{SVGAttr("fill")}}
-- [Animationswert-Attribute](/de/docs/Web/SVG/Reference/Attribute#animation_value_attributes)
+- [Attribute für Animationswerte](/de/docs/Web/SVG/Reference/Attribute#animation_value_attributes)
   - : {{SVGAttr("calcMode")}}, {{SVGAttr("values")}}, {{SVGAttr("keyTimes")}}, {{SVGAttr("keySplines")}}, {{SVGAttr("from")}}, {{SVGAttr("to")}}, {{SVGAttr("by")}}
 - [Weitere Animationsattribute](/de/docs/Web/SVG/Reference/Attribute#animation_attributes)
-  - : Besonders bemerkenswert: {{SVGAttr("attributeName")}}, {{SVGAttr("additive")}}, {{SVGAttr("accumulate")}}
-- [Animation Ereignis-Attribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
-  - : Besonders bemerkenswert: `onbegin`, `onend`, `onrepeat`
+  - : Insbesondere: {{SVGAttr("attributeName")}}, {{SVGAttr("additive")}}, {{SVGAttr("accumulate")}}
+- [Animationsereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+  - : Insbesondere: `onbegin`, `onend`, `onrepeat`
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die [`SVGAnimateMotionElement`](/de/docs/Web/API/SVGAnimateMotionElement)-Schnittstelle.
+Dieses Element implementiert die Schnittstelle [`SVGAnimateMotionElement`](/de/docs/Web/API/SVGAnimateMotionElement).
 
 ## Beispiel
 
