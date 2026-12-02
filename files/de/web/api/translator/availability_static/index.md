@@ -1,14 +1,14 @@
 ---
-title: "Translator: availability() statische Methode"
+title: "Translator: statische Methode availability()"
 short-title: availability()
 slug: Web/API/Translator/availability_static
 l10n:
-  sourceCommit: 8cae6b8c772e3f9ce2fbd73cad17fcb0adda966f
+  sourceCommit: c189a5cf28a333cc9305a863b513e9ea3f9f4e23
 ---
 
 {{APIRef("Translator and Language Detector APIs")}}{{SeeCompatTable}}{{securecontext_header}}
 
-Die **`availability()`** statische Methode der [`Translator`](/de/docs/Web/API/Translator) Schnittstelle gibt einen enumerierten Wert zurück, der die Verfügbarkeit des KI-Modells für die gegebene `Translator`-Konfiguration angibt.
+Die statische Methode **`availability()`** der Schnittstelle [`Translator`](/de/docs/Web/API/Translator) gibt einen Aufzählungswert zurück, der die Verfügbarkeit des KI-Modells für die angegebene `Translator`-Konfiguration angibt.
 
 ## Syntax
 
@@ -19,45 +19,48 @@ Translator.availability(options)
 ### Parameter
 
 - `options`
-  - : Ein Objekt, das Konfigurationsoptionen für den `Translator` spezifiziert. Mögliche Werte sind:
+  - : Ein Objekt, das Konfigurationsoptionen für den `Translator` angibt. Mögliche Werte sind:
     - `sourceLanguage`
-      - : Ein String, der die Sprache des zu übersetzenden Eingabetextes angibt, und sollte ein gültiger {{Glossary("BCP_47_language_tag", "BCP 47 Sprach-Tag")}} sein.
+      - : Ein String, der die Sprache des zu übersetzenden Eingabetexts angibt. Er sollte ein gültiges {{Glossary("BCP_47_language_tag", "BCP-47-Sprachtag")}} sein.
     - `targetLanguage`
-      - : Ein String, der die Sprache angibt, in die der Eingabetext übersetzt wird, und sollte ein gültiger BCP 47 Sprach-Tag sein.
+      - : Ein String, der die Sprache angibt, in die der Eingabetext übersetzt werden soll. Er sollte ein gültiges BCP-47-Sprachtag sein.
 
 ### Rückgabewert
 
-Ein {{jsxref("Promise")}}, der mit einem enumerierten Wert erfüllt wird, der angibt, ob Unterstützung für eine gegebene `Translator`-Konfiguration verfügbar ist (oder verfügbar sein wird), oder `null`, wenn die Unterstützung nicht bestimmt werden konnte.
+Ein {{jsxref("Promise")}}, das mit einem Aufzählungswert erfüllt wird, der angibt, ob die angegebene `Translator`-Konfiguration unterstützt wird oder künftig unterstützt werden kann. Falls sich die Unterstützung nicht ermitteln lässt, wird es mit `null` erfüllt.
 
 Mögliche Werte sind:
 
 - `available`
-  - : Der Browser unterstützt die gegebene Konfiguration und kann unmittelbar verwendet werden.
+  - : Der Browser unterstützt die angegebene Konfiguration und sie kann sofort verwendet werden.
 - `downloadable`
-  - : Der Browser unterstützt die gegebene Konfiguration, muss jedoch zuerst ein KI-Modell oder einige Feinabstimmungsdaten für das Modell herunterladen.
+  - : Der Browser unterstützt die angegebene Konfiguration, muss aber zuerst ein KI-Modell oder Daten zur Feinabstimmung des Modells herunterladen.
 - `downloading`
-  - : Der Browser unterstützt die gegebene Konfiguration, muss jedoch einen laufenden Download abschließen, bevor es weitergehen kann.
+  - : Der Browser unterstützt die angegebene Konfiguration, muss aber einen laufenden Download abschließen, bevor sie verwendet werden kann.
 - `unavailable`
-  - : Der Browser unterstützt die gegebene Konfiguration nicht. Dieser Wert wird auch zurückgegeben, wenn die angegebenen `sourceLanguage` und `targetLanguage` identisch sind oder wenn die Translator API durch eine {{httpheader('Permissions-Policy/translator','translator')}} {{httpheader("Permissions-Policy")}} blockiert ist.
+  - : Der Browser unterstützt die angegebene Konfiguration nicht. Dieser Wert wird auch zurückgegeben, wenn:
+    - `sourceLanguage` und `targetLanguage` identisch sind.
+    - Die Translator API durch eine {{httpheader('Permissions-Policy/translator','translator')}}-{{httpheader("Permissions-Policy")}} blockiert wird.
+    - Das aktuelle Gerät die API nicht ausführen kann, beispielsweise wegen unzureichender Hardwareressourcen oder unzureichenden Speicherplatzes oder aufgrund von Beschränkungen bei der gleichzeitigen Nutzung oder den Netzwerkbedingungen.
 
 ### Ausnahmen
 
 - `InvalidStateError` [`DOMException`](/de/docs/Web/API/DOMException)
   - : Wird ausgelöst, wenn das [`Document`](/de/docs/Web/API/Document) der Seite noch nicht aktiv ist.
 - `OperationError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Wird ausgelöst, wenn die Initialisierung des KI-Modells aus irgendeinem Grund fehlschlägt.
+  - : Wird ausgelöst, wenn die Initialisierung des KI-Modells aus irgendeinem Grund fehlgeschlagen ist.
 - `UnknownError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Wird ausgelöst, wenn der `availability()` Aufruf aus einem anderen Grund fehlschlug oder aus einem Grund, den der Benutzeragent nicht mitteilen wollte.
+  - : Wird ausgelöst, wenn der Aufruf von `availability()` aus einem anderen Grund fehlgeschlagen ist oder aus einem Grund, den der User Agent nicht offenlegen möchte.
 
 ## Beispiele
 
-### Grundlegende `availability()` Verwendung
+### Grundlegende Verwendung von `availability()`
 
-Im folgenden Beispiel prüfen wir zunächst die Verfügbarkeit des Modells für die Übersetzung zwischen zwei Sprachen mit der `availability()` Methode:
+Im folgenden Codeausschnitt prüfen wir zunächst mit der Methode `availability()`, ob das Modell für die Übersetzung zwischen zwei Sprachen verfügbar ist:
 
-- Wenn es `unavailable` zurückgibt, drucken wir eine entsprechende Fehlermeldung in die Konsole.
-- Wenn es `available` zurückgibt, erstellen wir einen Translator mit der [`create()`](/de/docs/Web/API/Translator/create_static) Methode, indem wir die Quell- und Zielsprache übergeben. Das erforderliche KI-Modell ist verfügbar, sodass wir es sofort verwenden können.
-- Wenn es einen anderen Wert zurückgibt (das heißt, `downloadable` oder `downloading`), führen wir denselben `create()` Methodenaufruf durch, aber diesmal mit einem `monitor`, der den Prozentsatz des heruntergeladenen Modells bei jedem Auftreten des [`downloadprogress`](/de/docs/Web/API/CreateMonitor/downloadprogress_event) Ereignisses protokolliert.
+- Wenn sie `unavailable` zurückgibt, geben wir eine entsprechende Fehlermeldung in der Konsole aus.
+- Wenn sie `available` zurückgibt, erstellen wir mit der Methode [`create()`](/de/docs/Web/API/Translator/create_static) einen Translator und übergeben ihr die Quell- und Zielsprache. Das erforderliche KI-Modell ist verfügbar, sodass wir es sofort verwenden können.
+- Wenn sie einen anderen Wert zurückgibt (also `downloadable` oder `downloading`), rufen wir ebenfalls `create()` auf. Diesmal übergeben wir jedoch einen `monitor`, der bei jedem [`downloadprogress`](/de/docs/Web/API/CreateMonitor/downloadprogress_event)-Ereignis protokolliert, wie viel Prozent des Modells heruntergeladen wurden.
 
 ```js
 async function getTranslator(languages) {
@@ -87,7 +90,7 @@ const translator = await getTranslator({
 });
 ```
 
-### Unterstützung von Sprachen erkennen
+### Unterstützung für Sprachen ermitteln
 
 ```js
 async function langSupport(source, target) {
@@ -113,4 +116,4 @@ await langSupport("en", "zh");
 
 ## Siehe auch
 
-- [Verwendung der Translator- und Language Detector-APIs](/de/docs/Web/API/Translator_and_Language_Detector_APIs/Using)
+- [Verwendung der Translator und Language Detector APIs](/de/docs/Web/API/Translator_and_Language_Detector_APIs/Using)

@@ -1,25 +1,25 @@
 ---
-title: Insets in Animations-Timelines verstehen
+title: Insets für Timelines verstehen
 slug: Web/CSS/Guides/Scroll-driven_animations/Timeline_insets
 l10n:
-  sourceCommit: b7e9f482c51817d3a885e26092f8219fd0d9d278
+  sourceCommit: 72aed6ccb177c3121f9895079173a7be7d8977f0
 ---
 
-Standardmäßig verfolgen [View-Progress-Timelines](/de/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines#view_progress_timelines) Elemente über den gesamten [Animationsbereich](/de/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names#the_animation_attachment_range) hinweg. Der Fortschrittspunkt `0%` liegt am Anfang des Bereichs, der Fortschrittspunkt `100%` an dessen Ende. Der Animationsbereich lässt sich durch Festlegen eines [Timeline-Bereichsnamens](/de/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names) ändern. Die Position der Fortschrittspunkte `0%` und `100%` innerhalb des Bereichs lässt sich mit längen- oder prozentbasierten Inset-Werten anpassen.
+Standardmäßig verfolgen [View-Progress-Timelines](/de/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines#view_progress_timelines) Elemente über den gesamten [Anbindungsbereich der Animation](/de/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names#the_animation_attachment_range). Der Fortschrittspunkt `0%` liegt am Anfang des Bereichs, der Fortschrittspunkt `100%` am Ende. Sie können den Anbindungsbereich ändern, indem Sie einen [Timeline-Bereichsnamen](/de/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names) festlegen. Mit längen- oder prozentbasierten Inset-Werten können Sie außerdem die Position der Fortschrittspunkte `0%` und `100%` innerhalb des Bereichs anpassen.
 
-Dieser Leitfaden erklärt, wie Sie die Animations-Timeline mithilfe von Längen- oder Prozentwerten für Insets auf einen bestimmten Abschnitt des Animationsbereichs begrenzen.
+Dieser Leitfaden erklärt, wie Sie die Animationstimeline mithilfe von längen- oder prozentbasierten Inset-Werten auf einen bestimmten Teil des Timeline-Bereichs begrenzen.
 
-## Animations-Timelines: eine Einführung
+## Animationstimeline: Grundlagen
 
-[CSS-Animationen](/de/docs/Web/CSS/Guides/Animations) werden erstellt, indem benannte {{cssxref("@keyframes")}}-Animationen definiert werden, die das Verhalten einer Animation festlegen. Anschließend wird die Keyframe-Animation über ihren Namen einem Element zugewiesen.
+[CSS-Animationen](/de/docs/Web/CSS/Guides/Animations) entstehen, indem Sie benannte {{cssxref("@keyframes")}}-Animationen definieren, die das Verhalten einer Animation festlegen, und die Keyframe-Animation anschließend anhand ihres Namens einem Element zuweisen.
 
-Die durch die Eigenschaft {{cssxref("animation-timeline")}} definierte Animations-Timeline des Elements bestimmt, wie und wann das Element die Keyframes durchläuft. Standardmäßig ist die Timeline zeitbasiert und verwendet die standardmäßige zeitbasierte [`DocumentTimeline`](/de/docs/Web/API/DocumentTimeline) des Dokuments.
+Die Animationstimeline des Elements wird durch die Eigenschaft {{cssxref("animation-timeline")}} festgelegt. Sie bestimmt, wie und wann das Element die Keyframes durchläuft. Standardmäßig ist die Timeline zeitbasiert und verwendet die zeitbasierte Standard-Timeline des Dokuments, [`DocumentTimeline`](/de/docs/Web/API/DocumentTimeline).
 
-Das Modul für [scrollgesteuerte CSS-Animationen](/de/docs/Web/CSS/Guides/Scroll-driven_animations) definiert Scroll-Progress- und View-Progress-Timelines. Mit ihnen lassen sich Eigenschaftswerte entlang einer scrollbasierten Timeline statt entlang der standardmäßigen zeitbasierten Dokument-Timeline animieren. In diesem Artikel geht es ausschließlich um View-Progress-Timelines, da [Scroll-Progress-Timelines](/de/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines#scroll_progress_timelines) für Timeline-Insets nicht relevant sind.
+Das Modul für [scrollgesteuerte CSS-Animationen](/de/docs/Web/CSS/Guides/Scroll-driven_animations) definiert Scroll-Progress- und View-Progress-Timelines. Mit ihnen lassen sich Eigenschaftswerte entlang einer scrollbasierten Timeline animieren, statt entlang der standardmäßigen zeitbasierten Dokument-Timeline. In diesem Artikel behandeln wir nur View-Progress-Timelines, da [Scroll-Progress-Timelines](/de/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines#scroll_progress_timelines) für Timeline-Insets nicht relevant sind.
 
 ### View-Progress-Timelines
 
-Bei [View-Progress-Timelines](/de/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines#view_progress_timelines) wird der Animationsfortschritt nicht durch den Zeitverlauf, sondern durch die Sichtbarkeit des Elements bestimmt. Das Durchlaufen der Keyframes hängt von der Position und Sichtbarkeit des animierten Elements innerhalb des Scroll-Containers ab. Die Animation läuft vorwärts oder rückwärts, je nachdem, in welche Richtung sich das Element durch den Scrollport bewegt. Sie läuft nur, wenn mindestens ein Teil des Elements im Scrollport sichtbar ist, und pausiert, wenn das Scrollen pausiert.
+Bei [View-Progress-Timelines](/de/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines#view_progress_timelines) hängt der Fortschritt einer Animation von der Sichtbarkeit eines Elements ab, nicht vom Zeitverlauf. Der Fortschritt durch die Keyframes ist an die Position und Sichtbarkeit des animierten Elements innerhalb des Scroll-Containers gebunden. Die Animation läuft vorwärts oder rückwärts, während sich das Element entsprechend durch den Scrollport bewegt. Sie läuft nur, solange mindestens ein Teil des Elements im Scrollport sichtbar ist, und hält an, wenn das Scrollen anhält.
 
 ```css live-sample___svg_view
 .animated_element {
@@ -31,24 +31,24 @@ Bei [View-Progress-Timelines](/de/docs/Web/CSS/Guides/Scroll-driven_animations/T
 Durch Festlegen von {{cssxref("animation-name")}} wird die Animation auf das ausgewählte Element angewendet.
 
 > [!NOTE]
-> Die Eigenschaft `animation-timeline` sollte immer nach allen `animation`-Kurzschreibweisen stehen. Mit der Kurzschreibweise lässt sich `animation-timeline` zwar nicht festlegen, sie setzt die Timeline aber auf die standardmäßige zeitbasierte Dokument-Timeline zurück.
+> Die Eigenschaft `animation-timeline` sollte immer nach allen Deklarationen der Kurzschreibweise `animation` stehen. Die Kurzschreibweise kann `animation-timeline` zwar nicht festlegen, setzt die Timeline aber auf die standardmäßige zeitbasierte Dokument-Timeline zurück.
 
 > [!NOTE]
-> In allen Beispielen ist der {{Glossary("scroll_container", "Scroll-Container")}} `250px` hoch. Für {{cssxref("animation-iteration-count")}} (`1`), {{cssxref("animation-delay")}} (`0s`) und {{cssxref("animation-direction")}} (`normal`) verwenden wir die Standardwerte. Wir setzen {{cssxref("animation-timing-function")}} auf `step-end` und {{cssxref("animation-fill-mode")}} auf `forward`, damit deutlicher erkennbar ist, wann der Animationsdurchlauf noch nicht begonnen hat, aktiv ist oder abgeschlossen wurde. Weitere Informationen finden Sie im [Leitfaden zur Verwendung von CSS-Animationen](/de/docs/Web/CSS/Guides/Animations/Using).
+> In allen Beispielen ist der {{Glossary("scroll_container", "Scroll-Container")}} `250px` hoch. Wir verwenden die Standardwerte für {{cssxref("animation-iteration-count")}} (`1`), {{cssxref("animation-delay")}} (`0s`) und {{cssxref("animation-direction")}} (`normal`). Wir setzen {{cssxref("animation-timing-function")}} auf `step-end` und {{cssxref("animation-fill-mode")}} auf `forward`, damit deutlicher zu erkennen ist, ob die Animation noch nicht begonnen hat, gerade läuft oder abgeschlossen ist. Weitere Informationen finden Sie im [Leitfaden zur Verwendung von CSS-Animationen](/de/docs/Web/CSS/Guides/Animations/Using).
 
 Wenn Sie nach oben scrollen, schreitet die Animation voran. Wenn Sie nach unten scrollen, läuft sie rückwärts.
 
 {{EmbedLiveSample("initial", "100%", "400")}}
 
-In diesem Beispiel läuft die Animation, sobald ein beliebiger Teil des animierten Elements im Scrollport sichtbar ist. Standardmäßig beginnt eine View-Progress-Animation, wenn die obere Kante des Elements mit der unteren Kante des Scroll-Containers zusammenfällt. Sie endet bei `100%` Fortschritt, wenn die Endkante des Elements die Anfangskante des Containers erreicht – unabhängig von der Größe des Elements. Standardmäßig wird die Animation also angewendet, solange irgendein Teil des Elements im Scrollport sichtbar ist.
+In diesem Beispiel läuft die Animation, sobald ein beliebiger Teil des animierten Elements im Scrollport sichtbar ist. Standardmäßig beginnen View-Progress-Animationen genau dann, wenn die obere Kante des Elements auf die untere Kante des Scroll-Containers trifft. Sie enden bei einem Fortschritt von `100%`, wenn die Endkante des Elements auf die Anfangskante des Containers trifft – unabhängig von der Größe des Elements. Die Animation wird also standardmäßig angewendet, solange irgendein Teil des Elements im Scrollport sichtbar ist.
 
-### Animationsbereiche
+### Anbindungsbereiche von Animationen
 
-Wenn für eine [View-Progress-Timeline](/de/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines#view_progress_timelines) keine Eigenschaften für den Animationsbereich definiert sind, hat `<timeline-range-name>` den Wert `normal`, der standardmäßig `cover` entspricht. Die Animation läuft, solange ein Teil des animierten Elements sichtbar ist. Der standardmäßige **Animationsbereich** ergibt sich somit aus der Höhe des Scroll-Containers plus der Höhe des animierten Elements; die zusätzliche Höhe liegt jenseits der Scroll-Endkante. In unserem Beispiel ist der Scroll-Container `250px` hoch und das animierte Element entweder `50px`, `250px` oder `500px`. Der vertikale Animationsbereich beträgt entsprechend `300px`, `500px` oder `750px`.
+Wenn in einer [View-Progress-Timeline](/de/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines#view_progress_timelines) keine Eigenschaften für den Animationsbereich definiert sind, ist `<timeline-range-name>` gleich `normal`, was standardmäßig `cover` entspricht. Die Animation wird angewendet, solange ein beliebiger Teil des animierten Elements sichtbar ist. Der standardmäßige **Anbindungsbereich der Animation** ergibt sich somit aus der Höhe des Scroll-Containers plus der Höhe des animierten Elements; die zusätzliche Höhe liegt an der Endkante des Scrollbereichs. In unserem Beispiel ist der Scroll-Container `250px` hoch und das animierte Element `50px`, `250px` oder `500px`. Der vertikale Anbindungsbereich beträgt entsprechend `300px`, `500px` oder `750px`.
 
-Der Fortschrittspunkt `0%` liegt dort, wo die Anfangskante des animierten Elements an der Endkante in den Scrollport eintritt. `100%` wird erreicht, wenn die Endkante des Elements den Scrollport an dessen Anfangskante verlässt. Beim vertikalen Scrollen sind dies die obere und untere Kante des Elements beziehungsweise des Scrollports. Beim horizontalen Scrollen sind es je nach Schreibrichtung die linke und rechte oder die rechte und linke Kante.
+Der Fortschrittspunkt `0%` wird erreicht, wenn die Anfangskante des animierten Elements an der Endkante in den Scrollport eintritt. `100%` werden erreicht, wenn die Endkante des Elements den Scrollport über dessen Anfangskante verlässt. Beim vertikalen Scrollen sind dies die oberen und unteren Kanten von Element und Scrollport. Beim horizontalen Scrollen sind es – abhängig vom Schreibmodus – die linken und rechten beziehungsweise die rechten und linken Kanten.
 
-Die folgende Abbildung zeigt die Position des animierten Elements an den Fortschrittspunkten `0%` und `100%` für die drei Elementgrößen:
+Das folgende Diagramm zeigt die Position des animierten Elements bei den Fortschrittspunkten `0%` und `100%` für die drei Elementgrößen:
 
 ```html hidden live-sample___svg_view
 <div>
@@ -71,25 +71,25 @@ Die folgende Abbildung zeigt die Position des animierten Elements an den Fortsch
 
 {{EmbedLiveSample("svg_view", "100%", "720")}}
 
-Die gelben Elemente zeigen die Position des Elements, wenn der Keyframe `from` angewendet wird – also beim Fortschrittspunkt `0%` des Animationsbereichs. Rot zeigt die Position des animierten Elements relativ zum Scrollport, wenn der Keyframe `to` angewendet wird. Dies entspricht dem Ende der Animation beziehungsweise dem Fortschrittspunkt `100%`. Grau stellt den Scrollport dar.
+Die gelben Elemente zeigen die Position des Elements, wenn der `from`-Keyframe angewendet wird – also bei `0%` Fortschritt des Animationsbereichs. Rot zeigt die Position des animierten Elements relativ zum Scrollport, wenn der `to`-Keyframe angewendet wird. Dies ist das Ende der Animation bei `100%` Fortschritt. Grau stellt den Scrollport dar.
 
-Standardmäßig wird das Element animiert, während es „im Sichtbereich“ ist. Diese Standarddefinition passt jedoch möglicherweise nicht zu Ihren Anforderungen. Sie können festlegen, welche Kanten den Animationsbereich begrenzen, und anschließend seinen Anfang und sein Ende mit den Eigenschaften für den Animationsbereich verschieben.
+Standardmäßig wird das Element animiert, während es „sichtbar“ ist. Diese Standarddefinition von „sichtbar“ passt jedoch möglicherweise nicht zu Ihren Anforderungen. Sie können festlegen, welche Kanten den Anbindungsbereich der Animation begrenzen, und anschließend dessen Anfang und Ende mithilfe der Animationsbereich-Eigenschaften versetzen.
 
-### Eigenschaften für den Animationsbereich
+### Eigenschaften des Animationsbereichs
 
-Mit den {{cssxref("animation-range")}}-Eigenschaften können Sie einen benannten Timeline-Bereich wie `contain` oder `exit-crossing` angeben. Dadurch wird statt des standardmäßigen `cover`-Bereichs ein anderer Bereich verwendet. Sie können außerdem einen {{cssxref("length-percentage")}}-Wert angeben, der den Animationsbereich von seinem Anfang aus einrückt. Prozentwerte beziehen sich auf den benannten oder standardmäßigen Timeline-Bereich.
+Mit den {{cssxref("animation-range")}}-Eigenschaften können Sie einen benannten Timeline-Bereich wie `contain` oder `exit-crossing` angeben. Dadurch wird statt des standardmäßigen `cover`-Bereichs ein anderer Bereich verwendet. Zusätzlich können Sie einen {{cssxref("length-percentage")}}-Wert angeben, der den Anbindungsbereich von dessen Anfang aus einrückt. Prozentwerte beziehen sich auf den benannten beziehungsweise standardmäßigen Timeline-Bereich.
 
-Benannte Timeline-Bereiche legen fest, welche Abschnitte einer [`ViewTimeline`](/de/docs/Web/API/ViewTimeline) den Bereich einer Animation bilden. Sie bestimmen damit Anfang und Ende des Animationsbereichs.
+Benannte Timeline-Bereiche legen die Abschnitte einer [`ViewTimeline`](/de/docs/Web/API/ViewTimeline) fest, die den Bereich einer Animation bilden. Sie bestimmen damit Anfang und Ende des Anbindungsbereichs der Animation.
 
-Die Eigenschaft `animation-range` ist eine Kurzschreibweise für {{cssxref("animation-range-start")}} und {{cssxref("animation-range-end")}}. `animation-range-start` legt die Position des animierten Elements beim Beginn der Animation fest. `animation-range-end` legt seine Position beim Ende der Animation fest.
+Die Eigenschaft `animation-range` ist eine Kurzschreibweise für {{cssxref("animation-range-start")}} und {{cssxref("animation-range-end")}}. `animation-range-start` legt die Position des animierten Elements beim Beginn der Animation fest. `animation-range-end` legt dessen Position beim Ende der Animation fest.
 
-Weitere Informationen zu den verschiedenen benannten Timeline-Bereichen finden Sie im [Leitfaden zu Timeline-Bereichsnamen](/de/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names). Dieser Leitfaden konzentriert sich darauf, wie Inset-Werte vom Typ {{cssxref("length-percentage")}} funktionieren.
+Im [Leitfaden zu Timeline-Bereichsnamen](/de/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names) erfahren Sie mehr über die verschiedenen benannten Bereiche. Dieser Leitfaden konzentriert sich darauf, wie Inset-Werte vom Typ {{cssxref("length-percentage")}} funktionieren.
 
-## Insets mit Längen festlegen
+## Insets mit Längenwerten festlegen
 
-Die Eigenschaften `animation-range-start` und `animation-range-end` akzeptieren jeweils einen benannten Animationsbereich, einen {{cssxref("length-percentage")}}-Offset oder beides. Längen- und Prozent-Offsets werden vom _Anfang_ des Animationsbereichs aus gemessen.
+Die Eigenschaften `animation-range-start` und `animation-range-end` akzeptieren jeweils einen benannten Animationsbereich, einen Versatzwert vom Typ {{cssxref("length-percentage")}} oder beides. Jeder Längen- oder Prozentversatz wird vom _Anfang_ des Anbindungsbereichs der Animation aus gemessen.
 
-Bei einem {{cssxref("length")}}-Wert ist der Offset recht anschaulich. Hier verwenden wir `animation-range-start` und `animation-range-end`, um die Animations-Timeline einzurücken. Damit definieren wir einen Teil des vollständigen Animationsbereichs des Elements als aktives Intervall. Die `<length>`-Werte geben Abstände vom Anfang des standardmäßigen Animationsbereichs `normal` an.
+Bei einem {{cssxref("length")}}-Wert ist der Versatz vergleichsweise leicht nachvollziehbar. Hier verwenden wir `animation-range-start` und `animation-range-end`, um die Animationstimeline einzurücken. Dadurch wird ein Teil des gesamten Anbindungsbereichs des Elements als aktives Intervall festgelegt. Die `<length>`-Werte geben Abstände vom Anfang des standardmäßigen `normal`-Anbindungsbereichs an.
 
 ```css live-sample___inset_length
 .animated_element {
@@ -98,7 +98,7 @@ Bei einem {{cssxref("length")}}-Wert ist der Offset recht anschaulich. Hier verw
 }
 ```
 
-Anfang und Ende des Animationsbereichs liegen `1em` beziehungsweise `125px` vom Anfang des Animationsbereichs entfernt. Da der Timeline-Bereich standardmäßig `normal` ist und damit `cover` entspricht, liegt der Anfang des Animationsbereichs an der Block-Endkante des Containers.
+Anfang und Ende des Animationsbereichs liegen `1em` beziehungsweise `125px` vom Anfang des Anbindungsbereichs entfernt. Da der standardmäßige Timeline-Bereich `normal` ist und zu `cover` aufgelöst wird, liegt der Anfang des Anbindungsbereichs an der Block-Endkante des Containers.
 
 ```css hidden live-sample___inset_length
 :root {
@@ -120,13 +120,13 @@ article {
 
 {{EmbedLiveSample("inset_length", "100%", "400")}}
 
-Wir haben Linien im Abstand von `1em` und `125px` von der Block-Endkante des Scroll-Containers hinzugefügt. Die Animation beginnt, wenn die Block-Anfangskante des animierten Elements die `1em`-Linie erreicht, und endet, wenn sie die `125px`-Linie erreicht.
+Wir haben Linien im Abstand von `1em` und `125px` zur Block-Endkante des Scroll-Containers hinzugefügt. Die Animation beginnt, wenn die Block-Anfangskante des animierten Elements die `1em`-Linie erreicht, und endet, wenn sie die `125px`-Linie erreicht.
 
-Da der Animationsbereich sowohl für den Start- als auch für den End-Inset `cover` entspricht, lässt sich die Position der Insets hier leicht nachvollziehen.
+Da der Anbindungsbereich sowohl für den Anfangs- als auch für den End-Inset zu `cover` aufgelöst wird, ist die Position der Insets hier recht einfach zu bestimmen.
 
-### Einfluss benannter Bereiche auf Längen-Offsets
+### Einfluss benannter Bereiche auf Längenversätze
 
-Der Offset wird immer vom Anfang des zugehörigen Animationsbereichs aus gemessen. In diesem Beispiel liegt `animation-range-start` `50px` vom Anfang des standardmäßigen Bereichs `normal` entfernt. `animation-range-end` liegt `100px` vom Anfang des ausdrücklich festgelegten Bereichs `entry` entfernt:
+Der Versatz wird immer vom Anfang des zugehörigen Animationsbereichs aus gemessen. In diesem Beispiel setzen wir `animation-range-start` auf `50px` vom Anfang des standardmäßigen `normal`-Bereichs und `animation-range-end` auf `100px` vom Anfang des ausdrücklich festgelegten `entry`-Bereichs:
 
 ```css live-sample___different_length
 .animated_element {
@@ -161,13 +161,13 @@ Der Offset wird immer vom Anfang des zugehörigen Animationsbereichs aus gemesse
 
 {{EmbedLiveSample("different_length", "100%", "310")}}
 
-Da sowohl `normal` als auch `entry` an der Endkante des Containers beginnen, startet die Animation, wenn die Anfangskante des animierten Elements `50px` vom unteren Rand des Scrollports entfernt ist. Sie endet bei `100%` Fortschritt, wenn diese Kante `100px` vom unteren Rand entfernt ist – unabhängig von der Größe des Elements. Obwohl der Bereich `entry` bei den drei Elementgrößen unterschiedlich groß ist, spielt seine Größe in diesem Fall keine Rolle.
+Da sowohl der `normal`- als auch der `entry`-Bereich an der Endkante des Containers beginnen, startet die Animation, wenn die Anfangskante des animierten Elements `50px` vom unteren Rand des Scrollports entfernt ist. Sie endet bei `100%` Fortschritt, wenn diese Kante `100px` vom unteren Rand entfernt ist – unabhängig von der Größe des Elements. Die Größe des `entry`-Bereichs unterscheidet sich zwar bei den drei Elementgrößen, spielt in diesem Fall aber keine Rolle.
 
-### Längen-Offsets bei unterschiedlichen Bereichen
+### Längenversätze bei unterschiedlichen Bereichen
 
-Die Größe des Bereichs ist wichtig, wenn der Bereich nicht an der Endkante des Elements beginnt – wie bei `exit` und `exit-crossing` – oder wenn der Offset als Prozentwert angegeben wird. Zusammen mit der Möglichkeit, verschiedene Animationsbereichsnamen zu kombinieren, macht dies Offsets bei View-Progress-Timelines etwas schwieriger verständlich als [Timeline-Bereichsnamen](/de/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names) ohne Offsets.
+Die Größe des Bereichs ist relevant, wenn der Bereich nicht an der Endkante des Elements beginnt, wie bei `exit` und `exit-crossing`, oder wenn der Versatz ein Prozentwert ist. Zusammen mit der Möglichkeit, unterschiedliche Animationsbereichsnamen zu kombinieren, macht dies Versätze bei View-Progress-Timelines etwas schwieriger zu verstehen als [Timeline-Bereichsnamen](/de/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names) ohne Versatz.
 
-Wird beispielsweise `exit` als Timeline-Bereichsname festgelegt, ist die Größe des animierten Elements wichtig, weil sie die Position der Endkante des Bereichs bestimmt.
+Wenn Sie beispielsweise `exit` als Timeline-Bereichsnamen festlegen, ist die Größe des animierten Elements wichtig, weil sie die Position der Endkante des Bereichs bestimmt.
 
 ```css live-sample___exit_length
 .animated_element {
@@ -176,37 +176,37 @@ Wird beispielsweise `exit` als Timeline-Bereichsname festgelegt, ist die Größe
 }
 ```
 
-Bei `entry` und `exit` entspricht der Bereich der Größe des animierten Elements, ist jedoch auf die Größe des Scrollports begrenzt. In den Beispielen mit `50px` und `250px` entspricht die Höhe der Bereiche `entry` und `exit` daher der Höhe des Elements. Im Beispiel mit `500px` wird der Bereich dagegen auf die Höhe des `250px` hohen Scrollports begrenzt.
+Sowohl bei `entry` als auch bei `exit` entspricht die Größe des Bereichs der Größe des animierten Elements, höchstens jedoch der Größe des Scrollports. Daher entsprechen die Höhen der `entry`- und `exit`-Bereiche in den Beispielen mit `50px` und `250px` der Höhe des Elements. Im Beispiel mit `500px` wird die Bereichsgröße dagegen auf die Höhe des Scrollports von `250px` begrenzt.
 
 {{EmbedLiveSample("exit_length", "100%", "310")}}
 
-Zur Veranschaulichung haben wir einige Linien hinzugefügt: Die untere blaue Linie liegt `60px` von der Endkante des Scrollports entfernt, die obere rote Linie `75px` von derselben Kante. An diesen Positionen beginnen beziehungsweise enden die Animationsbereiche.
+Wir haben zur Veranschaulichung einige Linien hinzugefügt: Die untere blaue Linie liegt `60px` von der Endkante des Scrollports entfernt, die obere rote Linie `75px` von derselben Kante. Dort beginnen beziehungsweise enden die Animationsbereiche.
 
 Dieses Beispiel verdeutlicht mehrere wichtige Eigenschaften, die wir im Folgenden genauer erläutern:
 
-- Offsets werden [von ihren jeweiligen benannten Bereichen aus gemessen](#messung_ab_der_anfangskante_des_bereichs).
-- Offsets können [jenseits der Kanten des Scrollports liegen](#jenseits_der_scrollport-kanten).
-- [Bereiche können begrenzt werden](#auswirkungen_der_begrenzung), wenn das animierte Element größer als der Scrollport ist.
+- Versätze werden [von den jeweiligen benannten Bereichen aus gemessen](#messung_ab_der_anfangskante_des_bereichs).
+- Versätze können [außerhalb der Scrollport-Kanten liegen](#außerhalb_der_scrollport-kanten).
+- [Bereiche können in ihrer Größe begrenzt werden](#auswirkungen_der_begrenzung_der_bereichsgröße), wenn das animierte Element größer als der Scrollport ist.
 
 #### Messung ab der Anfangskante des Bereichs
 
-Da sich ein Offset immer auf den Anfang des in der Deklaration angegebenen Animationsbereichs bezieht, beginnt die Animation bei allen drei Elementen, wenn ihre Anfangskante den Punkt kreuzt, der `60px` vom Anfang des Bereichs `entry` entfernt liegt.
+Da sich die Position eines Versatzes immer auf den Anfang des in der Deklaration angegebenen Animationsbereichs bezieht, beginnt die Animation bei allen drei Elementen, wenn ihre Anfangskante den Punkt `60px` vom Anfang des `entry`-Bereichs entfernt überquert.
 
-Der Wert von `animation-range-end` legt die Position fest, an der die Animation endet. `exit 75px` bedeutet im Wesentlichen: „wenn `75px` des animierten Elements die Anfangskante des Scrollports passiert haben“. Diese Position ist für jedes Element anders. Beim `50px` hohen Element tritt dies erst `25px` nach dem Verlassen des Scrollports ein, wenn das Element nicht mehr sichtbar ist. Bei den `250px` und `500px` hohen Elementen endet die Animation, wenn ihre untere Endkante die obere blaue Linie schneidet – `75px` von der Endkante des Scrollports entfernt. Warum sind ihre End-Offsets gleich? Wegen der [Begrenzung](#auswirkungen_der_begrenzung)! Die maximale Größe des benannten Animationsbereichs ist auf die Größe des Scrollports begrenzt. Der Bereich `exit` ist für beide Elemente gleich, weshalb auch die End-Offsets gleich sind.
+Der Wert von `animation-range-end` legt fest, bei welcher Position die Animation endet. `exit 75px` bedeutet im Wesentlichen: „wenn `75px` des animierten Elements die Anfangskante des Scrollports passiert haben“. Das geschieht je nach Elementgröße an unterschiedlichen Stellen. Beim `50px` hohen Element tritt dieser Zustand erst `25px` nach dem Verlassen des Scrollports ein, wenn das Element nicht mehr sichtbar ist. Bei den `250px` und `500px` hohen Elementen liegt das Ende des Animationsbereichs dort, wo ihre untere Endkante die obere blaue Linie schneidet – `75px` von der Endkante des Scrollports entfernt. Warum sind ihre Endversätze gleich? Wegen der [Begrenzung der Bereichsgröße](#auswirkungen_der_begrenzung_der_bereichsgröße)! Die maximale Größe des benannten Animationsbereichs wird auf die Größe des Scrollports begrenzt. Der `exit`-Bereich ist daher für beide Elemente gleich groß, ebenso wie die Versätze an seinem Ende.
 
-#### Jenseits der Scrollport-Kanten
+#### Außerhalb der Scrollport-Kanten
 
-Für unser `50px` hohes Element ist der Bereich `exit` ebenfalls `50px` hoch und schließt an die Anfangskante des Scrollports an. Wenn `animation-range-end: exit 75px` für ein Element festgelegt wird, das weniger als `75px` hoch ist, liegt das Ende des Bereichs außerhalb des Scrollports: Der Punkt `75px` vom Anfang des Bereichs `exit` entfernt liegt jenseits der Anfangskante des Scrollports. In unserem Beispiel wird das Ende des Animationsbereichs für das `50px` hohe Element erreicht, wenn seine Anfangskante `75px` über die Anfangskante des Scrollports hinausgewandert ist. Die Animation endet und erreicht den Keyframe `to` sowie das Ereignis [`animationend`](/de/docs/Web/API/Element/animationend_event) erst dann – sofern überhaupt –, wenn das Element `25px` aus dem Sichtbereich herausgescrollt wurde.
+Bei unserem `50px` hohen Element ist der `exit`-Bereich `50px` hoch und grenzt an die Anfangskante des Scrollports. Wenn Sie für ein Element, das weniger als `75px` hoch ist, `animation-range-end: exit 75px` festlegen, liegt das Bereichsende außerhalb des Scrollports: Der Punkt `75px` vom Anfang des `exit`-Bereichs entfernt befindet sich jenseits der Anfangskante des Scrollports. In unserem Beispiel endet der Animationsbereich des `50px` hohen Elements, wenn dessen Anfangskante `75px` über die Anfangskante des Scrollports hinausbewegt wurde. Die Animation erreicht den `to`-Keyframe und löst das Ereignis [`animationend`](/de/docs/Web/API/Element/animationend_event) erst aus, wenn das Element um `25px` aus dem sichtbaren Bereich herausgescrollt wurde – sofern dies möglich ist.
 
-Die Animation endet auch dann, wenn das Ende ihres Bereichs außerhalb des Scrollports liegt, sofern genügend Platz vorhanden ist, um bis zu diesem Punkt zu scrollen. Hätten wir `animation-range-end: exit 250px` festgelegt, würde die Animation für die mittleren und hohen Elemente enden, sobald deren Endkante den Scrollport an der Anfangskante des Containers verlässt.
+Die Animation endet auch dann, wenn das Ende ihres Bereichs außerhalb des Scrollports liegt, solange bis zu diesem Punkt gescrollt werden kann. Hätten wir `animation-range-end: exit 250px` festgelegt, würde die Animation bei den mittelgroßen und großen Elementen enden, sobald deren Endkante den Scrollport an der Anfangskante des Containers verlässt.
 
-Bei `exit 250px` als Endwert könnte die Animation des kleinen Elements dagegen möglicherweise nicht enden: Nach dem Element sind unter Umständen keine `450px` Inhalt vorhanden, durch die bis zum Endpunkt gescrollt werden könnte.
+Beim Endwert `exit 250px` endet die Animation des kleinen Elements möglicherweise nicht, weil nach dem Element eventuell nicht genügend Inhalt vorhanden ist, um bis zum Endpunkt zu scrollen.
 
-#### Auswirkungen der Begrenzung
+#### Auswirkungen der Begrenzung der Bereichsgröße
 
-Bei unserem `250px` hohen Container entspricht der Bereich `exit` für `250px` oder `500px` hohe Elemente der Größe des Containers und beginnt an dessen Endkante. Bei einem Offset von `75px` endet die Animation, wenn die Endkante des animierten Elements `75px` von der Endkante des Scroll-Containers entfernt ist. Diese Position ist durch die obere rote Linie markiert.
+Bei unserem `250px` hohen Container entspricht der `exit`-Bereich der Containergröße, wenn das animierte Element `250px` oder `500px` hoch ist. Der Bereich beginnt dann an der Endkante des Scroll-Containers. Bei einem Versatz von `75px` endet die Animation, wenn die Endkante des Elements `75px` von der Endkante des Scroll-Containers entfernt ist. Dies wird durch die obere rote Linie dargestellt.
 
-Da sich der Offset immer auf den Anfang des benannten oder standardmäßigen Animationsbereichs bezieht, wirkt sich die Begrenzung in unserem Beispiel auf `animation-range-end` des großen Elements aus. Wir haben das Bereichsende auf `exit 75px` gesetzt, also `75px` vom Anfang des Bereichs `exit` entfernt. Ist das animierte Element genauso groß wie der Scrollport (unser `250px` hohes Element) oder größer (unser `500px` hohes Element), liegt das Ende des Animationsbereichs `75px` von der Endkante des Scrollports entfernt. Das entspricht `75px` vom Anfang des auf die Scrollport-Größe begrenzten Bereichs `exit`.
+Da sich die Position des Versatzes immer auf den Anfang des benannten oder standardmäßigen Animationsbereichs bezieht, beeinflusst die Begrenzung der Bereichsgröße in unserem Beispiel `animation-range-end` des großen Elements. Wir setzen das Bereichsende auf `exit 75px`, also `75px` vom Anfang des `exit`-Bereichs entfernt. Wenn das Element genauso groß wie der Scrollport ist (unser `250px`-Element) oder größer (unser `500px`-Element), liegt das Ende des Animationsbereichs `75px` von der Endkante des Scrollports entfernt. Dies entspricht `75px` vom Anfang des auf die Scrollportgröße begrenzten `exit`-Bereichs.
 
 ```css hidden live-sample___exit_length
 article {
@@ -304,11 +304,11 @@ article {
 }
 ```
 
-### Negative Längen
+### Negative Längenwerte
 
-Bisher waren alle Offsets größer als null. Auch negative Längen sind zulässig. Ein negativer Offset für `animation-range-start` verlängert den Bereich, während ein negativer Offset für `animation-range-end` ihn verkürzt.
+Bisher waren alle Versätze größer als null. Auch negative Längenwerte sind jedoch zulässig. Ein negativer Versatz für `animation-range-start` verlängert den Bereich, während ein negativer Versatz für `animation-range-end` ihn verkürzt.
 
-Vergleichen wir negative Insets mit den Werten `0`:
+Vergleichen wir die negativen Insets mit den Werten `0`:
 
 ```css live-sample___exit_length_negative
 #A {
@@ -323,7 +323,7 @@ Vergleichen wir negative Insets mit den Werten `0`:
 
 {{EmbedLiveSample("exit_length_negative", "100%", "380")}}
 
-Der erste Animationsbereich ist um `25px` in Richtung der Endkante des Containers verschoben.
+Der erste Animationsbereich ist um `25px` in Richtung der Endkante des Containers versetzt.
 
 ```css hidden live-sample___exit_length_negative
 fieldset.double {
@@ -339,9 +339,9 @@ fieldset.double {
 
 ## Insets mit Prozentwerten festlegen
 
-Wie Längenwerte definieren Prozentwerte Offsets vom _Anfang_ des Animationsbereichs aus. Prozent-Offsets beziehen sich auf die Ausdehnung des Timeline-Bereichs, nicht auf den Scrollport. Deshalb sind Prozentwerte für die meisten Menschen weniger anschaulich als Längenwerte – auch wenn Längenwerte nicht immer leicht nachzuvollziehen sind.
+Wie Längenwerte geben auch Prozentwerte Versätze vom _Anfang_ des Anbindungsbereichs der Animation an. Die Prozentwerte beziehen sich auf die Ausdehnung des Timeline-Bereichs, nicht auf den Scrollport. Deshalb sind sie für die meisten Menschen weniger intuitiv als Längenwerte – auch wenn diese ebenfalls nicht immer leicht nachzuvollziehen sind.
 
-Hier verwenden wir `animation-range-start` und `animation-range-end`, um die Animations-Timeline einzurücken. Die Eigenschaften bleiben gleich, aber statt `<length>`-Werten legen wir `<percentage>`-Werte fest:
+Hier verwenden wir `animation-range-start` und `animation-range-end`, um die Animationstimeline einzurücken. Wir nutzen dieselben Eigenschaften wie zuvor, legen aber `<percentage>`-Werte statt `<length>`-Werten fest:
 
 ```css live-sample___inset_percent
 .animated_element {
@@ -391,19 +391,19 @@ article {
 }
 ```
 
-Dadurch beginnt das aktive Intervall bei `20%` des standardmäßigen Animationsbereichs und endet bei `60%` desselben Bereichs. Der standardmäßige Animationsbereich `normal`, der sich wie [`cover`](/de/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names#cover) verhält, umfasst die Höhe des Scroll-Containers plus die Höhe des animierten Elements. Seine Größe hängt daher davon ab, welcher Radio-Button ausgewählt ist.
+Damit beginnt das aktive Intervall bei `20%` des standardmäßigen Anbindungsbereichs und endet bei `60%` desselben Bereichs. Der standardmäßige `normal`-Anbindungsbereich verhält sich wie [`cover`](/de/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names#cover) und umfasst die Höhe des Scroll-Containers plus die Höhe des animierten Elements. Der Bereich unterscheidet sich daher je nach ausgewähltem Optionsfeld.
 
 {{EmbedLiveSample("inset_percent", "100%", "400")}}
 
-Zur Veranschaulichung verlaufen zwei dunkle Linien bei `20%` und `60%` des vollständigen Animationsbereichs durch den Container. Die Animation beginnt, wenn die Block-Anfangskante den `20%`-Punkt erreicht, der durch die untere grüne Linie markiert ist. Sie endet, wenn die Block-Anfangskante `60%` des Bereichs `normal` durchlaufen hat, bei der oberen roten Linie.
+Zur Veranschaulichung verlaufen zwei dunkle Linien durch den Container. Sie markieren die Punkte `20%` und `60%` des gesamten Animationsbereichs. Die Animation beginnt, wenn die Block-Anfangskante den `20%`-Punkt erreicht, der durch die untere grüne Linie markiert ist. Sie endet, wenn die Block-Anfangskante `60%` des `normal`-Bereichs durchlaufen hat, also an der oberen roten Linie.
 
-Nur bei einem `50px` hohen Element befindet sich dessen Oberkante beim Ende der Animation noch im Scrollport. Wenn `250px` oder `500px` ausgewählt sind, ist keine obere rote Linie zu sehen, weil das Ende des Animationsbereichs außerhalb des Scrollports liegt.
+Nur beim `50px` hohen Element befindet sich dessen Oberkante noch im Scrollport, wenn die Animation endet. Bei Auswahl von `250px` oder `500px` sind keine oberen roten Linien zu sehen, weil das Ende des Animationsbereichs außerhalb des Scrollports liegt.
 
-Je nach Höhe des animierten Elements liegt die `20%`-Marke `60px`, `100px` oder `150px` von der Endkante des Scrollports entfernt. Sie wird durch die grüne Linie markiert, die immer im Scrollport liegt. Die `60%`-Marke liegt `180px`, `300px` oder `450px` von derselben Kante entfernt. Die rote Markierung ist nur beim `50px` hohen Element sichtbar.
+Je nach Höhe des animierten Elements liegt die `20%`-Marke `60px`, `100px` oder `150px` von der Endkante des Scrollports entfernt. Sie wird durch die grüne Linie dargestellt, die immer im Scrollport liegt. Die `60%`-Marke liegt `180px`, `300px` oder `450px` von derselben Kante entfernt. Sie wird durch eine rote Linie dargestellt, die nur beim `50px` hohen Element sichtbar ist.
 
-Zur Veranschaulichung verlaufen außerdem zwei hellgraue Linien bei `20%` und `60%` der Scrollport-Höhe durch den Container. Sie liegen `50px` beziehungsweise `150px` vom unteren Rand des Scrollports entfernt. Da sich die Prozentwerte von `animation-range-*` auf den Timeline-Bereich und nicht auf den Scrollport beziehen, zeigen diese Linien lediglich, dass die Prozentmarken **nicht** übereinstimmen. Zusätzlich verlaufen durch jedes animierte Element zwei horizontale hellgraue Linien an dessen eigenen `20%`- und `60%`-Marken. Diese Linien stimmen mit den hellgrauen Linien des Scrollports überein, wenn die Animation des jeweiligen Elements beginnt und endet.
+Zur Veranschaulichung verlaufen außerdem zwei hellgraue Linien bei `20%` und `60%` der Scrollporthöhe durch den Container. Sie liegen `50px` beziehungsweise `150px` vom unteren Rand des Scrollports entfernt. Da sich die Prozentwerte von `animation-range-*` auf den Timeline-Bereich und nicht auf den Scrollport beziehen, zeigen diese Linien lediglich, dass die Prozentmarken **nicht** übereinstimmen. Zusätzlich verlaufen zwei waagerechte hellgraue Linien bei den jeweiligen `20%`- und `60%`-Marken durch jedes animierte Element. Wenn die Animation eines Elements beginnt beziehungsweise endet, stimmen diese Linien mit den hellgrauen Linien des Scrollports überein.
 
-Die folgende Abbildung zeigt, wo sich die animierten Elemente beim Beginn der Animation (Keyframe `0%`) und bei ihrem Ende (Keyframe `100%`) befinden. Zum Vergleich zeigt sie sowohl die Insets aus dem vorherigen Beispiel als auch die Timeline ohne Insets.
+Die folgende Abbildung zeigt die Positionen der animierten Elemente beim Beginn der Animation (dem `0%`-Keyframe) und bei ihrem Ende (dem `100% keyframe`). Zum Vergleich zeigt sie sowohl die Insets der vorigen Demonstration als auch die Timeline ohne Insets.
 
 ```html hidden live-sample___svg_insets2
 <div>
@@ -442,19 +442,19 @@ Die folgende Abbildung zeigt, wo sich die animierten Elemente beim Beginn der An
 
 {{EmbedLiveSample("svg_insets2", "100%", "710")}}
 
-Wie zuvor zeigt Gelb die Position des Elements beim Keyframe `from`, Rot seine Position beim Keyframe `to` und Grau den Scrollport. In den schraffierten Bereichen überlappen die roten und gelben Darstellungen der Elemente. Zur Veranschaulichung haben wir gestrichelte schwarze horizontale Linien hinzugefügt, die vom unteren Rand aus bei `20%` und `60%` der Scrollport-Höhe liegen.
+Wie zuvor zeigt Gelb die Position des Elements, wenn der `from`-Keyframe angewendet wird, Rot die Position beim `to`-Keyframe und Grau den Scrollport. Die schraffierten Bereiche zeigen, wo sich die roten und gelben Darstellungen der Elemente überlappen. Zur Veranschaulichung haben wir gestrichelte schwarze horizontale Linien bei `20%` und `60%` der Scrollporthöhe eingefügt, jeweils vom unteren Rand aus gemessen.
 
-Die Animation beginnt erst, wenn das Element die `20%`-Marke innerhalb des Animationsbereichs erreicht. Abhängig von seiner Größe liegt dieser Punkt `60px`, `100px` oder `150px` vom unteren Rand des Scrollports entfernt. Die Position des Elements zu diesem Zeitpunkt – also bei Anwendung des Keyframes `from` beziehungsweise `0%` – ist gelb dargestellt.
+Die Animation beginnt erst, wenn das Element die `20%`-Marke des Anbindungsbereichs erreicht. Je nach Elementgröße liegt dieser Punkt `60px`, `100px` oder `150px` vom unteren Rand des Scrollports entfernt. Die Position des Elements an diesem Punkt – wenn der `from`- beziehungsweise `0%`-Keyframe angewendet wird – ist gelb dargestellt.
 
-Rot zeigt die Position des animierten Elements relativ zum Scrollport beim Keyframe `to` beziehungsweise `100%`, also am Ende der Animation. Je nach Elementgröße liegt dieser Punkt `180px`, `300px` oder `450px` vom unteren Rand des Scrollports entfernt. Die Animation läuft, während sich das Element zwischen den Positionen `from` und `to` befindet.
+Rot zeigt die Position des animierten Elements relativ zum Scrollport, wenn der `to`- beziehungsweise `100%`-Keyframe angewendet wird und die Animation endet. Je nach Elementgröße liegt dieser Punkt `180px`, `300px` oder `450px` vom unteren Rand des Scrollports entfernt. Die Animation läuft, während sich das Element zwischen der `from`- und der `to`-Position befindet.
 
-Vielleicht ist Ihnen an den gestrichelten horizontalen Linien etwas aufgefallen: Zu Beginn der Animation liegt die Linie, die `20%` von der Endkante des Scrollports entfernt ist, zugleich `20%` von der _Oberkante_ des animierten Elements entfernt. Am Ende der Animation liegt die Linie bei `60%` des Scrollports zugleich bei `60%` des animierten Elements, jeweils von oben gemessen. Die sehr hellgrauen Linien im interaktiven Beispiel veranschaulichen diesen Zusammenhang.
+Vielleicht ist Ihnen an den gestrichelten horizontalen Linien etwas aufgefallen: Beim Beginn der Animation liegt die Linie, die `20%` von der Endkante des Scrollports entfernt ist, auch `20%` von der _Oberkante_ des animierten Elements entfernt. Beim Ende der Animation liegt die Linie, die `60%` von der Endkante des Scrollports entfernt ist, auch `60%` von der _Oberkante_ des Elements entfernt. Dies wurde in der interaktiven Demonstration durch die sehr hellgrauen Linien veranschaulicht.
 
 ### Die Größe des animierten Elements ist wichtig
 
-Wie bereits beim [Festlegen von Insets mit Längen](#insets_mit_längen_festlegen) gezeigt, kann die Größe des animierten Elements einen Unterschied machen. Prozentwerte für Animationsbereiche beziehen sich auf die Größe des Animationsbereichs, nicht auf den Scrollport. Bei den meisten benannten Bereichen hängt diese Größe teilweise von der Größe des animierten Elements ab. Da Prozentwerte anhand der Bereichsgröße berechnet werden, beeinflusst der benannte Bereich die tatsächliche Größe der Insets. Je nach Bereichsname kann sich auch die Anfangsposition ändern. Das beeinflusst die Lage des Bereichs und damit die Position seiner Fortschrittspunkte.
+Wie wir beim [Festlegen von Insets mit Längenwerten](#insets_mit_längenwerten_festlegen) gesehen haben, kann die Größe des animierten Elements einen Unterschied machen. Bei Animationsbereichen beziehen sich Prozentwerte auf die Größe des Anbindungsbereichs, nicht auf den Scrollport. Bei den meisten benannten Bereichen hängt die Größe des Anbindungsbereichs teilweise von der Elementgröße ab. Weil Prozentwerte auf der Bereichsgröße beruhen, beeinflusst der benannte Bereich die berechnete Größe der Insets. Je nach Bereichsname kann sich auch die Anfangsposition ändern. Das wirkt sich auf die Position des Bereichs und damit auf die Position der Fortschrittspunkte aus.
 
-In diesem Beispiel definieren wir einen aktiven Bereich, der `40%` der Größe des animierten Elements entspricht:
+In diesem Beispiel definieren wir einen aktiven Bereich, der `40%` der Größe des animierten Elements umfasst:
 
 ```css live-sample___exit_percent
 .animated_element {
@@ -474,17 +474,17 @@ body .animated_element {
 
 {{EmbedLiveSample("exit_percent", "100%", "400")}}
 
-Die Animation erstreckt sich über `40%` des Animationsbereichs. Achten Sie beim Scrollen darauf, dass der Bereich mit der Größe des animierten Elements wächst. Bei `exit-crossing` wird der Animationsbereich nicht beschnitten: Er entspricht der Größe des Elements, selbst wenn dieses größer als der Scrollport ist. Der Bereich schließt an die Anfangskante des Scrollports an und reicht bei größeren Elementen über dessen Endkante hinaus.
+Die Animation erstreckt sich über `40%` des Anbindungsbereichs. Achten Sie beim Scrollen darauf, wie der Bereich mit zunehmender Elementgröße länger wird. Bei `exit-crossing` wird der Animationsbereich nicht gekürzt: Er entspricht der Größe des animierten Elements, auch wenn dieses größer als der Scrollport ist. Der Bereich grenzt an die Anfangskante des Scrollports und reicht bei größeren Elementen über dessen Endkante hinaus.
 
-Bei den Insets `-20%` und `20%` wird das `50px` hohe Element über eine Strecke von `20px` animiert: Die Animation beginnt, wenn seine Endkante `-10px` vom Bereichsanfang entfernt ist beziehungsweise noch `60px` bis zum Verlassen des Bildschirms zurücklegen muss. Sie endet, wenn seine Endkante noch `40px` vom Verlassen des Bildschirms entfernt ist. Das mittlere Element wird über `100px` animiert: Die Animation beginnt, wenn seine Endkante `-50px` vom Bereichsanfang entfernt ist und damit `50px` jenseits der Endkante des Scrollports liegt. Sie endet, wenn seine Endkante `50px` innerhalb des Scrollports liegt. Das große Element wird über `200px` animiert. Die Animation beginnt, wenn seine Unterkante `600px` von der Anfangskante des Containers entfernt ist und nur `150px` sichtbar sind. Sie endet, wenn die Unterkante `400px` von dieser Kante entfernt ist und `100px` bereits über die Anfangskante hinausgescrollt wurden.
+Mit den Insets `-20%` und `20%` erstreckt sich die Animation des `50px` hohen Elements über `20px`: Sie beginnt, wenn dessen Endkante `-10px` vom Bereichsanfang entfernt ist – also `60px` davon, den Bildschirm zu verlassen – und endet, wenn die Endkante noch `40px` vom Verlassen des Bildschirms entfernt ist. Das mittelgroße Element wird über `100px` animiert: Die Animation beginnt, wenn seine Endkante `-50px` vom Bereichsanfang entfernt ist, also `50px` außerhalb der Endkante des Scrollports, und endet, wenn die Endkante `50px` innerhalb des Scrollports liegt. Das große Element wird über `200px` animiert. Die Animation beginnt, wenn seine Unterkante `600px` von der Anfangskante des Containers entfernt ist und nur `150px` des Elements sichtbar sind. Sie endet, wenn die Unterkante `400px` von dieser Anfangskante entfernt ist und `100px` über die Anfangskante hinausgescrollt wurden.
 
 ### Prozentwerte bezogen auf den Scrollport
 
-Für prozentuale Offsets ist `contain` der am einfachsten nachzuvollziehende benannte Timeline-Bereich. Bei `contain` entspricht die Größe des Animationsbereichs der Größe des Scrollports. Anfangs- und End-Prozentwerte beziehen sich damit auf den Scrollport. Wenn Sie Offsets verwenden, kann es daher sinnvoll sein, `contain` festzulegen, statt den Bereich beim Standardwert zu belassen, der `cover` entspricht.
+Beim Festlegen von Prozentversätzen ist `contain` der am einfachsten nachzuvollziehende benannte Timeline-Bereich. Bei `contain` entspricht die Größe des Animationsbereichs der Größe des Scrollports. Anfangs- und Endprozentwerte beziehen sich daher auf den Scrollport. Wenn Sie Versätze verwenden, kann es deshalb sinnvoll sein, `contain` festzulegen, statt den Bereich beim Standardwert zu belassen, der zu `cover` aufgelöst wird.
 
-Der Bereich `contain` umfasst die Animation vollständig innerhalb des Scrollports. Er bezeichnet den Abschnitt, in dem die Hauptbox entweder vollständig innerhalb ihres sichtbaren View-Progress-Bereichs im Scrollport liegt oder diesen vollständig bedeckt. Bei `contain` kann ein animiertes Element vollständig sichtbar sein, wenn es höchstens so groß wie der Scrollport ist. Ist das Element allerdings genauso groß wie der Container, erstreckt sich die Animation über `0px`. Sie läuft zwar ab, ist für Benutzer jedoch nicht sichtbar.
+Der `contain`-Bereich _enthält_ die Animation vollständig innerhalb des Scrollports. Er beschreibt den Bereich, in dem die Hauptbox entweder vollständig innerhalb ihres Sichtbarkeitsbereichs im Scrollport liegt oder diesen vollständig bedeckt. Bei `contain` kann ein Element, das höchstens so groß wie der Scrollport ist, vollständig sichtbar sein. Ist das Element allerdings genauso groß wie der Container, erstreckt sich die Animation über `0px`. Das bedeutet, dass sie zwar ausgeführt wird, für Benutzer aber nicht sichtbar ist.
 
-Anders gesagt: Ohne die Größe des Containers oder der animierten Elemente kennen zu müssen, können wir die Animation auf die Mitte des Scrollports begrenzen. Ist das Element genauso groß wie der Scrollport, erstreckt sich die Animation allerdings über `0px`.
+Mit anderen Worten: Ohne die Größe des Containers oder der animierten Elemente kennen zu müssen, können wir die Animation auf die Mitte des Scrollports beschränken. Ist das Element genauso groß wie der Scrollport, läuft die Animation allerdings über `0px`.
 
 ```css live-sample___center
 .animated_element {
@@ -513,6 +513,7 @@ body .animated_element {
     center 25%,
     center 75%;
   background-repeat: repeat-x;
+}
 ```
 
 {{EmbedLiveSample("center", "100%", "310")}}

@@ -1,19 +1,20 @@
 ---
-title: Verwendung der Übersetzer- und Sprachdetektor-APIs
+title: Verwendung der Translator und Language Detector APIs
 slug: Web/API/Translator_and_Language_Detector_APIs/Using
 l10n:
-  sourceCommit: d19dec85109590176f946fcceef48c787d578b1e
+  sourceCommit: c189a5cf28a333cc9305a863b513e9ea3f9f4e23
 ---
 
 {{DefaultAPISidebar("Translator and Language Detector APIs")}}
 
-Die [Übersetzer- und Sprachdetektor-APIs](/de/docs/Web/API/Translator_and_Language_Detector_APIs) bieten asynchrone ({{jsxref("Promise")}}-basierte) Mechanismen für eine Webseite, um Sprachen zu erkennen und Text über das interne AI-Modell des Browsers zu übersetzen. Dies ist nützlich und effizient, da der Browser den Dienst verwaltet, anstatt dass der Entwickler darauf angewiesen ist, dass der Benutzer Modelle herunterlädt oder einen cloudbasierten Übersetzungsdienst hostet oder bezahlt. Dieser Artikel erklärt, wie diese APIs verwendet werden.
+Die [Translator und Language Detector APIs](/de/docs/Web/API/Translator_and_Language_Detector_APIs) bieten asynchrone (auf {{jsxref("Promise")}} basierende) Möglichkeiten, mit denen eine Website Sprachen erkennen und Text mithilfe des browserinternen KI-Modells übersetzen kann. Das ist nützlich und effizient, weil der Browser den Dienst übernimmt. Entwickler müssen sich somit weder darauf verlassen, dass Benutzer KI-Modelle herunterladen, noch einen cloudbasierten Übersetzungsdienst bereitstellen oder bezahlen.
+Dieser Artikel erklärt die Verwendung dieser APIs.
 
-## Erkennen einer Sprache
+## Eine Sprache erkennen
 
-Alle Funktionen zur Spracherkennung werden über das [`LanguageDetector`](/de/docs/Web/API/LanguageDetector)-Interface aufgerufen.
+Auf alle Funktionen zur Spracherkennung wird über das Interface [`LanguageDetector`](/de/docs/Web/API/LanguageDetector) zugegriffen.
 
-Der erste Schritt, um das AI-Modell eine Sprache erkennen zu lassen, besteht darin, eine Instanz des LanguageDetector-Objekts zu erstellen. Dies geschieht mit der statischen Methode [`LanguageDetector.create()`](/de/docs/Web/API/LanguageDetector/create_static), die ein Optionsobjekt als Argument nimmt:
+Der erste Schritt, um mit dem KI-Modell eine Sprache zu erkennen, besteht darin, eine `LanguageDetector`-Objektinstanz zu erstellen. Dazu dient die statische Methode [`LanguageDetector.create()`](/de/docs/Web/API/LanguageDetector/create_static), die ein Optionsobjekt als Argument entgegennimmt:
 
 ```js
 const detector = await LanguageDetector.create({
@@ -21,23 +22,24 @@ const detector = await LanguageDetector.create({
 });
 ```
 
-Die [`expectedInputLanguages`](/de/docs/Web/API/LanguageDetector/expectedInputLanguages)-Eigenschaft spezifiziert die Sprachen, die Sie dem Detektor zuführen möchten, um die Genauigkeit der Spracherkennung zu verbessern.
+Die Eigenschaft [`expectedInputLanguages`](/de/docs/Web/API/LanguageDetector/expectedInputLanguages) gibt die Sprachen an, die Sie dem Detector voraussichtlich übergeben werden. Das hilft, die Genauigkeit der Spracherkennung zu verbessern.
 
 > [!NOTE]
-> Verschiedene Implementierungen werden wahrscheinlich unterschiedliche Sprachen unterstützen.
+> Unterschiedliche Implementierungen unterstützen wahrscheinlich unterschiedliche Sprachen.
 
-Wenn eine `LanguageDetector`-Instanz erstellt wurde, können Sie diese verwenden, um eine Sprache zu erkennen, indem Sie die [`LanguageDetector.detect()`](/de/docs/Web/API/LanguageDetector/detect)-Instanzmethode darauf aufrufen und den zu überprüfenden Text als Argument übergeben.
+Nachdem Sie eine `LanguageDetector`-Instanz erstellt haben, können Sie damit eine Sprache erkennen, indem Sie ihre Instanzmethode [`LanguageDetector.detect()`](/de/docs/Web/API/LanguageDetector/detect) aufrufen und ihr den zu prüfenden Text als Argument übergeben.
 
 ```js
 const results = await detector.detect(myTextString);
 ```
 
-Diese Methode gibt ein Array von Objekten zurück, das die erkannten möglichen Sprachübereinstimmungen darstellt. Jedes enthält:
+Diese Methode gibt ein Array von Objekten zurück, die mögliche Übereinstimmungen mit erkannten Sprachen darstellen.
+Jedes Objekt enthält:
 
-- Einen String mit einem {{Glossary("BCP_47_language_tag", "BCP 47 Sprach-Tag")}}, der die erkannte Sprache darstellt.
-- Eine Zahl zwischen 0 und 1, die einen Zuverlässigkeitswert für diese Übereinstimmung darstellt.
+- Eine Zeichenfolge mit einem {{Glossary("BCP_47_language_tag", "BCP-47-Sprachtag")}}, das die erkannte Sprache angibt.
+- Eine Zahl zwischen 0 und 1, die den Konfidenzwert für diese Übereinstimmung angibt.
 
-Ein Beispiel:
+Zum Beispiel:
 
 ```js
 results.forEach((result) => {
@@ -53,11 +55,11 @@ results.forEach((result) => {
 ```
 
 > [!NOTE]
-> Das letzte Element des Arrays stellt immer einen Zuverlässigkeitswert für die Sprache `und` dar — dies ist eine Abkürzung für "unbestimmt" und gibt an, wie wahrscheinlich es ist, dass der Text nicht in einer Sprache geschrieben ist, die das Modell kennt.
+> Das letzte Array-Element enthält immer einen Konfidenzwert für die Sprache `und`. Dies ist eine Abkürzung für „undetermined“ (unbestimmt) und gibt die Wahrscheinlichkeit an, dass der Text nicht in einer Sprache verfasst ist, die das Modell kennt.
 
-## Erstellen einer Übersetzung
+## Eine Übersetzung erstellen
 
-Die Übersetzung folgt einem sehr ähnlichen Muster wie die Spracherkennung. Ein [`Translator`](/de/docs/Web/API/Translator)-Objekt wird mit der statischen Methode [`Translator.create()`](/de/docs/Web/API/Translator/create_static) erstellt, die ein Optionsobjekt erwartet, das mindestens eine [`sourceLanguage`](/de/docs/Web/API/Translator/sourceLanguage) und eine [`targetLanguage`](/de/docs/Web/API/Translator/targetLanguage) enthält:
+Die Übersetzung folgt einem sehr ähnlichen Muster wie die Spracherkennung. Eine [`Translator`](/de/docs/Web/API/Translator)-Objektinstanz wird mit der statischen Methode [`Translator.create()`](/de/docs/Web/API/Translator/create_static) erstellt. Diese erwartet ein Optionsobjekt, das mindestens [`sourceLanguage`](/de/docs/Web/API/Translator/sourceLanguage) und [`targetLanguage`](/de/docs/Web/API/Translator/targetLanguage) enthalten muss:
 
 ```js
 const translator = await Translator.create({
@@ -66,15 +68,15 @@ const translator = await Translator.create({
 });
 ```
 
-Die Übersetzung wird dann durch Aufruf der [`Translator.translate()`](/de/docs/Web/API/Translator/translate)-Instanzmethode erstellt, der der zu übersetzende Text übergeben wird:
+Die Übersetzung wird anschließend mit der Instanzmethode [`Translator.translate()`](/de/docs/Web/API/Translator/translate) erstellt. Ihr wird die zu übersetzende Zeichenfolge als Argument übergeben:
 
 ```js
 const translation = await translator.translate(myTextString);
 ```
 
-Dies gibt einen String mit der Übersetzung zurück.
+Die Methode gibt eine Zeichenfolge mit der Übersetzung zurück.
 
-Es gibt auch eine streaming-Version der `translate()`-Methode — [`Translator.translateStreaming()`](/de/docs/Web/API/Translator/translateStreaming) — die es ermöglicht, die Übersetzung als [`ReadableStream`](/de/docs/Web/API/ReadableStream) zurückzugeben. Dies kann nützlich sein, wenn sehr große Textmengen übersetzt werden:
+Es gibt auch eine Streaming-Version der Methode `translate()`: [`Translator.translateStreaming()`](/de/docs/Web/API/Translator/translateStreaming). Damit können Sie die Übersetzung als [`ReadableStream`](/de/docs/Web/API/ReadableStream) zurückgeben. Das kann bei der Übersetzung sehr großer Textmengen nützlich sein:
 
 ```js
 const stream = translator.translateStreaming(myTextString);
@@ -88,9 +90,9 @@ console.log("Stream complete");
 console.log(translation);
 ```
 
-## Überprüfung der Konfigurationsunterstützung
+## Unterstützung einer Konfiguration prüfen
 
-Bevor Sie ein `LanguageDetector`- oder `Translator`-Objekt erstellen, können Sie überprüfen, ob Ihre gewünschte Sprachkonfiguration vom aktuellen Browser unterstützt wird, indem Sie die statischen Methoden [`LanguageDetector.availability()`](/de/docs/Web/API/LanguageDetector/availability_static) und [`Translator.availability()`](/de/docs/Web/API/Translator/availability_static) verwenden. Beispiel:
+Bevor Sie ein `LanguageDetector`- oder `Translator`-Objekt erstellen, können Sie mit den statischen Methoden [`LanguageDetector.availability()`](/de/docs/Web/API/LanguageDetector/availability_static) und [`Translator.availability()`](/de/docs/Web/API/Translator/availability_static) prüfen, ob der aktuelle Browser Ihre gewünschte Sprachkonfiguration unterstützt. Zum Beispiel:
 
 ```js
 const detectorAvailability = await LanguageDetector.availability({
@@ -103,18 +105,18 @@ const translatorAvailability = await Translator.availability({
 });
 ```
 
-Diese Methoden geben einen enum-Wert zurück, der angibt, ob Unterstützung für die spezifizierten Optionen vorhanden ist oder verfügbar sein wird:
+Diese Methoden geben einen Enumerationswert zurück, der angibt, ob die angegebene Kombination von Optionen unterstützt wird oder unterstützt werden kann:
 
-- `downloadable` bedeutet, dass die Implementierung die angeforderten Optionen unterstützt, aber ein Modell oder einige Feinabstimmungsdaten heruntergeladen werden müssen.
-- `downloading` bedeutet, dass die Implementierung die angeforderten Optionen unterstützt, aber ein laufender Download abgeschlossen werden muss.
-- `available` bedeutet, dass die Implementierung die angeforderten Optionen unterstützt, ohne dass neue Downloads erforderlich sind.
-- `unavailable` bedeutet, dass die Implementierung die angeforderten Optionen nicht unterstützt.
+- `downloadable` bedeutet, dass die Implementierung die angeforderten Optionen unterstützt, aber noch ein Modell oder Daten zur Feinabstimmung herunterladen muss.
+- `downloading` bedeutet, dass die Implementierung die angeforderten Optionen unterstützt, aber ein laufender Download noch abgeschlossen werden muss.
+- `available` bedeutet, dass die Implementierung die angeforderten Optionen ohne weitere Downloads unterstützt.
+- `unavailable` bedeutet, dass die Implementierung die angeforderten Optionen nicht unterstützt oder das aktuelle Gerät die API nicht ausführen kann, etwa wegen unzureichender Hardwareressourcen oder mangelndem Speicherplatz.
 
-Wenn ein Download erforderlich ist, wird er automatisch vom Browser gestartet, sobald eine `LanguageDetector`- oder `Translator`-Instanz mit der relevanten `create()`-Methode erstellt wird. Sie können den Download-Fortschritt automatisch mit einem [Monitor](#überwachen_des_download-fortschritts) verfolgen.
+Wenn ein Download erforderlich ist, startet ihn der Browser automatisch, sobald mit der jeweiligen Methode `create()` eine `LanguageDetector`- oder `Translator`-Instanz erstellt wird. Sie können den Downloadfortschritt mit einem [Monitor](#downloadfortschritt_überwachen) verfolgen.
 
-## Abbrechen von Operationen und Zerstören von Instanzen
+## Vorgänge abbrechen und Instanzen zerstören
 
-Sie können eine anstehende Erkennungs- oder Übersetzungsoperation mit einem [`AbortController`](/de/docs/Web/API/AbortController) abbrechen, wobei das zugehörige [`AbortSignal`](/de/docs/Web/API/AbortSignal) im Optionsobjekt als Signal-Eigenschaftswert enthalten ist. Zum Beispiel würde das Abbrechen einer `Translator.create()`-Operation so aussehen:
+Sie können einen ausstehenden Erkennungs- oder Übersetzungsvorgang mit einem [`AbortController`](/de/docs/Web/API/AbortController) abbrechen. Dazu geben Sie das zugehörige [`AbortSignal`](/de/docs/Web/API/AbortSignal) im Optionsobjekt der Methode als Wert der Eigenschaft `signal` an. Das Abbrechen eines `Translator.create()`-Vorgangs sieht beispielsweise so aus:
 
 ```js
 const controller = new AbortController();
@@ -130,22 +132,22 @@ const translator = await Translator.create({
 controller.abort();
 ```
 
-Nachdem eine `LanguageDetector`- oder `Translator`-Instanz erstellt wurde, können Sie deren zugewiesene Ressourcen freigeben und weitere Aktivitäten stoppen, indem Sie deren Methode [`LanguageDetector.destroy()`](/de/docs/Web/API/LanguageDetector/destroy)/[`Translator.destroy()`](/de/docs/Web/API/Translator/destroy) aufrufen. Sie werden ermutigt, dies zu tun, nachdem Sie das Objekt verwendet haben, da es viele Ressourcen verbrauchen kann.
+Nachdem eine `LanguageDetector`- oder `Translator`-Instanz erstellt wurde, können Sie die ihr zugewiesenen Ressourcen freigeben und jede weitere Aktivität beenden, indem Sie ihre Methode [`LanguageDetector.destroy()`](/de/docs/Web/API/LanguageDetector/destroy) beziehungsweise [`Translator.destroy()`](/de/docs/Web/API/Translator/destroy) aufrufen. Es empfiehlt sich, dies zu tun, sobald Sie das Objekt nicht mehr benötigen, da es viele Ressourcen beanspruchen kann.
 
 ```js
 translator.destroy();
 detector.destroy();
 ```
 
-Wenn ein `create()`-Aufruf einen zugehörigen [`AbortController`](/de/docs/Web/API/AbortController) hat und Sie die Methode [`AbortController.abort()`](/de/docs/Web/API/AbortController/abort) aufrufen, nachdem der `create()`-Aufruf erfolgreich war, hat dies den gleichen Effekt wie das Aufrufen von `destroy()` auf dem resultierenden `LanguageDetector`- oder `Translator`-Objekt.
+Wenn einem `create()`-Aufruf ein [`AbortController`](/de/docs/Web/API/AbortController) zugeordnet ist und Sie dessen Methode [`AbortController.abort()`](/de/docs/Web/API/AbortController/abort) nach dem erfolgreichen `create()`-Aufruf aufrufen, hat dies dieselbe Wirkung wie ein Aufruf von `destroy()` für das entstandene `LanguageDetector`- oder `Translator`-Objekt.
 
-## Überwachen des Download-Fortschritts
+## Downloadfortschritt überwachen
 
-Wenn das AI-Modell für eine bestimmte Erkennung oder Übersetzung heruntergeladen wird (`availability()` gibt `downloadable` und `downloading` zurück), ist es hilfreich, dem Benutzer Feedback zu geben, wie lange es dauert, bis die Operation abgeschlossen ist.
+Wenn das KI-Modell für eine bestimmte Erkennung oder Übersetzung heruntergeladen wird (`availability()` gibt `downloadable` oder `downloading` zurück), ist es hilfreich, den Benutzern anzuzeigen, wie lange sie bis zum Abschluss des Vorgangs warten müssen.
 
-Die `Translator`- und `LanguageDetector`-`create()`-Methoden können eine `monitor`-Eigenschaft akzeptieren, deren Wert eine Callback-Funktion ist, die eine [`CreateMonitor`](/de/docs/Web/API/CreateMonitor)-Instanz als Argument hat. `CreateMonitor` hat ein [`downloadprogress`](/de/docs/Web/API/CreateMonitor/downloadprogress_event) Ereignis, das ausgelöst wird, wenn Fortschritte beim Herunterladen des AI-Modells gemacht werden.
+Die `create()`-Methoden von `Translator` und `LanguageDetector` können eine Eigenschaft `monitor` entgegennehmen. Ihr Wert ist eine Callback-Funktion, die eine [`CreateMonitor`](/de/docs/Web/API/CreateMonitor)-Instanz als Argument erhält. `CreateMonitor` stellt ein Ereignis [`downloadprogress`](/de/docs/Web/API/CreateMonitor/downloadprogress_event) bereit, das ausgelöst wird, wenn der Download des KI-Modells voranschreitet.
 
-Sie können dieses Ereignis verwenden, um Daten zum Fortschritt des Ladevorgangs offenzulegen:
+Mit diesem Ereignis können Sie Daten zum Ladefortschritt anzeigen:
 
 ```js
 translator = await Translator.create({
@@ -159,15 +161,15 @@ translator = await Translator.create({
 });
 ```
 
-Wenn die angegebenen Sprachen nicht unterstützt werden, wird kein Download gestartet, und ein `NotSupportedError` [`DOMException`](/de/docs/Web/API/DOMException) wird ausgelöst.
+Wenn die angegebenen Sprachen nicht unterstützt werden, wird kein Download gestartet und eine [`DOMException`](/de/docs/Web/API/DOMException) vom Typ `NotSupportedError` ausgelöst.
 
-## Nutzungsquoten
+## Nutzungskontingente
 
-Einige Implementierungen haben ein Input-Kontingent, das regelt, wie viele Operationen eine Website in einem bestimmten Zeitraum anfordern kann. Das Gesamtkontingent kann über die Eigenschaften [`Translator.inputQuota`](/de/docs/Web/API/Translator/inputQuota)/[`LanguageDetector.inputQuota`](/de/docs/Web/API/LanguageDetector/inputQuota) abgerufen werden, während die Kontingentnutzung für eine bestimmte Übersetzung oder Spracherkennung mit den Methoden [`Translator.measureInputUsage()`](/de/docs/Web/API/Translator/measureInputUsage)/[`LanguageDetector.measureInputUsage()`](/de/docs/Web/API/LanguageDetector/measureInputUsage) zurückgegeben werden kann:
+Einige Implementierungen haben ein Eingabekontingent, das begrenzt, wie viele Vorgänge eine Website in einem bestimmten Zeitraum anfordern kann. Das Gesamtkontingent ist über die Eigenschaften [`Translator.inputQuota`](/de/docs/Web/API/Translator/inputQuota) und [`LanguageDetector.inputQuota`](/de/docs/Web/API/LanguageDetector/inputQuota) zugänglich. Die Kontingentnutzung für eine bestimmte Übersetzung oder Spracherkennung können Sie mit den Methoden [`Translator.measureInputUsage()`](/de/docs/Web/API/Translator/measureInputUsage) und [`LanguageDetector.measureInputUsage()`](/de/docs/Web/API/LanguageDetector/measureInputUsage) ermitteln:
 
-Zum Beispiel gibt das folgende Snippet das Gesamtkontingent über `Translator.inputQuota` und die Nutzung des Input-Kontingents für die Übersetzung eines bestimmten Text-Strings über `Translator.measureInputUsage()` zurück.
+Der folgende Codeausschnitt gibt beispielsweise das gesamte Eingabekontingent über `Translator.inputQuota` und die Nutzung des Eingabekontingents für die Übersetzung einer bestimmten Zeichenfolge über `Translator.measureInputUsage()` zurück.
 
-Wir prüfen dann, ob die individuelle Nutzung des Inputs für diesen String größer ist als das insgesamt verfügbare Kontingent. Wenn ja, werfen wir einen entsprechenden Fehler; andernfalls beginnen wir mit der Übersetzung des Strings mit [`translate()`](/de/docs/Web/API/Translator/translate).
+Anschließend prüfen wir, ob die Eingabenutzung für diese Zeichenfolge größer ist als das verfügbare Gesamtkontingent. Ist dies der Fall, lösen wir einen passenden Fehler aus. Andernfalls beginnen wir mit der Übersetzung der Zeichenfolge mithilfe von [`translate()`](/de/docs/Web/API/Translator/translate).
 
 ```js
 const translator = await Translator.create({
@@ -187,15 +189,15 @@ if (inputUsage > totalInputQuota) {
 }
 ```
 
-Wenn Sie versuchen, eine Sprachenerkennungs- oder Übersetzungsoperation auszuführen, die das verfügbare Kontingent überschreitet, wird ein `QuotaExceededError` [`DOMException`](/de/docs/Web/API/DOMException) ausgelöst.
+Wenn Sie versuchen, einen Spracherkennungs- oder Übersetzungsvorgang auszuführen, der das verfügbare Kontingent überschreitet, wird eine [`DOMException`](/de/docs/Web/API/DOMException) vom Typ `QuotaExceededError` ausgelöst.
 
-## Komplettes Beispiel
+## Vollständiges Beispiel
 
-Sehen wir uns ein vollständiges Beispiel an, das die Übersetzer- und Sprachdetektor-APIs in Aktion demonstriert.
+Sehen wir uns ein vollständiges Beispiel an, das die Translator und Language Detector APIs in Aktion zeigt.
 
 ### HTML
 
-In unserem Markup definieren wir zunächst ein Eingabe-{{htmlelement("form")}}, das es dem Benutzer ermöglicht, den zu übersetzenden Text und die Sprache festzulegen, in die übersetzt werden soll. Dies umfasst ein {{htmlelement("textarea")}} zum Eingeben des Textes selbst, ein {{htmlelement("output")}}-Element zur Anzeige der erkannten Sprache und ein {{htmlelement("select")}}-Element für die Auswahl einer Übersetzungssprache.
+Im Markup definieren wir zunächst ein Eingabe-{{htmlelement("form")}}, mit dem Benutzer den zu übersetzenden Text und die Zielsprache festlegen können. Es enthält eine {{htmlelement("textarea")}} zur Eingabe des Textes, ein {{htmlelement("output")}}-Element zur Anzeige der erkannten Sprache und ein {{htmlelement("select")}}-Element zur Auswahl der Zielsprache.
 
 ```html live-sample___translator-example
 <h2>Input</h2>
@@ -229,7 +231,7 @@ In unserem Markup definieren wir zunächst ein Eingabe-{{htmlelement("form")}}, 
 </form>
 ```
 
-Der zweite Teil unseres Markups enthält ein {{htmlelement("p")}}-Element zur Anzeige der generierten Übersetzung.
+Die zweite Hälfte des Markups enthält ein {{htmlelement("p")}}-Element zur Anzeige der erzeugten Übersetzung.
 
 ```html live-sample___translator-example
 <h2>Translation output</h2>
@@ -276,11 +278,11 @@ textarea,
 }
 ```
 
-Beachten Sie, dass wir das CSS für dieses Beispiel nicht anzeigen, da nichts davon relevant für das Verständnis der Übersetzer- und Sprachdetektor-APIs ist.
+Das CSS für dieses Beispiel zeigen wir nicht, da es für das Verständnis der Translator und Language Detector APIs nicht relevant ist.
 
 ### JavaScript
 
-In unserem Skript beginnen wir damit, Referenzen zum `<form>`, `<textarea>`, Senden-`<button>`, Ausgabeknoten der Übersetzung `<p>` und der Sprachenerkennung `<output>`-Elemente zu erfassen. Wir deklarieren auch eine Variable namens `detectedLanguage`, um die Ergebnisse der Sprachenerkennungsoperationen zu enthalten.
+In unserem Skript rufen wir zunächst Referenzen auf die Elemente `<form>`, `<textarea>`, den `<button>` zum Absenden, das `<p>` für die Übersetzungsausgabe und das `<output>` für die Spracherkennung ab. Außerdem deklarieren wir eine Variable namens `detectedLanguage`, in der die Ergebnisse der Spracherkennung gespeichert werden.
 
 ```js live-sample___translator-example
 const form = document.querySelector("form");
@@ -292,21 +294,21 @@ const detectedLanguageOutput = document.querySelector(".detected-language");
 let detectedLanguage = "";
 ```
 
-Als nächstes verwenden wir die Methode [`EventTarget.addEventListener()`](/de/docs/Web/API/EventTarget/addEventListener), um zwei Ereignisse zu lauschen:
+Als Nächstes verwenden wir die Methode [`EventTarget.addEventListener()`](/de/docs/Web/API/EventTarget/addEventListener), um auf zwei Ereignisse zu reagieren:
 
-- `submit`-Ereignisse auf dem `<form>`-Element; bei Formularübermittlung wird die Funktion `handleTranslation()` aufgerufen.
-- `input`-Ereignisse auf dem `<textarea>`-Element; bei Änderung des aktuellen `<textarea>`-Werts wird die Funktion `detectLanguage()` aufgerufen.
+- `submit`-Ereignisse am `<form>`-Element: Wenn das Formular abgesendet wird, wird die Funktion `handleTranslation()` aufgerufen.
+- `input`-Ereignisse am `<textarea>`-Element: Wenn sich der aktuelle Wert von `<textarea>` ändert, wird die Funktion `detectLanguage()` aufgerufen.
 
 ```js live-sample___translator-example
 form.addEventListener("submit", handleTranslation);
 textarea.addEventListener("input", detectLanguage);
 ```
 
-Die danach definierte Funktion `detectLanguage()` überprüft zuerst, ob der Wert des `<textarea>`-Elements größer als 20 Zeichen ist. Wenn ja, fahren wir mit der Spracherkennung fort. Andernfalls deaktivieren wir den Senden-Button und zeigen eine Nachricht im [`textContent`](/de/docs/Web/API/Node/textContent) des `<output>`-Elements an, dass der Text zu kurz ist, um die Sprache zu erkennen. Wir tun dies, weil die Sprachenkennung generell nicht gut bei Einzelwörtern und sehr kurzen Phrasen funktioniert. Wenn Sie häufig mit kurzem Text arbeiten, testen Sie sorgfältig mit Ihren Prioritätssprachen und geben das Ergebnis als unbekannt zurück, wenn die Zuverlässigkeit zu niedrig ist.
+Die im nächsten Schritt definierte Funktion `detectLanguage()` prüft zuerst, ob der Wert des `<textarea>`-Elements länger als 20 Zeichen ist. Falls ja, fahren wir mit der Spracherkennung fort. Andernfalls deaktivieren wir den Button zum Absenden und zeigen im [`textContent`](/de/docs/Web/API/Node/textContent) des `<output>`-Elements eine Meldung an, dass der Text für die Spracherkennung zu kurz ist. Das tun wir, weil die Spracherkennung bei einzelnen Wörtern und sehr kurzen Formulierungen im Allgemeinen nicht gut funktioniert. Wenn Sie häufig mit kurzen Texten arbeiten, testen Sie sorgfältig mit den für Sie wichtigsten Sprachen und geben Sie das Ergebnis als unbekannt zurück, wenn der Konfidenzwert zu niedrig ist.
 
-Bei der Erkennung der Sprache des eingegebenen Textes erstellen wir eine `LanguageDetector`-Instanz mit der Methode [`create()`](/de/docs/Web/API/LanguageDetector/create_static), die einen Monitor enthält, um den Download-Fortschritt zu protokollieren, falls das Modell eine Weile zum Herunterladen benötigt. Wir erkennen dann die Sprache mit der Methode [`detect()`](/de/docs/Web/API/LanguageDetector/detect), der der `<textarea>`-Wert übergeben wird. Wenn die Ergebnisse zurückgegeben werden, schreiben wir die Sprache und Zuverlässigkeit des besten Ergebnisses in das `<output>`-Element. In komplexeren Apps möchten Sie möglicherweise mehrere Ergebnisse berichten und den Benutzer vielleicht wählen lassen, welche Sprache es ist, aber das genügt für die Demo.
+Um die Sprache des eingegebenen Textes zu erkennen, erstellen wir mit der Methode [`create()`](/de/docs/Web/API/LanguageDetector/create_static) eine `LanguageDetector`-Instanz. Dabei geben wir einen `monitor` an, um den Downloadfortschritt zu protokollieren, falls das Herunterladen des Modells länger dauert. Anschließend erkennen wir die Sprache mit der Methode [`detect()`](/de/docs/Web/API/LanguageDetector/detect), der wir den Wert von `<textarea>` übergeben. Sobald die Ergebnisse vorliegen, schreiben wir die Sprache und den Konfidenzwert des Ergebnisses mit der höchsten Übereinstimmung in das `<output>`-Element. In komplexeren Anwendungen könnten Sie mehrere Ergebnisse anzeigen und Benutzer möglicherweise die Sprache auswählen lassen. Für dieses Beispiel reicht die einfache Ausgabe jedoch aus.
 
-Schließlich aktivieren wir den Senden-Button, sodass das Formular eingereicht werden kann, um die Übersetzung zu starten.
+Abschließend aktivieren wir den Button zum Absenden, damit das Formular abgesendet und die Übersetzung gestartet werden kann.
 
 ```js live-sample___translator-example
 async function detectLanguage() {
@@ -335,7 +337,7 @@ async function detectLanguage() {
 }
 ```
 
-Nun definieren wir die Funktion `handleTranslation()`. Nach dem Verhindern der Standardformulareinreichung erstellen wir eine neue [`FormData`](/de/docs/Web/API/FormData)-Objektinstanz, die unsere Namen/Werte-Paare des `<form>`-Daten enthält. Wir führen dann einen Datengültigkeitstest durch, der überprüft, ob die erkannte Sprache des `<textarea>`-Inhalts dieselbe ist wie die gewählte Übersetzungssprache (`translateLanguage`). Wenn dies der Fall ist, geben wir eine Fehlermeldung innerhalb des `<p>` mit der Klasse `translate-output` aus.
+Nun definieren wir die Funktion `handleTranslation()`. Nachdem wir das standardmäßige Absenden des Formulars verhindert haben, erstellen wir eine neue [`FormData`](/de/docs/Web/API/FormData)-Objektinstanz mit den Name-Wert-Paaren aus unserem `<form>`. Anschließend prüfen wir, ob die erkannte Sprache des `<textarea>`-Inhalts mit der gewählten Zielsprache (`translateLanguage`) übereinstimmt. Falls ja, geben wir im `<p>`-Element mit der Klasse `translate-output` eine Fehlermeldung aus.
 
 ```js live-sample___translator-example
 async function handleTranslation(e) {
@@ -350,11 +352,11 @@ async function handleTranslation(e) {
   translateOutput.innerHTML = "";
 ```
 
-Wenn der Test bestanden wird, öffnen wir einen [`try { ... }`](/de/docs/Web/JavaScript/Reference/Statements/try...catch)-Block. Wir beginnen damit, die Verfügbarkeit des Modells für die Übersetzung zwischen der erkannten Eingabe- und der gewählten Ausgabesprache durch die Methode [`availability()`](/de/docs/Web/API/Translator/availability_static) zu überprüfen:
+Wenn die Prüfung erfolgreich ist, öffnen wir einen [`try { ... }`](/de/docs/Web/JavaScript/Reference/Statements/try...catch)-Block. Zuerst prüfen wir mit der Methode [`availability()`](/de/docs/Web/API/Translator/availability_static), ob das Modell für die Übersetzung von der erkannten Ausgangssprache in die gewählte Zielsprache verfügbar ist:
 
-- Wenn es `unavailable` zurückgibt, geben wir eine entsprechende Fehlermeldung im `<p>` mit der Klasse `translate-output` aus.
-- Wenn es `available` zurückgibt, erstellen wir einen Übersetzer mit der Methode [`create()`](/de/docs/Web/API/Translator/create_static), der die erkannte Eingabe- und die gewählte Ausgabesprache übergibt. Das erforderliche AI-Modell ist verfügbar, sodass wir es sofort verwenden können.
-- Wenn es einen anderen Wert zurückgibt (also `downloadable` oder `downloading`), führen wir denselben `create()`-Methodenaufruf aus, aber diesmal inkludieren wir einen 'Monitor', der bei jedem Auftreten des Ereignisses [`downloadprogress`](/de/docs/Web/API/CreateMonitor/downloadprogress_event) den Prozentsatz des heruntergeladenen Modells in das `<p>` `translate-output` druckt.
+- Gibt die Methode `unavailable` zurück, geben wir im `<p>`-Element mit der Klasse `translate-output` eine entsprechende Fehlermeldung aus.
+- Gibt sie `available` zurück, erstellen wir mit der Methode [`create()`](/de/docs/Web/API/Translator/create_static) einen Translator und übergeben ihr die erkannte Ausgangssprache und die gewählte Zielsprache. Das benötigte KI-Modell ist verfügbar, sodass wir es sofort verwenden können.
+- Gibt sie einen anderen Wert zurück (also `downloadable` oder `downloading`), rufen wir dieselbe Methode `create()` auf. Diesmal geben wir jedoch einen `monitor` an, der bei jedem [`downloadprogress`](/de/docs/Web/API/CreateMonitor/downloadprogress_event)-Ereignis den bereits heruntergeladenen Prozentsatz des Modells im `<p>`-Element `translate-output` ausgibt.
 
 ```js live-sample___translator-example
   try {
@@ -387,7 +389,7 @@ Wenn der Test bestanden wird, öffnen wir einen [`try { ... }`](/de/docs/Web/Jav
     }
 ```
 
-Als nächstes setzen wir den Inhalt des `<p>`-Ausgabe-Elements auf eine Ausstehende-Nachricht und deaktivieren den Senden-Button, bevor wir die Methode [`Translator.translate()`](/de/docs/Web/API/Translator/translate) aufrufen, um die eigentliche Übersetzung durchzuführen, wobei wir den `<textarea>`-Wert übergeben. Sobald die Übersetzung fertig ist, zeigen wir sie im Ausgabe-`<p>` an, bevor wir den Senden-Button wieder aktivieren.
+Als Nächstes zeigen wir im Ausgabe-`<p>` eine Meldung über den noch laufenden Vorgang an und deaktivieren den Button zum Absenden. Danach rufen wir [`Translator.translate()`](/de/docs/Web/API/Translator/translate) auf und übergeben der Methode den Wert von `<textarea>`, um die eigentliche Übersetzung durchzuführen. Sobald die Übersetzung abgeschlossen ist, zeigen wir sie im Ausgabe-`<p>` an und aktivieren den Button zum Absenden wieder.
 
 ```js live-sample___translator-example
 translateOutput.textContent = "...generating translation...";
@@ -399,7 +401,7 @@ translateOutput.textContent = translation;
 submitBtn.disabled = false;
 ```
 
-Schließlich fügen wir den `try`-Block-Gegenpart `catch() { ... }` hinzu. Wenn der Inhalt des `try` Blocks irgendeine Art von Ausnahme auslöst, zeigen wir diese im Ausgabe-`<p>` an.
+Zum Schluss fügen wir den zum `try`-Block gehörenden Block `catch() { ... }` hinzu. Falls der Inhalt des `try`-Blocks eine Ausnahme auslöst, zeigen wir sie im Ausgabe-`<p>` an.
 
 ```js live-sample___translator-example
   } catch (e) {
@@ -414,6 +416,6 @@ Das gerenderte Beispiel sieht so aus:
 
 {{EmbedLiveSample("translator-example", , "750px", , , , "translator; language-detector", "allow-forms")}}
 
-Versuchen Sie, einen Textkörper in das `<textarea>` einzugeben, und beachten Sie, wie die erkannte Sprache und das Vertrauen erst gemeldet werden, wenn die Anzahl der Zeichen größer als 20 ist. Wählen Sie eine Übersetzungssprache, die von Ihrem Eingabetext abweicht, und drücken Sie dann den Senden-Button, um eine AI-generierte Übersetzung zu erstellen.
+Geben Sie einen längeren Text in `<textarea>` ein. Beachten Sie, dass die erkannte Sprache und der Konfidenzwert erst angezeigt werden, wenn der Text länger als 20 Zeichen ist. Wählen Sie eine Zielsprache, die sich von der Sprache Ihres eingegebenen Textes unterscheidet, und klicken Sie dann auf den Button zum Absenden, um eine KI-generierte Übersetzung zu erstellen.
 
-Einige der Übersetzungssprachoptionen sind möglicherweise in Ihrem Browser nicht verfügbar, selbst wenn dieser die APIs unterstützt.
+Einige der auswählbaren Zielsprachen sind in Ihrem Browser möglicherweise nicht verfügbar, selbst wenn er die APIs unterstützt.

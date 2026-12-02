@@ -1,14 +1,14 @@
 ---
-title: "LanguageDetector: availability() statische Methode"
+title: "LanguageDetector: Statische Methode availability()"
 short-title: availability()
 slug: Web/API/LanguageDetector/availability_static
 l10n:
-  sourceCommit: 8cae6b8c772e3f9ce2fbd73cad17fcb0adda966f
+  sourceCommit: c189a5cf28a333cc9305a863b513e9ea3f9f4e23
 ---
 
 {{APIRef("Translator and Language Detector APIs")}}{{SeeCompatTable}}{{securecontext_header}}
 
-Die **`availability()`** statische Methode des [`LanguageDetector`](/de/docs/Web/API/LanguageDetector)-Interfaces gibt einen enumerierten Wert zurück, der anzeigt, ob das Browser-AI-Modell eine gegebene `LanguageDetector`-Konfiguration unterstützt.
+Die statische Methode **`availability()`** des [`LanguageDetector`](/de/docs/Web/API/LanguageDetector)-Interfaces gibt einen Aufzählungswert zurück, der angibt, ob das KI-Modell des Browsers eine bestimmte `LanguageDetector`-Konfiguration unterstützt.
 
 ## Syntax
 
@@ -19,43 +19,45 @@ LanguageDetector.availability(options)
 ### Parameter
 
 - `options`
-  - : Ein Objekt, das Konfigurationsoptionen für den `LanguageDetector` spezifiziert. Mögliche Werte sind:
+  - : Ein Objekt, das Konfigurationsoptionen für den `LanguageDetector` angibt. Mögliche Werte sind:
     - `expectedInputLanguages`
-      - : Ein Array von Strings, das die erwarteten Sprachen des Eingabetextes angibt, deren Sprache erkannt werden soll. Diese sollten gültige {{Glossary("BCP_47_language_tag", "BCP 47-Sprach-Tags")}} sein. Standardmäßig auf `["en"]` gesetzt.
+      - : Ein Array von Zeichenfolgen, das die erwarteten Sprachen des Eingabetexts angibt, dessen Sprache erkannt werden soll. Die Einträge sollten gültige {{Glossary("BCP_47_language_tag", "BCP-47-Sprachtags")}} sein. Der Standardwert ist `["en"]`.
 
 ### Rückgabewert
 
-Ein {{jsxref("Promise")}}, das mit einem enumerierten Wert erfüllt wird, der anzeigt, ob Unterstützung für eine gegebene `LanguageDetector`-Konfiguration verfügbar ist (oder verfügbar sein wird), oder `null`, wenn die Unterstützung nicht festgestellt werden konnte.
+Eine {{jsxref("Promise")}}, die mit einem Aufzählungswert erfüllt wird, der angibt, ob Unterstützung für eine bestimmte `LanguageDetector`-Konfiguration verfügbar ist oder verfügbar sein wird. Falls sich dies nicht feststellen lässt, wird sie mit `null` erfüllt.
 
 Mögliche Werte sind:
 
 - `available`
-  - : Der Browser unterstützt die gegebene Konfiguration und sie kann sofort verwendet werden.
+  - : Der Browser unterstützt die angegebene Konfiguration, und sie kann sofort verwendet werden.
 - `downloadable`
-  - : Der Browser unterstützt die gegebene Konfiguration, muss jedoch zuerst ein AI-Modell oder einige Feinabstimmungsdaten für das Modell herunterladen.
+  - : Der Browser unterstützt die angegebene Konfiguration, muss aber zunächst ein KI-Modell oder zusätzliche Daten zur Feinabstimmung des Modells herunterladen.
 - `downloading`
-  - : Der Browser unterstützt die gegebene Konfiguration, muss jedoch einen laufenden Download abschließen, bevor fortgefahren werden kann.
+  - : Der Browser unterstützt die angegebene Konfiguration, muss aber einen laufenden Download abschließen, bevor er fortfahren kann.
 - `unavailable`
-  - : Der Browser unterstützt die gegebene Konfiguration nicht, oder die Language Detector API wird durch eine {{httpheader('Permissions-Policy/language-detector','language-detector')}} {{httpheader("Permissions-Policy")}} blockiert.
+  - : Der Browser unterstützt die angegebene Konfiguration nicht. Dieser Wert wird auch zurückgegeben, wenn:
+    - die Language Detector API durch eine {{httpheader('Permissions-Policy/language-detector','language-detector')}}-{{httpheader("Permissions-Policy")}} blockiert wird.
+    - das aktuelle Gerät die API nicht ausführen kann, beispielsweise wegen unzureichender Hardwareressourcen oder unzureichenden Speicherplatzes oder aufgrund von Beschränkungen bei der gleichzeitigen Nutzung oder der Netzwerkbedingungen.
 
 ### Ausnahmen
 
 - `InvalidStateError` [`DOMException`](/de/docs/Web/API/DOMException)
   - : Wird ausgelöst, wenn das [`Document`](/de/docs/Web/API/Document) der Seite noch nicht aktiv ist.
 - `OperationError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Wird ausgelöst, wenn die Initialisierung des AI-Modells aus irgendeinem Grund fehlschlägt.
+  - : Wird ausgelöst, wenn die Initialisierung des KI-Modells aus irgendeinem Grund fehlgeschlagen ist.
 - `UnknownError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Wird ausgelöst, wenn der `availability()`-Aufruf aus einem anderen Grund fehlschlägt, oder aus einem Grund, den der Benutzeragent nicht bekannt geben wollte.
+  - : Wird ausgelöst, wenn der Aufruf von `availability()` aus einem anderen Grund fehlgeschlagen ist oder aus einem Grund, den der User Agent nicht offenlegen möchte.
 
 ## Beispiele
 
-### Grundlegende `availability()`-Nutzung
+### Grundlegende Verwendung von `availability()`
 
-Im folgenden Beispiel überprüfen wir zunächst die Verfügbarkeit des Modells für die Erkennung einiger Sprachen mit der `availability()`-Methode:
+Im folgenden Beispiel prüfen wir zunächst mit der Methode `availability()`, ob das Modell für die Erkennung einiger Sprachen verfügbar ist:
 
-- Wenn es `unavailable` zurückgibt, drucken wir eine entsprechende Fehlermeldung in die Konsole.
-- Wenn es `available` zurückgibt, erstellen wir mit der Methode [`create()`](/de/docs/Web/API/LanguageDetector/create_static) einen Sprachdetektor und übergeben ihm die `expectedInputLanguages`. Das erforderliche AI-Modell ist verfügbar, daher können wir es sofort verwenden.
-- Wenn es einen anderen Wert zurückgibt (d.h. `downloadable` oder `downloading`), führen wir denselben `create()`-Methodenaufruf aus, aber diesmal fügen wir einen `monitor` hinzu, der den Prozentsatz des Modells protokolliert, der jedes Mal heruntergeladen wird, wenn das [`downloadprogress`](/de/docs/Web/API/CreateMonitor/downloadprogress_event)-Ereignis ausgelöst wird.
+- Wenn sie `unavailable` zurückgibt, geben wir eine entsprechende Fehlermeldung in der Konsole aus.
+- Wenn sie `available` zurückgibt, erstellen wir mit der Methode [`create()`](/de/docs/Web/API/LanguageDetector/create_static) einen Language Detector und übergeben ihr `expectedInputLanguages`. Das erforderliche KI-Modell ist verfügbar, sodass wir es sofort verwenden können.
+- Wenn sie einen anderen Wert zurückgibt, also `downloadable` oder `downloading`, rufen wir dieselbe Methode `create()` auf. Diesmal übergeben wir jedoch einen `monitor`, der bei jedem Auslösen des [`downloadprogress`](/de/docs/Web/API/CreateMonitor/downloadprogress_event)-Ereignisses den Prozentsatz des heruntergeladenen Modells protokolliert.
 
 ```js
 async function getDetector(languages) {
@@ -83,7 +85,7 @@ async function getDetector(languages) {
 const detector = await getDetector(["en-US", "zh"]);
 ```
 
-### Erkennung von Sprachunterstützung
+### Unterstützung für Sprachen erkennen
 
 ```js
 async function langSupport(language) {
