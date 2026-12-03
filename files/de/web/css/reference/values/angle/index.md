@@ -1,12 +1,12 @@
 ---
-title: "`<angle>` CSS-Typ"
+title: CSS-Typ `<angle>`
 short-title: <angle>
 slug: Web/CSS/Reference/Values/angle
 l10n:
-  sourceCommit: 06d31d3fa6fbe7ecf0d2c3f3f0b14e1d5fe874c5
+  sourceCommit: dbcc29355d6ccaeeb387f70408ab77526a372877
 ---
 
-Der **`<angle>`** [CSS](/de/docs/Web/CSS) [Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) repräsentiert einen Winkelwert, der in Grad, Gon, Radianten oder Umdrehungen ausgedrückt wird. Er wird beispielsweise in {{cssxref("gradient")}}s und in einigen {{cssxref("transform")}}-Funktionen verwendet.
+Der **`<angle>`**-[CSS](/de/docs/Web/CSS)-[Datentyp](/de/docs/Web/CSS/Reference/Values/Data_types) repräsentiert einen Winkelwert in Grad, Neugrad, Radiant oder Umdrehungen.
 
 {{InteractiveExample("CSS Demo: &lt;angle&gt;")}}
 
@@ -44,64 +44,129 @@ transform: rotate(1.75turn);
 }
 ```
 
+## Zugehörige Eigenschaften, Funktionen und At-Regel-Deskriptoren
+
+Dieser Datentyp wird in Werten der folgenden CSS-Eigenschaften akzeptiert:
+
+- {{cssxref("font")}}
+- {{cssxref("font-style")}}
+- {{cssxref("image-orientation")}}
+- {{cssxref("offset")}}
+- {{cssxref("offset-rotate")}}
+- {{cssxref("rotate")}}
+
+Dieser Datentyp wird auch als Parameter der folgenden CSS-Funktionen akzeptiert:
+
+- {{cssxref("conic-gradient()")}}
+- {{cssxref("hsl()")}}
+- {{cssxref("hue-rotate()")}}
+- {{cssxref("hwb()")}}
+- {{cssxref("lch()")}}
+- {{cssxref("linear-gradient()")}}
+- {{cssxref("oklch()")}}
+- {{cssxref("ray()")}}
+- {{cssxref("repeating-conic-gradient()")}}
+- {{cssxref("repeating-linear-gradient()")}}
+- {{cssxref("rotate()")}}
+- {{cssxref("rotate3d()")}}
+- {{cssxref("rotateX()")}}
+- {{cssxref("rotateY()")}}
+- {{cssxref("rotateZ()")}}
+- {{cssxref("shape()")}}
+- {{cssxref("skew()")}}
+- {{cssxref("skewX()")}}
+- {{cssxref("skewY()")}}
+
+Dieser Datentyp wird auch in den Werten des folgenden CSS-At-Regel-Deskriptors akzeptiert:
+
+- {{cssxref("@font-face/font-style", "@font-face { font-style }")}}
+
 ## Syntax
 
-Der `<angle>` Datentyp besteht aus einer {{cssxref("&lt;number&gt;")}} gefolgt von einer der unten aufgeführten Einheiten. Wie bei allen Dimensionen gibt es keinen Abstand zwischen dem Einheitensymbol und der Zahl. Während einige ältere Anwendungen eine einheitenlose `0` akzeptieren, sollten Sie immer eine Einheit für Nullwerte angeben, wie z. B.: `0deg`, `0grad`, `0rad` oder `0turn`.
-
-Optional kann einem Wert ein einfaches `+` oder `-` Zeichen vorangestellt werden. Positive Zahlen repräsentieren Winkel im Uhrzeigersinn, während negative Zahlen Winkel gegen den Uhrzeigersinn repräsentieren. Für statische Eigenschaften einer bestimmten Einheit kann jeder Winkel durch verschiedene äquivalente Werte dargestellt werden. Beispielsweise entspricht `90deg` `-270deg`, und `1turn` entspricht `4turn`. Bei dynamischen Eigenschaften, wie dem Anwenden einer {{cssxref("animation")}} oder {{cssxref("transition")}}, wird die Wirkung dennoch anders sein.
-
-### Einheiten
+Winkelwerte sind `<dimension>`-Werte, die durch einen der folgenden [Einheitentypen](/de/docs/Web/CSS/Guides/Values_and_units) gekennzeichnet sind:
 
 - `deg`
-  - : Repräsentiert einen Winkel in [Grad](https://en.wikipedia.org/wiki/Degree_%28angle%29). Ein voller Kreis entspricht `360deg`. Beispiele: `0deg`, `90deg`, `14.23deg`.
+  - : Repräsentiert einen Winkel in [Grad](https://en.wikipedia.org/wiki/Degree_%28angle%29). Ein Vollkreis entspricht `360deg`.
 - `grad`
-  - : Repräsentiert einen Winkel in [Gon](https://en.wikipedia.org/wiki/Gradian). Ein voller Kreis entspricht `400grad`. Beispiele: `0grad`, `100grad`, `38.8grad`.
+  - : Repräsentiert einen Winkel in [Neugrad](https://en.wikipedia.org/wiki/Gradian). Ein Vollkreis entspricht `400grad`.
 - `rad`
-  - : Repräsentiert einen Winkel in [Radianten](https://en.wikipedia.org/wiki/Radian). Ein voller Kreis sind 2π Radianten, was ungefähr `6.2832rad` entspricht. `1rad` sind 180/π Grad. Beispiele: `0rad`, `1.0708rad`, `6.2832rad`.
+  - : Repräsentiert einen Winkel im [Bogenmaß](https://en.wikipedia.org/wiki/Radian). Ein Vollkreis entspricht 2π Radiant, also ungefähr `6.2832rad`. Dabei entspricht `1rad` einem Winkel von 180/π Grad.
 - `turn`
-  - : Repräsentiert einen Winkel in einer Anzahl von Umdrehungen. Ein voller Kreis entspricht `1turn`. Beispiele: `0turn`, `0.25turn`, `1.2turn`.
+  - : Repräsentiert einen Winkel als Anzahl von Umdrehungen. Ein Vollkreis entspricht `1turn`.
+
+## Beschreibung
+
+Der Datentyp `<angle>` besteht aus einem {{cssxref("&lt;number&gt;")}}, gefolgt von einer der unten aufgeführten Einheiten. Wie bei allen Dimensionswerten steht zwischen der Einheit und der Zahl kein Leerzeichen.
+
+```css
+/* Degrees */
+0deg
+14.23deg
+360deg
+
+/* Gradians */
+0grad
+-100grad
+38.8grad
+400grad
+
+/* Radians */
+0rad
+1.0708rad
+6.2832rad
+
+/* Turns */
+0turn
+0.25turn
+-1.2turn
+1turn
+```
+
+Auch wenn bei einigen älteren Verwendungen eine einheitslose `0` akzeptiert wird, sollten Sie bei Nullwerten immer eine Einheit angeben, beispielsweise `0deg`, `0grad`, `0rad` oder `0turn`.
+
+Optional kann dem Winkel ein einzelnes `+`- oder `-`-Zeichen vorangestellt werden. Positive Zahlen repräsentieren Winkel im Uhrzeigersinn, negative Zahlen Winkel gegen den Uhrzeigersinn. Winkel können durch verschiedene Werte dargestellt werden, die im Allgemeinen gleichwertig sind. Beispielsweise entspricht `90deg` dem Wert `-270deg`, und `1turn` entspricht `4turn`. Bei Animationen oder Übergängen von `<angle>`-Werten können solche Werte jedoch sehr unterschiedliche Effekte erzeugen. Zwischen zwei Werten von `90deg` findet beispielsweise kein Übergang statt, während eine Animation zwischen den im Allgemeinen gleichwertigen Werten `90deg` und `-270deg` eine vollständige Umdrehung erzeugt.
 
 ## Beispiele
 
-### Setzen eines rechten Winkels im Uhrzeigersinn
+### Einen rechten Winkel im Uhrzeigersinn festlegen
 
 <table class="standard-table">
   <tbody>
     <tr>
-      <td><img class="default internal" src="angle90.png" alt="Ein Diagramm, das eine 90-Grad-Drehung im Uhrzeigersinn entlang eines Kreises vom obersten Punkt zum rechten Punkt zeigt." /></td>
+      <td><img class="default internal" src="angle90.png" alt="Ein Diagramm, das eine Drehung um 90 Grad im Uhrzeigersinn entlang eines Kreises zeigt, vom obersten zum äußersten rechten Punkt." /></td>
       <td><code>90deg = 100grad = 0.25turn ≈ 1.5708rad</code></td>
     </tr>
   </tbody>
 </table>
 
-### Setzen eines geraden Winkels
+### Einen gestreckten Winkel festlegen
 
 <table class="standard-table">
   <tbody>
     <tr>
-      <td><img class="default internal" src="angle180.png" alt="Ein Diagramm, das eine 180-Grad-Drehung im Uhrzeigersinn entlang eines Kreises vom obersten Punkt zum untersten Punkt zeigt." /></td>
+      <td><img class="default internal" src="angle180.png" alt="Ein Diagramm, das eine Drehung um 180 Grad im Uhrzeigersinn entlang eines Kreises zeigt, vom obersten zum untersten Punkt." /></td>
       <td><code>180deg = 200grad = 0.5turn ≈ 3.1416rad</code></td>
     </tr>
   </tbody>
 </table>
 
-### Setzen eines rechten Winkels gegen den Uhrzeigersinn
+### Einen rechten Winkel gegen den Uhrzeigersinn festlegen
 
 <table class="standard-table">
   <tbody>
     <tr>
-      <td><img class="default internal" src="angleminus90.png" alt="Ein Diagramm, das eine 90-Grad-Drehung gegen den Uhrzeigersinn entlang eines Kreises vom obersten Punkt zum linken Punkt zeigt." /></td>
+      <td><img class="default internal" src="angleminus90.png" alt="Ein Diagramm, das eine Drehung um 90 Grad gegen den Uhrzeigersinn entlang eines Kreises zeigt, vom obersten zum äußersten linken Punkt." /></td>
       <td><code>-90deg = -100grad = -0.25turn ≈ -1.5708rad</code></td>
     </tr>
   </tbody>
 </table>
 
-### Setzen eines Nullwinkels
+### Einen Nullwinkel festlegen
 
 <table class="standard-table">
   <tbody>
     <tr>
-      <td><img class="default internal" src="angle0.png" alt="Ein Diagramm, das eine 0-Grad-Drehung zeigt. Es gibt keine Bewegung." /></td>
+      <td><img class="default internal" src="angle0.png" alt="Ein Diagramm, das eine Drehung um 0 Grad zeigt. Es findet keine Bewegung statt." /></td>
       <td><code>0deg = 0grad = 0turn = 0rad</code></td>
     </tr>
   </tbody>
@@ -118,8 +183,9 @@ Optional kann einem Wert ein einfaches `+` oder `-` Zeichen vorangestellt werden
 ## Siehe auch
 
 - [CSS-Datentypen](/de/docs/Web/CSS/Reference/Values/Data_types)
-- Der {{cssxref("gradient")}} Typ
-- CSS-Drehtransformationen: [`rotate()`](/de/docs/Web/CSS/Reference/Values/transform-function/rotate), [`rotate3d()`](/de/docs/Web/CSS/Reference/Values/transform-function/rotate3d), [`rotateX()`](/de/docs/Web/CSS/Reference/Values/transform-function/rotateX), [`rotateY()`](/de/docs/Web/CSS/Reference/Values/transform-function/rotateY), und [`rotateZ()`](/de/docs/Web/CSS/Reference/Values/transform-function/rotateZ)
-- [CSS-Transformationen](/de/docs/Web/CSS/Guides/Transforms)
-- [Verwendung von CSS-Transformationen](/de/docs/Web/CSS/Guides/Transforms/Using)
-- [Verwendung von CSS-Gradienten](/de/docs/Web/CSS/Guides/Images/Using_gradients)
+- Der Typ {{cssxref("gradient")}}
+- [CSS-Verläufe verwenden](/de/docs/Web/CSS/Guides/Images/Using_gradients)
+- CSS-Rotationstransformationen: [`rotate()`](/de/docs/Web/CSS/Reference/Values/transform-function/rotate), [`rotate3d()`](/de/docs/Web/CSS/Reference/Values/transform-function/rotate3d), [`rotateX()`](/de/docs/Web/CSS/Reference/Values/transform-function/rotateX), [`rotateY()`](/de/docs/Web/CSS/Reference/Values/transform-function/rotateY) und [`rotateZ()`](/de/docs/Web/CSS/Reference/Values/transform-function/rotateZ)
+- [CSS-Transformationen verwenden](/de/docs/Web/CSS/Guides/Transforms/Using)
+- Das Modul [CSS-Transformationen](/de/docs/Web/CSS/Guides/Transforms)
+- Das Modul [CSS-Werte und -Einheiten](/de/docs/Web/CSS/Guides/Values_and_units)

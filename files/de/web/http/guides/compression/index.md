@@ -1,75 +1,154 @@
 ---
-title: Kompression in HTTP
+title: Komprimierung in HTTP
 slug: Web/HTTP/Guides/Compression
 l10n:
-  sourceCommit: 56f3d7018159127dbe92842413fb45d0aa7e8193
+  sourceCommit: 27483a45834696d16c25960abf2035f5a451b297
 ---
 
-**Kompression** ist ein wichtiger Weg, um die Leistung einer Website zu steigern. Bei einigen Dokumenten kann eine Größenreduzierung von bis zu 70% den Bedarf an Bandbreitenkapazität senken. Im Laufe der Jahre wurden Algorithmen effizienter, und neue werden von Clients und Servern unterstützt.
+**Komprimierung** ist eine wichtige Möglichkeit, die Leistung einer Website zu verbessern. Bei manchen Dokumenten reduziert sie die Größe um bis zu 70 % und senkt so den Bedarf an Bandbreite. Im Laufe der Jahre sind die Algorithmen effizienter geworden, und Clients und Server unterstützen neue Verfahren.
 
-In der Praxis müssen Webentwickler keine Kompressionsmechanismen implementieren, da sowohl Browser als auch Server diese bereits implementiert haben. Sie müssen jedoch sicherstellen, dass der Server entsprechend konfiguriert ist. Die Kompression erfolgt auf drei verschiedenen Ebenen:
+In der Praxis müssen Webentwickler Komprimierungsmechanismen nicht selbst implementieren: Browser und Server bringen sie bereits mit. Sie müssen jedoch sicherstellen, dass der Server entsprechend konfiguriert ist. Komprimierung findet auf drei verschiedenen Ebenen statt:
 
-- Erstens werden einige Dateiformate mit spezifischen optimierten Methoden komprimiert,
-- dann kann eine allgemeine Kompression auf HTTP-Ebene erfolgen (die Ressource wird von Ende zu Ende komprimiert übertragen),
-- und schließlich kann die Kompression auf Verbindungsebene zwischen zwei Knoten einer HTTP-Verbindung definiert werden.
+- Zunächst werden manche Dateiformate mit speziell dafür optimierten Verfahren komprimiert.
+- Anschließend kann eine allgemeine Komprimierung auf HTTP-Ebene erfolgen: Die Ressource wird durchgehend komprimiert übertragen.
+- Schließlich kann Komprimierung auf Verbindungsebene zwischen zwei Knoten einer HTTP-Verbindung stattfinden.
 
-## Dateiformatkompression
+## Komprimierung von Dateiformaten
 
-Jeder Datentyp enthält eine gewisse Redundanz, also _verschwendeten Speicherplatz_. Während Texte typischerweise bis zu 60% Redundanz aufweisen können, kann diese Rate bei einigen anderen Medien wie Audio und Video viel höher sein. Im Gegensatz zu Text verwenden diese anderen Medientypen viel Speicherplatz zur Datenspeicherung, und der Bedarf, Speicher zu optimieren und Platz zu sparen, war frühzeitig offensichtlich. Ingenieure haben den für diesen speziellen Zweck entwickelten optimierten Kompressionsalgorithmus für Dateiformate entworfen. Kompressionsalgorithmen für Dateien können in zwei breite Kategorien unterteilt werden:
+Jeder Datentyp enthält eine gewisse Redundanz, also _ungenutzten Platz_. Bei Text kann der Anteil redundanter Daten bis zu 60 % betragen; bei anderen Medien wie Audio und Video kann er noch deutlich höher sein. Anders als Text benötigen diese Medientypen viel Speicherplatz. Daher wurde früh deutlich, dass ihre Speicherung optimiert und Platz eingespart werden musste. Ingenieure entwickelten dafür Komprimierungsalgorithmen, die auf bestimmte Dateiformate zugeschnitten sind. Diese Algorithmen lassen sich in zwei große Kategorien einteilen:
 
-- _Verlustfreie Kompression_, bei der der Kompressions-Dekompessions-Zyklus die wiederhergestellten Daten nicht verändert. Sie stimmen Byte für Byte mit dem Original überein.
-  Für Bilder verwenden `gif` oder `png` verlustfreie Kompression.
-- _Verlustbehaftete Kompression_, bei der der Zyklus die Originaldaten auf eine (hoffentlich) für den Benutzer unmerkliche Weise verändert.
-  Videoformate im Web sind verlustbehaftet; das `jpeg`-Bildformat ist ebenfalls verlustbehaftet.
+- _Verlustfreie Komprimierung_: Die Daten bleiben nach dem Komprimieren und Dekomprimieren unverändert. Sie stimmen Byte für Byte mit dem Original überein.
+  Bei Bildern verwenden `gif` und `png` verlustfreie Komprimierung.
+- _Verlustbehaftete Komprimierung_: Die Originaldaten werden dabei auf eine Weise verändert, die für Nutzer möglichst nicht wahrnehmbar ist.
+  Videoformate im Web sind verlustbehaftet; auch das Bildformat `jpeg` ist verlustbehaftet.
 
-Einige Formate können für sowohl verlustfreie als auch verlustbehaftete Kompression verwendet werden, wie `webp`, und in der Regel kann der verlustbehaftete Algorithmus so konfiguriert werden, dass er mehr oder weniger komprimiert, was natürlich zu weniger oder mehr Qualität führt. Für eine bessere Leistung einer Website ist es ideal, so weit wie möglich zu komprimieren, während ein akzeptables Qualitätsniveau beibehalten wird. Bei Bildern kann ein durch ein Tool generiertes Bild nicht ausreichend für das Web optimiert sein; es wird empfohlen, Tools zu verwenden, die so weit wie möglich mit der erforderlichen Qualität komprimieren. Es gibt [zahlreiche Tools](https://www.creativebloq.com/design/image-compression-tools-1132865), die dafür spezialisiert sind.
+Einige Formate, etwa `webp`, unterstützen sowohl verlustfreie als auch verlustbehaftete Komprimierung. Bei verlustbehafteten Verfahren lässt sich in der Regel einstellen, wie stark komprimiert wird – entsprechend steigt oder sinkt die Qualität. Für eine gute Website-Performance sollten Dateien möglichst stark komprimiert werden, ohne dass ihre Qualität unter ein akzeptables Maß fällt. Ein mit einem Werkzeug erzeugtes Bild ist möglicherweise nicht ausreichend für das Web optimiert. Es empfiehlt sich daher, Werkzeuge zu verwenden, die bei der erforderlichen Qualität möglichst stark komprimieren. Dafür gibt es [zahlreiche spezialisierte Werkzeuge](https://www.creativebloq.com/design/image-compression-tools-1132865).
 
-Verlustbehaftete Kompressionsalgorithmen sind normalerweise effizienter als verlustfreie.
+Verlustbehaftete Komprimierungsalgorithmen sind in der Regel effizienter als verlustfreie.
 
 > [!NOTE]
-> Da die Kompression bei einer bestimmten Art von Dateien besser funktioniert, bringt es in der Regel nichts, sie ein zweites Mal zu komprimieren. Tatsächlich ist dies oft kontraproduktiv, da die Kosten für den Overhead (Algorithmen benötigen in der Regel ein Wörterbuch, das zur anfänglichen Größe hinzugefügt wird) höher sein können als der zusätzliche Gewinn durch die Kompression, was zu einer größeren Datei führt. Verwenden Sie die beiden folgenden Techniken nicht für Dateien in einem komprimierten Format.
+> Da Komprimierungsverfahren auf bestimmte Dateitypen abgestimmt sind, bringt eine zweite Komprimierung normalerweise keinen Vorteil. Sie ist sogar oft kontraproduktiv: Der zusätzliche Aufwand – etwa für ein Wörterbuch, das die Ausgangsgröße erhöht – kann größer sein als die zusätzliche Einsparung. Die Datei wird dann größer. Verwenden Sie die beiden folgenden Verfahren nicht für Dateien in einem bereits komprimierten Format.
 
-## End-to-End-Kompression
+## Ende-zu-Ende-Komprimierung
 
-Bei der Kompression liegt bei der End-to-End-Kompression das größte Leistungspotenzial für Websites. End-to-End-Kompression bezieht sich auf eine Kompression des Nachrichtentextes, die vom Server durchgeführt und unverändert belassen wird, bis er den Client erreicht. Was auch immer die Zwischenknoten sind, sie lassen den Text unberührt.
+Die größten Leistungsverbesserungen für Websites lassen sich durch Ende-zu-Ende-Komprimierung erzielen. Dabei komprimiert der Server den Body einer Nachricht. Dieser bleibt unverändert, bis er den Client erreicht: Zwischenliegende Knoten verändern ihn nicht.
 
-![Ein Server, der einen komprimierten HTTP-Text an einen Client über Netzwerk-Knoten sendet. Der Text wird auf keiner Station im Netzwerk dekomprimiert, bevor er den Client erreicht.](httpenco1.svg)
+<!--
+%%{init: { "sequence": { "wrap": true, "width": 175, "noteAlign": "center", "messageAlign": "left" }} }%%
 
-Alle modernen Browser und Server unterstützen dies, und das Einzige, was verhandelt werden muss, ist der zu verwendende Kompressionsalgorithmus. Diese Algorithmen sind für Text optimiert. In den 1990er Jahren entwickelte sich die Kompressionstechnologie schnell weiter, und zahlreiche aufeinanderfolgende Algorithmen wurden zu den möglichen Auswahlmöglichkeiten hinzugefügt. Heutzutage sind nur zwei relevant: `gzip`, der am häufigsten verwendete, und `br`, der neue Herausforderer.
+sequenceDiagram
+    participant Client
+    participant Proxy1 as Proxy
+    participant Proxy2 as Proxy
+    participant Server
 
-Um den zu verwendenden Algorithmus auszuwählen, nutzen Browser und Server die [proaktive Inhaltsverhandlung](/de/docs/Web/HTTP/Guides/Content_negotiation). Der Browser sendet einen {{HTTPHeader("Accept-Encoding")}}-Header mit den unterstützten Algorithmen und deren Priorität, der Server wählt einen aus, verwendet ihn zur Kompression des Antworttexts und verwendet den {{HTTPHeader("Content-Encoding")}}-Header, um dem Browser den gewählten Algorithmus mitzuteilen. Da die Inhaltsverhandlung verwendet wurde, um anhand der Kodierung eine Repräsentation auszuwählen, muss der Server einen {{HTTPHeader("Vary")}}-Header senden, der mindestens {{HTTPHeader("Accept-Encoding")}} enthält; auf diese Weise können Caches die verschiedenen Repräsentationen der Ressource zwischenspeichern.
+    Note over Client: Resource requested.
+    Client->>Server:
+    Note over Server: Resource is compressed and returned.
+    Server->>Client:
+    Note over Proxy1,Proxy2: Intermediate nodes do not uncompress the body.
+    Note over Client: Client decompresses the body.
+-->
 
-![Ein Client, der Inhalte mit einem 'Accept-Encoding: br, gzip'-Header anfordert. Der Server antwortet mit einem unter Verwendung des Brotli-Algorithmus komprimierten Text und den erforderlichen 'Content-Encoding'- und 'Vary'-Headern.](httpcompression1.svg)
+![Ein Server sendet einen komprimierten HTTP-Body über Netzwerkknoten an einen Client. Der Body wird an keinem Zwischenknoten dekomprimiert, sondern erst beim Client.](httpenco1.svg)
 
-Da Kompression wesentliche Leistungssteigerungen bietet, wird empfohlen, sie für alle Dateien mit Ausnahme von bereits komprimierten wie Bilder, Audiodateien und Videos zu aktivieren.
+Alle modernen Browser und Server unterstützen Ende-zu-Ende-Komprimierung. Sie müssen lediglich aushandeln, welcher Komprimierungsalgorithmus verwendet wird. Diese Algorithmen sind für Text optimiert. In den 1990er-Jahren entwickelte sich die Komprimierungstechnik rasch weiter, und zahlreiche aufeinanderfolgende Algorithmen kamen als Optionen hinzu. Heute sind nur noch zwei relevant: `gzip` als verbreitetster Algorithmus und `br` als neuerer Herausforderer.
 
-Apache unterstützt Kompression und verwendet [mod_deflate](https://httpd.apache.org/docs/current/mod/mod_deflate.html); für Nginx gibt es [ngx_http_gzip_module](https://nginx.org/en/docs/http/ngx_http_gzip_module.html); für IIS das [`<httpCompression>`](https://learn.microsoft.com/en-us/iis/configuration/system.webServer/httpCompression/) Element.
+Zur Auswahl des Algorithmus verwenden Browser und Server die [proaktive Inhaltsaushandlung](/de/docs/Web/HTTP/Guides/Content_negotiation). Der Browser sendet einen {{HTTPHeader("Accept-Encoding")}}-Header mit den unterstützten Algorithmen und deren Priorität. Der Server wählt einen davon aus, komprimiert damit den Body der Antwort und teilt dem Browser seine Wahl über den {{HTTPHeader("Content-Encoding")}}-Header mit. Da die Repräsentation anhand ihrer Kodierung ausgehandelt wurde, muss der Server in der Antwort außerdem einen {{HTTPHeader("Vary")}}-Header senden, der mindestens {{HTTPHeader("Accept-Encoding")}} enthält. So können Caches die verschiedenen Repräsentationen der Ressource zwischenspeichern.
 
-## Transport von Kompressionswörterbüchern
+<!--
+%%{init: { "sequence": { "wrap": true, "width":380, "noteAlign": "center", "messageAlign": "left" }} }%%
 
-Moderne Kompressionsformate wie {{Glossary("Brotli_compression", "Brotli-Kompression")}} und {{Glossary("Zstandard_compression", "Zstandard-Kompression")}} können Wörterbücher mit häufig verwendeten Daten nutzen, um die Kompression weiter zu erhöhen, indem diese innerhalb der komprimierten Datei referenziert werden. Typischerweise wird bei HTTP-Antworten das vordefinierte statische Wörterbuch verwendet, das in diesem Format enthalten ist (zum Beispiel [das Brotli-statistische Wörterbuch ist im Quellcode verfügbar](https://github.com/google/brotli/blob/master/csharp/org/brotli/dec/Dictionary.cs)).
+sequenceDiagram
+    participant Client
+    participant Server
 
-Der [Transport von Kompressionswörterbüchern](/de/docs/Web/HTTP/Guides/Compression_dictionary_transport) ermöglicht es einem Entwickler, eine Ressource anzugeben, die als Wörterbuch für zukünftige Anfragen verwendet werden kann. Dies kann entweder eine spezifische Wörterbuchdatei oder eine vorhandene Ressource sein (zum Beispiel, indem `app.v1.js` als Wörterbuch beim Herunterladen von `app.v2.js` verwendet wird). Dies verbessert typischerweise die Kompression und damit die Ladezeit. Im Beispiel `app.vX.js` würde der größte Teil des Downloads nur aus dem Delta zwischen den beiden Versionen bestehen, und die gemeinsamen Bytes könnten aus der bereits heruntergeladenen `app.v1.js`-Datei referenziert werden.
+    Note over Client: The client signifies its ability to understand two compression algorithms.
+    Client->>Server: GET /doc HTTP/1.1<br/>Accept-Encoding: br, gzip
+    Note over Server: The resource is sent compressed. The Vary header indicates that content negotiation has been used to select the algorithm.
+    Server->>Client: HTTP/1.1 200 OK<br/>Content-Encoding: br<br/>Vary: Accept-Encoding
+-->
 
-## Hop-by-Hop-Kompression
+![Ein Client fordert Inhalte mit dem Header „Accept-Encoding: br, gzip“ an. Der Server antwortet mit einem per Brotli komprimierten Body sowie den erforderlichen Headern „Content-Encoding“ und „Vary“.](httpcompression1.svg)
 
-Die Hop-by-Hop-Kompression unterscheidet sich von der End-to-End-Kompression durch ein fundamentales Element: Die Kompression erfolgt nicht an der Ressource auf dem Server, wodurch eine spezifische Darstellung erzeugt wird, die dann übertragen wird, sondern an dem Nachrichtentext zwischen zwei Knoten auf dem Weg zwischen dem Client und dem Server. Verbindungen zwischen aufeinanderfolgenden Zwischenknoten können eine _unterschiedliche_ Kompression anwenden.
+Da Komprimierung die Leistung deutlich verbessert, empfiehlt es sich, sie für alle Dateien zu aktivieren – außer für bereits komprimierte Dateien wie Bilder, Audiodateien und Videos.
 
-![Ein Server, der einen unkomprimierten HTTP-Text an einen Client über Netzwerk-Knoten sendet. Der Text wird von Knoten im Netzwerk entsprechend den 'Transfer-Encoding'-Headern vor dem Erreichen des Clients komprimiert und dekomprimiert.](httpte1.svg)
+Apache unterstützt Komprimierung über [mod_deflate](https://httpd.apache.org/docs/current/mod/mod_deflate.html), Nginx über [ngx_http_gzip_module](https://nginx.org/en/docs/http/ngx_http_gzip_module.html) und IIS über das Element [`<httpCompression>`](https://learn.microsoft.com/en-us/iis/configuration/system.webServer/httpCompression/).
 
-Um dies zu tun, verwendet HTTP einen Mechanismus, der der Inhaltsverhandlung für die End-to-End-Kompression ähnlich ist: Der Knoten, der die Anfrage überträgt, signalisiert seinen Willen mit dem {{HTTPHeader("TE")}}-Header und der andere Knoten wählt die geeignete Methode aus, wendet sie an und gibt seine Wahl mit dem {{HTTPHeader("Transfer-Encoding")}}-Header an.
+## Übertragung von Komprimierungswörterbüchern
 
-In der Praxis ist die Hop-by-Hop-Kompression für Server und Clients transparent und wird selten verwendet. {{HTTPHeader("TE")}} und {{HTTPHeader("Transfer-Encoding")}} werden hauptsächlich verwendet, um eine Antwort in Teilen zu senden, sodass Sie mit der Übertragung einer Ressource beginnen können, ohne deren Länge zu kennen.
+Moderne Komprimierungsformate wie {{Glossary("Brotli_compression", "Brotli-Komprimierung")}} und {{Glossary("Zstandard_compression", "Zstandard-Komprimierung")}} können Wörterbücher mit häufig verwendeten Daten nutzen. Dadurch lässt sich eine stärkere Komprimierung erzielen, als wenn nur auf Daten innerhalb der zu komprimierenden Datei verwiesen wird. Bei HTTP-Antworten wird dafür üblicherweise das im jeweiligen Format enthaltene vordefinierte statische Wörterbuch verwendet. Beispielsweise ist [das statische Brotli-Wörterbuch im Quellcode verfügbar](https://github.com/google/brotli/blob/master/csharp/org/brotli/dec/Dictionary.cs).
 
-Beachten Sie, dass die Verwendung von {{HTTPHeader("Transfer-Encoding")}} und Kompression auf Hop-Ebene so selten ist, dass die meisten Server, wie Apache, Nginx oder IIS, keine einfache Möglichkeit haben, es zu konfigurieren. Eine solche Konfiguration erfolgt normalerweise auf Proxy-Ebene.
+Mit [Compression Dictionary Transport](/de/docs/Web/HTTP/Guides/Compression_dictionary_transport) können Entwickler eine Ressource festlegen, die bei späteren Anfragen als Wörterbuch dient. Das kann eine eigens dafür vorgesehene Wörterbuchdatei oder eine bereits vorhandene Ressource sein – beispielsweise `app.v1.js` als Wörterbuch beim Herunterladen von `app.v2.js`. Dadurch verbessern sich in der Regel die Komprimierung und somit die Ladezeit. Im Beispiel mit `app.vX.js` müsste größtenteils nur der Unterschied zwischen den beiden Versionen heruntergeladen werden. Für die gemeinsamen Bytes könnte auf die bereits heruntergeladene Datei `app.v1.js` verwiesen werden.
+
+## Hop-by-Hop-Komprimierung
+
+Die Hop-by-Hop-Komprimierung ähnelt der Ende-zu-Ende-Komprimierung, unterscheidet sich aber in einem wesentlichen Punkt: Nicht der Server komprimiert die Ressource und erstellt damit eine Repräsentation, die anschließend übertragen wird. Stattdessen wird der Body der Nachricht zwischen jeweils zwei Knoten auf dem Weg zwischen Client und Server komprimiert. Aufeinanderfolgende Verbindungen zwischen Zwischenknoten können dabei _unterschiedliche_ Komprimierungsverfahren verwenden.
+
+<!--
+%%{init: { "sequence": { "wrap": true, "width": 130, "noteAlign": "center", "messageAlign": "left" }} }%%
+
+sequenceDiagram
+    participant Client
+    participant N1 as Node
+    participant N2 as Node
+    participant N3 as Node
+    participant Server
+
+    Client->>N1: Uncompressed
+    Note left of Client: Client sends an uncompressed body.
+    Note over N1,N3: Intermediate nodes send the body with or without compression on a hop-by-hop basis.
+    N1->>N2: Uncompressed
+    N2->>N3: Compressed
+    N3->>Server: Uncompressed
+    Note right of Server: The server receives an uncompressed body.
+-->
+
+![Ein Server sendet einen unkomprimierten HTTP-Body über Netzwerkknoten an einen Client. Je nach den „Transfer-Encoding“-Headern komprimieren und dekomprimieren Knoten im Netzwerk den Body, bevor er den Client erreicht.](httpte1.svg)
+
+Dafür verwendet HTTP einen Mechanismus, der der Inhaltsaushandlung bei der Ende-zu-Ende-Komprimierung ähnelt: Der Knoten, der die Anfrage überträgt, signalisiert mit dem {{HTTPHeader("TE")}}-Header, welche Verfahren er unterstützt. Der andere Knoten wählt ein geeignetes Verfahren aus, wendet es an und gibt seine Wahl im {{HTTPHeader("Transfer-Encoding")}}-Header an.
+
+<!--
+%%{init: { "sequence": { "wrap": true, "width": 175, "noteAlign": "center" }} }%%
+
+sequenceDiagram
+    participant Client
+    participant Node1 as Node
+    participant Node2 as Node
+    participant Server
+
+    Note over Client: Request message
+    Client->>Node1: GET /doc HTTP/1.1
+
+    Note over Node1: Shows support for compression while forwarding message.
+    Node1->>Node2: GET /doc HTTP/1.1<br/>TE: gzip, br
+
+    Note over Node2: Forwards message
+    Node2->>Server: GET /doc HTTP/1.1
+
+    Note over Server: Returns resource in an uncompressed body.
+    Server->>Node2: HTTP/1.1 200 OK
+
+    Note over Node2: Compresses body and forwards message.
+    Node2->>Node1: HTTP/1.1 200 OK<br/>Transfer-Encoding: br
+
+    Note over Node1: Decompresses resource and returns message to Client.
+    Node1->>Client: HTTP/1.1 200 OK
+-->
+
+![Ein Client fordert Inhalte von einem Server an, ohne Header zur Komprimierung zu senden. Der Server antwortet mit einem unkomprimierten Body. Knoten im Netzwerk komprimieren und dekomprimieren den Body, bevor er den Client erreicht.](httpcomp2.svg)
+
+In der Praxis ist die Hop-by-Hop-Komprimierung für Server und Client transparent und wird selten verwendet. {{HTTPHeader("TE")}} und {{HTTPHeader("Transfer-Encoding")}} werden hauptsächlich verwendet, um Antworten in Chunks zu senden. So kann die Übertragung einer Ressource beginnen, ohne dass ihre Länge bekannt ist.
+
+Die Verwendung von {{HTTPHeader("Transfer-Encoding")}} und Komprimierung zwischen einzelnen Knoten ist so selten, dass die meisten Server – etwa Apache, Nginx und IIS – keine einfache Möglichkeit zur Konfiguration bieten. Eine solche Konfiguration erfolgt üblicherweise auf Proxy-Ebene.
 
 ## Siehe auch
 
-- [Leitfaden für den Transport von Kompressionswörterbüchern](/de/docs/Web/HTTP/Guides/Compression_dictionary_transport)
-- Glossarbegriffe:
-  - {{Glossary("Brotli_compression", "Brotli-Kompression")}}
-  - {{Glossary("Gzip_compression", "Gzip-Kompression")}}
-  - {{Glossary("Lossless_compression", "Verlustfreie Kompression")}}
-  - {{Glossary("Lossy_compression", "Verlustbehaftete Kompression")}}
-  - {{Glossary("Zstandard_compression", "Zstandard-Kompression")}}
-  - {{Glossary("Compression_Dictionary_Transport", "Transport von Kompressionswörterbüchern")}}
+- [Leitfaden zu Compression Dictionary Transport](/de/docs/Web/HTTP/Guides/Compression_dictionary_transport)
+- Glossareinträge:
+  - {{Glossary("Brotli_compression", "Brotli-Komprimierung")}}
+  - {{Glossary("Gzip_compression", "Gzip-Komprimierung")}}
+  - {{Glossary("Lossless_compression", "Verlustfreie Komprimierung")}}
+  - {{Glossary("Lossy_compression", "Verlustbehaftete Komprimierung")}}
+  - {{Glossary("Zstandard_compression", "Zstandard-Komprimierung")}}
+  - {{Glossary("Compression_Dictionary_Transport", "Compression Dictionary Transport")}}

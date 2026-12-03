@@ -1,12 +1,12 @@
 ---
-title: "`circle()` CSS-Funktion"
+title: "`circle()`-CSS-Funktion"
 short-title: circle()
 slug: Web/CSS/Reference/Values/basic-shape/circle
 l10n:
-  sourceCommit: 30e0adab23668217555b7ed37df7e6e61b002bf3
+  sourceCommit: fd1c7246843187a9f7c126991d18be6feb829267
 ---
 
-Die **`circle()`** [CSS](/de/docs/Web/CSS) [Funktion](/de/docs/Web/CSS/Reference/Values/Functions) definiert einen Kreis unter Verwendung eines Radius und einer Position. Sie ist einer der {{cssxref("basic-shape")}} Datentypen.
+Die **`circle()`**-[CSS](/de/docs/Web/CSS)-[Funktion](/de/docs/Web/CSS/Reference/Values/Functions) definiert einen Kreis anhand eines Radius und einer Position. Sie gehört zu den {{cssxref("basic-shape")}}-Datentypen.
 
 {{InteractiveExample("CSS Demo: circle()")}}
 
@@ -52,6 +52,16 @@ clip-path: circle(closest-corner at 70% 70%);
 }
 ```
 
+## Zugehörige Eigenschaften
+
+Diese Funktion kann als Wert für die folgenden CSS-Eigenschaften verwendet werden:
+
+- {{cssxref("border-shape")}}
+- {{cssxref("clip-path")}}
+- {{cssxref("offset")}}
+- {{cssxref("offset-path")}}
+- {{cssxref("shape-outside")}}
+
 ## Syntax
 
 ```css
@@ -63,18 +73,18 @@ border-shape: circle(60%);
 ### Werte
 
 - `<shape-radius>`
-  - : Dies kann eine {{cssxref("length")}}, ein {{cssxref("percentage")}}, oder einer der folgenden Schlüsselwortwerte sein:
+  - : Dies kann ein {{cssxref("length")}}-Wert, ein {{cssxref("percentage")}}-Wert oder einer der folgenden Schlüsselwortwerte sein:
     - `closest-side`
-      - : Der Radius ist die Länge vom Mittelpunkt des Kreises zur nächstgelegenen Seite der Referenzbox, sodass die Grenze des Kreises genau diese Seite berührt.
+      - : Der Radius entspricht dem Abstand vom Mittelpunkt des Kreises zur nächstgelegenen Seite der Referenzbox, sodass der Kreisrand diese Seite gerade berührt.
     - `farthest-side`
-      - : Der Radius ist die Länge vom Mittelpunkt des Kreises zur entferntesten Seite der Referenzbox, sodass die Grenze des Kreises genau diese Seite berührt.
+      - : Der Radius entspricht dem Abstand vom Mittelpunkt des Kreises zur am weitesten entfernten Seite der Referenzbox, sodass der Kreisrand diese Seite gerade berührt.
     - `closest-corner`
-      - : Der Radius ist die Länge vom Mittelpunkt des Kreises zur nächstgelegenen Ecke der Referenzbox, sodass die Grenze des Kreises durch diese Ecke verläuft.
+      - : Der Radius entspricht dem Abstand vom Mittelpunkt des Kreises zur nächstgelegenen Ecke der Referenzbox, sodass der Kreisrand durch diese Ecke verläuft.
     - `farthest-corner`
-      - : Der Radius ist die Länge vom Mittelpunkt des Kreises zur entferntesten Ecke der Referenzbox, sodass die Grenze des Kreises durch diese Ecke verläuft.
+      - : Der Radius entspricht dem Abstand vom Mittelpunkt des Kreises zur am weitesten entfernten Ecke der Referenzbox, sodass der Kreisrand durch diese Ecke verläuft.
 
 - `<position>`
-  - : Verschiebt den Mittelpunkt des Kreises. Kann eine {{cssxref("length")}}, ein {{cssxref("percentage")}} oder ein Wert wie `left` sein. Der `<position>`-Wert wird auf center gesetzt, wenn er weggelassen wird.
+  - : Verschiebt den Mittelpunkt des Kreises. Dies kann ein {{cssxref("length")}}-Wert, ein {{cssxref("percentage")}}-Wert oder ein Wert wie `left` sein. Wird `<position>` weggelassen, ist der Standardwert `center`.
 
 ## Formale Syntax
 
@@ -84,7 +94,7 @@ border-shape: circle(60%);
 
 ### Einfacher Kreis
 
-Im untenstehenden Beispiel hat die Eigenschaft {{cssxref("shape-outside")}} den Wert `circle(50%)`, wodurch ein Kreis auf einem umflossenen Element definiert wird, um den der Text herumfließt.
+Im folgenden Beispiel hat die Eigenschaft {{cssxref("shape-outside")}} den Wert `circle(50%)`. Dadurch wird auf einem gefloateten Element ein Kreis definiert, um den der Text fließt.
 
 ```html live-sample___circle
 <div class="box">
@@ -117,14 +127,14 @@ img {
 
 {{EmbedLiveSample("circle", "", "300px")}}
 
-### Interaktives Beispiel für Radius-Schlüsselwörter
+### Interaktives Beispiel zu Radius-Schlüsselwörtern
 
-Dieses Beispiel ermöglicht es Ihnen, die Wirkung der Verschiebung des Kreismittelpunktes zu testen, wenn eines der vier `<shape-radius>`-Schlüsselwörter verwendet wird.
+In diesem Beispiel können Sie testen, wie sich eine Verschiebung des Kreismittelpunkts bei jedem der vier `<shape-radius>`-Schlüsselwörter auswirkt.
 
 #### HTML
 
-Das HTML definiert zunächst Steuerungen zur Auswahl eines gewählten Radius-Schlüsselwortes und zur Festlegung der Position, an der der Kreis angezeigt werden soll, gefolgt von einem {{htmlelement("pre")}}-Element zur Anzeige des {{cssxref("clip-path")}}, das die Steuerungswerte auswählen.
-Danach wird ein `#support-note`-Element bereitgestellt, um anzuzeigen, wann bestimmte Radius-Schlüsselwörter nicht unterstützt werden.
+Das HTML definiert zunächst Steuerelemente zum Auswählen eines Radius-Schlüsselworts und zum Festlegen der Position, an der der Kreis angezeigt werden soll. Darauf folgt ein {{htmlelement("pre")}}-Element, das den durch die Steuerelemente ausgewählten Wert von {{cssxref("clip-path")}} anzeigt.
+Anschließend wird ein `#support-note`-Element bereitgestellt, das darauf hinweist, wenn bestimmte Radius-Schlüsselwörter nicht unterstützt werden.
 
 ```html live-sample___circle-keywords-interactive
 <div class="controls">
@@ -156,9 +166,9 @@ Danach wird ein `#support-note`-Element bereitgestellt, um anzuzeigen, wann best
 <p id="support-note"></p>
 ```
 
-Das HTML definiert dann eine Anzahl von {{htmlelement("div")}}-Elementen, die verwendet werden, um den Kreis, die Referenzbox und den Mittelpunkt-Marker darzustellen.
-Die wichtigsten Elemente sind die Referenzbox (`#refbox`) und das darin enthaltene `.fill`-Element, die den gezeichneten Verlauf definieren (wie im folgenden CSS-Abschnitt erörtert).
-Ein `clipPath` wird im JavaScript auf die Referenzbox gesetzt, um diesen Verlauf zu einer kreisförmigen Form zu begrenzen.
+Danach definiert das HTML mehrere {{htmlelement("div")}}-Elemente, mit denen der Kreis, die Referenzbox und die Markierung des Mittelpunkts dargestellt werden.
+Die wichtigsten Elemente sind die Referenzbox (`#refbox`) und das darin enthaltene `.fill`-Element. Sie definieren den gezeichneten Verlauf (wie im folgenden CSS-Abschnitt beschrieben).
+JavaScript setzt `clipPath` auf der Referenzbox, um den Verlauf auf eine Kreisform zuzuschneiden.
 
 ```html live-sample___circle-keywords-interactive
 <div class="canvas">
@@ -170,14 +180,14 @@ Ein `clipPath` wird im JavaScript auf die Referenzbox gesetzt, um diesen Verlauf
 </div>
 ```
 
-Beachten Sie, dass die `.outline` und `.center-marker` bereitgestellt werden, um das Erkennen der Referenzbox und des Kresimittelpunktes zu erleichtern, die ansonsten unsichtbar wären.
-Das `.outline`-Element muss nach `#refbox` im Markup platziert werden: Da es selbst nicht abgeschnitten ist, bedeutet das Zeichnen nach der Referenzbox, dass sein gestrichelter Rahmen immer über dem `.fill`-Verlauf gerendert wird, auch wenn der beschneidende Kreis über die Referenzbox hinausgeht.
+Beachten Sie, dass `.outline` und `.center-marker` dazu dienen, die Referenzbox und den Mittelpunkt des zugeschnittenen Kreises besser sichtbar zu machen. Andernfalls wären sie nicht zu erkennen.
+Das `.outline`-Element muss im Markup nach `#refbox` stehen: Da es selbst nicht zugeschnitten wird, sorgt die Darstellung nach der Referenzbox dafür, dass sein gestrichelter Rahmen immer über dem `.fill`-Verlauf liegt – auch wenn der zugeschnittene Kreis über die Referenzbox hinausragt.
 
 #### CSS
 
-Das CSS für das Canvas, die Referenzbox und die Füllelemente wird unten gezeigt.
-Beachten Sie, dass das `.fill` einen Verlauf definiert, der die Referenzbox überläuft, den größten Teil des Canvas füllt.
-Dies ist der Verlauf, den wir mit dem `circle()` beschneiden (wir tun dies, indem wir den CSS-Clip-Pfad dynamisch in unserem JavaScript-Code setzen).
+Das CSS für die Zeichenfläche, die Referenzbox und die Füllelemente ist unten dargestellt.
+Beachten Sie, dass `.fill` einen Verlauf definiert, der über die Referenzbox hinausragt und den Großteil der Zeichenfläche ausfüllt.
+Diesen Verlauf schneiden wir mit `circle()` zu. Dazu setzen wir den CSS-Clip-Pfad dynamisch in unserem JavaScript-Code.
 
 ```css live-sample___circle-keywords-interactive
 .canvas {
@@ -204,8 +214,8 @@ Dies ist der Verlauf, den wir mit dem `circle()` beschneiden (wir tun dies, inde
 }
 ```
 
-Das CSS für die Steuerungs- und andere Elemente wird nicht gezeigt, da es nicht erforderlich ist, um die `circle()`-Methode zu verstehen.
-Interessierte Leser können es sich im Beispiel-Spielplatz ansehen.
+Das CSS für die Steuerelemente und andere Elemente wird nicht gezeigt, da es zum Verständnis von `circle()` nicht erforderlich ist.
+Bei Interesse können Sie es im Beispiel-Playground ansehen.
 
 ```css live-sample___circle-keywords-interactive hidden
 body {
@@ -267,7 +277,7 @@ body {
 
 #### JavaScript
 
-Zuerst holen wir uns Verweise auf jedes der im Beispiel verwendeten Elemente.
+Zunächst rufen wir Referenzen auf alle im Beispiel verwendeten Elemente ab.
 
 ```js live-sample___circle-keywords-interactive
 const select = document.getElementById("radius-keyword");
@@ -279,8 +289,7 @@ const marker = document.getElementById("center-marker");
 const supportNote = document.getElementById("support-note");
 ```
 
-Dann definieren wir die `checkSupport()`-Funktion, die verwendet wird, um zu testen, ob jedes Radius-Schlüsselwort unterstützt wird, und die zugehörigen Auswahloptionen aktiviert/deaktiviert.
-Dies verwendet die [`CSS.supports()`](/de/docs/Web/API/CSS/supports_static)-Methode, um die Unterstützung von Schlüsselwörtern zu überprüfen.
+Dann definieren wir die Funktion `checkSupport()`. Sie prüft mit der Methode [`CSS.supports()`](/de/docs/Web/API/CSS/supports_static), ob die einzelnen Radius-Schlüsselwörter unterstützt werden, und deaktiviert die Optionen für nicht unterstützte Funktionen.
 
 ```js live-sample___circle-keywords-interactive
 function checkSupport() {
@@ -306,8 +315,8 @@ function checkSupport() {
 }
 ```
 
-Als nächstes definieren wir eine `update()`-Funktion, die immer dann aufgerufen wird, wenn die Eingabesteuerungen geändert werden.
-Diese setzt den Clip-Pfad auf der Referenzbox basierend auf dem ausgewählten Schlüsselwort und der Position und bewegt den Mittelpunkt-Marker entsprechend.
+Als Nächstes definieren wir die Funktion `update()`, die bei Änderungen an den Steuerelementen aufgerufen wird.
+Sie setzt den Clip-Pfad der Referenzbox anhand des ausgewählten Schlüsselworts und der Position und verschiebt die Markierung des Mittelpunkts entsprechend.
 
 ```js live-sample___circle-keywords-interactive
 function update() {
@@ -334,11 +343,11 @@ update();
 
 #### Ergebnis
 
-Ändern Sie die Position des Kreismittelpunktes und das verwendete Schlüsselwort, um deren relative Auswirkungen zu sehen.
-Beachten Sie, dass die Referenzbox zusammen mit dem ausgewählten Radius-Schlüsselwort und der Position verwendet wird, um den beschneidenden Kreis zu berechnen.
-Dieser Kreis kann über die Referenzbox hinausgehen (zum Beispiel mit `closest-corner` oder `farthest-corner`); der `.fill`-Verlauf ist bewusst größer als die Referenzbox bemessen, sodass er immer den gesamten beschnittenen Kreis vollständig abdeckt, egal wie weit er sich erstreckt.
-
 {{EmbedLiveSample("circle-keywords-interactive", "", "640px")}}
+
+Ändern Sie die Position des Kreismittelpunkts und das Radius-Schlüsselwort, um zu sehen, wie sich beides auf den Kreis auswirkt.
+Aus der Referenzbox, dem ausgewählten Radius-Schlüsselwort und der Position wird der Kreis berechnet, auf den zugeschnitten wird.
+Dieser Kreis kann über die Referenzbox hinausragen (beispielsweise bei `closest-corner` oder `farthest-corner`). Der `.fill`-Verlauf ist größer als die Referenzbox, sodass er den zugeschnittenen Kreis unabhängig von dessen Ausdehnung immer vollständig ausfüllt.
 
 ## Spezifikationen
 
@@ -350,5 +359,7 @@ Dieser Kreis kann über die Referenzbox hinausgehen (zum Beispiel mit `closest-c
 
 ## Siehe auch
 
-- Eigenschaften, die diesen Datentyp verwenden: {{cssxref("border-shape")}}, {{cssxref("clip-path")}}, {{cssxref("shape-outside")}}
+- {{cssxref("basic-shape/ellipse", "ellipse()")}}
+- {{cssxref("basic-shape")}}-Datentyp
 - [Leitfaden zu Grundformen](/de/docs/Web/CSS/Guides/Shapes/Using_shape-outside)
+- [CSS-Formen](/de/docs/Web/CSS/Guides/Shapes)-Modul
