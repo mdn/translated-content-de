@@ -2,82 +2,90 @@
 title: ShadowRoot
 slug: Web/API/ShadowRoot
 l10n:
-  sourceCommit: a23122d0e86fb376234614beb5b350b217068054
+  sourceCommit: 58d3bad21ea0eb40b041258dd92f3b14351594c5
 ---
 
 {{APIRef("Shadow DOM")}}
 
 Die **`ShadowRoot`**-Schnittstelle der [Shadow DOM API](/de/docs/Web/API/Web_components/Using_shadow_DOM) ist der Wurzelknoten eines DOM-Teilbaums, der getrennt vom Haupt-DOM-Baum eines Dokuments gerendert wird.
 
-Sie können über die Eigenschaft [`Element.shadowRoot`](/de/docs/Web/API/Element/shadowRoot) eine Referenz auf den Shadow Root eines Elements abrufen, sofern er mit [`Element.attachShadow()`](/de/docs/Web/API/Element/attachShadow) erstellt wurde und die Option `mode` auf `open` gesetzt ist.
+Sie können über die Eigenschaft [`Element.shadowRoot`](/de/docs/Web/API/Element/shadowRoot) eine Referenz auf die Shadow Root eines Elements abrufen, sofern sie mit [`Element.attachShadow()`](/de/docs/Web/API/Element/attachShadow) erstellt wurde und dabei die Option `mode` auf `open` gesetzt war.
 
 {{InheritanceDiagram}}
 
 ## Instanzeigenschaften
 
 - [`ShadowRoot.activeElement`](/de/docs/Web/API/ShadowRoot/activeElement) {{ReadOnlyInline}}
-  - : Gibt das [`Element`](/de/docs/Web/API/Element) innerhalb des Shadow Tree zurück, das den Fokus besitzt.
+  - : Gibt das [`Element`](/de/docs/Web/API/Element) innerhalb des Shadow-Baums zurück, das den Fokus hat.
 - [`ShadowRoot.adoptedStyleSheets`](/de/docs/Web/API/ShadowRoot/adoptedStyleSheets)
-  - : Fügt ein Array konstruierter Stylesheets hinzu, die vom Shadow-DOM-Teilbaum verwendet werden sollen.
-    Diese können mit anderen DOM-Teilbäumen, die denselben übergeordneten [`Document`](/de/docs/Web/API/Document)-Knoten verwenden, sowie mit dem Dokument selbst geteilt werden.
+  - : Fügt ein Array erstellter Stylesheets hinzu, die vom Shadow-DOM-Teilbaum verwendet werden sollen.
+    Diese können mit anderen DOM-Teilbäumen geteilt werden, die denselben übergeordneten [`Document`](/de/docs/Web/API/Document)-Knoten haben, sowie mit dem Dokument selbst.
 - [`ShadowRoot.clonable`](/de/docs/Web/API/ShadowRoot/clonable) {{ReadOnlyInline}}
-  - : Ein boolescher Wert, der angibt, ob der Shadow Root klonbar ist.
+  - : Ein boolescher Wert, der angibt, ob die Shadow Root geklont werden kann.
 - [`ShadowRoot.customElementRegistry`](/de/docs/Web/API/ShadowRoot/customElementRegistry) {{ReadOnlyInline}}
-  - : Gibt das diesem Shadow Root zugeordnete [`CustomElementRegistry`](/de/docs/Web/API/CustomElementRegistry)-Objekt zurück oder `null`, wenn keines festgelegt wurde.
+  - : Gibt das dieser Shadow Root zugeordnete [`CustomElementRegistry`](/de/docs/Web/API/CustomElementRegistry)-Objekt zurück oder `null`, wenn keines festgelegt wurde.
 - [`ShadowRoot.delegatesFocus`](/de/docs/Web/API/ShadowRoot/delegatesFocus) {{ReadOnlyInline}}
-  - : Ein boolescher Wert, der angibt, ob der Shadow Root den Fokus delegiert, wenn ein nicht fokussierbarer Knoten ausgewählt wird.
+  - : Ein boolescher Wert, der angibt, ob die Shadow Root den Fokus weiterleitet, wenn ein nicht fokussierbarer Knoten ausgewählt wird.
 - [`ShadowRoot.fullscreenElement`](/de/docs/Web/API/ShadowRoot/fullscreenElement) {{ReadOnlyInline}}
-  - : Das Element, das sich derzeit für diesen Shadow Tree im Vollbildmodus befindet.
+  - : Das Element, das sich für diesen Shadow-Baum derzeit im Vollbildmodus befindet.
 - [`ShadowRoot.host`](/de/docs/Web/API/ShadowRoot/host) {{ReadOnlyInline}}
-  - : Gibt eine Referenz auf das DOM-Element zurück, an das das `ShadowRoot` angehängt ist.
+  - : Gibt eine Referenz auf das DOM-Element zurück, an das die `ShadowRoot` angehängt ist.
 - [`ShadowRoot.innerHTML`](/de/docs/Web/API/ShadowRoot/innerHTML)
-  - : Legt eine Referenz auf den DOM-Baum innerhalb des `ShadowRoot` fest oder gibt sie zurück.
+  - : Legt den DOM-Baum innerhalb der `ShadowRoot` fest oder gibt eine Referenz darauf zurück.
 - [`ShadowRoot.mode`](/de/docs/Web/API/ShadowRoot/mode) {{ReadOnlyInline}}
-  - : Der Modus des `ShadowRoot`, entweder `open` oder `closed`.
-    Dies definiert, ob die internen Funktionen des Shadow Root über JavaScript zugänglich sind oder nicht.
+  - : Der Modus der `ShadowRoot`, entweder `open` oder `closed`.
+    Er legt fest, ob die internen Bestandteile der Shadow Root von JavaScript aus zugänglich sind.
 - [`ShadowRoot.pictureInPictureElement`](/de/docs/Web/API/ShadowRoot/pictureInPictureElement) {{ReadOnlyInline}}
-  - : Gibt das [`Element`](/de/docs/Web/API/Element) innerhalb des Shadow Tree zurück, das derzeit im Bild-im-Bild-Modus präsentiert wird.
+  - : Gibt das [`Element`](/de/docs/Web/API/Element) innerhalb des Shadow-Baums zurück, das derzeit im Bild-in-Bild-Modus angezeigt wird.
 - [`ShadowRoot.pointerLockElement`](/de/docs/Web/API/ShadowRoot/pointerLockElement) {{ReadOnlyInline}}
-  - : Gibt das [`Element`](/de/docs/Web/API/Element) zurück, das als Ziel für Mausereignisse festgelegt ist, während der Zeiger gesperrt ist.
-    `null`, wenn die Sperrung aussteht, der Zeiger nicht gesperrt ist oder sich das Ziel in einem anderen Baum befindet.
+  - : Gibt das [`Element`](/de/docs/Web/API/Element) zurück, das bei gesperrtem Zeiger als Ziel für Mausereignisse festgelegt ist.
+    Gibt `null` zurück, wenn die Sperre noch aussteht, der Zeiger nicht gesperrt ist oder sich das Ziel in einem anderen Baum befindet.
 - `ShadowRoot.referenceTarget` {{Experimental_Inline}} {{non-standard_inline}}
-  - : Ein Zeichenfolgenwert, der `null` sein kann und das wirksame Ziel jeder Elementreferenz angibt, die von außerhalb des Host-Elements gegen den Shadow Host erfolgt. Der Wert sollte die ID eines Elements innerhalb des Shadow DOM sein. Wenn er festgelegt ist, bewirken Zielreferenzen auf das Host-Element von außerhalb des Shadow DOM, dass das referenzierte Zielelement zum wirksamen Ziel der Referenz auf das Host-Element wird.
+  - : Ein Stringwert, der auch `null` sein kann und das effektive Ziel aller Elementreferenzen angibt, die von außerhalb des Host-Elements auf den Shadow Host verweisen. Der Wert sollte die ID eines Elements innerhalb des Shadow DOM sein. Ist er festgelegt, wird bei Referenzen von außerhalb des Shadow DOM auf das Host-Element stattdessen das referenzierte Zielelement zum effektiven Ziel.
 - [`ShadowRoot.serializable`](/de/docs/Web/API/ShadowRoot/serializable) {{ReadOnlyInline}}
-  - : Ein boolescher Wert, der angibt, ob der Shadow Root serialisierbar ist.
-    Ein serialisierbarer Shadow Root innerhalb eines Elements wird durch [`Element.getHTML()`](/de/docs/Web/API/Element/getHTML) oder [`ShadowRoot.getHTML()`](/de/docs/Web/API/ShadowRoot/getHTML) serialisiert, wenn der Parameter [`options.serializableShadowRoots`](/de/docs/Web/API/Element/getHTML#serializableshadowroots) auf `true` gesetzt ist.
-    Dies wird beim Erstellen des Shadow Root festgelegt.
+  - : Ein boolescher Wert, der angibt, ob die Shadow Root serialisierbar ist.
+    Eine serialisierbare Shadow Root innerhalb eines Elements wird von [`Element.getHTML()`](/de/docs/Web/API/Element/getHTML) oder [`ShadowRoot.getHTML()`](/de/docs/Web/API/ShadowRoot/getHTML) serialisiert, wenn der Parameter [`options.serializableShadowRoots`](/de/docs/Web/API/Element/getHTML#serializableshadowroots) auf `true` gesetzt ist.
+    Dieser Wert wird beim Erstellen der Shadow Root festgelegt.
 - [`ShadowRoot.slotAssignment`](/de/docs/Web/API/ShadowRoot/slotAssignment) {{ReadOnlyInline}}
-  - : Gibt eine Zeichenfolge zurück, die den Typ der Slot-Zuweisung enthält, entweder `manual` oder `named`.
+  - : Gibt einen String mit der Art der Slot-Zuweisung zurück, entweder `manual` oder `named`.
 - [`ShadowRoot.styleSheets`](/de/docs/Web/API/ShadowRoot/styleSheets) {{ReadOnlyInline}}
-  - : Gibt eine [`StyleSheetList`](/de/docs/Web/API/StyleSheetList) von [`CSSStyleSheet`](/de/docs/Web/API/CSSStyleSheet)-Objekten für Stylesheets zurück, die explizit in einen Shadow Tree eingebunden oder darin eingebettet sind.
+  - : Gibt eine [`StyleSheetList`](/de/docs/Web/API/StyleSheetList) mit [`CSSStyleSheet`](/de/docs/Web/API/CSSStyleSheet)-Objekten für Stylesheets zurück, die ausdrücklich mit einem Shadow-Baum verknüpft oder in ihn eingebettet sind.
 
 ## Instanzmethoden
 
 - [`ShadowRoot.getAnimations()`](/de/docs/Web/API/ShadowRoot/getAnimations)
-  - : Gibt ein Array aller derzeit wirksamen [`Animation`](/de/docs/Web/API/Animation)-Objekte zurück, deren Zielelemente Nachfahren des Shadow Tree sind.
+  - : Gibt ein Array aller derzeit wirksamen [`Animation`](/de/docs/Web/API/Animation)-Objekte zurück, deren Zielelemente Nachfahren des Shadow-Baums sind.
 - [`ShadowRoot.getSelection()`](/de/docs/Web/API/ShadowRoot/getSelection) {{Non-standard_Inline}}
-  - : Gibt ein [`Selection`](/de/docs/Web/API/Selection)-Objekt zurück, das den vom Benutzer ausgewählten Textbereich oder die aktuelle Position der Einfügemarke darstellt.
+  - : Gibt ein [`Selection`](/de/docs/Web/API/Selection)-Objekt zurück, das den Bereich des vom Benutzer ausgewählten Textes oder die aktuelle Position des Textcursors darstellt.
 - [`ShadowRoot.elementFromPoint()`](/de/docs/Web/API/ShadowRoot/elementFromPoint) {{Non-standard_Inline}}
   - : Gibt das oberste Element an den angegebenen Koordinaten zurück.
 - [`ShadowRoot.elementsFromPoint()`](/de/docs/Web/API/ShadowRoot/elementsFromPoint) {{Non-standard_Inline}}
   - : Gibt ein Array aller Elemente an den angegebenen Koordinaten zurück.
+- [`ShadowRoot.appendHTML()`](/de/docs/Web/API/ShadowRoot/appendHTML) {{Experimental_Inline}}
+  - : Eine [XSS-sichere Methode](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods), die einen HTML-String parst und bereinigt, daraus ein [`DocumentFragment`](/de/docs/Web/API/DocumentFragment) erstellt und dieses nach dem letzten Kind der `ShadowRoot` in den bestehenden Baum im Shadow DOM einfügt.
+- [`ShadowRoot.appendHTMLUnsafe()`](/de/docs/Web/API/ShadowRoot/appendHTMLUnsafe) {{Experimental_Inline}}
+  - : Parst einen HTML-String ohne Bereinigung zu einem Dokumentfragment und fügt dieses nach dem letzten Kind der `ShadowRoot` in den bestehenden Baum im Shadow DOM ein. Der HTML-String kann deklarative Shadow Roots enthalten; diese würden als Template-Elemente geparst, wenn das HTML mit [`ShadowRoot.innerHTML`](/de/docs/Web/API/ShadowRoot/innerHTML) gesetzt würde.
+- [`ShadowRoot.prependHTML()`](/de/docs/Web/API/ShadowRoot/prependHTML) {{Experimental_Inline}}
+  - : Eine [XSS-sichere Methode](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods), die einen HTML-String parst und bereinigt, daraus ein [`DocumentFragment`](/de/docs/Web/API/DocumentFragment) erstellt und dieses vor dem ersten Kind der `ShadowRoot` in den bestehenden Baum im Shadow DOM einfügt.
+- [`ShadowRoot.prependHTMLUnsafe()`](/de/docs/Web/API/ShadowRoot/prependHTMLUnsafe) {{Experimental_Inline}}
+  - : Parst einen HTML-String ohne Bereinigung zu einem Dokumentfragment und fügt dieses vor dem ersten Kind der `ShadowRoot` in den bestehenden Baum im Shadow DOM ein. Der HTML-String kann deklarative Shadow Roots enthalten; diese würden als Template-Elemente geparst, wenn das HTML mit [`ShadowRoot.innerHTML`](/de/docs/Web/API/ShadowRoot/innerHTML) gesetzt würde.
 - [`ShadowRoot.setHTML()`](/de/docs/Web/API/ShadowRoot/setHTML)
-  - : Stellt eine XSS-sichere Methode bereit, um eine HTML-Zeichenfolge in ein [`DocumentFragment`](/de/docs/Web/API/DocumentFragment) zu parsen und zu bereinigen, das anschließend den vorhandenen Baum im Shadow DOM ersetzt.
+  - : Eine [XSS-sichere Methode](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods), die einen HTML-String parst und bereinigt, daraus ein [`DocumentFragment`](/de/docs/Web/API/DocumentFragment) erstellt und damit den bestehenden Baum im Shadow DOM ersetzt.
 - [`ShadowRoot.setHTMLUnsafe()`](/de/docs/Web/API/ShadowRoot/setHTMLUnsafe)
-  - : Parst eine HTML-Zeichenfolge ohne Bereinigung in ein Dokumentfragment, das anschließend den ursprünglichen Teilbaum des Shadow Root ersetzt. Die HTML-Zeichenfolge kann deklarative Shadow Roots enthalten, die als Template-Elemente geparst würden, wenn das HTML mit [`ShadowRoot.innerHTML`](/de/docs/Web/API/ShadowRoot/innerHTML) gesetzt worden wäre.
+  - : Parst einen HTML-String ohne Bereinigung zu einem Dokumentfragment und ersetzt damit den ursprünglichen Teilbaum der Shadow Root. Der HTML-String kann deklarative Shadow Roots enthalten; diese würden als Template-Elemente geparst, wenn das HTML mit [`ShadowRoot.innerHTML`](/de/docs/Web/API/ShadowRoot/innerHTML) gesetzt würde.
 
 ## Ereignisse
 
-Die folgenden Ereignisse stehen `ShadowRoot` über Event Bubbling von [`HTMLSlotElement`](/de/docs/Web/API/HTMLSlotElement) zur Verfügung:
+Die folgenden Ereignisse stehen `ShadowRoot` durch Event Bubbling von [`HTMLSlotElement`](/de/docs/Web/API/HTMLSlotElement) zur Verfügung:
 
 - `HTMLSlotElement`-Ereignis [`slotchange`](/de/docs/Web/API/HTMLSlotElement/slotchange_event)
   - : Ein Ereignis, das ausgelöst wird, wenn sich die in diesem Slot enthaltenen Knoten ändern.
 
 ## Beispiele
 
-Die folgenden Ausschnitte stammen aus unserem Beispiel [life-cycle-callbacks](https://github.com/mdn/web-components-examples/tree/main/life-cycle-callbacks) ([auch live ansehen](https://mdn.github.io/web-components-examples/life-cycle-callbacks/)), das ein Element erstellt, das ein Quadrat mit einer Größe und Farbe anzeigt, die in den Attributen des Elements angegeben sind.
+Die folgenden Codeausschnitte stammen aus unserem Beispiel [life-cycle-callbacks](https://github.com/mdn/web-components-examples/tree/main/life-cycle-callbacks) ([auch live ansehen](https://mdn.github.io/web-components-examples/life-cycle-callbacks/)). Es erstellt ein Element, das ein Quadrat anzeigt, dessen Größe und Farbe durch die Attribute des Elements festgelegt werden.
 
-Innerhalb der Klassendefinition des Elements `<custom-square>` fügen wir einige Lebenszyklus-Callbacks ein, die eine externe Funktion, `updateStyle()`, aufrufen, welche die Größe und Farbe tatsächlich auf das Element anwendet. Sie sehen, dass wir ihr `this` (das Custom Element selbst) als Parameter übergeben.
+In der Klassendefinition des Elements `<custom-square>` verwenden wir einige Lebenszyklus-Callbacks, die eine externe Funktion namens `updateStyle()` aufrufen. Diese weist dem Element tatsächlich die Größe und Farbe zu. Wie Sie sehen, übergeben wir ihr `this` (das benutzerdefinierte Element selbst) als Parameter.
 
 ```js
 class Square extends HTMLElement {
@@ -95,8 +103,8 @@ class Square extends HTMLElement {
 }
 ```
 
-In der Funktion `updateStyle()` selbst erhalten wir über [`Element.shadowRoot`](/de/docs/Web/API/Element/shadowRoot) eine Referenz auf das Shadow DOM.
-Von dort aus verwenden wir Standardtechniken zur DOM-Traversierung, um das {{htmlelement("style")}}-Element innerhalb des Shadow DOM zu finden und anschließend das darin enthaltene CSS zu aktualisieren:
+In der Funktion `updateStyle()` selbst rufen wir über [`Element.shadowRoot`](/de/docs/Web/API/Element/shadowRoot) eine Referenz auf das Shadow DOM ab.
+Von dort aus verwenden wir übliche Techniken zum Durchlaufen des DOM, um das Element {{htmlelement("style")}} innerhalb des Shadow DOM zu finden und anschließend das darin enthaltene CSS zu aktualisieren:
 
 ```js
 function updateStyle(elem) {
@@ -126,5 +134,5 @@ div {
 
 ## Siehe auch
 
-- [Verwenden des Shadow DOM](/de/docs/Web/API/Web_components/Using_shadow_DOM)
+- [Das Shadow DOM verwenden](/de/docs/Web/API/Web_components/Using_shadow_DOM)
 - [Web Components](/de/docs/Web/API/Web_components)

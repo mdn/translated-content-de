@@ -1,19 +1,21 @@
 ---
-title: Verwendung der HTML Sanitizer API
+title: Die HTML Sanitizer API verwenden
 slug: Web/API/HTML_Sanitizer_API/Using_the_HTML_Sanitizer_API
 l10n:
-  sourceCommit: cda9415220ba812ba2ee24e0af1c8e8001ab9924
+  sourceCommit: 58d3bad21ea0eb40b041258dd92f3b14351594c5
 ---
 
 {{DefaultAPISidebar("HTML Sanitizer API")}}
 
-Die [HTML Sanitizer API](/de/docs/Web/API/HTML_Sanitizer_API) bietet Methoden, mit denen Entwickler nicht vertrauenswürdiges HTML sicher in ein [`Element`](/de/docs/Web/API/Element), einen [`ShadowRoot`](/de/docs/Web/API/ShadowRoot) oder ein [`Document`](/de/docs/Web/API/Document) einfügen können. Die API gibt Entwicklern auch die Flexibilität, falls erforderlich, weiter einzuschränken oder zu erweitern, welche HTML-Entitäten erlaubt sind.
+Die [HTML Sanitizer API](/de/docs/Web/API/HTML_Sanitizer_API) stellt Methoden bereit, mit denen Entwickler nicht vertrauenswürdiges HTML sicher in ein [`Element`](/de/docs/Web/API/Element), eine [`ShadowRoot`](/de/docs/Web/API/ShadowRoot), ein [`CharacterData`](/de/docs/Web/API/CharacterData) oder ein [`Document`](/de/docs/Web/API/Document) einfügen können.
+Die API bietet Entwicklern außerdem die Möglichkeit, bei Bedarf genauer festzulegen, welche HTML-Elemente und -Attribute zulässig sind.
 
-## Sichere Bereinigung standardmäßig
+## Standardmäßig sichere Bereinigung
 
-Der häufigste Anwendungsfall für die API ist das sichere Einfügen einer vom Benutzer bereitgestellten Zeichenkette in ein [`Element`](/de/docs/Web/API/Element). Sofern die einzufügende Zeichenkette keine unsicheren HTML-Entitäten enthalten _muss_, können Sie [`Element.setHTML()`](/de/docs/Web/API/Element/setHTML) als Ersatz für [`Element.innerHTML`](/de/docs/Web/API/Element/innerHTML) verwenden.
+Der häufigste Anwendungsfall für die API besteht darin, eine von Benutzern bereitgestellte Zeichenfolge sicher in ein [`Element`](/de/docs/Web/API/Element) einzufügen.
+Sofern die einzufügende Zeichenfolge keine unsicheren HTML-Elemente oder -Attribute enthalten _muss_, können Sie [`Element.setHTML()`](/de/docs/Web/API/Element/setHTML) als direkten Ersatz für [`Element.innerHTML`](/de/docs/Web/API/Element/innerHTML) verwenden.
 
-Zum Beispiel entfernt der folgende Code alle XSS-unsicheren Elemente und Attribute in der Eingabezeichenkette (in diesem Fall das {{htmlelement("script")}}-Element) zusammen mit allen Elementen, die von der HTML-Spezifikation nicht als Kinder des Zielelements zulässig sind:
+Der folgende Code entfernt beispielsweise alle im Hinblick auf XSS unsicheren Elemente und Attribute aus der Eingabezeichenfolge (in diesem Fall das Element {{htmlelement("script")}}). Er entfernt auch alle Elemente, die gemäß der HTML-Spezifikation keine Kindelemente des Zielelements sein dürfen:
 
 ```js
 const untrustedString = "abc <script>alert(1)<" + "/script> def";
@@ -25,19 +27,21 @@ someElement.setHTML(untrustedString);
 console.log(someElement.innerHTML); // abc def
 ```
 
-Die anderen XSS-sicheren Methoden, [`ShadowRoot.setHTML()`](/de/docs/Web/API/ShadowRoot/setHTML) und [`Document.parseHTML()`](/de/docs/Web/API/Document/parseHTML_static), werden auf dieselbe Weise verwendet.
+Die anderen [XSS-sicheren Methoden](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods) werden auf die gleiche Weise verwendet.
 
-## Verwendung einer Sanitizer-Konfiguration
+## Eine Sanitizer-Konfiguration verwenden
 
-Allen Bereinigungsmethoden kann ein [`Sanitizer`](/de/docs/Web/API/Sanitizer) oder [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig) übergeben werden, der definiert, welche Elemente, Attribute und Kommentare entweder erlaubt oder entfernt werden sollen, wenn HTML-Zeichenketten eingefügt werden.
+Allen Bereinigungsmethoden kann ein [`Sanitizer`](/de/docs/Web/API/Sanitizer) oder eine [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig) übergeben werden. Damit wird festgelegt, welche Elemente, Attribute, Kommentare und Verarbeitungsanweisungen beim Einfügen von HTML-Zeichenfolgen zulässig sind oder entfernt werden sollen.
 
-Der [`Sanitizer`](/de/docs/Web/API/Sanitizer) ist im Wesentlichen ein Wrapper um eine [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig), der einige Optimierungen und Normalisierungen vornimmt, die die Verwendung, das Teilen und das Modifizieren erleichtern und sicherer machen.
+Der [`Sanitizer`](/de/docs/Web/API/Sanitizer) ist im Wesentlichen ein Wrapper um eine [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig). Er führt Optimierungen und Normalisierungen durch, die die Verwendung, Weitergabe und Änderung der Konfiguration einfacher und sicherer machen.
 
-### Verwendung sicherer Methoden mit einem Sanitizer
+### Sichere Methoden mit einem Sanitizer verwenden
 
-Die XSS-sicheren Methoden entfernen immer alle unsicheren HTML-Elemente oder Attribute (wie oben in [Sichere Bereinigung standardmäßig](#sichere_bereinigung_standardmäßig) besprochen).
+Die sicheren Methoden entfernen stets alle im Hinblick auf XSS unsicheren HTML-Elemente und -Attribute (wie unter [XSS-sichere Basiskonfiguration](/de/docs/Web/API/HTML_Sanitizer_API#xss-safe_baseline_configuration) beschrieben).
 
-Sie können einen Sanitizer als zweites Argument an die sicheren Methoden übergeben, um die gleichen oder weniger Entitäten als in der Standardkonfiguration zuzulassen. Zum Beispiel, wenn Sie wissen, dass im Kontext von `someElement` unten nur {{htmlelement("p")}}- und {{htmlelement("a")}}-Elemente erwartet werden, könnten Sie eine Sanitizer-Konfiguration erstellen, die nur diese Elemente zulässt:
+Sie können den sicheren Methoden einen Sanitizer als zweites Argument übergeben, um höchstens dieselben Elemente und Attribute wie in der Standardkonfiguration zuzulassen. Diese Konfiguration – entweder die als Argument übergebene oder, falls keine angegeben wurde, die [Standard-Sanitizer-Konfiguration](/de/docs/Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration) – wird zusätzlich zur Basiskonfiguration angewendet.
+
+Wenn Sie beispielsweise wissen, dass im Kontext von `someElement` nur die Elemente {{htmlelement("p")}} und {{htmlelement("a")}} zu erwarten sind, können Sie eine Sanitizer-Konfiguration erstellen, die nur diese Elemente zulässt:
 
 ```js
 const sanitizerOne = new Sanitizer({ elements: ["p", "a"] });
@@ -45,13 +49,13 @@ sanitizerOne.allowAttribute("href");
 someElement.setHTML(untrustedString, { sanitizer: sanitizerOne });
 ```
 
-### Erlauben unsicherer Bereinigung
+### Unsichere Bereinigung zulassen
 
-Manchmal möchten Sie möglicherweise Eingaben injizieren, die möglicherweise unsichere Elemente oder Attribute enthalten müssen. In diesem Fall könnten Sie eine der API XSS-unsicheren Methoden verwenden: [`Element.setHTMLUnsafe()`](/de/docs/Web/API/Element/setHTMLUnsafe), [`ShadowRoot.setHTMLUnsafe()`](/de/docs/Web/API/ShadowRoot/setHTMLUnsafe) und [`Document.parseHTMLUnsafe()`](/de/docs/Web/API/Document/parseHTMLUnsafe_static).
+Manchmal möchten Sie Eingaben einfügen, die potenziell unsichere Elemente oder Attribute enthalten müssen. In diesem Fall können Sie eine der [XSS-unsicheren Methoden](/de/docs/Web/API/HTML_Sanitizer_API#unsafe_methods) verwenden, beispielsweise [`Element.setHTMLUnsafe()`](/de/docs/Web/API/Element/setHTMLUnsafe).
 
-Um das Risiko etwas zu reduzieren, könnten Sie zuerst den Standard-Sanitizer erstellen, der nur XSS-sichere Elemente erlaubt, und dann nur die unsicheren Entitäten erlauben, die in der Eingabe erwartet werden.
+Um das Risiko etwas zu verringern, können Sie zunächst den Standard-Sanitizer erstellen, der nur XSS-sichere Elemente zulässt, und anschließend ausschließlich die unsicheren Elemente oder Attribute zulassen, die in der Eingabe erwartet werden.
 
-Zum Beispiel sind im folgenden Sanitizer alle sicheren Elemente erlaubt, und wir erlauben zusätzlich nur den unsicheren `onclick`-Handler auf `button`-Elementen.
+Im folgenden Sanitizer sind beispielsweise alle sicheren Elemente zulässig. Zusätzlich erlauben wir den unsicheren `onclick`-Handler, allerdings nur für `button`-Elemente.
 
 ```js
 const untrustedString = '<button onclick="alert(1)">Button text</button>';
@@ -62,15 +66,19 @@ sanitizerOne.allowElement({ name: "button", attributes: ["onclick"] });
 someElement.setHTMLUnsafe(untrustedString, { sanitizer: sanitizerOne });
 ```
 
-Mit diesem Code wäre das `alert(1)` erlaubt, und es besteht ein potenzielles Problem, dass das Attribut für bösartige Zwecke verwendet werden könnte. Wir wissen jedoch, dass alle anderen XSS-unsicheren HTML-Entitäten entfernt wurden, sodass wir uns nur um diesen einen Fall sorgen müssen und können andere Maßnahmen ergreifen.
+Mit diesem Code wäre `alert(1)` zulässig. Das Attribut könnte daher möglicherweise für böswillige Zwecke verwendet werden.
+Wir wissen jedoch, dass alle anderen im Hinblick auf XSS unsicheren HTML-Elemente und -Attribute entfernt wurden. Deshalb müssen wir nur diesen einen Fall berücksichtigen und können weitere Schutzmaßnahmen ergreifen.
 
-Die unsicheren Methoden verwenden jede Sanitizer-Konfiguration, die Sie bereitstellen (oder keine), daher müssen Sie vorsichtig sein, wenn Sie sie verwenden. Mindestens sollten Sie [Trusted Types](/de/docs/Web/API/HTML_Sanitizer_API#sanitization_and_trusted_types) durchsetzen und [`TrustedHTML`](/de/docs/Web/API/TrustedHTML) anstelle von Zeichenketten in die Methoden übergeben.
+Die unsicheren Methoden verwenden jede von Ihnen bereitgestellte Sanitizer-Konfiguration (oder auch keine). Gehen Sie bei ihrer Verwendung daher vorsichtig vor.
+Sie sollten zumindest [Trusted Types](/de/docs/Web/API/HTML_Sanitizer_API#sanitization_and_trusted_types) erzwingen und den Methoden [`TrustedHTML`](/de/docs/Web/API/TrustedHTML) statt Zeichenfolgen übergeben.
 
-## Zulassungs-Konfigurationen
+## Zulassungskonfigurationen
 
-Sie können eine [„Erlaubte“ Sanitizer-Konfiguration](/de/docs/Web/API/HTML_Sanitizer_API#allow_and_remove_configurations) erstellen, indem Sie nur die Menge an HTML-Elementen und -Attributen spezifizieren, die beim Einsatz des Sanitizers eingefügt werden dürfen. Diese Form der Konfiguration ist leicht verständlich und nützlich, wenn Sie genau wissen, welche HTML-Entitäten im Zielkontext zulässig sein sollen.
+Sie können eine [Zulassungskonfiguration für den Sanitizer](/de/docs/Web/API/HTML_Sanitizer_API#allow_and_remove_configurations) erstellen, indem Sie nur die HTML-Elemente und -Attribute angeben, die bei Verwendung des Sanitizers eingefügt werden dürfen.
+Diese Form der Konfiguration ist leicht verständlich und nützlich, wenn Sie genau wissen, welche HTML-Elemente und -Attribute im Zielkontext zulässig sein sollen.
 
-Zum Beispiel erlaubt die folgende Konfiguration die {{htmlelement("p")}}- und {{htmlelement("div")}}-Elemente sowie die Attribute `cite` und `onclick`. Ebenso werden {{htmlelement("b")}}-Elemente durch ihren Inhalt ersetzt (dies ist eine Form des „Erlaubens“, da die Elementinhalte nicht entfernt werden).
+Die folgende Konfiguration lässt beispielsweise die Elemente {{htmlelement("p")}} und {{htmlelement("div")}} sowie die Attribute `cite` und `onclick` zu.
+Außerdem ersetzt sie {{htmlelement("b")}}-Elemente durch deren Inhalt. Auch dies ist eine Form der Zulassung, da der Elementinhalt nicht entfernt wird.
 
 ```js
 const sanitizer = new Sanitizer({
@@ -80,11 +88,11 @@ const sanitizer = new Sanitizer({
 });
 ```
 
-### Erlauben von Elementen
+### Elemente zulassen
 
-Die erlaubten Elemente können über die [`elements`](/de/docs/Web/API/SanitizerConfig#elements)-Eigenschaft der an den `Sanitizer()`-Konstruktor (oder direkt an die Bereinigungsmethoden) übergebenen [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig)-Instanz spezifiziert werden.
+Zulässige Elemente können über die Eigenschaft [`elements`](/de/docs/Web/API/SanitizerConfig#elements) der [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig)-Instanz angegeben werden, die an den `Sanitizer()`-Konstruktor (oder direkt an die Bereinigungsmethoden) übergeben wird.
 
-Der einfachste Weg, die Eigenschaft zu verwenden, besteht darin, ein Array von Elementnamen anzugeben:
+Am einfachsten geben Sie ein Array mit Elementnamen an:
 
 ```js
 const sanitizer = new Sanitizer({
@@ -92,7 +100,7 @@ const sanitizer = new Sanitizer({
 });
 ```
 
-Sie können jedoch auch jedes der erlaubten Elemente mit einem Objekt spezifizieren, das seinen `name` und `namespace` definiert, wie unten gezeigt (der `Sanitizer` wird automatisch einen Namespace ableiten, wenn er dazu in der Lage ist).
+Sie können jedes zulässige Element aber auch als Objekt mit `name` und `namespace` angeben, wie unten gezeigt. `Sanitizer` leitet einen Namespace automatisch ab, sofern dies möglich ist.
 
 ```js
 const sanitizer = new Sanitizer({
@@ -109,7 +117,8 @@ const sanitizer = new Sanitizer({
 });
 ```
 
-Sie können die Elemente auch einem `Sanitizer` mit [`Sanitizer.allowElement()`](/de/docs/Web/API/Sanitizer/allowElement) hinzufügen. Hier fügen wir dieselben Elemente einem leeren Sanitizer hinzu:
+Sie können die Elemente auch mit [`Sanitizer.allowElement()`](/de/docs/Web/API/Sanitizer/allowElement) zu einem `Sanitizer` hinzufügen.
+Hier fügen wir dieselben Elemente einer leeren Sanitizer-Konfiguration hinzu:
 
 ```js
 const sanitizer = new Sanitizer({});
@@ -120,11 +129,11 @@ sanitizer.allowElement({
 });
 ```
 
-### Erlauben globaler Attribute
+### Globale Attribute zulassen
 
-Um Attribute global auf allen Elementen zu erlauben, wo es die HTML-Spezifikation erlaubt, können Sie die [`attributes`](/de/docs/Web/API/SanitizerConfig#attributes_2)-Eigenschaft der [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig) verwenden.
+Um Attribute für jedes Element zuzulassen, für das sie gemäß der HTML-Spezifikation zulässig sind, können Sie die Eigenschaft [`attributes`](/de/docs/Web/API/SanitizerConfig#attributes_2) der [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig) verwenden.
 
-Der einfachste Weg, die `attributes`-Eigenschaft zu verwenden, besteht darin, ein Array von Attributnamen zu spezifizieren:
+Am einfachsten geben Sie für die Eigenschaft `attributes` ein Array mit Attributnamen an:
 
 ```js
 const sanitizer = new Sanitizer({
@@ -132,7 +141,7 @@ const sanitizer = new Sanitizer({
 });
 ```
 
-Sie können auch jedes Attribut mit den `name`- und `namespace`-Eigenschaften spezifizieren, genau wie Elemente:
+Wie bei Elementen können Sie auch jedes Attribut mit den Eigenschaften `name` und `namespace` angeben:
 
 ```js
 const sanitizer = new Sanitizer({
@@ -149,7 +158,7 @@ const sanitizer = new Sanitizer({
 });
 ```
 
-Sie können auch jedes der erlaubten Attribute einem `Sanitizer` mit der Methode [`Sanitizer.allowAttribute()`](/de/docs/Web/API/Sanitizer/allowAttribute) hinzufügen:
+Sie können jedes zulässige Attribut auch mit der Methode [`Sanitizer.allowAttribute()`](/de/docs/Web/API/Sanitizer/allowAttribute) zu einem `Sanitizer` hinzufügen:
 
 ```js
 const sanitizer = new Sanitizer({});
@@ -157,13 +166,15 @@ sanitizer.allowAttribute("cite");
 sanitizer.allowAttribute("onclick");
 ```
 
-### Erlauben/Entfernen von Attributen auf einem bestimmten Element
+### Attribute für ein bestimmtes Element zulassen oder entfernen
 
-Sie können auch Attribute auf einem bestimmten Element erlauben oder entfernen. Beachten Sie, dass dies Teil einer „Erlauben-Konfiguration“ ist, da Sie in diesem Fall dennoch erlauben, dass das Element eingefügt wird.
+Sie können Attribute auch für ein bestimmtes Element zulassen oder entfernen.
+Dies gehört zu einer Zulassungskonfiguration, da das Element in diesem Fall weiterhin eingefügt werden darf.
 
-Um ein Attribut auf einem Element zu erlauben, können Sie das Element als Objekt mit den Eigenschaften `name` und `attributes` spezifizieren. Die [`attributes`](/de/docs/Web/API/SanitizerConfig#attributes)-Eigenschaft enthält ein Array der auf dem Element erlaubten Attribute.
+Um ein Attribut für ein Element zuzulassen, können Sie das Element als Objekt mit den Eigenschaften `name` und `attributes` angeben.
+Die Eigenschaft [`attributes`](/de/docs/Web/API/SanitizerConfig#attributes) enthält ein Array der für das Element zulässigen Attribute.
 
-Unten zeigen wir einen Sanitizer, bei dem die {{htmlelement("div")}}, {{htmlelement("a")}} und {{htmlelement("span")}}-Elemente erlaubt sind und das {{htmlelement("a")}}-Element zusätzlich die Attribute `href`, `rel`, `hreflang` und `type` erlaubt.
+Im Folgenden zeigen wir einen Sanitizer, der die Elemente {{htmlelement("div")}}, {{htmlelement("a")}} und {{htmlelement("span")}} zulässt. Für das Element {{htmlelement("a")}} sind zusätzlich die Attribute `href`, `rel`, `hreflang` und `type` zulässig.
 
 ```js
 const sanitizer = new Sanitizer({
@@ -175,7 +186,8 @@ const sanitizer = new Sanitizer({
 });
 ```
 
-Ähnlich können wir die Attribute, die auf einem Element nicht erlaubt sind, mit einem Elementobjekt mit der [`removeAttributes`](/de/docs/Web/API/SanitizerConfig#removeattributes)-Eigenschaft spezifizieren. Zum Beispiel würde der folgende Sanitizer das `type`-Attribut von allen `<a>`-Elementen entfernen.
+Entsprechend können wir mit einem Elementobjekt und dessen Eigenschaft [`removeAttributes`](/de/docs/Web/API/SanitizerConfig#removeattributes) angeben, welche Attribute für ein Element nicht zulässig sind.
+Der folgende Sanitizer würde beispielsweise das Attribut `type` von allen `<a>`-Elementen entfernen.
 
 ```js
 const sanitizer = new Sanitizer({
@@ -183,15 +195,18 @@ const sanitizer = new Sanitizer({
 });
 ```
 
-In beiden Fällen können Sie auch jedes Attribut als Objekt mit den Eigenschaften `name` und `namespace` spezifizieren. Sie können auch die Attribut-Eigenschaften mit demselben Elementobjekt setzen, das an [`Sanitizer.allowElement()`](/de/docs/Web/API/Sanitizer/allowElement) übergeben wird.
+In beiden Fällen können Sie jedes Attribut auch als Objekt mit den Eigenschaften `name` und `namespace` angeben.
+Sie können die Attributeigenschaften auch über dasselbe Elementobjekt festlegen, das an [`Sanitizer.allowElement()`](/de/docs/Web/API/Sanitizer/allowElement) übergeben wird.
 
-Beachten Sie, dass es unmöglich ist, ein Verhalten pro Element-Attribut auf einem `Sanitizer` mit einer Entfernungs-Konfiguration zu definieren, da das (nötige) `elements`-Array nicht vorhanden ist. Andere Einschränkungen zu pro Element-Attributen werden in [Gültige Konfigurationen](/de/docs/Web/API/SanitizerConfig#valid_configuration) behandelt.
+Beachten Sie, dass sich das Verhalten von Attributen für einzelne Elemente bei einem `Sanitizer` mit einer Entfernungskonfiguration nicht festlegen lässt, da das dafür erforderliche Array `elements` fehlt.
+Weitere Einschränkungen für Attribute einzelner Elemente werden unter [Gültige Konfigurationen](/de/docs/Web/API/SanitizerConfig#valid_configuration) beschrieben.
 
-### Ersetzen von Kindelementen
+### Elemente durch ihre Kindelemente ersetzen
 
-Sie können ein Array von Elementen angeben, die durch ihren inneren Inhalt ersetzt werden sollen. Dies wird am häufigsten verwendet, um Stile von Elementen zu entfernen.
+Sie können ein Array von Elementen angeben, die durch ihren Inhalt ersetzt werden sollen.
+Dies wird am häufigsten verwendet, um Formatierungen von Elementen zu entfernen.
 
-Zum Beispiel verwendet der folgende Code die [`replaceWithChildrenElements`](/de/docs/Web/API/SanitizerConfig#replacewithchildrenelements)-Eigenschaft der [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig), um anzugeben, dass das {{htmlelement("b")}}-Element ersetzt werden soll:
+Der folgende Code verwendet beispielsweise die Eigenschaft [`replaceWithChildrenElements`](/de/docs/Web/API/SanitizerConfig#replacewithchildrenelements) der [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig), um festzulegen, dass das Element {{htmlelement("b")}} ersetzt werden soll:
 
 ```js
 const replaceBoldSanitizer = new Sanitizer({
@@ -206,7 +221,7 @@ targetElement.setHTML("This <b>highlighting</b> isn't needed", {
 console.log(targetElement.innerHTML); // This highlighting isn't needed
 ```
 
-Wie bei Elementen und Attributen können Sie auch die Ersetzungselemente mit einem Namespace spezifizieren oder die Methode [`Sanitizer.replaceElementWithChildren()`](/de/docs/Web/API/Sanitizer/replaceElementWithChildren) verwenden:
+Wie bei Elementen und Attributen können Sie die zu ersetzenden Elemente auch mit einem Namespace angeben oder die Methode [`Sanitizer.replaceElementWithChildren()`](/de/docs/Web/API/Sanitizer/replaceElementWithChildren) verwenden:
 
 ```js
 const sanitizer = new Sanitizer({});
@@ -217,14 +232,15 @@ sanitizer.replaceElementWithChildren({
 });
 ```
 
-## Entfernungs-Konfigurationen
+## Entfernungskonfigurationen
 
-Sie können eine [„Entfernungs“ Sanitizer-Konfiguration](/de/docs/Web/API/HTML_Sanitizer_API#allow_and_remove_configurations) erstellen, indem Sie die Menge an HTML-Elementen und -Attributen spezifizieren, die aus der Eingabe entfernt werden sollen, wenn Sie den Sanitizer verwenden. Alle anderen Elemente und Attribute sind durch die Konfiguration erlaubt, obwohl sie entfernt werden können, wenn Sie die Konfiguration in einer sicheren Bereinigung verwenden.
+Sie können eine [Entfernungskonfiguration für den Sanitizer](/de/docs/Web/API/HTML_Sanitizer_API#allow_and_remove_configurations) erstellen, indem Sie die HTML-Elemente und -Attribute angeben, die bei Verwendung des Sanitizers aus der Eingabe entfernt werden sollen.
+Alle anderen Elemente und Attribute sind laut Konfiguration zulässig. Sie können jedoch trotzdem entfernt werden, wenn Sie die Konfiguration mit einer sicheren Bereinigungsmethode verwenden.
 
 > [!NOTE]
-> Eine Sanitizer-Konfiguration kann Erlauben-Listen oder Entfernen-Listen enthalten, aber nicht beides.
+> Eine Sanitizer-Konfiguration kann Zulassungslisten oder Entfernungslisten enthalten, aber nicht beides.
 
-Zum Beispiel entfernt die folgende Konfiguration die {{htmlelement("script")}}, {{htmlelement("div")}} und {{htmlelement("span")}}-Elemente und auch das `onclick`-Attribut.
+Die folgende Konfiguration entfernt beispielsweise die Elemente {{htmlelement("script")}}, {{htmlelement("div")}} und {{htmlelement("span")}} sowie das Attribut `onclick`.
 
 ```js
 const sanitizer = new Sanitizer({
@@ -233,18 +249,19 @@ const sanitizer = new Sanitizer({
 });
 ```
 
-Die Spezifizierung von Elementen zur Entfernung ist nützlicher, wenn Sie eine bestehende Konfiguration anpassen möchten. Zum Beispiel betrachten Sie den Fall, in dem wir den (sicheren) Standard-Sanitizer verwenden, aber auch sicherstellen wollen, dass einige andere Elemente entfernt werden.
+Elemente anzugeben, die entfernt werden sollen, ist besonders nützlich, wenn Sie eine bestehende Konfiguration anpassen möchten.
+Angenommen, wir verwenden den (sicheren) Standard-Sanitizer, möchten aber sicherstellen, dass auch bestimmte weitere Elemente entfernt werden:
 
 ```js
 const sanitizer = new Sanitizer();
 sanitizer.removeElement("div");
 ```
 
-### Entfernen von Elementen
+### Elemente entfernen
 
-Die [`removeElements`](/de/docs/Web/API/SanitizerConfig#removeelements)-Eigenschaft einer [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig)-Instanz kann verwendet werden, um die zu entfernenden Elemente zu spezifizieren.
+Mit der Eigenschaft [`removeElements`](/de/docs/Web/API/SanitizerConfig#removeelements) einer [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig)-Instanz können Sie die zu entfernenden Elemente angeben.
 
-Der einfachste Weg, die Eigenschaft zu verwenden, besteht darin, ein Array von Elementnamen zu spezifizieren:
+Am einfachsten geben Sie ein Array mit Elementnamen an:
 
 ```js
 const sanitizer = new Sanitizer({
@@ -252,7 +269,8 @@ const sanitizer = new Sanitizer({
 });
 ```
 
-Wie beim [Erlauben von Elementen](#erlauben_von_elementen) können Sie auch jedes der zu entfernenden Elemente mit einem Objekt spezifizieren, das seinen `name` und `namespace` definiert. Sie können auch die entfernten Elemente mit Hilfe der `Sanitizer`-API wie gezeigt konfigurieren:
+Wie beim [Zulassen von Elementen](#elemente_zulassen) können Sie jedes zu entfernende Element auch als Objekt mit `name` und `namespace` angeben.
+Sie können die zu entfernenden Elemente auch über die `Sanitizer`-API konfigurieren, wie hier gezeigt:
 
 ```js
 const sanitizer = new Sanitizer({});
@@ -263,11 +281,11 @@ sanitizer.removeElement({
 });
 ```
 
-### Entfernen von Attributen
+### Attribute entfernen
 
-Die [`removeElements`](/de/docs/Web/API/SanitizerConfig#removeelements)-Eigenschaft der [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig) kann verwendet werden, um Attribute anzugeben, die global entfernt werden sollen.
+Mit der Eigenschaft [`removeElements`](/de/docs/Web/API/SanitizerConfig#removeelements) der [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig) können Attribute angegeben werden, die global entfernt werden sollen.
 
-Der einfachste Weg, die Eigenschaft zu verwenden, besteht darin, ein Array von Elementnamen zu spezifizieren:
+Am einfachsten geben Sie für die Eigenschaft ein Array mit Elementnamen an:
 
 ```js
 const sanitizer = new Sanitizer({
@@ -275,7 +293,7 @@ const sanitizer = new Sanitizer({
 });
 ```
 
-Sie können auch jedes der Elemente mit einem Objekt spezifizieren, das seinen `name` und `namespace` definiert, und auch [`Sanitizer.removeAttribute()`](/de/docs/Web/API/Sanitizer/removeAttribute) verwenden, um ein Attribut hinzuzufügen, das von allen Elementen entfernt werden soll.
+Sie können jedes Element auch als Objekt mit `name` und `namespace` angeben und mit [`Sanitizer.removeAttribute()`](/de/docs/Web/API/Sanitizer/removeAttribute) ein Attribut hinzufügen, das von allen Elementen entfernt werden soll.
 
 ```js
 const sanitizer = new Sanitizer({});
@@ -283,11 +301,11 @@ sanitizer.removeAttribute("onclick");
 sanitizer.removeAttribute("lang");
 ```
 
-## Kommentare und Daten-Attribute
+## Verarbeitungsanweisungen, Kommentare und Datenattribute
 
-Die [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig) kann auch verwendet werden, um zu spezifizieren, ob Kommentare aus injizieren Inhalten gefiltert werden sollen, unter Verwendung der [`comments`](/de/docs/Web/API/SanitizerConfig#comments)-Eigenschaft, und ob `data-`-Attribute erlaubt sind, ohne dass sie der `attributes`-Liste hinzugefügt werden müssen, mit der booleschen Eigenschaft [`dataAttributes`](/de/docs/Web/API/SanitizerConfig#dataattributes).
+Mit der [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig) können Sie über die Eigenschaften [`processingInstructions`](/de/docs/Web/API/SanitizerConfig#processingInstructions) und [`comments`](/de/docs/Web/API/SanitizerConfig#comments) festlegen, ob Verarbeitungsanweisungen und Kommentare aus eingefügten Inhalten herausgefiltert werden. Über die boolesche Eigenschaft [`dataAttributes`](/de/docs/Web/API/SanitizerConfig#dataattributes) können Sie festlegen, ob `data-`-Attribute zulässig sind, ohne sie zum Array `attributes` hinzufügen zu müssen.
 
-Um Kommentare und alle `data-*`-Attribute zu erlauben, könnten Sie eine Konfiguration wie diese verwenden:
+Um Kommentare und alle `data-*`-Attribute zuzulassen, können Sie eine Konfiguration wie diese verwenden:
 
 ```js
 const sanitizer = new Sanitizer({
@@ -296,7 +314,7 @@ const sanitizer = new Sanitizer({
 });
 ```
 
-Sie können die Kommentare und Daten-Attribut-Eigenschaften auch auf einem bestehenden Sanitizer mit [`Sanitizer.setComments()`](/de/docs/Web/API/Sanitizer/setComments) und [`Sanitizer.setDataAttributes()`](/de/docs/Web/API/Sanitizer/setDataAttributes) setzen:
+Ebenso können Sie die Eigenschaften für Kommentare und Datenattribute bei einem bestehenden Sanitizer mit [`Sanitizer.setComments()`](/de/docs/Web/API/Sanitizer/setComments) und [`Sanitizer.setDataAttributes()`](/de/docs/Web/API/Sanitizer/setDataAttributes) festlegen:
 
 ```js
 const sanitizer = new Sanitizer({});
@@ -304,32 +322,36 @@ sanitizer.setComments(true);
 sanitizer.setDataAttributes(true);
 ```
 
-## Sanitizer vs SanitizerConfig
+## Sanitizer und SanitizerConfig im Vergleich
 
-Allen Bereinigungsmethoden kann eine Sanitizer-Konfiguration übergeben werden, die entweder eine [`Sanitizer`](/de/docs/Web/API/Sanitizer) oder [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig)-Instanz ist.
+Allen Bereinigungsmethoden kann als Sanitizer-Konfiguration entweder eine [`Sanitizer`](/de/docs/Web/API/Sanitizer)- oder eine [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig)-Instanz übergeben werden.
 
-Die [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig) bietet eine kompakte Methode zur Spezifizierung mehrerer Elemente oder Attribute, die gleichzeitig erlaubt oder entfernt werden sollen. Es kann einige Vorsicht erforderlich sein, wenn Sie dieses Objekt ändern, um sicherzustellen, dass es eine [gültige Konfiguration](/de/docs/Web/API/SanitizerConfig#valid_configuration) bleibt.
+Mit [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig) können Sie kompakt mehrere Elemente oder Attribute angeben, die gleichzeitig zugelassen oder entfernt werden sollen.
+Beim Ändern dieses Objekts ist möglicherweise Vorsicht geboten, damit es eine [gültige Konfiguration](/de/docs/Web/API/SanitizerConfig#valid_configuration) bleibt.
 
-Das [`Sanitizer`](/de/docs/Web/API/Sanitizer)-Objekt ist ein Wrapper um [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig), der zusätzliche nützliche Funktionalität bietet:
+Das [`Sanitizer`](/de/docs/Web/API/Sanitizer)-Objekt ist ein Wrapper um [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig) und bietet zusätzliche nützliche Funktionen:
 
-- Der Standardkonstruktor erstellt eine Konfiguration, die alle XSS-sicheren Elemente und Attribute erlaubt und ist daher ein guter Ausgangspunkt, um entweder leicht restriktivere oder weniger restriktive Sanitizer zu erstellen.
-- Die `Sanitizer`-Methoden stellen sicher, dass die zugrunde liegende `SanitizerConfig` eine [gültige Konfiguration](/de/docs/Web/API/SanitizerConfig#valid_configuration) bleibt. Wenn Sie zum Beispiel `allowElement()` aufrufen, um ein Element zu erlauben, würde das Element auch aus dem zugrunde liegenden `replaceWithChildrenElements`-Array entfernt (falls vorhanden). Die Normalisierungen machen die Konfiguration effizienter.
-- Die Methode [`Sanitizer.removeUnsafe()`](/de/docs/Web/API/Sanitizer/removeUnsafe) kann verwendet werden, um alle XSS-unsicheren Entitäten aus einer bestehenden Konfiguration zu entfernen.
-- Sie können die Konfiguration exportieren, um genau zu sehen, welche Entitäten erlaubt und entfernt werden.
+- Der Standardkonstruktor erstellt eine Konfiguration, die alle XSS-sicheren Elemente und Attribute zulässt. Sie eignet sich daher gut als Ausgangspunkt für Sanitizer, die etwas mehr oder etwas weniger restriktiv sein sollen.
+- Die Methoden von `Sanitizer` stellen sicher, dass die zugrunde liegende `SanitizerConfig` eine [gültige Konfiguration](/de/docs/Web/API/SanitizerConfig#valid_configuration) bleibt.
+  Wenn Sie beispielsweise `allowElement()` aufrufen, um ein Element zuzulassen, wird dieses Element auch aus dem zugrunde liegenden Array `replaceWithChildrenElements` entfernt, sofern es dort vorhanden ist.
+  Die Normalisierungen machen die Konfiguration effizienter.
+- Mit der Methode [`Sanitizer.removeUnsafe()`](/de/docs/Web/API/Sanitizer/removeUnsafe) können alle im Hinblick auf XSS unsicheren Elemente und Attribute aus einer bestehenden Konfiguration entfernt werden.
+- Sie können die Konfiguration exportieren, um genau zu sehen, welche Elemente und Attribute zugelassen und welche verworfen werden.
 
-Beachten Sie, dass wenn Sie die sicheren Bereinigungsmethoden verwenden können, dann müssen Sie möglicherweise keine Sanitizer-Konfiguration definieren.
+Beachten Sie: Wenn Sie die sicheren Bereinigungsmethoden verwenden können, müssen Sie möglicherweise überhaupt keine Sanitizer-Konfiguration definieren.
 
 ## Beispiele
 
-Weitere Beispiele finden Sie in der [HTML Sanitizer API](/de/docs/Web/API/HTML_Sanitizer_API) und den einzelnen Methoden der [`Sanitizer`](/de/docs/Web/API/Sanitizer)-Schnittstelle.
+Weitere Beispiele finden Sie auf der Seite zur [HTML Sanitizer API](/de/docs/Web/API/HTML_Sanitizer_API) und bei den einzelnen Methoden der [`Sanitizer`](/de/docs/Web/API/Sanitizer)-Schnittstelle.
 
 ### Sanitizer-Demo
 
-Dieses Beispiel zeigt, wie Sie die [`Sanitizer`](/de/docs/Web/API/Sanitizer)-Methoden verwenden können, um einen Sanitizer zu aktualisieren. Das Ergebnis ist eine Demonstrationsschnittstelle, in der Sie Elemente und Attribute zu den Erlaubens- und Entfernungslisten hinzufügen können und ihre Auswirkungen sehen, wenn der Sanitizer mit [`Element.setHTML()`](/de/docs/Web/API/Element/setHTML) und [`Element.setHTMLUnsafe()`](/de/docs/Web/API/Element/setHTMLUnsafe) verwendet wird.
+Dieses Beispiel zeigt, wie Sie einen Sanitizer mit den Methoden von [`Sanitizer`](/de/docs/Web/API/Sanitizer) aktualisieren können.
+Das Ergebnis ist eine Demo-Oberfläche, auf der Sie Elemente und Attribute zu Zulassungs- und Entfernungslisten hinzufügen und ihre Auswirkungen sehen können, wenn der Sanitizer mit [`Element.setHTML()`](/de/docs/Web/API/Element/setHTML) und [`Element.setHTMLUnsafe()`](/de/docs/Web/API/Element/setHTMLUnsafe) verwendet wird.
 
 #### HTML
 
-Zuerst definieren wir Schaltflächen, um den Standard-Sanitizer oder einen leeren Sanitizer zurückzusetzen.
+Zunächst definieren wir Schaltflächen, mit denen der Standard-Sanitizer beziehungsweise ein leerer Sanitizer neu erstellt werden kann.
 
 ```html
 <div class="button-group">
@@ -338,7 +360,7 @@ Zuerst definieren wir Schaltflächen, um den Standard-Sanitizer oder einen leere
 </div>
 ```
 
-Es folgen {{htmlelement("select")}}-Elemente, die es Benutzern ermöglichen, Elemente auszuwählen, die zu den Erlaubens- und Entfernungslisten für Elemente und Attribute hinzugefügt werden sollen.
+Danach folgen {{htmlelement("select")}}-Elemente, über die Benutzer Elemente und Attribute auswählen können, die den Zulassungs- und Entfernungslisten hinzugefügt werden sollen.
 
 ```html
 <div class="select-group">
@@ -390,7 +412,7 @@ Es folgen {{htmlelement("select")}}-Elemente, die es Benutzern ermöglichen, Ele
 </div>
 ```
 
-Dann fügen wir Schaltflächen hinzu, um zu toggeln, ob Kommentare und Datenattribute erlaubt oder entfernt werden.
+Anschließend fügen wir Schaltflächen hinzu, mit denen sich umschalten lässt, ob Kommentare und Datenattribute zugelassen oder entfernt werden.
 
 ```html
 <div class="button-group">
@@ -399,7 +421,7 @@ Dann fügen wir Schaltflächen hinzu, um zu toggeln, ob Kommentare und Datenattr
 </div>
 ```
 
-Die übrigen Elemente zeigen die zu parsende Zeichenkette (editierbar) und das Ergebnis dieser beiden Zeichenketten, wenn sie in ein Element mit `setHTML()` und `setHMLUnsafe()` injiziert werden:
+Die übrigen Elemente zeigen die zu parsende Zeichenfolge (bearbeitbar) und das Ergebnis an, wenn diese Zeichenfolge mit `setHTML()` beziehungsweise `setHMLUnsafe()` in ein Element eingefügt wird:
 
 ```html
 <div>
@@ -434,9 +456,13 @@ function log(text) {
 }
 ```
 
-Der Code testet zunächst, ob die [`Sanitizer`](/de/docs/Web/API/Sanitizer)-Schnittstelle unterstützt wird. Anschließend definiert er eine Zeichenkette aus „unsicherem HTML“, die eine Mischung aus XSS-sicheren und XSS-unsicheren Elementen (wie {{htmlelement("script")}}) enthält. Diese wird als Text in das erste Textfeld eingefügt. Der Textbereich ist editierbar, sodass Benutzer den Text später nach Bedarf ändern können.
+Der Code prüft zunächst, ob die [`Sanitizer`](/de/docs/Web/API/Sanitizer)-Schnittstelle unterstützt wird.
+Anschließend definiert er eine Zeichenfolge mit „unsicherem HTML“, die sowohl XSS-sichere als auch XSS-unsichere Elemente enthält, darunter {{htmlelement("script")}}.
+Diese Zeichenfolge wird als Text in das erste Textfeld eingefügt.
+Das Textfeld ist bearbeitbar, sodass Benutzer den Text später ändern können.
 
-Wir holen uns dann die Elemente für die `setHTML` und `setHTMLUnsafe` Textbereịche, in die wir das geparste HTML schreiben werden, und erstellen eine leere `Sanitizer`-Konfiguration. Die Methode `applySanitizer()` wird mit dem neuen Sanitizer aufgerufen, um das Ergebnis der Bereinigung der initialen Zeichenkette mit einem sicheren und unsicheren Sanitizer zu protokollieren.
+Anschließend holen wir die Elemente für die Textfelder `setHTML` und `setHTMLUnsafe`, in die wir das geparste HTML schreiben, und erstellen eine leere `Sanitizer`-Konfiguration.
+Die Methode `applySanitizer()` wird mit dem neuen Sanitizer aufgerufen, um das Ergebnis der Bereinigung der ursprünglichen Zeichenfolge mit einer sicheren und einer unsicheren Methode zu protokollieren.
 
 ```js
 if ("Sanitizer" in window) {
@@ -459,9 +485,11 @@ if ("Sanitizer" in window) {
   applySanitizer(sanitizer);
 ```
 
-Die `applySanitizer()`-Protokollierungsmethode wird unten gezeigt. Diese holt den initialen Inhalt der „untrusted string“ aus dem ersten Textbereich und parst ihn mit den Methoden [`Element.setHTML()`](/de/docs/Web/API/Element/setHTML) und [`Element.setHTMLUnsafe()`](/de/docs/Web/API/Element/setHTMLUnsafe) mit dem übergebenen `sanitizer`-Argument in die jeweiligen Textbereiche. In beiden Fällen wird das injizierte HTML dann vom Element mit `innerHTML` gelesen und als `innerText` (sodass es menschlich lesbar ist) zurück in das Element geschrieben.
+Die protokollierende Methode `applySanitizer()` ist unten dargestellt.
+Sie liest den ursprünglichen Inhalt der „nicht vertrauenswürdigen Zeichenfolge“ aus dem ersten Textfeld und parst ihn mit den Methoden [`Element.setHTML()`](/de/docs/Web/API/Element/setHTML) und [`Element.setHTMLUnsafe()`](/de/docs/Web/API/Element/setHTMLUnsafe) sowie dem übergebenen Argument `sanitizer` in die jeweiligen Textfelder.
+In beiden Fällen wird das eingefügte HTML anschließend mit `innerHTML` aus dem Element gelesen und als `innerText` wieder in das Element geschrieben, damit es für Menschen lesbar ist.
 
-Der Code protokolliert dann die aktuelle Sanitizer-Konfiguration, die er mit [`Sanitizer.get()`](/de/docs/Web/API/Sanitizer/get) erhält.
+Danach protokolliert der Code die aktuelle Sanitizer-Konfiguration, die er mit [`Sanitizer.get()`](/de/docs/Web/API/Sanitizer/get) abruft.
 
 ```js
 function applySanitizer(sanitizer) {
@@ -482,7 +510,7 @@ function applySanitizer(sanitizer) {
 }
 ```
 
-Anschließend holen wir uns die Elemente für jede der Schaltflächen und Auswahllisten.
+Als Nächstes holen wir die Elemente für die einzelnen Schaltflächen und Auswahllisten.
 
 ```js
 const defaultSanitizerBtn = document.querySelector("#defaultSanitizerBtn");
@@ -498,7 +526,8 @@ const toggleDataAttributesBtn = document.querySelector(
 );
 ```
 
-Die Handler für die ersten beiden Schaltflächen erstellen jeweils den Standارد- und leeren Sanitizer. Die Methode `applySanitizer()`, die wir vorher gezeigt haben, wird verwendet, um den Sanitizer auszuführen und die Protokolle zu aktualisieren.
+Die Handler für die ersten beiden Schaltflächen erstellen den Standard-Sanitizer beziehungsweise einen leeren Sanitizer.
+Die zuvor gezeigte Methode `applySanitizer()` wird verwendet, um den Sanitizer auszuführen und die protokollierten Ergebnisse zu aktualisieren.
 
 ```js
 defaultSanitizerBtn.addEventListener("click", () => {
@@ -512,7 +541,10 @@ emptySanitizerBtn.addEventListener("click", () => {
 });
 ```
 
-Die Handler für die Auswahllisten werden als nächstes gezeigt. Diese rufen die zugehörige Sanitizer-Methode auf dem aktuellen Sanitizer auf, wenn ein neues Element oder Attribut ausgewählt wird. Zum Beispiel ruft der Listener für die `allowElementSelect` [`Sanitizer.allowElement()`](/de/docs/Web/API/Sanitizer/allowElement) auf, um das ausgewählte Element den erlaubten Elementen hinzuzufügen. In jedem Fall protokolliert `applySanitizer()` die Ergebnisse mit dem aktuellen Sanitizer.
+Als Nächstes sehen Sie die Handler für die Auswahllisten.
+Sobald ein neues Element oder Attribut ausgewählt wird, rufen sie die zugehörige Sanitizer-Methode für den aktuellen Sanitizer auf.
+Der Listener für `allowElementSelect` ruft beispielsweise [`Sanitizer.allowElement()`](/de/docs/Web/API/Sanitizer/allowElement) auf, um das ausgewählte Element zu den zulässigen Elementen hinzuzufügen.
+In jedem Fall protokolliert `applySanitizer()` die Ergebnisse mit dem aktuellen Sanitizer.
 
 ```js
 allowElementSelect.addEventListener("change", (event) => {
@@ -541,7 +573,9 @@ removeAttributeSelect.addEventListener("change", (event) => {
 });
 ```
 
-Die Handler für die letzten beiden Schaltflächen sind unten gezeigt. Diese toggeln den Wert der `dataAttributesActive` und `commentsActive` Variablen und verwenden diese Werte in [`Sanitizer.setComments()`](/de/docs/Web/API/Sanitizer/setComments) und [`Sanitizer.setDataAttributes()`](/de/docs/Web/API/Sanitizer/setDataAttributes). Beachten Sie, dass wenn die Kommentare initial deaktiviert sind, der erste Druck auf die Schaltfläche möglicherweise keine Wirkung zeigt!
+Die Handler für die letzten beiden Schaltflächen sind unten dargestellt.
+Sie schalten die Werte der Variablen `dataAttributesActive` und `commentsActive` um und verwenden diese Werte anschließend in [`Sanitizer.setComments()`](/de/docs/Web/API/Sanitizer/setComments) und [`Sanitizer.setDataAttributes()`](/de/docs/Web/API/Sanitizer/setDataAttributes).
+Beachten Sie, dass der erste Klick auf die Schaltfläche möglicherweise keine Wirkung hat, wenn Kommentare anfangs deaktiviert sind!
 
 ```js
 let dataAttributesActive = true;
@@ -568,8 +602,13 @@ toggleDataAttributesBtn.addEventListener("click", () => {
 
 #### Ergebnisse
 
-Das Ergebnis wird unten gezeigt. Wählen Sie die oberen Schaltflächen aus, um einen neuen Standard- oder leeren Sanitizer zu setzen. Sie können dann die Auswahllisten verwenden, um einige Elemente und Attribute zu den jeweiligen Erlauben- und Entfernen-Listen des Sanitizers hinzuzufügen, und die anderen Schaltflächen, um Kommentare ein- und auszuschalten. Die aktuelle Sanitizer-Konfiguration wird protokolliert. Der Text im oberen Textbereich wird mit der aktuellen Sanitizer-Konfiguration bereinigt und mit `setHTML()` und `setHTMLUnsafe()` geparst.
+Das Ergebnis ist unten zu sehen.
+Wählen Sie die oberen Schaltflächen, um einen neuen Standard-Sanitizer beziehungsweise einen leeren Sanitizer festzulegen.
+Anschließend können Sie über die Auswahllisten Elemente und Attribute zu den jeweiligen Zulassungs- und Entfernungslisten des Sanitizers hinzufügen. Mit den anderen Schaltflächen können Sie Kommentare ein- und ausschalten.
+Die aktuelle Sanitizer-Konfiguration wird protokolliert.
+Der Text im oberen Textfeld wird mit der aktuellen Sanitizer-Konfiguration bereinigt und mit `setHTML()` und `setHTMLUnsafe()` geparst.
 
 {{EmbedLiveSample("Sanitizer demo","100","650px")}}
 
-Beachten Sie, dass das Hinzufügen von Elementen und Attributen zu den Erlauben-Listen sie aus den Entfernen-Listen entfernt, und umgekehrt. Beachten Sie auch, dass Sie Elemente in einem Sanitizer zulassen können, die mit den unsicheren Methoden injiziert werden, aber nicht mit den sicheren Methoden.
+Beachten Sie, dass Elemente und Attribute beim Hinzufügen zu Zulassungslisten aus den Entfernungslisten entfernt werden und umgekehrt.
+Außerdem können Sie Elemente im Sanitizer zulassen, die mit den unsicheren Methoden eingefügt werden, nicht jedoch mit den sicheren Methoden.

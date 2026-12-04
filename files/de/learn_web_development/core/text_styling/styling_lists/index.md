@@ -2,12 +2,12 @@
 title: Listen gestalten
 slug: Learn_web_development/Core/Text_styling/Styling_lists
 l10n:
-  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
+  sourceCommit: 85ffac2213eec89f9f45c66a1669902465a25441
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Text_styling/Fundamentals", "Learn_web_development/Core/Text_styling/Styling_links", "Learn_web_development/Core/Text_styling")}}
 
-[Listen](/de/docs/Learn_web_development/Core/Structuring_content/Lists) verhalten sich größtenteils wie anderer Text. Es gibt jedoch einige CSS-Eigenschaften speziell für Listen, die Sie kennen sollten, sowie einige bewährte Vorgehensweisen. Dieser Artikel erklärt beides.
+[Listen](/de/docs/Learn_web_development/Core/Structuring_content/Lists) verhalten sich größtenteils wie anderer Text. Es gibt jedoch einige CSS-Eigenschaften speziell für Listen, die Sie kennen sollten, sowie bewährte Vorgehensweisen, die Sie berücksichtigen sollten. Dieser Artikel erklärt beides.
 
 <table>
   <tbody>
@@ -24,7 +24,7 @@ l10n:
       <th scope="row">Lernziele:</th>
       <td>
         <ul>
-          <li>Abstände zwischen Listeneinträgen festlegen, beispielsweise mit margin oder Zeilenhöhe.</li>
+          <li>Abstände zwischen Listenelementen festlegen, zum Beispiel mit margin oder line-height.</li>
           <li><code>list-style</code>-Eigenschaften verwenden.</li>
         </ul>
       </td>
@@ -34,7 +34,7 @@ l10n:
 
 ## Ein einfaches Listenbeispiel
 
-Sehen wir uns ein einfaches Listenbeispiel an. In diesem Artikel betrachten wir ungeordnete Listen, geordnete Listen und Beschreibungslisten. Sie haben ähnliche Gestaltungsmöglichkeiten, aber auch einige Besonderheiten.
+Sehen wir uns ein einfaches Listenbeispiel an. In diesem Artikel betrachten wir ungeordnete Listen, geordnete Listen und Beschreibungslisten. Sie haben einige gemeinsame Gestaltungsmöglichkeiten, aber auch jeweils eigene.
 
 Der HTML-Code für unser Listenbeispiel sieht so aus:
 
@@ -94,13 +94,13 @@ Der HTML-Code für unser Listenbeispiel sieht so aus:
 </dl>
 ```
 
-Ohne zusätzliche Gestaltung wird er wie folgt dargestellt:
+Ohne Gestaltung wird er wie folgt dargestellt:
 
 {{embedlivesample("unstyled", "100%", 400)}}
 
-Untersuchen Sie diese Listenelemente mit den [Entwicklerwerkzeugen Ihres Browsers](/de/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools). Dabei werden Sie einige Standardformatierungen feststellen:
+Untersuchen Sie diese Listenelemente mit den [Entwicklerwerkzeugen Ihres Browsers](/de/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools). Dabei werden Sie einige Standardstile feststellen:
 
-- Die Elemente {{htmlelement("ul")}} und {{htmlelement("ol")}} haben oben und unten einen {{cssxref("margin")}} von `16px` (`1em`) und einen {{cssxref("padding-left")}} von `40px` (`2.5em`). Wenn das Attribut für die Schreibrichtung [`dir`](/de/docs/Web/HTML/Reference/Global_attributes/dir) bei `ul`- und `ol`-Elementen auf rechts nach links (`rtl`) gesetzt ist, kommt stattdessen {{cssxref("padding-right")}} mit dem Standardwert `40px` (`2.5em`) zum Tragen.
+- Die Elemente {{htmlelement("ul")}} und {{htmlelement("ol")}} haben oben und unten einen {{cssxref("margin")}} von `16px` (`1em`) und einen {{cssxref("padding-left")}} von `40px` (`2.5em`). Wenn das Attribut für die Schreibrichtung [`dir`](/de/docs/Web/HTML/Reference/Global_attributes/dir) bei `ul`- und `ol`-Elementen auf rechts nach links (`rtl`) gesetzt ist, wird stattdessen {{cssxref("padding-right")}} wirksam; dessen Standardwert beträgt `40px` (`2.5em`).
 - Für die Abstände der Listeneinträge ({{htmlelement("li")}}-Elemente) sind keine Standardwerte festgelegt.
 - Das Element {{htmlelement("dl")}} hat oben und unten einen {{cssxref("margin")}} von `16px` (`1em`), aber kein festgelegtes Padding.
 - Die {{htmlelement("dd")}}-Elemente haben einen {{cssxref("margin-left")}} von `40px` (`2.5em`).
@@ -108,11 +108,9 @@ Untersuchen Sie diese Listenelemente mit den [Entwicklerwerkzeugen Ihres Browser
 
 ## Abstände in Listen festlegen
 
-Wenn Sie Listen gestalten, sollten Sie ihre Formatierung so anpassen, dass die vertikalen Abstände zu den umgebenden Elementen (etwa Absätzen und Bildern) einheitlich bleiben. Das wird manchmal als vertikaler Rhythmus bezeichnet. Auch die horizontalen Abstände der Listen sollten zueinander passen. Typische CSS-Regeln für die Textgestaltung und Abstände könnten so aussehen:
+Wenn Sie Listen gestalten, sollten Sie ihre Stile so anpassen, dass sie vertikal dieselben Abstände wie die umgebenden Elemente (etwa Absätze und Bilder; dies wird manchmal als vertikaler Rhythmus bezeichnet) und horizontal dieselben Abstände untereinander aufweisen. Typischer CSS-Code für die Textgestaltung und Abstände könnte so aussehen:
 
 ```css live-sample___initial-style live-sample___list-style-type live-sample___list-style-position live-sample___custom-bullets live-sample___finished-style
-/* General styles */
-
 html {
   font-family: "Helvetica", "Arial", sans-serif;
   font-size: 10px;
@@ -127,17 +125,6 @@ ol,
 dl,
 p {
   font-size: 1.5rem;
-}
-
-li,
-p {
-  line-height: 1.5;
-}
-
-/* Description list styles */
-
-dd,
-dt {
   line-height: 1.5;
 }
 
@@ -146,26 +133,27 @@ dt {
 }
 ```
 
-- Die erste Regel legt eine Schriftart für die gesamte Website und eine Basisschriftgröße von 10px fest. Beides wird an alle Elemente der Seite vererbt.
-- Die Regeln 2 und 3 legen relative Schriftgrößen für Überschriften, die verschiedenen Listentypen und Absätze fest. Die untergeordneten Elemente der Listen erben die Schriftgröße. Dadurch haben Absätze und Listen dieselbe Schriftgröße sowie dieselben oberen und unteren Abstände, was für einen einheitlichen vertikalen Rhythmus sorgt.
-- Regel 4 legt für Absätze und Listeneinträge dieselbe {{cssxref("line-height")}} fest. So haben die Zeilen in Absätzen und einzelnen Listeneinträgen denselben Abstand. Auch das trägt zu einem einheitlichen vertikalen Rhythmus bei.
-- Die Regeln 5 und 6 gelten für die Beschreibungsliste. Für deren Begriffe und Beschreibungen legen wir dieselbe `line-height` fest wie für Absätze und Listeneinträge. Auch hier ist Einheitlichkeit hilfreich. Außerdem stellen wir die Begriffe fett dar, damit sie optisch leichter zu erkennen sind.
+- Die erste Regel legt eine Schriftart für die gesamte Website und eine Basisschriftgröße von 10px fest. Diese Werte werden an alle Elemente der Seite vererbt.
+- Die Regeln 2 und 3 legen relative Schriftgrößen für Überschriften, verschiedene Listentypen und Absätze sowie dieselbe {{cssxref("line-height")}} für die Listentypen und Absätze fest. Dadurch erhalten jeder Absatz und jeder Listeneintrag dieselbe Schriftgröße und denselben vertikalen Zeilenabstand, was für einen einheitlichen vertikalen Rhythmus sorgt.
+  > [!NOTE]
+  > Da sowohl `font-size` als auch `line-height` vererbt werden, übernehmen die Kindelemente der Listen (`<li>`, `<dt>` und `<dd>`) diese Werte von ihren Elternelementen.
+- Regel 4 legt für die Begriffe der Beschreibungslisten (`<dt>`) eine fette {{cssxref("font-weight")}} fest, damit sie sich optisch abheben.
 
-Auf den zuvor gezeigten HTML-Code angewendet, ergibt sich folgende Darstellung:
+Auf unseren zuvor gezeigten HTML-Code angewendet, führt dies zu folgender Darstellung:
 
 {{embedlivesample("initial-style", "100%", 400)}}
 
-## Listenspezifische Gestaltung
+## Listenspezifische Stile
 
-Nachdem wir allgemeine Techniken für Listenabstände betrachtet haben, sehen wir uns einige listenspezifische Eigenschaften an. Zunächst sollten Sie drei Eigenschaften kennen, die sich für {{htmlelement("ul")}}- oder {{htmlelement("ol")}}-Elemente festlegen lassen:
+Nachdem wir uns allgemeine Techniken für Listenabstände angesehen haben, betrachten wir nun einige listenspezifische Eigenschaften. Zunächst sollten Sie drei Eigenschaften kennen, die für {{htmlelement("ul")}}- oder {{htmlelement("ol")}}-Elemente festgelegt werden können:
 
-- {{cssxref("list-style-type")}}: Legt den Typ der Listenmarkierungen fest, beispielsweise Quadrate oder Kreise für eine ungeordnete Liste oder Zahlen, Buchstaben oder römische Ziffern für eine geordnete Liste.
-- {{cssxref("list-style-position")}}: Legt fest, ob die Markierungen am Anfang jedes Eintrags innerhalb oder außerhalb der Listeneinträge stehen.
-- {{cssxref("list-style-image")}}: Ermöglicht es, statt eines einfachen Quadrats oder Kreises ein eigenes Bild als Listenmarkierung zu verwenden.
+- {{cssxref("list-style-type")}}: Legt die Art der Listenmarkierungen fest, zum Beispiel Quadrate oder Kreise für eine ungeordnete Liste oder Zahlen, Buchstaben oder römische Ziffern für eine geordnete Liste.
+- {{cssxref("list-style-position")}}: Legt fest, ob die Markierungen am Anfang jedes Eintrags innerhalb oder außerhalb der Listeneinträge erscheinen.
+- {{cssxref("list-style-image")}}: Ermöglicht die Verwendung eines eigenen Bildes als Listenmarkierung anstelle eines einfachen Quadrats oder Kreises.
 
 ### Arten von Listenmarkierungen
 
-Wie oben erwähnt, können Sie mit der Eigenschaft {{cssxref("list-style-type")}} den Typ der Listenmarkierungen festlegen. In unserem Beispiel haben wir für die geordnete Liste römische Ziffern in Großschreibung festgelegt:
+Wie oben erwähnt, können Sie mit der Eigenschaft {{cssxref("list-style-type")}} festlegen, welche Art von Listenmarkierung verwendet wird. In unserem Beispiel haben wir für die geordnete Liste römische Ziffern in Großschreibung festgelegt:
 
 ```html hidden live-sample___list-style-type live-sample___list-style-position
 <ol>
@@ -184,15 +172,15 @@ ol {
 }
 ```
 
-Das ergibt folgendes Erscheinungsbild:
+Das ergibt folgende Darstellung:
 
 {{embedlivesample("list-style-type", "100%", 120)}}
 
-Viele weitere Möglichkeiten finden Sie auf der Referenzseite zu {{cssxref("list-style-type")}}.
+Weitere Möglichkeiten finden Sie auf der Referenzseite zu {{cssxref("list-style-type")}}.
 
 ### Position der Listenmarkierungen
 
-Die Eigenschaft {{cssxref("list-style-position")}} legt fest, ob Listenmarkierungen innerhalb der Listeneinträge oder außerhalb, vor dem Anfang jedes Eintrags, erscheinen. Der Standardwert ist `outside`. Dadurch stehen die Markierungen wie oben gezeigt außerhalb der Listeneinträge.
+Die Eigenschaft {{cssxref("list-style-position")}} legt fest, ob die Markierungen innerhalb der Listeneinträge oder davor außerhalb erscheinen. Der Standardwert ist `outside`; dadurch stehen die Markierungen außerhalb der Listeneinträge, wie oben zu sehen.
 
 Wenn Sie den Wert auf `inside` setzen, stehen die Markierungen innerhalb der Zeilen:
 
@@ -215,7 +203,7 @@ ul {
 }
 ```
 
-Mit dieser Eigenschaft lassen sich Position, Größe und weitere Aspekte der Markierungen allerdings nur eingeschränkt steuern. Dafür eignen sich die {{cssxref("background")}}-Eigenschaften besser, die Sie in der vorherigen Lektion [Hintergründe und Rahmen](/de/docs/Learn_web_development/Core/Styling_basics/Backgrounds_and_borders) kennengelernt haben.
+Diese Eigenschaft bietet allerdings nur eingeschränkte Möglichkeiten, die Position, Größe und andere Aspekte der Markierungen zu steuern. Dafür eignen sich die Eigenschaften rund um {{cssxref("background")}} besser, die Sie in der vorherigen Lektion [Hintergründe und Rahmen](/de/docs/Learn_web_development/Core/Styling_basics/Backgrounds_and_borders) kennengelernt haben.
 
 In unserem fertigen Beispiel haben wir die ungeordnete Liste folgendermaßen gestaltet:
 
@@ -245,13 +233,13 @@ ul li {
 
 Dabei haben wir Folgendes getan:
 
-- Den {{cssxref("padding-left")}} des {{htmlelement("ul")}} vom Standardwert `40px` auf `20px` verringert und dann für die Listeneinträge ebenfalls `20px` festgelegt. Dadurch bleiben die Einträge insgesamt an den Einträgen der geordneten Liste und den Beschreibungen der Beschreibungsliste ausgerichtet. Gleichzeitig bieten die Listeneinträge Platz für die Hintergrundbilder. Ohne diesen Platz würden die Hintergrundbilder den Text der Listeneinträge überlagern, was unordentlich aussähe.
-- {{cssxref("list-style-type")}} auf `none` gesetzt, damit standardmäßig keine Listenmarkierung erscheint. Stattdessen verwenden wir {{cssxref("background")}}-Eigenschaften für die Markierungen.
+- Den {{cssxref("padding-left")}} des {{htmlelement("ul")}} vom Standardwert `40px` auf `20px` reduziert und für die Listeneinträge denselben Wert festgelegt. So bleiben die Listeneinträge insgesamt an den Einträgen der geordneten Liste und den Beschreibungen der Beschreibungsliste ausgerichtet. Zugleich haben die Listeneinträge genügend Innenabstand für die Hintergrundbilder. Ohne diese Anpassung würden die Hintergrundbilder den Text der Listeneinträge überlagern, was unordentlich aussähe.
+- {{cssxref("list-style-type")}} auf `none` gesetzt, damit standardmäßig keine Listenmarkierungen erscheinen. Stattdessen verwenden wir Eigenschaften rund um {{cssxref("background")}} für die Markierungen.
 - Jedem Eintrag der ungeordneten Liste eine Markierung hinzugefügt. Dafür sind folgende Eigenschaften relevant:
-  - {{cssxref("background-image")}}: Verweist auf den Pfad zur Bilddatei, die Sie als Listenmarkierung verwenden möchten.
-  - {{cssxref("background-position")}}: Legt fest, an welcher Stelle im Hintergrund des ausgewählten Elements das Bild erscheint. Hier verwenden wir `0 0`, sodass die Markierung ganz oben links in jedem Listeneintrag erscheint.
-  - {{cssxref("background-size")}}: Legt die Größe des Hintergrundbilds fest. Idealerweise sollen die Markierungen etwa so groß sein wie die Listeneinträge (oder geringfügig kleiner oder größer). Wir verwenden `1.6rem` (`16px`). Das passt gut zum Padding von `20px`, das wir für die Markierung vorgesehen haben: 16px für die Markierung und 4px Abstand zwischen Markierung und Text des Listeneintrags.
-  - {{cssxref("background-repeat")}}: Standardmäßig werden Hintergrundbilder wiederholt, bis sie den verfügbaren Hintergrundbereich ausfüllen. Da das Bild in jedem Eintrag nur einmal erscheinen soll, setzen wir den Wert auf `no-repeat`.
+  - {{cssxref("background-image")}}: Verweist auf den Pfad der Bilddatei, die als Listenmarkierung verwendet werden soll.
+  - {{cssxref("background-position")}}: Legt fest, wo das Bild im Hintergrund des ausgewählten Elements erscheint. Hier verwenden wir `0 0`, sodass die Markierung ganz oben links in jedem Listeneintrag erscheint.
+  - {{cssxref("background-size")}}: Legt die Größe des Hintergrundbildes fest. Idealerweise sollten die Markierungen etwa so groß wie die Listeneinträge sein (oder geringfügig kleiner oder größer). Wir verwenden `1.6rem` (`16px`). Das passt gut zu den `20px` Innenabstand, die wir für die Markierung vorgesehen haben: 16px für die Markierung plus 4px Abstand zum Text des Listeneintrags.
+  - {{cssxref("background-repeat")}}: Standardmäßig werden Hintergrundbilder wiederholt, bis sie den verfügbaren Hintergrundbereich ausfüllen. Wir möchten das Bild jedoch pro Eintrag nur einmal anzeigen und setzen den Wert daher auf `no-repeat`.
 
 Das ergibt folgendes Ergebnis:
 
@@ -259,7 +247,7 @@ Das ergibt folgendes Ergebnis:
 
 ### Die Kurzschreibweise list-style
 
-Die drei oben genannten Eigenschaften lassen sich gemeinsam mit der Kurzschreibweise {{cssxref("list-style")}} festlegen. Beispielsweise kann das folgende CSS:
+Die drei oben genannten Eigenschaften lassen sich gemeinsam mit der Kurzschreibweise {{cssxref("list-style")}} festlegen. Beispielsweise lässt sich das folgende CSS:
 
 ```css
 ul {
@@ -269,7 +257,7 @@ ul {
 }
 ```
 
-durch dieses ersetzt werden:
+durch dieses ersetzen:
 
 ```css
 ul {
@@ -277,21 +265,21 @@ ul {
 }
 ```
 
-Die Werte können in beliebiger Reihenfolge stehen. Sie können einen, zwei oder alle drei angeben. Für nicht angegebene Eigenschaften gelten die Standardwerte `disc`, `none` und `outside`. Wenn sowohl ein `type` als auch ein `image` angegeben sind, dient der Typ als Ersatz, falls das Bild aus irgendeinem Grund nicht geladen werden kann.
+Die Werte können in beliebiger Reihenfolge stehen. Sie können einen, zwei oder alle drei Werte angeben. Für nicht angegebene Eigenschaften gelten die Standardwerte `disc`, `none` und `outside`. Wenn sowohl ein `type` als auch ein `image` angegeben sind, dient der Typ als Ersatz, falls das Bild aus irgendeinem Grund nicht geladen werden kann.
 
 ## Vollständiges Beispiel
 
-In den letzten Abschnitten haben wir die Auswirkungen einzelner Listeneigenschaften gezeigt. Wenn wir sie alle auf unseren ursprünglichen HTML-Code anwenden, ergibt sich folgendes Ergebnis:
+In den letzten Abschnitten haben wir die Auswirkungen einzelner Listenfunktionen gezeigt. Wenn wir sie alle auf unseren ursprünglichen HTML-Code anwenden, erhalten wir folgendes Ergebnis:
 
 {{embedlivesample("finished-style", "100%", 400)}}
 
 ## Die Nummerierung von Listen steuern
 
-Manchmal möchten Sie eine geordnete Liste anders nummerieren – beispielsweise mit einer anderen Zahl als 1 beginnen, rückwärts zählen oder in Schritten von mehr als 1 zählen. HTML und CSS bieten dafür einige Möglichkeiten.
+Manchmal möchten Sie eine geordnete Liste anders nummerieren – zum Beispiel bei einer anderen Zahl als 1 beginnen, rückwärts zählen oder in Schritten von mehr als 1 zählen. HTML und CSS bieten dafür einige Möglichkeiten.
 
 ### start
 
-Mit dem Attribut [`start`](/de/docs/Web/HTML/Reference/Elements/ol#start) können Sie die Nummerierung der Liste mit einer anderen Zahl als 1 beginnen lassen. Das folgende Beispiel:
+Mit dem Attribut [`start`](/de/docs/Web/HTML/Reference/Elements/ol#start) können Sie die Nummerierung der Liste bei einer anderen Zahl als 1 beginnen lassen. Das folgende Beispiel:
 
 ```html live-sample___counting-control
 <ol start="4">
@@ -310,7 +298,7 @@ ergibt diese Ausgabe:
 
 ### reversed
 
-Mit dem Attribut [`reversed`](/de/docs/Web/HTML/Reference/Elements/ol#reversed) wird die Liste abwärts statt aufwärts nummeriert. Das folgende Beispiel:
+Mit dem Attribut [`reversed`](/de/docs/Web/HTML/Reference/Elements/ol#reversed) läuft die Nummerierung der Liste abwärts statt aufwärts. Das folgende Beispiel:
 
 ```html live-sample___counting-control-reversed
 <ol start="4" reversed>
@@ -328,11 +316,11 @@ ergibt diese Ausgabe:
 {{ EmbedLiveSample('counting-control-reversed', '100%', 150) }}
 
 > [!NOTE]
-> Wenn eine rückwärts nummerierte Liste mehr Einträge enthält, als der Wert des Attributs `start` angibt, wird bis null und anschließend mit negativen Werten weitergezählt.
+> Wenn eine rückwärts nummerierte Liste mehr Einträge enthält, als der Wert des Attributs `start` angibt, wird nach null mit negativen Werten weitergezählt.
 
 ### value
 
-Mit dem Attribut [`value`](/de/docs/Web/HTML/Reference/Elements/li#value) können Sie einzelnen Listeneinträgen bestimmte numerische Werte zuweisen. Das folgende Beispiel:
+Mit dem Attribut [`value`](/de/docs/Web/HTML/Reference/Elements/li#value) können Sie Listeneinträgen bestimmte Zahlenwerte zuweisen. Das folgende Beispiel:
 
 ```html live-sample___counting-control-values
 <ol>
@@ -350,19 +338,19 @@ ergibt diese Ausgabe:
 {{ EmbedLiveSample('counting-control-values', '100%', 150) }}
 
 > [!NOTE]
-> Auch wenn Sie einen nicht numerischen Wert für {{cssxref("list-style-type")}} verwenden, müssen Sie im Attribut `value` die entsprechenden numerischen Werte angeben.
+> Auch wenn Sie einen {{cssxref("list-style-type")}} verwenden, der keine Zahlen anzeigt, müssen Sie im Attribut `value` die entsprechenden Zahlenwerte angeben.
 
-## Sie sind dran: Eine verschachtelte Liste gestalten
+## Jetzt sind Sie dran: Eine verschachtelte Liste gestalten
 
-Jetzt sind Sie wieder an der Reihe. Wenden Sie das Gelernte an und gestalten Sie eine verschachtelte Liste.
+Es ist Zeit für eine weitere Aufgabe. Diesmal sollen Sie das bisher Gelernte anwenden und eine verschachtelte Liste gestalten.
 
-1. Klicken Sie im Codeblock unten auf **„Play“**, um das Beispiel im MDN Playground zu bearbeiten.
-2. Gestalten Sie die ungeordnete Liste mit quadratischen Markierungen.
-3. Geben Sie den Einträgen der ungeordneten und der geordneten Liste eine `line-height` vom `1.5`-Fachen ihrer `font-size`.
-4. Legen Sie für die geordnete Liste Kleinbuchstaben als Markierungen fest.
-5. Experimentieren Sie nach Belieben weiter mit dem Listenbeispiel, etwa mit Markierungstypen, Abständen oder anderen Eigenschaften.
+1. Klicken Sie im folgenden Codeblock auf **„Play“**, um das Beispiel im MDN Playground zu bearbeiten.
+2. Gestalten Sie die ungeordnete Liste mit quadratischen Listenmarkierungen.
+3. Legen Sie für die Einträge der ungeordneten und der geordneten Liste eine `line-height` vom `1.5`-Fachen ihrer `font-size` fest.
+4. Verwenden Sie für die Markierungen der geordneten Liste Kleinbuchstaben.
+5. Experimentieren Sie nach Belieben mit dem Listenbeispiel, etwa mit verschiedenen Markierungen, Abständen oder anderen Eigenschaften.
 
-Wenn Sie einen Fehler machen, können Sie Ihre Änderungen mit der Schaltfläche _Reset_ im MDN Playground zurücksetzen. Falls Sie nicht weiterkommen, finden Sie unter der Beispielausgabe eine Lösung.
+Wenn Ihnen ein Fehler unterläuft, können Sie Ihre Änderungen mit der Schaltfläche _Reset_ im MDN Playground zurücksetzen. Falls Sie nicht weiterkommen, finden Sie die Lösung unter der Beispielausgabe.
 
 ```html live-sample___styling_lists
 <ul>
@@ -394,9 +382,6 @@ Ihr fertiges CSS sollte ungefähr so aussehen:
 ```css
 ul {
   list-style-type: square;
-}
-
-li {
   line-height: 1.5;
 }
 
@@ -405,10 +390,22 @@ ol {
 }
 ```
 
+Hier haben wir `line-height` für das äußere `<ul>` festgelegt. Dabei kommt erneut die Vererbung zum Tragen: Alle `<li>`-Elemente übernehmen die `line-height`, sowohl die innerhalb des `<ul>` als auch die tiefer im `<ol>` verschachtelten. Alternativ könnten Sie `line-height` direkt für die `<li>`-Elemente festlegen:
+
+```css
+ul {
+  list-style-type: square;
+}
+
+li {
+  line-height: 1.5;
+}
+```
+
 </details>
 
 ## Zusammenfassung
 
-Listen lassen sich recht einfach gestalten, wenn Sie einige grundlegende Prinzipien und spezifische Eigenschaften kennen. Im nächsten Artikel beschäftigen wir uns mit Techniken zur Gestaltung von Links.
+Listen zu gestalten ist relativ einfach, sobald Sie einige grundlegende Prinzipien und die entsprechenden Eigenschaften kennen. Im nächsten Artikel beschäftigen wir uns mit Techniken zur Gestaltung von Links.
 
 {{PreviousMenuNext("Learn_web_development/Core/Text_styling/Fundamentals", "Learn_web_development/Core/Text_styling/Styling_links", "Learn_web_development/Core/Text_styling")}}

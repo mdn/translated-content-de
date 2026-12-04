@@ -3,16 +3,14 @@ title: "ShadowRoot: Methode setHTML()"
 short-title: setHTML()
 slug: Web/API/ShadowRoot/setHTML
 l10n:
-  sourceCommit: 41a472e5bad6c6d2698d6e85c1172909cb102fa1
+  sourceCommit: 58d3bad21ea0eb40b041258dd92f3b14351594c5
 ---
 
 {{APIRef("HTML Sanitizer API")}}
 
-Die Methode **`setHTML()`** der Schnittstelle [`ShadowRoot`](/de/docs/Web/API/ShadowRoot) bietet eine vor XSS geschützte Möglichkeit, einen HTML-String zu parsen und zu bereinigen. Das Ergebnis ersetzt anschließend den vorhandenen Baum im Shadow DOM.
+Die Methode **`setHTML()`** der Schnittstelle [`ShadowRoot`](/de/docs/Web/API/ShadowRoot) ist eine [XSS-sichere Methode](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods). Sie parst und bereinigt mithilfe der [HTML Sanitizer API](/de/docs/Web/API/HTML_Sanitizer_API) einen HTML-String zu einem [`DocumentFragment`](/de/docs/Web/API/DocumentFragment), das anschließend den vorhandenen Baum im Shadow DOM ersetzt.
 
-Die Methode entfernt alle Elemente und Attribute, die als XSS-unsicher gelten – selbst wenn ein übergebener Sanitizer sie erlaubt. Insbesondere werden die folgenden Elemente immer entfernt: {{HTMLElement("script")}}, {{HTMLElement("frame")}}, {{HTMLElement("iframe")}}, {{HTMLElement("embed")}}, {{HTMLElement("object")}}, {{SVGElement("use")}} sowie Event-Handler-Attribute.
-
-Wenn die Methode unterstützt wird, empfiehlt sie sich als direkter Ersatz für [`ShadowRoot.innerHTML`](/de/docs/Web/API/ShadowRoot/innerHTML), wenn ein von Benutzern bereitgestellter HTML-String gesetzt werden soll.
+Sofern unterstützt, wird sie als direkter Ersatz für [`ShadowRoot.innerHTML`](/de/docs/Web/API/ShadowRoot/innerHTML) empfohlen, wenn ein von Benutzern bereitgestellter HTML-String gesetzt wird.
 
 ## Syntax
 
@@ -24,12 +22,12 @@ setHTML(input, options)
 ### Parameter
 
 - `input`
-  - : Ein String mit HTML, das bereinigt und in die Shadow Root eingefügt werden soll.
+  - : Ein String, der das HTML definiert, das bereinigt und in die Shadow Root eingefügt werden soll.
 - `options` {{optional_inline}}
-  - : Ein Optionsobjekt mit den folgenden optionalen Parametern:
+  - : Ein Optionsobjekt mit dem folgenden optionalen Parameter:
     - `sanitizer`
-      - : Ein [`Sanitizer`](/de/docs/Web/API/Sanitizer)- oder [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig)-Objekt, das festlegt, welche Elemente der Eingabe erlaubt oder entfernt werden, oder der String `"default"` für die [Standardkonfiguration des Sanitizers](/de/docs/Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration).
-        Die Methode entfernt alle XSS-unsicheren Elemente und Attribute, selbst wenn der Sanitizer sie erlaubt.
+      - : Ein [`Sanitizer`](/de/docs/Web/API/Sanitizer)- oder [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig)-Objekt, das festlegt, welche Elemente der Eingabe zugelassen oder entfernt werden, oder der String `"default"` für die [Standardkonfiguration des Sanitizers](/de/docs/Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration).
+        Die Methode entfernt alle XSS-unsicheren Elemente und Attribute, selbst wenn der Sanitizer sie zulässt.
         Wenn der Parameter nicht angegeben wird, kommt die Standardkonfiguration von `Sanitizer` zum Einsatz.
 
         Wenn Sie dieselbe Konfiguration mehrfach verwenden, ist es voraussichtlich effizienter, einen `Sanitizer` zu verwenden und ihn bei Bedarf anzupassen.
@@ -41,32 +39,31 @@ Keiner (`undefined`).
 ### Ausnahmen
 
 - {{jsxref("TypeError")}}
-  - : Wird ausgelöst, wenn an `options.sanitizer` Folgendes übergeben wird:
-    - Eine [ungültige](/de/docs/Web/API/SanitizerConfig#valid_configuration) [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig), beispielsweise eine Konfiguration, die sowohl Einstellungen für erlaubte als auch für entfernte Einträge enthält.
-    - Ein String, dessen Wert nicht `"default"` ist.
-    - Ein Wert, der weder ein [`Sanitizer`](/de/docs/Web/API/Sanitizer) noch eine [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig) noch ein String ist.
+  - : Wird ausgelöst, wenn an `options.sanitizer` einer der folgenden Werte übergeben wird:
+    - Eine [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig), die nicht [gültig](/de/docs/Web/API/SanitizerConfig#valid_configuration) ist.
+      Ein Beispiel ist eine Konfiguration, die sowohl `elements` als auch `removeElements` enthält.
+    - Ein String mit einem anderen Wert als `"default"`.
+    - Ein Wert, der weder ein [`Sanitizer`](/de/docs/Web/API/Sanitizer)- noch ein [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig)-Objekt oder ein String ist.
 
 ## Beschreibung
 
-Die Methode **`setHTML()`** bietet eine vor XSS geschützte Möglichkeit, einen HTML-String zu parsen und zu bereinigen und damit den vorhandenen Baum im Shadow DOM zu ersetzen.
+**`setHTML()`** ist eine [XSS-sichere Methode](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods). Sie parst und bereinigt mithilfe der [HTML Sanitizer API](/de/docs/Web/API/HTML_Sanitizer_API) einen HTML-String zu einem [`DocumentFragment`](/de/docs/Web/API/DocumentFragment) und ersetzt damit den vorhandenen Baum im Shadow DOM.
 
-`setHTML()` entfernt alle HTML-Entitäten, die nach der Sanitizer-Konfiguration nicht erlaubt sind. Darüber hinaus entfernt die Methode alle XSS-unsicheren Elemente und Attribute – unabhängig davon, ob die Sanitizer-Konfiguration sie erlaubt.
+Sie verwendet dieselbe Bereinigungslogik wie alle anderen [XSS-sicheren Methoden zum Setzen von HTML](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods).
 
-Wenn im Parameter `options.sanitizer` kein Sanitizer angegeben wird, verwendet `setHTML()` die [Standardkonfiguration des Sanitizers](/de/docs/Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration). Diese Konfiguration eignet sich für die meisten Anwendungsfälle, da sie sowohl XSS-Angriffe als auch andere Angriffe wie Clickjacking oder Spoofing verhindert.
-
-Sie können einen benutzerdefinierten `Sanitizer` oder eine `SanitizerConfig` angeben, um festzulegen, welche Elemente, Attribute und Kommentare erlaubt oder entfernt werden. Auch wenn der Sanitizer unsichere Einträge erlaubt, werden diese bei Verwendung dieser Methode entfernt. Sie entfernt dieselben Elemente wie ein Sanitizer, für den [`Sanitizer.removeUnsafe()`](/de/docs/Web/API/Sanitizer/removeUnsafe) aufgerufen wurde.
-
-Zum Einfügen nicht vertrauenswürdiger HTML-Strings in das Shadow DOM sollten Sie `setHTML()` anstelle von [`ShadowRoot.innerHTML`](/de/docs/Web/API/ShadowRoot/innerHTML) verwenden. Verwenden Sie die Methode auch anstelle von [`ShadowRoot.setHTMLUnsafe()`](/de/docs/Web/API/ShadowRoot/setHTMLUnsafe), sofern es keinen besonderen Grund gibt, unsichere Elemente und Attribute zuzulassen.
-
-Da diese Methode Eingabe-Strings stets von XSS-unsicheren Entitäten bereinigt, wird sie nicht mithilfe der [Trusted Types API](/de/docs/Web/API/Trusted_Types_API) abgesichert oder validiert.
+Verwenden Sie `setHTML()` anstelle von [`ShadowRoot.innerHTML`](/de/docs/Web/API/ShadowRoot/innerHTML), um nicht vertrauenswürdige HTML-Strings in das Shadow DOM einzufügen.
+Verwenden Sie die Methode auch anstelle von [`ShadowRoot.setHTMLUnsafe()`](/de/docs/Web/API/ShadowRoot/setHTMLUnsafe), sofern es nicht ausdrücklich erforderlich ist, unsichere Elemente und Attribute zuzulassen.
 
 ## Beispiele
+
+Diese Beispiele zeigen einige Möglichkeiten, `setHTML()` zum Bereinigen und Einfügen eines HTML-Strings zu verwenden.
 
 ### Grundlegende Verwendung
 
 Dieses Beispiel zeigt einige Möglichkeiten, `setHTML()` zum Bereinigen und Einfügen eines HTML-Strings zu verwenden.
 
-Zunächst erstellen wir die [`ShadowRoot`](/de/docs/Web/API/ShadowRoot), auf die wir zugreifen möchten. Sie ließe sich mit [`Element.attachShadow()`](/de/docs/Web/API/Element/attachShadow) programmatisch erstellen; für dieses Beispiel erstellen wir sie jedoch deklarativ.
+Zunächst erstellen wir die [`ShadowRoot`](/de/docs/Web/API/ShadowRoot), die wir verwenden möchten.
+Sie ließe sich programmatisch mit [`Element.attachShadow()`](/de/docs/Web/API/Element/attachShadow) erstellen; für dieses Beispiel erstellen wir sie jedoch deklarativ.
 
 ```html
 <div id="host">
@@ -76,17 +73,17 @@ Zunächst erstellen wir die [`ShadowRoot`](/de/docs/Web/API/ShadowRoot), auf die
 </div>
 ```
 
-Über das Element `#host` können wir wie folgt eine Referenz auf die Shadow Root erhalten:
+Über das Element `#host` können wir wie folgt auf die Shadow Root zugreifen:
 
 ```js
 const shadow = document.querySelector("#host").shadowRoot;
 ```
 
-Der folgende Code zeigt, wie Sie `setHTML()` mit einem String und verschiedenen Sanitizern aufrufen können, um das HTML zu filtern und in die Shadow Root einzufügen.
+Der folgende Code zeigt, wie Sie `setHTML()` mit einem String und verschiedenen Sanitizern aufrufen, um das HTML zu filtern und in die Shadow Root einzufügen.
 
 ```js
 // Define unsanitized string of HTML
-const unsanitizedString = "abc <script>alert(1)<" + "/script> def";
+const unsanitizedString = "<p><i>abc</i><script>alert(1)<" + "/script> def</p>";
 
 // setHTML() with default sanitizer
 shadow.setHTML(unsanitizedString);
@@ -103,9 +100,11 @@ shadow.setHTML(unsanitizedString, {
 });
 ```
 
-### Interaktives Beispiel für `setHTML()`
+### Interaktives Beispiel zu `setHTML()`
 
-Dieses Beispiel demonstriert die Methode beim Aufruf mit verschiedenen Sanitizern. Der Code definiert Schaltflächen, auf die Sie klicken können, um einen HTML-String mit dem Standard-Sanitizer beziehungsweise einem benutzerdefinierten Sanitizer zu bereinigen und einzufügen. Der ursprüngliche String und das bereinigte HTML werden protokolliert, damit Sie die Ergebnisse in beiden Fällen untersuchen können.
+Dieses Beispiel demonstriert die Methode interaktiv mit verschiedenen Sanitizern.
+Der Code definiert Schaltflächen, auf die Sie klicken können, um einen HTML-String mit dem Standard-Sanitizer beziehungsweise einem benutzerdefinierten Sanitizer zu bereinigen und einzufügen.
+Der ursprüngliche String und das bereinigte HTML werden protokolliert, sodass Sie die Ergebnisse jeweils prüfen können.
 
 #### HTML
 
@@ -157,7 +156,9 @@ const reload = document.querySelector("#reload");
 reload.addEventListener("click", () => document.location.reload());
 ```
 
-Anschließend definieren wir den zu bereinigenden String, der in allen Fällen gleich ist. Er enthält das {{htmlelement("script")}}-Element und den `onclick`-Handler, die beide als XSS-unsicher gelten. Außerdem erhalten wir die Variable `shadow`, unsere Referenz auf die Shadow Root.
+Anschließend definieren wir den String, der bereinigt werden soll und in allen Fällen gleich bleibt.
+Er enthält das Element {{htmlelement("script")}} und den `onclick`-Handler, die beide als XSS-unsicher gelten.
+Außerdem erhalten wir die Variable `shadow`, über die wir auf die Shadow Root zugreifen.
 
 ```js
 // Define unsafe string of HTML
@@ -174,7 +175,9 @@ const unsanitizedString = `
 const shadow = document.querySelector("#host").shadowRoot;
 ```
 
-Als Nächstes definieren wir den Click-Handler für die Schaltfläche, die den Inhalt der Shadow Root mit dem Standard-Sanitizer setzt. Dieser sollte alle unsicheren Einträge entfernen, bevor der HTML-String eingefügt wird. Welche Elemente genau entfernt werden, sehen Sie in den [Beispielen zum `Sanitizer()`-Konstruktor](/de/docs/Web/API/Sanitizer/Sanitizer#creating_the_default_sanitizer).
+Als Nächstes definieren wir den Click-Handler für die Schaltfläche, die den Inhalt der Shadow Root mit dem Standard-Sanitizer setzt.
+Dieser sollte alle unsicheren Bestandteile entfernen, bevor der HTML-String eingefügt wird.
+Welche Elemente genau entfernt werden, sehen Sie in den [Beispielen zum Konstruktor `Sanitizer()`](/de/docs/Web/API/Sanitizer/Sanitizer#creating_the_default_sanitizer).
 
 ```js
 const defaultSanitizerButton = document.querySelector("#buttonDefault");
@@ -190,7 +193,8 @@ defaultSanitizerButton.addEventListener("click", () => {
 });
 ```
 
-Der nächste Click-Handler setzt das Ziel-HTML mithilfe eines benutzerdefinierten Sanitizers, der nur die Elemente {{htmlelement("div")}}, {{htmlelement("p")}} und {{htmlelement("script")}} erlaubt. Da wir die Methode `setHTML` verwenden, wird auch `<script>` entfernt!
+Der nächste Click-Handler setzt das Ziel-HTML mit einem benutzerdefinierten Sanitizer, der nur die Elemente {{htmlelement("div")}}, {{htmlelement("p")}} und {{htmlelement("script")}} zulässt.
+Da wir die Methode `setHTML` verwenden, wird auch `<script>` entfernt!
 
 ```js
 const allowScriptButton = document.querySelector("#buttonAllowScript");
@@ -218,9 +222,10 @@ allowScriptButton.addEventListener("click", () => {
 
 #### Ergebnisse
 
-Klicken Sie auf die Schaltflächen „Default“ und „allowScript“, um die Wirkung des Standard-Sanitizers beziehungsweise des benutzerdefinierten Sanitizers zu sehen.
+Klicken Sie auf die Schaltflächen „Default“ und „allowScript“, um die Auswirkungen des Standard-Sanitizers beziehungsweise des benutzerdefinierten Sanitizers zu sehen.
 
-Da wir eine sichere Bereinigungsmethode verwenden, werden in beiden Fällen das Element `<script>` und der `onclick`-Handler entfernt – selbst wenn der Sanitizer sie ausdrücklich erlaubt. Das Attribut `data-` wird hingegen nur vom Standard-Sanitizer entfernt; bei Übergabe des benutzerdefinierten Sanitizers bleibt es erhalten.
+Da wir eine sichere Bereinigungsmethode verwenden, werden in beiden Fällen das Element `<script>` und der `onclick`-Handler entfernt, selbst wenn der Sanitizer sie ausdrücklich zulässt.
+Während das `data-`-Attribut beim Standard-Sanitizer entfernt wird, ist es dagegen zulässig, wenn wir einen Sanitizer übergeben.
 
 {{EmbedLiveSample("setHTML() live example","100","450px")}}
 

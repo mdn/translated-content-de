@@ -1,14 +1,14 @@
 ---
-title: "Sanitizer: Konstruktor von Sanitizer()"
+title: "Sanitizer: Konstruktor Sanitizer()"
 short-title: Sanitizer()
 slug: Web/API/Sanitizer/Sanitizer
 l10n:
-  sourceCommit: cda9415220ba812ba2ee24e0af1c8e8001ab9924
+  sourceCommit: 58d3bad21ea0eb40b041258dd92f3b14351594c5
 ---
 
 {{APIRef("HTML Sanitizer API")}}
 
-Der **`Sanitizer()`**-Konstruktor erstellt ein neues [`Sanitizer`](/de/docs/Web/API/Sanitizer)-Objekt, das verwendet werden kann, um unerwünschte Elemente und Attribute aus HTML oder Dokumenten zu filtern, bevor sie in den DOM eingefügt/geparst werden.
+Der Konstruktor **`Sanitizer()`** erstellt ein neues [`Sanitizer`](/de/docs/Web/API/Sanitizer)-Objekt. Damit lassen sich unerwünschte Elemente und Attribute aus HTML oder Dokumenten herausfiltern, bevor diese in das DOM eingefügt bzw. dort geparst werden.
 
 ## Syntax
 
@@ -20,10 +20,10 @@ new Sanitizer(configuration)
 ### Parameter
 
 - `configuration` {{optional_inline}}
-  - : Ein [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig), das eine [gültige Konfiguration](/de/docs/Web/API/SanitizerConfig#valid_configuration) definiert, oder der String `"default"`, um die [Standard-Sanitizer-Konfiguration](/de/docs/Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration) anzuzeigen.
-    Die "leere Konfiguration" (`{}`) kann ebenfalls übergeben werden und führt zu einer [Entfernungskonfiguration](/de/docs/Web/API/HTML_Sanitizer_API#remove_configurations) mit leeren Arrays.
+  - : Eine [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig), die eine [gültige Konfiguration](/de/docs/Web/API/SanitizerConfig#valid_configuration) definiert, oder die Zeichenfolge `"default"` für die [Standardkonfiguration des Sanitizers](/de/docs/Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration).
+    Auch die „leere Konfiguration“ (`{}`) kann übergeben werden. Sie führt zu einer [Remove-Konfiguration](/de/docs/Web/API/HTML_Sanitizer_API#remove_configurations) mit leeren Arrays.
 
-    Wenn weggelassen, gibt der Konstruktor einen `Sanitizer` mit der Standardkonfiguration zurück.
+    Wird der Parameter weggelassen, gibt der Konstruktor einen `Sanitizer` mit der Standardkonfiguration zurück.
 
 ### Rückgabewert
 
@@ -32,30 +32,29 @@ Eine Instanz des [`Sanitizer`](/de/docs/Web/API/Sanitizer)-Objekts.
 ### Ausnahmen
 
 - {{jsxref("TypeError")}}
-  - : Der `configuration`-Parameter wird mit einem der folgenden Werte übergeben:
-    - ein [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig), das keine gültige Konfiguration ist.
-      Zum Beispiel eine Konfiguration, die sowohl "erlaubte" als auch "entfernte" Konfigurationseinstellungen enthält.
-    - ein String, der nicht den Wert `"default"` hat.
+  - : Für den Parameter `configuration` wird einer der folgenden Werte übergeben:
+    - Eine [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig), die keine gültige Konfiguration ist. Dies ist beispielsweise bei einer Konfiguration der Fall, die sowohl `elements` als auch `removeElements` enthält.
+    - Eine Zeichenfolge, deren Wert nicht `"default"` ist.
 
 ## Beschreibung
 
-Der Konstruktor erstellt ein neues [`Sanitizer`](/de/docs/Web/API/Sanitizer)-Objekt, das verwendet werden kann, um unerwünschte Elemente und Attribute aus HTML oder Dokumenten zu filtern, bevor sie in den DOM eingefügt/geparst werden.
+Der Konstruktor erstellt ein neues [`Sanitizer`](/de/docs/Web/API/Sanitizer)-Objekt. Damit lassen sich unerwünschte Elemente und Attribute aus HTML oder Dokumenten herausfiltern, bevor diese in das DOM eingefügt bzw. dort geparst werden.
 
-Die [Standard-Sanitizer-Konfiguration](/de/docs/Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration) ist ein [Zulassungs-Sanitizer](/de/docs/Web/API/HTML_Sanitizer_API#allow_configurations), der XSS-unsichere Elemente und Attribute weglässt, zusammen mit anderen Elementen und Attributen, die potenziell in anderen Angriffen wie Clickjacking und Spoofing verwendet werden können.
-Diese Konfiguration ist für die meisten Anwendungsfälle der Sanitierung geeignet.
-Sie wird erstellt, wenn `"default"` oder kein Objekt an den Konstruktor übergeben wird.
+Die [Standardkonfiguration des Sanitizers](/de/docs/Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration) ist eine [Allow-Konfiguration](/de/docs/Web/API/HTML_Sanitizer_API#allow_configurations), die XSS-unsichere Elemente und Attribute sowie weitere Elemente und Attribute ausschließt, die möglicherweise für andere Angriffe wie Clickjacking und Spoofing verwendet werden können.
+Diese Konfiguration eignet sich für die meisten Anwendungsfälle der Bereinigung.
+Sie wird verwendet, wenn `"default"` oder kein Objekt an den Konstruktor übergeben wird.
 
-Dem Konstruktor kann ein [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig) mit einer [gültigen Konfiguration](/de/docs/Web/API/SanitizerConfig#valid_configuration) übergeben werden, um das Verhalten des Sanitizers anzupassen.
+Dem Konstruktor kann eine [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig) mit einer [gültigen Konfiguration](/de/docs/Web/API/SanitizerConfig#valid_configuration) übergeben werden, um das Verhalten des Sanitizers anzupassen.
 
-Eine gültige Konfiguration kann entweder `elements`- oder `removeElements`-Arrays (aber nicht beide) und entweder die `attributes`- oder `removeAttributes`-Arrays (aber nicht beide) spezifizieren.
-In den meisten Fällen spielt es keine Rolle, welche dieser Arrays Sie verwenden, da zum Beispiel die Methode [`allowAttribute()`](/de/docs/Web/API/Sanitizer/allowAttribute) dasselbe Verhalten implementieren kann, indem das Attribut dem `attributes`-Array hinzugefügt oder aus dem `removeAttributes`-Array entfernt wird.
-Das Wichtigste zu beachten ist, dass wenn Sie eine Konfiguration mit `removeElements` haben, dann können Sie keine per-Element-Attribute haben, da diese im `elements`-Array definiert werden müssen.
+Eine gültige Konfiguration kann entweder ein `elements`- oder ein `removeElements`-Array enthalten (aber nicht beide) und entweder ein `attributes`- oder ein `removeAttributes`-Array (aber nicht beide).
+In den meisten Fällen spielt es keine Rolle, welches dieser Arrays Sie verwenden: Beispielsweise kann die Methode [`allowAttribute()`](/de/docs/Web/API/Sanitizer/allowAttribute) dasselbe Verhalten bewirken, indem sie das Attribut zum `attributes`-Array hinzufügt oder es aus dem `removeAttributes`-Array entfernt.
+Wichtig ist vor allem: Wenn Ihre Konfiguration `removeElements` enthält, können Sie keine Attribute für einzelne Elemente festlegen, da diese im `elements`-Array definiert werden müssen.
 
 ## Beispiele
 
-### Erstellen des Standard-Sanitizers
+### Den Standard-Sanitizer erstellen
 
-Dieses Beispiel zeigt, wie Sie den Standard-`Sanitizer` erstellen und das resultierende Konfigurationsobjekt protokollieren können.
+Dieses Beispiel zeigt, wie Sie den Standard-`Sanitizer` erstellen und das resultierende Konfigurationsobjekt protokollieren.
 
 ```html hidden
 <pre id="log"></pre>
@@ -72,8 +71,8 @@ Dieses Beispiel zeigt, wie Sie den Standard-`Sanitizer` erstellen und das result
 
 #### JavaScript
 
-Der Code prüft zuerst, ob die `Sanitizer`-Schnittstelle unterstützt wird.
-Dann erstellt er den Standard-`Sanitizer`, ohne Optionen zu übergeben, und erhält und protokolliert dann die Konfiguration.
+Der Code prüft zunächst, ob die `Sanitizer`-Schnittstelle unterstützt wird.
+Anschließend erstellt er den Standard-`Sanitizer`, ohne Optionen zu übergeben, ruft dessen Konfiguration ab und protokolliert sie.
 
 ```js hidden
 const logElement = document.querySelector("#log");
@@ -103,18 +102,18 @@ log(JSON.stringify(defaultConfig, null, 2));
 
 #### Ergebnisse
 
-Das Ergebnis wird unten protokolliert.
-Beachten Sie, dass die Standardkonfiguration eine Zulassungskonfiguration ist, die sowohl `elements`- als auch `attributes`-Arrays enthält, die die Elemente enthalten, die erlaubt sind, wenn der Sanitizer verwendet wird.
+Die protokollierte Ausgabe ist unten zu sehen.
+Beachten Sie, dass die Standardkonfiguration eine Allow-Konfiguration ist. Sie enthält sowohl ein `elements`- als auch ein `attributes`-Array mit den Elementen bzw. Attributen, die bei der Verwendung des Sanitizers zulässig sind.
 
 {{EmbedLiveSample("Creating the default sanitizer","100","480px")}}
 
-### Erstellen eines `Sanitizer` und verwenden mit `setHTML()`
+### Einen `Sanitizer` erstellen und mit `setHTML()` verwenden
 
-Dieses Beispiel zeigt, wie Sie einen benutzerdefinierten Sanitizer in einer sicheren HTML-DOM-Einfügemethode erstellen und verwenden können.
+Dieses Beispiel zeigt, wie Sie einen benutzerdefinierten Sanitizer erstellen und mit einer Methode zum sicheren Einfügen von HTML in das DOM verwenden können.
 
 #### HTML
 
-Hier definieren wir zwei {{htmlelement("pre")}}-Elemente, in denen wir sowohl das gesäuberte als auch das unsäuberliche HTML anzeigen.
+Hier definieren wir zwei {{htmlelement("pre")}}-Elemente, in denen sowohl das bereinigte als auch das unbereinigte HTML angezeigt wird.
 
 ```html
 <pre id="unmodified"></pre>
@@ -143,12 +142,12 @@ function log(text) {
 }
 ```
 
-Der folgende Code testet, ob die `Sanitizer`-Schnittstelle unterstützt wird.
-Dann definiert er einen String von "unsicherem HTML", das sowohl sichere Elemente wie {{htmlelement("p")}} und {{htmlelement("span")}} als auch XSS-unsichere Elemente wie {{htmlelement("script")}} enthält.
+Der folgende Code prüft, ob die `Sanitizer`-Schnittstelle unterstützt wird.
+Anschließend definiert er eine Zeichenfolge mit „unsicherem HTML“. Sie enthält sowohl sichere Elemente wie {{htmlelement("p")}} und {{htmlelement("span")}} als auch XSS-unsichere Elemente wie {{htmlelement("script")}}.
 
-Wir erstellen dann ein `Sanitizer`-Objekt mit einem [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig), das die HTML-Elemente erlaubt: {{htmlelement("div")}}, {{htmlelement("p")}}, {{htmlelement("span")}}, und {{htmlelement("script")}}.
-Der Sanitizer wird mit dem unsicheren String in [`Element.setHTML()`](/de/docs/Web/API/Element/setHTML) verwendet.
-Sowohl die ursprünglichen als auch die gesäuberten Strings werden als Textknoten angezeigt.
+Danach erstellen wir ein `Sanitizer`-Objekt mit einer [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig), die die HTML-Elemente {{htmlelement("div")}}, {{htmlelement("p")}}, {{htmlelement("span")}} und {{htmlelement("script")}} zulässt.
+Der Sanitizer wird mit der unsicheren Zeichenfolge in [`Element.setHTML()`](/de/docs/Web/API/Element/setHTML) verwendet.
+Sowohl die ursprüngliche als auch die bereinigte Zeichenfolge werden als Textknoten angezeigt.
 
 ```js hidden
 if ("Sanitizer" in window) {
@@ -191,9 +190,9 @@ log(JSON.stringify(sanitizerConfig, null, 2));
 
 #### Ergebnisse
 
-Die Originalstring und gesäubertes HTML, das in den DOM geparst wurde, werden unten angezeigt.
-Beachten Sie, dass auch wenn der Sanitizer `<script>`-Elemente zulässt, diese aus dem eingefügten HTML entfernt werden, wenn [`Element.setHTML()`](/de/docs/Web/API/Element/setHTML) verwendet wird.
-Beachten Sie auch, dass die Konfiguration sowohl die Namen der Elemente als auch deren Namespaces enthält.
+Unten sind die ursprüngliche Zeichenfolge und das bereinigte HTML zu sehen, das in das DOM geparst wurde.
+Beachten Sie, dass `<script>`-Elemente aus dem eingefügten HTML entfernt werden, wenn [`Element.setHTML()`](/de/docs/Web/API/Element/setHTML) verwendet wird – obwohl der Sanitizer sie zulässt.
+Beachten Sie außerdem, dass die Konfiguration sowohl die Namen der Elemente als auch deren Namespaces enthält.
 
 {{EmbedLiveSample("Creating the default sanitizer","100","650px")}}
 

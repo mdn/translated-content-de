@@ -2,36 +2,37 @@
 title: Standardkonfiguration des Sanitizers
 slug: Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration
 l10n:
-  sourceCommit: cb84bb5393fe4ce7bf078210692e132e607766b3
+  sourceCommit: 58d3bad21ea0eb40b041258dd92f3b14351594c5
 ---
 
 {{DefaultAPISidebar("HTML Sanitizer API")}}
 
-Die Standardkonfiguration des Sanitizers definiert die Konfiguration, die vom [`Sanitizer()`-Konstruktor](/de/docs/Web/API/Sanitizer/Sanitizer) zurückgegeben wird, wenn kein `configuration`-Parameter als Argument übergeben wird.
-Diese gleiche Konfiguration wird implizit verwendet, wenn Sie die [sicheren Sanitizer-Methoden](/de/docs/Web/API/HTML_Sanitizer_API#sanitization_methods), wie zum Beispiel [`Element.setHTML()`](/de/docs/Web/API/Element/setHTML), [`ShadowRoot.setHTML()`](/de/docs/Web/API/ShadowRoot/setHTML), und [`Document.parseHTML()`](/de/docs/Web/API/Document/parseHTML_static) aufrufen, ohne einen benutzerdefinierten Sanitizer anzugeben.
+Die Standardkonfiguration des Sanitizers ist die Konfiguration, die der [`Sanitizer()`-Konstruktor](/de/docs/Web/API/Sanitizer/Sanitizer) zurückgibt, wenn kein `configuration`-Argument übergeben wird.
 
-Diese Konfiguration entfernt folgende Arten von Elementen:
+Dieselbe Konfiguration wird implizit verwendet, wenn Sie die [sicheren Bereinigungsmethoden](/de/docs/Web/API/HTML_Sanitizer_API#sanitization_methods) wie [`Element.setHTML()`](/de/docs/Web/API/Element/setHTML), [`ShadowRoot.setHTML()`](/de/docs/Web/API/ShadowRoot/setHTML) und [`Document.parseHTML()`](/de/docs/Web/API/Document/parseHTML_static) aufrufen, ohne einen eigenen Sanitizer anzugeben.
 
-1. Solche, die als XSS-gefährlich bekannt sind:
-   - {{htmlelement("base")}}, {{htmlelement("embed")}}, {{htmlelement("frame")}}, {{htmlelement("iframe")}}, {{htmlelement("object")}}, {{htmlelement("script")}} und {{SVGElement("use")}}.
-   - Alle Ereignishandler-Attributinhalte, wie `onafterprint`, `onbeforeinput` und so weiter.
-2. Elemente, die für Clickjacking, Spoofing oder andere Angriffe verwendet werden könnten.
-3. Veraltete Elemente.
-4. Kommentare und `data-*`-Attribute.
+Die Standardkonfiguration des Sanitizers wird zusätzlich zur [XSS-sicheren Basiskonfiguration](/de/docs/Web/API/HTML_Sanitizer_API#xss-safe_baseline_configuration) angewendet. Diese entfernt unsichere Elemente (beispielsweise {{htmlelement("script")}}), Event-Handler und JavaScript-URLs.
 
-Es bietet daher einen Sanitizer mit einer minimalen Angriffsfläche, die dennoch für die Mehrheit der Anwendungsfälle der Sanitization geeignet ist.
+Zusätzlich zur XSS-sicheren Basiskonfiguration entfernt diese Konfiguration Folgendes:
+
+1. Elemente, die für Clickjacking, Spoofing oder andere Angriffe verwendet werden könnten, indem nur Elemente aus einer Zulassungsliste erlaubt werden.
+2. Attribute, die für Clickjacking, Spoofing oder andere Angriffe verwendet werden könnten, indem nur globale und elementspezifische Attribute aus einer Zulassungsliste erlaubt werden.
+3. Verarbeitungsanweisungen und Kommentare.
+4. `data-*`-Attribute.
+
+Damit bietet sie einen Sanitizer mit einer minimalen Angriffsfläche, der dennoch für die meisten Anwendungsfälle der Bereinigung geeignet ist.
 
 > [!NOTE]
-> Der Aufruf von [`Sanitizer.removeUnsafe()`](/de/docs/Web/API/Sanitizer/removeUnsafe) oder das Übergeben eines benutzerdefinierten Sanitizers an die sichere Sanitizer-Methode entfernt nur die XSS-gefährlichen Elemente.
-> Es entfernt nicht die zusätzlichen Elemente, Kommentare und `data-*`-Attribute.
+> Ein Aufruf von [`Sanitizer.removeUnsafe()`](/de/docs/Web/API/Sanitizer/removeUnsafe) oder die Übergabe eines leeren eigenen Sanitizers an eine sichere Bereinigungsmethode entfernt nur die XSS-unsicheren Bestandteile, die in der [XSS-sicheren Basiskonfiguration](/de/docs/Web/API/HTML_Sanitizer_API#xss-safe_baseline_configuration) definiert sind.
+> Die zusätzlichen Elemente, Attribute, Verarbeitungsanweisungen, Kommentare und `data-*`-Attribute werden dadurch nicht entfernt.
 
-Die folgenden Abschnitte listen alle Elemente auf, mit einem &check;-Symbol zur Kennzeichnung derjenigen, die von der Standardkonfiguration _erlaubt_ sind (das ❌-Symbol kennzeichnet somit diejenigen, die entfernt werden).
-Die Spalte "Zusätzliche erlaubte Attribute" listet die Attribute auf, die für die jeweiligen Elemente erlaubt sind; alle anderen Attribute des Elements werden entfernt (es sei denn, sie sind durch die globalen Attribute erlaubt).
-Der Abschnitt [Globale Attribute](#globale_attribute) listet die Attribute auf, die auf allen Elementen erlaubt sind (die Attribute, die bei der Verwendung der Konfiguration nicht entfernt werden).
+Die folgenden Abschnitte führen alle Elemente auf. Ein &check; kennzeichnet Elemente, die von der Standardkonfiguration _erlaubt_ sind; ❌ kennzeichnet entsprechend Elemente, die entfernt werden.
+Die Spalte „Zusätzlich erlaubte Attribute“ führt die Attribute auf, die für die jeweiligen Elemente erlaubt sind. Alle anderen Attribute des Elements werden entfernt, sofern sie nicht als globale Attribute erlaubt sind.
+Der Abschnitt [Globale Attribute](#globale_attribute) führt die Attribute auf, die für alle Elemente erlaubt sind und bei Verwendung der Konfiguration nicht entfernt werden.
 
 ## HTML-Elemente
 
-| Element                                                        | Erlaubt | Zusätzliche erlaubte Attribute                                                                                                                                                                                                                                                                             |
+| Element                                                        | Erlaubt | Zusätzlich erlaubte Attribute                                                                                                                                                                                                                                                                              |
 | -------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | {{HTMLElement("a")}}                                           | &check; | [`href`](/de/docs/Web/HTML/Reference/Elements/a#href), [`hreflang`](/de/docs/Web/HTML/Reference/Elements/a#hreflang), [`type`](/de/docs/Web/HTML/Reference/Elements/a#type)                                                                                                                                |
 | {{HTMLElement("abbr")}}                                        | &check; |                                                                                                                                                                                                                                                                                                            |
@@ -163,7 +164,7 @@ Der Abschnitt [Globale Attribute](#globale_attribute) listet die Attribute auf, 
 
 ## SVG-Elemente
 
-| Element                               | Erlaubt | Zusätzliche erlaubte Attribute                                                                                                                                                                                   |
+| Element                               | Erlaubt | Zusätzlich erlaubte Attribute                                                                                                                                                                                    |
 | ------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | {{SVGElement("a")}}                   | &check; | {{SVGAttr("href")}}, [`hreflang`](/de/docs/Web/HTML/Reference/Elements/a#hreflang), {{SVGAttr("type")}}                                                                                                          |
 | {{SVGElement("animate")}}             | ❌      |                                                                                                                                                                                                                  |
@@ -231,7 +232,7 @@ Der Abschnitt [Globale Attribute](#globale_attribute) listet die Attribute auf, 
 
 ## MathML-Elemente
 
-| Element                             | Erlaubt | Zusätzliche erlaubte Attribute                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Element                             | Erlaubt | Zusätzlich erlaubte Attribute                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | ----------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | {{MathMLElement("annotation")}}     | ❌      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | {{MathMLElement("annotation-xml")}} | ❌      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
@@ -268,7 +269,7 @@ Der Abschnitt [Globale Attribute](#globale_attribute) listet die Attribute auf, 
 
 ## Globale Attribute
 
-Die Standardkonfiguration erlaubt die folgenden Attribute auf **allen** Elementen.
+Die Standardkonfiguration erlaubt die folgenden Attribute für **alle** Elemente.
 
 ### Globale HTML-Attribute
 

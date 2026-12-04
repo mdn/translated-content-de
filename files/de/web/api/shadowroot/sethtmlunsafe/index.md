@@ -3,22 +3,22 @@ title: "ShadowRoot: Methode setHTMLUnsafe()"
 short-title: setHTMLUnsafe()
 slug: Web/API/ShadowRoot/setHTMLUnsafe
 l10n:
-  sourceCommit: 41a472e5bad6c6d2698d6e85c1172909cb102fa1
+  sourceCommit: 58d3bad21ea0eb40b041258dd92f3b14351594c5
 ---
 
 {{APIRef("Shadow DOM")}}
 
 > [!WARNING]
-> Diese Methode parst ihre Eingabe als HTML und schreibt das Ergebnis in das DOM.
-> APIs wie diese gelten als [Injektionssenken](/de/docs/Web/API/Trusted_Types_API#concepts_and_usage) und können ein Angriffsweg für [Cross-Site-Scripting-Angriffe (XSS)](/de/docs/Web/Security/Attacks/XSS) sein, wenn die Eingabe ursprünglich von einem Angreifer stammt.
+> Diese Methode verarbeitet ihre Eingabe als HTML und schreibt das Ergebnis in das DOM.
+> APIs dieser Art gelten als [Injection Sinks](/de/docs/Web/API/Trusted_Types_API#concepts_and_usage) und können ein Einfallstor für [Cross-Site-Scripting-Angriffe (XSS)](/de/docs/Web/Security/Attacks/XSS) sein, wenn die Eingabe ursprünglich von einem Angreifer stammt.
 >
-> Sie können dieses Risiko verringern, indem Sie immer `TrustedHTML`-Objekte statt Zeichenfolgen übergeben und [Trusted Types durchsetzen](/de/docs/Web/API/Trusted_Types_API#using_a_csp_to_enforce_trusted_types).
-> Weitere Informationen finden Sie unter [Sicherheitsaspekte](#sicherheitsaspekte).
+> Sie können dieses Risiko verringern, indem Sie stets `TrustedHTML`-Objekte statt Zeichenfolgen übergeben und [Trusted Types erzwingen](/de/docs/Web/API/Trusted_Types_API#using_a_csp_to_enforce_trusted_types).
+> Weitere Informationen finden Sie unter [Sicherheitsaspekte der unsicheren Methoden](/de/docs/Web/API/HTML_Sanitizer_API#security_considerations_of_the_unsafe_methods).
 
 > [!NOTE]
-> Sofern vom Browser unterstützt, sollte fast immer [`ShadowRoot.setHTML()`](/de/docs/Web/API/ShadowRoot/setHTML) statt dieser Methode verwendet werden, da sie stets XSS-unsichere HTML-Elemente und -Attribute entfernt.
+> Statt dieser Methode sollte nach Möglichkeit fast immer [`ShadowRoot.setHTML()`](/de/docs/Web/API/ShadowRoot/setHTML) verwendet werden, da diese Methode stets [XSS-sicher](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods) ist.
 
-Die Methode **`setHTMLUnsafe()`** der Schnittstelle [`ShadowRoot`](/de/docs/Web/API/ShadowRoot) kann HTML-Eingaben in ein [`DocumentFragment`](/de/docs/Web/API/DocumentFragment) parsen, dabei optional unerwünschte Elemente und Attribute herausfiltern und anschließend den bestehenden Baum im Shadow DOM durch das Ergebnis ersetzen.
+Die Methode **`setHTMLUnsafe()`** der Schnittstelle [`ShadowRoot`](/de/docs/Web/API/ShadowRoot) kann HTML-Eingaben in ein [`DocumentFragment`](/de/docs/Web/API/DocumentFragment) umwandeln, dabei optional unerwünschte Elemente und Attribute herausfiltern und anschließend den bestehenden Baum im Shadow DOM durch das Ergebnis ersetzen.
 
 ## Syntax
 
@@ -30,15 +30,17 @@ setHTMLUnsafe(input, options)
 ### Parameter
 
 - `input`
-  - : Eine [`TrustedHTML`](/de/docs/Web/API/TrustedHTML)-Instanz oder eine Zeichenfolge mit dem zu parsenden HTML.
+  - : Eine [`TrustedHTML`](/de/docs/Web/API/TrustedHTML)-Instanz oder eine Zeichenfolge mit dem zu verarbeitenden HTML.
 - `options` {{optional_inline}}
-  - : Ein Optionsobjekt mit dem folgenden optionalen Parameter:
+  - : Ein Optionsobjekt mit den folgenden optionalen Parametern:
     - `sanitizer` {{optional_inline}}
-      - : Ein [`Sanitizer`](/de/docs/Web/API/Sanitizer)- oder [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig)-Objekt, das festlegt, welche Elemente der Eingabe zugelassen oder entfernt werden.
-        Alternativ kann dies eine Zeichenfolge mit dem Wert `"default"` sein. Dadurch wird ein `Sanitizer` mit der (XSS-sicheren) [Standard-Sanitizer-Konfiguration](/de/docs/Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration) angewendet.
-        Wenn der Parameter nicht angegeben wird, wird kein Sanitizer verwendet.
+      - : Ein [`Sanitizer`](/de/docs/Web/API/Sanitizer)- oder [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig)-Objekt, das festlegt, welche Elemente, Attribute, Kommentare und Verarbeitungsanweisungen der Eingabe zugelassen oder entfernt werden.
+        Es kann auch die Zeichenfolge `"default"` sein. Dadurch wird ein `Sanitizer` mit der (XSS-sicheren) [Standardkonfiguration des Sanitizers](/de/docs/Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration) angewendet.
+        Wenn dieser Parameter nicht angegeben wird, wird kein Sanitizer verwendet.
 
         Wenn Sie dieselbe Konfiguration mehrfach verwenden, ist es voraussichtlich effizienter, einen `Sanitizer` zu verwenden und ihn bei Bedarf anzupassen.
+    - `runScripts` {{optional_inline}} {{experimental_inline}}
+      - : Ein boolescher Wert, der angibt, ob Skripte im neu eingefügten HTML nach dem Einfügen ausgeführt werden sollen. Der Standardwert ist `false`.
 
 ### Rückgabewert
 
@@ -48,95 +50,40 @@ Keiner (`undefined`).
 
 - {{jsxref("TypeError")}}
   - : Wird in folgenden Fällen ausgelöst:
-    - Für `input` wird eine Zeichenfolge übergeben, während [Trusted Types](/de/docs/Web/API/Trusted_Types_API) [durch eine CSP erzwungen werden](/de/docs/Web/API/Trusted_Types_API#using_a_csp_to_enforce_trusted_types) und keine Standardrichtlinie definiert ist.
-    - Für `options.sanitizer` wird Folgendes übergeben:
+    - An `input` wird eine Zeichenfolge übergeben, obwohl [Trusted Types](/de/docs/Web/API/Trusted_Types_API) [durch eine CSP erzwungen werden](/de/docs/Web/API/Trusted_Types_API#using_a_csp_to_enforce_trusted_types) und keine Standardrichtlinie definiert ist.
+    - An `options.sanitizer` wird Folgendes übergeben:
       - Eine [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig), die nicht [gültig](/de/docs/Web/API/SanitizerConfig#valid_configuration) ist.
-        Ein Beispiel ist eine Konfiguration, die sowohl Einstellungen für zugelassene als auch für entfernte Elemente enthält.
-      - Eine Zeichenfolge mit einem anderen Wert als `"default"`.
-      - Ein Wert, der weder ein [`Sanitizer`](/de/docs/Web/API/Sanitizer) noch eine [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig) oder eine Zeichenfolge ist.
+        Ein Beispiel ist eine Konfiguration, die sowohl `elements` als auch `removeElements` enthält.
+      - Eine Zeichenfolge, deren Wert nicht `"default"` ist.
+      - Ein Wert, der weder ein [`Sanitizer`](/de/docs/Web/API/Sanitizer) noch eine [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig) noch eine Zeichenfolge ist.
+    - `options.runScripts` ist `true` oder `options.sanitizer` ist angegeben, während Trusted Types erzwungen werden und keine Standardrichtlinie `createParserOptions` definiert – selbst wenn die Eingabe ein `TrustedHTML` ist. (Die Übergabe eines `TrustedHTMLParserOptions`-Objekts als `options` vermeidet dies.)
 
 ## Beschreibung
 
-Die Methode **`setHTMLUnsafe()`** kann eine HTML-Zeichenfolge parsen, dabei optional unerwünschte Elemente und Attribute herausfiltern und anschließend das bestehende Shadow DOM durch das Ergebnis ersetzen.
+Die Methode **`setHTMLUnsafe()`** kann eine HTML-Zeichenfolge verarbeiten, dabei optional unerwünschte Elemente und Attribute herausfiltern und das bestehende Shadow DOM durch das Ergebnis ersetzen.
 
-Anders als bei [`ShadowRoot.innerHTML`](/de/docs/Web/API/ShadowRoot/innerHTML) werden [deklarative Shadow Roots](/de/docs/Web/HTML/Reference/Elements/template#declarative_shadow_dom) in der Eingabe in das DOM geparst.
-Wenn die HTML-Zeichenfolge für einen bestimmten Shadow-Host mehr als einen [deklarativen Shadow Root](/de/docs/Web/HTML/Reference/Elements/template#declarative_shadow_dom) definiert, wird nur der erste [`ShadowRoot`](/de/docs/Web/API/ShadowRoot) erstellt. Nachfolgende Deklarationen werden als `<template>`-Elemente innerhalb dieses Shadow Roots geparst.
-
-`setHTMLUnsafe()` führt standardmäßig keine Bereinigung durch.
-Wenn kein Sanitizer als Parameter übergeben wird, werden sämtliche HTML-Elemente und -Attribute der Eingabe eingefügt.
+Anders als bei [`ShadowRoot.innerHTML`](/de/docs/Web/API/ShadowRoot/innerHTML) werden [deklarative Shadow Roots](/de/docs/Web/HTML/Reference/Elements/template#declarative_shadow_dom) in der Eingabe in das DOM übernommen.
+Wenn die HTML-Zeichenfolge mehr als einen [deklarativen Shadow Root](/de/docs/Web/HTML/Reference/Elements/template#declarative_shadow_dom) für einen bestimmten Shadow Host definiert, wird nur der erste [`ShadowRoot`](/de/docs/Web/API/ShadowRoot) erstellt. Nachfolgende Deklarationen werden als `<template>`-Elemente innerhalb dieses Shadow Roots verarbeitet.
 
 ### Sicherheitsaspekte
 
-Der Namenszusatz „Unsafe“ weist darauf hin, dass die Methode – anders als [`ShadowRoot.setHTML()`](/de/docs/Web/API/ShadowRoot/setHTML) – nicht die Entfernung aller XSS-unsicheren HTML-Elemente und -Attribute erzwingt.
-Mit einem geeigneten Sanitizer kann sie diese zwar entfernen, sie muss aber weder einen wirksamen Sanitizer noch überhaupt einen Sanitizer verwenden.
-Die Methode kann daher ein Angriffsweg für [Cross-Site Scripting (XSS)](/de/docs/Web/Security/Attacks/XSS) sein, wenn potenziell unsichere Zeichenfolgen von Benutzern ohne vorherige Bereinigung in das DOM eingefügt werden.
-
-Sie sollten dieses Risiko verringern, indem Sie immer [`TrustedHTML`](/de/docs/Web/API/TrustedHTML)-Objekte statt Zeichenfolgen übergeben und [Trusted Types](/de/docs/Web/API/Trusted_Types_API#using_a_csp_to_enforce_trusted_types) mit der CSP-Direktive [`require-trusted-types-for`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) durchsetzen.
-So wird sichergestellt, dass die Eingabe eine Transformationsfunktion durchläuft, die sie vor dem Einfügen [bereinigen](/de/docs/Web/Security/Attacks/XSS#sanitization) und potenziell gefährliches Markup entfernen kann, etwa {{htmlelement("script")}}-Elemente und Event-Handler-Attribute.
-
-Durch die Verwendung von `TrustedHTML` können Sie an wenigen Stellen prüfen, ob der Bereinigungscode wirksam ist, statt dies bei allen Injektionssenken einzeln tun zu müssen.
-Wenn Sie `TrustedHTML` verwenden, sollten Sie der Methode keinen Sanitizer übergeben müssen.
-
-Falls Sie aus irgendeinem Grund weder `TrustedHTML` noch – die bessere Wahl – `setHTML()` verwenden können, ist die nächstsicherste Option, `setHTMLUnsafe()` mit der XSS-sicheren [Standard-Sanitizer-Konfiguration](/de/docs/Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration) zu verwenden.
-
-### Wann sollte `setHTMLUnsafe()` verwendet werden?
-
-Wenn [`ShadowRoot.setHTML()`](/de/docs/Web/API/ShadowRoot/setHTML) verfügbar ist, sollte `setHTMLUnsafe()` fast nie verwendet werden: Es gibt kaum Fälle, in denen von Benutzern bereitgestellte HTML-Eingaben XSS-unsichere Elemente enthalten müssen.
-`setHTML()` ist nicht nur sicher, sondern erspart Ihnen auch die Auseinandersetzung mit Trusted Types.
-
-Die Verwendung von `setHTMLUnsafe()` kann sinnvoll sein, wenn:
-
-- Sie weder `setHTML()` noch Trusted Types verwenden können und die Eingabe möglichst sicher filtern möchten.
-  In diesem Fall können Sie `setHTMLUnsafe()` mit der [Standard-Sanitizer-Konfiguration](/de/docs/Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration) verwenden, um XSS-unsichere und andere problematische Elemente herauszufiltern.
-- Sie `setHTML()` nicht verwenden können und die Eingabe deklarative Shadow Roots enthalten könnte, sodass auch [`ShadowRoot.innerHTML`](/de/docs/Web/API/ShadowRoot/innerHTML) nicht infrage kommt.
-- Sie in einem Sonderfall HTML-Eingaben zulassen müssen, die eine bekannte Gruppe unsicherer HTML-Elemente und -Attribute enthalten.
-
-  `setHTML()` können Sie in diesem Fall nicht verwenden, da es alle unsicheren Elemente und Attribute entfernt.
-  Sie könnten `setHTMLUnsafe()` ohne Sanitizer oder `innerHTML` verwenden, würden damit aber alle unsicheren Elemente und Attribute zulassen.
-
-  Besser ist es, `setHTMLUnsafe()` mit einem Sanitizer aufzurufen, der nur die tatsächlich benötigten gefährlichen Elemente und Attribute zulässt.
-  Das bleibt zwar unsicher, ist aber sicherer, als alle zuzulassen.
-
-Betrachten Sie für den letzten Fall eine Situation, in der Ihr Code auf die Verwendung unsicherer `onclick`-Handler angewiesen ist.
-Der folgende Code zeigt, wie sich die verschiedenen Methoden und Sanitizer in diesem Fall auswirken.
-
-```js
-const shadow = document.querySelector("#host").shadowRoot;
-
-const input = "<img src=x onclick=alert('onclick') onerror=alert('onerror')>";
-
-// Safe - removes all XSS-unsafe entities.
-shadow.setHTML(input);
-
-// Removes no event handler attributes
-shadow.setHTMLUnsafe(input);
-shadow.innerHTML = input;
-
-// Safe - removes all XSS-unsafe entities.
-const configSafe = new Sanitizer();
-shadow.setHTMLUnsafe(input, { sanitizer: configSafe });
-
-// Removes all XSS-unsafe entities except `onclick`
-const configLessSafe = new Sanitizer();
-config.allowAttribute("onclick");
-shadow.setHTMLUnsafe(input, { sanitizer: configLessSafe });
-```
+Der Namenszusatz „Unsafe“ weist darauf hin, dass die Methode nicht die Entfernung aller HTML-Elemente und Attribute erzwingt, die hinsichtlich XSS unsicher sind. Daraus ergeben sich zusätzliche Sicherheitsaspekte, die in den Abschnitten [„Sicherheitsaspekte der unsicheren Methoden“](/de/docs/Web/API/HTML_Sanitizer_API#security_considerations_of_the_unsafe_methods) und [„Wann sollten die unsicheren Methoden verwendet werden?“](/de/docs/Web/API/HTML_Sanitizer_API#when_should_the_unsafe_methods_be_used) der Sanitizer-API beschrieben werden.
 
 ## Beispiele
 
-### setHTMLUnsafe() mit Trusted Types
+### `setHTMLUnsafe()` mit Trusted Types
 
 Um das XSS-Risiko zu verringern, erstellen wir zunächst aus der HTML-Zeichenfolge ein `TrustedHTML`-Objekt und übergeben dieses dann an `setHTMLUnsafe()`.
-Da Trusted Types noch nicht von allen Browsern unterstützt werden, definieren wir den [Trusted-Types-Tinyfill](/de/docs/Web/API/Trusted_Types_API#trusted_types_tinyfill).
-Er dient als transparenter Ersatz für die Trusted Types JavaScript API:
+Da Trusted Types noch nicht von allen Browsern unterstützt werden, definieren wir das [Trusted Types Tinyfill](/de/docs/Web/API/Trusted_Types_API#trusted_types_tinyfill).
+Es dient als transparenter Ersatz für die Trusted Types JavaScript-API:
 
 ```js
 if (typeof trustedTypes === "undefined")
   trustedTypes = { createPolicy: (n, rules) => rules };
 ```
 
-Als Nächstes erstellen wir eine [`TrustedTypePolicy`](/de/docs/Web/API/TrustedTypePolicy), die eine [`createHTML()`](/de/docs/Web/API/TrustedTypePolicy/createHTML)-Methode definiert, um eine Eingabezeichenfolge in [`TrustedHTML`](/de/docs/Web/API/TrustedHTML)-Instanzen umzuwandeln.
-Implementierungen von `createHTML()` verwenden häufig eine Bibliothek wie [DOMPurify](https://github.com/cure53/DOMPurify), um die Eingabe wie unten gezeigt zu bereinigen:
+Als Nächstes erstellen wir eine [`TrustedTypePolicy`](/de/docs/Web/API/TrustedTypePolicy), die eine [`createHTML()`](/de/docs/Web/API/TrustedTypePolicy/createHTML)-Funktion definiert, um eine Eingabezeichenfolge in [`TrustedHTML`](/de/docs/Web/API/TrustedHTML)-Instanzen umzuwandeln.
+Implementierungen von `createHTML()` verwenden dazu häufig eine Bibliothek wie [DOMPurify](https://github.com/cure53/DOMPurify), um die Eingabe wie unten gezeigt zu bereinigen:
 
 ```js
 const policy = trustedTypes.createPolicy("my-policy", {
@@ -153,9 +100,9 @@ const untrustedString = "abc <script>alert(1)<" + "/script> def";
 const trustedHTML = policy.createHTML(untrustedString);
 ```
 
-Nachdem wir `trustedHTML` erstellt haben, zeigt der folgende Code, wie Sie es mit `setHTMLUnsafe()` verwenden können.
-Zunächst erstellen wir den [`ShadowRoot`](/de/docs/Web/API/ShadowRoot), den wir bearbeiten möchten.
-Er könnte programmgesteuert mit [`Element.attachShadow()`](/de/docs/Web/API/Element/attachShadow) erstellt werden; für dieses Beispiel erstellen wir ihn jedoch deklarativ.
+Mit `trustedHTML` können wir nun `setHTMLUnsafe()` verwenden.
+Zuerst erstellen wir den [`ShadowRoot`](/de/docs/Web/API/ShadowRoot), den wir bearbeiten möchten.
+Er könnte programmatisch mit [`Element.attachShadow()`](/de/docs/Web/API/Element/attachShadow) erstellt werden; für dieses Beispiel erstellen wir ihn jedoch deklarativ.
 
 ```html
 <div id="host">
@@ -165,8 +112,8 @@ Er könnte programmgesteuert mit [`Element.attachShadow()`](/de/docs/Web/API/Ele
 </div>
 ```
 
-Dann greifen wir über das Element `#host` auf den Shadow Root zu und rufen `setHTMLUnsafe()` auf.
-Die Eingabe hat die Transformationsfunktion bereits durchlaufen, daher übergeben wir der Methode keinen Sanitizer.
+Anschließend greifen wir über das Element `#host` auf den Shadow Root zu und rufen `setHTMLUnsafe()` auf.
+Da die Eingabe bereits durch die Umwandlungsfunktion verarbeitet wurde, übergeben wir der Methode keinen Sanitizer.
 
 ```js
 const shadow = document.querySelector("#host").shadowRoot;
@@ -174,11 +121,11 @@ const shadow = document.querySelector("#host").shadowRoot;
 shadow.setHTMLUnsafe(trustedHTML);
 ```
 
-### setHTMLUnsafe() ohne Trusted Types verwenden
+### `setHTMLUnsafe()` ohne Trusted Types verwenden
 
-Dieses Beispiel zeigt den Fall, dass wir keine Trusted Types verwenden und daher Sanitizer-Argumente übergeben.
+Dieses Beispiel zeigt die Verwendung ohne Trusted Types. Deshalb übergeben wir Argumente für einen Sanitizer.
 
-Der Code erstellt zunächst eine nicht vertrauenswürdige Zeichenfolge und zeigt verschiedene Möglichkeiten, der Methode einen Sanitizer zu übergeben.
+Der Code erstellt zunächst eine nicht vertrauenswürdige Zeichenfolge und zeigt mehrere Möglichkeiten, der Methode einen Sanitizer zu übergeben.
 
 ```js
 // The potentially malicious string
@@ -195,7 +142,7 @@ const sanitizer1 = new Sanitizer({
 shadow.setHTMLUnsafe(untrustedString, { sanitizer: sanitizer1 });
 
 // Define custom SanitizerConfig within setHTMLUnsafe()
-// Removes the <script> element but allows other potentially unsafe entities.
+// Removes the <script> element but allows other potentially unsafe elements and attributes.
 shadow.setHTMLUnsafe(untrustedString, {
   sanitizer: { removeElements: ["script"] },
 });
@@ -203,18 +150,18 @@ shadow.setHTMLUnsafe(untrustedString, {
 
 ### Interaktives Beispiel für `setHTMLUnsafe()`
 
-Dieses Beispiel zeigt eine interaktive Demonstration der Methode mit verschiedenen Sanitizern.
+Dieses interaktive Beispiel zeigt die Methode bei Aufrufen mit unterschiedlichen Sanitizern.
 Der Code definiert Schaltflächen, mit denen Sie eine HTML-Zeichenfolge einfügen können.
-Eine Schaltfläche fügt das HTML ohne jegliche Bereinigung ein. Die zweite verwendet einen benutzerdefinierten Sanitizer, der `<script>`-Elemente zulässt, andere unsichere Bestandteile jedoch nicht.
-Die ursprüngliche Zeichenfolge und das eingefügte HTML werden protokolliert, damit Sie die Ergebnisse in beiden Fällen prüfen können.
+Eine Schaltfläche fügt das HTML ohne Bereinigung ein. Die zweite verwendet einen benutzerdefinierten Sanitizer, der `<script>`-Elemente zulässt, andere unsichere Bestandteile jedoch nicht.
+Die ursprüngliche Zeichenfolge und das eingefügte HTML werden protokolliert, damit Sie die Ergebnisse in beiden Fällen untersuchen können.
 
 > [!NOTE]
 > Da wir zeigen möchten, wie das Sanitizer-Argument verwendet wird, fügt der folgende Code eine Zeichenfolge statt eines Trusted Type ein.
-> In Produktionscode sollten Sie dies nicht tun.
+> In Produktivcode sollten Sie dies nicht tun.
 
 #### HTML
 
-Das HTML definiert zwei {{htmlelement("button")}}-Elemente, um das HTML ohne Sanitizer beziehungsweise mit einem benutzerdefinierten Sanitizer einzufügen, eine weitere Schaltfläche zum Zurücksetzen des Beispiels sowie ein {{htmlelement("div")}}, das den deklarativen Shadow Root enthält.
+Das HTML definiert zwei {{htmlelement("button")}}-Elemente, mit denen das HTML ohne Sanitizer beziehungsweise mit einem benutzerdefinierten Sanitizer eingefügt wird, eine weitere Schaltfläche zum Zurücksetzen des Beispiels und ein {{htmlelement("div")}}, das den deklarativen Shadow Root enthält.
 
 ```html
 <button id="buttonNoSanitizer" type="button">None</button>
@@ -255,16 +202,16 @@ function log(text) {
 if ("Sanitizer" in window) {
 ```
 
-Zunächst definieren wir den Handler für die Schaltfläche zum Neuladen.
+Zuerst definieren wir den Handler für die Schaltfläche zum Zurücksetzen.
 
 ```js
 const reload = document.querySelector("#reload");
 reload.addEventListener("click", () => document.location.reload());
 ```
 
-Dann definieren wir die Eingabezeichenfolge, die in den Shadow Root eingefügt werden soll und in allen Fällen gleich ist.
-Sie enthält das {{htmlelement("script")}}-Element und den `onclick`-Handler, die beide als XSS-unsicher gelten.
-Außerdem holen wir die Variable `shadow`, über die wir auf den Shadow Root zugreifen.
+Dann definieren wir die Eingabezeichenfolge, die in den Shadow Root eingefügt wird und in allen Fällen gleich ist.
+Sie enthält das {{htmlelement("script")}}-Element und den `onclick`-Handler, die beide hinsichtlich XSS als unsicher gelten.
+Außerdem weisen wir der Variablen `shadow` eine Referenz auf den Shadow Root zu.
 
 ```js
 // Define unsafe string of HTML
@@ -297,7 +244,7 @@ buttonNoSanitizer.addEventListener("click", () => {
 });
 ```
 
-Der nächste Klick-Handler setzt das Ziel-HTML mit einem benutzerdefinierten Sanitizer, der nur die Elemente {{htmlelement("div")}}, {{htmlelement("p")}} und {{htmlelement("script")}} zulässt.
+Der nächste Klick-Handler setzt das Ziel-HTML mit einem benutzerdefinierten Sanitizer, der nur {{htmlelement("div")}}-, {{htmlelement("p")}}- und {{htmlelement("script")}}-Elemente zulässt.
 
 ```js
 const allowScriptButton = document.querySelector("#buttonAllowScript");
@@ -324,13 +271,31 @@ allowScriptButton.addEventListener("click", () => {
 
 #### Ergebnisse
 
-Klicken Sie auf die Schaltflächen „None“ und „allowScript“, um zu sehen, wie sich das Fehlen eines Sanitizers beziehungsweise ein benutzerdefinierter Sanitizer auswirkt.
+Klicken Sie auf die Schaltflächen „None“ und „allowScript“, um die Auswirkungen ohne Sanitizer beziehungsweise mit einem benutzerdefinierten Sanitizer zu sehen.
 
 Wenn Sie auf „None“ klicken, sollten Eingabe und Ausgabe übereinstimmen, da kein Sanitizer angewendet wird.
 Wenn Sie auf „allowScript“ klicken, bleibt das `<script>`-Element erhalten, das `<button>`-Element wird jedoch entfernt.
 Mit diesem Ansatz können Sie sicheres HTML erzeugen, sind dazu aber nicht gezwungen.
 
 {{EmbedLiveSample("setHTMLUnsafe() live example","100","450px")}}
+
+### `setHTMLUnsafe()` mit `runScripts` verwenden
+
+Dieses Beispiel zeigt, wie mit der Option `runScripts` die Ausführung von Skripten zugelassen wird. Verwenden Sie diese Möglichkeit mit Bedacht.
+
+```js
+// HTML from a trusted source
+const htmlString = "<script src='example.js'></script><p>Other content</p>";
+
+// Get the shadow root element
+const shadow = document.querySelector("#host").shadowRoot;
+
+// No sanitizer is passed, so the <script> element is kept
+// and also executes the script after insertion.
+shadow.setHTMLUnsafe(htmlString, {
+  runScripts: true,
+});
+```
 
 ## Spezifikationen
 
