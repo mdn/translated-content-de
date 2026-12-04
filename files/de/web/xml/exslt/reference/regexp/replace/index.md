@@ -2,10 +2,10 @@
 title: regexp:replace()
 slug: Web/XML/EXSLT/Reference/regexp/replace
 l10n:
-  sourceCommit: 8b0250d2e2bd4676046dbb441da91f7cefc32507
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-`regexp:replace()` ersetzt die Teile einer Zeichenkette, die einem gegebenen regulären Ausdruck entsprechen, durch den Inhalt einer anderen Zeichenkette.
+`regexp:replace()` ersetzt die Teile einer Zeichenfolge, die einem angegebenen regulären Ausdruck entsprechen, durch den Inhalt einer anderen Zeichenfolge.
 
 ## Syntax
 
@@ -16,25 +16,25 @@ regexp:replace(originalString, regExpString, flagsString, replaceString)
 ### Parameter
 
 - `originalString`
-  - : Die Zeichenkette, für die eine Suchen-und-Ersetzen-Operation durchgeführt wird.
+  - : Die Zeichenfolge, in der eine Suchen-und-Ersetzen-Operation durchgeführt wird.
 - `regExpString`
-  - : Der auszuwertende reguläre Ausdruck im JavaScript-Stil.
+  - : Der reguläre Ausdruck im JavaScript-Stil, der ausgewertet wird.
 - `flagsString`
-  - : Die Zeichenkette, die Zeichen-Flags enthält.
+  - : Die Zeichenfolge mit den Flags.
 - `replaceString`
-  - : Die Zeichenkette, durch die die übereinstimmenden Teilzeichenketten ersetzt werden sollen.
+  - : Die Zeichenfolge, durch die die übereinstimmenden Teilzeichenfolgen ersetzt werden.
 
-Die Zeichen-Flags sind:
+Die Flags sind:
 
-- `g` – Globales Ersetzen
-  - : Wenn dieses Flag angegeben ist, werden alle Vorkommen des regulären Ausdrucks innerhalb von `originalString` ersetzt. Andernfalls wird nur das erste Vorkommen ersetzt.
-- `i` – Groß-/Kleinschreibungsunabhängige Übereinstimmung
-  - : Wenn dieses Flag angegeben ist, wird die Übereinstimmung ohne Berücksichtigung der Groß- und Kleinschreibung durchgeführt.
+- `g` - Globales Ersetzen
+  - : Wenn dieses Flag angegeben ist, werden alle Vorkommen des regulären Ausdrucks in `originalString` ersetzt. Andernfalls wird nur das erste Vorkommen ersetzt.
+- `i` - Groß- und Kleinschreibung ignorieren
+  - : Wenn dieses Flag angegeben ist, wird bei der Suche nicht zwischen Groß- und Kleinschreibung unterschieden.
 
 ### Rückgabewert
 
-Die überarbeitete Version der Zeichenkette.
+Die überarbeitete Version der Zeichenfolge.
 
 ## Spezifikationen
 
-[EXSLT – REGEXP:REPLACE](https://exslt.github.io/regexp/functions/replace/index.html)
+[EXSLT - REGEXP:REPLACE](https://exslt.github.io/regexp/functions/replace/index.html)

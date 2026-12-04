@@ -2,10 +2,10 @@
 title: set:has-same-node()
 slug: Web/XML/EXSLT/Reference/set/has-same-node
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-`set:has-same-node()` bestimmt, ob zwei Node-Sets irgendwelche gemeinsamen Knoten haben.
+`set:has-same-node()` ermittelt, ob zwei Knotenmengen gemeinsame Knoten enthalten.
 
 ## Syntax
 
@@ -16,14 +16,14 @@ set:has-same-node(nodeSet1, nodeSet2)
 ### Parameter
 
 - `nodeSet1`
-  - : Das erste Node-Set, das überprüft wird.
+  - : Die erste zu prüfende Knotenmenge.
 - `nodeSet2`
-  - : Das zweite Node-Set, das überprüft wird.
+  - : Die zweite zu prüfende Knotenmenge.
 
 ### Rückgabewert
 
-`true`, wenn die beiden Node-Sets irgendwelche gemeinsamen Knoten haben; andernfalls `false`.
+`true`, wenn die beiden Knotenmengen mindestens einen gemeinsamen Knoten enthalten; andernfalls `false`.
 
 ## Spezifikationen
 
-[EXSLT - SET:HAS-SAME-NODE](https://exslt.github.io/set/functions/has-same-node/index.html)
+[EXSLT – SET:HAS-SAME-NODE](https://exslt.github.io/set/functions/has-same-node/index.html)

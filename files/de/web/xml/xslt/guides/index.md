@@ -3,13 +3,13 @@ title: XSLT-Leitfäden
 short-title: Guides
 slug: Web/XML/XSLT/Guides
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Diese Seite listet Leitfäden zur Verwendung von XSLT im Web auf.
+Diese Seite enthält Leitfäden zur Verwendung von XSLT im Web.
 
 {{SubPagesWithSummaries}}
 
 ## Siehe auch
 
-- [XSLT: Extensible Stylesheet Language Transformations](/de/docs/Web/XML/XSLT)
+- [XSLT: Transformationen mit der Extensible Stylesheet Language](/de/docs/Web/XML/XSLT)

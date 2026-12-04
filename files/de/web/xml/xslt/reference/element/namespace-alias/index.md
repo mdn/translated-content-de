@@ -2,10 +2,10 @@
 title: <xsl:namespace-alias>
 slug: Web/XML/XSLT/Reference/Element/namespace-alias
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:namespace-alias>`-Element ist ein selten verwendetes Mittel, das einen Namespace im Stylesheet mit einem anderen Namespace im Ausgabebaum verknüpft. Der häufigste Anwendungsfall dieses Elements ist das Erstellen eines Stylesheets aus einem anderen Stylesheet. Um zu verhindern, dass ein normalerweise mit `xsl:`-Präfix versehenes wortwörtliches Ergebniselement (das unverändert in den Ergebnisbaum kopiert werden soll) vom Prozessor falsch interpretiert wird, wird ihm ein temporärer Namespace zugewiesen, der im Ausgabebaum entsprechend zurück in den XSLT-Namespace konvertiert wird.
+Das Element `<xsl:namespace-alias>` wird selten verwendet. Es ordnet einen Namespace im Stylesheet einem anderen Namespace im Ausgabebaum zu. Am häufigsten wird es verwendet, um aus einem Stylesheet ein weiteres Stylesheet zu erzeugen. Damit der Prozessor ein literales Ergebniselement mit dem Präfix `xsl:`, das unverändert in den Ausgabebaum kopiert werden soll, nicht falsch interpretiert, erhält es vorübergehend einen anderen Namespace. Dieser wird im Ausgabebaum wieder in den XSLT-Namespace umgewandelt.
 
 ## Syntax
 
@@ -26,7 +26,7 @@ Keine.
 
 ### Typ
 
-Top-Level, muss ein Kind von `<xsl:stylesheet>` oder `<xsl:transform>` sein.
+Element auf oberster Ebene; muss ein Kindelement von `<xsl:stylesheet>` oder `<xsl:transform>` sein.
 
 ## Spezifikationen
 

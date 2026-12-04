@@ -2,10 +2,10 @@
 title: <xsl:import>
 slug: Web/XML/XSLT/Reference/Element/import
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:import>`-Element ist ein Top-Element, das dazu dient, den Inhalt eines Stylesheets in ein anderes Stylesheet zu importieren. Im Allgemeinen haben die Inhalte des importierten Stylesheets eine niedrigere Import-Priorität als die des importierenden Stylesheets. Dies steht im Gegensatz zu `<xsl:include>`, bei dem die Inhalte des eingeschlossenen Stylesheets genau die gleiche Priorität wie die Inhalte des einbeziehenden Stylesheets haben.
+Das Element `<xsl:import>` ist ein Element auf oberster Ebene, mit dem der Inhalt eines Stylesheets in ein anderes Stylesheet importiert wird. Im Allgemeinen hat der Inhalt des importierten Stylesheets eine niedrigere Importpriorität als der Inhalt des importierenden Stylesheets. Im Gegensatz dazu hat der Inhalt eines mit `<xsl:include>` eingebundenen Stylesheets genau dieselbe Priorität wie der Inhalt des einbindenden Stylesheets.
 
 ## Syntax
 
@@ -16,7 +16,7 @@ Das `<xsl:import>`-Element ist ein Top-Element, das dazu dient, den Inhalt eines
 ### Erforderliche Attribute
 
 - `href`
-  - : Gibt die URI des zu importierenden Stylesheets an.
+  - : Gibt den URI des zu importierenden Stylesheets an.
 
 ### Optionale Attribute
 
@@ -24,7 +24,7 @@ Keine.
 
 ### Typ
 
-Top-Level, muss vor allen anderen untergeordneten Elementen von `<xsl:stylesheet>` oder `<xsl:transform>` im importierenden Stylesheet erscheinen.
+Element auf oberster Ebene; muss im importierenden Stylesheet vor allen anderen Kindelementen von `<xsl:stylesheet>` oder `<xsl:transform>` stehen.
 
 ## Spezifikationen
 
@@ -32,4 +32,4 @@ XSLT, Abschnitt 2.6.2.
 
 ## Gecko-Unterstützung
 
-Größtenteils unterstützt, jedoch gibt es einige Probleme mit Variablen und Parametern auf oberster Ebene seit Mozilla 1.0.
+Größtenteils unterstützt, allerdings gibt es seit Mozilla 1.0 einige Probleme mit Variablen und Parametern auf oberster Ebene.

@@ -2,10 +2,10 @@
 title: <xsl:for-each>
 slug: Web/XML/XSLT/Reference/Element/for-each
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:for-each>`-Element wählt eine Menge von Knoten aus und verarbeitet jeden dieser Knoten auf die gleiche Weise. Es wird häufig verwendet, um durch eine Menge von Knoten zu iterieren oder um den aktuellen Knoten zu ändern. Wenn ein oder mehrere `<xsl:sort>`-Elemente als Kinder dieses Elements vorkommen, erfolgt das Sortieren vor der Verarbeitung. Ansonsten werden die Knoten in der Dokumentreihenfolge verarbeitet.
+Das Element `<xsl:for-each>` wählt eine Gruppe von Knoten aus und verarbeitet jeden davon auf die gleiche Weise. Es wird häufig verwendet, um eine Gruppe von Knoten zu durchlaufen oder den aktuellen Knoten zu ändern. Wenn ein oder mehrere `<xsl:sort>`-Elemente als Kindelemente dieses Elements vorkommen, werden die Knoten vor der Verarbeitung sortiert. Andernfalls werden die Knoten in Dokumentreihenfolge verarbeitet.
 
 ## Syntax
 
@@ -27,7 +27,7 @@ Keine.
 
 ### Typ
 
-Anweisung, erscheint innerhalb einer Vorlage.
+Anweisung; kommt innerhalb eines Templates vor.
 
 ## Spezifikationen
 

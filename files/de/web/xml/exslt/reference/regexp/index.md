@@ -2,9 +2,9 @@
 title: Reguläre Ausdrücke (regexp)
 slug: Web/XML/EXSLT/Reference/regexp
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das EXSLT-Paket für reguläre Ausdrücke bietet Funktionen, die das Testen, Abgleichen und Ersetzen von Text mit regulären Ausdrücken im JavaScript-Stil ermöglichen. Der Namespace für das Paket für reguläre Ausdrücke ist `http://exslt.org/regular-expressions`.
+Das EXSLT-Paket für reguläre Ausdrücke stellt Funktionen bereit, mit denen sich Text mithilfe regulärer Ausdrücke im JavaScript-Stil prüfen, abgleichen und ersetzen lässt. Der Namespace des Pakets für reguläre Ausdrücke ist `http://exslt.org/regular-expressions`.
 
 {{SubpagesWithSummaries}}

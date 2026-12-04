@@ -1,10 +1,10 @@
 ---
-title: Math (math)
+title: Mathematik (math)
 slug: Web/XML/EXSLT/Reference/math
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das EXSLT Math-Paket stellt Funktionen zur Arbeit mit numerischen Werten und zum Vergleich von Knoten bereit. Der Namespace für das Math-Paket ist `http://exslt.org/math`.
+Das EXSLT-Math-Paket stellt Funktionen bereit, mit denen Sie numerische Werte verarbeiten und Knoten vergleichen können. Der Namensraum des Math-Pakets ist `http://exslt.org/math`.
 
 {{SubpagesWithSummaries}}

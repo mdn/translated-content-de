@@ -3,10 +3,10 @@ title: XSLT-Referenz
 short-title: Reference
 slug: Web/XML/XSLT/Reference
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Diese Seite listet Referenzen für die Verwendung von XSLT im Web auf.
+Diese Seite enthält Referenzen zur Verwendung von XSLT im Web.
 
 {{SubPagesWithSummaries}}
 

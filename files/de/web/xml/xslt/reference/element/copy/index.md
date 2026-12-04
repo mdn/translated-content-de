@@ -2,10 +2,10 @@
 title: <xsl:copy>
 slug: Web/XML/XSLT/Reference/Element/copy
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:copy>`-Element erstellt eine flache Kopie (den Knoten und alle zugehörigen Namespace-Knoten) des aktuellen Knotens im Ausgabedokument. Es kopiert weder untergeordnete Knoten noch Attribute des aktuellen Knotens.
+Das Element `<xsl:copy>` überträgt eine flache Kopie des aktuellen Knotens (den Knoten und alle zugehörigen Namespace-Knoten) in das Ausgabedokument. Untergeordnete Knoten oder Attribute des aktuellen Knotens werden nicht kopiert.
 
 ## Syntax
 
@@ -22,11 +22,11 @@ Keine.
 ### Optionale Attribute
 
 - `use-attribute-sets`
-  - : Listet Attributsätze auf, die auf den Ausgabeknoten angewendet werden sollen, falls es sich um ein Element handelt. Die Namen der Sätze sollten durch Leerzeichen getrennt sein.
+  - : Listet die Attributsätze auf, die auf den Ausgabeknoten angewendet werden sollen, sofern dieser ein Element ist. Die Namen der Attributsätze müssen durch Leerraumzeichen getrennt sein.
 
 ### Typ
 
-Anweisung, erscheint innerhalb einer Vorlage.
+Anweisung, die innerhalb eines Templates vorkommt.
 
 ## Spezifikationen
 

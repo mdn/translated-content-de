@@ -2,10 +2,10 @@
 title: <xsl:copy-of>
 slug: Web/XML/XSLT/Reference/Element/copy-of
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:copy-of>`-Element erstellt eine tiefe Kopie (einschließlich der untergeordneten Knoten) von dem, was das `select`-Attribut für das Ausgabedokument angibt.
+Das Element `<xsl:copy-of>` erstellt im Ausgabedokument eine tiefe Kopie (einschließlich untergeordneter Knoten) dessen, was das Attribut `select` angibt.
 
 ## Syntax
 
@@ -24,7 +24,7 @@ Keine.
 
 ### Typ
 
-Anweisung, erscheint innerhalb einer Vorlage.
+Anweisung; wird innerhalb eines Templates verwendet.
 
 ## Spezifikationen
 

@@ -2,10 +2,10 @@
 title: <xsl:variable>
 slug: Web/XML/XSLT/Reference/Element/variable
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:variable>`-Element deklariert eine globale oder lokale Variable in einem Stylesheet und weist ihr einen Wert zu. Da XSLT keine Nebenwirkungen zulässt, bleibt der Wert der Variable unverändert, sobald er einmal festgelegt wurde, bis die Variable außer Reichweite ist.
+Das Element `<xsl:variable>` deklariert eine globale oder lokale Variable in einem Stylesheet und weist ihr einen Wert zu. Da XSLT keine Seiteneffekte zulässt, bleibt der Wert der Variable nach seiner Festlegung unverändert, bis die Variable ihren Gültigkeitsbereich verlässt.
 
 ## Syntax
 
@@ -23,11 +23,11 @@ Das `<xsl:variable>`-Element deklariert eine globale oder lokale Variable in ein
 ### Optionale Attribute
 
 - `select`
-  - : Definiert den Wert der Variable durch einen XPath-Ausdruck. Wenn das Element eine Vorlage enthält, wird dieses Attribut ignoriert.
+  - : Definiert den Wert der Variable durch einen XPath-Ausdruck. Wenn das Element ein Template enthält, wird dieses Attribut ignoriert.
 
 ### Typ
 
-Top-Level oder Anweisung. Wenn es als Top-Level-Element vorkommt, ist die Variable global im Geltungsbereich und kann im gesamten Dokument verwendet werden. Tritt es innerhalb einer Vorlage auf, ist die Variable lokal im Geltungsbereich und nur innerhalb der Vorlage zugänglich, in der sie vorkommt.
+Top-Level-Element oder Anweisung. Wenn das Element auf der obersten Ebene steht, ist der Gültigkeitsbereich der Variable global und sie kann im gesamten Dokument verwendet werden. Wenn es innerhalb eines Templates steht, ist der Gültigkeitsbereich der Variable lokal und sie kann nur innerhalb dieses Templates verwendet werden.
 
 ## Spezifikationen
 

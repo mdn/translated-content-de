@@ -2,10 +2,10 @@
 title: <xsl:processing-instruction>
 slug: Web/XML/XSLT/Reference/Element/processing-instruction
 l10n:
-  sourceCommit: c5c84b62f3f1fbd46f77c940fa0cbfff649c46a1
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:processing-instruction>`-Element schreibt eine Verarbeitungsanweisung in das Ausgabedokument.
+Das Element `<xsl:processing-instruction>` schreibt eine Verarbeitungsanweisung in das Ausgabedokument.
 
 ## Syntax
 
@@ -24,7 +24,7 @@ Keine.
 
 ### Typ
 
-Anweisung, erscheint innerhalb einer Vorlage.
+Anweisung, die innerhalb eines Templates vorkommt.
 
 ## Spezifikationen
 

@@ -2,25 +2,25 @@
 title: Häufige XSLT-Fehler
 slug: Web/XML/XSLT/Guides/Common_errors
 l10n:
-  sourceCommit: ad01ed9218be15d7aeaa0666ec0bc2a2d17f3574
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 ## MIME-Typen
 
-Ihr Server muss sowohl die Quelle als auch das Stylesheet mit einem XML-MIME-Typ senden, entweder `text/xml` oder `application/xml`. Um den aktuellen Typ herauszufinden, laden Sie die Datei in Mozilla und schauen Sie sich die Seiteninformationen an. Sie können auch ein Download-Tool verwenden, diese geben normalerweise den MIME-Typ an.
+Ihr Server muss sowohl das Quelldokument als auch das Stylesheet mit einem XML-MIME-Typ ausliefern: `text/xml` oder `application/xml`. Um den aktuellen Typ herauszufinden, öffnen Sie die Datei in Mozilla und sehen Sie sich die Seiteninformationen an. Alternativ können Sie ein Download-Tool verwenden; solche Tools zeigen den MIME-Typ normalerweise an.
 
-In Firefox 6 und später können Sie auch den offiziellen XSLT-MIME-Typ verwenden: `application/xslt+xml`.
+Ab Firefox 6 können Sie auch den offiziellen XSLT-MIME-Typ verwenden: `application/xslt+xml`.
 
 ## Namespace
 
-Der XSLT 1.0-Namespace ist [`http://www.w3.org/1999/XSL/Transform`](https://www.w3.org/1999/XSL/Transform). Ältere Versionen von IE verwendeten einen anderen Namespace. Diese Versionen verwendeten jedoch auch eine Entwurfsversion von XSLT, die mit der letztendlich zur XSLT 1.0-Spezifikation gewordenen Version inkompatibel ist. Firefox unterstützt nur die offizielle XSLT 1.0-Version.
+Der Namespace für XSLT 1.0 ist [`http://www.w3.org/1999/XSL/Transform`](https://www.w3.org/1999/XSL/Transform). Ältere IE-Versionen verwendeten einen anderen Namespace. Diese Versionen verwendeten allerdings auch eine Entwurfsversion von XSLT, die nicht mit der später verabschiedeten XSLT-1.0-Spezifikation kompatibel ist. Firefox unterstützt nur die offizielle Version von XSLT 1.0.
 
 ## Fehlende Funktionen
 
-Es gibt einige Funktionen in der XSLT 1.0-Spezifikation, die Firefox leider noch nicht unterstützt. Insbesondere:
+Einige Funktionen der XSLT-1.0-Spezifikation werden von Firefox leider noch nicht unterstützt. Dazu gehören:
 
-- Die `namespace::`-Achse in XPath-Ausdrücken. Unterstützung hierfür wird hoffentlich in Zukunft verfügbar sein.
-- Das `disable-output-escaping`-Attribut. Diese Funktion steuert, wie das erstellte Ausgabedokument serialisiert wird. Firefox serialisiert jedoch niemals das Ausgabedokument, daher ist das Attribut nicht wirklich anwendbar. Während wir versuchen könnten, einige Heuristiken hinzuzufügen, um nur den Teil des Ausgabedokuments, auf den `disable-output-escaping` angewendet wird, zu serialisieren und erneut zu parsen, führen Heuristiken oft zu falschen Ergebnissen und überraschenden Resultaten, daher waren wir bisher zögerlich, dies hinzuzufügen. Oftmals enthalten Stylesheets Code wie `<xsl:text disable-output-escaping="yes">&nbsp;</xsl:text>`, dies ist gleichbedeutend damit, `&#160;` im Stylesheet zu platzieren, was in allen XSLT-Engines hervorragend funktioniert. Wir sind uns bewusst, dass das Fehlen von `disable-output-escaping` ein Problem darstellt und wir würden gerne eine Lösung dafür finden, jedoch haben wir bisher keine gute Lösung gefunden.
-- Das `<xsl:namespace-alias>`-Element.
+- Die `namespace::`-Achse in XPath-Ausdrücken. Eine Unterstützung dafür wird hoffentlich in Zukunft verfügbar sein.
+- Das Attribut `disable-output-escaping`. Diese Funktion steuert die Serialisierung des erzeugten Ausgabedokuments. Firefox serialisiert das Ausgabedokument jedoch nie, daher ist das Attribut dort nicht wirklich anwendbar. Wir könnten versuchen, mithilfe von Heuristiken nur den Teil des Ausgabedokuments zu serialisieren und erneut zu parsen, auf den `disable-output-escaping` angewendet wird. Heuristiken führen jedoch häufig zu Fehlern und überraschenden Ergebnissen. Deshalb haben wir bislang darauf verzichtet. Stylesheets enthalten oft Code wie `<xsl:text disable-output-escaping="yes">&nbsp;</xsl:text>`. Das entspricht der Verwendung von `&#160;` im Stylesheet, was mit allen XSLT-Engines gut funktioniert. Uns ist bewusst, dass die fehlende Unterstützung für `disable-output-escaping` ein Problem ist, und wir möchten dafür eine Lösung finden. Bisher haben wir jedoch keine gute Lösung gefunden.
+- Das Element `<xsl:namespace-alias>`.
 
-Wenn Sie bei einer der oben genannten Funktionen helfen möchten, wäre Ihre Unterstützung sehr willkommen.
+Wenn Sie bei einer dieser Funktionen mithelfen möchten, würden wir uns sehr darüber freuen.

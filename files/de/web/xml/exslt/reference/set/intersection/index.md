@@ -2,10 +2,10 @@
 title: set:intersection()
 slug: Web/XML/EXSLT/Reference/set/intersection
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-`set:intersection()` gibt die Schnittmenge von zwei Knotenmengen zurück. Mit anderen Worten, es gibt eine Knotenmenge zurück, die alle Knoten enthält, die sowohl in `nodeSet1` als auch in `nodeSet2` existieren.
+`set:intersection()` gibt die Schnittmenge zweier Knotenmengen zurück. Das Ergebnis ist eine Knotenmenge mit allen Knoten, die sowohl in `nodeSet1` als auch in `nodeSet2` enthalten sind.
 
 ## Syntax
 
@@ -22,8 +22,8 @@ set:intersection(nodeSet1, nodeSet2)
 
 ### Rückgabewert
 
-Eine Knotenmenge, die die Knoten enthält, die sowohl in `nodeSet1` als auch in `nodeSet2` vorhanden sind.
+Eine Knotenmenge mit den Knoten, die sowohl in `nodeSet1` als auch in `nodeSet2` enthalten sind.
 
 ## Spezifikationen
 
-[EXSLT - SET:INTERSECTION](https://exslt.github.io/set/functions/intersection/index.html)
+[EXSLT – SET:INTERSECTION](https://exslt.github.io/set/functions/intersection/index.html)

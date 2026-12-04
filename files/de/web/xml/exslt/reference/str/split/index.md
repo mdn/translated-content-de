@@ -2,10 +2,10 @@
 title: str:split()
 slug: Web/XML/EXSLT/Reference/str/split
 l10n:
-  sourceCommit: f731452fabde211bee55aedd39fc83d60c4e4918
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-`str:split()` teilt einen String mithilfe eines Muster-Strings, um zu bestimmen, wo die Trennungen erfolgen sollen, und gibt eine Knotenmenge zurück, die die resultierenden Strings enthält.
+`str:split()` teilt eine Zeichenfolge anhand einer Musterzeichenfolge auf, die bestimmt, an welchen Stellen die Aufteilung erfolgt. Die Funktion gibt ein Node-Set mit den entstandenen Zeichenfolgen zurück.
 
 ## Syntax
 
@@ -16,13 +16,13 @@ str:split(string, pattern)
 ### Parameter
 
 - `string`
-  - : Der String, der geteilt werden soll.
+  - : Die aufzuteilende Zeichenfolge.
 - `pattern`
-  - : Das Muster, das angibt, wo der String getrennt werden soll.
+  - : Das Muster, das angibt, an welchen Stellen die Zeichenfolge aufgeteilt wird.
 
 ### Rückgabewert
 
-Eine Knotenmenge von `token`-Elementen, wobei jedes Element einen Token aus dem `string` enthält.
+Ein Node-Set aus `token`-Elementen, die jeweils ein Token aus `string` enthalten.
 
 ## Beispiel
 
@@ -30,7 +30,7 @@ Eine Knotenmenge von `token`-Elementen, wobei jedes Element einen Token aus dem 
 str:split('book, phone, computer, chair', ', ')
 ```
 
-Gibt eine Knotenmenge wie folgt zurück:
+Gibt ein Node-Set wie dieses zurück:
 
 ```xml
 <token>book</token>
@@ -41,7 +41,7 @@ Gibt eine Knotenmenge wie folgt zurück:
 
 ## Spezifikationen
 
-[EXSLT - STR:SPLIT](https://exslt.github.io/str/functions/split/index.html)
+[EXSLT – STR:SPLIT](https://exslt.github.io/str/functions/split/index.html)
 
 ## Siehe auch
 

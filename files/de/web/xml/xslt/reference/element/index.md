@@ -1,32 +1,32 @@
 ---
-title: XSLT-Elementreferenz
+title: Referenz der XSLT-Elemente
 short-title: Elements
 slug: Web/XML/XSLT/Reference/Element
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Es gibt zwei Arten von Elementen, die hier besprochen werden: Top-Level-Elemente und Anweisungen. Ein Top-Level-Element muss als Kind von entweder `<xsl:stylesheet>` oder `<xsl:transform>` erscheinen. Eine Anweisung hingegen ist mit einer Vorlage verbunden. Ein Stylesheet kann mehrere Vorlagen enthalten. Eine dritte Art von Element, die hier nicht behandelt wird, ist das Literal Result Element (LRE). Ein LRE erscheint ebenfalls in einer Vorlage. Es besteht aus jedem Nicht-Anweisungs-Element, das unverändert in das Ergebnisdokument übernommen werden soll, beispielsweise ein `<hr>`-Element in einem HTML-Konvertierungsstylesheet.
+Hier werden zwei Arten von Elementen behandelt: Elemente auf oberster Ebene und Anweisungen. Ein Element auf oberster Ebene muss ein Kindelement von `<xsl:stylesheet>` oder `<xsl:transform>` sein. Eine Anweisung hingegen ist einem Template zugeordnet. Ein Stylesheet kann mehrere Templates enthalten. Eine dritte Art von Element, die hier nicht behandelt wird, ist das Literal Result Element (LRE). Ein LRE steht ebenfalls in einem Template. Es ist ein beliebiges Element, das keine Anweisung ist und unverändert in das Ergebnisdokument kopiert werden soll, beispielsweise ein `<hr>`-Element in einem Stylesheet zur HTML-Konvertierung.
 
-In diesem Zusammenhang können auch beliebige Attribute in einem LRE und einige Attribute einer begrenzten Anzahl von XSLT-Elementen sogenannte Attributwertvorlagen enthalten. Eine Attributwertvorlage ist ein String, der einen eingebetteten XPath-Ausdruck enthält, der verwendet wird, um den Wert eines Attributs zu spezifizieren. Zur Laufzeit wird der Ausdruck ausgewertet, und das Ergebnis der Auswertung wird anstelle des XPath-Ausdrucks eingesetzt. Zum Beispiel nehmen wir an, dass eine Variable `image-dir` wie folgt definiert wird:
+In diesem Zusammenhang können jedes Attribut eines LRE und einige Attribute einer begrenzten Anzahl von XSLT-Elementen auch ein sogenanntes Attributwert-Template enthalten. Ein Attributwert-Template ist eine Zeichenfolge mit einem eingebetteten XPath-Ausdruck, mit dem der Wert eines Attributs festgelegt wird. Zur Laufzeit wird der Ausdruck ausgewertet und durch das Ergebnis der Auswertung ersetzt. Nehmen wir beispielsweise an, dass eine Variable `image-dir` wie folgt definiert ist:
 
 ```xml
 <xsl:variable name="image-dir">/images</xsl:variable>
 ```
 
-Der Ausdruck, der ausgewertet werden soll, wird in geschweifte Klammern gesetzt:
+Der auszuwertende Ausdruck steht in geschweiften Klammern:
 
 ```xml
 <img src="{$image-dir}/mygraphic.jpg"/>
 ```
 
-Dies würde zu folgendem Ergebnis führen:
+Daraus würde Folgendes resultieren:
 
 ```xml
 <img src="/images/mygraphic.jpg"/>
 ```
 
-Die folgenden Elemente enthalten Beschreibungen, eine Syntaxauflistung, eine Liste der erforderlichen und optionalen Attribute, eine Beschreibung des Typs und der Position, die Quelle in der W3C-Empfehlung sowie eine Erläuterung des Grades der aktuellen Gecko-Unterstützung.
+Die folgenden Beschreibungen der Elemente enthalten jeweils eine Beschreibung, eine Syntaxübersicht, eine Liste der erforderlichen und optionalen Attribute, Angaben zu Typ und Position, einen Verweis auf die W3C-Empfehlung sowie eine Erläuterung zum aktuellen Grad der Unterstützung durch Gecko.
 
 - [`<xsl:apply-imports>`](/de/docs/Web/XML/XSLT/Reference/Element/apply-imports)
 - [`<xsl:apply-templates>`](/de/docs/Web/XML/XSLT/Reference/Element/apply-templates)

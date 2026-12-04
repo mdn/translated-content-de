@@ -2,12 +2,12 @@
 title: math:min()
 slug: Web/XML/EXSLT/Reference/math/min
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-`math:min()` gibt den minimalen Wert eines Node-Sets zurück.
+`math:min()` gibt den kleinsten Wert einer Knotenmenge zurück.
 
-Um den minimalen Wert des Node-Sets zu berechnen, wird das Node-Set in aufsteigender Reihenfolge sortiert, wie es mit [`xsl:sort()`](/de/docs/Web/XML/XSLT/Reference/Element/sort) und einem Datentyp von `number` erfolgen würde. Der minimale Wert ist dann der erste Knoten in der sortierten Liste, umgewandelt in eine Zahl.
+Um den kleinsten Wert zu ermitteln, wird die Knotenmenge aufsteigend sortiert, wie bei Verwendung von [`xsl:sort()`](/de/docs/Web/XML/XSLT/Reference/Element/sort) mit dem Datentyp `number`. Der kleinste Wert ist dann der erste Knoten der sortierten Liste, umgewandelt in eine Zahl.
 
 ## Syntax
 
@@ -18,11 +18,11 @@ math:min(nodeSet)
 ### Parameter
 
 - `nodeSet`
-  - : Das Node-Set, dessen niedrigster Wert zurückgegeben werden soll.
+  - : Die Knotenmenge, deren kleinster Wert zurückgegeben werden soll.
 
 ### Rückgabewert
 
-Ein Ergebnisbaum-Fragment, das den numerischen Wert des Knotens mit dem niedrigsten Wert als Zeichenfolge repräsentiert.
+Ein Ergebnisbaumfragment, das den numerischen Wert des Knotens mit dem kleinsten Wert als Zeichenfolge darstellt.
 
 ## Spezifikationen
 

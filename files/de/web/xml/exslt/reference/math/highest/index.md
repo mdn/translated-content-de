@@ -2,12 +2,12 @@
 title: math:highest()
 slug: Web/XML/EXSLT/Reference/math/highest
 l10n:
-  sourceCommit: f731452fabde211bee55aedd39fc83d60c4e4918
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-`math:highest()` gibt den Knoten in der angegebenen Knotenmenge mit dem höchsten Wert zurück (wobei der höchste Wert mit [`math:max()`](/de/docs/Web/XML/EXSLT/Reference/math/max) berechnet wird).
+`math:highest()` gibt die Knoten aus dem angegebenen Knotensatz zurück, die den höchsten Wert haben. Dieser höchste Wert wird mit [`math:max()`](/de/docs/Web/XML/EXSLT/Reference/math/max) berechnet.
 
-Ein Knoten hat diesen maximalen Wert, wenn die Umwandlung seines Zeichenfolgenwerts in eine Zahl dem maximalen Wert entspricht.
+Ein Knoten hat diesen Höchstwert, wenn die Umwandlung seines Zeichenfolgenwerts in eine Zahl den Höchstwert ergibt.
 
 ## Syntax
 
@@ -18,11 +18,11 @@ math:highest(nodeSet)
 ### Parameter
 
 - `nodeSet`
-  - : Die Knotenmenge, deren höchster Wert zurückgegeben werden soll.
+  - : Der Knotensatz, dessen Knoten mit dem höchsten Wert zurückgegeben werden sollen.
 
 ### Rückgabewert
 
-Ein Ergebnisausschnitt, der aus Kopien der von [`math:max()`](/de/docs/Web/XML/EXSLT/Reference/math/max) zurückgegebenen Knoten besteht.
+Ein Ergebnisbaumfragment, das aus Kopien der von [`math:max()`](/de/docs/Web/XML/EXSLT/Reference/math/max) zurückgegebenen Knoten besteht.
 
 ## Spezifikationen
 

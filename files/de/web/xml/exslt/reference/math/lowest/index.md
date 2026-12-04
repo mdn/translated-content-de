@@ -2,12 +2,12 @@
 title: math:lowest()
 slug: Web/XML/EXSLT/Reference/math/lowest
 l10n:
-  sourceCommit: f731452fabde211bee55aedd39fc83d60c4e4918
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-`math:lowest()` gibt den Knoten im angegebenen Knoten-Set mit dem niedrigsten Wert zurück (wobei der niedrigste Wert mit [`math:min()`](/de/docs/Web/XML/EXSLT/Reference/math/min) berechnet wird).
+`math:lowest()` gibt den Knoten aus der angegebenen Knotenmenge zurück, der den niedrigsten Wert hat (wobei der niedrigste Wert mit [`math:min()`](/de/docs/Web/XML/EXSLT/Reference/math/min) berechnet wird).
 
-Ein Knoten hat diesen minimalen Wert, wenn das Umwandeln seines Zeichenfolgenwerts in eine Zahl dem minimalen Wert entspricht.
+Ein Knoten hat diesen Mindestwert, wenn die Umwandlung seines Zeichenfolgenwerts in eine Zahl den Mindestwert ergibt.
 
 ## Syntax
 
@@ -18,11 +18,11 @@ math:lowest(nodeSet)
 ### Parameter
 
 - `nodeSet`
-  - : Das Knoten-Set, dessen niedrigster Wert zurückgegeben werden soll.
+  - : Die Knotenmenge, aus der der Knoten mit dem niedrigsten Wert zurückgegeben werden soll.
 
 ### Rückgabewert
 
-Ein Ergebnisbaumfragment, das Kopien der Knoten enthält, die von [`math:min()`](/de/docs/Web/XML/EXSLT/Reference/math/min) zurückgegeben werden.
+Ein Ergebnisbaumfragment, das aus Kopien der von [`math:min()`](/de/docs/Web/XML/EXSLT/Reference/math/min) zurückgegebenen Knoten besteht.
 
 ## Spezifikationen
 

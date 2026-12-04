@@ -2,10 +2,10 @@
 title: <xsl:include>
 slug: Web/XML/XSLT/Reference/Element/include
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:include>`-Element verbindet den Inhalt eines Stylesheets mit einem anderen. Im Gegensatz zum Fall von `<xsl:import>` hat der Inhalt eines eingebundenen Stylesheets genau die gleiche Priorität wie der Inhalt des einbindenden Stylesheets.
+Das Element `<xsl:include>` führt den Inhalt eines Stylesheets mit dem eines anderen zusammen. Anders als bei `<xsl:import>` hat der Inhalt eines eingebundenen Stylesheets genau dieselbe Priorität wie der Inhalt des einbindenden Stylesheets.
 
 ## Syntax
 
@@ -24,7 +24,7 @@ Keine.
 
 ### Typ
 
-Top-Level, kann in beliebiger Reihenfolge als Kind von `<xsl:stylesheet>` oder `<xsl:transform>` erscheinen.
+Element auf oberster Ebene; kann als Kind von `<xsl:stylesheet>` oder `<xsl:transform>` in beliebiger Reihenfolge erscheinen.
 
 ## Spezifikationen
 
@@ -32,4 +32,4 @@ XSLT, Abschnitt 2.6.1.
 
 ## Gecko-Unterstützung
 
-Wird unterstützt.
+Unterstützt.

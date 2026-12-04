@@ -2,10 +2,10 @@
 title: <xsl:element>
 slug: Web/XML/XSLT/Reference/Element/element
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:element>`-Element erstellt ein Element im Ausgabedokument.
+Das Element `<xsl:element>` erstellt ein Element im Ausgabedokument.
 
 ## Syntax
 
@@ -18,18 +18,18 @@ Das `<xsl:element>`-Element erstellt ein Element im Ausgabedokument.
 ### Erforderliche Attribute
 
 - `name`
-  - : Gibt den gewünschten Namen des Ausgabe-Elements an. Der Name muss ein gültiger QName sein.
+  - : Gibt den gewünschten Namen des Ausgabeelements an. Der Name muss ein gültiger QName sein.
 
 ### Optionale Attribute
 
 - `namespace`
-  - : Gibt den Namespace des Ausgabe-Elements an.
+  - : Gibt den Namensraum des Ausgabeelements an.
 - `use-attribute-sets`
-  - : Eine durch Leerzeichen getrennte Liste von [`attribute-set`-Element](/de/docs/Web/XML/XSLT/Reference/Element/attribute-set)-Namen, die auf das Ausgabe-Element des `element`-Elements angewendet werden sollen. Angewendete Attribute können durch geschachtelte `attribute`-Elemente überschrieben werden.
+  - : Eine durch Leerzeichen getrennte Liste von Namen von [`attribute-set`-Elementen](/de/docs/Web/XML/XSLT/Reference/Element/attribute-set), die auf das vom `element`-Element erzeugte Ausgabeelement angewendet werden. Die angewendeten Attribute können durch verschachtelte `attribute`-Elemente überschrieben werden.
 
 ### Typ
 
-Anweisung, erscheint innerhalb einer Vorlage.
+Anweisung; erscheint innerhalb eines Templates.
 
 ## Spezifikationen
 

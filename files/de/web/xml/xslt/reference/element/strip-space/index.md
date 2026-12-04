@@ -2,10 +2,10 @@
 title: <xsl:strip-space>
 slug: Web/XML/XSLT/Reference/Element/strip-space
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:strip-space>`-Element definiert die Elemente im Quelldokument, für die Leerzeichen entfernt werden sollen.
+Das Element `<xsl:strip-space>` legt fest, aus welchen Elementen des Quelldokuments Whitespace entfernt werden soll.
 
 ## Syntax
 
@@ -16,7 +16,7 @@ Das `<xsl:strip-space>`-Element definiert die Elemente im Quelldokument, für di
 ### Erforderliche Attribute
 
 - `elements`
-  - : Gibt eine durch Leerzeichen getrennte Liste von Elementen im Quelltext an, deren ausschließlich aus Leerzeichen bestehenden Textknoten entfernt werden sollen.
+  - : Gibt eine durch Leerzeichen getrennte Liste von Elementen im Quelldokument an, deren Textknoten, die ausschließlich Whitespace enthalten, entfernt werden sollen.
 
 ### Optionale Attribute
 
@@ -24,7 +24,7 @@ Keine.
 
 ### Typ
 
-Top-Level, muss ein Kind von `<xsl:stylesheet>` oder `<xsl:transform>` sein.
+Element der obersten Ebene; muss ein untergeordnetes Element von `<xsl:stylesheet>` oder `<xsl:transform>` sein.
 
 ## Spezifikationen
 

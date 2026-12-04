@@ -2,10 +2,10 @@
 title: <xsl:attribute>
 slug: Web/XML/XSLT/Reference/Element/attribute
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:attribute>`-Element erstellt ein Attribut im Ausgabedokument, indem es Werte verwendet, die aus dem Stylesheet zugänglich sind. Das Element muss definiert werden, bevor andere Elemente des Ausgabedokuments innerhalb des Ausgabedokumentelements, für das es Attributwerte festlegt, erscheinen. Es kann jedoch nach oder innerhalb von Elementen stehen, die nicht Teil der Ausgabe sind (wie `<xsl:choose>` oder `<xsl:apply-templates>` usw.).
+Das Element `<xsl:attribute>` erstellt ein Attribut im Ausgabedokument. Dabei kann es beliebige Werte verwenden, auf die über das Stylesheet zugegriffen werden kann. Das Element muss innerhalb des Ausgabeelements, dessen Attributwerte es festlegt, vor allen anderen Elementen des Ausgabedokuments definiert werden. Es darf jedoch nach oder innerhalb von Elementen stehen, die nicht Teil der Ausgabe werden, etwa `<xsl:choose>` oder `<xsl:apply-templates>`.
 
 ## Syntax
 
@@ -23,11 +23,11 @@ Das `<xsl:attribute>`-Element erstellt ein Attribut im Ausgabedokument, indem es
 ### Optionale Attribute
 
 - `namespace`
-  - : Definiert die Namespace-URI für dieses Attribut im Ausgabedokument. Sie können das zugehörige Namespace-Präfix mit diesem Element nicht festlegen.
+  - : Definiert den Namespace-URI für dieses Attribut im Ausgabedokument. Das zugehörige Namespace-Präfix kann mit diesem Element nicht festgelegt werden.
 
 ### Typ
 
-Instruktion, erscheint innerhalb einer Vorlage oder eines `<xsl:attribute-set>`-Elements.
+Anweisung; erscheint innerhalb eines Templates oder eines `<xsl:attribute-set>`-Elements.
 
 ## Spezifikationen
 

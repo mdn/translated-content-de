@@ -2,13 +2,13 @@
 title: exsl:object-type()
 slug: Web/XML/EXSLT/Reference/exsl/object-type
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
 `exsl:object-type()` gibt einen String zurück, der den Typ des angegebenen Objekts angibt.
 
 > [!NOTE]
-> Die meisten [XSLT](/de/docs/Web/XML/XSLT)-Objekttypen können sicher ineinander umgewandelt werden; bestimmte Umwandlungen können jedoch Fehlerbedingungen hervorrufen. Insbesondere wird das Behandeln eines Objekts, das kein `node-set` ist, als `node-set` dies tun. Diese Funktion ermöglicht es den Autoren benannter Templates und Erweiterungsfunktionen, flexibel Werte für Parameter bereitzustellen.
+> Die meisten [XSLT](/de/docs/Web/XML/XSLT)-Objekttypen können problemlos ineinander umgewandelt werden. Bestimmte Umwandlungen führen jedoch zu Fehlern. Das ist insbesondere dann der Fall, wenn etwas, das kein Node-Set ist, als Node-Set behandelt wird. Mit dieser Funktion können Autoren benannter Templates und Erweiterungsfunktionen flexibel festlegen, welche Parameterwerte sie akzeptieren.
 
 ## Syntax
 
@@ -23,7 +23,7 @@ exsl:object-type(object)
 
 ### Rückgabewert
 
-Der Typ des Objekts, der einer der folgenden sein wird:
+Der Typ des Objekts. Er ist einer der folgenden Werte:
 
 - `string`
 - `number`
@@ -34,4 +34,4 @@ Der Typ des Objekts, der einer der folgenden sein wird:
 
 ## Spezifikationen
 
-[EXSLT - EXSL:OBJECT-TYPE](https://exslt.github.io/exsl/functions/object-type/index.html)
+[EXSLT – EXSL:OBJECT-TYPE](https://exslt.github.io/exsl/functions/object-type/index.html)

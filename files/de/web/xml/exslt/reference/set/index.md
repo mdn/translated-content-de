@@ -2,9 +2,9 @@
 title: Mengen (set)
 slug: Web/XML/EXSLT/Reference/set
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das EXSLT Sets-Paket bietet Funktionen, die es Ihnen ermöglichen, Mengenoperationen durchzuführen. Der Namensraum für diese Funktionen ist `http://exslt.org/sets`.
+Das EXSLT-Sets-Paket bietet Funktionen zur Bearbeitung von Mengen. Der Namensraum für diese Funktionen ist `http://exslt.org/sets`.
 
 {{SubpagesWithSummaries}}

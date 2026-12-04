@@ -3,37 +3,37 @@ title: "XSLT: Extensible Stylesheet Language Transformations"
 short-title: XSLT
 slug: Web/XML/XSLT
 l10n:
-  sourceCommit: 2d19a88d0cc560f031a07585bf57f005fec02670
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-**Extensible Stylesheet Language Transformations (XSLT)** ist eine auf [XML](/de/docs/Web/XML/Guides/XML_introduction) basierende Sprache, die in Verbindung mit spezialisierter Verarbeitungssoftware zur Transformation von XML-Dokumenten verwendet wird.
+**Extensible Stylesheet Language Transformations (XSLT)** ist eine auf [XML](/de/docs/Web/XML/Guides/XML_introduction) basierende Sprache, die zusammen mit spezieller Verarbeitungssoftware zur Transformation von XML-Dokumenten verwendet wird.
 
-Obwohl der Prozess als "Transformation" bezeichnet wird, wird das ursprüngliche Dokument nicht verändert; stattdessen wird ein neues XML-Dokument basierend auf dem Inhalt eines vorhandenen Dokuments erstellt. Dieses neue Dokument kann dann vom Prozessor in der standardmäßigen XML-Syntax oder in einem anderen Format, wie [HTML](/de/docs/Web/HTML) oder einfachem Text, serialisiert (ausgegeben) werden.
+Obwohl der Vorgang als „Transformation“ bezeichnet wird, bleibt das ursprüngliche Dokument unverändert. Stattdessen wird anhand seines Inhalts ein neues XML-Dokument erstellt. Der Prozessor kann das neue Dokument anschließend in der standardmäßigen XML-Syntax oder in einem anderen Format wie [HTML](/de/docs/Web/HTML) oder reinem Text serialisieren (ausgeben).
 
-XSLT wird am häufigsten verwendet, um Daten zwischen verschiedenen XML-Schemata zu konvertieren oder XML-Daten in Webseiten oder PDF-Dokumente umzuwandeln.
+XSLT wird meist verwendet, um Daten zwischen verschiedenen XML-Schemas zu konvertieren oder XML-Daten in Webseiten oder PDF-Dokumente umzuwandeln.
 
 ## Referenz
 
-Die [XSLT-Referenz](/de/docs/Web/XML/XSLT/Reference) bietet detaillierte Informationen über XSLT, einschließlich der verfügbaren Elemente.
+Die [XSLT-Referenz](/de/docs/Web/XML/XSLT/Reference) bietet ausführliche Informationen zu XSLT, einschließlich der verfügbaren Elemente.
 
-- [XSLT-Elemente-Referenz](/de/docs/Web/XML/XSLT/Reference/Element)
-  - : Diese Seite beschreibt XSLT-Elemente, mit Fokus auf die obersten Elemente, die in `<xsl:stylesheet>` oder `<xsl:transform>` verwendet werden, und Anweisungen für Templates.
-    Sie behandelt auch kurz die Literal Result Elements (LREs), die nicht-Anweisungselemente wie `<hr>` direkt in die Ausgabe kopieren, und Attributwertvorlagen, die XPath-Ausdrücke verwenden, um Attributwerte festzulegen.
+- [Referenz der XSLT-Elemente](/de/docs/Web/XML/XSLT/Reference/Element)
+  - : Diese Seite beschreibt XSLT-Elemente. Der Schwerpunkt liegt auf Elementen der obersten Ebene, die in `<xsl:stylesheet>` oder `<xsl:transform>` verwendet werden, sowie auf Anweisungen für Templates.
+    Außerdem behandelt sie kurz Literal Result Elements (LREs), die Nicht-Anweisungselemente wie `<hr>` direkt in die Ausgabe kopieren, und Attributwert-Templates, die XPath-Ausdrücke zum Festlegen von Attributwerten verwenden.
 
 ## Leitfäden
 
-Die [XSLT-Leitfäden](/de/docs/Web/XML/XSLT/Guides) beschreiben, wie XML transformiert, PI-Parameter verwendet und häufige XSLT-Fehler behoben werden.
+Die [XSLT-Leitfäden](/de/docs/Web/XML/XSLT/Guides) beschreiben, wie XML transformiert wird, wie PI-Parameter verwendet werden und welche XSLT-Fehler häufig auftreten.
 
-- [Transformieren von XML mit XSLT](/de/docs/Web/XML/XSLT/Guides/Transforming_XML_with_XSLT)
-  - : XSLT ermöglicht es einem Autor von Stylesheets, ein primäres XML-Dokument auf zwei wesentliche Arten zu transformieren: die Manipulation und Sortierung des Inhalts, einschließlich einer umfassenden Neuordnung, wenn gewünscht, und die Umwandlung des Inhalts in ein anderes Format.
-- [Speichern von Parametern mit Verarbeitungshinweisen](/de/docs/Web/XML/XSLT/Guides/PI_Parameters)
-  - : Firefox erlaubt das Speichern von Stylesheet-Parametern, wenn die Verarbeitungsanweisung `<?xml-stylesheet?>` verwendet wird. Dies geschieht mittels der in diesem Dokument beschriebenen `<?xslt-param?>` PI.
+- [XML mit XSLT transformieren](/de/docs/Web/XML/XSLT/Guides/Transforming_XML_with_XSLT)
+  - : Mit XSLT können Autoren von Stylesheets ein primäres XML-Dokument auf zwei wesentliche Arten transformieren: Sie können dessen Inhalt bearbeiten und sortieren, bei Bedarf auch vollständig neu anordnen, und sie können den Inhalt in ein anderes Format umwandeln.
+- [Parameter mithilfe von Verarbeitungsanweisungen festlegen](/de/docs/Web/XML/XSLT/Guides/PI_Parameters)
+  - : Firefox ermöglicht es, Stylesheet-Parameter bei Verwendung der Verarbeitungsanweisung `<?xml-stylesheet?>` festzulegen. Dazu dient die in diesem Dokument beschriebene PI `<?xslt-param?>`.
 - [Häufige XSLT-Fehler](/de/docs/Web/XML/XSLT/Guides/Common_errors)
-  - : Dieser Artikel listet einige häufige Probleme bei der Verwendung von XSLT in Firefox auf.
+  - : Dieser Artikel führt einige häufige Probleme bei der Verwendung von XSLT in Firefox auf.
 
 ## Siehe auch
 
 - [XML](/de/docs/Web/XML)
 - [XPath](/de/docs/Web/XML/XPath)
-- [XSLT Einführung](https://www.w3schools.com/xml/xsl_intro.asp) Anleitung zur Verwendung von XSLT zur Transformation von XML-Dokumenten in andere Formate, wie XHTML, auf w3schools.com
-- [Was ist XSLT?](https://www.xml.com/pub/a/2000/08/holman/) Einführung in XSLT und XPath, ohne vorherige Kenntnisse der Technologien vorauszusetzen
+- [Einführung in XSLT](https://www.w3schools.com/xml/xsl_intro.asp): Wie Sie mit XSLT XML-Dokumente in andere Formate wie XHTML umwandeln, auf w3schools.com
+- [Was ist XSLT?](https://www.xml.com/pub/a/2000/08/holman/): Einführung in XSLT und XPath ohne vorausgesetzte Vorkenntnisse dieser Technologien

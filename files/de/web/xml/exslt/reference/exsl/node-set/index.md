@@ -2,12 +2,12 @@
 title: exsl:node-set()
 slug: Web/XML/EXSLT/Reference/exsl/node-set
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-`exsl:node-set()` gibt ein Knoten-Set aus einem Ergebnisbaum-Fragment zurück, das Sie erhalten, wenn Sie auf die `xsl:variable` schauen, anstatt deren select-Attribut zu verwenden, um den Wert einer Variablen abzurufen. Dies ermöglicht es Ihnen, das innerhalb einer Variablen erstellte XML in mehreren Schritten zu verarbeiten.
+`exsl:node-set()` gibt aus einem Ergebnisbaumfragment ein Node-Set zurück. Ein solches Fragment erhalten Sie, wenn Sie auf den Inhalt von `xsl:variable` statt auf dessen select-Attribut zugreifen, um den Wert einer Variablen abzurufen. So können Sie das innerhalb einer Variablen erzeugte XML in mehreren Schritten verarbeiten.
 
-Sie können `exsl:node-set()` auch verwenden, um Strings in Textknoten zu verwandeln.
+Mit `exsl:node-set()` können Sie auch Zeichenfolgen in Textknoten umwandeln.
 
 ## Syntax
 
@@ -18,12 +18,12 @@ exsl:node-set(object)
 ### Parameter
 
 - `object`
-  - : Das Objekt, für das das entsprechende Knoten-Set zurückgegeben werden soll.
+  - : Das Objekt, für das das entsprechende Node-Set zurückgegeben werden soll.
 
 ### Rückgabewert
 
-Das Knoten-Set, das dem angegebenen `object` entspricht.
+Das Node-Set, das dem angegebenen `object` entspricht.
 
 ## Spezifikationen
 
-[EXSLT - EXSL:NODE-SET](https://exslt.github.io/exsl/functions/node-set/index.html)
+[EXSLT – EXSL:NODE-SET](https://exslt.github.io/exsl/functions/node-set/index.html)

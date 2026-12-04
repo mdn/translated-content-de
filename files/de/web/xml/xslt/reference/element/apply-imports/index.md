@@ -2,10 +2,10 @@
 title: <xsl:apply-imports>
 slug: Web/XML/XSLT/Reference/Element/apply-imports
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:apply-imports>`-Element ist relativ obskur und wird hauptsächlich in komplexen Stylesheets verwendet. Die Import-Priorität erfordert, dass Vorlagenregeln in Haupt-Stylesheets eine höhere Priorität haben als Vorlagenregeln in importierten Stylesheets. Manchmal ist es jedoch nützlich, den Prozessor zwingen zu können, eine Vorlagenregel aus dem (niedriger priorisierten) importierten Stylesheet anstelle einer gleichwertigen Regel im Haupt-Stylesheet zu verwenden.
+Das Element `<xsl:apply-imports>` wird hauptsächlich in komplexen Stylesheets verwendet. Nach den Regeln für die Importpriorität haben Template-Regeln im Haupt-Stylesheet eine höhere Priorität als Template-Regeln in importierten Stylesheets. Manchmal ist es jedoch nützlich, den Prozessor anzuweisen, eine Template-Regel aus dem importierten Stylesheet mit niedrigerer Priorität anstelle einer entsprechenden Regel im Haupt-Stylesheet zu verwenden.
 
 ## Syntax
 
@@ -23,7 +23,7 @@ Keine.
 
 ### Typ
 
-Anweisung, erscheint innerhalb einer Vorlage.
+Anweisung; kommt innerhalb eines Templates vor.
 
 ## Spezifikationen
 

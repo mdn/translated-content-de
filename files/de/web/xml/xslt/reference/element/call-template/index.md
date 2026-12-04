@@ -2,10 +2,10 @@
 title: <xsl:call-template>
 slug: Web/XML/XSLT/Reference/Element/call-template
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:call-template>`-Element ruft eine benannte Vorlage auf.
+Das Element `<xsl:call-template>` ruft ein benanntes Template auf.
 
 ## Syntax
 
@@ -18,7 +18,7 @@ Das `<xsl:call-template>`-Element ruft eine benannte Vorlage auf.
 ### Erforderliches Attribut
 
 - `name`
-  - : Gibt den Namen der Vorlage an, die Sie aufrufen möchten.
+  - : Gibt den Namen des Templates an, das Sie aufrufen möchten.
 
 ### Optionale Attribute
 
@@ -26,7 +26,7 @@ Keine.
 
 ### Typ
 
-Befehl, erscheint innerhalb einer Vorlage.
+Anweisung; kommt innerhalb eines Templates vor.
 
 ## Spezifikationen
 

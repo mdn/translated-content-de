@@ -3,12 +3,12 @@ title: HTML-Attributwert `<input type="datetime-local">`
 short-title: <input type="datetime-local">
 slug: Web/HTML/Reference/Elements/input/datetime-local
 l10n:
-  sourceCommit: 46afd57950146568819d0bf98175a2ffdbe079d7
+  sourceCommit: 72ea5f75d04d20444bad826d267ee21ff1d39a22
 ---
 
-{{htmlelement("input")}}-Elemente vom Typ **`datetime-local`** erzeugen Eingabefelder, mit denen Benutzer einfach ein Datum und eine Uhrzeit eingeben können: Jahr, Monat und Tag sowie Stunden und Minuten.
+{{htmlelement("input")}}-Elemente vom Typ **`datetime-local`** erstellen Eingabefelder, mit denen Benutzer einfach ein Datum und eine Uhrzeit eingeben können: Jahr, Monat und Tag sowie Stunden und Minuten.
 
-Die Benutzeroberfläche des Eingabefelds unterscheidet sich im Allgemeinen von Browser zu Browser. Es dient dazu, _ein lokales Datum und eine lokale Uhrzeit_ darzustellen, nicht unbedingt _das lokale Datum und die lokale Uhrzeit des Benutzers_. Die Eingabe erlaubt also jede gültige Kombination aus Jahr, Monat, Tag, Stunde und Minute – selbst wenn diese Kombination in der lokalen Zeitzone des Benutzers nicht vorkommt, etwa eine Uhrzeit innerhalb der übersprungenen Stunde bei der Umstellung auf Sommerzeit.
+Die Benutzeroberfläche des Eingabefelds unterscheidet sich im Allgemeinen von Browser zu Browser. Das Eingabefeld soll _ein lokales Datum und eine lokale Uhrzeit_ darstellen, nicht unbedingt _das lokale Datum und die lokale Uhrzeit des Benutzers_. Mit anderen Worten: Die Eingabe erlaubt jede gültige Kombination aus Jahr, Monat, Tag, Stunde und Minute – selbst wenn diese Kombination in der lokalen Zeitzone des Benutzers ungültig ist, etwa eine Uhrzeit innerhalb der übersprungenen Stunde bei der Umstellung auf die Sommerzeit.
 
 {{InteractiveExample("HTML Demo: &lt;input type=&quot;datetime-local&quot;&gt;", "tabbed-shorter")}}
 
@@ -40,9 +40,9 @@ label {
 
 ## Wert
 
-Ein String, der den Wert des eingegebenen Datums darstellt. Das Format des Datums- und Uhrzeitwerts für diesen Eingabetyp wird unter [Strings für lokale Datums- und Uhrzeitangaben](/de/docs/Web/HTML/Guides/Date_and_time_formats#local_date_and_time_strings) beschrieben.
+Ein String, der den Wert des eingegebenen Datums darstellt. Das für diesen Eingabetyp verwendete Format des Datums- und Uhrzeitwerts wird unter [Strings für lokale Datums- und Uhrzeitangaben](/de/docs/Web/HTML/Guides/Date_and_time_formats#local_date_and_time_strings) beschrieben.
 
-Sie können einen Standardwert festlegen, indem Sie im Attribut [`value`](/de/docs/Web/HTML/Reference/Elements/input#value) ein Datum und eine Uhrzeit angeben:
+Sie können einen Standardwert für das Eingabefeld festlegen, indem Sie im Attribut [`value`](/de/docs/Web/HTML/Reference/Elements/input#value) ein Datum und eine Uhrzeit angeben:
 
 ```html
 <label for="party">Enter a date and time for your party booking:</label>
@@ -55,12 +55,12 @@ Sie können einen Standardwert festlegen, indem Sie im Attribut [`value`](/de/do
 
 {{ EmbedLiveSample('Value', 600, 60) }}
 
-Beachten Sie, dass sich die angezeigten Datums- und Uhrzeitformate vom tatsächlichen `value` unterscheiden. Datum und Uhrzeit werden entsprechend den Gebietsschemaeinstellungen angezeigt, die das Betriebssystem des Benutzers meldet. Der Datums- und Uhrzeitwert in `value` hat dagegen immer das Format `YYYY-MM-DDTHH:mm`. Wird der obige Wert beispielsweise an den Server übermittelt, sieht er so aus: `party-date=2024-06-01T08:30`.
+Beachten Sie, dass sich die angezeigten Datums- und Uhrzeitformate vom tatsächlichen `value` unterscheiden. Datum und Uhrzeit werden entsprechend dem Gebietsschema angezeigt, das das Betriebssystem des Benutzers meldet. Der Datums- und Uhrzeitwert `value` hat dagegen immer das Format `YYYY-MM-DDTHH:mm`. Wird der obige Wert beispielsweise an den Server gesendet, sieht er so aus: `party-date=2017-06-01T08:30`.
 
 > [!NOTE]
-> Beachten Sie außerdem: Wenn solche Daten über HTTP [`GET`](/de/docs/Web/HTTP/Reference/Methods/GET) übermittelt werden, muss der Doppelpunkt für die Verwendung in URL-Parametern maskiert werden, beispielsweise als `party-date=2024-06-01T08%3A30`. Eine Möglichkeit dafür ist {{jsxref("Global_Objects/encodeURI", "encodeURI()")}}.
+> Beachten Sie außerdem: Wenn solche Daten über HTTP [`GET`](/de/docs/Web/HTTP/Reference/Methods/GET) gesendet werden, muss der Doppelpunkt für die Verwendung in URL-Parametern kodiert werden, beispielsweise als `party-date=2017-06-01T08%3A30`. Eine Möglichkeit dafür bietet {{jsxref("Global_Objects/encodeURI", "encodeURI()")}}.
 
-Sie können den Datumswert auch in JavaScript über die `value`-Eigenschaft von [`HTMLInputElement`](/de/docs/Web/API/HTMLInputElement) abrufen und festlegen:
+Sie können den Datumswert auch in JavaScript über die Eigenschaft `value` von [`HTMLInputElement`](/de/docs/Web/API/HTMLInputElement) abrufen und festlegen, zum Beispiel:
 
 ```js
 const dateControl = document.querySelector('input[type="datetime-local"]');
@@ -69,50 +69,50 @@ dateControl.value = "2017-06-01T08:30";
 
 ## Zusätzliche Attribute
 
-Neben den Attributen, die allen {{HTMLElement("input")}}-Elementen gemeinsam sind, bieten Eingabefelder vom Typ `datetime-local` die folgenden Attribute.
+Zusätzlich zu den Attributen, die allen {{HTMLElement("input")}}-Elementen gemeinsam sind, bieten Eingabefelder vom Typ `datetime-local` die folgenden Attribute.
 
 ### max
 
-Das späteste zulässige Datum mit Uhrzeit. Liegt der in das Element eingegebene [`value`](/de/docs/Web/HTML/Reference/Elements/input#value) nach diesem Zeitpunkt, schlägt die [Validierung anhand von Beschränkungen](/de/docs/Web/HTML/Guides/Constraint_validation) fehl. Ist der Wert des Attributs `max` kein gültiger String im Format `YYYY-MM-DDTHH:mm`, hat das Element keinen Höchstwert.
+Das späteste zulässige Datum mit Uhrzeit. Liegt der in das Element eingegebene [`value`](/de/docs/Web/HTML/Reference/Elements/input#value) nach diesem Zeitpunkt, besteht das Element die [Constraint-Validierung](/de/docs/Web/HTML/Guides/Constraint_validation) nicht. Ist der Wert des Attributs `max` kein gültiger String im Format `YYYY-MM-DDTHH:mm`, hat das Element keinen Höchstwert.
 
-Dieser Wert muss ein Datum mit Uhrzeit angeben, das nach dem durch das Attribut `min` angegebenen Wert liegt oder ihm entspricht.
+Dieser Wert muss ein Datum mit Uhrzeit angeben, das nach oder auf dem durch das Attribut `min` angegebenen Zeitpunkt liegt.
 
 ### min
 
-Das früheste zulässige Datum mit Uhrzeit. Bei früheren Zeitpunkten schlägt die [Validierung anhand von Beschränkungen](/de/docs/Web/HTML/Guides/Constraint_validation) fehl. Ist der Wert des Attributs `min` kein gültiger String im Format `YYYY-MM-DDTHH:mm`, hat das Element keinen Mindestwert.
+Das früheste zulässige Datum mit Uhrzeit. Bei einem früheren Zeitpunkt besteht das Element die [Constraint-Validierung](/de/docs/Web/HTML/Guides/Constraint_validation) nicht. Ist der Wert des Attributs `min` kein gültiger String im Format `YYYY-MM-DDTHH:mm`, hat das Element keinen Mindestwert.
 
-Dieser Wert muss ein Datum mit Uhrzeit angeben, das vor dem durch das Attribut `max` angegebenen Wert liegt oder ihm entspricht.
+Dieser Wert muss ein Datum mit Uhrzeit angeben, das vor oder auf dem durch das Attribut `max` angegebenen Zeitpunkt liegt.
 
 ### step
 
-Das Attribut `step` ist eine Zahl, die festlegt, in welchen Schritten der Wert zulässig ist. Alternativ kann es den unten beschriebenen speziellen Wert `any` haben. Gültig sind nur Werte, die vom Ausgangswert aus um ein ganzzahliges Vielfaches der Schrittweite abweichen. Als Ausgangswert dient [`min`](#min), falls angegeben, andernfalls [`value`](/de/docs/Web/HTML/Reference/Elements/input#value) oder `0` (der Beginn der Unix-Zeitrechnung, `1970-01-01T00:00`), wenn keines von beiden angegeben ist.
+Das Attribut `step` ist eine Zahl, die die Schrittweite angibt, an die sich der Wert halten muss, oder der unten beschriebene besondere Wert `any`. Gültig sind nur Werte, die eine ganzzahlige Anzahl von Schritten von der Schrittbasis entfernt sind. Die Schrittbasis ist [`min`](#min), falls angegeben, andernfalls [`value`](/de/docs/Web/HTML/Reference/Elements/input#value) oder `0` (die Unix-Epoche, `1970-01-01T00:00`), falls keines von beiden angegeben ist.
 
-Bei Eingabefeldern vom Typ `datetime-local` wird `step` in Sekunden angegeben und als Anzahl von Millisekunden behandelt, die dem 1000-Fachen des `step`-Werts entspricht (der zugrunde liegende Zahlenwert wird in Millisekunden angegeben). Der Standardwert ist 60, also 1 Minute.
+Bei Eingabefeldern vom Typ `datetime-local` wird der Wert von `step` in Sekunden angegeben und als eine Anzahl von Millisekunden behandelt, die dem 1000-Fachen des `step`-Werts entspricht (der zugrunde liegende numerische Wert wird in Millisekunden angegeben). Der Standardwert ist 60 und entspricht einer Minute.
 
-Der Stringwert `any` bedeutet, dass keine Schrittweite vorgegeben ist und jeder Wert zulässig ist, sofern andere Beschränkungen wie [`min`](#min) und [`max`](#max) eingehalten werden. Tatsächlich hat `any` bei Eingabefeldern vom Typ `datetime-local` dieselbe Wirkung wie `60`, da die Auswahloberfläche in diesem Fall nur die Auswahl ganzer Minuten ermöglicht.
+Der String-Wert `any` bedeutet, dass keine Schrittweite vorgegeben ist und jeder Wert zulässig ist, sofern keine anderen Beschränkungen wie [`min`](#min) und [`max`](#max) gelten. Bei Eingabefeldern vom Typ `datetime-local` hat er in der Praxis dieselbe Wirkung wie `60`, da die Auswahloberfläche in diesem Fall nur ganze Minuten zur Auswahl anbietet.
 
 > [!NOTE]
-> Entsprechen die vom Benutzer eingegebenen Daten nicht der festgelegten Schrittweite, kann der {{Glossary("user_agent", "User Agent")}} auf den nächsten gültigen Wert runden. Sind zwei Werte gleich weit entfernt, werden dabei Werte in positiver Richtung bevorzugt.
+> Wenn die vom Benutzer eingegebenen Daten nicht der festgelegten Schrittweite entsprechen, kann der {{Glossary("user_agent", "User Agent")}} auf den nächstgelegenen gültigen Wert runden. Sind zwei Werte gleich nah, werden dabei Werte in positiver Richtung bevorzugt.
 
 ## Eingabefelder vom Typ datetime-local verwenden
 
-Datums- und Uhrzeiteingaben sind für Entwickler praktisch: Sie bieten eine einfache Benutzeroberfläche zur Auswahl von Datum und Uhrzeit und vereinheitlichen das an den Server gesendete Datenformat unabhängig vom Gebietsschema des Benutzers. Berücksichtigen Sie jedoch die Bedürfnisse Ihrer Benutzer. Verlangen Sie keine Angaben, die Ihre App nicht benötigt.
+Datums- und Uhrzeiteingaben sind für Entwickler praktisch: Sie bieten eine einfache Benutzeroberfläche zur Auswahl von Datum und Uhrzeit und vereinheitlichen das an den Server gesendete Datenformat unabhängig vom Gebietsschema des Benutzers. Berücksichtigen Sie jedoch die Bedürfnisse Ihrer Benutzer. Verlangen Sie keine Daten, die Ihre Anwendung nicht benötigt.
 
 ### Größe des Eingabefelds steuern
 
-`<input type="datetime-local">` unterstützt keine Attribute zur Größenfestlegung von Formularsteuerelementen wie [`size`](/de/docs/Web/HTML/Reference/Elements/input#size). Um die Größe dieser Elemente anzupassen, müssen Sie [CSS](/de/docs/Web/CSS) verwenden.
+`<input type="datetime-local">` unterstützt keine Attribute zur Größenfestlegung von Formularelementen wie [`size`](/de/docs/Web/HTML/Reference/Elements/input#size). Um die Größe dieser Elemente anzupassen, müssen Sie [CSS](/de/docs/Web/CSS) verwenden.
 
 ### Zeitzonen festlegen
 
-Der Eingabetyp `datetime-local` bietet keine Möglichkeit, die Zeitzone und/oder das Gebietsschema des Datums- und Uhrzeitsteuerelements festzulegen. Diese Möglichkeit gab es beim Eingabetyp `datetime`, der inzwischen jedoch veraltet ist und aus der Spezifikation entfernt wurde. Die Hauptgründe dafür waren die fehlende Implementierung in Browsern und Bedenken hinsichtlich der Benutzeroberfläche und Benutzererfahrung. Einfacher ist es, ein oder mehrere Steuerelemente für Datum und Uhrzeit bereitzustellen und die Zeitzone in einem separaten Steuerelement zu erfassen.
+Der Eingabetyp `datetime-local` bietet keine Möglichkeit, die Zeitzone und/oder das Gebietsschema des Datums- und Uhrzeiteingabefelds festzulegen. Beim Eingabetyp `datetime` war dies möglich, dieser Typ ist jedoch inzwischen veraltet und wurde aus der Spezifikation entfernt. Die wichtigsten Gründe dafür waren die fehlende Implementierung in Browsern und Bedenken hinsichtlich der Benutzeroberfläche und Benutzererfahrung. Einfacher ist es, ein oder mehrere Eingabefelder für Datum und Uhrzeit bereitzustellen und das Gebietsschema in einem separaten Eingabefeld zu behandeln.
 
-Wenn Sie beispielsweise ein System erstellen, bei dem der Benutzer wahrscheinlich bereits angemeldet und seine Zeitzone bekannt ist, könnten Sie diese in einem Eingabefeld vom Typ [`hidden`](/de/docs/Web/HTML/Reference/Elements/input/hidden) angeben:
+Wenn Sie beispielsweise ein System erstellen, in dem der Benutzer wahrscheinlich bereits angemeldet ist und sein Gebietsschema bereits festgelegt wurde, könnten Sie die Zeitzone über ein Eingabefeld vom Typ [`hidden`](/de/docs/Web/HTML/Reference/Elements/input/hidden) übermitteln:
 
 ```html
 <input type="hidden" id="timezone" name="timezone" value="-08:00" />
 ```
 
-Wenn Benutzer dagegen zusammen mit Datum und Uhrzeit auch eine Zeitzone eingeben können müssen, könnten Sie ein {{htmlelement("select")}}-Element verwenden. Darin können Benutzer die passende Zeitzone auswählen, indem sie einen Ort aus einer Liste wählen:
+Wenn Benutzer dagegen zusammen mit Datum und Uhrzeit auch eine Zeitzone eingeben können müssen, könnten Sie ein {{htmlelement("select")}}-Element bereitstellen. Darüber können sie die passende Zeitzone auswählen, indem sie einen Ort aus einer Liste von Orten wählen:
 
 ```html
 <select name="timezone" id="timezone">
@@ -124,15 +124,15 @@ Wenn Benutzer dagegen zusammen mit Datum und Uhrzeit auch eine Zeitzone eingeben
 </select>
 ```
 
-In beiden Fällen werden Datum und Uhrzeit sowie die Zeitzone als getrennte Daten an den Server übermittelt. Anschließend müssen Sie sie serverseitig entsprechend in der Datenbank speichern.
+In beiden Fällen werden Datum und Uhrzeit sowie die Zeitzone als separate Daten an den Server gesendet. Anschließend müssen Sie diese Daten serverseitig entsprechend in der Datenbank speichern.
 
 ## Validierung
 
-Standardmäßig validiert `<input type="datetime-local">` die eingegebenen Werte nicht. Die Benutzeroberflächen lassen im Allgemeinen nur Datums- und Uhrzeitangaben zu, was hilfreich ist. Benutzer könnten das Feld aber trotzdem leer lassen und das Formular absenden oder ein ungültiges Datum und/oder eine ungültige Uhrzeit eingeben, etwa den 32. April.
+Standardmäßig führt `<input type="datetime-local">` keine Validierung der eingegebenen Werte durch. Die Benutzeroberflächen lassen im Allgemeinen keine Eingaben zu, die kein Datum und keine Uhrzeit sind. Das ist hilfreich, aber Benutzer könnten dennoch ein leeres Feld absenden oder ein ungültiges Datum und/oder eine ungültige Uhrzeit eingeben, beispielsweise den 32. April.
 
-Mit [`min`](/de/docs/Web/HTML/Reference/Elements/input#min) und [`max`](/de/docs/Web/HTML/Reference/Elements/input#max) können Sie die verfügbaren Daten einschränken (siehe [Höchst- und Mindestwerte für Datum und Uhrzeit festlegen](#höchst-_und_mindestwerte_für_datum_und_uhrzeit_festlegen)). Mit dem Attribut [`required`](/de/docs/Web/HTML/Reference/Elements/input#required) können Sie die Eingabe von Datum und Uhrzeit verpflichtend machen. Browser zeigen dann einen Fehler an, wenn Sie versuchen, ein Datum außerhalb der festgelegten Grenzen oder ein leeres Datumsfeld zu übermitteln.
+Mit [`min`](/de/docs/Web/HTML/Reference/Elements/input#min) und [`max`](/de/docs/Web/HTML/Reference/Elements/input#max) können Sie die verfügbaren Datumsangaben einschränken (siehe [Höchst- und Mindestwerte für Datum und Uhrzeit festlegen](#höchst-_und_mindestwerte_für_datum_und_uhrzeit_festlegen)). Mit dem Attribut [`required`](/de/docs/Web/HTML/Reference/Elements/input#required) können Sie die Eingabe von Datum und Uhrzeit verpflichtend machen. Browser zeigen dann einen Fehler an, wenn Sie versuchen, ein Datum außerhalb der festgelegten Grenzen oder ein leeres Datumsfeld abzusenden.
 
-Das folgende Beispiel legt Mindest- und Höchstwerte für Datum und Uhrzeit fest und macht das Feld zum Pflichtfeld:
+Betrachten wir ein Beispiel: Hier haben wir Mindest- und Höchstwerte für Datum und Uhrzeit festgelegt und das Feld als Pflichtfeld gekennzeichnet:
 
 ```html
 <form>
@@ -166,7 +166,7 @@ Wenn Sie versuchen, das Formular mit einem unvollständigen Datum oder einem Dat
 
 {{ EmbedLiveSample('Validation', 600, 120) }}
 
-Im obigen Beispiel wird das folgende CSS verwendet. Mit den CSS-Pseudoklassen {{cssxref(":valid")}} und {{cssxref(":invalid")}} gestalten wir das Eingabefeld abhängig davon, ob sein aktueller Wert gültig ist. Die Symbole platzieren wir in einem {{htmlelement("span")}}-Element neben dem Eingabefeld.
+Im obigen Beispiel wird das folgende CSS verwendet. Wir nutzen die CSS-Pseudoklassen {{cssxref(":valid")}} und {{cssxref(":invalid")}}, um das Eingabefeld abhängig von der Gültigkeit seines aktuellen Werts zu gestalten. Die Symbole platzieren wir in einem {{htmlelement("span")}}-Element neben dem Eingabefeld.
 
 ```css
 div {
@@ -192,16 +192,16 @@ input:valid + span::after {
 ```
 
 > [!WARNING]
-> Die HTML-Formularvalidierung ist _kein_ Ersatz für Skripte, die sicherstellen, dass die eingegebenen Daten das richtige Format haben. Der HTML-Code lässt sich leicht so verändern, dass die Validierung umgangen oder vollständig entfernt wird. Außerdem können Benutzer Ihr HTML vollständig umgehen und Daten direkt an Ihren Server senden. Wenn Ihr serverseitiger Code die empfangenen Daten nicht validiert, können Probleme auftreten, sobald falsch formatierte, zu große oder Daten des falschen Typs übermittelt werden.
+> Die HTML-Formularvalidierung ist _kein_ Ersatz für Skripte, die sicherstellen, dass die eingegebenen Daten das richtige Format haben. Es ist viel zu einfach, das HTML so zu verändern, dass die Validierung umgangen oder vollständig entfernt wird. Außerdem kann jemand Ihr HTML vollständig umgehen und Daten direkt an Ihren Server senden. Wenn Ihr serverseitiger Code die empfangenen Daten nicht validiert, können Probleme entstehen, sobald Daten in einem falschen Format übermittelt werden – oder Daten, die zu groß sind, den falschen Typ haben und so weiter.
 
 > [!NOTE]
-> Bei einem Eingabefeld vom Typ `datetime-local` wird der Datums- und Uhrzeitwert immer auf das Format `YYYY-MM-DDTHH:mm` normalisiert.
+> Bei einem Eingabefeld vom Typ `datetime-local` wird der Datumswert immer auf das Format `YYYY-MM-DDTHH:mm` normalisiert.
 
 ## Beispiele
 
 ### Grundlegende Verwendung von datetime-local
 
-Die einfachste Verwendung von `<input type="datetime-local">` besteht aus einer Kombination aus einem `<input>`- und einem {{htmlelement("label")}}-Element:
+Die einfachste Verwendung von `<input type="datetime-local">` besteht aus einer Kombination aus einem `<input>`- und einem {{htmlelement("label")}}-Element, wie unten gezeigt:
 
 ```html
 <label for="party">Enter a date and time for your party booking:</label>
@@ -226,23 +226,24 @@ Mit den Attributen [`min`](/de/docs/Web/HTML/Reference/Elements/input#min) und [
 
 {{ EmbedLiveSample('Setting_maximum_and_minimum_dates_and_times', 600, 40) }}
 
-Es können nur Tage im Juni 2025 ausgewählt werden. Je nach Browser lassen sich Uhrzeiten außerhalb der angegebenen Grenzen möglicherweise nicht auswählen. In anderen Browsern können ungültige Datums- und Uhrzeitwerte ausgewählt werden, erfüllen dann aber {{CSSXref(":invalid")}} und {{CSSXref(":out-of-range")}} und bestehen die [Validierung](#validierung) nicht.
+Es können nur Tage im Juni 2025 ausgewählt werden. Je nach Browser lassen sich Uhrzeiten außerhalb der angegebenen Werte möglicherweise nicht auswählen. In anderen Browsern können ungültige Datums- und Uhrzeitwerte zwar ausgewählt werden, entsprechen dann aber {{CSSXref(":invalid")}} und {{CSSXref(":out-of-range")}} und bestehen die [Validierung](#validierung) nicht.
 
-In manchen Browsern (Safari) scheint die Datumsauswahl jedes beliebige Datum zuzulassen. Bei der Auswahl wird der Wert jedoch auf den gültigen Bereich begrenzt.
+In einigen Browsern (Safari) scheint die Datumsauswahl jedes Datum zuzulassen. Bei der Auswahl wird der Wert jedoch auf den gültigen Bereich begrenzt.
 
-Der gültige Bereich umfasst alle Zeitpunkte zwischen den Werten von `min` und `max`. Die Uhrzeit ist nur am ersten und am letzten Tag des Bereichs eingeschränkt.
+Der gültige Bereich umfasst alle Zeitpunkte zwischen den Werten `min` und `max`. Die Uhrzeit ist nur am ersten und letzten Datum des Bereichs eingeschränkt.
 
 > [!NOTE]
-> Mit dem Attribut [`step`](/de/docs/Web/HTML/Reference/Elements/input#step) sollte sich festlegen lassen, um wie viele Tage das Datum bei jedem Schritt erhöht wird, beispielsweise um nur Samstage auswählbar zu machen. Zum Zeitpunkt der Erstellung dieses Artikels scheint dies jedoch in keiner Implementierung zuverlässig zu funktionieren.
+> Mit dem Attribut [`step`](/de/docs/Web/HTML/Reference/Elements/input#step) sollten Sie festlegen können, um wie viele Tage das Datum bei jedem Schritt erhöht wird – etwa wenn nur Samstage auswählbar sein sollen. Zum Zeitpunkt der Erstellung dieses Artikels scheint dies jedoch in keiner Implementierung zuverlässig zu funktionieren.
 
-## Technische Zusammenfassung
+## Technische Übersicht
 
 <table class="properties">
   <tbody>
     <tr>
       <td><strong><a href="#value">Wert</a></strong></td>
       <td>
-        Ein String, der ein Datum und eine Uhrzeit (in der lokalen Zeitzone) darstellt, oder ein leerer String.
+        Ein String, der ein Datum und eine Uhrzeit (in der lokalen Zeitzone)
+        darstellt, oder ein leerer String.
       </td>
     </tr>
     <tr>
@@ -291,7 +292,7 @@ Der gültige Bereich umfasst alle Zeitpunkte zwischen den Werten von `min` und `
 
 ## Siehe auch
 
-- Das allgemeine {{HTMLElement("input")}}-Element und die Schnittstelle [`HTMLInputElement`](/de/docs/Web/API/HTMLInputElement), mit der es bearbeitet werden kann
+- Das allgemeine {{HTMLElement("input")}}-Element und die zu seiner Bearbeitung verwendete Schnittstelle [`HTMLInputElement`](/de/docs/Web/API/HTMLInputElement)
 - [`<input type="date">`](/de/docs/Web/HTML/Reference/Elements/input/date) und [`<input type="time">`](/de/docs/Web/HTML/Reference/Elements/input/time)
 - [In HTML verwendete Datums- und Uhrzeitformate](/de/docs/Web/HTML/Guides/Date_and_time_formats)
-- [Anleitung für die Datums- und Uhrzeitauswahl](/de/docs/Learn_web_development/Extensions/Forms/HTML5_input_types#date_and_time_pickers)
+- [Tutorial zur Datums- und Uhrzeitauswahl](/de/docs/Learn_web_development/Extensions/Forms/HTML5_input_types#date_and_time_pickers)

@@ -2,10 +2,10 @@
 title: <xsl:comment>
 slug: Web/XML/XSLT/Reference/Element/comment
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:comment>`-Element schreibt einen Kommentar in das Ausgabedokument. Es darf nur Text enthalten.
+Das Element `<xsl:comment>` schreibt einen Kommentar in das Ausgabedokument. Es darf nur Text enthalten.
 
 ## Syntax
 
@@ -25,7 +25,7 @@ Keine.
 
 ### Typ
 
-Anweisung, erscheint innerhalb einer Vorlage.
+Anweisung; wird innerhalb eines Templates verwendet.
 
 ## Spezifikationen
 

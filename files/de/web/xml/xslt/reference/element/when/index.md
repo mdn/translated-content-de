@@ -2,10 +2,10 @@
 title: <xsl:when>
 slug: Web/XML/XSLT/Reference/Element/when
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:when>`-Element erscheint immer innerhalb eines `<xsl:choose>`-Elements und fungiert wie eine Case-Anweisung.
+Das Element `<xsl:when>` steht immer innerhalb eines `<xsl:choose>`-Elements und entspricht einem Fall in einer Fallunterscheidung.
 
 ## Syntax
 
@@ -18,7 +18,7 @@ Das `<xsl:when>`-Element erscheint immer innerhalb eines `<xsl:choose>`-Elements
 ### Erforderliche Attribute
 
 - `test`
-  - : Gibt einen booleschen Ausdruck an, der ausgewertet wird. Wenn der Ausdruck wahr ist, wird der Inhalt des Elements verarbeitet; wenn er falsch ist, wird er ignoriert.
+  - : Gibt einen booleschen Ausdruck an, der ausgewertet wird. Ergibt er `true`, wird der Inhalt des Elements verarbeitet; andernfalls wird er ignoriert.
 
 ### Optionale Attribute
 
@@ -26,7 +26,7 @@ Keine.
 
 ### Typ
 
-Unteranweisung, erscheint immer innerhalb eines `<xsl:choose>`-Elements.
+Unteranweisung; steht immer innerhalb eines `<xsl:choose>`-Elements.
 
 ## Spezifikationen
 

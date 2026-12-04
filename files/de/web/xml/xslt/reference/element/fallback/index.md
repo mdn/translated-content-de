@@ -2,10 +2,10 @@
 title: <xsl:fallback>
 slug: Web/XML/XSLT/Reference/Element/fallback
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:fallback>`-Element gibt an, welche Vorlage verwendet werden soll, wenn ein bestimmtes Erweiterungs- (oder später eine neuere Version) Element nicht unterstützt wird.
+Das Element `<xsl:fallback>` legt fest, welches Template verwendet werden soll, wenn ein bestimmtes Erweiterungselement (oder gegebenenfalls ein Element einer neueren Version) nicht unterstützt wird.
 
 ## Syntax
 
@@ -25,7 +25,7 @@ Keine.
 
 ### Typ
 
-Anweisung, erscheint innerhalb einer Vorlage.
+Anweisung, erscheint innerhalb eines Templates.
 
 ## Spezifikationen
 

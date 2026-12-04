@@ -2,10 +2,10 @@
 title: <xsl:attribute-set>
 slug: Web/XML/XSLT/Reference/Element/attribute-set
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:attribute-set>`-Element erstellt eine benannte Gruppe von Attributen, die dann vollständig auf das Ausgabedokument angewendet werden können, ähnlich wie benannte Stile in CSS.
+Das Element `<xsl:attribute-set>` erstellt eine benannte Gruppe von Attributen, die anschließend als Ganzes auf das Ausgabedokument angewendet werden kann, ähnlich wie benannte Stile in CSS.
 
 ## Syntax
 
@@ -18,16 +18,16 @@ Das `<xsl:attribute-set>`-Element erstellt eine benannte Gruppe von Attributen, 
 ### Erforderliche Attribute
 
 - `name`
-  - : Gibt den Namen des Attributsatzes an. Der Name muss ein gültiger QName sein.
+  - : Gibt den Namen der Attributgruppe an. Der Name muss ein gültiger QName sein.
 
 ### Optionale Attribute
 
 - `use-attribute-sets`
-  - : Erstellt einen Attributsatz aus anderen Attributsätzen. Die Namen der beteiligten Sätze müssen mit Leerzeichen getrennt sein und dürfen sich nicht direkt oder indirekt selbst einbetten.
+  - : Erstellt eine Attributgruppe aus anderen Attributgruppen. Die Namen der verwendeten Gruppen müssen durch Leerraumzeichen getrennt sein. Eine Gruppe darf sich weder direkt noch indirekt selbst einbinden.
 
 ### Typ
 
-Top-Level, muss ein Kind von `<xsl:stylesheet>` oder `<xsl:transform>` sein.
+Element auf oberster Ebene; muss ein Kindelement von `<xsl:stylesheet>` oder `<xsl:transform>` sein.
 
 ## Spezifikationen
 

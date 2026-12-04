@@ -2,10 +2,10 @@
 title: <xsl:otherwise>
 slug: Web/XML/XSLT/Reference/Element/otherwise
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:otherwise>`-Element wird verwendet, um die Aktion zu definieren, die ausgeführt werden soll, wenn keine der `<xsl:when>`-Bedingungen zutrifft. Es ist vergleichbar mit dem `else`- oder `default`-Fall in anderen Programmiersprachen.
+Das Element `<xsl:otherwise>` legt fest, welche Aktion ausgeführt wird, wenn keine der `<xsl:when>`-Bedingungen zutrifft. Es entspricht dem Fall `else` oder `default` in anderen Programmiersprachen.
 
 ## Syntax
 
@@ -25,7 +25,7 @@ Keine.
 
 ### Typ
 
-Unteranweisung, muss als letztes Kind eines `<xsl:choose>`-Elements innerhalb einer Vorlage erscheinen.
+Unteranweisung, die innerhalb eines Templates als letztes Kindelement eines `<xsl:choose>`-Elements stehen muss.
 
 ## Spezifikationen
 

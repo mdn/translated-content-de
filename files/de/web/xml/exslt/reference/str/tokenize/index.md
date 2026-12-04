@@ -2,10 +2,10 @@
 title: str:tokenize()
 slug: Web/XML/EXSLT/Reference/str/tokenize
 l10n:
-  sourceCommit: f731452fabde211bee55aedd39fc83d60c4e4918
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-`str:tokenize()` teilt einen String mit einer Menge von Zeichen als Trennzeichen, die bestimmen, wo die Teilungen erfolgen sollen, und gibt eine Knotenmenge mit den resultierenden Strings zurück.
+`str:tokenize()` zerlegt eine Zeichenfolge anhand einer Reihe von Zeichen als Trennzeichen und gibt eine Knotenmenge mit den resultierenden Zeichenfolgen zurück.
 
 ## Syntax
 
@@ -16,13 +16,13 @@ str:tokenize(string, delimiters)
 ### Parameter
 
 - `string`
-  - : Der String, der tokenisiert werden soll.
+  - : Die zu zerlegende Zeichenfolge.
 - `delimiters`
-  - : Jedes Zeichen in diesem String wird beim Tokenisieren als Worttrenner verwendet.
+  - : Jedes Zeichen in dieser Zeichenfolge wird beim Zerlegen als Worttrennzeichen verwendet.
 
 ### Rückgabewert
 
-Eine Knotenmenge von `token`-Elementen, die jeweils ein Token aus dem `string` enthalten.
+Eine Knotenmenge aus `token`-Elementen, von denen jedes ein Token aus `string` enthält.
 
 ## Beispiel
 
@@ -43,7 +43,7 @@ Gibt eine Knotenmenge wie diese zurück:
 
 ## Spezifikationen
 
-[EXSLT - STR:TOKENIZE](https://exslt.github.io/str/functions/tokenize/index.html)
+[EXSLT – STR:TOKENIZE](https://exslt.github.io/str/functions/tokenize/index.html)
 
 ## Siehe auch
 

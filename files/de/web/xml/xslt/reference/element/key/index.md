@@ -2,10 +2,10 @@
 title: <xsl:key>
 slug: Web/XML/XSLT/Reference/Element/key
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:key>`-Element deklariert einen benannten Schlüssel, der an anderer Stelle im Stylesheet mit der Funktion `key( )` verwendet werden kann.
+Das Element `<xsl:key>` deklariert einen benannten Schlüssel, der an anderer Stelle im Stylesheet mit der Funktion `key( )` verwendet werden kann.
 
 ## Syntax
 
@@ -17,11 +17,11 @@ Das `<xsl:key>`-Element deklariert einen benannten Schlüssel, der an anderer St
 ### Erforderliche Attribute
 
 - `name`
-  - : Gibt einen Namen für diesen Schlüssel an. Muss ein QName sein.
+  - : Gibt einen Namen für diesen Schlüssel an. Er muss ein QName sein.
 - `match`
-  - : Definiert die Knoten, für die dieser Schlüssel anwendbar ist.
+  - : Definiert die Knoten, für die dieser Schlüssel gilt.
 - `use`
-  - : Gibt einen XPath-Ausdruck an, der verwendet wird, um den Wert des Schlüssels für jeden der anwendbaren Knoten zu bestimmen.
+  - : Gibt einen XPath-Ausdruck an, mit dem der Wert des Schlüssels für jeden der entsprechenden Knoten bestimmt wird.
 
 ### Optionale Attribute
 
@@ -29,7 +29,7 @@ Keine.
 
 ### Typ
 
-Top-Level, muss ein Kind von `<xsl:stylesheet>` oder `<xsl:transform>` sein.
+Top-Level-Element; muss ein Kindelement von `<xsl:stylesheet>` oder `<xsl:transform>` sein.
 
 ## Spezifikationen
 

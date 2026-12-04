@@ -1,10 +1,10 @@
 ---
-title: Strings (str)
+title: Zeichenfolgen (str)
 slug: Web/XML/EXSLT/Reference/str
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das EXSLT Strings-Paket stellt Funktionen zur Verfügung, die die Manipulation von Zeichenketten ermöglichen. Der Namensraum für das Strings-Paket ist `http://exslt.org/strings`.
+Das EXSLT-Paket Strings stellt Funktionen zur Bearbeitung von Zeichenfolgen bereit. Der Namespace des Strings-Pakets ist `http://exslt.org/strings`.
 
 {{SubpagesWithSummaries}}

@@ -2,10 +2,10 @@
 title: <xsl:preserve-space>
 slug: Web/XML/XSLT/Reference/Element/preserve-space
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:preserve-space>`-Element definiert die Elemente im Quelldokument, bei denen Leerzeichen erhalten bleiben sollen. Wenn es mehr als ein Element gibt, trennen Sie die Namen mit einem Leerzeichen. Das Beibehalten von Leerzeichen ist die Standardeinstellung, daher wird dieses Element nur benötigt, um ein `<xsl:strip-space>`-Element aufzuheben.
+Das Element `<xsl:preserve-space>` legt fest, für welche Elemente im Quelldokument Whitespace erhalten bleiben soll. Wenn mehrere Elemente angegeben werden, trennen Sie deren Namen durch ein Whitespace-Zeichen. Das Beibehalten von Whitespace ist die Standardeinstellung. Dieses Element ist daher nur erforderlich, um die Wirkung eines `<xsl:strip-space>`-Elements aufzuheben.
 
 ## Syntax
 
@@ -16,7 +16,7 @@ Das `<xsl:preserve-space>`-Element definiert die Elemente im Quelldokument, bei 
 ### Erforderliche Attribute
 
 - `elements`
-  - : Gibt die Elemente an, bei denen Leerzeichen beibehalten werden sollen.
+  - : Gibt die Elemente an, für die Whitespace erhalten bleiben soll.
 
 ### Optionale Attribute
 
@@ -24,7 +24,7 @@ Keine.
 
 ### Typ
 
-Top-Level, muss ein Kind von `<xsl:stylesheet>` oder `<xsl:transform>` sein.
+Element auf oberster Ebene; muss ein Kindelement von `<xsl:stylesheet>` oder `<xsl:transform>` sein.
 
 ## Spezifikationen
 

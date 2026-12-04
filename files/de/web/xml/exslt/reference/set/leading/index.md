@@ -2,10 +2,10 @@
 title: set:leading()
 slug: Web/XML/EXSLT/Reference/set/leading
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-`set:leading()` gibt die Knoten in einer Knotenmengen zurück, die vor dem ersten Knoten in der anderen Knotenmengen liegen.
+`set:leading()` gibt die Knoten einer Knotenmenge zurück, die vor dem ersten Knoten einer anderen Knotenmenge stehen.
 
 ## Syntax
 
@@ -16,16 +16,16 @@ set:leading(nodeSet1, nodeSet2)
 ### Parameter
 
 - `nodeSet1`
-  - : Die Knotenmengen, in der die Knoten gesucht werden, die dem ersten Knoten in der zweiten Knotenmengen vorausgehen.
+  - : Die Knotenmenge, in der nach Knoten gesucht wird, die vor dem ersten Knoten der zweiten Knotenmenge stehen.
 - `nodeSet2`
-  - : Die Knotenmengen, mit der verglichen wird.
+  - : Die Knotenmenge, mit der verglichen wird.
 
 ### Rückgabewert
 
-Eine Knotenmengen, die die Knoten aus `nodeSet1` enthält, deren Werte vor dem ersten Knoten in `nodeSet2` liegen.
+Eine Knotenmenge mit den Knoten aus `nodeSet1`, deren Werte vor dem ersten Knoten in `nodeSet2` stehen.
 
 > [!NOTE]
-> Wenn der erste Knoten in `nodeSet2` nicht in `nodeSet1` enthalten ist, wird eine leere Menge zurückgegeben. Falls `nodeSet2` leer ist, ist das Ergebnis `nodeSet1`.
+> Wenn der erste Knoten in `nodeSet2` nicht in `nodeSet1` enthalten ist, wird eine leere Menge zurückgegeben. Wenn `nodeSet2` leer ist, ist das Ergebnis `nodeSet1`.
 
 ## Spezifikationen
 

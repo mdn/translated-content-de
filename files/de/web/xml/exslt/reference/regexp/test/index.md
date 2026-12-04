@@ -2,10 +2,10 @@
 title: regexp:test()
 slug: Web/XML/EXSLT/Reference/regexp/test
 l10n:
-  sourceCommit: 8b0250d2e2bd4676046dbb441da91f7cefc32507
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-`regexp:test()` prüft, ob eine Zeichenkette einem angegebenen regulären Ausdruck entspricht.
+`regexp:test()` prüft, ob eine Zeichenfolge mit einem angegebenen regulären Ausdruck übereinstimmt.
 
 ## Syntax
 
@@ -16,23 +16,23 @@ regexp:test(testString, regExpString[, flagsString])
 ### Parameter
 
 - `testString`
-  - : Die zu prüfende Zeichenkette.
+  - : Die zu prüfende Zeichenfolge.
 - `regExpString`
   - : Der auszuwertende reguläre Ausdruck im JavaScript-Stil.
 - `flagsString` {{optional_inline}}
-  - : Eine optionale Zeichenkette, die Zeichen-Flags enthält.
+  - : Eine optionale Zeichenfolge mit Flags.
 
-Die Zeichen-Flags sind:
+Die Flags sind:
 
 - `g`
-  - : Globale Übereinstimmung. Hat keine Auswirkung auf diese Funktion; es ist aus Gründen der Konsistenz mit anderen regexp-Funktionen zulässig.
+  - : Globale Übereinstimmung. Hat für diese Funktion keine Auswirkung; das Flag ist aus Gründen der Konsistenz mit anderen regexp-Funktionen zulässig.
 - `i`
-  - : Groß-/Kleinschreibungsunabhängige Übereinstimmung. Wenn dieses Flag angegeben ist, wird die Übereinstimmung unabhängig von Groß- und Kleinschreibung durchgeführt.
+  - : Übereinstimmung ohne Berücksichtigung der Groß- und Kleinschreibung. Wenn dieses Flag angegeben ist, wird die Übereinstimmung ohne Berücksichtigung der Groß- und Kleinschreibung geprüft.
 
 ### Rückgabewert
 
-`true`, wenn der angegebene regexp mit der zu prüfenden Zeichenkette übereinstimmt.
+`true`, wenn der angegebene reguläre Ausdruck mit der zu prüfenden Zeichenfolge übereinstimmt.
 
 ## Spezifikationen
 
-[EXSLT - REGEXP:TEST](https://exslt.github.io/regexp/functions/test/index.html)
+[EXSLT – REGEXP:TEST](https://exslt.github.io/regexp/functions/test/index.html)

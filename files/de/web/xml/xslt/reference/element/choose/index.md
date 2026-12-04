@@ -2,10 +2,10 @@
 title: <xsl:choose>
 slug: Web/XML/XSLT/Reference/Element/choose
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:choose>`-Element definiert eine Auswahl zwischen mehreren Alternativen. Es verhält sich wie eine Switch-Anweisung in prozeduralen Sprachen.
+Das Element `<xsl:choose>` ermöglicht die Auswahl zwischen mehreren Alternativen. Es verhält sich wie eine switch-Anweisung in prozeduralen Programmiersprachen.
 
 ## Syntax
 
@@ -27,7 +27,7 @@ Keine.
 
 ### Typ
 
-Anweisung, wird zusammen mit einer Vorlage verwendet. Es enthält ein oder mehrere `<xsl:when>`-Elemente und optional ein abschließendes `<xsl:otherwise>`-Element.
+Anweisung, die innerhalb eines Templates vorkommt. Sie enthält ein oder mehrere `<xsl:when>`-Elemente und optional ein abschließendes `<xsl:otherwise>`-Element.
 
 ## Spezifikationen
 

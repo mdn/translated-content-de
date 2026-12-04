@@ -2,10 +2,10 @@
 title: <xsl:sort>
 slug: Web/XML/XSLT/Reference/Element/sort
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:sort>`-Element definiert einen Sortierschlüssel für Knoten, die durch `<xsl:apply-templates>` oder `<xsl:for-each>` ausgewählt werden, und bestimmt die Reihenfolge, in der sie verarbeitet werden.
+Das Element `<xsl:sort>` definiert einen Sortierschlüssel für Knoten, die durch `<xsl:apply-templates>` oder `<xsl:for-each>` ausgewählt wurden, und bestimmt die Reihenfolge, in der sie verarbeitet werden.
 
 ## Syntax
 
@@ -27,17 +27,17 @@ Keine.
 - `select`
   - : Verwendet einen XPath-Ausdruck, um die zu sortierenden Knoten anzugeben.
 - `order`
-  - : Gibt an, ob die Knoten in `ascending` (aufsteigender) oder `descending` (absteigender) Reihenfolge verarbeitet werden sollen. Standardmäßig ist `ascending` festgelegt.
+  - : Gibt an, ob die Knoten in `ascending`- oder `descending`-Reihenfolge verarbeitet werden sollen. Der Standardwert ist `ascending`.
 - `case-order`
-  - : Bestimmt, ob Groß- oder Kleinbuchstaben zuerst geordnet werden sollen. Zulässige Werte sind `upper-first` und `lower-first`.
+  - : Gibt an, ob Groß- oder Kleinbuchstaben zuerst eingeordnet werden sollen. Zulässige Werte sind `upper-first` und `lower-first`.
 - `lang`
   - : Gibt an, welche Sprache für die Sortierung verwendet werden soll.
 - `data-type`
-  - : Legt fest, ob Elemente alphabetisch oder numerisch sortiert werden sollen. Zulässige Werte sind `text` und `number`, wobei `text` der Standardwert ist.
+  - : Legt fest, ob die Elemente alphabetisch oder numerisch sortiert werden sollen. Zulässige Werte sind `text` und `number`; der Standardwert ist `text`.
 
 ### Typ
 
-Unteranweisung, die immer als Kind von \<xsl:for-each> erscheint, wobei sie vor der eigentlichen Vorlage erscheinen muss, oder als Kind von \<xsl:apply-templates>.
+Unteranweisung, die immer als Kindelement von \<xsl:for-each> oder \<xsl:apply-templates> erscheint. Innerhalb von \<xsl:for-each> muss sie vor dem eigentlichen Template stehen.
 
 ## Spezifikationen
 

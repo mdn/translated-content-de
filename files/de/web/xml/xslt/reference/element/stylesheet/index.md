@@ -2,14 +2,14 @@
 title: <xsl:stylesheet>
 slug: Web/XML/XSLT/Reference/Element/stylesheet
 l10n:
-  sourceCommit: 46a755ea71206e4512e3639596e6f68f4e71f041
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:stylesheet>`-Element (oder das äquivalente `<xsl:transform>`-Element) ist das äußerste Element eines Stylesheets.
+Das Element `<xsl:stylesheet>` (oder das gleichwertige Element `<xsl:transform>`) ist das äußerste Element eines Stylesheets.
 
 ## Namespace-Deklaration
 
-Ein Pseudoattribut, das benötigt wird, um das Dokument als XSLT-Stylesheet zu identifizieren. Typischerweise ist dies `xmlns:xsl="http://www.w3.org/1999/XSL/Transform"`.
+Ein Pseudoattribut, das erforderlich ist, um das Dokument als XSLT-Stylesheet zu kennzeichnen. Üblicherweise lautet es `xmlns:xsl="http://www.w3.org/1999/XSL/Transform"`.
 
 ## Syntax
 
@@ -27,34 +27,34 @@ Ein Pseudoattribut, das benötigt wird, um das Dokument als XSLT-Stylesheet zu i
 ### Erforderliche Attribute
 
 - `version`
-  - : Gibt die von diesem Stylesheet benötigte XSLT-Version an.
+  - : Gibt die XSLT-Version an, die dieses Stylesheet benötigt.
 
 ### Optionale Attribute
 
 - `exclude-result-prefixes`
-  - : Gibt einen Namespace an, der in diesem Dokument verwendet wird und nicht an das Ausgabedokument gesendet werden soll. Die Liste ist durch Leerzeichen getrennt.
+  - : Gibt Namespaces an, die in diesem Dokument verwendet werden, aber nicht in das Ausgabedokument übernommen werden sollen. Die Liste ist durch Leerzeichen getrennt.
 - `extension-element-prefixes`
-  - : Gibt eine durch Leerzeichen getrennte Liste von Namespace-Präfixen für Erweiterungselemente in diesem Dokument an.
+  - : Gibt eine durch Leerzeichen getrennte Liste der Namespace-Präfixe für Erweiterungselemente in diesem Dokument an.
 - `default-collation`
-  - : Gibt die Standard-Zusammenstellung an, die von allen {{Glossary("XPath", "XPath")}}-Ausdrücken verwendet wird, die in Attributen oder Textwertvorlagen erscheinen und bei denen das Element als Vorfahre auftritt, es sei denn, es wird durch ein anderes `default-collation`-Attribut auf einem inneren Element überschrieben. Es bestimmt auch die Zusammenstellung, die von bestimmten XSLT-Konstrukten (wie [`<xsl:key>`](/de/docs/Web/XML/XSLT/Reference/Element/key) und `<xsl:for-each-group>`) innerhalb seines Geltungsbereichs verwendet wird.
+  - : Gibt die Standardsortierreihenfolge für alle {{Glossary("XPath", "XPath")}}-Ausdrücke in Attributen oder Textwert-Templates an, für die das Element ein Vorfahr ist, sofern sie nicht durch ein anderes `default-collation`-Attribut auf einem inneren Element überschrieben wird. Sie bestimmt außerdem die Sortierreihenfolge für bestimmte XSLT-Konstrukte (wie [`<xsl:key>`](/de/docs/Web/XML/XSLT/Reference/Element/key) und `<xsl:for-each-group>`) innerhalb ihres Geltungsbereichs.
 - `default-mode`
-  - : Definiert den Standardwert für das `mode`-Attribut aller [`<xsl:template>`](/de/docs/Web/XML/XSLT/Reference/Element/template)- und [`<xsl:apply-templates>`](/de/docs/Web/XML/XSLT/Reference/Element/apply-templates)-Elemente innerhalb seines Geltungsbereichs.
+  - : Definiert den Standardwert für das Attribut `mode` aller Elemente [`<xsl:template>`](/de/docs/Web/XML/XSLT/Reference/Element/template) und [`<xsl:apply-templates>`](/de/docs/Web/XML/XSLT/Reference/Element/apply-templates) innerhalb seines Geltungsbereichs.
 - `default-validation`
-  - : Definiert den Standardwert des `validation`-Attributs aller relevanten Anweisungen, die innerhalb seines Geltungsbereichs erscheinen.
+  - : Definiert den Standardwert des Attributs `validation` für alle relevanten Anweisungen innerhalb seines Geltungsbereichs.
 - `expand-text`
-  - : Bestimmt, ob die nachfolgenden Textknoten des Elements als Textwertvorlagen behandelt werden.
+  - : Legt fest, ob untergeordnete Textknoten des Elements als Textwert-Templates behandelt werden.
 - `id`
-  - : Spezifiziert eine `id` für dieses Stylesheet. Dies wird am häufigsten verwendet, wenn das Stylesheet in ein anderes XML-Dokument eingebettet ist.
+  - : Gibt eine `id` für dieses Stylesheet an. Dies wird meist verwendet, wenn das Stylesheet in ein anderes XML-Dokument eingebettet ist.
 - `input-type-annotations`
-  - : Gibt an, ob Typannotationen von dem Element entfernt werden, sodass dieselben Ergebnisse erzielt werden, unabhängig davon, ob die Quelldokumente gegen ein Schema validiert wurden oder nicht.
+  - : Gibt an, ob Typannotationen aus dem Element entfernt werden, sodass dieselben Ergebnisse entstehen, unabhängig davon, ob die Quelldokumente anhand eines Schemas validiert wurden oder nicht.
 - `use-when`
-  - : Bestimmt, ob das Element und alle Knoten, die es als Vorfahre haben, aus dem Stylesheet ausgeschlossen werden.
+  - : Legt fest, ob das Element und alle Knoten, für die es ein Vorfahr ist, aus dem Stylesheet ausgeschlossen werden.
 - `xpath-default-namespace`
-  - : Gibt den Namespace an, der verwendet wird, wenn der Elementname kein Präfix hat oder ein unpräfigierter Typname innerhalb eines XPath-Ausdrucks ist.
+  - : Gibt den Namespace an, der verwendet wird, wenn ein Elementname oder ein Typname innerhalb eines XPath-Ausdrucks kein Präfix hat.
 
 ### Typ
 
-Erforderliches äußerstes Element des Stylesheets.
+Erforderliches äußerstes Element eines Stylesheets.
 
 ## Spezifikationen
 

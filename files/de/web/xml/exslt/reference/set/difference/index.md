@@ -2,12 +2,12 @@
 title: set:difference()
 slug: Web/XML/EXSLT/Reference/set/difference
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-`set:difference()` gibt die Differenz zwischen zwei Knoten-Mengen zurück. Mit anderen Worten, es gibt eine Knoten-Menge zurück, deren Knoten in einer Knoten-Menge enthalten sind, aber nicht in der anderen.
+`set:difference()` gibt die Differenz zwischen zwei Knotenmengen zurück. Das Ergebnis ist eine Knotenmenge, deren Knoten in der einen, aber nicht in der anderen Knotenmenge enthalten sind.
 
-Die Vorlagen-Version von `set:difference` wendet Vorlagen auf diese Knoten im Modus `set:difference` an und kopiert die Knoten, sodass ein Ergebnisbaum-Fragment bestehend aus diesen Knoten zurückgegeben wird.
+Die Template-Version von `set:difference` wendet Templates im Modus `set:difference` auf diese Knoten an und kopiert sie. Dadurch wird ein Ergebnisbaumfragment zurückgegeben, das aus diesen Knoten besteht.
 
 ## Syntax
 
@@ -18,14 +18,14 @@ set:difference(nodeSet1, nodeSet2)
 ### Parameter
 
 - `nodeSet1`
-  - : Die Knoten-Menge, von der Knoten subtrahiert werden sollen.
+  - : Die Knotenmenge, von der Knoten abgezogen werden.
 - `nodeSet2`
-  - : Die Knoten-Menge, die von `nodeSet1` subtrahiert werden soll.
+  - : Die Knotenmenge, die von `nodeSet1` abgezogen wird.
 
 ### Rückgabewert
 
-Eine Knoten-Menge, die die Knoten enthält, die in `nodeSet1` sind, aber nicht in `nodeSet2`.
+Eine Knotenmenge mit den Knoten, die in `nodeSet1`, aber nicht in `nodeSet2` enthalten sind.
 
 ## Spezifikationen
 
-[EXSLT - SET:DIFFERENCE](https://exslt.github.io/set/functions/difference/index.html)
+[EXSLT – SET:DIFFERENCE](https://exslt.github.io/set/functions/difference/index.html)

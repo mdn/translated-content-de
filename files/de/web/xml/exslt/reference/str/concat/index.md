@@ -2,10 +2,10 @@
 title: str:concat()
 slug: Web/XML/EXSLT/Reference/str/concat
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-`str:concat()` gibt eine Zeichenkette zurück, die alle Zeichenfolgenwerte in einem Knoten-Set zusammengefügt enthält.
+`str:concat()` gibt einen String zurück, der alle Stringwerte eines Node-Sets aneinanderhängt.
 
 ## Syntax
 
@@ -16,11 +16,11 @@ str:concat(nodeSet)
 ### Parameter
 
 - `nodeSet`
-  - : Das Knoten-Set, dessen Knotenwerte zu einer einzigen Zeichenkette zusammengefügt werden sollen.
+  - : Das Node-Set, dessen Stringwerte zu einem String aneinandergehängt werden sollen.
 
 ### Rückgabewert
 
-Eine Zeichenkette, deren Wert alle Zeichenfolgenwerte der Knoten in `nodeSet` zusammengefügt enthält. Wenn `nodeSet` leer ist, wird eine leere Zeichenkette zurückgegeben.
+Ein String, der die aneinandergehängten Stringwerte aller Knoten in `nodeSet` enthält. Wenn `nodeSet` leer ist, wird ein leerer String zurückgegeben.
 
 ## Spezifikationen
 

@@ -2,10 +2,10 @@
 title: <xsl:decimal-format>
 slug: Web/XML/XSLT/Reference/Element/decimal-format
 l10n:
-  sourceCommit: 3e1b5277c6451e7d27ab628f23fb9702947a7a7b
+  sourceCommit: 984f72a0a11fea5595e1fbecc5de2d7f4b2628f5
 ---
 
-Das `<xsl:decimal-format>`-Element definiert die Zeichen und Symbole, die verwendet werden, um Zahlen mithilfe der Funktion `format-number( )` in Zeichenketten umzuwandeln.
+Das Element `<xsl:decimal-format>` definiert die Zeichen und Symbole, die bei der Umwandlung von Zahlen in Zeichenfolgen mit der Funktion `format-number( )` verwendet werden.
 
 ## Syntax
 
@@ -33,29 +33,29 @@ Keine.
 - `name`
   - : Gibt einen Namen für dieses Format an.
 - `decimal-separator`
-  - : Gibt das Zeichen für den Dezimalpunkt an. Der Standardwert ist `.`.
+  - : Gibt das Dezimaltrennzeichen an. Der Standardwert ist `.`.
 - `grouping-separator`
-  - : Gibt das Zeichen für den Tausendertrennpunkt an. Der Standardwert ist `,`.
+  - : Gibt das Tausendertrennzeichen an. Der Standardwert ist `,`.
 - `infinity`
-  - : Gibt die Zeichenkette an, die für Unendlichkeit verwendet wird. Der Standardwert ist die Zeichenkette `Infinity`.
+  - : Gibt die Zeichenfolge zur Darstellung von Unendlichkeit an. Der Standardwert ist die Zeichenfolge `Infinity`.
 - `minus-sign`
-  - : Gibt das Zeichen für das Minuszeichen an. Der Standardwert ist der Bindestrich `-`.
+  - : Gibt das Minuszeichen an. Der Standardwert ist der Bindestrich `-`.
 - `NaN`
-  - : Gibt die Zeichenkette an, die verwendet wird, wenn der Wert keine Zahl ist. Der Standardwert ist die Zeichenkette `NaN`.
+  - : Gibt die Zeichenfolge an, die verwendet wird, wenn der Wert keine Zahl ist. Der Standardwert ist die Zeichenfolge `NaN`.
 - `percent`
-  - : Gibt das Zeichen für das Prozentzeichen an. Der Standardwert ist `%`.
+  - : Gibt das Prozentzeichen an. Der Standardwert ist `%`.
 - `per-mille`
-  - : Gibt das Zeichen für pro Tausend an. Der Standardwert ist `‰`.
+  - : Gibt das Promillezeichen an. Der Standardwert ist `‰`.
 - `zero-digit`
   - : Gibt das Zeichen für die Ziffer Null an. Der Standardwert ist `0`.
 - `digit`
-  - : Gibt das Zeichen an, das im Formatmuster für eine Ziffer steht. Der Standardwert ist `#`.
+  - : Gibt das Zeichen an, das in einem Formatmuster für eine Ziffer steht. Der Standardwert ist `#`.
 - `pattern-separator`
   - : Gibt das Zeichen an, das positive und negative Teilmuster in einem Formatmuster trennt. Der Standardwert ist das Semikolon `;`.
 
 ### Typ
 
-Top-Level, muss ein Kind von `<xsl:stylesheet>` oder `<xsl:transform>` sein.
+Element auf oberster Ebene; muss ein Kindelement von `<xsl:stylesheet>` oder `<xsl:transform>` sein.
 
 ## Spezifikationen
 
