@@ -3,22 +3,22 @@ title: "GamepadPose: linearAcceleration-Eigenschaft"
 short-title: linearAcceleration
 slug: Web/API/GamepadPose/linearAcceleration
 l10n:
-  sourceCommit: b6984118ac9482e683a654edfefa4b426ca3c7ca
+  sourceCommit: 2eb93d648e77aba083dff71b6a2e3fa115fc41e3
 ---
 
-{{APIRef("WebVR API")}}{{SeeCompatTable}}
+{{APIRef("WebVR API")}}{{non-standard_header}}
 
-Die schreibgeschützte Eigenschaft **`linearAcceleration`** des [`GamepadPose`](/de/docs/Web/API/GamepadPose)-Interfaces gibt ein Array zurück, das den linearen Beschleunigungsvektor des [`Gamepad`](/de/docs/Web/API/Gamepad) in Metern pro Sekunde pro Sekunde darstellt.
+Die schreibgeschützte Eigenschaft **`linearAcceleration`** der Schnittstelle [`GamepadPose`](/de/docs/Web/API/GamepadPose) gibt ein Array zurück, das den linearen Beschleunigungsvektor des [`Gamepad`](/de/docs/Web/API/Gamepad) in Metern pro Sekunde zum Quadrat darstellt.
 
-Mit anderen Worten, die aktuelle Beschleunigung des Sensors entlang der `x`-, `y`- und `z`-Achsen.
+Mit anderen Worten: die aktuelle Beschleunigung des Sensors entlang der Achsen `x`, `y` und `z`.
 
 ## Wert
 
-Ein {{jsxref("Float32Array")}}, oder `null`, wenn das Gamepad keine Daten zur linearen Beschleunigung liefern kann.
+Ein {{jsxref("Float32Array")}} oder `null`, wenn das Gamepad keine Daten zur linearen Beschleunigung bereitstellen kann.
 
 ## Beispiele
 
-TBD
+Noch zu ergänzen.
 
 ## Spezifikationen
 

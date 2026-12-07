@@ -10070,10 +10070,14 @@
 /de/docs/Web/API/PublicKeyCredentialRequestOptions/rpId	/de/docs/Web/API/CredentialsContainer/get
 /de/docs/Web/API/PublicKeyCredentialRequestOptions/timeout	/de/docs/Web/API/CredentialsContainer/get
 /de/docs/Web/API/PublicKeyCredentialRequestOptions/userVerification	/de/docs/Web/API/CredentialsContainer/get
-/de/docs/Web/API/PushManager.register	/de/docs/Web/API/PushManager/register
-/de/docs/Web/API/PushManager.registrations	/de/docs/Web/API/PushManager/registrations
-/de/docs/Web/API/PushManager.unregister	/de/docs/Web/API/PushManager/unregister
+/de/docs/Web/API/PushManager.register	/de/docs/Web/API/PushManager
+/de/docs/Web/API/PushManager.registrations	/de/docs/Web/API/PushManager
+/de/docs/Web/API/PushManager.unregister	/de/docs/Web/API/PushManager
+/de/docs/Web/API/PushManager/hasPermission	/de/docs/Web/API/PushManager
+/de/docs/Web/API/PushManager/register	/de/docs/Web/API/PushManager
+/de/docs/Web/API/PushManager/registrations	/de/docs/Web/API/PushManager
 /de/docs/Web/API/PushManager/supportedContentEncodings	/de/docs/Web/API/PushManager/supportedContentEncodings_static
+/de/docs/Web/API/PushManager/unregister	/de/docs/Web/API/PushManager
 /de/docs/Web/API/PushSubscription/subscriptionId	/de/docs/Web/API/PushSubscription
 /de/docs/Web/API/Push_API/Using_the_Push_API	/de/docs/Web/API/Push_API
 /de/docs/Web/API/RTCAnswerOptions	/de/docs/Web/API/RTCPeerConnection/createAnswer
@@ -13056,6 +13060,8 @@
 /de/docs/Web/CSS/Properties	/de/docs/Web/CSS/Reference/Properties
 /de/docs/Web/CSS/Pseudo-classes	/de/docs/Web/CSS/Reference/Selectors/Pseudo-classes
 /de/docs/Web/CSS/Pseudo-elements	/de/docs/Web/CSS/Reference/Selectors/Pseudo-elements
+/de/docs/Web/CSS/Reference/Properties/background-repeat-x	/de/docs/Web/CSS/Reference/Properties/background-repeat
+/de/docs/Web/CSS/Reference/Properties/background-repeat-y	/de/docs/Web/CSS/Reference/Properties/background-repeat
 /de/docs/Web/CSS/Reference/object-position	/de/docs/Web/CSS/Reference/Properties/object-position
 /de/docs/Web/CSS/Replaced_element	/de/docs/Web/CSS/Guides/Images/Replaced_element_properties
 /de/docs/Web/CSS/Scaling_of_SVG_backgrounds	/de/docs/Web/CSS/Guides/Backgrounds_and_borders/Scaling_SVG_backgrounds

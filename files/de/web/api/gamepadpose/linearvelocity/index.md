@@ -1,24 +1,24 @@
 ---
-title: "GamepadPose: linearVelocity-Eigenschaft"
+title: "GamepadPose: Eigenschaft linearVelocity"
 short-title: linearVelocity
 slug: Web/API/GamepadPose/linearVelocity
 l10n:
-  sourceCommit: b6984118ac9482e683a654edfefa4b426ca3c7ca
+  sourceCommit: 2eb93d648e77aba083dff71b6a2e3fa115fc41e3
 ---
 
-{{APIRef("WebVR API")}}{{SeeCompatTable}}
+{{APIRef("WebVR API")}}{{non-standard_header}}
 
-Die schreibgeschützte **`linearVelocity`**-Eigenschaft des [`GamepadPose`](/de/docs/Web/API/GamepadPose)-Interfaces gibt ein Array zurück, das den linearen Geschwindigkeitsvektor des [`Gamepad`](/de/docs/Web/API/Gamepad) in Metern pro Sekunde darstellt.
+Die schreibgeschützte Eigenschaft **`linearVelocity`** der Schnittstelle [`GamepadPose`](/de/docs/Web/API/GamepadPose) gibt ein Array zurück, das den linearen Geschwindigkeitsvektor des [`Gamepad`](/de/docs/Web/API/Gamepad) in Metern pro Sekunde darstellt.
 
-Mit anderen Worten, die aktuelle Geschwindigkeit, mit der sich der Sensor entlang der `x`-, `y`- und `z`-Achsen bewegt.
+Anders ausgedrückt: die aktuelle Geschwindigkeit, mit der sich der Sensor entlang der Achsen `x`, `y` und `z` bewegt.
 
 ## Wert
 
-Ein {{jsxref("Float32Array")}}, oder `null`, wenn das Gamepad keine Daten zur linearen Geschwindigkeit liefern kann.
+Ein {{jsxref("Float32Array")}} oder `null`, wenn das Gamepad keine Daten zur linearen Geschwindigkeit bereitstellen kann.
 
 ## Beispiele
 
-TBD
+Noch festzulegen
 
 ## Spezifikationen
 

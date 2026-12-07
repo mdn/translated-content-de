@@ -3,10 +3,11 @@ title: "Content-Security-Policy: sandbox-Direktive"
 short-title: sandbox
 slug: Web/HTTP/Reference/Headers/Content-Security-Policy/sandbox
 l10n:
-  sourceCommit: ca26363fcc6fc861103d40ac0205e5c5b79eb2fa
+  sourceCommit: 85628e2c72ae955d7f2d4f42b5fce8534da77d5a
 ---
 
-Die HTTP {{HTTPHeader("Content-Security-Policy")}} (CSP) **`sandbox`**-Direktive aktiviert eine Sandbox für die angeforderte Ressource, ähnlich dem {{HTMLElement("iframe")}} [`sandbox`](/de/docs/Web/HTML/Reference/Elements/iframe#sandbox)-Attribut. Sie schränkt die Aktionen einer Seite ein, indem sie unter anderem Pop-ups verhindert, die Ausführung von Plugins und Skripten blockiert und eine Same-Origin-Policy erzwingt.
+Die **`sandbox`**-Direktive des HTTP-Headers {{HTTPHeader("Content-Security-Policy")}} (CSP) aktiviert für die angeforderte Ressource eine Sandbox, ähnlich dem Attribut [`sandbox`](/de/docs/Web/HTML/Reference/Elements/iframe#sandbox) von {{HTMLElement("iframe")}}.
+Sie schränkt die Aktionen einer Seite ein: Sie verhindert unter anderem Pop-ups und die Ausführung von Plugins und Skripten und erzwingt eine Same-Origin-Policy.
 
 <table class="properties">
   <tbody>
@@ -20,7 +21,7 @@ Die HTTP {{HTTPHeader("Content-Security-Policy")}} (CSP) **`sandbox`**-Direktive
     </tr>
     <tr>
       <th colspan="2" scope="row">
-        Diese Direktive wird nicht im {{HTMLElement("meta")}}-Element oder vom {{HTTPHeader("Content-Security-policy-Report-Only")}}-Headerfeld unterstützt.
+        Diese Direktive wird weder im Element {{HTMLElement("meta")}} noch im Header-Feld {{HTTPHeader("Content-Security-policy-Report-Only")}} unterstützt.
       </th>
     </tr>
   </tbody>
@@ -31,46 +32,63 @@ Die HTTP {{HTTPHeader("Content-Security-Policy")}} (CSP) **`sandbox`**-Direktive
 ```http
 Content-Security-Policy: sandbox;
 Content-Security-Policy: sandbox <value>;
+Content-Security-Policy: sandbox <value> <value>;
 ```
 
-wobei `<value>` optional einer der folgenden Werte sein kann:
+Der Direktivenwert kann weggelassen werden, um alle Sandbox-Einschränkungen anzuwenden. Alternativ können Sie einen oder mehrere durch Leerzeichen getrennte Werte aus der folgenden Liste angeben, um bestimmte Einschränkungen aufzuheben:
 
 - `allow-downloads`
-  - : Erlaubt das Herunterladen von Dateien über ein {{HTMLElement("a")}}- oder {{HTMLElement("area")}}-Element mit dem [download](/de/docs/Web/HTML/Reference/Elements/a#download)-Attribut, sowie durch eine Navigation, die zum Herunterladen einer Datei führt. Dies funktioniert unabhängig davon, ob der Benutzer auf den Link geklickt hat oder ob der Vorgang durch JS-Code ohne Benutzerinteraktion initiiert wurde.
+  - : Ermöglicht das Herunterladen von Dateien über ein Element {{HTMLElement("a")}} oder {{HTMLElement("area")}} mit dem Attribut [download](/de/docs/Web/HTML/Reference/Elements/a#download) sowie durch Navigationen, die zum Herunterladen einer Datei führen.
+    Dies funktioniert unabhängig davon, ob der Benutzer auf den Link geklickt hat oder JavaScript-Code den Download ohne Benutzerinteraktion ausgelöst hat.
 - `allow-forms`
-  - : Erlaubt der Seite das Absenden von Formularen. Wenn dieses Schlüsselwort nicht verwendet wird, wird das Formular normal angezeigt, aber das Absenden löst keine Eingabevalidierung, das Senden von Daten an einen Webserver oder das Schließen eines Dialogs aus.
+  - : Ermöglicht der Seite, Formulare abzusenden. Wird dieses Schlüsselwort nicht verwendet, werden Formulare normal angezeigt. Beim Absenden werden jedoch weder Eingaben validiert noch Daten an einen Webserver gesendet oder ein Dialog geschlossen.
 - `allow-modals`
-  - : Erlaubt der Seite das Öffnen von Modalfenstern durch [`Window.alert()`](/de/docs/Web/API/Window/alert), [`Window.confirm()`](/de/docs/Web/API/Window/confirm), [`Window.print()`](/de/docs/Web/API/Window/print) und [`Window.prompt()`](/de/docs/Web/API/Window/prompt), während das Öffnen eines {{HTMLElement("dialog")}} unabhängig von diesem Schlüsselwort erlaubt ist. Es erlaubt auch, dass die Seite das [`BeforeUnloadEvent`](/de/docs/Web/API/BeforeUnloadEvent)-Ereignis empfängt.
+  - : Ermöglicht der Seite, modale Fenster über [`Window.alert()`](/de/docs/Web/API/Window/alert), [`Window.confirm()`](/de/docs/Web/API/Window/confirm), [`Window.print()`](/de/docs/Web/API/Window/print) und [`Window.prompt()`](/de/docs/Web/API/Window/prompt) zu öffnen. Das Öffnen eines {{HTMLElement("dialog")}} ist unabhängig von diesem Schlüsselwort erlaubt. Außerdem kann die Seite das Ereignis [`BeforeUnloadEvent`](/de/docs/Web/API/BeforeUnloadEvent) empfangen.
 - `allow-orientation-lock`
-  - : Ermöglicht der Ressource, die [Bildschirmorientierung zu sperren](/de/docs/Web/API/Screen/lockOrientation).
+  - : Ermöglicht der Ressource, die [Bildschirmausrichtung zu sperren](/de/docs/Web/API/Screen/lockOrientation).
 - `allow-pointer-lock`
-  - : Erlaubt der Seite die Verwendung der [Pointer Lock API](/de/docs/Web/API/Pointer_Lock_API).
+  - : Ermöglicht der Seite, die [Pointer Lock API](/de/docs/Web/API/Pointer_Lock_API) zu verwenden.
 - `allow-popups`
-  - : Erlaubt Pop-ups (erzeugt beispielsweise durch [`Window.open()`](/de/docs/Web/API/Window/open) oder `target="_blank"`). Wenn dieses Schlüsselwort nicht verwendet wird, wird die Anzeige von Pop-ups stummgeschaltet.
+  - : Erlaubt Pop-ups, die beispielsweise durch [`Window.open()`](/de/docs/Web/API/Window/open) oder `target="_blank"` erzeugt werden.
+    Wird dieses Schlüsselwort nicht verwendet, schlägt das Anzeigen von Pop-ups ohne Fehlermeldung fehl.
 - `allow-popups-to-escape-sandbox`
-  - : Erlaubt einem dokumentierten Sandbox, neue Fenster zu öffnen, ohne die Sandbox-Flags auf sie zu erzwingen. Dies erlaubt es beispielsweise, dass eine Drittanbieter-Werbung sicher in eine Sandbox gesetzt wird, ohne dieselben Einschränkungen auf die Seite zu erzwingen, auf die die Anzeige verlinkt.
+  - : Ermöglicht einem Dokument in einer Sandbox, neue Fenster zu öffnen, ohne die Sandbox-Einschränkungen auf diese zu übertragen. So kann beispielsweise eine Werbeanzeige eines Drittanbieters sicher in einer Sandbox ausgeführt werden, ohne dass dieselben Einschränkungen für die Seite gelten, auf die die Anzeige verweist.
 - `allow-presentation`
-  - : Erlaubt den Einbettenden, die Kontrolle darüber zu haben, ob ein iframe eine [Präsentationssitzung](/de/docs/Web/API/PresentationRequest) starten kann.
+  - : Ermöglicht einbettenden Seiten zu steuern, ob ein iframe eine [Präsentationssitzung](/de/docs/Web/API/PresentationRequest) starten kann.
 - `allow-same-origin`
-  - : Erlaubt einer in der Sandbox befindlichen Ressource, ihren {{Glossary("origin", "Ursprung")}} beizubehalten. Eine in der Sandbox befindliche Ressource wird andernfalls als von einem {{Glossary("Origin#opaque_origin", "undurchsichtigen Ursprung")}} stammend betrachtet, was sicherstellt, dass sie stets bei {{Glossary("same-origin_policy", "Same-Origin-Policy")}}-Prüfungen fehlschlägt und somit nicht auf [`localstorage` und `document.cookie`](/de/docs/Web/Security/Defenses/Same-origin_policy#cross-origin_data_storage_access) und einige JavaScript-APIs zugreifen kann. Der {{httpheader("Origin")}} von in der Sandbox befindlichen Ressourcen ohne das `allow-same-origin`-Schlüsselwort ist `null`.
+  - : Ermöglicht einer Ressource in einer Sandbox, ihren {{Glossary("origin", "Ursprung")}} beizubehalten.
+    Andernfalls wird eine Ressource in einer Sandbox so behandelt, als stamme sie von einem {{Glossary("Origin#opaque_origin", "opaken Ursprung")}}. Dadurch schlagen Prüfungen der {{Glossary("same-origin_policy", "Same-Origin-Policy")}} stets fehl, sodass die Ressource nicht auf [`localstorage` und `document.cookie`](/de/docs/Web/Security/Defenses/Same-origin_policy#cross-origin_data_storage_access) sowie bestimmte JavaScript-APIs zugreifen kann.
+    Der Wert des {{httpheader("Origin")}}-Headers von Ressourcen in einer Sandbox ohne das Schlüsselwort `allow-same-origin` ist `null`.
 - `allow-scripts`
-  - : Erlaubt der Seite, Skripte auszuführen (aber keine Pop-up-Fenster zu erstellen). Wenn dieses Schlüsselwort nicht verwendet wird, ist diese Aktion nicht erlaubt.
+  - : Ermöglicht der Seite, Skripte auszuführen, aber keine Pop-up-Fenster zu öffnen. Wird dieses Schlüsselwort nicht verwendet, ist die Ausführung von Skripten nicht erlaubt.
 - `allow-storage-access-by-user-activation` {{experimental_inline}}
-  - : Erlaubt der Ressource, den Zugriff auf die Speicherfähigkeiten des Elternteils mit der [Storage Access API](/de/docs/Web/API/Storage_Access_API) anzufordern.
+  - : Ermöglicht der Ressource, mithilfe der [Storage Access API](/de/docs/Web/API/Storage_Access_API) Zugriff auf die Speichermöglichkeiten des übergeordneten Dokuments anzufordern.
 - `allow-top-navigation`
-  - : Erlaubt der Ressource, den obersten Browsing-Kontext zu navigieren (denjenigen, der `_top` genannt wird).
+  - : Ermöglicht der Ressource, den obersten Browsing-Kontext (den mit dem Namen `_top`) zu navigieren.
 - `allow-top-navigation-by-user-activation`
-  - : Erlaubt der Ressource, den obersten Browsing-Kontext zu navigieren, aber nur, wenn es durch eine Benutzeraktion initiiert wird.
+  - : Ermöglicht der Ressource, den obersten Browsing-Kontext zu navigieren, jedoch nur, wenn dies durch eine Benutzeraktion ausgelöst wird.
 - `allow-top-navigation-to-custom-protocols`
-  - : Erlaubt Navigationsvorgänge zu nicht-`http`-Protokollen, die in den Browser oder [von einer Website registriert](/de/docs/Web/API/Navigator/registerProtocolHandler) wurden. Diese Funktion wird auch durch das `allow-popups`- oder `allow-top-navigation`-Schlüsselwort aktiviert.
+  - : Erlaubt Navigationen zu anderen Protokollen als `http`, die im Browser integriert oder [von einer Website registriert](/de/docs/Web/API/Navigator/registerProtocolHandler) wurden. Diese Funktion wird auch durch die Schlüsselwörter `allow-popups` oder `allow-top-navigation` aktiviert.
 
 > [!NOTE]
-> Die Werte `allow-top-navigation` und die damit verbundenen Werte sind nur für eingebettete Dokumente (wie Kind-iframes) sinnvoll. Für eigenständige Dokumente haben diese Werte keine Wirkung, da der oberste Browsing-Kontext das Dokument selbst ist.
+> `allow-top-navigation` und verwandte Werte sind nur für eingebettete Dokumente (etwa untergeordnete iframes) sinnvoll. Bei eigenständigen Dokumenten haben diese Werte keine Wirkung, da das Dokument selbst der oberste Browsing-Kontext ist.
 
 ## Beispiele
 
+### Eine einzelne Einschränkung aufheben
+
+Diese Richtlinie erlaubt der Seite, Skripte auszuführen, während alle anderen Sandbox-Einschränkungen bestehen bleiben:
+
 ```http
 Content-Security-Policy: sandbox allow-scripts;
+```
+
+### Mehrere Einschränkungen aufheben
+
+Mehrere Einschränkungen lassen sich durch eine durch Leerzeichen getrennte Liste von Werten aufheben:
+
+```http
+Content-Security-Policy: sandbox allow-scripts allow-forms allow-same-origin;
 ```
 
 ## Spezifikationen
@@ -84,5 +102,4 @@ Content-Security-Policy: sandbox allow-scripts;
 ## Siehe auch
 
 - {{HTTPHeader("Content-Security-Policy")}}
-- [`sandbox`](/de/docs/Web/HTML/Reference/Elements/iframe#sandbox)-Attribut auf {{HTMLElement("iframe")}}
-  Elementen
+- Attribut [`sandbox`](/de/docs/Web/HTML/Reference/Elements/iframe#sandbox) von {{HTMLElement("iframe")}}-Elementen

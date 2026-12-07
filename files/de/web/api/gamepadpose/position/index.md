@@ -3,31 +3,31 @@ title: "GamepadPose: position-Eigenschaft"
 short-title: position
 slug: Web/API/GamepadPose/position
 l10n:
-  sourceCommit: d8f04d843dd81ab8cea1cfc0577ae3c5c9b77d5c
+  sourceCommit: 2eb93d648e77aba083dff71b6a2e3fa115fc41e3
 ---
 
-{{APIRef("WebVR API")}}{{SeeCompatTable}}
+{{APIRef("WebVR API")}}{{non-standard_header}}
 
-Die **`position`** schreibgeschützte Eigenschaft des [`GamepadPose`](/de/docs/Web/API/GamepadPose)-Interfaces gibt die Position des [`Gamepad`](/de/docs/Web/API/Gamepad) als 3D-Vektor zurück.
+Die schreibgeschützte Eigenschaft **`position`** der Schnittstelle [`GamepadPose`](/de/docs/Web/API/GamepadPose) gibt die Position des [`Gamepad`](/de/docs/Web/API/Gamepad) als 3D-Vektor zurück.
 
-Das Koordinatensystem ist wie folgt:
+Das Koordinatensystem ist wie folgt definiert:
 
-- Positives X ist zur Rechten des Benutzers.
-- Positives Y ist nach oben.
-- Positives Z ist hinter dem Benutzer.
+- Die positive X-Richtung zeigt nach rechts aus Sicht der Person.
+- Die positive Y-Richtung zeigt nach oben.
+- Die positive Z-Richtung zeigt hinter die Person.
 
-Positionen werden in Metern von einem Ursprungspunkt aus gemessen – dieser Punkt ist die Position, bei der der Sensor zuerst gelesen wurde.
+Positionen werden in Metern von einem Ursprungspunkt aus gemessen – dieser Punkt entspricht der Position, an der der Sensor zum ersten Mal ausgelesen wurde.
 
 ## Wert
 
-Ein {{jsxref("Float32Array")}}, oder `null`, wenn das Gamepad keine Positionsdaten bereitstellen kann.
+Ein {{jsxref("Float32Array")}} oder `null`, wenn das Gamepad keine Positionsdaten bereitstellen kann.
 
 > [!NOTE]
-> Benutzeragenten können simulierte Positionswerte durch bestimmte Techniken bereitstellen; in diesem Fall sollten sie dennoch [`GamepadPose.hasPosition`](/de/docs/Web/API/GamepadPose/hasPosition) als false melden.
+> User Agents können durch bestimmte Techniken emulierte Positionswerte bereitstellen. In diesem Fall sollten sie [`GamepadPose.hasPosition`](/de/docs/Web/API/GamepadPose/hasPosition) dennoch als false melden.
 
 ## Beispiele
 
-TBD
+Noch festzulegen
 
 ## Spezifikationen
 

@@ -1,19 +1,19 @@
 ---
-title: SVG-Element-Seitenschablone
+title: Vorlage für eine SVG-Elementseite
 slug: MDN/Writing_guidelines/Page_structures/Page_types/SVG_element_page_template
 l10n:
-  sourceCommit: 8f0171397993605739530a8d32f24a804d06f882
+  sourceCommit: c13b00883ebc9fdb2984999eefb6622357cd4795
 ---
 
 > [!NOTE]
-> _Entfernen Sie diese ganze erklärende Anmerkung vor der Veröffentlichung_
+> _Entfernen Sie diesen gesamten erläuternden Hinweis vor der Veröffentlichung._
 >
 > ---
 >
-> **Seitenfrontmatter:**
+> **Frontmatter der Seite:**
 >
-> Das Frontmatter oben auf der Seite wird verwendet, um "Seitenmetadaten" zu definieren.
-> Die Werte sollten entsprechend für das jeweilige Element aktualisiert werden.
+> Das Frontmatter am Anfang der Seite definiert die „Seitenmetadaten“.
+> Passen Sie die Werte an das jeweilige Element an.
 >
 > ```md
 > ---
@@ -31,113 +31,121 @@ l10n:
 >
 > - **title**
 >   - : Titelüberschrift, die oben auf der Seite angezeigt wird.
->     Formatieren Sie als **<**_NameOfTheElement_**>**.
->     Zum Beispiel hat das Element "[g](/de/docs/Web/SVG/Reference/Element/g)" einen _title_ von `<g>`.
+>     Formatieren Sie sie als **<**_NameOfTheElement_**>**.
+>     Beispielsweise hat das Element „[g](/de/docs/Web/SVG/Reference/Element/g)“ den _title_ `<g>`.
 > - **slug**
->   - : Das Ende des URL-Pfads nach `https://developer.mozilla.org/de/docs/`.
->     Dies wird formatiert wie `Web/SVG/Reference/Element/NameOfTheElement`.
+>   - : Der Teil des URL-Pfads nach `https://developer.mozilla.org/de/docs/`.
+>     Er hat ein Format wie `Web/SVG/Reference/Element/NameOfTheElement`.
 > - **page-type**
 >   - : Immer `svg-element`.
 > - **status**
->   - : Kennzeichnungen, die den Status dieses Features beschreiben. Ein Array, das einen oder mehrere der folgenden Begriffe enthalten kann: `experimental`, `deprecated`, `non-standard`. Dieser Schlüssel sollte nicht manuell gesetzt werden: Er wird automatisch basierend auf den Werten in den Browser-Kompatibilitätsdaten für das Feature gesetzt. Siehe ["Wie Feature-Status hinzugefügt oder aktualisiert werden"](/de/docs/MDN/Writing_guidelines/Page_structures/Feature_status#how_feature_statuses_are_added_or_updated).
+>   - : Kennzeichnungen für den Status dieses Features. Ein Array, das einen oder mehrere der folgenden Werte enthalten kann: `experimental`, `deprecated`, `non-standard`. Setzen Sie diesen Schlüssel nicht manuell: Er wird automatisch anhand der Werte in den Browser-Kompatibilitätsdaten für das Feature gesetzt. Siehe [„Wie Feature-Status hinzugefügt oder aktualisiert werden“](/de/docs/MDN/Writing_guidelines/Page_structures/Feature_status#how_feature_statuses_are_added_or_updated).
 > - **browser-compat**
->   - : Ersetzen Sie den Platzhalterwert `svg.elements.NameOfTheElement` mit dem Abfrage-String für das Element im [Browser-Kompatibilitätsdaten-Repo](https://github.com/mdn/browser-compat-data).
->     Die Toolchain verwendet diesen Schlüssel automatisch, um die Kompatibilitäts- und Spezifikationsabschnitte zu füllen (Ersetzen der `\{{Compat}}` und `\{{Specifications}}` Makros).
+>   - : Ersetzen Sie den Platzhalterwert `svg.elements.NameOfTheElement` durch den Abfrageschlüssel für das Element im [Repository für Browser-Kompatibilitätsdaten](https://github.com/mdn/browser-compat-data).
+>     Die Toolchain verwendet diesen Schlüssel automatisch, um die Abschnitte zur Kompatibilität und zur Spezifikation auszufüllen (anstelle der Makros `\{{Compat}}` und `\{{Specifications}}`).
 >
->     Beachten Sie, dass Sie möglicherweise zuerst einen Eintrag für das Element in unserem [Browser-Kompatibilitätsdaten-Repo](https://github.com/mdn/browser-compat-data) erstellen/aktualisieren müssen, und der Eintrag muss Spezifikationsinformationen enthalten.
->     Siehe unser [Leitfaden, wie das geht](/de/docs/MDN/Writing_guidelines/Page_structures/Compatibility_tables).
+>     Möglicherweise müssen Sie zunächst einen Eintrag für das Element in unserem [Repository für Browser-Kompatibilitätsdaten](https://github.com/mdn/browser-compat-data) erstellen oder aktualisieren. Der Eintrag muss auch Angaben zur Spezifikation enthalten.
+>     Weitere Informationen finden Sie in unserem [Leitfaden dazu](/de/docs/MDN/Writing_guidelines/Page_structures/Compatibility_tables).
 > - **sidebar**
->   - : Dies ist `svgref` für alle SVG-Leitfaden und Referenzseiten.
->     Siehe [Seitenstrukturen: Sidebars](/de/docs/MDN/Writing_guidelines/Page_structures/Sidebars) für Details.
+>   - : Für alle SVG-Leitfaden- und Referenzseiten lautet der Wert `svgref`.
+>     Einzelheiten finden Sie unter [Seitenstrukturen: Seitenleisten](/de/docs/MDN/Writing_guidelines/Page_structures/Sidebars).
 >
 > ---
 >
-> **Makros am Anfang der Seite**
+> **Makros am Seitenanfang**
 >
-> Eine Anzahl von Makros erscheint am Anfang des Inhaltsabschnitts unmittelbar nach dem Seiten-Frontmatter.
-> Diese Makros werden automatisch durch Werkzeuge hinzugefügt, also vermeiden Sie das Hinzufügen oder Entfernen:
+> Direkt nach dem Frontmatter stehen am Anfang des Inhaltsabschnitts mehrere Makros.
+> Diese Makros werden automatisch durch Werkzeuge eingefügt. Fügen Sie sie daher nicht selbst hinzu und entfernen Sie sie nicht:
 >
-> - `\{{SeeCompatTable}}` — Dies erzeugt ein **Dies ist eine experimentelle Technologie**-Banner, das anzeigt, dass die Technologie [experimentell](/de/docs/MDN/Writing_guidelines/Experimental_deprecated_obsolete#experimental) ist.
->   Wenn es experimentell ist und die Technologie hinter einem Pref in Firefox verborgen ist, sollten Sie auch einen Eintrag dafür auf der Seite [Experimentelle Funktionen in Firefox](/de/docs/Mozilla/Firefox/Experimental_features) ausfüllen.
-> - `\{{Non-standard_Header}}` — Dies erzeugt ein **Nicht standardmäßig**-Banner, das anzeigt, dass das Feature nicht Teil einer Spezifikation ist.
+> - `\{{SeeCompatTable}}` — erzeugt einen Hinweis **Dies ist eine experimentelle Technologie**, der anzeigt, dass die Technologie [experimentell](/de/docs/MDN/Writing_guidelines/Experimental_deprecated_obsolete#experimental) ist.
+>   Falls sie experimentell ist und in Firefox hinter einer Einstellung verborgen ist, sollten Sie auch einen Eintrag dafür auf der Seite [Experimentelle Features in Firefox](/de/docs/Mozilla/Firefox/Experimental_features) ergänzen.
+> - `\{{Non-standard_Header}}` — erzeugt einen Hinweis **Nicht standardisiert**, der anzeigt, dass das Feature nicht Teil einer Spezifikation ist.
 >
-> Siehe ["Wie Feature-Status hinzugefügt oder aktualisiert werden"](/de/docs/MDN/Writing_guidelines/Page_structures/Feature_status#how_feature_statuses_are_added_or_updated) für Informationen.
+> Weitere Informationen finden Sie unter [„Wie Feature-Status hinzugefügt oder aktualisiert werden“](/de/docs/MDN/Writing_guidelines/Page_structures/Feature_status#how_feature_statuses_are_added_or_updated).
 >
-> Beispiele der **Experimentellen**, **Veralteten** und **Nicht standardmäßigen** Banner sind nach diesem Notizblock gezeigt.
+> Beispiele für die Hinweise **Experimentell**, **Veraltet** und **Nicht standardisiert** folgen nach diesem Hinweisblock.
 >
-> _Denken Sie daran, diese ganze erklärende Anmerkung vor der Veröffentlichung zu entfernen_
+> _Denken Sie daran, diesen gesamten erläuternden Hinweis vor der Veröffentlichung zu entfernen._
 
 {{SeeCompatTable}}{{Non-standard_Header}}
 
-Beginnen Sie den Inhalt auf der Seite mit einem einführenden Absatz – beginnen Sie mit der Benennung des Elements und beschreiben Sie, was es tut.
-Dies sollte idealerweise ein oder zwei kurze Sätze sein.
+Beginnen Sie den Seiteninhalt mit einem einleitenden Absatz: Nennen Sie zuerst das Element und beschreiben Sie, was es tut.
+Idealerweise umfasst der Absatz ein oder zwei kurze Sätze.
 
 ## Verwendungskontext
 
 `\{{svginfo}}`
 
-Damit die korrekten Informationen hier erscheinen, fügen Sie einen Eintrag für das Element im `\{{svginfo}}`-Makro ein, wenn es dort noch nicht enthalten ist.
+Damit hier die richtigen Informationen erscheinen, ergänzen Sie das Element im Makro `\{{svginfo}}`, falls noch kein Eintrag dafür vorhanden ist.
 
 _Um dieses Makro zu verwenden, entfernen Sie die Backticks und den Backslash in der Markdown-Datei._
 
 ## Attribute
 
+Wenn das Element keine eigenen Attribute hat, wie etwa `<desc>`, lassen Sie die H3-Überschriften in diesem Abschnitt weg.
+Schreiben Sie stattdessen „Dieses Element umfasst nur die folgenden globalen Attribute:“ und fügen Sie danach die Links zu den Core-Attributen und Event-Attributen ein.
+
 ### Globale Attribute
 
-- [Kernattribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
-- [Ereignisattribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
-- [Präsentationsattribute](/de/docs/Web/SVG/Reference/Attribute#presentation_attributes)
-- {{SVGAttr("class")}}
-- {{SVGAttr("style")}}
-- {{SVGAttr("transform")}}
+- [Core-Attribute](/de/docs/Web/SVG/Reference/Attribute#core_attributes)
+- [Event-Attribute](/de/docs/Web/SVG/Reference/Attribute#event_attributes)
+
+### ARIA-Attribute
+
+Nehmen Sie diesen Abschnitt nur auf, wenn die Definition des Elements in der Spezifikation „ARIA-Attribute“ unter seinen Attributen aufführt.
+Lassen Sie ihn bei allen anderen Elementen weg.
+
+- [ARIA-Attribute](/de/docs/Web/SVG/Reference/Attribute#aria_attributes)
+
+Wenn die Tabelle zu den [impliziten und zulässigen ARIA-Semantiken](https://svgwg.org/svg2-draft/struct.html#implicit-aria-semantics) in der Spezifikation für das Element angibt, dass „keine Rolle zugewiesen werden darf“, fügen Sie nach dem Link hinzu: „Das Attribut `role` kann für dieses Element nicht verwendet werden.“
 
 ### Spezifische Attribute
 
-- Fügen Sie eine Aufzählung
-- Liste aller SVG-Attribute hinzu,
-- die es aufnehmen kann
+- Fügen Sie eine Aufzählung der eigenen SVG-Attribute des Elements hinzu.
+- Verlinken Sie gegebenenfalls auf [Präsentationsattribute](/de/docs/Web/SVG/Reference/Attribute#presentation_attributes).
+- Verlinken Sie gegebenenfalls auf [Attribute für die bedingte Verarbeitung](/de/docs/Web/SVG/Reference/Attribute#conditional_processing_attributes).
 
 ## DOM-Schnittstelle
 
-Dieses Element implementiert die `\{{domxref("NameOfSVGElement")}}` Schnittstelle.
+Dieses Element implementiert die Schnittstelle `\{{domxref("NameOfSVGElement")}}`.
 
 ## Beispiele
 
-Beachten Sie, dass wir den Plural "Beispiele" verwenden, auch wenn die Seite nur ein Beispiel enthält.
+Beachten Sie, dass wir die Mehrzahl „Beispiele“ verwenden, auch wenn die Seite nur ein Beispiel enthält.
 
-### Eine beschreibende Überschrift
+### Eine aussagekräftige Überschrift
 
-Jedes Beispiel muss eine H3-Überschrift (`###`) haben, die das Beispiel benennt. Die Überschrift sollte beschreiben, was das Beispiel tut. Zum Beispiel, "Ein einfaches Beispiel" sagt nichts über das Beispiel aus und ist daher keine gute Überschrift. Die Überschrift sollte prägnant sein. Für eine längere Beschreibung verwenden Sie den Absatz nach der Überschrift.
+Jedes Beispiel muss eine H3-Überschrift (`###`) haben, die das Beispiel benennt. Die Überschrift sollte beschreiben, was das Beispiel zeigt. „Ein einfaches Beispiel“ sagt beispielsweise nichts über das Beispiel aus und ist daher keine geeignete Überschrift. Halten Sie die Überschrift kurz. Verwenden Sie für eine ausführlichere Beschreibung den Absatz nach der Überschrift.
 
-Siehe unseren Leitfaden, wie man [Code-Beispiele](/de/docs/MDN/Writing_guidelines/Page_structures/Code_examples) hinzufügt, für weitere Informationen.
+Weitere Informationen finden Sie in unserem Leitfaden zum Hinzufügen von [Codebeispielen](/de/docs/MDN/Writing_guidelines/Page_structures/Code_examples).
 
 > [!NOTE]
-> Manchmal möchten Sie möglicherweise auf Beispiele verlinken, die auf einer anderen Seite gegeben sind.
+> Manchmal möchten Sie auf Beispiele auf einer anderen Seite verlinken.
 >
-> **Szenario 1:** Wenn Sie einige Beispiele auf dieser Seite und einige weitere Beispiele auf einer anderen Seite haben:
+> **Szenario 1:** Wenn sich einige Beispiele auf dieser Seite und weitere Beispiele auf einer anderen Seite befinden:
 >
-> Fügen Sie eine H3-Überschrift (`###`) für jedes Beispiel auf dieser Seite hinzu und dann eine abschließende H3-Überschrift (`###`) mit dem Text "Weitere Beispiele", unter dem Sie auf die Beispiele auf anderen Seiten verlinken können. Zum Beispiel:
+> Fügen Sie für jedes Beispiel auf dieser Seite eine H3-Überschrift (`###`) hinzu und danach eine abschließende H3-Überschrift (`###`) mit dem Text „Weitere Beispiele“, unter der Sie auf die Beispiele auf anderen Seiten verlinken können. Zum Beispiel:
 >
 > ```md
-> ## Beispiele
+> ## Examples
 >
-> ### Verwendung der Fetch-API
+> ### Using the fetch API
 >
-> Beispiel der Fetch-Methode
+> Example of Fetch
 >
-> ### Weitere Beispiele
+> ### More examples
 >
-> Links zu weiteren Beispielen auf anderen Seiten
+> Links to more examples on other pages
 > ```
 >
-> **Szenario 2:** Wenn Sie _nur_ Beispiele auf einer anderen Seite und keine auf dieser Seite haben:
+> **Szenario 2:** Wenn es _nur_ auf einer anderen Seite Beispiele gibt und auf dieser Seite keine:
 >
-> Fügen Sie keine H3-Überschriften hinzu; fügen Sie die Links direkt unter der H2-Überschrift "Beispiele" hinzu. Zum Beispiel:
+> Fügen Sie keine H3-Überschriften hinzu, sondern platzieren Sie die Links direkt unter der H2-Überschrift „Beispiele“. Zum Beispiel:
 >
 > ```md
-> ## Beispiele
+> ## Examples
 >
-> Für Beispiele dieser API siehe [die Seite über fetch()](https://example.org/).
+> For examples of this API, see [the page on fetch()](https://example.org/).
 > ```
 
 ## Spezifikationen
@@ -154,7 +162,7 @@ _Um dieses Makro zu verwenden, entfernen Sie die Backticks und den Backslash in 
 
 ## Siehe auch
 
-Fügen Sie Links zu Referenzseiten und Leitfäden hinzu, die sich auf das aktuelle Element beziehen. Weitere Richtlinien finden Sie im [Siehe auch Abschnitt](/de/docs/MDN/Writing_guidelines/Writing_style_guide#see_also_section) im _Leitfaden für den Schreibstil_.
+Fügen Sie Links zu Referenzseiten und Leitfäden hinzu, die sich auf das aktuelle Element beziehen. Weitere Hinweise finden Sie im [Abschnitt „Siehe auch“](/de/docs/MDN/Writing_guidelines/Writing_style_guide#see_also_section) des _Schreibstilleitfadens_.
 
 - link1
 - link2

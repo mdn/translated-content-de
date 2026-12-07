@@ -1,19 +1,19 @@
 ---
-title: "Herausforderung: Strukturierung einer Planetendatentabelle"
-short-title: "Herausforderung: Planetendatentabelle"
+title: "Herausforderung: Eine Tabelle mit Planetendaten strukturieren"
+short-title: "Herausforderung: Tabelle mit Planetendaten"
 slug: Learn_web_development/Core/Structuring_content/Planet_data_table
 l10n:
-  sourceCommit: ee677b2c4d4a226fe4aedf05b2b156cae8a2bb95
+  sourceCommit: 928f6ca23b37b81925f1282b521bdf2be20e32c3
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Structuring_content/Table_accessibility", "Learn_web_development/Core/Structuring_content/HTML_forms", "Learn_web_development/Core/Structuring_content")}}
 
-In dieser Herausforderung stellen wir Daten über die Planeten in unserem Sonnensystem zur Verfügung. Ihre Aufgabe ist es, diese in einer zugänglichen HTML-Tabelle zu strukturieren.
+In dieser Herausforderung stellen wir Daten zu den Planeten unseres Sonnensystems bereit. Ihre Aufgabe ist es, daraus eine barrierefreie HTML-Tabelle zu erstellen.
 
 ## Ausgangspunkt
 
-1. Erstellen Sie einen neuen Ordner an einem geeigneten Ort auf Ihrem Computer, genannt `planet-data-table` (oder öffnen Sie einen Online-Editor und führen Sie die erforderlichen Schritte aus, um ein neues Projekt zu erstellen).
-2. Speichern Sie die folgende HTML-Auflistung in einer Datei in Ihrem Ordner mit dem Namen `index.html` (oder fügen Sie sie in das HTML-Panel Ihres Online-Editors ein).
+1. Erstellen Sie an einem geeigneten Ort auf Ihrem Computer einen neuen Ordner namens `planet-data-table` (oder öffnen Sie einen Online-Editor und erstellen Sie dort ein neues Projekt).
+2. Speichern Sie den folgenden HTML-Code in einer Datei namens `index.html` in diesem Ordner (oder fügen Sie ihn in den HTML-Bereich Ihres Online-Editors ein).
 
    ```html
    <!doctype html>
@@ -30,7 +30,7 @@ In dieser Herausforderung stellen wir Daten über die Planeten in unserem Sonnen
    </html>
    ```
 
-3. Speichern Sie die folgende CSS-Auflistung in einer Datei in Ihrem Ordner mit dem Namen `style.css` (oder fügen Sie sie in das CSS-Panel Ihres Online-Editors ein).
+3. Speichern Sie den folgenden CSS-Code in einer Datei namens `style.css` in diesem Ordner (oder fügen Sie ihn in den CSS-Bereich Ihres Online-Editors ein).
 
    ```css live-sample___planet-data-table
    html {
@@ -75,7 +75,7 @@ In dieser Herausforderung stellen wir Daten über die Planeten in unserem Sonnen
    }
    ```
 
-4. Halten Sie die folgenden Daten bereit; Sie müssen sie in eine HTML-Datentabelle innerhalb Ihres HTML-Dokuments umwandeln.
+4. Halten Sie die folgenden Daten bereit. Sie werden daraus in Ihrem HTML eine Datentabelle erstellen.
 
    ```plain
    Rows
@@ -101,7 +101,7 @@ In dieser Herausforderung stellen wir Daten über die Planeten in unserem Sonnen
 
    Dwarf planets*
 
-   Pluto 0.0146 2,370 2095 0.7 153.3 5906.4 -225 5 Declassified as a planet in 2006, but this <a href="http://www.usatoday.com/story/tech/2014/10/02/pluto-planet-solar-system/16578959/">remains controversial</a>.
+   Pluto 0.0146 2,370 2095 0.7 153.3 5906.4 -225 5 Declassified as a planet in 2006, but this <a href="https://www.usatoday.com/story/tech/2014/10/02/pluto-planet-solar-system/16578959/">remains controversial</a>.
 
    Columns
 
@@ -118,39 +118,39 @@ In dieser Herausforderung stellen wir Daten über die Planeten in unserem Sonnen
 
    Caption
 
-   Data about the planets of our solar system (Planetary facts taken from <a href="http://nssdc.gsfc.nasa.gov/planetary/factsheet/">Nasa's Planetary Fact Sheet - Metric</a>).
+   Data about the planets of our solar system (Planetary facts taken from <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">Nasa's Planetary Fact Sheet - Metric</a>).
    ```
 
 ## Projektbeschreibung
 
-Sie arbeiten an einer Schule; derzeit studieren Ihre Schüler die Planeten unseres Sonnensystems, und Sie möchten ihnen eine leicht verständliche Datensammlung bereitstellen, damit sie Fakten und Zahlen über die Planeten nachschlagen können. Eine HTML-Datentabelle wäre ideal — Sie müssen die vorhandenen rohen Daten in eine Tabelle umwandeln, indem Sie die folgenden Schritte ausführen.
+Sie arbeiten an einer Schule. Ihre Schülerinnen und Schüler beschäftigen sich gerade mit den Planeten unseres Sonnensystems. Sie möchten ihnen übersichtlich aufbereitete Daten zur Verfügung stellen, damit sie Fakten und Zahlen zu den Planeten nachschlagen können. Eine HTML-Datentabelle eignet sich dafür ideal: Wandeln Sie die bereitgestellten Rohdaten anhand der folgenden Schritte in eine Tabelle um.
 
-Alle benötigten Daten sind in der oben bereitgestellten Datenauflistung enthalten. Wenn Sie Schwierigkeiten haben, sich die Daten vorzustellen, schauen Sie sich das folgende Live-Beispiel an oder versuchen Sie, ein Diagramm zu zeichnen.
+Alle benötigten Daten sind oben aufgeführt. Wenn Sie Schwierigkeiten haben, sich die Anordnung der Daten vorzustellen, sehen Sie sich das Live-Beispiel unten an oder zeichnen Sie ein Diagramm.
 
-1. Beginnen Sie die Tabelle mit einem äußeren Container, einer Tabellenüberschrift und einem Tabellenrumpf. Sie benötigen für dieses Beispiel keine Tabellenfußzeile.
-2. Fügen Sie die bereitgestellte Beschriftung zu Ihrer Tabelle hinzu.
-3. Fügen Sie der Tabellenüberschrift eine Zeile hinzu, die alle Spaltenüberschriften enthält.
-4. Erstellen Sie alle Inhaltszeilen innerhalb des Tabellenkörpers, wobei Sie daran denken, alle Zeilenüberschriften semantisch als Überschriften zu gestalten.
-5. Stellen Sie sicher, dass alle Inhalte in den richtigen Zellen platziert sind — in den Rohdaten wird jede Zeile der Planeteninformationen neben dem zugehörigen Planeten angezeigt.
-6. Fügen Sie Attribute hinzu, um die Zeilen- und Spaltenüberschriften eindeutig den Zeilen, Spalten oder Zeilengruppen zuzuordnen, für die sie als Überschriften dienen.
-7. Fügen Sie einen schwarzen [Rahmen](/de/docs/Web/CSS/Reference/Properties/border) nur um die Spalte hinzu, die alle Zeilenüberschriften der Planetennamen enthält. Verwenden Sie dazu eine geeignete `<colgroup>`/`<col>`-Struktur und den `.column-border`-Klassenstil, der im CSS bereitgestellt wird.
+1. Erstellen Sie zunächst den äußeren Tabellencontainer, einen Tabellenkopf und einen Tabellenkörper. Einen Tabellenfuß benötigen Sie für dieses Beispiel nicht.
+2. Fügen Sie der Tabelle die vorgegebene Beschriftung hinzu.
+3. Fügen Sie dem Tabellenkopf eine Zeile mit allen Spaltenüberschriften hinzu.
+4. Erstellen Sie im Tabellenkörper alle Datenzeilen. Achten Sie darauf, sämtliche Zeilenüberschriften semantisch als Überschriften auszuzeichnen.
+5. Stellen Sie sicher, dass alle Inhalte in den richtigen Zellen stehen. In den Rohdaten stehen die Daten jedes Planeten neben dem zugehörigen Planetennamen.
+6. Fügen Sie Attribute hinzu, die jede Zeilen- und Spaltenüberschrift eindeutig den Zeilen, Spalten oder Zeilengruppen zuordnen, für die sie gilt.
+7. Fügen Sie ausschließlich um die Spalte mit den Planetennamen als Zeilenüberschriften einen schwarzen [Rahmen](/de/docs/Web/CSS/Reference/Properties/border) hinzu. Verwenden Sie dazu eine geeignete Struktur aus `<colgroup>` und `<col>` sowie den im CSS bereitgestellten Stil der Klasse `.column-border`.
 
 ## Hinweise und Tipps
 
-- Die erste Zelle der Kopfzeile muss leer sein und zwei Spalten umfassen.
-- Die Gruppenzeilenüberschriften (z. B. _Jovian Planeten_), die links von den Zeilenüberschriften der Planetennamen (z. B. _Saturn_) stehen, sind ein wenig knifflig zu sortieren — Sie müssen sicherstellen, dass jede von ihnen die korrekte Anzahl an Zeilen und Spalten umfasst.
-- Eine Möglichkeit, Überschriften mit ihren Zeilen/Spalten zu verknüpfen, ist viel einfacher als die andere.
+- Die erste Zelle der Kopfzeile muss leer sein und sich über zwei Spalten erstrecken.
+- Die Gruppenüberschriften für Zeilen (z. B. _Jupiterähnliche Planeten_), die links neben den Planetennamen als Zeilenüberschriften stehen (z. B. _Saturn_), sind etwas knifflig: Jede muss sich über die richtige Anzahl von Zeilen und Spalten erstrecken.
+- Eine der Möglichkeiten, Überschriften ihren Zeilen oder Spalten zuzuordnen, ist wesentlich einfacher als die andere.
 
 ## Beispiel
 
-Die Tabelle sollte nach korrekter Auszeichnung wie folgt aussehen. Wenn Sie nicht weiterkommen, schauen Sie sich die Lösung unter dem Live-Beispiel an.
+Nach der korrekten Auszeichnung sollte die Tabelle wie folgt aussehen. Falls Sie nicht weiterkommen, sehen Sie sich die Lösung unter dem Live-Beispiel an.
 
 {{embedlivesample("planet-data-table", "100%", 650)}}
 
 <details>
 <summary>Klicken Sie hier, um die Lösung anzuzeigen</summary>
 
-Ihr fertiges HTML sollte so aussehen:
+Ihr fertiges HTML sollte wie folgt aussehen:
 
 ```html live-sample___planet-data-table
 <h1>Planet data table</h1>

@@ -1,24 +1,24 @@
 ---
-title: "GamepadPose: angularAcceleration Eigenschaft"
+title: "GamepadPose: angularAcceleration-Eigenschaft"
 short-title: angularAcceleration
 slug: Web/API/GamepadPose/angularAcceleration
 l10n:
-  sourceCommit: b6984118ac9482e683a654edfefa4b426ca3c7ca
+  sourceCommit: 2eb93d648e77aba083dff71b6a2e3fa115fc41e3
 ---
 
-{{APIRef("WebVR API")}}{{SeeCompatTable}}
+{{APIRef("WebVR API")}}{{non-standard_header}}
 
-Die schreibgeschützte Eigenschaft **`angularAcceleration`** des Interfaces [`GamepadPose`](/de/docs/Web/API/GamepadPose) gibt ein Array zurück, das den Winkelbeschleunigungsvektor des [`Gamepad`](/de/docs/Web/API/Gamepad) in Metern pro Sekunde zum Quadrat darstellt.
+Die schreibgeschützte Eigenschaft **`angularAcceleration`** des [`GamepadPose`](/de/docs/Web/API/GamepadPose)-Interfaces gibt ein Array zurück, das den Winkelbeschleunigungsvektor des [`Gamepad`](/de/docs/Web/API/Gamepad) darstellt, in Metern pro Sekunde zum Quadrat.
 
-Mit anderen Worten, die aktuelle Beschleunigung der Rotation des Sensors um die Achsen `x`, `y` und `z`.
+Mit anderen Worten: die aktuelle Beschleunigung der Drehung des Sensors um die Achsen `x`, `y` und `z`.
 
 ## Wert
 
-Ein {{jsxref("Float32Array")}} oder `null`, wenn das Gamepad keine Winkelbeschleunigungsinformationen bereitstellen kann.
+Ein {{jsxref("Float32Array")}} oder `null`, wenn das Gamepad keine Informationen zur Winkelbeschleunigung bereitstellen kann.
 
 ## Beispiele
 
-TBD
+Noch festzulegen.
 
 ## Spezifikationen
 

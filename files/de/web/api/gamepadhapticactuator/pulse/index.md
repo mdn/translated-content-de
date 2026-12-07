@@ -3,12 +3,12 @@ title: "GamepadHapticActuator: pulse()-Methode"
 short-title: pulse()
 slug: Web/API/GamepadHapticActuator/pulse
 l10n:
-  sourceCommit: d8f04d843dd81ab8cea1cfc0577ae3c5c9b77d5c
+  sourceCommit: 2eb93d648e77aba083dff71b6a2e3fa115fc41e3
 ---
 
-{{APIRef("Gamepad API")}}
+{{APIRef("Gamepad API")}}{{non-standard_header}}
 
-Die **`pulse()`**-Methode des [`GamepadHapticActuator`](/de/docs/Web/API/GamepadHapticActuator)-Interfaces bewirkt, dass die Hardware mit einer bestimmten Intensität für eine festgelegte Dauer pulsiert.
+Die **`pulse()`**-Methode des [`GamepadHapticActuator`](/de/docs/Web/API/GamepadHapticActuator)-Interfaces lässt die Hardware für eine bestimmte Dauer mit einer bestimmten Intensität vibrieren.
 
 ## Syntax
 
@@ -19,16 +19,16 @@ pulse(value, duration)
 ### Parameter
 
 - `value`
-  - : Ein Double-Wert, der die Intensität des Pulses darstellt. Dieser kann je nach Hardwaretyp variieren, nimmt jedoch im Allgemeinen einen Wert zwischen 0.0 (keine Intensität) und 1.0 (volle Intensität) an.
+  - : Ein Double-Wert, der die Intensität des Impulses angibt. Der mögliche Wertebereich hängt vom Hardwaretyp ab, liegt aber im Allgemeinen zwischen 0.0 (keine Intensität) und 1.0 (volle Intensität).
 - `duration`
-  - : Ein Double-Wert, der die Dauer des Pulses in Millisekunden angibt.
+  - : Ein Double-Wert, der die Dauer des Impulses in Millisekunden angibt.
 
 > [!NOTE]
-> Wiederholte Aufrufe von `pulse()` überschreiben die vorherigen Aufrufe, wenn diese noch andauern.
+> Wiederholte Aufrufe von `pulse()` überschreiben vorherige Aufrufe, sofern diese noch laufen.
 
 ### Rückgabewert
 
-Ein Promise, das mit einem Wert von `true` aufgelöst wird, wenn der Puls erfolgreich abgeschlossen wurde.
+Ein Promise, das mit dem Wert `true` erfüllt wird, wenn der Impuls erfolgreich abgeschlossen wurde.
 
 ## Beispiele
 

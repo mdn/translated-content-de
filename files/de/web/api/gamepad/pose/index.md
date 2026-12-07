@@ -3,12 +3,12 @@ title: "Gamepad: pose-Eigenschaft"
 short-title: pose
 slug: Web/API/Gamepad/pose
 l10n:
-  sourceCommit: 3020adac456187cf18edeb20613482fb73b38c1e
+  sourceCommit: 2eb93d648e77aba083dff71b6a2e3fa115fc41e3
 ---
 
-{{APIRef("Gamepad")}}{{SeeCompatTable}}
+{{APIRef("Gamepad")}}{{non-standard_header}}
 
-Die schreibgeschützte **`pose`**-Eigenschaft des [`Gamepad`](/de/docs/Web/API/Gamepad)-Interfaces gibt ein [`GamepadPose`](/de/docs/Web/API/GamepadPose)-Objekt zurück, das die Pose-Informationen eines WebVR-Controllers darstellt (z. B. seine Position und Orientierung im 3D-Raum).
+Die schreibgeschützte Eigenschaft **`pose`** der Schnittstelle [`Gamepad`](/de/docs/Web/API/Gamepad) gibt ein [`GamepadPose`](/de/docs/Web/API/GamepadPose)-Objekt zurück, das die Pose-Informationen eines WebVR-Controllers enthält (z. B. seine Position und Ausrichtung im dreidimensionalen Raum).
 
 ## Wert
 
@@ -16,7 +16,7 @@ Ein [`GamepadPose`](/de/docs/Web/API/GamepadPose)-Objekt.
 
 ## Beispiele
 
-TBC
+Noch zu ergänzen
 
 ## Spezifikationen
 

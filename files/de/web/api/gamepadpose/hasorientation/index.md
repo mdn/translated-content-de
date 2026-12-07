@@ -3,12 +3,12 @@ title: "GamepadPose: hasOrientation-Eigenschaft"
 short-title: hasOrientation
 slug: Web/API/GamepadPose/hasOrientation
 l10n:
-  sourceCommit: b6984118ac9482e683a654edfefa4b426ca3c7ca
+  sourceCommit: 2eb93d648e77aba083dff71b6a2e3fa115fc41e3
 ---
 
-{{APIRef("WebVR API")}}{{SeeCompatTable}}
+{{APIRef("WebVR API")}}{{non-standard_header}}
 
-Die **`hasOrientation`**-Eigenschaft der Schnittstelle [`GamepadPose`](/de/docs/Web/API/GamepadPose) ist eine schreibgeschützte Eigenschaft, die einen booleschen Wert zurückgibt, der angibt, ob das [`Gamepad`](/de/docs/Web/API/Gamepad) in der Lage ist, Orientierungsinformationen zu verfolgen und zurückzugeben.
+Die schreibgeschützte Eigenschaft **`hasOrientation`** der Schnittstelle [`GamepadPose`](/de/docs/Web/API/GamepadPose) gibt einen booleschen Wert zurück, der angibt, ob das [`Gamepad`](/de/docs/Web/API/Gamepad) Orientierungsinformationen erfassen und zurückgeben kann.
 
 ## Wert
 
@@ -16,7 +16,7 @@ Ein boolescher Wert.
 
 ## Beispiele
 
-TBD
+Noch zu ergänzen.
 
 ## Spezifikationen
 

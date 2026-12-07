@@ -2,42 +2,42 @@
 title: Cross-Site-Scripting (XSS)
 slug: Web/Security/Attacks/XSS
 l10n:
-  sourceCommit: dd70ed064388b0fac4338321f727c8840a508b64
+  sourceCommit: 5268e5f9cc9a3ca9692d7fcac4573942bead9c25
 ---
 
-Bei einem Cross-Site-Scripting-Angriff (XSS) gelingt es einem Angreifer, eine Zielwebsite dazu zu bringen, bösartigen Code auszuführen, als wäre er Teil der Website.
+Bei einem Cross-Site-Scripting-Angriff (XSS) gelingt es einem Angreifer, eine Zielwebsite dazu zu bringen, schädlichen Code auszuführen, als wäre er Teil der Website.
 
 ## Überblick
 
-Ein Webbrowser lädt Code von vielen verschiedenen Websites herunter und führt ihn auf dem Computer des Benutzers aus. Einige dieser Websites sind sehr vertrauenswürdig und werden möglicherweise für sensible Vorgänge wie Finanztransaktionen oder medizinische Beratung genutzt. Zu anderen, etwa einer einfachen Spielewebsite, besteht möglicherweise kein solches Vertrauensverhältnis. Die Grundlage des Sicherheitsmodells des Browsers ist, dass diese Websites voneinander getrennt bleiben: Code einer Website darf nicht auf Objekte oder {{Glossary("credential", "Anmeldeinformationen")}} einer anderen Website zugreifen können. Dies wird als [Same-Origin-Policy](/de/docs/Web/Security/Defenses/Same-origin_policy) bezeichnet.
+Ein Webbrowser lädt Code von vielen verschiedenen Websites herunter und führt ihn auf dem Computer des Benutzers aus. Einige dieser Websites sind besonders vertrauenswürdig und werden möglicherweise für sensible Vorgänge wie Finanztransaktionen oder medizinische Beratung genutzt. Bei anderen, etwa einer Website für Gelegenheitsspiele, besteht möglicherweise kein solches Vertrauensverhältnis. Eine Grundlage des Sicherheitsmodells des Browsers ist, dass diese Websites voneinander getrennt bleiben: Code von einer Website darf nicht auf Objekte oder {{Glossary("credential", "Anmeldedaten")}} einer anderen Website zugreifen können. Dies wird als [Same-Origin-Policy](/de/docs/Web/Security/Defenses/Same-origin_policy) bezeichnet.
 
-![Diagramm mit zwei Websites, die im Browser voneinander getrennt sind](same-origin.svg)
+![Diagramm zweier Websites im Browser, die voneinander getrennt sind](same-origin.svg)
 
-Bei einem erfolgreichen XSS-Angriff umgeht der Angreifer die Same-Origin-Policy, indem er die Zielwebsite dazu bringt, bösartigen Code in ihrem eigenen Kontext auszuführen, als stamme er von derselben Origin. Der Code kann dann alles tun, was auch der eigene Code der Website tun kann, beispielsweise:
+Bei einem erfolgreichen XSS-Angriff umgeht der Angreifer die Same-Origin-Policy, indem er die Zielwebsite dazu bringt, schädlichen Code in ihrem eigenen Kontext auszuführen, als stamme er von derselben Origin. Der Code kann dann alles tun, was auch der eigene Code der Website tun kann, beispielsweise:
 
-- Auf sämtliche Inhalte der geladenen Seiten der Website sowie auf Inhalte im lokalen Speicher zugreifen und/oder diese verändern
-- HTTP-Anfragen mit den Anmeldeinformationen des Benutzers stellen und sich so als dieser ausgeben oder auf sensible Daten zugreifen
+- Auf den gesamten Inhalt der geladenen Seiten der Website sowie auf Inhalte im lokalen Speicher zugreifen und/oder diese ändern
+- HTTP-Anfragen mit den Anmeldedaten des Benutzers senden und sich dadurch als Benutzer ausgeben oder auf sensible Daten zugreifen
 
-![Diagramm mit Angreifercode, der auf der Zielwebsite ausgeführt wird](xss.svg)
+![Diagramm von Angreifercode, der auf der Zielwebsite ausgeführt wird](xss.svg)
 
 Alle XSS-Angriffe setzen voraus, dass eine Website zwei Dinge tut:
 
-1. Sie akzeptiert Eingaben, die von einem Angreifer erstellt worden sein könnten.
-2. Sie bindet diese Eingaben in eine Seite ein, ohne sie zu _bereinigen_ – also ohne sicherzustellen, dass sie nicht als JavaScript ausgeführt werden können.
+1. Sie akzeptiert Eingaben, die von einem Angreifer stammen könnten.
+2. Sie fügt diese Eingaben in eine Seite ein, ohne sie zu _bereinigen_: Das heißt, sie stellt nicht sicher, dass die Eingaben nicht als JavaScript ausgeführt werden können.
 
 ## Zwei XSS-Beispiele
 
-In diesem Abschnitt betrachten wir zwei Beispielseiten, die für XSS-Angriffe anfällig sind.
+In diesem Abschnitt betrachten wir zwei Beispielseiten, die für einen XSS-Angriff anfällig sind.
 
 ### Code-Injektion im Browser
 
-Angenommen, die Website der Bank des Benutzers lautet `my-bank.example.com`. Der Benutzer ist dort normalerweise angemeldet, und Code auf der Website kann auf seine Kontodaten zugreifen und Transaktionen ausführen. Die Website möchte eine personalisierte Willkommensnachricht für den aktuellen Benutzer anzeigen. Sie zeigt die Begrüßung in einem {{htmlelement("Heading_Elements", "heading")}}-Element an:
+Nehmen wir an, die Website der Bank des Benutzers lautet `my-bank.example.com`. Der Benutzer ist dort normalerweise angemeldet, und Code auf der Website kann auf seine Kontodaten zugreifen und Transaktionen ausführen. Die Website möchte eine personalisierte Willkommensnachricht für den aktuellen Benutzer anzeigen. Sie zeigt die Begrüßung in einem {{htmlelement("Heading_Elements", "heading")}}-Element an:
 
 ```html
 <h1 id="welcome"></h1>
 ```
 
-Die Seite erwartet den Namen des aktuellen Benutzers in einem [URL-Parameter](/de/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL#parameters). Sie liest den Parameterwert aus und erstellt damit eine personalisierte Begrüßung:
+Die Seite erwartet den Namen des aktuellen Benutzers in einem [URL-Parameter](/de/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL#parameters). Sie liest den Parameterwert aus und erstellt daraus eine personalisierte Begrüßung:
 
 ```js
 const params = new URLSearchParams(window.location.search);
@@ -47,7 +47,7 @@ const welcome = document.querySelector("#welcome");
 welcome.innerHTML = `Welcome back, ${user}!`;
 ```
 
-Nehmen wir an, diese Seite wird unter `https://my-bank.example.com/welcome` bereitgestellt. Um die Sicherheitslücke auszunutzen, sendet ein Angreifer dem Benutzer einen Link wie diesen:
+Angenommen, diese Seite wird unter `https://my-bank.example.com/welcome` bereitgestellt. Um die Schwachstelle auszunutzen, sendet ein Angreifer dem Benutzer einen Link wie diesen:
 
 ```html
 <a
@@ -59,15 +59,15 @@ Nehmen wir an, diese Seite wird unter `https://my-bank.example.com/welcome` bere
 Wenn der Benutzer auf den Link klickt:
 
 1. Der Browser lädt die Seite.
-2. Die Seite liest den URL-Parameter `user` aus, dessen Wert `<img src=x onerror=alert("hello!")>` ist.
+2. Die Seite liest den URL-Parameter namens `user` aus. Sein Wert ist `<img src=x onerror=alert("hello!")>`.
 3. Anschließend weist die Seite diesen Wert der `innerHTML`-Eigenschaft des `welcome`-Elements zu. Dadurch entsteht ein neues {{htmlelement("img")}}-Element mit dem `src`-Attributwert `x`.
-4. Da der `src`-Wert einen Fehler auslöst, wird die [Event-Handler-Eigenschaft](/de/docs/Learn_web_development/Core/Scripting/Events#inline_event_handlers_%e2%80%94_dont_use_these) `onerror` ausgeführt. So kann der Angreifer seinen Code auf der Seite ausführen.
+4. Da der `src`-Wert einen Fehler verursacht, wird die [Event-Handler-Eigenschaft](/de/docs/Learn_web_development/Core/Scripting/Events#inline_event_handlers_%e2%80%94_dont_use_these) `onerror` ausgeführt. So kann der Angreifer seinen Code auf der Seite ausführen.
 
-In diesem Fall zeigt der Code lediglich eine Warnmeldung an. Auf einer echten Bankenwebsite könnte der Angreifercode jedoch alles tun, was auch der Frontend-Code der Bank tun kann.
+In diesem Fall zeigt der Code nur eine Meldung an. Auf einer echten Banking-Website könnte der Angreifercode jedoch alles tun, was auch der Frontend-Code der Bank tun kann.
 
 ### Code-Injektion auf dem Server
 
-Betrachten wir eine Website mit einer Suchfunktion. Der HTML-Code der Suchseite könnte so aussehen:
+Betrachten wir als weiteres Beispiel eine Website mit einer Suchfunktion. Das HTML der Suchseite könnte so aussehen:
 
 ```html
 <h1>Search</h1>
@@ -79,13 +79,13 @@ Betrachten wir eine Website mit einer Suchfunktion. Der HTML-Code der Suchseite 
 </form>
 ```
 
-Wenn der Benutzer einen Suchbegriff eingibt und auf „Submit“ klickt, sendet der Browser eine GET-Anfrage an „/results“, die den Suchbegriff als URL-Parameter enthält:
+Wenn der Benutzer einen Suchbegriff eingibt und auf „Submit“ klickt, sendet der Browser eine GET-Anfrage an „/results“. Der Suchbegriff wird dabei als URL-Parameter übergeben:
 
 ```plain
 https://example.org/results?search=bananas
 ```
 
-Der Server möchte eine Liste von Suchergebnissen anzeigen, mit einer Überschrift, die angibt, wonach der Benutzer gesucht hat. Dazu liest er den Suchbegriff aus dem URL-Parameter aus. In [Express](/de/docs/Learn_web_development/Extensions/Server-side/Express_Nodejs) könnte das so aussehen:
+Der Server möchte eine Liste von Suchergebnissen mit einer Überschrift anzeigen, aus der hervorgeht, wonach der Benutzer gesucht hat. Dazu liest er den Suchbegriff aus dem URL-Parameter aus. In [Express](/de/docs/Learn_web_development/Extensions/Server-side/Express_Nodejs) könnte das so aussehen:
 
 ```js
 app.get("/results", (req, res) => {
@@ -97,7 +97,7 @@ app.get("/results", (req, res) => {
 });
 ```
 
-Um diese Sicherheitslücke auszunutzen, sendet ein Angreifer dem Benutzer einen Link wie diesen:
+Um diese Schwachstelle auszunutzen, sendet ein Angreifer dem Benutzer einen Link wie diesen:
 
 ```html
 <a href="http://example.org/results?search=<img src=x onerror=alert('hello')">
@@ -107,71 +107,71 @@ Um diese Sicherheitslücke auszunutzen, sendet ein Angreifer dem Benutzer einen 
 
 Wenn der Benutzer auf den Link klickt:
 
-1. Der Browser sendet eine GET-Anfrage an den Server. Der URL-Parameter der Anfrage enthält den bösartigen Code.
+1. Der Browser sendet eine GET-Anfrage an den Server. Der URL-Parameter der Anfrage enthält den schädlichen Code.
 2. Der Server liest den Wert des URL-Parameters aus und bettet ihn in die Seite ein.
-3. Der Server sendet die Seite an den Browser zurück, der den Code ausführt.
+3. Der Server sendet die Seite an den Browser zurück, der sie verarbeitet und den Code ausführt.
 
 ## Anatomie eines XSS-Angriffs
 
 Wie alle XSS-Angriffe sind diese beiden Beispiele möglich, weil die Website:
 
-1. Eingaben verwendet, die von einem Angreifer erstellt worden sein könnten.
-2. Die Eingaben ohne Bereinigung in die Seite einbindet.
+1. Eingaben verwendet, die von einem Angreifer stammen könnten.
+2. Die Eingaben ohne Bereinigung in die Seite einfügt.
 
-In beiden Beispielen dient derselbe Weg zur Einschleusung der bösartigen Eingabe: der URL-Parameter. Angreifer können jedoch auch andere Wege nutzen.
+In beiden Beispielen dient derselbe Weg als Einfallstor für die schädliche Eingabe: der URL-Parameter. Angreifer können jedoch auch andere Wege nutzen.
 
-Betrachten wir beispielsweise einen Blog mit Kommentaren. Eine solche Website:
+Betrachten wir beispielsweise einen Blog mit Kommentaren. In einem solchen Fall:
 
-1. Erlaubt es allen, über ein {{htmlelement("form")}}-Element Kommentare einzureichen.
-2. Speichert die Kommentare in einer Datenbank.
-3. Bindet die Kommentare in Seiten ein, die sie anderen Benutzern bereitstellt.
+1. Erlaubt die Website allen Benutzern, über ein {{htmlelement("form")}}-Element Kommentare einzureichen.
+2. Speichert sie die Kommentare in einer Datenbank.
+3. Fügt sie die Kommentare in Seiten ein, die sie anderen Benutzern bereitstellt.
 
-Werden die Kommentare nicht bereinigt, können sie als Weg für XSS-Angriffe dienen. Diese Art von Angriff wird manchmal als _gespeichertes_ oder _persistentes_ XSS bezeichnet. Sie ist besonders schwerwiegend, da der infizierte Inhalt jedes Mal an alle Benutzer ausgeliefert wird, die die Seite aufrufen.
+Werden die Kommentare nicht bereinigt, können sie als Einfallstor für XSS dienen. Diese Art von Angriff wird auch als _gespeichertes_ oder _persistentes_ XSS bezeichnet. Sie ist besonders schwerwiegend, weil der infizierte Inhalt bei jedem Aufruf der Seite an alle Benutzer ausgeliefert wird.
 
 ### Clientseitiges und serverseitiges XSS
 
-Ein wesentlicher Unterschied zwischen den beiden Beispielen besteht darin, an welcher Stelle der Codebasis der Website der bösartige Code eingeschleust wird. Das hängt mit der Architektur der jeweiligen Website zusammen.
+Ein wesentlicher Unterschied zwischen den beiden Beispielen besteht darin, dass der schädliche Code an unterschiedlichen Stellen der Codebasis eingeschleust wird. Das spiegelt die jeweilige Architektur der Websites wider.
 
-Eine Website, die clientseitiges Rendering verwendet, etwa eine {{Glossary("SPA", "Single-Page-App")}}, verändert Seiten im Browser. Dafür nutzt sie Web-APIs wie [`document.createElement()`](/de/docs/Web/API/Document/createElement), entweder direkt oder indirekt über ein Framework wie React. Während dieses Vorgangs kann die XSS-Injektion stattfinden. Das sehen wir im ersten Beispiel: Ein auf der Seite ausgeführtes Skript weist den Wert des URL-Parameters der Eigenschaft [`Element.innerHTML`](/de/docs/Web/API/Element/innerHTML) zu, die den Wert als HTML-Code interpretiert. So wird der bösartige Code im Browser eingeschleust.
+Eine Website mit clientseitigem Rendering, etwa eine {{Glossary("SPA", "Single-Page-App")}}, verändert Seiten im Browser. Dazu verwendet sie Web-APIs wie [`document.createElement()`](/de/docs/Web/API/Document/createElement) – entweder direkt oder indirekt über ein Framework wie React. Während dieses Vorgangs kann eine XSS-Injektion stattfinden. Das geschieht im ersten Beispiel: Ein auf der Seite ausgeführtes Skript weist den Wert des URL-Parameters der Eigenschaft [`Element.innerHTML`](/de/docs/Web/API/Element/innerHTML) zu, die den Wert als HTML-Code interpretiert. So wird der schädliche Code im Browser eingeschleust.
 
-Eine Website mit serverseitigem Rendering erstellt Seiten auf dem Server, beispielsweise mit einem Framework wie Django oder Express. Meist werden dabei Werte in Seitenvorlagen eingefügt. Eine XSS-Injektion findet in diesem Fall auf dem Server während der Verarbeitung der Vorlage statt. Das sehen wir im zweiten Beispiel: Der Express-Code fügt den Wert des URL-Parameters in das zurückgegebene Dokument ein. Der XSS-Code wird anschließend ausgeführt, wenn der Browser die Seite verarbeitet.
+Eine Website mit serverseitigem Rendering erstellt Seiten auf dem Server, meist indem sie mithilfe eines Frameworks wie Django oder Express Werte in Seitenvorlagen einfügt. Eine XSS-Injektion findet in diesem Fall, wenn überhaupt, während der Verarbeitung der Vorlage auf dem Server statt. Das zeigt das zweite Beispiel: Der Express-Code fügt den Wert des URL-Parameters in das zurückgegebene Dokument ein. Der XSS-Code wird anschließend ausgeführt, wenn der Browser die Seite verarbeitet.
 
-In beiden Fällen ist der allgemeine Schutzansatz derselbe; der nächste Abschnitt erläutert ihn genauer. Die konkreten Werkzeuge und APIs unterscheiden sich jedoch.
+Der grundsätzliche Ansatz zur Abwehr ist in beiden Fällen derselbe. Im nächsten Abschnitt gehen wir näher darauf ein. Die konkreten Werkzeuge und APIs unterscheiden sich jedoch.
 
-## Schutzmaßnahmen gegen XSS
+## Schutz vor XSS
 
-Wenn Sie externe Eingaben in die Seiten Ihrer Website einbinden müssen, gibt es zwei wichtige Schutzmaßnahmen gegen XSS:
+Wenn Sie externe Eingaben in Seiten Ihrer Website einfügen müssen, gibt es zwei wesentliche Schutzmaßnahmen gegen XSS:
 
-1. Verwenden Sie _Output-Encoding_ und _Bereinigung_, damit Eingaben nicht ausführbar werden. Wenn Sie Inhalte im Browser rendern, können Sie mit der [Trusted Types API](/de/docs/Web/API/Trusted_Types_API) sicherstellen, dass Eingaben eine Bereinigungsfunktion durchlaufen, bevor sie in die Seite eingebunden werden.
-2. Verwenden Sie eine [Content Security Policy](/de/docs/Web/HTTP/Guides/CSP) (CSP), um dem Browser vorzugeben, welche JavaScript- oder CSS-Ressourcen er ausführen darf. Dies ist eine zusätzliche Schutzmaßnahme: Wenn die erste Maßnahme versagt und ausführbare Eingaben in eine Seite gelangen, sollte eine korrekt konfigurierte CSP verhindern, dass der Browser sie ausführt.
+1. Verwenden Sie _Ausgabekodierung_ und _Bereinigung_, damit Eingaben nicht ausführbar werden. Wenn Sie Inhalte im Browser rendern, können Sie mit der [Trusted Types API](/de/docs/Web/API/Trusted_Types_API) sicherstellen, dass Eingaben eine Bereinigungsfunktion durchlaufen, bevor sie in die Seite eingefügt werden.
+2. Verwenden Sie eine [Content Security Policy](/de/docs/Web/HTTP/Guides/CSP) (CSP), um dem Browser vorzugeben, welche JavaScript- oder CSS-Ressourcen er ausführen darf. Dies ist eine zusätzliche Schutzmaßnahme: Falls die erste Maßnahme versagt und ausführbare Eingaben auf eine Seite gelangen, sollte eine korrekt konfigurierte CSP verhindern, dass der Browser sie ausführt.
 
-### Output-Encoding
+### Ausgabekodierung
 
-Beim _Output-Encoding_ werden Zeichen in der Eingabezeichenfolge maskiert, die sie potenziell gefährlich machen. Dadurch werden sie als Text behandelt und nicht als Teil einer Sprache wie HTML.
+Bei der _Ausgabekodierung_ werden Zeichen in einer Eingabezeichenfolge, die potenziell gefährlich sind, maskiert. Dadurch werden sie als Text behandelt und nicht als Teil einer Sprache wie HTML interpretiert.
 
-Dies ist die richtige Wahl, wenn Sie Eingaben als Text behandeln möchten – beispielsweise, weil Ihre Website Vorlagen verwendet, die Eingaben in Inhalte einfügen, wie in diesem Auszug aus einer [Django-Vorlage](https://docs.djangoproject.com/en/stable/ref/templates/language/):
+Das ist die richtige Wahl, wenn Eingaben als Text behandelt werden sollen – etwa wenn Ihre Website Vorlagen verwendet, die Eingaben in Inhalte einfügen, wie in diesem Auszug aus einer [Django-Vorlage](https://docs.djangoproject.com/en/stable/ref/templates/language/):
 
 ```django
 <p>You searched for \{{ search_term }}.</p>
 ```
 
-Die meisten modernen Template-Engines führen Output-Encoding automatisch durch. Die Template-Engine von Django nimmt beispielsweise folgende Umwandlungen vor:
+Die meisten modernen Template-Engines führen die Ausgabekodierung automatisch durch. Die Template-Engine von Django nimmt beispielsweise folgende Umwandlungen vor:
 
-- `<` wird in `&lt;` umgewandelt.
+- `<` wird zu `&lt;`
 
-- `>` wird in `&gt;` umgewandelt.
+- `>` wird zu `&gt;`
 
-- `'` wird in `&#x27;` umgewandelt.
+- `'` wird zu `&#x27;`
 
-- `"` wird in `&quot;` umgewandelt.
+- `"` wird zu `&quot;`
 
-- `&` wird in `&amp;` umgewandelt.
+- `&` wird zu `&amp;`
 
-Wenn Sie also `<img src=x onerror=alert('XSS!')>` an die obige Django-Vorlage übergeben, wird die Eingabe in `&lt;img src=x onerror=alert(&#x27;XSS!&#x27;)&gt;` umgewandelt und als folgender Text angezeigt:
+Wenn Sie also `<img src=x onerror=alert('XSS!')>` an die obige Django-Vorlage übergeben, wird die Eingabe zu `&lt;img src=x onerror=alert(&#x27;XSS!&#x27;)&gt;` umgewandelt und als folgender Text angezeigt:
 
-> Ihre Suche nach &lt;img src=x onerror=alert('XSS!')&gt;.
+> Sie haben nach &lt;img src=x onerror=alert('XSS!')&gt; gesucht.
 
-Auch beim clientseitigen Rendering mit React werden in JSX eingebettete Werte automatisch kodiert. Betrachten wir beispielsweise eine JSX-Komponente wie diese:
+Auch beim clientseitigen Rendering mit React werden in JSX eingebettete Werte automatisch kodiert. Betrachten Sie beispielsweise diese JSX-Komponente:
 
 ```jsx
 import React from "react";
@@ -181,21 +181,21 @@ export function App(props) {
 }
 ```
 
-Wenn wir `<img src=x onerror=alert('XSS!')>` an `props.name` übergeben, wird es so gerendert:
+Wenn wir `<img src=x onerror=alert('XSS!')>` an `props.name` übergeben, wird Folgendes gerendert:
 
 > Hallo, &lt;img src=x onerror=alert('XSS!')&gt;!
 
-Eine der wichtigsten Maßnahmen zur Verhinderung von XSS-Angriffen besteht darin, eine bewährte Template-Engine mit zuverlässigem Output-Encoding zu verwenden. Lesen Sie deren Dokumentation, um mögliche Einschränkungen des gebotenen Schutzes zu verstehen.
+Eine der wichtigsten Maßnahmen zur Verhinderung von XSS-Angriffen ist die Verwendung einer bewährten Template-Engine mit zuverlässiger Ausgabekodierung. Lesen Sie deren Dokumentation, um mögliche Einschränkungen des angebotenen Schutzes zu verstehen.
 
 #### Dokumentkontexte
 
-Auch wenn Sie eine Template-Engine verwenden, die HTML automatisch kodiert, müssen Sie beachten, an welcher Stelle im Dokument Sie nicht vertrauenswürdige Inhalte einbinden. Angenommen, Sie haben eine Django-Vorlage wie diese:
+Selbst wenn Sie eine Template-Engine verwenden, die HTML automatisch kodiert, müssen Sie darauf achten, an welcher Stelle des Dokuments Sie nicht vertrauenswürdige Inhalte einfügen. Angenommen, Sie haben eine Django-Vorlage wie diese:
 
 ```django
 <div>\{{ my_input }}</div>
 ```
 
-In diesem Kontext befindet sich die Eingabe innerhalb von `<div>`-Tags und wird daher vom Browser als HTML interpretiert. Sie müssen sich also gegen den Fall schützen, dass `my_input` HTML mit ausführbarem Code enthält, etwa `<img src=x onerror="alert('XSS')">`. Das in Django integrierte Output-Encoding verhindert diesen Angriff, indem es Zeichen wie `<` und `>` als HTML-Entities `&lt;` und `&gt;` kodiert.
+In diesem Kontext befindet sich die Eingabe innerhalb von `<div>`-Tags, sodass der Browser sie als HTML interpretiert. Sie müssen sich daher gegen den Fall schützen, dass `my_input` HTML mit ausführbarem Code enthält, etwa `<img src=x onerror="alert('XSS')">`. Die in Django integrierte Ausgabekodierung verhindert diesen Angriff, indem sie Zeichen wie `<` und `>` als HTML-Entities `&lt;` und `&gt;` kodiert.
 
 Angenommen jedoch, die Vorlage sieht so aus:
 
@@ -204,38 +204,38 @@ Angenommen jedoch, die Vorlage sieht so aus:
 ```
 
 In diesem Kontext behandelt der Browser die Variable `my_input` als HTML-Attribut. Da Django Anführungszeichen kodiert (`"` → `&quot;`, `'` → `&#x27;`), wird die Payload `onmouseover="alert('XSS')"` nicht ausgeführt.
-Eine Payload ohne Anführungszeichen wie `onmouseover=alert(1)` (oder mit Backticks wie ``onmouseover=alert(`XSS`)``) wird jedoch weiterhin ausgeführt, da Attributwerte keine Anführungszeichen benötigen und Backticks standardmäßig nicht maskiert werden.
+Eine Payload ohne Anführungszeichen wie `onmouseover=alert(1)` (oder eine mit Backticks wie ``onmouseover=alert(`XSS`)``) wird dagegen weiterhin ausgeführt: Attributwerte müssen nicht in Anführungszeichen stehen, und Backticks werden standardmäßig nicht maskiert.
 
-Der Browser verarbeitet verschiedene Teile einer Webseite nach unterschiedlichen Regeln: HTML-Elemente und deren Inhalt, HTML-Attribute, Inline-Styles und Inline-Skripte. Welche Kodierung erforderlich ist, hängt davon ab, in welchem Kontext die Eingabe eingefügt wird.
+Der Browser verwendet unterschiedliche Regeln, um die verschiedenen Teile einer Webseite zu verarbeiten – HTML-Elemente und deren Inhalt, HTML-Attribute, Inline-Styles und Inline-Skripte. Welche Kodierung erforderlich ist, hängt vom Kontext ab, in den die Eingabe eingefügt wird.
 
-Was in einem Kontext sicher ist, kann in einem anderen unsicher sein. Deshalb müssen Sie den Kontext verstehen, in dem Sie nicht vertrauenswürdige Inhalte einbinden, und gegebenenfalls besondere Schutzmaßnahmen umsetzen.
+Was in einem Kontext sicher ist, kann in einem anderen unsicher sein. Deshalb müssen Sie den Kontext verstehen, in den Sie nicht vertrauenswürdige Inhalte einfügen, und die dafür erforderlichen besonderen Maßnahmen umsetzen.
 
-- **HTML-Kontexte**: Eingaben zwischen den Tags der meisten HTML-Elemente (mit Ausnahme von {{htmlelement("style")}} oder {{htmlelement("script")}}) werden als HTML interpretiert. Die Kodierung durch Template-Engines ist hauptsächlich auf diesen Kontext ausgerichtet.
-- **HTML-Attributkontexte**: Ob das Einfügen von Eingaben als HTML-Attributwerte sicher ist, hängt vom jeweiligen Attribut ab. Insbesondere Event-Handler-Attribute wie `onblur` sind unsicher. Das gilt auch für das Attribut [`src`](/de/docs/Web/HTML/Reference/Elements/iframe#src) des {{htmlelement("iframe")}}-Elements.
+- **HTML-Kontexte**: Eingaben zwischen den Tags der meisten HTML-Elemente (außer {{htmlelement("style")}} oder {{htmlelement("script")}}) werden als HTML interpretiert. Die Kodierung durch Template-Engines ist hauptsächlich auf diesen Kontext ausgerichtet.
+- **HTML-Attributkontexte**: Ob es sicher ist, Eingaben als HTML-Attributwerte einzufügen, hängt vom jeweiligen Attribut ab. Insbesondere Event-Handler-Attribute wie `onblur` sind unsicher; dasselbe gilt für das Attribut [`src`](/de/docs/Web/HTML/Reference/Elements/iframe#src) des {{htmlelement("iframe")}}-Elements.
 
-  Außerdem müssen Platzhalter für eingefügte Attributwerte in Anführungszeichen stehen. Andernfalls könnte ein Angreifer über den bereitgestellten Wert ein zusätzliches unsicheres Attribut einfügen. In dieser Vorlage steht der eingefügte Wert beispielsweise nicht in Anführungszeichen:
+  Außerdem müssen Platzhalter für eingefügte Attributwerte in Anführungszeichen stehen. Andernfalls kann ein Angreifer möglicherweise ein weiteres unsicheres Attribut in den bereitgestellten Wert einschleusen. In dieser Vorlage steht der eingefügte Wert nicht in Anführungszeichen:
 
   ```django example-bad
   <div class=\{{ my_class }}>...</div>
   ```
 
-  Ein Angreifer kann dies ausnutzen, um mit einer Eingabe wie `some_id onmouseover=alert(1)` ein Event-Handler-Attribut einzuschleusen. Setzen Sie den Platzhalter in Anführungszeichen, um den Angriff zu verhindern:
+  Ein Angreifer kann dies ausnutzen, um mit einer Eingabe wie `some_id onmouseover=alert(1)` ein Event-Handler-Attribut einzuschleusen. Um den Angriff zu verhindern, setzen Sie den Platzhalter in Anführungszeichen:
 
   ```django example-good
     <div class="\{{ my_class }}">...</div>
   ```
 
-- **JavaScript- und CSS-Kontexte**: Das Einfügen von Eingaben innerhalb von {{htmlelement("script")}}- oder {{htmlelement("style")}}-Tags ist fast immer unsicher.
+- **JavaScript- und CSS-Kontexte**: Eingaben innerhalb von {{htmlelement("script")}}- oder {{htmlelement("style")}}-Tags einzufügen, ist fast immer unsicher.
 
 ### Bereinigung
 
-Template-Engines ermöglichen es Entwicklern in der Regel, das Output-Encoding zu deaktivieren. Das ist nötig, wenn sie nicht vertrauenswürdige Inhalte als HTML statt als Text einfügen möchten. In Django deaktiviert beispielsweise der Filter [`safe`](https://docs.djangoproject.com/en/stable/ref/templates/language/#how-to-turn-it-off) das Output-Encoding; in React hat [`dangerouslySetInnerHTML`](https://react.dev/reference/react-dom/components/common#dangerously-setting-the-inner-html) denselben Effekt.
+Template-Engines erlauben Entwicklern in der Regel, die Ausgabekodierung zu deaktivieren. Das ist erforderlich, wenn Entwickler nicht vertrauenswürdige Inhalte als HTML statt als Text einfügen möchten. In Django deaktiviert beispielsweise der Filter [`safe`](https://docs.djangoproject.com/en/stable/ref/templates/language/#how-to-turn-it-off) die Ausgabekodierung; in React hat [`dangerouslySetInnerHTML`](https://react.dev/reference/react-dom/components/common#dangerously-setting-the-inner-html) denselben Effekt.
 
-In diesem Fall müssen die Entwickler durch Bereinigung sicherstellen, dass der Inhalt unbedenklich ist.
+In diesem Fall müssen die Entwickler durch Bereinigung selbst sicherstellen, dass der Inhalt unbedenklich ist.
 
-Bei der _Bereinigung_ werden unsichere Bestandteile aus einer HTML-Zeichenfolge entfernt, beispielsweise {{htmlelement("script")}}-Tags oder Inline-Event-Handler. Da eine korrekte Bereinigung ebenso schwierig ist wie korrektes Output-Encoding, empfiehlt sich dafür eine bewährte Bibliothek eines Drittanbieters. [DOMPurify](https://github.com/cure53/DOMPurify) wird von vielen Fachleuten empfohlen, darunter [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html#html-sanitization).
+_Bereinigung_ bezeichnet das Entfernen unsicherer Bestandteile aus einer HTML-Zeichenfolge, beispielsweise von {{htmlelement("script")}}-Tags oder Inline-Event-Handlern. Da eine korrekte Bereinigung ebenso schwierig ist wie eine korrekte Ausgabekodierung, empfiehlt es sich, dafür eine bewährte Bibliothek eines Drittanbieters zu verwenden. [DOMPurify](https://github.com/cure53/DOMPurify) wird von vielen Fachleuten empfohlen, darunter [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html#html-sanitization).
 
-Betrachten wir beispielsweise eine HTML-Zeichenfolge wie diese:
+Betrachten Sie beispielsweise diese HTML-Zeichenfolge:
 
 ```html
 <div>
@@ -246,7 +246,7 @@ Betrachten wir beispielsweise eine HTML-Zeichenfolge wie diese:
 </div>
 ```
 
-Wenn wir sie an DOMPurify übergeben, gibt es Folgendes zurück:
+Wenn wir sie an DOMPurify übergeben, wird Folgendes zurückgegeben:
 
 ```html
 <div>
@@ -256,13 +256,13 @@ Wenn wir sie an DOMPurify übergeben, gibt es Folgendes zurück:
 
 ### Trusted Types
 
-Eine Funktion zur Bereinigung einer Eingabezeichenfolge zu haben, ist eine Sache. Alle Stellen in einer Codebasis zu finden, an denen Eingabezeichenfolgen bereinigt werden müssen, kann jedoch selbst sehr schwierig sein.
+Eine Funktion zu haben, die eine Eingabezeichenfolge bereinigen kann, ist eine Sache. Alle Stellen in einer Codebasis zu finden, an denen Eingabezeichenfolgen bereinigt werden müssen, kann jedoch selbst eine sehr schwierige Aufgabe sein.
 
-Wenn Sie clientseitiges Rendering im Browser implementieren, gibt es mehrere Web-APIs, deren Verwendung mit nicht bereinigten, nicht vertrauenswürdigen Inhalten unsicher ist.
+Wenn Sie clientseitiges Rendering im Browser implementieren, gibt es eine Reihe von Web-APIs, deren Verwendung mit nicht bereinigten, nicht vertrauenswürdigen Inhalten unsicher ist.
 
 Die folgenden APIs interpretieren beispielsweise ihre Zeichenfolgenargumente als HTML und verwenden sie, um das DOM der Seite zu aktualisieren:
 
-- [`Element.innerHTML`](/de/docs/Web/API/Element/innerHTML) (wird auch intern von Reacts `dangerouslySetInnerHTML` verwendet)
+- [`Element.innerHTML`](/de/docs/Web/API/Element/innerHTML) (wird intern auch von Reacts `dangerouslySetInnerHTML` verwendet)
 - [`Element.outerHTML`](/de/docs/Web/API/Element/outerHTML)
 - [`Element.insertAdjacentHTML()`](/de/docs/Web/API/Element/insertAdjacentHTML)
 - [`Document.write()`](/de/docs/Web/API/Document/write)
@@ -272,9 +272,9 @@ Andere APIs führen ihre Argumente direkt als JavaScript aus. Beispiele dafür s
 - [`eval()`](/de/docs/Web/JavaScript/Reference/Global_Objects/eval)
 - [`Window.setTimeout()`](/de/docs/Web/API/Window/setTimeout) und [`Window.setInterval()`](/de/docs/Web/API/Window/setInterval)
 
-Mit der [Trusted Types API](/de/docs/Web/API/Trusted_Types_API) können Entwickler sicherstellen, dass Eingaben stets bereinigt werden, bevor sie an eine dieser APIs übergeben werden.
+Mit der [Trusted Types API](/de/docs/Web/API/Trusted_Types_API) können Entwickler sicherstellen, dass Eingaben immer bereinigt werden, bevor sie an eine dieser APIs übergeben werden.
 
-Der Schlüssel zur Durchsetzung von Trusted Types ist die CSP-Direktive [`require-trusted-types-for`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for). Wenn diese Direktive gesetzt ist, löst die Übergabe von Zeichenfolgenargumenten an unsichere APIs eine Ausnahme aus:
+Entscheidend für die Durchsetzung von Trusted Types ist die CSP-Direktive [`require-trusted-types-for`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for). Wenn diese Direktive gesetzt ist, löst die Übergabe von Zeichenfolgenargumenten an unsichere APIs eine Ausnahme aus:
 
 ```js example-bad
 const userInput = "I might be XSS";
@@ -283,7 +283,7 @@ const element = document.querySelector("#container");
 element.innerHTML = userInput; // Throws a TypeError
 ```
 
-Stattdessen müssen Entwickler einen _Trusted Type_ an eine dieser APIs übergeben. Ein Trusted Type ist ein Objekt, das aus einer Zeichenfolge durch ein [`TrustedTypePolicy`](/de/docs/Web/API/TrustedTypePolicy)-Objekt erstellt wird, dessen Implementierung die Entwickler festlegen. Zum Beispiel:
+Stattdessen müssen Entwickler einen _Trusted Type_ an eine dieser APIs übergeben. Ein Trusted Type ist ein Objekt, das aus einer Zeichenfolge durch ein [`TrustedTypePolicy`](/de/docs/Web/API/TrustedTypePolicy)-Objekt erzeugt wird. Dessen Implementierung legen die Entwickler fest. Zum Beispiel:
 
 ```js example-good
 // Create a policy that can create TrustedHTML values
@@ -300,23 +300,21 @@ element.innerHTML = trustedHTML;
 ```
 
 > [!NOTE]
-> Die Trusted Types API stellt keine Bereinigungsfunktion bereit. Sie ist ein Framework, mit dem Entwickler sicherstellen können, dass eine von ihnen bereitgestellte Bereinigungsfunktion aufgerufen wurde. Im obigen Beispiel verwenden die Entwickler innerhalb des Trusted-Types-Frameworks DOMPurify zur Bereinigung von HTML für entsprechende APIs.
-
-Die Trusted Types API wird noch nicht browserübergreifend ausreichend unterstützt. Sobald dies der Fall ist, wird sie eine wichtige Schutzmaßnahme gegen DOM-basierte XSS-Angriffe sein.
+> Die Trusted Types API stellt keine Bereinigungsfunktion bereit. Sie ist ein Framework, mit dem Entwickler sicherstellen können, dass eine von ihnen bereitgestellte Bereinigungsfunktion aufgerufen wurde. Im obigen Beispiel verwenden die Entwickler DOMPurify innerhalb des Trusted-Types-Frameworks zur Bereinigung von HTML für entsprechende Einfügestellen.
 
 ### Eine CSP einsetzen
 
-Output-Encoding und Bereinigung sollen verhindern, dass bösartige Skripte in die Seiten einer Website gelangen. Eine Hauptaufgabe einer Content Security Policy besteht darin, die Ausführung bösartiger Skripte zu verhindern, selbst wenn sie auf den Seiten vorhanden sind. Sie dient also als zusätzliche Absicherung, falls die anderen Schutzmaßnahmen versagen.
+Ausgabekodierung und Bereinigung sollen verhindern, dass schädliche Skripte auf die Seiten einer Website gelangen. Eine der Hauptaufgaben einer Content Security Policy besteht darin, die Ausführung schädlicher Skripte zu verhindern, selbst wenn sie sich bereits auf einer Seite befinden. Sie dient also als zusätzliche Absicherung, falls die anderen Schutzmaßnahmen versagen.
 
-Der empfohlene Ansatz zur Eindämmung von XSS mithilfe einer CSP ist eine [strikte CSP](/de/docs/Web/HTTP/Guides/CSP#strict_csp). Sie verwendet einen [Nonce](/de/docs/Web/HTTP/Guides/CSP#nonces) oder einen [Hash](/de/docs/Web/HTTP/Guides/CSP#hashes), um dem Browser anzuzeigen, welche Skripte im Dokument erwartet werden. Gelingt es einem Angreifer, bösartige `<script>`-Elemente einzufügen, fehlt ihnen der passende {{Glossary("Nonce", "Nonce")}} oder Hash, und der Browser führt sie nicht aus. Außerdem werden verschiedene verbreitete Wege für XSS-Angriffe vollständig unterbunden: Inline-Event-Handler, `javascript:`-URLs und APIs wie `eval()`, die ihre Argumente als JavaScript ausführen.
+Zur Eindämmung von XSS mit einer CSP wird eine [strenge CSP](/de/docs/Web/HTTP/Guides/CSP#strict_csp) empfohlen. Sie verwendet eine [Nonce](/de/docs/Web/HTTP/Guides/CSP#nonces) oder einen [Hash](/de/docs/Web/HTTP/Guides/CSP#hashes), um dem Browser mitzuteilen, welche Skripte im Dokument erwartet werden. Gelingt es einem Angreifer, schädliche `<script>`-Elemente einzufügen, fehlt ihnen die richtige {{Glossary("Nonce", "Nonce")}} oder der richtige Hash, und der Browser führt sie nicht aus. Darüber hinaus werden verschiedene häufige XSS-Angriffswege vollständig unterbunden: Inline-Event-Handler, `javascript:`-URLs und APIs wie `eval()`, die ihre Argumente als JavaScript ausführen.
 
 ## Checkliste der Schutzmaßnahmen
 
-- Verwenden Sie beim Einfügen von Eingaben in eine Seite – ob im Browser oder auf dem Server – eine Template-Engine, die Output-Encoding durchführt.
-- Beachten Sie, in welchem Kontext Sie Eingaben einfügen, und stellen Sie sicher, dass in diesem Kontext die passende Ausgabekodierung erfolgt.
-- Wenn Sie Eingaben als HTML einbinden müssen, bereinigen Sie sie mit einer bewährten Bibliothek. Wenn Sie dies im Browser tun, verwenden Sie das Trusted-Types-Framework, um sicherzustellen, dass Ihre Bereinigungsfunktion die Eingaben verarbeitet.
-- Implementieren Sie eine strikte CSP.
+- Wenn Sie Eingaben im Browser oder auf dem Server in eine Seite einfügen, verwenden Sie eine Template-Engine, die Ausgabekodierung durchführt.
+- Achten Sie auf den Kontext, in den Sie Eingaben einfügen, und stellen Sie sicher, dass dort die passende Ausgabekodierung erfolgt.
+- Wenn Sie Eingaben als HTML einfügen müssen, bereinigen Sie sie mit einer bewährten Bibliothek. Erfolgt dies im Browser, verwenden Sie das Trusted-Types-Framework, um sicherzustellen, dass Ihre Bereinigungsfunktion die Eingaben verarbeitet.
+- Implementieren Sie eine strenge CSP.
 
 ## Siehe auch
 
-- [Spickzettel zur Verhinderung von Cross-Site-Scripting](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) auf [owasp.org](https://owasp.org/)
+- [Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) auf [owasp.org](https://owasp.org/)

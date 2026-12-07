@@ -1,70 +1,70 @@
 ---
-title: Versionshinweise zu Firefox 163 für Entwickler (Nightly)
-short-title: Firefox 163 (Nightly)
+title: Versionshinweise für Entwickler zu Firefox 163 (Beta)
+short-title: Firefox 163 (Beta)
 slug: Mozilla/Firefox/Releases/163
 l10n:
-  sourceCommit: 5b678632840c829c7f0ac157372e46cfcb60bc91
+  sourceCommit: 162155a37a57fc2ac6fab1f70d51ecd2d7e0b53d
 ---
 
-Dieser Artikel informiert über Änderungen in Firefox 163, die für Entwickler relevant sind.
-Firefox 163 ist die aktuelle [Nightly-Version von Firefox](https://www.firefox.com/en-US/channel/desktop/#nightly) und erscheint am [12. Januar 2027](https://whattrainisitnow.com/release/?version=163).
+Dieser Artikel informiert über Änderungen in Firefox 163, die Entwickler betreffen.
+Firefox 163 ist die aktuelle [Betaversion von Firefox](https://www.firefox.com/en-US/channel/desktop/#beta) und erscheint am [12. Januar 2027](https://whattrainisitnow.com/release/?version=163).
 
 > [!NOTE]
-> Die Versionshinweise für diese Firefox-Version werden noch bearbeitet.
+> Die Versionshinweise für diese Firefox-Version sind noch in Arbeit.
 
-<!-- Authors: Please uncomment any headings you are writing notes for -->
+<!-- Autoren: Bitte entfernen Sie die Kommentarzeichen bei allen Überschriften, zu denen Sie Hinweise verfassen. -->
 
 ## Änderungen für Webentwickler
 
-<!-- ### Developer Tools -->
+<!-- ### Entwicklerwerkzeuge -->
 
 <!-- ### HTML -->
 
-<!-- No notable changes. -->
+<!-- Keine nennenswerten Änderungen. -->
 
-<!-- #### Removals -->
+<!-- #### Entfernungen -->
 
 <!-- ### MathML -->
 
-<!-- #### Removals -->
+<!-- #### Entfernungen -->
 
 <!-- ### SVG -->
 
-<!-- #### Removals -->
+<!-- #### Entfernungen -->
 
 <!-- ### CSS -->
 
-<!-- #### Removals -->
+<!-- #### Entfernungen -->
 
 <!-- ### JavaScript -->
 
-<!-- No notable changes. -->
+<!-- Keine nennenswerten Änderungen. -->
 
-<!-- #### Removals -->
+<!-- #### Entfernungen -->
 
 <!-- ### HTTP -->
 
-<!-- #### Removals -->
+<!-- #### Entfernungen -->
 
-<!-- ### Security -->
+<!-- ### Sicherheit -->
 
-<!-- #### Removals -->
+<!-- #### Entfernungen -->
 
 <!-- ### APIs -->
 
 <!-- #### DOM -->
 
-<!-- #### Media, WebRTC, and Web Audio -->
+<!-- #### Medien, WebRTC und Web Audio -->
 
-<!-- #### Removals -->
+<!-- #### Entfernungen -->
 
 <!-- ### WebAssembly -->
 
-<!-- #### Removals -->
+<!-- #### Entfernungen -->
 
-<!-- ### WebDriver conformance (WebDriver BiDi, Marionette) -->
+<!-- ### WebDriver-Konformität (WebDriver BiDi, Marionette) -->
 
-<!-- #### General -->
+<!-- #### Allgemeines -->
 
 <!-- #### WebDriver BiDi -->
 
@@ -72,12 +72,12 @@ Firefox 163 ist die aktuelle [Nightly-Version von Firefox](https://www.firefox.c
 
 ## Änderungen für Add-on-Entwickler
 
-<!-- ### Removals -->
+<!-- ### Entfernungen -->
 
-<!-- ### Other -->
+<!-- ### Sonstiges -->
 
 ## Experimentelle Webfunktionen
 
 Diese Funktionen sind in Firefox 163 enthalten, aber standardmäßig deaktiviert.
-Um sie auszuprobieren, suchen Sie auf der Seite `about:config` nach der jeweiligen Einstellung und setzen Sie sie auf `true`.
+Um sie auszuprobieren, suchen Sie auf der Seite `about:config` nach der entsprechenden Einstellung und setzen Sie sie auf `true`.
 Weitere solche Funktionen finden Sie auf der Seite [Experimentelle Funktionen](/de/docs/Mozilla/Firefox/Experimental_features).

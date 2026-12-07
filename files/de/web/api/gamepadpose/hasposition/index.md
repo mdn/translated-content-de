@@ -3,12 +3,12 @@ title: "GamepadPose: hasPosition-Eigenschaft"
 short-title: hasPosition
 slug: Web/API/GamepadPose/hasPosition
 l10n:
-  sourceCommit: b6984118ac9482e683a654edfefa4b426ca3c7ca
+  sourceCommit: 2eb93d648e77aba083dff71b6a2e3fa115fc41e3
 ---
 
-{{APIRef("WebVR API")}}{{SeeCompatTable}}
+{{APIRef("WebVR API")}}{{non-standard_header}}
 
-Die schreibgeschützte Eigenschaft **`hasPosition`** des [`GamepadPose`](/de/docs/Web/API/GamepadPose)-Interfaces gibt einen booleschen Wert zurück, der angibt, ob das [`Gamepad`](/de/docs/Web/API/Gamepad) die Möglichkeit hat, Positionsinformationen zu verfolgen und zurückzugeben.
+Die schreibgeschützte Eigenschaft **`hasPosition`** des Interfaces [`GamepadPose`](/de/docs/Web/API/GamepadPose) gibt einen booleschen Wert zurück, der angibt, ob das [`Gamepad`](/de/docs/Web/API/Gamepad) Positionsinformationen erfassen und zurückgeben kann.
 
 ## Wert
 
@@ -16,7 +16,7 @@ Ein boolescher Wert.
 
 ## Beispiele
 
-TBD
+Noch zu ergänzen.
 
 ## Spezifikationen
 

@@ -3,16 +3,16 @@ title: "Gamepad: hapticActuators-Eigenschaft"
 short-title: hapticActuators
 slug: Web/API/Gamepad/hapticActuators
 l10n:
-  sourceCommit: 3020adac456187cf18edeb20613482fb73b38c1e
+  sourceCommit: 2eb93d648e77aba083dff71b6a2e3fa115fc41e3
 ---
 
-{{APIRef("Gamepad")}}{{SeeCompatTable}}
+{{APIRef("Gamepad")}}{{non-standard_header}}
 
-Die **`hapticActuators`** schreibgeschützte Eigenschaft des [`Gamepad`](/de/docs/Web/API/Gamepad)-Interfaces gibt ein Array zurück, das [`GamepadHapticActuator`](/de/docs/Web/API/GamepadHapticActuator)-Objekte enthält. Jedes dieser Objekte repräsentiert eine verfügbare haptische Feedback-Hardware des Controllers.
+Die schreibgeschützte Eigenschaft **`hapticActuators`** des [`Gamepad`](/de/docs/Web/API/Gamepad)-Interfaces gibt ein Array mit [`GamepadHapticActuator`](/de/docs/Web/API/GamepadHapticActuator)-Objekten zurück. Jedes dieser Objekte repräsentiert Hardware für haptisches Feedback, die auf dem Controller verfügbar ist.
 
 ## Wert
 
-Ein Array, das [`GamepadHapticActuator`](/de/docs/Web/API/GamepadHapticActuator)-Objekte enthält.
+Ein Array mit [`GamepadHapticActuator`](/de/docs/Web/API/GamepadHapticActuator)-Objekten.
 
 ## Beispiele
 

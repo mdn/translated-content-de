@@ -3,10 +3,10 @@ title: "`background-position` CSS property"
 short-title: background-position
 slug: Web/CSS/Reference/Properties/background-position
 l10n:
-  sourceCommit: d4dc9d899ebec0e9c22a5bb9229f39f33457d8df
+  sourceCommit: c9bd79b922249ab12372c2aaba4effbe7caf12ad
 ---
 
-Die **`background-position`** [CSS](/de/docs/Web/CSS) Eigenschaft legt die Anfangsposition für jedes Hintergrundbild fest.
+Die [CSS](/de/docs/Web/CSS)-Eigenschaft **`background-position`** legt die Ausgangsposition für jedes Hintergrundbild fest.
 
 {{InteractiveExample("CSS Demo: background-position")}}
 
@@ -88,60 +88,60 @@ background-position: unset;
 
 ### Werte
 
-Diese Eigenschaft wird als ein oder mehrere kommagetrennte `<position>`-Werte angegeben:
+Diese Eigenschaft wird durch einen oder mehrere durch Kommas getrennte `<position>`-Werte angegeben:
 
 - `<position>`
-  - : Ein {{cssxref("&lt;position&gt;")}}. Eine zweidimensionale Koordinate, bestehend aus ein bis zwei Versätzen und optional ein bis zwei Versatzseiten, die verwendet wird, um einen Ort relativ zu den Rändern eines Elementrahmens festzulegen.
+  - : Ein {{cssxref("&lt;position&gt;")}}. Eine zweidimensionale Koordinate aus einem oder zwei Versatzwerten und optional einer oder zwei Seiten, auf die sich der Versatz bezieht. Sie legt eine Position relativ zu den Kanten der Box eines Elements fest.
 
 ## Beschreibung
 
-Die `background-position`-Eigenschaft legt die Anfangsposition für jedes Hintergrundbild fest. Die Position ist relativ zur Positionsebene, die durch {{cssxref("background-origin")}} festgelegt wird.
+Die Eigenschaft `background-position` legt die Ausgangsposition für jedes Hintergrundbild fest. Die Position ist relativ zu dem durch {{cssxref("background-origin")}} festgelegten Positionierungsbereich.
 
-Der Wert wird als Liste von kommagetrennten Bildpositionen angegeben, wobei jede Bildposition mit einem bis vier Werten definiert ist. Wenn zwei Nicht-Schlüsselwort-Werte verwendet werden, repräsentiert der erste Wert die horizontale Position und der zweite die vertikale Position. Wenn nur ein Wert angegeben wird, wird der zweite Wert als `center` angenommen. Wenn drei oder vier Werte verwendet werden, sind die Längen-Prozentwerte Versätze für die vorangehenden Schlüsselwortwerte.
+Der Wert wird als Liste von durch Kommas getrennten Bildpositionen angegeben. Jede Bildposition wird durch einen bis vier Werte definiert. Werden zwei Werte verwendet, die keine Schlüsselwörter sind, gibt der erste die horizontale und der zweite die vertikale Position an. Wird nur ein Wert angegeben, wird für den zweiten Wert `center` angenommen. Werden drei oder vier Werte verwendet, geben die Längen- oder Prozentwerte den Versatz für die jeweils vorangehenden Schlüsselwörter an.
 
-- 1-Wert-Syntax
-  - : Der Wert kann sein:
-    - Der Schlüsselwert `center`, der das Bild zentriert.
-    - Einer der Schlüsselwerte `top`, `left`, `bottom` oder `right`. Dies legt eine Kante fest, gegen die das Element platziert werden soll. Die andere Dimension wird dann auf 50% gesetzt, sodass das Element in der Mitte der angegebenen Kante platziert wird.
-    - Ein {{cssxref("&lt;length&gt;")}} oder {{cssxref("&lt;percentage&gt;")}}. Dies gibt die X-Koordinate relativ zur linken Kante an, wobei die Y-Koordinate auf 50% gesetzt wird.
+- Syntax mit einem Wert
+  - : Der Wert kann Folgendes sein:
+    - Das Schlüsselwort `center`, das das Bild zentriert.
+    - Eines der Schlüsselwörter `top`, `left`, `bottom` oder `right`. Es gibt die Kante an, an der das Bild platziert wird. Für die andere Dimension wird 50 % angenommen, sodass das Bild mittig an der angegebenen Kante platziert wird.
+    - Ein {{cssxref("&lt;length&gt;")}}- oder {{cssxref("&lt;percentage&gt;")}}-Wert. Er gibt die X-Koordinate relativ zur linken Kante an; die Y-Koordinate wird auf 50 % gesetzt.
 
-- 2-Wert-Syntax
-  - : Ein Wert definiert X und der andere Y. Jeder Wert kann sein:
-    - Einer der Schlüsselwerte `top`, `left`, `bottom` oder `right`. Wenn `left` oder `right` angegeben ist, definiert dies X und der andere angegebene Wert definiert Y. Wenn `top` oder `bottom` angegeben ist, definiert dies Y und der andere Wert definiert X.
-    - Ein {{cssxref("&lt;length&gt;")}} oder {{cssxref("&lt;percentage&gt;")}}. Wenn der andere Wert `left` oder `right` ist, definiert dieser Wert Y, relativ zur oberen Kante. Wenn der andere Wert `top` oder `bottom` ist, definiert dieser Wert X, relativ zur linken Kante. Wenn beide Werte `<length>` oder `<percentage>`-Werte sind, definiert der erste X und der zweite Y.
-    - Beachten Sie: Wenn ein Wert `top` oder `bottom` ist, kann der andere Wert nicht `top` oder `bottom` sein. Wenn ein Wert `left` oder `right` ist, kann der andere Wert nicht `left` oder `right` sein. Das bedeutet z. B., dass `top top` und `left right` nicht gültig sind.
-    - Reihenfolge: Beim Kombinieren von Schlüsselwörtern ist die Platzierung nicht wichtig, da der Browser sie neu anordnen kann; die Werte `top left` und `left top` führen zum gleichen Ergebnis. Beim Kombinieren von {{cssxref("&lt;length&gt;")}} oder {{cssxref("&lt;percentage&gt;")}} mit einem Schlüsselwort ist die Platzierung wichtig: Der Wert, der X definiert, sollte zuerst kommen, gefolgt von Y, sodass beispielsweise der Wert `right 20px` gültig ist, während `20px right` ungültig ist. Die Werte `left 20%` und `20% bottom` sind gültig, da X- und Y-Werte klar definiert sind und die Platzierung korrekt ist.
-    - Der Standardwert ist `left top` oder `0% 0%`.
+- Syntax mit zwei Werten
+  - : Ein Wert definiert X, der andere Y. Jeder Wert kann Folgendes sein:
+    - Eines der Schlüsselwörter `top`, `left`, `bottom` oder `right`. Wird `left` oder `right` angegeben, definiert dieses Schlüsselwort X und der andere Wert Y. Wird `top` oder `bottom` angegeben, definiert dieses Schlüsselwort Y und der andere Wert X.
+    - Ein {{cssxref("&lt;length&gt;")}}- oder {{cssxref("&lt;percentage&gt;")}}-Wert. Ist der andere Wert `left` oder `right`, definiert dieser Wert Y relativ zur oberen Kante. Ist der andere Wert `top` oder `bottom`, definiert dieser Wert X relativ zur linken Kante. Sind beide Werte `<length>`- oder `<percentage>`-Werte, definiert der erste X und der zweite Y.
+    - Beachten Sie: Ist ein Wert `top` oder `bottom`, darf der andere nicht ebenfalls `top` oder `bottom` sein. Ist ein Wert `left` oder `right`, darf der andere nicht ebenfalls `left` oder `right` sein. Daher sind beispielsweise `top top` und `left right` ungültig.
+    - Reihenfolge: Bei zwei Schlüsselwörtern ist die Reihenfolge unerheblich, da der Browser sie umordnen kann. `top left` und `left top` führen zum selben Ergebnis. Wird ein {{cssxref("&lt;length&gt;")}}- oder {{cssxref("&lt;percentage&gt;")}}-Wert mit einem Schlüsselwort kombiniert, ist die Reihenfolge wichtig: Der Wert für X muss vor dem Wert für Y stehen. Beispielsweise ist `right 20px` gültig, `20px right` dagegen ungültig. `left 20%` und `20% bottom` sind gültig, da die X- und Y-Werte eindeutig bestimmt und korrekt angeordnet sind.
+    - Der Standardwert ist `left top` beziehungsweise `0% 0%`.
 
-- 3-Wert-Syntax
-  - : Zwei Werte sind Schlüsselwörter und der dritte ist der Versatz für den vorhergehenden Wert:
-    - Der erste Wert ist einer der Schlüsselwerte `top`, `left`, `bottom`, `right` oder `center`. Wenn `left` oder `right` hier angegeben sind, definiert dies X. Wenn `top` oder `bottom` angegeben sind, definiert dies Y und der andere Schlüsselwert definiert X.
-    - Der {{cssxref("&lt;length&gt;")}} oder {{cssxref("&lt;percentage&gt;")}}-Wert, wenn es der zweite Wert ist, ist der Versatz für den ersten Wert. Wenn es der dritte Wert ist, ist es der Versatz für den zweiten Wert.
-    - Der einzelne Längen- oder Prozentsatzwert ist ein Versatz für den vorausgehenden Schlüsselwert. Die Kombination eines Schlüsselwerts mit zwei {{cssxref("&lt;length&gt;")}} oder {{cssxref("&lt;percentage&gt;")}}-Werten ist nicht gültig.
+- Syntax mit drei Werten
+  - : Zwei Werte sind Schlüsselwörter; der dritte gibt den Versatz für den vorangehenden Wert an:
+    - Der erste Wert ist eines der Schlüsselwörter `top`, `left`, `bottom`, `right` oder `center`. Steht hier `left` oder `right`, definiert es X. Steht hier `top` oder `bottom`, definiert es Y und das andere Schlüsselwort X.
+    - Steht der {{cssxref("&lt;length&gt;")}}- oder {{cssxref("&lt;percentage&gt;")}}-Wert an zweiter Stelle, gibt er den Versatz für den ersten Wert an. Steht er an dritter Stelle, gibt er den Versatz für den zweiten Wert an.
+    - Der einzige Längen- oder Prozentwert gibt den Versatz für das vorangehende Schlüsselwort an. Die Kombination aus einem Schlüsselwort und zwei {{cssxref("&lt;length&gt;")}}- oder {{cssxref("&lt;percentage&gt;")}}-Werten ist ungültig.
 
-- 4-Wert-Syntax
-  - : Die ersten und dritten Werte sind Schlüsselwerte, die X und Y definieren. Die zweiten und vierten Werte sind Versätze für die vorangehenden X- und Y-Schlüsselwerte:
-    - Die ersten und dritten Werte sind gleich einem der Schlüsselwerte `top`, `left`, `bottom` oder `right`. Wenn `left` oder `right` für den ersten Wert angegeben ist, definiert dies X und der andere Wert definiert Y. Wenn `top` oder `bottom` für den ersten Wert angegeben ist, definiert dies Y und der andere Schlüsselwert definiert X.
-    - Die zweiten und vierten Werte sind {{cssxref("&lt;length&gt;")}} oder {{cssxref("&lt;percentage&gt;")}}-Werte. Der zweite Wert ist der Versatz für das erste Schlüsselwort. Der vierte Wert ist der Versatz für das zweite Schlüsselwort.
+- Syntax mit vier Werten
+  - : Der erste und der dritte Wert sind Schlüsselwörter, die X und Y definieren. Der zweite und der vierte Wert geben den Versatz für das jeweils vorangehende Schlüsselwort an:
+    - Der erste und der dritte Wert sind jeweils eines der Schlüsselwörter `top`, `left`, `bottom` oder `right`. Ist der erste Wert `left` oder `right`, definiert er X und das andere Schlüsselwort Y. Ist der erste Wert `top` oder `bottom`, definiert er Y und das andere Schlüsselwort X.
+    - Der zweite und der vierte Wert sind {{cssxref("&lt;length&gt;")}}- oder {{cssxref("&lt;percentage&gt;")}}-Werte. Der zweite Wert gibt den Versatz für das erste Schlüsselwort an, der vierte den Versatz für das zweite.
 
-### Zu Prozentwerten
+### Prozentangaben
 
-Der prozentuale Versatz der angegebenen Position des Hintergrundbildes ist relativ zum Container. Ein Wert von 0% bedeutet, dass die linke (oder obere) Kante des Hintergrundbildes mit der entsprechenden linken (oder oberen) Kante des Containers ausgerichtet ist, oder dass die 0%-Marke des Bildes an der 0%-Marke des Containers ist. Ein Wert von 100% bedeutet, dass die _rechte_ (oder _untere_) Kante des Hintergrundbildes mit der _rechten_ (oder _unteren_) Kante des Containers ausgerichtet ist, oder dass die 100%-Marke des Bildes an der 100%-Marke des Containers ist. Somit zentriert ein Wert von 50% das Hintergrundbild horizontal oder vertikal, da die 50%-Marke des Bildes an der 50%-Marke des Containers ist. Ähnlich bedeutet `background-position: 25% 75%`, dass der Punkt auf dem Bild, der 25% von links und 75% von oben entfernt ist, an dem Punkt des Containers platziert wird, der 25% von der linken Seite des Containers und 75% von oben entfernt ist.
+Der prozentuale Positionsversatz eines Hintergrundbilds bezieht sich auf den Container. Ein Wert von 0 % bedeutet, dass die linke beziehungsweise obere Kante des Hintergrundbilds an der entsprechenden Kante des Containers ausgerichtet ist: Die 0-%-Markierung des Bilds liegt auf der 0-%-Markierung des Containers. Ein Wert von 100 % bedeutet, dass die _rechte_ beziehungsweise _untere_ Kante des Hintergrundbilds an der entsprechenden Kante des Containers ausgerichtet ist: Die 100-%-Markierung des Bilds liegt auf der 100-%-Markierung des Containers. Ein Wert von 50 % zentriert das Hintergrundbild daher horizontal beziehungsweise vertikal, da die 50-%-Markierung des Bilds auf der 50-%-Markierung des Containers liegt. Entsprechend bedeutet `background-position: 25% 75%`, dass der Punkt im Bild, der 25 % vom linken und 75 % vom oberen Bildrand entfernt ist, an dem Punkt im Container platziert wird, der 25 % vom linken und 75 % vom oberen Containerrand entfernt ist.
 
-Im Wesentlichen wird die Abmessung des Hintergrundbildes von der entsprechenden Containerabmessung _subtrahiert_ und ein Prozentsatz des resultierenden Werts wird als direkter Versatz von der linken (oder oberen) Kante verwendet.
+Im Wesentlichen wird die Abmessung des Hintergrundbilds von der entsprechenden Abmessung des Containers _abgezogen_. Ein Prozentsatz des Ergebnisses wird dann als direkter Versatz von der linken beziehungsweise oberen Kante verwendet.
 
 ```plain
 (container width - image width) * (position x%) = (x offset value)
 (container height - image height) * (position y%) = (y offset value)
 ```
 
-Nehmen wir die X-Achse als Beispiel, sagen wir, wir haben ein Bild, das 300px breit ist und wir verwenden es in einem Container, der 100px breit ist, mit `background-size` auf Auto gesetzt:
+Nehmen wir als Beispiel die X-Achse: Ein 300px breites Bild wird in einem 100px breiten Container verwendet, wobei `background-size` auf auto gesetzt ist:
 
 ```plain
 100px - 300px = -200px (container & image difference)
 ```
 
-So dass mit Positionsprozenten von -25%, 0%, 50%, 100%, 125%, wir diese Bild-zu-Container-Kantenversatzwerte erhalten:
+Für Positionswerte von -25 %, 0 %, 50 %, 100 % und 125 % ergeben sich damit folgende Versatzwerte zwischen Bild- und Containerkante:
 
 ```plain
 -200px * -25% = 50px
@@ -151,15 +151,15 @@ So dass mit Positionsprozenten von -25%, 0%, 50%, 100%, 125%, wir diese Bild-zu-
 -200px * 125% = -250px
 ```
 
-Also mit diesen resultierenden Werten für unser Beispiel ist die **linke Kante** des **Bildes** um den folgenden Betrag von der **linken Kante** des **Containers** versetzt:
+Mit diesen Werten ist die **linke Kante** des **Bilds** gegenüber der **linken Kante** des **Containers** wie folgt verschoben:
 
-- \+ 50px (die linke Bildkante in die Mitte des 100-Pixel-breiten Containers setzen)
-- 0px (linke Bildkante zusammenfallend mit der linken Containerkante)
-- \-100px (linke Bildkante 100px links vom Container, in diesem Beispiel bedeutet das, dass der mittlere 100px-Bildbereich im Container zentriert ist)
-- \-200px (linke Bildkante 200px links vom Container, in diesem Beispiel bedeutet das, dass die rechte Bildkante zusammen mit der rechten Containerkante ist)
-- \-250px (linke Bildkante 250px links vom Container, in diesem Beispiel bedeutet das, dass die rechte Kante des 300px-breiten Bildes in der Mitte des Containers ist)
+- \+ 50px (die linke Bildkante liegt in der Mitte des 100 Pixel breiten Containers)
+- 0px (die linke Bildkante fällt mit der linken Containerkante zusammen)
+- \-100px (die linke Bildkante liegt 100px links vom Container; in diesem Beispiel ist dadurch der mittlere, 100px breite Bildbereich im Container zentriert)
+- \-200px (die linke Bildkante liegt 200px links vom Container; in diesem Beispiel fällt dadurch die rechte Bildkante mit der rechten Containerkante zusammen)
+- \-250px (die linke Bildkante liegt 250px links vom Container; in diesem Beispiel liegt dadurch die rechte Kante des 300px breiten Bilds in der Mitte des Containers)
 
-Es ist erwähnenswert, dass, wenn Ihre `background-size` dem Containerumfang für eine gegebene Achse entspricht, eine _prozentuale_ Position für diese Achse keine Wirkung hat, da der "Container-Bild-Unterschied" null sein wird. Sie müssen mit absoluten Werten versetzen.
+Wenn `background-size` auf einer Achse der Containergröße entspricht, hat eine _prozentuale_ Positionsangabe für diese Achse keine Wirkung, da die Differenz zwischen Container- und Bildgröße null ist. Verwenden Sie in diesem Fall absolute Werte für den Versatz.
 
 ## Formale Definition
 
@@ -173,7 +173,7 @@ Es ist erwähnenswert, dass, wenn Ihre `background-size` dem Containerumfang fü
 
 ### Hintergrundbilder positionieren
 
-Jedes dieser drei Beispiele verwendet die {{cssxref("background")}}-Eigenschaft, um ein gelbes, rechteckiges Element zu erstellen, das ein Sternbild enthält. In jedem Beispiel ist der Stern an einer anderen Position. Das dritte Beispiel zeigt, wie Positionen für zwei verschiedene Hintergrundbilder innerhalb eines Elements angegeben werden.
+In jedem dieser drei Beispiele wird mit der Eigenschaft {{cssxref("background")}} ein gelbes, rechteckiges Element mit einem Sternbild erstellt. Der Stern befindet sich jeweils an einer anderen Position. Das dritte Beispiel zeigt, wie Sie innerhalb eines Elements Positionen für zwei verschiedene Hintergrundbilder angeben.
 
 #### HTML
 
@@ -227,7 +227,5 @@ div {
 
 ## Siehe auch
 
-- {{cssxref("background-position-x")}}
-- {{cssxref("background-position-y")}}
-- [Verwendung mehrerer Hintergründe](/de/docs/Web/CSS/Guides/Backgrounds_and_borders/Using_multiple_backgrounds)
+- [Mehrere Hintergründe verwenden](/de/docs/Web/CSS/Guides/Backgrounds_and_borders/Using_multiple_backgrounds)
 - {{cssxref("transform-origin")}}
