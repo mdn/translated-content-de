@@ -2,25 +2,25 @@
 title: dominant-baseline
 slug: Web/SVG/Reference/Attribute/dominant-baseline
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-Das **`dominant-baseline`** Attribut spezifiziert die dominante Basislinie, welche die Basislinie ist, die zum Ausrichten des Textes und der Inline-Inhalte des Rahmens verwendet wird. Es zeigt auch die Standardausrichtungsbasislinie der an der Basislinienaussrichtung im Ausrichtungskontext des Rahmens beteiligten Boxen an.
+Das Attribut **`dominant-baseline`** legt die dominante Grundlinie fest. Diese Grundlinie wird verwendet, um den Text und die Inhalte auf Inline-Ebene einer Box auszurichten. Das Attribut bestimmt außerdem die standardmäßige Ausrichtungsgrundlinie für alle Boxen, die im Ausrichtungskontext der Box an der Grundlinienausrichtung beteiligt sind.
 
-Es wird verwendet, um eine S-angeglichene-Basislinientabelle zu bestimmen oder neu zu bestimmen. Eine S-angeglichene-Basislinientabelle ist ein zusammengesetzter Wert mit drei Komponenten:
+Es wird verwendet, um eine skalierte Grundlinientabelle zu bestimmen oder neu zu bestimmen. Eine skalierte Grundlinientabelle ist ein zusammengesetzter Wert mit drei Komponenten:
 
-1. einem Basislinienkennzeichner für die dominante Basislinie,
-2. einer Basislinientabelle und
-3. einer Schriftgröße der Basislinientabelle.
+1. einem Grundlinienbezeichner für die dominante Grundlinie,
+2. einer Grundlinientabelle und
+3. einer Schriftgröße für die Grundlinientabelle.
 
-Einige Werte der Eigenschaft bestimmen alle drei Werte neu, andere etablieren nur die Schriftgröße der Basislinientabelle erneut. Wenn der Initialwert `auto` ein unerwünschtes Ergebnis liefern würde, kann dieses Attribut verwendet werden, um die gewünschte S-angeglichene-Basislinientabelle explizit festzulegen.
+Einige Werte der Eigenschaft bestimmen alle drei Komponenten neu. Andere setzen nur die Schriftgröße der Grundlinientabelle neu fest. Wenn der Anfangswert `auto` zu einem unerwünschten Ergebnis führen würde, kann mit dieser Eigenschaft die gewünschte skalierte Grundlinientabelle ausdrücklich festgelegt werden.
 
-Falls keine Basislinientabelle in der nominalen Schriftart vorhanden ist oder die Basislinientabelle keinen Eintrag für die gewünschte Basislinie enthält, kann der Browser heuristische Methoden verwenden, um die Position der gewünschten Basislinie zu bestimmen.
+Wenn die verwendete Schriftart keine Grundlinientabelle enthält oder der Grundlinientabelle ein Eintrag für die gewünschte Grundlinie fehlt, kann der Browser deren Position anhand von Heuristiken bestimmen.
 
 > [!NOTE]
-> Als Präsentationsattribut hat `dominant-baseline` auch ein Gegenstück in der CSS-Eigenschaft: {{cssxref("dominant-baseline")}}. Wenn beide angegeben sind, hat die CSS-Eigenschaft Vorrang.
+> Als Präsentationsattribut hat `dominant-baseline` auch eine entsprechende CSS-Eigenschaft: {{cssxref("dominant-baseline")}}. Wenn beide angegeben sind, hat die CSS-Eigenschaft Vorrang.
 
-Dieses Attribut kann bei folgenden SVG-Elementen verwendet werden:
+Sie können dieses Attribut mit den folgenden SVG-Elementen verwenden:
 
 - {{SVGElement("text")}}
 - {{SVGElement("textPath")}}
@@ -56,7 +56,7 @@ text {
 
 {{EmbedLiveSample("Example", "200", "120")}}
 
-## Hinweise zur Verwendung
+## Verwendungshinweise
 
 <table class="properties">
   <tbody>
@@ -82,40 +82,40 @@ text {
 </table>
 
 - `auto`
-  - : Wenn diese Eigenschaft auf einem {{SVGElement("text")}}-Element vorkommt, hängt der berechnete Wert vom Wert des {{SVGAttr("writing-mode")}}-Attributs ab.
+  - : Wenn diese Eigenschaft auf einem {{SVGElement("text")}}-Element vorkommt, hängt der berechnete Wert vom Wert des Attributs {{SVGAttr("writing-mode")}} ab.
 
-    Wenn der {{SVGAttr("writing-mode")}} horizontal ist, dann ist der Wert der Komponente dominant-baseline `alphabetic`. Andernfalls, wenn der {{SVGAttr("writing-mode")}} vertikal ist, dann ist der Wert der Komponente dominant-baseline `central`.
+    Wenn {{SVGAttr("writing-mode")}} horizontal ist, hat die dominant-baseline-Komponente den Wert `alphabetic`. Wenn {{SVGAttr("writing-mode")}} dagegen vertikal ist, hat sie den Wert `central`.
 
-    Wenn diese Eigenschaft auf einem {{SVGElement("tspan")}}- oder {{SVGElement("textPath")}}-Element vorkommt, bleiben die Komponenten dominant-baseline und die Basislinientabelle dieselben wie die der übergeordneten Textelemente.
+    Wenn diese Eigenschaft auf einem {{SVGElement("tspan")}}- oder {{SVGElement("textPath")}}-Element vorkommt, bleiben die dominant-baseline-Komponente und die Grundlinientabelle dieselben wie beim übergeordneten Textinhaltselement.
 
-    Wenn der berechnete {{SVGAttr("baseline-shift")}}-Wert tatsächlich die Basislinie verschiebt, dann wird die Komponente der Schriftgröße der Basislinientabelle auf den Wert des {{SVGAttr("font-size")}}-Attributs des Elements gesetzt, auf dem das `dominant-baseline` Attribut vorkommt, ansonsten bleibt die Schriftgröße der Basislinientabelle dieselbe wie bei dem Element.
+    Wenn der berechnete Wert von {{SVGAttr("baseline-shift")}} die Grundlinie tatsächlich verschiebt, wird die Schriftgröße der Grundlinientabelle auf den Wert des Attributs {{SVGAttr("font-size")}} des Elements gesetzt, auf dem das Attribut `dominant-baseline` vorkommt. Andernfalls bleibt die Schriftgröße der Grundlinientabelle dieselbe wie die des Elements.
 
-    Wenn es kein übergeordnetes Textelement gibt, wird der Wert der S-angeglichenen-Basislinientabelle, wie oben beschrieben, für {{SVGElement("text")}}-Elemente konstruiert.
+    Wenn kein übergeordnetes Textinhaltselement vorhanden ist, wird der Wert der skalierten Grundlinientabelle wie oben für {{SVGElement("text")}}-Elemente gebildet.
 
 - `use-script` {{deprecated_inline}}
-  - : Die Komponenten dominant-baseline und die Basislinientabelle werden durch Bestimmen des vorherrschenden Skripts des Zeicheninhalts festgelegt. Der {{SVGAttr("writing-mode")}}, ob horizontal oder vertikal, wird verwendet, um den entsprechenden Satz von Basislinientabellen auszuwählen, und die dominante Basislinie wird verwendet, um die Basislinientabelle auszuwählen, die dieser Basislinie entspricht. Die Komponente der Schriftgröße der Basislinientabelle wird auf den Wert des {{SVGAttr("font-size")}}-Attributs des Elements gesetzt, auf dem das `dominant-baseline` Attribut vorkommt.
+  - : Die dominant-baseline-Komponente und die Grundlinientabelle werden anhand des vorherrschenden Schriftsystems des Zeicheninhalts festgelegt. {{SVGAttr("writing-mode")}} wird unabhängig davon, ob der Wert horizontal oder vertikal ist, verwendet, um den passenden Satz von Grundlinientabellen auszuwählen. Anhand der dominanten Grundlinie wird dann die zu dieser Grundlinie gehörende Grundlinientabelle ausgewählt. Die Schriftgröße der Grundlinientabelle wird auf den Wert des Attributs {{SVGAttr("font-size")}} des Elements gesetzt, auf dem das Attribut `dominant-baseline` vorkommt.
 - `no-change` {{deprecated_inline}}
-  - : Die Komponenten dominant-baseline, die Basislinientabelle und die Schriftgröße der Basislinientabelle bleiben dieselben wie bei dem übergeordneten Textelement.
+  - : Die dominante Grundlinie, die Grundlinientabelle und deren Schriftgröße bleiben dieselben wie beim übergeordneten Textinhaltselement.
 - `reset-size` {{deprecated_inline}}
-  - : Die Komponenten dominant-baseline und die Basislinientabelle bleiben dieselben, aber die Schriftgröße der Basislinientabelle wird auf den Wert des {{SVGAttr("font-size")}}-Attributs auf diesem Element geändert. Dies skaliert die Basislinientabelle für die aktuelle {{SVGAttr("font-size")}} neu.
+  - : Die dominante Grundlinie und die Grundlinientabelle bleiben unverändert, aber die Schriftgröße der Grundlinientabelle wird auf den Wert des Attributs {{SVGAttr("font-size")}} dieses Elements geändert. Dadurch wird die Grundlinientabelle für die aktuelle {{SVGAttr("font-size")}} neu skaliert.
 - `ideographic`
-  - : Der Basenlinienkennzeichner für die dominante Basislinie ist auf `ideographic` gesetzt, die abgeleitete Basislinientabelle wird unter Verwendung der `ideographic` Basislinientabelle in der Schrift konstruiert und die Schriftgröße der Basislinientabelle wird auf den Wert des {{SVGAttr("font-size")}}-Attributs auf diesem Element geändert.
+  - : Der Grundlinienbezeichner für die dominante Grundlinie wird auf `ideographic` gesetzt. Die abgeleitete Grundlinientabelle wird anhand der `ideographic`-Grundlinientabelle der Schriftart erstellt, und ihre Schriftgröße wird auf den Wert des Attributs {{SVGAttr("font-size")}} dieses Elements geändert.
 - `alphabetic`
-  - : Der Basenlinienkennzeichner für die dominante Basislinie ist auf `alphabetic` gesetzt, die abgeleitete Basislinientabelle wird unter Verwendung der `alphabetic` Basislinientabelle in der Schrift konstruiert und die Schriftgröße der Basislinientabelle wird auf den Wert des {{SVGAttr("font-size")}}-Attributs auf diesem Element geändert.
+  - : Der Grundlinienbezeichner für die dominante Grundlinie wird auf `alphabetic` gesetzt. Die abgeleitete Grundlinientabelle wird anhand der `alphabetic`-Grundlinientabelle der Schriftart erstellt, und ihre Schriftgröße wird auf den Wert des Attributs {{SVGAttr("font-size")}} dieses Elements geändert.
 - `hanging`
-  - : Der Basenlinienkennzeichner für die dominante Basislinie ist auf `hanging` gesetzt, die abgeleitete Basislinientabelle wird unter Verwendung der `hanging` Basislinientabelle in der Schrift konstruiert und die Schriftgröße der Basislinientabelle wird auf den Wert des {{SVGAttr("font-size")}}-Attributs auf diesem Element geändert.
+  - : Der Grundlinienbezeichner für die dominante Grundlinie wird auf `hanging` gesetzt. Die abgeleitete Grundlinientabelle wird anhand der `hanging`-Grundlinientabelle der Schriftart erstellt, und ihre Schriftgröße wird auf den Wert des Attributs {{SVGAttr("font-size")}} dieses Elements geändert.
 - `mathematical`
-  - : Der Basenlinienkennzeichner für die dominante Basislinie ist auf `mathematical` gesetzt, die abgeleitete Basislinientabelle wird unter Verwendung der `mathematical` Basislinientabelle in der Schrift konstruiert und die Schriftgröße der Basislinientabelle wird auf den Wert des {{SVGAttr("font-size")}}-Attributs auf diesem Element geändert.
+  - : Der Grundlinienbezeichner für die dominante Grundlinie wird auf `mathematical` gesetzt. Die abgeleitete Grundlinientabelle wird anhand der `mathematical`-Grundlinientabelle der Schriftart erstellt, und ihre Schriftgröße wird auf den Wert des Attributs {{SVGAttr("font-size")}} dieses Elements geändert.
 - `central`
-  - : Der Basenlinienkennzeichner für die dominante Basislinie ist auf `central` gesetzt. Die abgeleitete Basislinientabelle wird aus den definierten Basislinien in einer Basislinientabelle in der Schrift konstruiert. Diese Schrift-Basislinientabelle wird unter Verwendung der folgenden Prioritätenreihenfolge der Basislinientabellennamen ausgewählt: `ideographic`, `alphabetic`, `hanging`, `mathematical`. Die Schriftgröße der Basislinientabelle wird auf den Wert des {{SVGAttr("font-size")}}-Attributs auf diesem Element geändert.
+  - : Der Grundlinienbezeichner für die dominante Grundlinie wird auf `central` gesetzt. Die abgeleitete Grundlinientabelle wird aus den definierten Grundlinien einer Grundlinientabelle der Schriftart erstellt. Diese Grundlinientabelle wird anhand der folgenden Prioritätsreihenfolge der Grundlinientabellennamen ausgewählt: `ideographic`, `alphabetic`, `hanging`, `mathematical`. Die Schriftgröße der Grundlinientabelle wird auf den Wert des Attributs {{SVGAttr("font-size")}} dieses Elements geändert.
 - `middle`
-  - : Der Basenlinienkennzeichner für die dominante Basislinie ist auf `middle` gesetzt. Die abgeleitete Basislinientabelle wird aus den definierten Basislinien in einer Basislinientabelle in der Schrift konstruiert. Diese Schrift-Basislinientabelle wird unter Verwendung der folgenden Prioritätenreihenfolge der Basislinientabellennamen ausgewählt: `alphabetic`, `ideographic`, `hanging`, `mathematical`. Die Schriftgröße der Basislinientabelle wird auf den Wert des {{SVGAttr("font-size")}}-Attributs auf diesem Element geändert.
+  - : Der Grundlinienbezeichner für die dominante Grundlinie wird auf `middle` gesetzt. Die abgeleitete Grundlinientabelle wird aus den definierten Grundlinien einer Grundlinientabelle der Schriftart erstellt. Diese Grundlinientabelle wird anhand der folgenden Prioritätsreihenfolge der Grundlinientabellennamen ausgewählt: `alphabetic`, `ideographic`, `hanging`, `mathematical`. Die Schriftgröße der Grundlinientabelle wird auf den Wert des Attributs {{SVGAttr("font-size")}} dieses Elements geändert.
 - `text-after-edge`
-  - : Der Basenlinienkennzeichner für die dominante Basislinie ist auf `text-after-edge` gesetzt. Die abgeleitete Basislinientabelle wird aus den definierten Basislinien in einer Basislinientabelle in der Schrift konstruiert. Die Wahl, welche Schrift-Basislinientabelle aus den Basislinientabellen in der Schrift zu verwenden ist, ist browserabhängig. Die Schriftgröße der Basislinientabelle wird auf den Wert des {{SVGAttr("font-size")}}-Attributs auf diesem Element geändert.
+  - : Der Grundlinienbezeichner für die dominante Grundlinie wird auf `text-after-edge` gesetzt. Die abgeleitete Grundlinientabelle wird aus den definierten Grundlinien einer Grundlinientabelle der Schriftart erstellt. Welche Grundlinientabelle der Schriftart verwendet wird, hängt vom Browser ab. Die Schriftgröße der Grundlinientabelle wird auf den Wert des Attributs {{SVGAttr("font-size")}} dieses Elements geändert.
 - `text-before-edge`
-  - : Der Basenlinienkennzeichner für die dominante Basislinie ist auf `text-before-edge` gesetzt. Die abgeleitete Basislinientabelle wird aus den definierten Basislinien in einer Basislinientabelle in der Schrift konstruiert. Die Wahl, welche Basislinientabelle aus den Basislinientabellen in der Schrift zu verwenden ist, ist browserabhängig. Die Schriftgröße der Basislinientabelle wird auf den Wert des {{SVGAttr("font-size")}}-Attributs auf diesem Element geändert.
-- `text-top`
-  - : Dieser Wert verwendet die Oberseite der em Box als Basislinie.
+  - : Der Grundlinienbezeichner für die dominante Grundlinie wird auf `text-before-edge` gesetzt. Die abgeleitete Grundlinientabelle wird aus den definierten Grundlinien einer Grundlinientabelle der Schriftart erstellt. Welche Grundlinientabelle der Schriftart verwendet wird, hängt vom Browser ab. Die Schriftgröße der Grundlinientabelle wird auf den Wert des Attributs {{SVGAttr("font-size")}} dieses Elements geändert.
+- `text-top` {{experimental_inline}}
+  - : Dieser Wert verwendet die Oberkante des em-Quadrats als Grundlinie.
 
 ### SVG
 
@@ -175,4 +175,4 @@ text {
 
 ## Siehe auch
 
-- CSS {{cssxref('dominant-baseline')}} Eigenschaft
+- CSS-Eigenschaft {{cssxref('dominant-baseline')}}

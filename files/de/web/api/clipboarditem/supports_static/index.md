@@ -1,16 +1,16 @@
 ---
-title: "ClipboardItem: supports() statische Methode"
+title: "ClipboardItem: Statische Methode supports()"
 short-title: supports()
 slug: Web/API/ClipboardItem/supports_static
 l10n:
-  sourceCommit: 3e543cdfe8dddfb4774a64bf3decdcbab42a4111
+  sourceCommit: 4acc43a772dcd147cc64df2d384b139f7ef0937c
 ---
 
 {{APIRef("Clipboard API")}} {{securecontext_header}}
 
-Die **`supports()`** statische Methode des [`ClipboardItem`](/de/docs/Web/API/ClipboardItem)-Interfaces gibt `true` zurück, wenn der angegebene {{Glossary("MIME_type", "MIME-Typ")}} von der Zwischenablage unterstützt wird, und `false` andernfalls.
+Die statische Methode **`supports()`** der Schnittstelle [`ClipboardItem`](/de/docs/Web/API/ClipboardItem) gibt `true` zurück, wenn die Zwischenablage den angegebenen {{Glossary("MIME_type", "MIME-Typ")}} unterstützt, andernfalls `false`.
 
-Beachten Sie, dass die [Clipboard API](/de/docs/Web/API/Clipboard_API) die Unterstützung für Klartext, HTML und PNG-Dateien vorschreibt. Die `supports()`-Methode wird für diese MIME-Typen immer `true` zurückgeben, sodass deren Prüfung unnötig ist.
+Die [Clipboard API](/de/docs/Web/API/Clipboard_API) schreibt die Unterstützung für Klartext, HTML und PNG-Dateien vor. Für diese MIME-Typen gibt `supports()` daher immer `true` zurück; eine Prüfung ist nicht erforderlich.
 
 ## Syntax
 
@@ -21,29 +21,29 @@ supports(type)
 ### Parameter
 
 - `type`
-  - : Ein String, der den zu testenden {{Glossary("MIME_type", "MIME-Typ")}} angibt.
+  - : Ein String, der den zu prüfenden {{Glossary("MIME_type", "MIME-Typ")}} angibt.
 
     Diese MIME-Typen werden immer unterstützt:
     - `text/plain`
     - `text/html`
     - `image/png`
 
-    Diese MIME-Typen können unterstützt werden:
+    Diese MIME-Typen werden möglicherweise unterstützt:
     - `image/svg+xml`
-    - Benutzerdefinierte MIME-Typ-Formate, die mit `"web "` beginnen.
-      Der benutzerdefinierte Typ (ohne das Präfix `"web "`) muss das korrekte Format für einen MIME-Typ haben.
+    - [Benutzerdefinierte Formate](/de/docs/Web/API/Clipboard_API#custom_clipboard_formats), die mit `"web "` beginnen.
+      Der Text nach dem Präfix `"web "` muss ein [korrekt strukturierter Medientyp (MIME-Typ)](/de/docs/Web/HTTP/Guides/MIME_types#structure_of_a_mime_type) sein.
 
 ### Rückgabewert
 
-`true`, wenn der angegebene {{Glossary("MIME_type", "MIME-Typ")}} von der Zwischenablage unterstützt wird, `false` andernfalls.
+`true`, wenn die Zwischenablage den angegebenen {{Glossary("MIME_type", "MIME-Typ")}} unterstützt, andernfalls `false`.
 
 ## Beispiele
 
 ### Ein Bild in die Zwischenablage schreiben
 
-Das folgende Beispiel ruft ein SVG-Bild ab, stellt es als [`Blob`](/de/docs/Web/API/Blob) dar und schreibt es dann in die Zwischenablage.
+Das folgende Beispiel ruft ein SVG-Bild ab, stellt es als [`Blob`](/de/docs/Web/API/Blob) dar und schreibt es anschließend in die Zwischenablage.
 
-Wir verwenden `supports()`, um zu prüfen, ob der MIME-Typ `"image/svg+xml"` von der Zwischenablage unterstützt wird, bevor wir das Bild abrufen und es mit [`clipboard.write()`](/de/docs/Web/API/Clipboard/write) schreiben. Wir umhüllen den gesamten Funktionskörper auch in eine [`try...catch`](/de/docs/Web/JavaScript/Reference/Statements/try...catch)-Anweisung, um mögliche andere Fehler abzufangen, wie zum Beispiel, dass `ClipboardItem` selbst nicht unterstützt wird.
+Mit `supports()` prüfen wir, ob die Zwischenablage den MIME-Typ `"image/svg+xml"` unterstützt, bevor wir das Bild abrufen und mit [`clipboard.write()`](/de/docs/Web/API/Clipboard/write) in die Zwischenablage schreiben. Außerdem umschließen wir den gesamten Funktionskörper mit einer [`try...catch`](/de/docs/Web/JavaScript/Reference/Statements/try...catch)-Anweisung, um weitere Fehler abzufangen, etwa wenn `ClipboardItem` selbst nicht unterstützt wird.
 
 ```js
 async function writeClipImg() {
@@ -78,4 +78,4 @@ async function writeClipImg() {
 ## Siehe auch
 
 - [Clipboard API](/de/docs/Web/API/Clipboard_API)
-- [Image support for Async Clipboard article](https://web.dev/articles/async-clipboard)
+- [Artikel zur Unterstützung von Bildern mit der Async Clipboard API](https://web.dev/articles/async-clipboard)

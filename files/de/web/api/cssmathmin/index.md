@@ -2,50 +2,50 @@
 title: CSSMathMin
 slug: Web/API/CSSMathMin
 l10n:
-  sourceCommit: 793b293c6c43b480bf060c2f98ca9240712f461e
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
 {{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
-Die **`CSSMathMin`** Schnittstelle der [CSS Typed Object Model API](/de/docs/Web/API/CSS_Object_Model) repräsentiert die CSS {{CSSXref('min','min()')}} Funktion.
+Das **`CSSMathMin`**-Interface der [CSS Typed Object Model API](/de/docs/Web/API/CSS_Object_Model) repräsentiert die CSS-Funktion {{CSSXref('min','min()')}}.
 
 {{InheritanceDiagram}}
 
 ## Konstruktor
 
-- [`CSSMathMin()`](/de/docs/Web/API/CSSMathMin/CSSMathMin) {{Experimental_Inline}}
-  - : Erstellt ein neues `CSSMathMin` Objekt.
+- [`CSSMathMin()`](/de/docs/Web/API/CSSMathMin/CSSMathMin)
+  - : Erstellt ein neues `CSSMathMin`-Objekt.
 
-## Instanz-Eigenschaften
+## Instanzeigenschaften
 
-_Erbt auch Eigenschaften von seiner Elternschnittstelle, [`CSSMathValue`](/de/docs/Web/API/CSSMathValue)._
+_Erbt außerdem Eigenschaften von seinem übergeordneten Interface [`CSSMathValue`](/de/docs/Web/API/CSSMathValue)._
 
 - [`CSSMathMin.values`](/de/docs/Web/API/CSSMathMin/values) {{ReadOnlyInline}}
-  - : Gibt ein [`CSSNumericArray`](/de/docs/Web/API/CSSNumericArray) Objekt zurück, das ein oder mehrere [`CSSNumericValue`](/de/docs/Web/API/CSSNumericValue) Objekte enthält.
+  - : Gibt ein [`CSSNumericArray`](/de/docs/Web/API/CSSNumericArray)-Objekt zurück, das ein oder mehrere [`CSSNumericValue`](/de/docs/Web/API/CSSNumericValue)-Objekte enthält.
 
 ## Statische Methoden
 
-_Erbt auch Methoden von seiner Elternschnittstelle, [`CSSMathValue`](/de/docs/Web/API/CSSMathValue)._
+_Erbt außerdem Methoden von seinem übergeordneten Interface [`CSSMathValue`](/de/docs/Web/API/CSSMathValue)._
 
-## Instanz-Methoden
+## Instanzmethoden
 
-_Erbt auch Methoden von seiner Elternschnittstelle, [`CSSMathValue`](/de/docs/Web/API/CSSMathValue)._
+_Erbt außerdem Methoden von seinem übergeordneten Interface [`CSSMathValue`](/de/docs/Web/API/CSSMathValue)._
 
 ## Beschreibung
 
-Die CSS {{cssxref("min", "min()")}} Funktion nimmt ein oder mehrere kommagetrennte Werte als Argumente und gibt den kleinsten von ihnen zurück.
+Die CSS-Funktion {{cssxref("min", "min()")}} nimmt einen oder mehrere durch Kommas getrennte Werte als Argumente entgegen und gibt den kleinsten davon zurück.
 
-Wenn alle Argumente absolute Werte sind, wie z.B. Pixellängen, wird `min()` zur Parsezeit in einen einzelnen Wert aufgelöst, der im CSS Typed Object Model durch einen [`CSSUnitValue`](/de/docs/Web/API/CSSUnitValue) dargestellt wird.
-Wenn der `min()` Ausdruck nicht zur Parsezeit in einen einzigen Wert aufgelöst werden kann (z.B. weil eines seiner Argumente eine relative Einheit wie `vw` oder `%` verwendet), wird die Funktion als ein `CSSMathMin` Objekt dargestellt, und die an `min()` (oder an den `CSSMathMin()` Konstruktor) übergebenen Argumente werden als die `values` Eigenschaft bereitgestellt.
+Wenn alle Argumente absolute Werte sind, beispielsweise Längenangaben in Pixeln, wird `min()` beim Parsen zu einem einzelnen Wert aufgelöst, den das CSS Typed Object Model als [`CSSUnitValue`](/de/docs/Web/API/CSSUnitValue) repräsentiert.
+Wenn sich der `min()`-Ausdruck beim Parsen nicht zu einem einzelnen Wert auflösen lässt (etwa weil eines seiner Argumente eine relative Einheit wie `vw` oder `%` verwendet), wird die Funktion als `CSSMathMin`-Objekt repräsentiert. Die an `min()` (oder an den `CSSMathMin()`-Konstruktor) übergebenen Argumente sind dann über die `values`-Eigenschaft zugänglich.
 
-Beachten Sie, dass `CSSMathMin` die `min()` Funktion und nicht deren aufgelösten Wert repräsentiert.
-Um den Wert einer Eigenschaft zu bestimmen, die `min()` verwendet, müssen Sie deren berechneten Stil lesen (zum Beispiel mit [`getComputedStyle()`](/de/docs/Web/API/Window/getComputedStyle)).
+Beachten Sie, dass `CSSMathMin` die Funktion `min()` repräsentiert, nicht ihren aufgelösten Wert.
+Um den Wert einer Eigenschaft zu ermitteln, die `min()` verwendet, müssen Sie ihren berechneten Stil auslesen (beispielsweise mit [`getComputedStyle()`](/de/docs/Web/API/Window/getComputedStyle)).
 
 ## Beispiele
 
 ### Grundlegende Verwendung
 
-Der folgende Code erstellt eine `CSSMathMin` Instanz aus drei Werten und liest dann deren `operator` und `values` Eigenschaften aus.
+Der folgende Code erstellt aus drei Werten eine `CSSMathMin`-Instanz und liest anschließend ihre Eigenschaften `operator` und `values` aus.
 
 ```js
 const min = new CSSMathMin(CSS.px(10), CSS.em(5), CSS.percent(50));
@@ -57,9 +57,9 @@ console.log(min.values);
 console.log(min.values[0]); // CSSUnitValue {value: 10, unit: "px"}
 ```
 
-### `min()` Darstellungen
+### Repräsentationen von `min()`
 
-Dieses Beispiel zeigt, wie {{cssxref("min", "min()")}} durch einen [`CSSUnitValue`](/de/docs/Web/API/CSSUnitValue) oder ein `CSSMathMin` dargestellt wird, je nachdem, ob alle seine Argumente absolute Werte sind.
+Dieses Beispiel zeigt, wie {{cssxref("min", "min()")}} als [`CSSUnitValue`](/de/docs/Web/API/CSSUnitValue) oder als `CSSMathMin` repräsentiert wird – je nachdem, ob alle Argumente absolute Werte sind.
 
 #### HTML
 
@@ -73,8 +73,8 @@ Dieses Beispiel zeigt, wie {{cssxref("min", "min()")}} durch einen [`CSSUnitValu
 
 #### CSS
 
-`width` wird mit einem `min()` gesetzt, dessen Argumente alle absolute Längen sind, sodass der Browser es sofort in einen festen Wert auflösen kann.
-`font-size` wird mit einem `min()` gesetzt, bei dem ein Argument die relative Einheit `vw` verwendet, sodass der Browser es erst beim Layout auflösen kann (dies wird durch ein `CSSMathMin` dargestellt).
+`width` wird mit einer `min()`-Funktion festgelegt, deren Argumente ausschließlich absolute Längenangaben sind. Daher kann der Browser sie sofort zu einem einzelnen festen Wert auflösen.
+`font-size` wird mit einer `min()`-Funktion festgelegt, bei der ein Argument die relative Einheit `vw` verwendet. Daher kann der Browser sie erst beim Layout auflösen (sie wird als `CSSMathMin` repräsentiert).
 
 ```css
 #demoBox {
@@ -101,7 +101,7 @@ function log(text) {
 }
 ```
 
-Zuerst ermitteln wir die Stilregel des Demo-Box und lesen deren `width` und `font-size` Werte mit [`styleMap`](/de/docs/Web/API/CSSStyleRule/styleMap) aus.
+Zuerst ermitteln wir die Stilregel der Demo-Box und lesen mithilfe von [`styleMap`](/de/docs/Web/API/CSSStyleRule/styleMap) ihre Werte für `width` und `font-size` aus.
 
 ```js
 const demoBox = document.querySelector("#demoBox");
@@ -113,7 +113,7 @@ const width = styleMap.get("width");
 const fontSize = styleMap.get("font-size");
 ```
 
-Dann loggen wir den Typ und den Wert der CSS Typed OM Darstellungen sowie die berechneten (aufgelösten) Werte.
+Anschließend geben wir Typ und Wert der Repräsentationen im CSS Typed OM aus, gefolgt von den berechneten (aufgelösten) Werten.
 
 ```js
 log("width");
@@ -129,8 +129,8 @@ log(` resolved: ${getComputedStyle(demoBox).fontSize}`);
 
 #### Ergebnis
 
-`width` wird durch ein `CSSUnitValue` Objekt dargestellt, das einen Wert hat, der der aufgelösten Breite entspricht.
-`font-size` wird durch ein `CSSMathMin` Objekt dargestellt, das die ursprünglichen Operanden der `min()` Funktion bereitstellt.
+`width` wird durch ein `CSSUnitValue`-Objekt repräsentiert, dessen Wert der aufgelösten Breite entspricht.
+`font-size` wird durch ein `CSSMathMin`-Objekt repräsentiert, das die ursprünglichen Operanden der `min()`-Funktion zugänglich macht.
 
 {{EmbedLiveSample("`min()` representations", 300, 300)}}
 

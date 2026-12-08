@@ -1,25 +1,25 @@
 ---
-title: "RTCInboundRtpStreamStats: pauseCount-Eigenschaft"
+title: "RTCInboundRtpStreamStats: Eigenschaft pauseCount"
 short-title: pauseCount
 slug: Web/API/RTCInboundRtpStreamStats/pauseCount
 l10n:
-  sourceCommit: a4fcf79b60471db6f148fa4ba36f2cdeafbbeb70
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-{{APIRef("WebRTC")}}{{SeeCompatTable}}
+{{APIRef("WebRTC")}}
 
-Die **`pauseCount`**-Eigenschaft des [`RTCRemoteInboundRtpStreamStats`](/de/docs/Web/API/RTCRemoteInboundRtpStreamStats)-Wörterbuchs gibt die Gesamtzahl der vom Empfänger erlebten Pausen an.
+Die Eigenschaft **`pauseCount`** des [`RTCRemoteInboundRtpStreamStats`](/de/docs/Web/API/RTCRemoteInboundRtpStreamStats)-Dictionary gibt die Gesamtzahl der Pausen an, die bei diesem Empfänger aufgetreten sind.
 
-Eine Pause wird gezählt, wenn ein neues Frame mehr als 5 Sekunden nach dem letzten gerenderten Frame angezeigt wird.
+Eine Pause wird gezählt, wenn ein neuer Frame mehr als 5 Sekunden nach dem zuletzt gerenderten Frame gerendert wird.
 
 Die durchschnittliche Pausendauer kann mit `totalPausesDuration / pauseCount` berechnet werden.
 
 > [!NOTE]
-> Die Eigenschaft ist für Audiostreams nicht definiert.
+> Für Audiostreams ist die Eigenschaft nicht definiert.
 
 ## Wert
 
-Eine positive ganze Zahl.
+Eine positive Ganzzahl.
 
 ## Spezifikationen
 

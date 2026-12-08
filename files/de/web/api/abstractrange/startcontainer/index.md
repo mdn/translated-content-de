@@ -3,18 +3,18 @@ title: "AbstractRange: startContainer-Eigenschaft"
 short-title: startContainer
 slug: Web/API/AbstractRange/startContainer
 l10n:
-  sourceCommit: f314991b236fce81b712a6df59e4643de0f98449
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-{{APIRef("DOM")}}
+{{APIRef("DOM")}}{{non-standard_header}}
 
-Die schreibgeschützte **`startContainer`**-Eigenschaft der Schnittstelle [`AbstractRange`](/de/docs/Web/API/AbstractRange) gibt das [`Node`](/de/docs/Web/API/Node) zurück, in dem sich der Anfang des Bereichs befindet.
+Die schreibgeschützte Eigenschaft **`startContainer`** der Schnittstelle [`AbstractRange`](/de/docs/Web/API/AbstractRange) gibt den [`Node`](/de/docs/Web/API/Node) zurück, in dem sich der Anfang des Bereichs befindet.
 
-Um die Anfangsposition zu ändern, verwenden Sie die Methode [`Range.setStart()`](/de/docs/Web/API/Range/setStart) oder eine ähnliche.
+Um die Startposition zu ändern, verwenden Sie die Methode [`Range.setStart()`](/de/docs/Web/API/Range/setStart) oder eine ähnliche Methode.
 
 ## Wert
 
-Das [`Node`](/de/docs/Web/API/Node), in dem sich die Startposition des Bereichs befindet.
+Der [`Node`](/de/docs/Web/API/Node), in dem sich die Startposition des Bereichs befindet.
 
 ## Beispiel
 

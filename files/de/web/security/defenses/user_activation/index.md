@@ -2,40 +2,40 @@
 title: Benutzeraktivierung
 slug: Web/Security/Defenses/User_activation
 l10n:
-  sourceCommit: bce3c7c8ee532a9f4026ace7be8ac20deb71834a
+  sourceCommit: a6ffd8652853633f4563bc8a653f200818d3b793
 ---
 
-Damit Anwendungen APIs, die bei unerwünschter Verwendung das Nutzungserlebnis beeinträchtigen können, nicht missbrauchen, lassen sich manche APIs nur verwenden, wenn eine Benutzeraktivierung vorliegt. Das bedeutet, dass eine Person gerade mit der Webseite interagiert oder seit dem Laden der Seite mindestens einmal mit ihr interagiert hat.
-Browser beschränken den Zugriff auf sensible APIs, etwa für Pop-ups, den Vollbildmodus oder Vibrationen, auf solche Benutzerinteraktionen. So verhindern sie, dass schädliche Skripte diese Funktionen missbrauchen.
+Damit Anwendungen APIs nicht missbrauchen können, deren unerwünschte Verwendung die Benutzererfahrung beeinträchtigt, lassen sich manche APIs nur verwenden, wenn sich der Benutzer in einem „aktiven Interaktionszustand“ befindet. Das bedeutet, dass er gerade mit der Webseite interagiert oder mindestens einmal mit ihr interagiert hat.
+Browser beschränken den Zugriff auf sensible APIs, etwa für Pop-ups, den Vollbildmodus oder Vibrationen, auf aktive Benutzerinteraktionen. So verhindern sie, dass bösartige Skripte diese Funktionen missbrauchen.
 Diese Seite listet Funktionen der Webplattform auf, die erst nach einer Benutzeraktivierung verfügbar sind.
 
-Eine Benutzeraktivierung bedeutet entweder, dass eine Person gerade mit der Seite interagiert oder seit dem Laden der Seite eine Interaktion abgeschlossen hat.
-Typischerweise ist das ein Klick auf eine Schaltfläche oder eine andere Interaktion mit der Benutzeroberfläche.
+Eine Benutzeraktivierung bedeutet, dass der Benutzer gerade mit der Seite interagiert oder zu einem früheren Zeitpunkt mit ihr interagiert hat (bei einer dauerhaften Aktivierung kann es auch eine vorherige Seite desselben Ursprungs gewesen sein).
+Typischerweise handelt es sich dabei um einen Klick auf eine Schaltfläche oder eine andere Interaktion mit der Benutzeroberfläche.
 
 Genauer gesagt ist ein _aktivierungsauslösendes Eingabeereignis_ ein Ereignis, das:
 
-- dessen Attribut [`isTrusted`](/de/docs/Web/API/Event/isTrusted) auf `true` gesetzt ist und
-- einem der folgenden Typen entspricht:
-  - [`keydown`](/de/docs/Web/API/Element/keydown_event) (ausgenommen die Taste <kbd>Esc</kbd>, vom Browser reservierte Tastenkombinationen und bestimmte Tasten, die keine Benutzeraktivierung auslösen und je nach Tastatur variieren, etwa <kbd>Caps Lock</kbd>, <kbd>Num Lock</kbd> und <kbd>Print Screen</kbd>. Das Verhalten kann je nach Browser unterschiedlich sein.)
+- das Attribut [`isTrusted`](/de/docs/Web/API/Event/isTrusted) mit dem Wert `true` hat und
+- einem der folgenden Typen angehört:
+  - [`keydown`](/de/docs/Web/API/Element/keydown_event) (ausgenommen die Taste <kbd>Esc</kbd>, vom Browser reservierte Tastenkombinationen und bestimmte Tasten, die keine Benutzeraktivierung auslösen und je nach Tastatur variieren, etwa <kbd>Caps Lock</kbd>, <kbd>Num Lock</kbd> und <kbd>Print Screen</kbd>. Das Verhalten kann sich je nach Browser unterscheiden.)
 
   - [`mousedown`](/de/docs/Web/API/Element/mousedown_event)
   - [`pointerdown`](/de/docs/Web/API/Element/pointerdown_event) (wenn `pointerType` „mouse“ ist)
   - [`pointerup`](/de/docs/Web/API/Element/pointerup_event) (wenn `pointerType` nicht „mouse“ ist)
   - [`touchend`](/de/docs/Web/API/Element/touchend_event)
 
-Wenn eine Aktivierung ausgelöst wurde, unterscheidet der User Agent zwischen zwei Zuständen der Benutzeraktivierung für ein Fenster: dauerhafte und vorübergehende Aktivierung.
+Wenn eine Aktivierung ausgelöst wurde, unterscheidet der Browser zwischen zwei Arten von Benutzeraktivierungszuständen eines Fensters: dauerhaft und vorübergehend.
 
 ## Vergleich zwischen vorübergehender und dauerhafter Aktivierung
 
-Der Unterschied besteht darin, dass eine vorübergehende Aktivierung nur kurze Zeit anhält und in manchen Fällen durch die Nutzung einer geschützten Funktion aufgebraucht (deaktiviert) werden kann. Eine dauerhafte Aktivierung bleibt dagegen bis zum Ende der Sitzung bestehen.
+Der Unterschied zwischen vorübergehender und dauerhafter Aktivierung besteht darin, dass die vorübergehende Aktivierung nur kurze Zeit anhält und in manchen Fällen durch die Nutzung einer geschützten Funktion verbraucht (deaktiviert) werden kann. Die dauerhafte Aktivierung bleibt dagegen bis zum Ende der Sitzung bestehen.
 
-Wenn Funktionen eine vorübergehende Aktivierung voraussetzen, sind sie nur verfügbar, wenn sie unmittelbar durch eine Benutzerinteraktion ausgelöst werden.
-Eine dauerhafte Aktivierung dient hingegen vor allem dazu, Funktionen einzuschränken, die nicht automatisch beim Laden der Seite ausgelöst werden sollten, etwa Pop-ups.
+Wenn Funktionen eine vorübergehende Aktivierung voraussetzen, sind sie nur verfügbar, wenn sie unmittelbar durch einen Benutzer ausgelöst werden.
+Eine dauerhafte Aktivierung wird hingegen vor allem verwendet, um Funktionen einzuschränken, die nicht automatisch beim Laden der Seite ausgelöst werden sollten, etwa Pop-ups.
 
 ## Vorübergehende Aktivierung
 
-Eine {{Glossary("Transient_activation", "vorübergehende Aktivierung")}} ist ein Fensterzustand, der anzeigt, dass eine Person kürzlich eine Schaltfläche gedrückt oder eine andere Benutzerinteraktion ausgeführt hat.
-Sie läuft nach einer bestimmten Zeit ab, sofern sie nicht durch eine weitere Interaktion erneuert wird, und kann auch von manchen APIs (wie [`Window.open()`](/de/docs/Web/API/Window/open)) aufgebraucht werden.
+Eine {{Glossary("Transient_activation", "vorübergehende Aktivierung")}} ist ein Fensterzustand, der anzeigt, dass ein Benutzer kürzlich eine Schaltfläche betätigt oder eine andere Interaktion ausgeführt hat.
+Die vorübergehende Aktivierung läuft nach einer bestimmten Zeit ab, sofern sie nicht durch eine weitere Interaktion erneuert wird. Sie kann außerdem durch einige APIs (etwa [`Window.open()`](/de/docs/Web/API/Window/open)) verbraucht werden.
 
 APIs, die eine vorübergehende Aktivierung erfordern (Liste nicht vollständig):
 
@@ -78,20 +78,21 @@ APIs, die eine vorübergehende Aktivierung erfordern (Liste nicht vollständig):
 
 ## Dauerhafte Aktivierung
 
-Eine {{Glossary("Sticky_activation", "dauerhafte Aktivierung")}} ist ein Fensterzustand, der anzeigt, dass eine Person irgendwann während der Sitzung eine Schaltfläche gedrückt, ein Menü verwendet oder eine andere Benutzerinteraktion ausgeführt hat.
-Anders als eine vorübergehende Aktivierung wird sie nach ihrer erstmaligen Auslösung nicht zurückgesetzt.
+Eine {{Glossary("Sticky_activation", "dauerhafte Aktivierung")}} ist ein Fensterzustand, der anzeigt, dass ein Benutzer irgendwann während der Sitzung eine Schaltfläche betätigt, ein Menü verwendet oder eine andere Interaktion ausgeführt hat.
+Anders als die vorübergehende Aktivierung wird sie nach ihrem erstmaligen Eintreten nicht zurückgesetzt.
+Die Aktivierung kann auch von der vorherigen Seite im selben Tab oder Frame übernommen werden, wenn diese Seite denselben {{Glossary("Origin", "Ursprung")}} hatte und eine dauerhafte Aktivierung vorlag.
 
-APIs und Funktionen, die eine dauerhafte Aktivierung erfordern (Liste nicht vollständig):
+APIs, die eine dauerhafte Aktivierung erfordern (Liste nicht vollständig):
 
 - [`beforeunload`](/de/docs/Web/API/Window/beforeunload_event)-Ereignis
 - [`Navigator.vibrate()`](/de/docs/Web/API/Navigator/vibrate)
 - [`VirtualKeyboard.show()`](/de/docs/Web/API/VirtualKeyboard/show)
-- Automatische Wiedergabe der [Media- und Web-Audio-APIs](/de/docs/Web/Media/Guides/Autoplay) (insbesondere für [`AudioContexts`](/de/docs/Web/API/AudioContext)).
-- [`clipboardchange`](/de/docs/Web/API/Clipboard/clipboardchange_event)-Ereignisse (diese können auch aktiviert werden, wenn die Person die Berechtigung `clipboard-read` erteilt).
+- Automatische Wiedergabe mit den [Media- und Web-Audio-APIs](/de/docs/Web/Media/Guides/Autoplay) (insbesondere bei [`AudioContexts`](/de/docs/Web/API/AudioContext)).
+- [`clipboardchange`](/de/docs/Web/API/Clipboard/clipboardchange_event)-Ereignisse (diese können auch aktiviert werden, wenn der Benutzer die Berechtigung `clipboard-read` erteilt).
 
 ## UserActivation API
 
-Um programmatisch festzustellen, ob für ein Fenster eine dauerhafte oder vorübergehende Benutzeraktivierung vorliegt, stellt die [`UserActivation`](/de/docs/Web/API/UserActivation) API zwei Eigenschaften bereit, die über [`navigator.userActivation`](/de/docs/Web/API/Navigator/userActivation) zugänglich sind:
+Um programmgesteuert festzustellen, ob für ein Fenster eine dauerhafte oder vorübergehende Benutzeraktivierung vorliegt, stellt die [`UserActivation`](/de/docs/Web/API/UserActivation) API zwei Eigenschaften bereit, die über [`navigator.userActivation`](/de/docs/Web/API/Navigator/userActivation) verfügbar sind:
 
 - [`UserActivation.hasBeenActive`](/de/docs/Web/API/UserActivation/hasBeenActive) gibt an, ob für das Fenster eine dauerhafte Benutzeraktivierung vorliegt.
 - [`UserActivation.isActive`](/de/docs/Web/API/UserActivation/isActive) gibt an, ob für das Fenster eine vorübergehende Benutzeraktivierung vorliegt.
@@ -101,4 +102,4 @@ Um programmatisch festzustellen, ob für ein Fenster eine dauerhafte oder vorüb
 - {{Glossary("Transient_activation", "Vorübergehende Aktivierung")}}
 - {{Glossary("Sticky_activation", "Dauerhafte Aktivierung")}}
 - [`UserActivation`](/de/docs/Web/API/UserActivation) API
-- [Funktionen, die auf sichere Kontexte beschränkt sind](/de/docs/Web/Security/Defenses/Secure_Contexts/features_restricted_to_secure_contexts)
+- [Auf sichere Kontexte beschränkte Funktionen](/de/docs/Web/Security/Defenses/Secure_Contexts/features_restricted_to_secure_contexts)

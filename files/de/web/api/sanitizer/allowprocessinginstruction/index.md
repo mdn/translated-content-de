@@ -3,12 +3,12 @@ title: "Sanitizer: Methode allowProcessingInstruction()"
 short-title: allowProcessingInstruction()
 slug: Web/API/Sanitizer/allowProcessingInstruction
 l10n:
-  sourceCommit: 58d3bad21ea0eb40b041258dd92f3b14351594c5
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-{{APIRef("HTML Sanitizer API")}}
+{{APIRef("HTML Sanitizer API")}}{{SeeCompatTable}}
 
-Die Methode **`allowProcessingInstruction()`** der Schnittstelle [`Sanitizer`](/de/docs/Web/API/Sanitizer) legt fest, dass die angegebene {{Glossary("processing_instruction", "Verarbeitungsanweisung")}} in der Ausgabe zulässig ist, wenn der Sanitizer verwendet wird.
+Die Methode **`allowProcessingInstruction()`** der [`Sanitizer`](/de/docs/Web/API/Sanitizer)-Schnittstelle legt fest, dass die angegebene {{Glossary("processing_instruction", "Verarbeitungsanweisung")}} in der Ausgabe zulässig ist, wenn der Sanitizer verwendet wird.
 
 ## Syntax
 
@@ -19,23 +19,23 @@ allowProcessingInstruction(processingInstruction)
 ### Parameter
 
 - `processingInstruction`
-  - : Eine Zeichenfolge, die das Ziel der zuzulassenden Verarbeitungsanweisung angibt, oder ein Objekt mit der folgenden Eigenschaft:
+  - : Ein String, der das Ziel der zulässigen Verarbeitungsanweisung angibt, oder ein Objekt mit der folgenden Eigenschaft:
     - `target`
-      - : Eine Zeichenfolge, die das Ziel der Verarbeitungsanweisung enthält.
+      - : Ein String, der das Ziel der Verarbeitungsanweisung enthält.
 
 ### Rückgabewert
 
-`true`, wenn die Konfiguration durch den Aufruf so geändert wurde, dass die Verarbeitungsanweisung zulässig ist, und `false`, wenn die Konfiguration nicht geändert wurde (gewöhnlich, weil die Verarbeitungsanweisung bereits zulässig war, möglicherweise aber auch, weil die Änderung nicht vorgenommen werden konnte).
+`true`, wenn die Konfiguration durch den Vorgang so geändert wurde, dass die Verarbeitungsanweisung zulässig ist, und `false`, wenn die Konfiguration nicht geändert wurde (in der Regel, weil die Verarbeitungsanweisung bereits zulässig war, möglicherweise aber auch, weil die Änderung nicht vorgenommen werden konnte).
 
 ## Beschreibung
 
 Die Methode `allowProcessingInstruction()` legt fest, dass die angegebene Verarbeitungsanweisung in der Ausgabe zulässig ist, wenn der Sanitizer verwendet wird.
 
-Die Methode kann sowohl mit einer [Zulassungskonfiguration](/de/docs/Web/API/HTML_Sanitizer_API#allow_configurations) als auch mit einer [Entfernungskonfiguration](/de/docs/Web/API/HTML_Sanitizer_API#remove_configurations) verwendet werden.
-Bei einer Zulassungskonfiguration wird die angegebene Verarbeitungsanweisung dem Array `processingInstructions` hinzugefügt.
-Bei einer Entfernungskonfiguration wird die Verarbeitungsanweisung aus dem Array `processingInstructions` entfernt (sofern sie darin enthalten ist).
+Die Methode kann sowohl mit einer [Allow-Konfiguration](/de/docs/Web/API/HTML_Sanitizer_API#allow_configurations) als auch mit einer [Remove-Konfiguration](/de/docs/Web/API/HTML_Sanitizer_API#remove_configurations) verwendet werden.
+Bei einer Allow-Konfiguration wird die angegebene Verarbeitungsanweisung zum Array `processingInstructions` hinzugefügt.
+Bei einer Remove-Konfiguration wird die Verarbeitungsanweisung aus dem Array `processingInstructions` entfernt (sofern sie darin enthalten ist).
 
-Der folgende Code erstellt beispielsweise einen `Sanitizer` mit einer Zulassungskonfiguration, die `<?start>`-Verarbeitungsanweisungen zulässt. Anschließend ruft er `allowProcessingInstruction()` auf, um zusätzlich `<?end>`-Verarbeitungsanweisungen zuzulassen.
+Der folgende Code erstellt beispielsweise einen Allow-`Sanitizer`, der `<?start>`-Verarbeitungsanweisungen zulässt, und ruft anschließend `allowProcessingInstruction()` auf, um zusätzlich `<?end>`-Verarbeitungsanweisungen zuzulassen.
 
 ```js
 const sanitizer = new Sanitizer({ processingInstructions: ["start"] });
@@ -46,7 +46,7 @@ sanitizer.allowElement("end");
 
 ### Verarbeitungsanweisungen zulassen
 
-Dieses Beispiel zeigt, wie mit `allowProcessingInstruction()` Ziele von Verarbeitungsanweisungen zur [`processingInstructions`-Konfiguration](/de/docs/Web/API/SanitizerConfig#processinginstructions) des Sanitizers hinzugefügt werden (der Liste zulässiger Verarbeitungsanweisungen).
+Dieses Beispiel zeigt, wie `allowProcessingInstruction()` verwendet wird, um der [`processingInstructions`-Konfiguration](/de/docs/Web/API/SanitizerConfig#processinginstructions) des Sanitizers Ziele von Verarbeitungsanweisungen hinzuzufügen (der Liste der zulässigen Verarbeitungsanweisungen).
 
 ```js
 const sanitizer = new Sanitizer({

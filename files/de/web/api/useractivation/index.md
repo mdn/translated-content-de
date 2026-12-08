@@ -2,40 +2,59 @@
 title: UserActivation
 slug: Web/API/UserActivation
 l10n:
-  sourceCommit: ca26363fcc6fc861103d40ac0205e5c5b79eb2fa
+  sourceCommit: a6ffd8652853633f4563bc8a653f200818d3b793
 ---
 
 {{APIRef("HTML DOM")}}
 
-Das **`UserActivation`**-Interface bietet Informationen darüber, ob ein Benutzer derzeit mit der Seite interagiert oder seit dem Laden der Seite eine Interaktion abgeschlossen hat.
+Die Schnittstelle **`UserActivation`** gibt an, ob ein Benutzer derzeit mit der Seite interagiert oder zu irgendeinem Zeitpunkt mit ihr (oder einer vorherigen Seite desselben Ursprungs) interagiert hat.
 
-Diese API ist nur im Fensterkontext verfügbar und nicht für Worker zugänglich.
+Diese API ist nur im Fensterkontext verfügbar und steht Workern nicht zur Verfügung.
 
-## Instanz-Eigenschaften
+## Instanzeigenschaften
 
 - [`UserActivation.hasBeenActive`](/de/docs/Web/API/UserActivation/hasBeenActive) {{ReadOnlyInline}}
-  - : Gibt an, ob das aktuelle Fenster eine dauerhafte Benutzeraktivierung hat.
+  - : Gibt an, ob das aktuelle Fenster über eine dauerhafte Benutzeraktivierung verfügt.
 - [`UserActivation.isActive`](/de/docs/Web/API/UserActivation/isActive) {{ReadOnlyInline}}
-  - : Gibt an, ob das aktuelle Fenster eine vorübergehende Benutzeraktivierung hat.
+  - : Gibt an, ob das aktuelle Fenster über eine vorübergehende Benutzeraktivierung verfügt.
 
 ## Beschreibung
 
-Ein Objekt dieses Typs wird über die [`navigator.userActivation`](/de/docs/Web/API/Navigator/userActivation)-Eigenschaft aufgerufen und kann verwendet werden, um Informationen über den Benutzeraktivierungszustand eines Fensters abzufragen.
+Auf ein Objekt dieses Typs wird über die Eigenschaft [`navigator.userActivation`](/de/docs/Web/API/Navigator/userActivation) zugegriffen. Es kann verwendet werden, um Informationen über den Zustand der Benutzeraktivierung eines Fensters abzufragen.
 
-Eine Benutzeraktivierung bedeutet entweder, dass der Benutzer derzeit mit der Seite interagiert oder seit dem Laden der Seite eine Interaktion abgeschlossen hat. Eine Benutzeraktivierung kann durch einen Klick auf eine Schaltfläche, Berühren mit dem Zeiger oder eine andere Nutzerinteraktion mit der Seite ausgelöst werden.
+Eine Benutzeraktivierung bedeutet entweder, dass der Benutzer derzeit mit der Seite interagiert oder dass er zu irgendeinem Zeitpunkt mit ihr interagiert hat (beziehungsweise bei einer dauerhaften Aktivierung mit einer vorherigen Seite desselben Ursprungs).
+Eine Benutzeraktivierung kann durch einen Klick auf eine Schaltfläche, eine Berührung mit einem Zeigegerät oder eine andere Benutzerinteraktion mit der Seite ausgelöst werden.
+Weitere Informationen und eine Liste der APIs, die eine Benutzeraktivierung erfordern, finden Sie unter [Funktionen, die eine Benutzeraktivierung voraussetzen](/de/docs/Web/Security/Defenses/User_activation).
 
-Es gibt zwei Arten von Benutzeraktivierungszuständen für Fenster:
+Ein Fenster kann zwei Arten von Benutzeraktivierung aufweisen: vorübergehende und dauerhafte Aktivierung.
 
-- {{Glossary("Transient_activation", "Vorübergehende Aktivierung")}} (Benutzer interagiert derzeit mit der Seite) und
-- {{Glossary("Sticky_activation", "Dauerhafte Aktivierung")}} (Benutzer hat mindestens einmal seit dem Laden der Seite interagiert).
+### Vorübergehende Aktivierung
 
-Weitere Informationen und eine Liste von APIs, die eine dauerhafte oder vorübergehende Benutzeraktivierung erfordern, finden Sie unter [Features gated by user activation](/de/docs/Web/Security/Defenses/User_activation).
+Eine {{Glossary("Transient_activation", "vorübergehende Aktivierung")}} zeigt an, dass der Benutzer _gerade_ mit der Seite interagiert.
+Sie wird durch [`UserActivation.isActive`](/de/docs/Web/API/UserActivation/isActive) angezeigt.
+
+### Dauerhafte Aktivierung
+
+Eine {{Glossary("Sticky_activation", "dauerhafte Aktivierung")}} zeigt an, dass der Benutzer seit dem Laden der Seite mindestens einmal mit ihr interagiert hat oder dass die Aktivierung von der vorherigen Seite im selben Tab oder Frame übernommen wurde.
+Sie wird durch [`UserActivation.hasBeenActive`](/de/docs/Web/API/UserActivation/hasBeenActive) angezeigt. Dessen Wert kann daher `true` sein, auch wenn der Benutzer nicht mit der aktuellen Seite interagiert hat.
+
+Die dauerhafte Aktivierung wird auf eine Seite übertragen, wenn:
+
+- von einer anderen Seite desselben {{Glossary("Origin", "Ursprungs")}} zu ihr navigiert wird, beispielsweise wenn der Benutzer einem Link folgt.
+- sie neu geladen wird.
+- durch Zurück- oder Vorwärtsnavigation im Sitzungsverlauf von einer Seite desselben Ursprungs zu ihr navigiert wird.
+
+Sie wird nicht übertragen, wenn:
+
+- die Seite einen anderen Ursprung hat.
+- die Seite erstmals über die Bedienelemente des Browsers (etwa die Adressleiste oder ein Lesezeichen) oder von einer Seite mit einem anderen Ursprung aus geöffnet wurde (es sei denn, sie wird neu geladen).
+- die Navigation über einen anderen Ursprung umgeleitet wurde.
 
 ## Beispiele
 
-### Überprüfen, ob kürzlich eine Benutzeraktion durchgeführt wurde
+### Prüfen, ob kürzlich eine Benutzeraktion ausgeführt wurde
 
-Verwenden Sie [`navigator.userActivation`](/de/docs/Web/API/Navigator/userActivation), um auf das `UserActivation`-Objekt zuzugreifen, und dann [`UserActivation.isActive`](/de/docs/Web/API/UserActivation/isActive), um zu prüfen, ob der Benutzer derzeit mit der Seite interagiert ({{Glossary("Transient_activation", "Vorübergehende Aktivierung")}}).
+Verwenden Sie [`navigator.userActivation`](/de/docs/Web/API/Navigator/userActivation), um auf das `UserActivation`-Objekt zuzugreifen. Prüfen Sie anschließend mit [`UserActivation.isActive`](/de/docs/Web/API/UserActivation/isActive), ob der Benutzer derzeit mit der Seite interagiert ({{Glossary("Transient_activation", "vorübergehende Aktivierung")}}).
 
 ```js
 if (navigator.userActivation.isActive) {
@@ -43,9 +62,9 @@ if (navigator.userActivation.isActive) {
 }
 ```
 
-### Überprüfen, ob jemals eine Benutzeraktion durchgeführt wurde
+### Prüfen, ob jemals eine Benutzeraktion ausgeführt wurde
 
-Verwenden Sie [`UserActivation.hasBeenActive`](/de/docs/Web/API/UserActivation/hasBeenActive), um zu prüfen, ob der Benutzer jemals mit der Seite interagiert hat ({{Glossary("Sticky_activation", "Dauerhafte Aktivierung")}}).
+Verwenden Sie [`UserActivation.hasBeenActive`](/de/docs/Web/API/UserActivation/hasBeenActive), um zu prüfen, ob der Benutzer jemals mit der Seite interagiert hat ({{Glossary("Sticky_activation", "dauerhafte Aktivierung")}}).
 
 ```js
 if (navigator.userActivation.hasBeenActive) {
@@ -64,4 +83,4 @@ if (navigator.userActivation.hasBeenActive) {
 ## Siehe auch
 
 - [`navigator.userActivation`](/de/docs/Web/API/Navigator/userActivation)
-- [Features gated by user activation](/de/docs/Web/Security/Defenses/User_activation)
+- [Funktionen, die eine Benutzeraktivierung voraussetzen](/de/docs/Web/Security/Defenses/User_activation)

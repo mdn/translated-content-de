@@ -3,12 +3,12 @@ title: "CharacterData: Methode replaceWithHTML()"
 short-title: replaceWithHTML()
 slug: Web/API/CharacterData/replaceWithHTML
 l10n:
-  sourceCommit: 58d3bad21ea0eb40b041258dd92f3b14351594c5
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-{{APIRef("DOM")}}
+{{APIRef("DOM")}}{{SeeCompatTable}}
 
-Die Methode **`replaceWithHTML()`** des Interfaces [`CharacterData`](/de/docs/Web/API/CharacterData) ist eine [XSS-sichere Methode](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods). Sie parst und bereinigt mithilfe der [HTML Sanitizer API](/de/docs/Web/API/HTML_Sanitizer_API) einen HTML-String zu einem [`DocumentFragment`](/de/docs/Web/API/DocumentFragment) und ersetzt damit die vorhandenen `CharacterData`.
+Die Methode **`replaceWithHTML()`** der Schnittstelle [`CharacterData`](/de/docs/Web/API/CharacterData) ist eine [XSS-sichere Methode](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods). Sie parst und bereinigt mithilfe der [HTML Sanitizer API](/de/docs/Web/API/HTML_Sanitizer_API) einen HTML-String zu einem [`DocumentFragment`](/de/docs/Web/API/DocumentFragment) und ersetzt damit die vorhandenen `CharacterData`.
 
 ## Syntax
 
@@ -20,14 +20,14 @@ replaceWithHTML(input, options)
 ### Parameter
 
 - `input` {{experimental_inline}}
-  - : Ein String mit HTML, das bereinigt werden und das Element ersetzen soll.
+  - : Ein HTML-String, der bereinigt werden und das Element ersetzen soll.
 - `options` {{optional_inline}} {{experimental_inline}}
-  - : Ein Optionsobjekt mit den folgenden optionalen Parametern:
+  - : Ein Optionsobjekt mit dem folgenden optionalen Parameter:
     - `sanitizer` {{optional_inline}} {{experimental_inline}}
       - : Ein [`Sanitizer`](/de/docs/Web/API/Sanitizer)- oder [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig)-Objekt, das festlegt, welche Bestandteile der Eingabe entfernt werden, oder der String `"default"` für die [Standardkonfiguration des Sanitizers](/de/docs/Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration).
 
         Wird diese Option weggelassen, kommt die Standardkonfiguration des Sanitizers zum Einsatz.
-        Beachten Sie: Wenn Sie dieselbe Konfiguration mehrfach verwenden, ist ein `Sanitizer` wahrscheinlich effizienter als ein `SanitizerConfig`.
+        Wenn Sie dieselbe Konfiguration mehrfach verwenden, ist ein `Sanitizer` wahrscheinlich effizienter als eine `SanitizerConfig`.
 
 ### Rückgabewert
 
@@ -36,11 +36,11 @@ Keiner (`undefined`).
 ### Ausnahmen
 
 - {{jsxref("TypeError")}} {{experimental_inline}}
-  - : Wird ausgelöst, wenn für `options.sanitizer` Folgendes übergeben wird:
+  - : Wird ausgelöst, wenn an `options.sanitizer` einer der folgenden Werte übergeben wird:
     - Eine [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig), die nicht [gültig](/de/docs/Web/API/SanitizerConfig#valid_configuration) ist.
       Beispielsweise eine Konfiguration, die sowohl `elements` als auch `removeElements` enthält.
     - Ein String, dessen Wert nicht `"default"` ist.
-    - Ein Wert, der weder ein [`Sanitizer`](/de/docs/Web/API/Sanitizer) noch eine [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig) noch ein String ist.
+    - Ein Wert, der weder ein [`Sanitizer`](/de/docs/Web/API/Sanitizer)- noch ein [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig)-Objekt oder ein String ist.
 
 - `HierarchyRequestError` [`DOMException`](/de/docs/Web/API/DOMException)
   - : Wird ausgelöst, wenn der Elternknoten ein [`Document`](/de/docs/Web/API/Document), ein {{HTMLElement("html")}}-Element, ein {{HTMLElement("template")}}-Element oder ein [`DocumentFragment`](/de/docs/Web/API/DocumentFragment) ohne Host ist.
@@ -51,16 +51,16 @@ Keiner (`undefined`).
 
 Sie verwendet dieselbe Bereinigungslogik wie alle anderen [XSS-sicheren HTML-Setter](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods).
 
-Wenn der Knoten keinen Elternknoten hat oder der Elternknoten ein {{HTMLElement("script")}}-Element ist, geschieht nichts. Entsprechendes gilt für SVG-{{SVGElement("script")}}-Elemente.
+Die Methode hat keine Wirkung, wenn der Knoten keinen Elternknoten hat oder der Elternknoten ein {{HTMLElement("script")}}-Element ist. Entsprechendes gilt für {{SVGElement("script")}}-Elemente in SVG.
 
-Verwenden Sie diese Methode anstelle von [`CharacterData.replaceWithHTMLUnsafe()`](/de/docs/Web/API/CharacterData/replaceWithHTMLUnsafe), sofern es nicht ausdrücklich erforderlich ist, unsichere Elemente und Attribute zuzulassen.
+Verwenden Sie die Methode anstelle von [`CharacterData.replaceWithHTMLUnsafe()`](/de/docs/Web/API/CharacterData/replaceWithHTMLUnsafe), sofern es keinen besonderen Grund gibt, unsichere Elemente und Attribute zuzulassen.
 
 ## Beispiele
 
 > [!NOTE]
-> Die Seite zu [`setHTML()`](/de/docs/Web/API/Element/setHTML#examples) enthält weitere Beispiele, darunter ein interaktives Beispiel. Diese Beispiele zeigen eine ähnliche Verwendung wie bei `replaceWithHTML()`.
+> Die Seite zu [`setHTML()`](/de/docs/Web/API/Element/setHTML#examples) enthält weitere Beispiele, darunter ein interaktives Beispiel, die zeigen, wie sich `replaceWithHTML()` auf ähnliche Weise verwenden lässt.
 
-Die folgenden Beispiele zeigen einige Möglichkeiten, `replaceWithHTML()` zum Bereinigen und Einfügen eines HTML-Strings zu verwenden.
+Diese Beispiele zeigen einige Möglichkeiten, wie Sie mit `replaceWithHTML()` einen HTML-String bereinigen und einfügen können.
 
 ### Grundlegende Verwendung mit dem Standard-Sanitizer
 
@@ -77,7 +77,7 @@ myText.replaceWithHTML(unsanitizedString);
 
 ### Verwendung eines benutzerdefinierten Sanitizers
 
-Verwendung eines benutzerdefinierten `Sanitizer`, der nur die Elemente {{htmlelement("div")}}, {{htmlelement("p")}}, {{htmlelement("button")}} und {{htmlelement("script")}} zulässt. Beachten Sie, dass {{htmlelement("script")}} nicht XSS-sicher ist und deshalb trotzdem entfernt wird:
+Verwendung eines benutzerdefinierten `Sanitizer`, der nur die Elemente {{htmlelement("div")}}, {{htmlelement("p")}}, {{htmlelement("button")}} und {{htmlelement("script")}} zulässt. Beachten Sie, dass {{htmlelement("script")}} nicht XSS-sicher ist und daher trotzdem entfernt wird:
 
 ```js
 const unsanitizedString = "<p><i>abc</i><script>alert(1)<" + "/script> def</p>";
@@ -93,7 +93,7 @@ myText.replaceWithHTML(unsanitizedString, { sanitizer: mySanitizer });
 
 ### Verwendung eines benutzerdefinierten Sanitizers mit `removeElements`
 
-Verwendung einer benutzerdefinierten `SanitizerConfig`, die das Element {{htmlelement("i")}} entfernt. Zusätzlich werden andere XSS-unsichere Elemente und Attribute entfernt, die diese Methode grundsätzlich entfernt.
+Verwendung einer benutzerdefinierten `SanitizerConfig`, die nur das Element {{htmlelement("i")}} entfernt – zusätzlich zu anderen nicht XSS-sicheren Elementen und Attributen, die diese Methode immer entfernt.
 
 ```js
 const unsanitizedString = "<p><i>abc</i><script>alert(1)<" + "/script> def</p>";

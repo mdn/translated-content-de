@@ -3,10 +3,12 @@ title: CSS-Funktion `random-item()`
 short-title: random-item()
 slug: Web/CSS/Reference/Values/random-item
 l10n:
-  sourceCommit: 8ccbb2a6a7f6df549f6e594c420051b3caa145e9
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-Die [CSS](/de/docs/Web/CSS)-[Funktion](/de/docs/Web/CSS/Reference/Values/Functions) **`random-item()`** wählt zufällig einen Wert aus einer Liste aus und verwendet ihn als Eigenschaftswert.
+{{SeeCompatTable}}
+
+Die [CSS-Funktion](/de/docs/Web/CSS/Reference/Values/Functions) **`random-item()`** wählt zufällig einen Wert aus einer Liste von Werten aus und verwendet ihn als Eigenschaftswert.
 
 {{InteractiveExample("CSS Demo: random-item()")}}
 
@@ -67,7 +69,7 @@ random-item(--my-key element-scoped, red, green, blue)
 Die Funktion `random-item(<random-key>, <items>)` akzeptiert die folgenden Parameter:
 
 - {{cssxref("random-key")}}
-  - : Steuert, welche Funktionen im Dokument einen gemeinsamen zufälligen Basiswert verwenden. Angegeben als `auto`, als {{cssxref("dashed-ident")}}, als eines der Schlüsselwörter für den Geltungsbereich `element-scoped`, `property-scoped` oder `property-index-scoped`, optional kombiniert mit einem `<dashed-ident>`, oder als `fixed <number>`.
+  - : Steuert, welche Funktionen im Dokument einen gemeinsamen zufälligen Basiswert verwenden. Der Parameter wird als `auto`, als {{cssxref("dashed-ident")}}, als eines der Schlüsselwörter für den Geltungsbereich `element-scoped`, `property-scoped` oder `property-index-scoped` – optional in Kombination mit einem `<dashed-ident>` – oder als `fixed <number>` angegeben.
 - `<items>`
   - : Eine durch Kommas getrennte Liste mit einem oder mehreren Werten, aus denen ausgewählt wird. Jeder Eintrag sollte an der Stelle, an der die Funktion verwendet wird, ein gültiger Wert sein.
 
@@ -77,25 +79,25 @@ Ein zufällig aus der Liste ausgewählter Eintrag.
 
 ## Beschreibung
 
-Mit der Funktion `random-item()` können Sie einer Seite ohne JavaScript Abwechslung verleihen. Dazu geben Sie eine Liste gültiger Werte an, aus der der Browser zufällig einen auswählt. Wenn Sie beispielsweise eine Liste von Farbwerten angeben, können Sie jeder Karte in einer Kartengruppe eine zufällig ausgewählte Akzentfarbe zuweisen. Ebenso können Sie eine Liste von Animationsnamen angeben, sodass jeder Karte eine zufällig ausgewählte Animation zugewiesen wird.
+Mit der Funktion `random-item()` können Sie eine Seite ohne JavaScript abwechslungsreicher gestalten: Sie geben eine Liste gültiger Werte an, aus der der Browser zufällig einen auswählt. Wenn Sie beispielsweise eine Liste von Farbwerten angeben, können Sie jeder Karte in einer Gruppe von Karten eine zufällig ausgewählte Akzentfarbe zuweisen. Ebenso können Sie eine Liste von Animationsnamen angeben, sodass auf jede Karte eine zufällig ausgewählte Animation angewendet wird.
 
-Der erste Parameter ist der `<random-key>`. Er legt fest, welche Zufallsfunktionen im Dokument denselben zufälligen Basiswert verwenden. Der `<random-key>` ist erforderlich und muss der erste Parameter sein. Das unterscheidet die Funktion von {{cssxref("random()")}}, bei der der `<random-key>` optional ist (falls vorhanden, aber ebenfalls an erster Stelle stehen muss). Der Grund dafür ist, dass die Einträge beliebige Werte sein können, auch Werte, die wie ein `<random-key>` aussehen, beispielsweise ein {{cssxref("dashed-ident")}}. Ohne einen erforderlichen `<random-key>` könnte der Browser nicht erkennen, ob das erste Argument ein `<random-key>` oder ein Eintrag ist.
+Der erste Parameter ist `<random-key>`. Er legt fest, welche Zufallsfunktionen im Dokument denselben zufälligen Basiswert verwenden. `<random-key>` ist erforderlich und muss der erste Parameter sein. Das unterscheidet `random-item()` von {{cssxref("random()")}}, wo `<random-key>` optional ist (falls vorhanden, aber ebenfalls der erste Parameter sein muss). Der Grund dafür ist, dass die Einträge beliebige Werte sein können, darunter auch Werte, die wie ein `<random-key>` aussehen, etwa ein {{cssxref("dashed-ident")}}. Ohne einen erforderlichen `<random-key>` könnte der Browser nicht erkennen, ob das erste Argument ein `<random-key>` oder ein Eintrag ist.
 
-Der zweite Parameter ist eine durch Kommas getrennte Liste von Einträgen (Werten), aus denen ausgewählt wird. Jeder Eintrag sollte für die Verwendung der Funktion einen gültigen Wert des passenden Datentyps darstellen. Je nach Kontext kann ein gültiger Wert eine {{cssxref("var()")}}-Funktion, eine durch Leerzeichen getrennte Werteliste oder sogar leer sein. Die Funktion gibt einen zufällig ausgewählten Eintrag aus der durch Kommas getrennten Liste zurück. Jeder Eintrag hat die gleiche Auswahlwahrscheinlichkeit.
+Der zweite Parameter ist eine durch Kommas getrennte Liste von Einträgen (Werten), aus denen ausgewählt wird. Jeder Eintrag sollte in dem Kontext, in dem die Funktion verwendet wird, ein gültiger Wert des richtigen Datentyps sein. Je nach Kontext kann ein gültiger Wert eine {{cssxref("var()")}}-Funktion, eine durch Leerzeichen getrennte Liste von Werten oder sogar leer sein. Die Funktion gibt einen zufällig ausgewählten Eintrag aus der durch Kommas getrennten Liste zurück. Jeder Eintrag hat die gleiche Wahrscheinlichkeit, ausgewählt zu werden.
 
 ### Ersetzung
 
-Die Funktion `random-item()` funktioniert wie {{cssxref("var()")}}: Sie wird durch den ausgewählten Eintrag ersetzt, bevor der Eigenschaftswert überprüft wird. Das hat folgende Auswirkungen:
+Die Funktion `random-item()` funktioniert wie {{cssxref("var()")}}: Sie wird durch den ausgewählten Eintrag ersetzt, bevor der Eigenschaftswert geprüft wird. Das hat folgende Auswirkungen:
 
 - Eine Deklaration, die `random-item()` verwendet, ist gültig, solange die Funktion `random-item()` selbst korrekt geschrieben ist. Der Browser prüft nicht, ob die Einträge gültige Werte für die Eigenschaft sind oder ob das erste Argument ein gültiger `<random-key>` ist.
-- Der Eintrag wird ausgewählt, wenn der [berechnete Wert](/de/docs/Web/CSS/Guides/Cascade/Property_value_processing#computed_value) des Elements bestimmt wird. Der ausgewählte Eintrag wird vererbt, nicht die Funktion `random-item()`. Kindelemente, die die Eigenschaft erben, erhalten daher denselben Wert wie ihr Elternelement.
-- Wenn der ausgewählte Eintrag kein gültiger Wert für die Eigenschaft ist oder das erste Argument kein gültiger `<random-key>` ist, ist die Deklaration [zum Zeitpunkt der Berechnung des Werts ungültig](/de/docs/Web/CSS/Guides/Syntax/Error_handling#invalid_custom_properties). Anders als eine ungültige Deklaration wird sie nicht zugunsten anderer Deklarationen ignoriert: Bei einer vererbten Eigenschaft wird die Eigenschaft auf ihren [geerbten](/de/docs/Web/CSS/Guides/Cascade/Inheritance) Wert gesetzt, andernfalls auf ihren [Anfangswert](/de/docs/Web/CSS/Guides/Cascade/Property_value_processing#initial_value).
+- Der Eintrag wird ausgewählt, wenn der [berechnete Wert](/de/docs/Web/CSS/Guides/Cascade/Property_value_processing#computed_value) des Elements bestimmt wird. Vererbt wird der ausgewählte Eintrag, nicht die Funktion `random-item()`. Kindelemente, die die Eigenschaft erben, erhalten daher denselben Wert wie ihr Elternelement.
+- Wenn der ausgewählte Eintrag kein gültiger Wert für die Eigenschaft ist oder das erste Argument kein gültiger `<random-key>` ist, ist die Deklaration [zum Zeitpunkt der Berechnung des Werts ungültig](/de/docs/Web/CSS/Guides/Syntax/Error_handling#invalid_custom_properties). Anders als eine ungültige Deklaration wird sie nicht zugunsten anderer Deklarationen ignoriert: Handelt es sich um eine vererbte Eigenschaft, erhält sie ihren [geerbten](/de/docs/Web/CSS/Guides/Cascade/Inheritance) Wert, andernfalls ihren [Anfangswert](/de/docs/Web/CSS/Guides/Cascade/Property_value_processing#initial_value).
 
-### Zufällige Auswahl gemeinsam verwenden
+### Gemeinsame Zufallsauswahlen
 
-Der {{cssxref("random-key")}} bestimmt, welche Zufallsfunktionen einen gemeinsamen zufälligen Basiswert verwenden. Wenn zwei `random-item()`-Funktionen denselben zufälligen Basiswert verwenden und gleich viele Einträge haben, wählen sie immer den Eintrag an derselben Position aus. So können Sie mehrere zufällige Auswahlen aufeinander abstimmen, wie im Beispiel [Zufällige Auswahlen über Eigenschaften hinweg aufeinander abstimmen](#zufällige_auswahlen_über_eigenschaften_hinweg_aufeinander_abstimmen) gezeigt.
+Der {{cssxref("random-key")}} bestimmt, welche Zufallsfunktionen einen gemeinsamen zufälligen Basiswert verwenden. Wenn zwei `random-item()`-Funktionen denselben zufälligen Basiswert verwenden und ihre Listen gleich viele Einträge enthalten, wählen sie immer den Eintrag an derselben Position aus. So können Sie mehrere aufeinander abgestimmte Zufallsauswahlen treffen, wie das Beispiel [Aufeinander abgestimmte Zufallsauswahlen über mehrere Eigenschaften hinweg](#aufeinander_abgestimmte_zufallsauswahlen_über_mehrere_eigenschaften_hinweg) zeigt.
 
-Auch eine `random-item()`-Funktion und eine `random()`-Funktion mit demselben `<random-key>` verwenden einen gemeinsamen zufälligen Basiswert.
+Eine `random-item()`-Funktion und eine `random()`-Funktion mit demselben `<random-key>` verwenden ebenfalls einen gemeinsamen zufälligen Basiswert.
 
 ## Formale Syntax
 
@@ -103,9 +105,9 @@ Auch eine `random-item()`-Funktion und eine `random()`-Funktion mit demselben `<
 
 ## Beispiele
 
-### Für jedes Element eine zufällige Farbe auswählen
+### Zufällige Farbe für jedes Element auswählen
 
-In diesem Beispiel erhält jede Karte eine zufällige Hintergrundfarbe aus einer Farbliste.
+In diesem Beispiel erhält jede Karte eine zufällige Hintergrundfarbe aus einer Liste von Farben.
 
 #### HTML
 
@@ -122,7 +124,7 @@ In diesem Beispiel erhält jede Karte eine zufällige Hintergrundfarbe aus einer
 
 #### CSS
 
-Das Schlüsselwort `auto` sorgt dafür, dass jedes `<li>`-Element seine eigene Farbe auswählt.
+Durch das Schlüsselwort `auto` wählt jedes `<li>`-Element seine eigene Farbe aus.
 
 ```css
 ul {
@@ -161,9 +163,9 @@ li {
 
 Jede Karte hat eine der vier Hintergrundfarben. Laden Sie die Seite neu, um eine andere Kombination zu sehen.
 
-### Zufällige Auswahlen über Eigenschaften hinweg aufeinander abstimmen
+### Aufeinander abgestimmte Zufallsauswahlen über mehrere Eigenschaften hinweg
 
-Dieses Beispiel zeigt, wie Sie `<random-key>` über mehrere `random-item()`-Funktionen hinweg verwenden, um Designs mit aufeinander abgestimmten Hintergrund- und Rahmenfarben zu erstellen, die einer Reihe von Karten zufällig zugewiesen werden.
+Dieses Beispiel zeigt, wie Sie `<random-key>` über mehrere `random-item()`-Funktionen hinweg verwenden können, um Themes mit aufeinander abgestimmten Hintergrund- und Rahmenfarben zu erstellen, die zufällig auf eine Reihe von Karten angewendet werden.
 
 #### HTML
 
@@ -180,7 +182,7 @@ Dieses Beispiel zeigt, wie Sie `<random-key>` über mehrere `random-item()`-Funk
 
 #### CSS
 
-Beide `random-item()`-Funktionen verwenden denselben `<random-key>`, `--theme element-scoped`. Der Name `--theme` sorgt dafür, dass die beiden Eigenschaften einen gemeinsamen zufälligen Basiswert verwenden, und `element-scoped` gibt jedem Element einen eigenen zufälligen Basiswert. Da beide `random-item()`-Funktionen gleich viele Einträge haben, werden Hintergrund- und Rahmenfarbe immer an derselben Position in ihren jeweiligen Listen ausgewählt.
+Beide `random-item()`-Funktionen verwenden denselben `<random-key>`, `--theme element-scoped`. Durch den Namen `--theme` verwenden die beiden Eigenschaften einen gemeinsamen zufälligen Basiswert. `element-scoped` gibt jedem Element einen eigenen zufälligen Basiswert. Da beide `random-item()`-Funktionen gleich viele Einträge enthalten, werden die Hintergrundfarbe und die Rahmenfarbe immer an derselben Position in ihren jeweiligen Listen ausgewählt.
 
 ```css
 ul {
@@ -229,7 +231,7 @@ li {
 
 {{EmbedLiveSample("Matching random choices across properties", "", 200)}}
 
-Jede Karte hat ein zufälliges Design, aber die Rahmenfarbe passt immer zur Hintergrundfarbe: Rosa Karten haben einen kräftig rosafarbenen Rahmen, gelbe Karten einen goldgelben Rahmen und blaue Karten einen königsblauen Rahmen.
+Jede Karte erhält ein zufälliges Theme, aber die Rahmenfarbe passt immer zur Hintergrundfarbe: Rosa Karten haben einen dunkelrosa Rahmen, gelbe Karten einen goldgelben Rahmen und blaue Karten einen königsblauen Rahmen.
 
 ## Spezifikationen
 

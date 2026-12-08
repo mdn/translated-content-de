@@ -2,12 +2,12 @@
 title: Floats
 slug: Learn_web_development/Core/CSS_layout/Floats
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 43036a83fff41db9f84a7f2e3b4b75203abbbeb0
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/CSS_layout/Introduction", "Learn_web_development/Core/CSS_layout/Test_your_skills/Floats", "Learn_web_development/Core/CSS_layout")}}
 
-Ursprünglich für schwebende Bilder innerhalb von Textblöcken gedacht, wurde die {{cssxref("float")}}-Eigenschaft zu einem der am häufigsten genutzten Werkzeuge für die Erstellung von mehrspaltigen Layouts auf Webseiten. Mit dem Aufkommen von Flexbox und Grid hat sie nun wieder zu ihrem ursprünglichen Zweck zurückgefunden, wie dieser Artikel erklärt.
+Die Eigenschaft {{cssxref("float")}} wurde ursprünglich entwickelt, um Bilder innerhalb von Textblöcken umfließen zu lassen. Später wurde sie zu einem der am häufigsten verwendeten Werkzeuge für mehrspaltige Layouts auf Webseiten. Mit der Einführung von Flexbox und Grid wird sie nun wieder für ihren ursprünglichen Zweck verwendet, wie dieser Artikel erklärt.
 
 <table>
   <tbody>
@@ -15,11 +15,11 @@ Ursprünglich für schwebende Bilder innerhalb von Textblöcken gedacht, wurde d
       <th scope="row">Voraussetzungen:</th>
       <td>
         <a href="/de/docs/Learn_web_development/Core/Structuring_content"
-          >Strukturierung von Inhalten mit HTML</a
+          >Inhalte mit HTML strukturieren</a
         >,
-        <a href="/de/docs/Learn_web_development/Core/Styling_basics">Grundlagen der CSS-Gestaltung</a>,
-        <a href="/de/docs/Learn_web_development/Core/Text_styling/Fundamentals">Grundlegende Text- und Schriftgestaltung</a>,
-        Vertrautheit mit <a href="/de/docs/Learn_web_development/Core/CSS_layout/Introduction">Grundlegende Konzepte des CSS-Layouts</a>.
+        <a href="/de/docs/Learn_web_development/Core/Styling_basics">Grundlagen der Gestaltung mit CSS</a>,
+        <a href="/de/docs/Learn_web_development/Core/Text_styling/Fundamentals">Grundlagen der Text- und Schriftgestaltung</a>,
+        Vertrautheit mit <a href="/de/docs/Learn_web_development/Core/CSS_layout/Introduction">den grundlegenden Konzepten des CSS-Layouts</a>.
       </td>
     </tr>
     </tr>
@@ -27,31 +27,31 @@ Ursprünglich für schwebende Bilder innerhalb von Textblöcken gedacht, wurde d
       <th scope="row">Lernziele:</th>
       <td>
         <ul>
-          <li>Verstehen Sie den Zweck von Floats — zum Schweben von Bildern innerhalb von Textspalten und anderen Techniken wie Initialen und schwebenden eingebetteten Informationskästen.</li>
-          <li>Verstehen Sie, dass Floats früher für Mehrspaltenlayouts verwendet wurden, dies jedoch nicht mehr der Fall ist, da jetzt bessere Werkzeuge verfügbar sind.</li>
-          <li>Verwendung der <code>float</code>-Eigenschaft zur Erstellung von Floats.</li>
-          <li>Floats beseitigen mit <code>clear</code> und dem <code>display: flow-root</code>-Wert.</li>
+          <li>Den Zweck von Floats verstehen: Bilder innerhalb von Textspalten umfließen lassen sowie weitere Techniken wie Initialen und umflossene Infokästen umsetzen.</li>
+          <li>Verstehen, dass Floats früher für mehrspaltige Layouts verwendet wurden, dies dank besserer verfügbarer Werkzeuge heute aber nicht mehr üblich ist.</li>
+          <li>Mit der Eigenschaft <code>float</code> Floats erstellen.</li>
+          <li>Floats mit <code>clear</code> und dem Wert <code>display: flow-root</code> bereinigen.</li>
         </ul>
       </td>
     </tr>
   </tbody>
 </table>
 
-## Der Hintergrund von Floats
+## Hintergrund zu Floats
 
-Die {{cssxref("float")}}-Eigenschaft wurde eingeführt, um Webentwicklern zu ermöglichen, Layouts zu implementieren, bei denen ein Bild innerhalb einer Textspalte schwebt und der Text um die linke oder rechte Seite des Bildes herum fließt. So etwas findet man in einem Zeitungs-Layout.
+Die Eigenschaft {{cssxref("float")}} wurde eingeführt, damit Webentwickler Layouts erstellen können, in denen ein Bild innerhalb einer Textspalte steht und der Text links oder rechts darum herumfließt. So etwas findet man beispielsweise in Zeitungslayouts.
 
-Aber Webentwickler erkannten schnell, dass man nicht nur Bilder schweben lassen kann, und so verbreiterte sich die Nutzung von Float, beispielsweise für unterhaltsame Layouteffekte wie [Initialen](https://css-tricks.com/snippets/css/drop-caps/).
+Webentwickler erkannten jedoch schnell, dass sich nicht nur Bilder, sondern beliebige Elemente mit `float` versehen lassen. Dadurch wurde die Eigenschaft auch für andere Zwecke genutzt, etwa für gestalterische Effekte wie [Initialen](https://css-tricks.com/snippets/css/drop-caps/).
 
-Floats wurden häufig verwendet, um komplette Webseiten-Layouts zu erstellen, die mehrere Spalten mit Informationen enthalten, die nebeneinander schweben (das Standardverhalten wäre, dass die Spalten untereinander in der gleichen Reihenfolge stehen wie im Quelltext). Es gibt neuere, bessere Layouttechniken. Die Verwendung von Floats auf diese Weise sollte als veraltete Technik betrachtet werden.
+Floats wurden häufig verwendet, um ganze Website-Layouts mit mehreren nebeneinanderstehenden Informationsspalten zu erstellen. Ohne Floats würden die Spalten standardmäßig in der Reihenfolge, in der sie im Quelltext stehen, untereinander erscheinen. Inzwischen gibt es neuere und bessere Layout-Techniken. Floats auf diese Weise einzusetzen, gilt als veraltete Technik.
 
-In diesem Artikel konzentrieren wir uns nur auf die richtige Verwendung von Floats.
+In diesem Artikel konzentrieren wir uns auf die sinnvollen Einsatzmöglichkeiten von Floats.
 
-## Ein Float-Beispiel
+## Ein Beispiel für Floats
 
-Lassen Sie uns die Verwendung von Floats erkunden. Wir beginnen mit einem Beispiel, das das Schweben eines Textblocks um ein Element herum zeigt. Sie können mitmachen, indem Sie eine neue `index.html`-Datei auf Ihrem Computer erstellen, sie mit einer [HTML-Vorlage](https://github.com/mdn/learning-area/blob/main/html/introduction-to-html/getting-started/index.html) füllen und den unten stehenden Code an den entsprechenden Stellen einfügen. Am Ende des Abschnitts sehen Sie ein Live-Beispiel, wie der endgültige Code aussehen sollte.
+Sehen wir uns an, wie Floats verwendet werden. Wir beginnen mit einem Beispiel, bei dem Text um ein Element herumfließt. Sie können mitmachen, indem Sie auf Ihrem Computer eine neue Datei namens `index.html` erstellen, sie mit einer [HTML-Vorlage](https://github.com/mdn/learning-area/blob/main/html/introduction-to-html/getting-started/index.html) füllen und den folgenden Code an den passenden Stellen einfügen. Am Ende dieses Abschnitts sehen Sie ein interaktives Beispiel des fertigen Codes.
 
-Zuerst beginnen wir mit etwas HTML. Fügen Sie Folgendes in den Body Ihres HTML-Dokuments ein und entfernen Sie alles, was zuvor darin war:
+Beginnen wir mit etwas HTML. Fügen Sie Folgendes in den Body Ihres HTML-Dokuments ein und entfernen Sie zuvor alles, was sich dort befindet:
 
 ```html
 <h1>Float example</h1>
@@ -85,7 +85,7 @@ Zuerst beginnen wir mit etwas HTML. Fügen Sie Folgendes in den Body Ihres HTML-
 </p>
 ```
 
-Jetzt wenden Sie das folgende CSS auf Ihr HTML an (verwenden Sie ein {{htmlelement("style")}}-Element oder ein {{htmlelement("link")}} zu einer separaten `.css`-Datei – Ihre Wahl):
+Wenden Sie nun das folgende CSS auf Ihr HTML an – entweder mit einem {{htmlelement("style")}}-Element oder über ein {{htmlelement("link")}}-Element zu einer separaten `.css`-Datei:
 
 ```css
 body {
@@ -107,11 +107,11 @@ body {
 }
 ```
 
-Wenn Sie speichern und aktualisieren, sehen Sie etwas, das dem entspricht, was Sie erwarten würden: Die Box sitzt über dem Text im normalen Fluss.
+Wenn Sie die Datei speichern und die Seite neu laden, sehen Sie in etwa das erwartete Ergebnis: Die Box steht im normalen Layoutfluss über dem Text.
 
-### Die Box schweben lassen
+### Die Box floaten lassen
 
-Um die Box schweben zu lassen, fügen Sie die Eigenschaften {{cssxref("float")}} und {{cssxref("margin-right")}} zur Regel `.box` hinzu:
+Damit die Box vom Text umflossen wird, fügen Sie der Regel `.box` die Eigenschaften {{cssxref("float")}} und {{cssxref("margin-right")}} hinzu:
 
 ```html hidden
 <h1>Float example</h1>
@@ -145,6 +145,18 @@ Um die Box schweben zu lassen, fügen Sie die Eigenschaften {{cssxref("float")}}
 </p>
 ```
 
+```css hidden
+body {
+  width: 90%;
+  max-width: 900px;
+  margin: 0 auto;
+  font:
+    0.9em/1.2 "Helvetica",
+    "Arial",
+    sans-serif;
+}
+```
+
 ```css
 .box {
   float: left;
@@ -157,19 +169,19 @@ Um die Box schweben zu lassen, fügen Sie die Eigenschaften {{cssxref("float")}}
 }
 ```
 
-Wenn Sie nun speichern und aktualisieren, sehen Sie etwas wie Folgendes:
+Wenn Sie die Datei jetzt speichern und die Seite neu laden, sehen Sie etwa Folgendes:
 
 {{EmbedLiveSample('Floating_the_box', '100%', 500)}}
 
-Überlegen Sie, wie der Float funktioniert. Das Element mit dem gesetzten Float (in diesem Fall das {{htmlelement("div")}}-Element) wird aus dem normalen Layoutfluss des Dokuments herausgenommen und an der linken Seite seines übergeordneten Containers ({{htmlelement("body")}}, in diesem Fall) fixiert. Jeder Inhalt, der im normalen Layoutfluss unterhalb des schwebenden Elements kommen würde, wird nun um ihn herum fließen und den Raum auf der rechten Seite davon bis zum oberen Rand des schwebenden Elements ausfüllen. Dort wird er enden.
+Sehen wir uns an, wie der Float funktioniert. Das Element mit gesetzter `float`-Eigenschaft – in diesem Fall das {{htmlelement("div")}}-Element – wird aus dem normalen Layoutfluss des Dokuments herausgenommen und an die linke Seite seines übergeordneten Containers gesetzt, hier {{htmlelement("body")}}. Inhalte, die im normalen Layoutfluss unter dem gefloateten Element erscheinen würden, fließen nun stattdessen rechts darum herum und füllen den verfügbaren Platz bis zur Oberkante des gefloateten Elements. Dort beginnen sie.
 
-Das Schweben des Inhalts nach rechts hat genau den gleichen Effekt, jedoch umgekehrt: Das schwebende Element wird an der rechten Seite fixiert, und der Inhalt wird sich auf der linken Seite darum herumfließen. Versuchen Sie, den Float-Wert zu `right` zu ändern und ersetzen Sie {{cssxref("margin-right")}} durch {{cssxref("margin-left")}} in dem letzten Regelset, um das Ergebnis zu sehen.
+Wird das Element nach rechts gefloatet, ist der Effekt spiegelverkehrt: Das Element steht rechts, und der Inhalt fließt links darum herum. Ändern Sie im letzten Regelsatz den Wert von `float` in `right` und ersetzen Sie {{cssxref("margin-right")}} durch {{cssxref("margin-left")}}, um das Ergebnis zu sehen.
 
-### Den Float visualisieren
+### Den Float sichtbar machen
 
-Während wir dem Float einen Rand hinzufügen können, um den Text abzustoßen, können wir dem Text keinen Rand hinzufügen, um ihn vom Float wegzubewegen. Dies liegt daran, dass ein schwebendes Element aus dem normalen Fluss herausgenommen wird und die Kästchen der folgenden Elemente tatsächlich hinter dem Float verlaufen. Sie können dies sehen, indem Sie einige Änderungen an Ihrem Beispiel vornehmen.
+Wir können dem Float einen Außenabstand geben, um den Text von ihm wegzurücken. Dem Text selbst können wir jedoch keinen Außenabstand geben, um ihn vom Float wegzurücken. Das liegt daran, dass ein gefloatetes Element aus dem normalen Layoutfluss herausgenommen wird und die Boxen der folgenden Elemente tatsächlich hinter dem Float verlaufen. Das können Sie sehen, wenn Sie Ihr Beispiel etwas verändern.
 
-Fügen Sie der ersten Textzeile, der unmittelbar nach der schwebenden Box, eine Klasse `special` hinzu, und fügen Sie dann in Ihrem CSS die folgenden Regeln hinzu. Diese geben unserem folgenden Absatz eine Hintergrundfarbe.
+Fügen Sie dem ersten Textabsatz unmittelbar nach der gefloateten Box die Klasse `special` hinzu. Ergänzen Sie dann in Ihrem CSS die folgenden Regeln. Dadurch erhält der Absatz eine Hintergrundfarbe.
 
 ```css
 .special {
@@ -179,7 +191,7 @@ Fügen Sie der ersten Textzeile, der unmittelbar nach der schwebenden Box, eine 
 }
 ```
 
-Um den Effekt leichter sichtbar zu machen, ändern Sie die `margin-right` in Ihrem Float zu `margin`, sodass Sie Platz um den gesamten Float haben. Sie werden den Hintergrund auf dem Absatz sehen, der direkt unter der schwebenden Box verläuft, wie im folgenden Beispiel.
+Damit der Effekt deutlicher zu erkennen ist, ändern Sie beim Float `margin-right` in `margin`, sodass auf allen Seiten ein Abstand entsteht. Wie im folgenden Beispiel sehen Sie dann, dass sich der Hintergrund des Absatzes direkt unter der gefloateten Box fortsetzt.
 
 ```html hidden
 <h1>Float example</h1>
@@ -237,13 +249,13 @@ body {
 
 {{EmbedLiveSample('Visualizing_the_float', '100%', 500)}}
 
-Die [Zeilenkästchen](/de/docs/Web/CSS/Guides/Display/Visual_formatting_model#line_boxes) unseres folgenden Elements wurden verkürzt, sodass der Text um den Float herumfließt, aber aufgrund des Floats, der aus dem normalen Fluss entfernt wurde, bleibt das Kästchen um den Absatz weiterhin in voller Breite.
+Die [Zeilenboxen](/de/docs/Web/CSS/Guides/Display/Visual_formatting_model#line_boxes) des folgenden Elements wurden verkürzt, damit der Text um den Float herumfließt. Da der Float jedoch aus dem normalen Layoutfluss herausgenommen wurde, erstreckt sich die Box des Absatzes weiterhin über die gesamte Breite.
 
-## Floats beseitigen
+## Floats bereinigen
 
-Wir haben gesehen, dass ein Float aus dem normalen Fluss entfernt wird und dass andere Elemente nebeneinander angezeigt werden. Wenn wir verhindern wollen, dass das folgende Element nach oben rutscht, müssen wir es _beseitigen_; dies wird mit der Eigenschaft {{cssxref("clear")}} erreicht.
+Wir haben gesehen, dass ein Float aus dem normalen Layoutfluss herausgenommen wird und andere Elemente neben ihm erscheinen. Wenn wir verhindern möchten, dass das folgende Element nach oben rückt, müssen wir den Float mit der Eigenschaft {{cssxref("clear")}} bereinigen.
 
-Fügen Sie in Ihrem HTML aus dem vorherigen Beispiel der zweiten Textzeile unter dem schwebenden Element eine Klasse `cleared` hinzu. Fügen Sie dann das Folgende zu Ihrem CSS hinzu:
+Fügen Sie im HTML des vorherigen Beispiels dem zweiten Absatz nach dem gefloateten Element die Klasse `cleared` hinzu. Ergänzen Sie dann Ihr CSS wie folgt:
 
 ```css
 .cleared {
@@ -317,19 +329,19 @@ body {
 
 {{EmbedLiveSample('Clearing_floats', '100%', 600)}}
 
-Sie sollten sehen, dass die zweite Textzeile jetzt das schwebende Element beseitigt und nicht mehr daneben erscheint. Die `clear`-Eigenschaft akzeptiert die folgenden Werte:
+Sie sollten sehen, dass der zweite Absatz nun unterhalb des gefloateten Elements beginnt und nicht mehr daneben erscheint. Die Eigenschaft `clear` akzeptiert folgende Werte:
 
-- `left`: Elemente beseitigen, die nach links schweben.
-- `right`: Elemente beseitigen, die nach rechts schweben.
-- `both`: Alle schwebenden Elemente beseitigen, links oder rechts.
+- `left`: Nach links gefloatete Elemente bereinigen.
+- `right`: Nach rechts gefloatete Elemente bereinigen.
+- `both`: Alle gefloateten Elemente bereinigen, unabhängig davon, ob sie links oder rechts stehen.
 
-## Kästchen um einen Float herum beseitigen
+## Boxen bereinigen, die einen Float umschließen
 
-Jetzt wissen Sie, wie Sie etwas beseitigen können, das einem schwebenden Element folgt, aber sehen wir, was passiert, wenn Sie einen hohen Float und einen kurzen Absatz mit einem Kästchen haben, das _beide_ Elemente enthält.
+Sie wissen jetzt, wie Sie verhindern, dass ein Element nach einem Float neben diesem erscheint. Sehen wir uns nun an, was passiert, wenn ein hoher Float und ein kurzer Absatz gemeinsam in einer Box liegen.
 
 ### Das Problem
 
-Ändern Sie Ihr Dokument so, dass der erste Textzeile und der schwebende Kasten gemeinsam mit einem {{htmlelement("div")}} umschlossen sind, der die Klasse `wrapper` hat.
+Ändern Sie Ihr Dokument so, dass der erste Absatz und die gefloatete Box gemeinsam von einem {{htmlelement("div")}}-Element mit der Klasse `wrapper` umschlossen werden.
 
 ```html live-sample___the_problem
 <div class="wrapper">
@@ -344,7 +356,7 @@ Jetzt wissen Sie, wie Sie etwas beseitigen können, das einem schwebenden Elemen
 </div>
 ```
 
-Fügen Sie in Ihrem CSS die folgende Regel für die Klasse `.wrapper` hinzu und laden Sie dann die Seite neu:
+Fügen Sie in Ihrem CSS die folgende Regel für die Klasse `.wrapper` hinzu und laden Sie die Seite neu:
 
 ```css live-sample___the_problem
 .wrapper {
@@ -354,7 +366,7 @@ Fügen Sie in Ihrem CSS die folgende Regel für die Klasse `.wrapper` hinzu und 
 }
 ```
 
-Entfernen Sie außerdem die ursprüngliche `.cleared`-Klasse:
+Entfernen Sie außerdem die zuvor hinzugefügte Klasse `.cleared`:
 
 ```css
 .cleared {
@@ -362,7 +374,7 @@ Entfernen Sie außerdem die ursprüngliche `.cleared`-Klasse:
 }
 ```
 
-Sie werden sehen, dass der Hintergrund wie im Beispiel, in dem wir eine Hintergrundfarbe auf den Absatz gesetzt haben, hinter dem Float verläuft.
+Sie werden sehen, dass die Hintergrundfarbe hinter dem Float weiterläuft – genau wie in dem Beispiel, in dem wir dem Absatz eine Hintergrundfarbe gegeben haben.
 
 ```html hidden live-sample___the_problem
 <p>
@@ -410,11 +422,11 @@ body {
 
 {{EmbedLiveSample('the_problem', '100%', 600)}}
 
-Auch hier liegt das daran, dass der Float aus dem normalen Fluss herausgenommen wurde. Sie könnten erwarten, dass durch das Umwickeln des schwebenden Kastens und des Textes des ersten Absatzes, der um den Float herumfließt, der darauf folgende Inhalt aus dem Kasten beseitigt wird. Aber das ist nicht der Fall.
+Der Grund ist erneut, dass der Float aus dem normalen Layoutfluss herausgenommen wurde. Vielleicht erwarten Sie, dass der nachfolgende Inhalt unterhalb der gefloateten Box beginnt, wenn Sie diese und den sie umfließenden Text des ersten Absatzes gemeinsam umschließen. Das ist jedoch nicht der Fall.
 
 ### display: flow-root
 
-Um dieses Problem zu lösen, verwenden Sie den Wert `flow-root` für die `display`-Eigenschaft. Dieser existiert nur, um dieses spezielle Problem ohne Tricks zu lösen — es wird keine unbeabsichtigten Konsequenzen geben, wenn Sie ihn verwenden.
+Damit der Wrapper den Float einschließt, setzen Sie seine Eigenschaft {{cssxref("display")}} auf `flow-root`. Dadurch entsteht ein neuer Blockformatierungskontext, sodass die Höhe des Wrappers den Float berücksichtigt.
 
 ```css
 .wrapper {
@@ -484,6 +496,6 @@ body {
 
 ## Zusammenfassung
 
-Das war alles, was Sie über Floats wissen müssen. Im nächsten Artikel geben wir Ihnen einige Tests, mit denen Sie überprüfen können, wie gut Sie all diese Informationen verstanden und behalten haben.
+Das ist alles, was Sie über Floats wissen müssen. Im nächsten Artikel finden Sie einige Aufgaben, mit denen Sie überprüfen können, wie gut Sie diese Informationen verstanden und behalten haben.
 
 {{PreviousMenuNext("Learn_web_development/Core/CSS_layout/Introduction", "Learn_web_development/Core/CSS_layout/Test_your_skills/Floats", "Learn_web_development/Core/CSS_layout")}}

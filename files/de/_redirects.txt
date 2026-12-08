@@ -9135,6 +9135,7 @@
 /de/docs/Web/API/HTMLMediaElement/onencrypted	/de/docs/Web/API/HTMLMediaElement
 /de/docs/Web/API/HTMLMediaElement/onerror	/de/docs/Web/API/HTMLMediaElement/error_event
 /de/docs/Web/API/HTMLMediaElement/onwaitingforkey	/de/docs/Web/API/HTMLMediaElement
+/de/docs/Web/API/HTMLMediaElement/seekToNextFrame	/de/docs/Web/API/HTMLMediaElement
 /de/docs/Web/API/HTMLMenuItemElement	/de/docs/Web/API/HTMLMenuElement
 /de/docs/Web/API/HTMLMetaElement/charset	/de/docs/Web/HTML/Reference/Elements/meta#charset
 /de/docs/Web/API/HTMLObjectElement/tabIndex	/de/docs/Web/API/HTMLObjectElement/type

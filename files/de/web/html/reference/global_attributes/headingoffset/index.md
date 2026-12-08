@@ -1,50 +1,48 @@
 ---
-title: "`headingoffset` HTML global attribute"
+title: Globales HTML-Attribut `headingoffset`
 short-title: headingoffset
 slug: Web/HTML/Reference/Global_attributes/headingoffset
 l10n:
-  sourceCommit: f398f522d05bb8bfe739ac2417b00712b7888494
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-{{SeeCompatTable}}
-
-Das **`headingoffset`** [globale Attribut](/de/docs/Web/HTML/Reference/Global_attributes) erhöht die berechnete Überschriftsebene der [Überschriftselemente](/de/docs/Web/HTML/Reference/Elements/Heading_Elements) innerhalb des Elements, auf dem es gesetzt ist, ohne die verwendeten Elemente zu ändern, um sie zu schreiben.
+Das [globale Attribut](/de/docs/Web/HTML/Reference/Global_attributes) **`headingoffset`** erhöht die berechnete Überschriftenebene der [Überschriftenelemente](/de/docs/Web/HTML/Reference/Elements/Heading_Elements) innerhalb des Elements, für das es gesetzt ist, ohne die dafür verwendeten Elemente zu ändern.
 
 ## Werte
 
-Ein gültiger nicht-negativer Ganzzahlwert zwischen `0` und `8`, inklusive. Ein Wert, der nicht als nicht-negative Ganzzahl geparst werden kann, wird als Versatz von `0` behandelt.
+Eine gültige nicht negative Ganzzahl von `0` bis einschließlich `8`. Ein Wert, der nicht als nicht negative Ganzzahl interpretiert werden kann, wird als Versatz von `0` behandelt.
 
 ## Beschreibung
 
-Jedes Überschriftselement hat eine **berechnete Überschriftsebene**, welche die Ebene ist, die unterstützende Technologien den Nutzern präsentieren. Ohne `headingoffset` entspricht diese Ebene der Zahl im Elementnamen: `1` für [`<h1>`](/de/docs/Web/HTML/Reference/Elements/Heading_Elements), `2` für `<h2>`, usw.
+Jedes Überschriftenelement hat eine **berechnete Überschriftenebene**. Diese Ebene wird Nutzern durch unterstützende Technologien vermittelt. Ohne `headingoffset` entspricht sie der Zahl im Namen des Elements: `1` für [`<h1>`](/de/docs/Web/HTML/Reference/Elements/Heading_Elements), `2` für `<h2>` und so weiter.
 
-Das `headingoffset`-Attribut addiert zu dieser Zahl. Um den Versatz für eine Überschrift zu ermitteln, beginnt der Browser am Überschriftselement selbst, durchläuft dessen Vorfahren – überwindet dabei Schatten-Grenzen in den Schatten-Host – und summiert jeden gefundenen `headingoffset`-Wert. Die Versätze summieren sich: ein `<h1>` innerhalb eines Elements mit `headingoffset="1"`, das sich selbst in einem Element mit `headingoffset="2"` befindet, hat eine berechnete Überschriftsebene von 4.
+Das Attribut `headingoffset` wird zu dieser Zahl addiert. Um den Versatz einer Überschrift zu ermitteln, beginnt der Browser beim Überschriftenelement selbst und durchläuft dessen Vorfahren – auch über Shadow-Grenzen hinweg bis zum Shadow-Host. Dabei addiert er alle gefundenen `headingoffset`-Werte. Die Versätze summieren sich: Ein `<h1>` innerhalb eines Elements mit `headingoffset="1"`, das sich wiederum innerhalb eines Elements mit `headingoffset="2"` befindet, hat die berechnete Überschriftenebene 4.
 
-Da der Durchlauf am Überschriftselement beginnt, zählt auch ein Versatz auf der Überschrift selbst: `<h1 headingoffset="2">` hat eine berechnete Überschriftsebene von 3.
+Da die Suche beim Überschriftenelement beginnt, zählt auch ein Versatz auf der Überschrift selbst: `<h1 headingoffset="2">` hat die berechnete Überschriftenebene 3.
 
-Der Durchlauf stoppt am ersten Element, das das [`headingreset`](/de/docs/Web/HTML/Reference/Global_attributes/headingreset)-Attribut besitzt, nachdem der `headingoffset` dieses Elements hinzugefügt wurde.
+Die Suche endet beim ersten Element mit dem Attribut [`headingreset`](/de/docs/Web/HTML/Reference/Global_attributes/headingreset), nachdem dessen eigener `headingoffset`-Wert addiert wurde.
 
-Die berechnete Überschriftsebene übersteigt nie `9`, selbst in Fällen, in denen sich die Versätze zu mehr summieren. Da HTML kein Überschriftselement über `<h6>` hat, können Überschriftenebenen von 7, 8 und 9 nur durch das `headingoffset`-Attribut oder durch das [`aria-level`](/de/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-level)-Attribut erzeugt werden.
+Die berechnete Überschriftenebene überschreitet nie `9`, auch wenn die Summe der Versätze größer ist. Da HTML kein Überschriftenelement oberhalb von `<h6>` hat, können die Überschriftenebenen 7, 8 und 9 nur durch das Attribut `headingoffset` oder das Attribut [`aria-level`](/de/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-level) entstehen.
 
-Dieses Attribut beeinflusst nur die berechnete Überschriftsebene. Es ändert nicht Folgendes:
+Dieses Attribut wirkt sich nur auf die berechnete Überschriftenebene aus. Folgendes ändert es nicht:
 
-- Den Namen des Elements, daher passen CSS-Selektoren wie `h1` weiterhin, und die Standardgestaltung der Überschrift bleibt unverändert.
+- Den Namen des Elements: CSS-Selektoren wie `h1` treffen weiterhin darauf zu, und die Standardformatierung der Überschrift bleibt unverändert.
 - Die [ARIA-Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/heading_role) des Elements, die `heading` bleibt.
-- Ein explizites `aria-level`-Attribut auf der Überschrift, welches Vorrang vor der berechneten Überschriftsebene hat.
+- Ein ausdrücklich auf der Überschrift gesetztes Attribut `aria-level`, das Vorrang vor der berechneten Überschriftenebene hat.
 
-Da der Versatz von der Überschrift und ihren Vorfahren kommt, kann eine wiederverwendbare Komponente immer dieselbe Überschriftsauszeichnung verwenden, wie etwa ein `<h1>` für ihren Titel. Sie können dann dieselbe Auszeichnung in jeder Tiefe einer Seite verwenden, ohne ihre Überschriften bearbeiten zu müssen. Dies vermeidet auch das Barrierefreiheitsproblem, das durch die Auswahl eines Überschriftselements aufgrund seiner Schriftgröße verursacht wird.
+Da der Versatz von der Überschrift und ihren Vorfahren stammt, kann eine wiederverwendbare Komponente stets dieselbe Auszeichnung für ihre Überschrift verwenden, beispielsweise ein `<h1>` für ihren Titel. So können Sie dieselbe Auszeichnung an beliebiger Stelle in der Seitenhierarchie verwenden, ohne die Überschriften der Komponente zu bearbeiten. Dadurch vermeiden Sie auch das Barrierefreiheitsproblem, das entsteht, wenn ein Überschriftenelement wegen seiner Schriftgröße ausgewählt wird.
 
 ## Barrierefreiheit
 
-Bildschirmleser-Nutzer navigieren anhand von Überschriften und verlassen sich auf Überschriftsebenen, um zu verstehen, wie eine Seite strukturiert ist. Verwenden Sie `headingoffset`, um diese Ebenen mit der visuellen Struktur der Seite übereinstimmen zu lassen, und überprüfen Sie das Ergebnis mit einem Bildschirmleser oder dem Barrierefreiheitsinspektor des Browsers.
+Nutzer von Screenreadern navigieren anhand von Überschriften und verlassen sich auf deren Ebenen, um die Struktur einer Seite zu verstehen. Verwenden Sie `headingoffset`, damit diese Ebenen der visuellen Struktur der Seite entsprechen, und überprüfen Sie das Ergebnis mit einem Screenreader oder dem Barrierefreiheits-Inspektor des Browsers.
 
-In Browsern, die dieses Attribut nicht unterstützen, behalten Überschriften die Ebene ihres Elementnamens, daher muss das Markup auch ohne den Versatz Sinn ergeben.
+In Browsern, die dieses Attribut nicht unterstützen, behalten Überschriften die durch ihren Elementnamen festgelegte Ebene. Die Auszeichnung muss daher auch ohne den Versatz sinnvoll sein.
 
 ## Beispiele
 
-### Offsetting von Überschriften in einer Komponente
+### Überschriften in einer Komponente versetzen
 
-In diesem Beispiel wird die gleiche Komponentenstruktur zweimal verwendet – ein `<article>` mit einem `<h1>` Titel. Der zweite ist in einem `<section>` verschachtelt, das seine Überschriften um eine Ebene versetzt.
+In diesem Beispiel wird dieselbe Komponentenstruktur zweimal verwendet: ein `<article>` mit einem `<h1>`-Titel. Das zweite `<article>` ist in einem `<section>` verschachtelt, das seine Überschriften um eine Ebene versetzt.
 
 ```html
 <h1>Insect guide</h1>
@@ -63,16 +61,16 @@ In diesem Beispiel wird die gleiche Komponentenstruktur zweimal verwendet – ei
 </section>
 ```
 
-Die berechneten Überschriftsebenen sind:
+Die berechneten Überschriftenebenen sind:
 
 - `Insect guide`: Ebene 1
 - `Beetles`: Ebene 1
 - `Appendix`: Ebene 2
 - `Beetles, revisited`: Ebene 2
 
-### Akkumulierung von Versätzen
+### Versätze summieren
 
-Die Versätze von verschachtelten Elementen werden zusammenaddiert, sodass dieses `<h2>` eine berechnete Überschriftsebene von 5 hat:
+Versätze verschachtelter Elemente werden addiert. Dieses `<h2>` hat daher die berechnete Überschriftenebene 5:
 
 ```html
 <article headingoffset="1">
@@ -82,9 +80,9 @@ Die Versätze von verschachtelten Elementen werden zusammenaddiert, sodass diese
 </article>
 ```
 
-### Anhalten des Versatzes
+### Den Versatz begrenzen
 
-Ein Element mit dem [`headingreset`](/de/docs/Web/HTML/Reference/Global_attributes/headingreset) Attribut verhindert, dass die Versätze seiner Vorfahren auf seine Nachkommen angewendet werden. Dies ist nützlich für Inhalte, die nicht Teil der umgebenden Dokumentstruktur sind, wie ein Dialog:
+Ein Element mit dem Attribut [`headingreset`](/de/docs/Web/HTML/Reference/Global_attributes/headingreset) verhindert, dass die Versätze seiner Vorfahren auf seine Nachfahren angewendet werden. Das ist nützlich für Inhalte, die nicht zur umgebenden Dokumentstruktur gehören, etwa einen Dialog:
 
 ```html
 <section headingoffset="2">
@@ -106,7 +104,7 @@ Ein Element mit dem [`headingreset`](/de/docs/Web/HTML/Reference/Global_attribut
 
 ## Siehe auch
 
-- [`headingreset`](/de/docs/Web/HTML/Reference/Global_attributes/headingreset) globales Attribut
-- [`<h1>`–`<h6>`](/de/docs/Web/HTML/Reference/Elements/Heading_Elements) Elemente
-- [`aria-level`](/de/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-level) Attribut
-- [ARIA: heading role](/de/docs/Web/Accessibility/ARIA/Reference/Roles/heading_role)
+- Globales Attribut [`headingreset`](/de/docs/Web/HTML/Reference/Global_attributes/headingreset)
+- Elemente [`<h1>`–`<h6>`](/de/docs/Web/HTML/Reference/Elements/Heading_Elements)
+- Attribut [`aria-level`](/de/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-level)
+- [ARIA: Rolle heading](/de/docs/Web/Accessibility/ARIA/Reference/Roles/heading_role)

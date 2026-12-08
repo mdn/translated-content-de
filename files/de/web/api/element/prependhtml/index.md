@@ -3,12 +3,12 @@ title: "Element: Methode prependHTML()"
 short-title: prependHTML()
 slug: Web/API/Element/prependHTML
 l10n:
-  sourceCommit: 58d3bad21ea0eb40b041258dd92f3b14351594c5
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-{{APIRef("DOM")}}
+{{APIRef("DOM")}}{{SeeCompatTable}}
 
-Die Methode **`prependHTML()`** der Schnittstelle [`Element`](/de/docs/Web/API/Element) ist eine [XSS-sichere Methode](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods). Sie parst und bereinigt einen HTML-String mithilfe der [HTML Sanitizer API](/de/docs/Web/API/HTML_Sanitizer_API) zu einem [`DocumentFragment`](/de/docs/Web/API/DocumentFragment) und fügt dieses vor dem ersten Kind des Elements ein.
+Die Methode **`prependHTML()`** der [`Element`](/de/docs/Web/API/Element)-Schnittstelle ist eine [XSS-sichere Methode](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods). Sie parst und bereinigt mithilfe der [HTML Sanitizer API](/de/docs/Web/API/HTML_Sanitizer_API) einen HTML-String zu einem [`DocumentFragment`](/de/docs/Web/API/DocumentFragment) und fügt ihn vor dem ersten Kind des Elements ein.
 
 ## Syntax
 
@@ -24,10 +24,10 @@ prependHTML(input, options)
 - `options` {{optional_inline}} {{experimental_inline}}
   - : Ein Optionsobjekt mit den folgenden optionalen Parametern:
     - `sanitizer` {{optional_inline}} {{experimental_inline}}
-      - : Ein [`Sanitizer`](/de/docs/Web/API/Sanitizer)- oder [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig)-Objekt, das festlegt, welche Bestandteile aus der Eingabe entfernt werden, oder der String `"default"` für die [Standardkonfiguration des Sanitizers](/de/docs/Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration).
+      - : Ein [`Sanitizer`](/de/docs/Web/API/Sanitizer)- oder [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig)-Objekt, das festlegt, welche Bestandteile der Eingabe entfernt werden, oder der String `"default"` für die [Standardkonfiguration des Sanitizers](/de/docs/Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration).
 
-        Wird diese Option weggelassen, wird die Standardkonfiguration des Sanitizers verwendet.
-        Wenn Sie dieselbe Konfiguration mehrfach verwenden, ist ein `Sanitizer` wahrscheinlich effizienter als eine `SanitizerConfig`.
+        Wenn diese Option weggelassen wird, wird die Standardkonfiguration des Sanitizers verwendet.
+        Beachten Sie, dass die Verwendung eines `Sanitizer` wahrscheinlich effizienter ist als die einer `SanitizerConfig`, wenn Sie dieselbe Konfiguration mehrfach verwenden.
 
 ### Rückgabewert
 
@@ -47,22 +47,22 @@ Keiner (`undefined`).
 
 ## Beschreibung
 
-**`prependHTML()`** ist eine [XSS-sichere Methode](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods). Sie parst und bereinigt einen HTML-String mithilfe der [HTML Sanitizer API](/de/docs/Web/API/HTML_Sanitizer_API) zu einem [`DocumentFragment`](/de/docs/Web/API/DocumentFragment) und fügt dieses vor dem ersten Kind des Elements ein.
+**`prependHTML()`** ist eine [XSS-sichere Methode](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods). Sie parst und bereinigt mithilfe der [HTML Sanitizer API](/de/docs/Web/API/HTML_Sanitizer_API) einen HTML-String zu einem [`DocumentFragment`](/de/docs/Web/API/DocumentFragment) und fügt ihn vor dem ersten Kind des Elements ein.
 
-Sie verwendet dieselbe Bereinigungslogik wie alle anderen [XSS-sicheren HTML-Setter](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods).
+Sie verwendet dieselbe Bereinigungslogik wie alle anderen [XSS-sicheren Methoden zum Setzen von HTML](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods).
 
-Die Methode bewirkt nichts, wenn das Element ein {{HTMLElement("script")}}-Element ist. Dasselbe gilt für {{SVGElement("script")}}-Elemente in SVG.
+Die Methode bewirkt nichts, wenn das Element ein {{HTMLElement("script")}}-Element ist (entsprechendes gilt für {{SVGElement("script")}}-Elemente in SVG).
 
-Bei {{HTMLElement("template")}}-Elementen wird das HTML in den Inhalt des Templates (das `DocumentFragment` des Templates) eingefügt, nicht als direkte Kindelemente.
+Bei {{HTMLElement("template")}}-Elementen wird das HTML in den Inhalt des Templates (das `DocumentFragment` des Templates) eingefügt, statt als direkte Kindelemente.
 
-Verwenden Sie diese Methode anstelle von [`Element.prependHTMLUnsafe()`](/de/docs/Web/API/Element/prependHTMLUnsafe), sofern Sie nicht ausdrücklich unsichere Elemente und Attribute zulassen müssen.
+Sie sollte anstelle von [`Element.prependHTMLUnsafe()`](/de/docs/Web/API/Element/prependHTMLUnsafe) verwendet werden, sofern nicht ausdrücklich unsichere Elemente und Attribute zugelassen werden müssen.
 
 ## Beispiele
 
 > [!NOTE]
-> Die Seite zu [`setHTML()`](/de/docs/Web/API/Element/setHTML#examples) enthält weitere Beispiele, darunter ein interaktives Beispiel, die eine ähnliche Verwendung wie bei `prependHTML()` zeigen.
+> Die Seite zu [`setHTML()`](/de/docs/Web/API/Element/setHTML#examples) enthält weitere Beispiele, darunter ein interaktives Beispiel, die auch zeigen, wie `prependHTML()` verwendet werden kann.
 
-Diese Beispiele zeigen einige Möglichkeiten, wie Sie mit `prependHTML()` einen HTML-String bereinigen und einfügen können.
+Diese Beispiele zeigen einige Möglichkeiten, mit `prependHTML()` einen HTML-String zu bereinigen und einzufügen.
 
 ### Grundlegende Verwendung mit dem Standard-Sanitizer
 
@@ -79,7 +79,7 @@ target.prependHTML(unsanitizedString);
 
 ### Verwendung eines benutzerdefinierten Sanitizers
 
-Verwendung eines benutzerdefinierten `Sanitizer`, der nur die Elemente {{htmlelement("div")}}, {{htmlelement("p")}}, {{htmlelement("button")}} und {{htmlelement("script")}} zulässt. Beachten Sie, dass {{htmlelement("script")}} XSS-unsicher ist und daher trotzdem entfernt wird:
+Verwendung eines benutzerdefinierten `Sanitizer`, der nur die Elemente {{htmlelement("div")}}, {{htmlelement("p")}}, {{htmlelement("button")}} und {{htmlelement("script")}} zulässt. Beachten Sie, dass {{htmlelement("script")}} nicht XSS-sicher ist und daher trotzdem entfernt wird:
 
 ```js
 const unsanitizedString = "<p><i>abc</i><script>alert(1)<" + "/script> def</p>";
@@ -95,7 +95,7 @@ target.prependHTML(unsanitizedString, { sanitizer: mySanitizer });
 
 ### Verwendung eines benutzerdefinierten Sanitizers mit `removeElements`
 
-Verwendung einer benutzerdefinierten `SanitizerConfig`, die das Element {{htmlelement("i")}} entfernt. Andere XSS-unsichere Elemente und Attribute, die diese Methode grundsätzlich entfernt, werden ebenfalls entfernt.
+Verwendung einer benutzerdefinierten `SanitizerConfig`, die das Element {{htmlelement("i")}} entfernt. Andere nicht XSS-sichere Elemente und Attribute, die diese Methode grundsätzlich entfernt, werden ebenfalls entfernt.
 
 ```js
 const unsanitizedString = "<p><i>abc</i><script>alert(1)<" + "/script> def</p>";

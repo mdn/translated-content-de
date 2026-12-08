@@ -2,52 +2,52 @@
 title: CSSMathSum
 slug: Web/API/CSSMathSum
 l10n:
-  sourceCommit: 793b293c6c43b480bf060c2f98ca9240712f461e
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
 {{APIRef("CSS Typed Object Model API")}}{{AvailableInWorkers}}
 
-Die **`CSSMathSum`**-Schnittstelle der [CSS Typed Object Model API](/de/docs/Web/API/CSS_Object_Model) repräsentiert die Summe von zwei oder mehr [`CSSNumericValue`](/de/docs/Web/API/CSSNumericValue)-Werten, in Fällen, in denen das Ergebnis nicht als einzelner Wert dargestellt werden kann.
+Die Schnittstelle **`CSSMathSum`** der [CSS Typed Object Model API](/de/docs/Web/API/CSS_Object_Model) stellt die Summe von zwei oder mehr [`CSSNumericValue`](/de/docs/Web/API/CSSNumericValue)-Werten dar, wenn sich das Ergebnis nicht als einzelner Wert darstellen lässt.
 
 {{InheritanceDiagram}}
 
 ## Konstruktor
 
-- [`CSSMathSum()`](/de/docs/Web/API/CSSMathSum/CSSMathSum) {{Experimental_Inline}}
+- [`CSSMathSum()`](/de/docs/Web/API/CSSMathSum/CSSMathSum)
   - : Erstellt ein neues `CSSMathSum`-Objekt.
 
 ## Instanzeigenschaften
 
-_Erbt auch Eigenschaften von seiner Elternschnittstelle, [`CSSMathValue`](/de/docs/Web/API/CSSMathValue)._
+_Erbt außerdem Eigenschaften von der übergeordneten Schnittstelle [`CSSMathValue`](/de/docs/Web/API/CSSMathValue)._
 
 - [`CSSMathSum.values`](/de/docs/Web/API/CSSMathSum/values) {{ReadOnlyInline}}
   - : Gibt ein [`CSSNumericArray`](/de/docs/Web/API/CSSNumericArray)-Objekt zurück, das ein oder mehrere [`CSSNumericValue`](/de/docs/Web/API/CSSNumericValue)-Objekte enthält.
 
 ## Statische Methoden
 
-_Erbt auch Methoden von seiner Elternschnittstelle, [`CSSMathValue`](/de/docs/Web/API/CSSMathValue)._
+_Erbt außerdem Methoden von der übergeordneten Schnittstelle [`CSSMathValue`](/de/docs/Web/API/CSSMathValue)._
 
 ## Instanzmethoden
 
-_Erbt auch Methoden von seiner Elternschnittstelle, [`CSSMathValue`](/de/docs/Web/API/CSSMathValue)._
+_Erbt außerdem Methoden von der übergeordneten Schnittstelle [`CSSMathValue`](/de/docs/Web/API/CSSMathValue)._
 
 ## Beschreibung
 
-Ein `CSSMathSum` wird erzeugt, wenn eine Addition oder Subtraktion nicht auf einen einzelnen Wert reduziert werden kann — zum Beispiel, wenn die Operanden unterschiedliche Einheiten verwenden, wie eine Länge und ein Prozentsatz.
+Ein `CSSMathSum` entsteht, wenn sich eine Addition oder Subtraktion nicht zu einem einzelnen Wert auflösen lässt – beispielsweise wenn die Operanden unterschiedliche Einheiten verwenden, etwa eine Länge und einen Prozentwert.
 
-Das Aufrufen von [`add()`](/de/docs/Web/API/CSSNumericValue/add) oder [`sub()`](/de/docs/Web/API/CSSNumericValue/sub) auf Operanden, die nicht kombiniert werden können, liefert ein `CSSMathSum`; wenn jeder Operand dieselbe Einheit hat, lösen sie sich sofort in einen einzelnen [`CSSUnitValue`](/de/docs/Web/API/CSSUnitValue) auf.
-[`toSum()`](/de/docs/Web/API/CSSNumericValue/toSum) hingegen gibt immer ein `CSSMathSum` zurück, selbst wenn seine Terme in einen einzelnen Wert kombiniert werden könnten.
+Ein Aufruf von [`add()`](/de/docs/Web/API/CSSNumericValue/add) oder [`sub()`](/de/docs/Web/API/CSSNumericValue/sub) mit Operanden, die sich nicht zusammenfassen lassen, gibt ein `CSSMathSum` zurück. Haben dagegen alle Operanden dieselbe Einheit, werden sie unmittelbar zu einem einzelnen [`CSSUnitValue`](/de/docs/Web/API/CSSUnitValue) aufgelöst.
+[`toSum()`](/de/docs/Web/API/CSSNumericValue/toSum) gibt hingegen immer ein `CSSMathSum` zurück, selbst wenn sich seine Terme zu einem einzelnen Wert zusammenfassen ließen.
 
-[`StylePropertyMapReadOnly.get()`](/de/docs/Web/API/StylePropertyMapReadOnly/get) gibt ein `CSSMathSum` auf die gleiche Weise zurück — für einen {{cssxref("calc()")}}-Wert, der auf eine Addition oder Subtraktion aufgelöst wird, die nicht zu einem Wert kombiniert werden kann.
+[`StylePropertyMapReadOnly.get()`](/de/docs/Web/API/StylePropertyMapReadOnly/get) gibt ebenfalls ein `CSSMathSum` zurück, wenn ein {{cssxref("calc()")}}-Wert eine Addition oder Subtraktion ergibt, deren Terme sich nicht zu einem Wert zusammenfassen lassen.
 
-`CSSMathSum` repräsentiert den Ausdruck der Summe selbst, nicht einen aufgelösten Wert.
+`CSSMathSum` stellt den Summenausdruck selbst dar, nicht einen aufgelösten Wert.
 Um den aufgelösten Wert zu erhalten, verwenden Sie [`getComputedStyle()`](/de/docs/Web/API/Window/getComputedStyle).
 
 ## Beispiele
 
 ### Grundlegende Verwendung
 
-Der folgende Code erstellt eine `CSSMathSum`-Instanz aus drei Werten und liest dann seine `operator`- und `values`-Eigenschaften aus.
+Der folgende Code erstellt aus drei Werten eine `CSSMathSum`-Instanz und liest anschließend deren Eigenschaften `operator` und `values` aus.
 
 ```js
 const sum = new CSSMathSum(CSS.px(10), CSS.em(5), CSS.percent(50));
@@ -59,9 +59,9 @@ console.log(sum.values); // CSSNumericArray {0: CSSUnitValue, 1: CSSUnitValue, 2
 console.log(sum.values[0]); // CSSUnitValue {value: 10, unit: "px"}
 ```
 
-### `calc()`-Darstellungen
+### Darstellung von `calc()`
 
-Dieses Beispiel zeigt, wie eine {{cssxref("calc()")}}-Addition durch einen [`CSSUnitValue`](/de/docs/Web/API/CSSUnitValue) oder ein `CSSMathSum` dargestellt wird, je nachdem, ob seine Terme eine Einheit teilen.
+Dieses Beispiel zeigt, wie eine Addition mit {{cssxref("calc()")}} als [`CSSUnitValue`](/de/docs/Web/API/CSSUnitValue) oder als `CSSMathSum` dargestellt wird – je nachdem, ob ihre Terme dieselbe Einheit verwenden.
 
 #### HTML
 
@@ -75,8 +75,8 @@ Dieses Beispiel zeigt, wie eine {{cssxref("calc()")}}-Addition durch einen [`CSS
 
 #### CSS
 
-`width` wird mit einer `calc()`-Summe gesetzt, deren Terme beide `px`-Längen sind, sodass der Browser diese sofort in einen einzelnen festen Wert auflösen kann.
-`font-size` wird mit einer `calc()`-Summe gesetzt, die `rem` und `vw` mischt, sodass der Browser die Terme erst beim Layout kombinieren kann (dies wird durch ein `CSSMathSum` dargestellt).
+`width` wird mit einer `calc()`-Summe festgelegt, deren Terme beide Längen in `px` sind. Der Browser kann sie daher sofort zu einem einzelnen festen Wert auflösen.
+`font-size` wird mit einer `calc()`-Summe festgelegt, die `rem` und `vw` kombiniert. Der Browser kann die Terme daher erst während des Layouts zusammenfassen (dies wird durch ein `CSSMathSum` dargestellt).
 
 ```css
 #demoBox {
@@ -103,7 +103,7 @@ function log(text) {
 }
 ```
 
-Zuerst suchen wir die Stilregel des Demo-Box und lesen ihre `width`- und `font-size`-Werte mithilfe von [`styleMap`](/de/docs/Web/API/CSSStyleRule/styleMap).
+Zunächst suchen wir die Stilregel für das Demo-Element und lesen ihre Werte für `width` und `font-size` mithilfe von [`styleMap`](/de/docs/Web/API/CSSStyleRule/styleMap) aus.
 
 ```js
 const demoBox = document.querySelector("#demoBox");
@@ -115,7 +115,7 @@ const width = styleMap.get("width");
 const fontSize = styleMap.get("font-size");
 ```
 
-Wir protokollieren dann den Typ und den Wert der CSS Typed OM-Darstellungen, gefolgt von den berechneten (aufgelösten) Werten.
+Anschließend geben wir den Typ und den Wert der CSS-Typed-OM-Darstellungen aus, gefolgt von den berechneten (aufgelösten) Werten.
 
 ```js
 log("width");
@@ -131,8 +131,8 @@ log(` resolved: ${getComputedStyle(demoBox).fontSize}`);
 
 #### Ergebnis
 
-`width` wird durch ein `CSSUnitValue`-Objekt repräsentiert, das einen Wert hat, der mit der aufgelösten Breite übereinstimmt.
-`font-size` wird durch ein `CSSMathSum`-Objekt repräsentiert, das die ursprünglichen Terme der `calc()`-Summe darstellt.
+`width` wird durch ein `CSSUnitValue`-Objekt dargestellt, dessen Wert mit der aufgelösten Breite übereinstimmt.
+`font-size` wird durch ein `CSSMathSum`-Objekt dargestellt, das die ursprünglichen Terme der `calc()`-Summe zugänglich macht.
 
 {{EmbedLiveSample("`calc()` representations", 300, 300)}}
 

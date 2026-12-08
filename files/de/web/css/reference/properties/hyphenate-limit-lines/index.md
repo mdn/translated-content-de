@@ -3,10 +3,12 @@ title: "`hyphenate-limit-lines` CSS property"
 short-title: hyphenate-limit-lines
 slug: Web/CSS/Reference/Properties/hyphenate-limit-lines
 l10n:
-  sourceCommit: 2f5d0e19eb706f36f837b84855f581f4bd087d15
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-Die [CSS](/de/docs/Web/CSS)-Eigenschaft **`hyphenate-limit-lines`** legt fest, wie viele aufeinanderfolgende Zeilen in einem Element höchstens mit einem getrennten Wort enden dürfen.
+{{SeeCompatTable}}
+
+Die [CSS](/de/docs/Web/CSS)-Eigenschaft **`hyphenate-limit-lines`** legt die maximale Anzahl aufeinanderfolgender Zeilen mit Silbentrennung in einem Element fest.
 
 {{InteractiveExample("CSS Demo: hyphenate-limit-lines")}}
 
@@ -66,24 +68,24 @@ hyphenate-limit-lines: unset;
 
 ### Werte
 
-Die Eigenschaft erhält einen einzelnen Wert aus der folgenden Liste:
+Die Eigenschaft wird durch einen einzelnen Wert aus der folgenden Liste angegeben:
 
 - `no-limit`
-  - : Die Anzahl aufeinanderfolgender Zeilen, die mit einem getrennten Wort enden, ist nicht begrenzt. Dies ist der Standardwert.
+  - : Die Anzahl aufeinanderfolgender Zeilen mit Silbentrennung ist nicht begrenzt. Dies ist der Standardwert.
 - {{cssxref("integer")}}
   - : Eine nicht negative Ganzzahl (`0` oder größer), die angibt, wie viele aufeinanderfolgende Zeilen höchstens mit einem getrennten Wort enden dürfen.
 
 ## Beschreibung
 
-Mit der Eigenschaft `hyphenate-limit-lines` können Sie begrenzen, wie viele Zeilen hintereinander mit einem getrennten Wort enden dürfen. Bei schmalem Text oder Blocksatz muss der Browser möglicherweise Wörter in mehreren aufeinanderfolgenden Zeilen [trennen](/de/docs/Web/CSS/Reference/Properties/hyphens). Viele typografische Stilrichtlinien halten eine lange Folge solcher Zeilen für ablenkend und schwer lesbar und empfehlen, sie auf zwei oder drei Zeilen zu begrenzen.
+Mit der Eigenschaft `hyphenate-limit-lines` können Sie begrenzen, wie viele Zeilen hintereinander mit einem getrennten Wort enden dürfen. Bei schmalem oder im Blocksatz gesetztem Text muss der Browser möglicherweise Wörter in mehreren aufeinanderfolgenden Zeilen [trennen](/de/docs/Web/CSS/Reference/Properties/hyphens). Viele typografische Stilrichtlinien betrachten eine längere Folge solcher Zeilen als störend und schwer lesbar und empfehlen, die Silbentrennung auf zwei oder drei aufeinanderfolgende Zeilen zu begrenzen.
 
-Der Wert `<integer>` gibt an, wie viele aufeinanderfolgende Zeilen höchstens mit einem getrennten Wort enden dürfen. Ein Wert von `2` erlaubt beispielsweise höchstens zwei solcher Zeilen hintereinander. Ein Wert von `0` verhindert, dass eine Zeile mit einem getrennten Wort endet, und deaktiviert damit praktisch die Silbentrennung. Negative Werte sind ungültig.
+Der Wert `<integer>` gibt die maximale Anzahl aufeinanderfolgender Zeilen an, in denen eine Silbentrennung erfolgen darf. Ein Wert von `2` erlaubt beispielsweise höchstens zwei solche Zeilen hintereinander. Ein Wert von `0` verhindert, dass eine Zeile mit einem getrennten Wort endet, und deaktiviert damit praktisch die Silbentrennung. Negative Werte sind ungültig.
 
-Sobald die angegebene Anzahl aufeinanderfolgender Zeilen mit einem getrennten Wort endet, trennt der Browser in der nächsten Zeile kein Wort. Stattdessen bricht er die Zeile an einer regulären Umbruchmöglichkeit um, etwa an einem Leerzeichen zwischen Wörtern. Wenn die Zeile vorher voll ist, kann der Text überlaufen. Nach einer Zeile ohne getrenntes Wort beginnt die Zählung erneut.
+Sobald die angegebene Anzahl aufeinanderfolgender Zeilen mit Silbentrennung erreicht ist, trennt der Browser in der nächsten Zeile kein Wort. Stattdessen bricht er die Zeile an einer regulären Umbruchstelle um, etwa an einem Leerzeichen zwischen Wörtern. Wenn die Zeile voll ist, bevor ein solcher Umbruch möglich ist, kann der Text überlaufen. Nach einer Zeile ohne Silbentrennung beginnt die Zählung erneut.
 
 Die Eigenschaft wirkt sich nur aus, wenn die Silbentrennung aktiviert ist, beispielsweise durch {{cssxref("hyphens", "hyphens: auto")}} oder durch bedingte Trennstriche (`&shy;`) im Text bei `hyphens: manual`.
 
-Wenn {{cssxref("overflow-wrap")}} auf `break-word` oder `anywhere` gesetzt ist, kann ein Wort, das nicht in eine Zeile passt, weiterhin umgebrochen werden, um ein Überlaufen zu verhindern – auch wenn der Grenzwert von `hyphenate-limit-lines` bereits erreicht ist. In diesem Fall kann der Browser das Wort ohne Bindestrich umbrechen oder den Grenzwert ignorieren.
+Wenn {{cssxref("overflow-wrap")}} auf `break-word` oder `anywhere` gesetzt ist, kann ein Wort, das nicht in eine Zeile passt, weiterhin umgebrochen werden, um ein Überlaufen zu verhindern – auch nachdem die Grenze von `hyphenate-limit-lines` erreicht wurde. In diesem Fall kann der Browser das Wort ohne Trennstrich umbrechen oder die Grenze ignorieren.
 
 ## Formale Definition
 
@@ -95,9 +97,9 @@ Wenn {{cssxref("overflow-wrap")}} auf `break-word` oder `anywhere` gesetzt ist, 
 
 ## Beispiele
 
-### Aufeinanderfolgende Zeilen mit getrennten Wörtern begrenzen
+### Aufeinanderfolgende Zeilen mit Silbentrennung begrenzen
 
-Dieses Beispiel zeigt, wie sich mit der Eigenschaft `hyphenate-limit-lines` die Anzahl aufeinanderfolgender Zeilen begrenzen lässt, die mit einem getrennten Wort enden.
+Dieses Beispiel zeigt, wie sich mit der Eigenschaft `hyphenate-limit-lines` die Anzahl aufeinanderfolgender Zeilen mit Silbentrennung begrenzen lässt.
 
 #### HTML
 
@@ -116,7 +118,7 @@ Wir verwenden zwei Boxen mit demselben Text, der ein sehr langes Wort enthält.
 
 #### CSS
 
-Wir legen einige grundlegende Stile fest und begrenzen unter anderem die Breite auf `10em`. Das ist zu schmal für unser langes Wort. Für beide Boxen setzen wir `hyphens: auto`. Im schmalen Container wird das lange Wort dadurch standardmäßig über drei Zeilen umgebrochen. Anschließend setzen wir `hyphenate-limit-lines` für eine Box ausdrücklich auf den Standardwert `no-limit` und für die andere auf `1`. Damit darf nur eine Zeile hintereinander mit einem getrennten Wort enden.
+Wir legen einige grundlegende Stile fest und begrenzen unter anderem die Breite auf `10em`. Das ist zu schmal für unser langes Wort. Für beide Boxen setzen wir `hyphens: auto`. Im schmalen Container führt dies standardmäßig dazu, dass das lange Wort über drei Zeilen verteilt wird. Anschließend setzen wir `hyphenate-limit-lines` für eine Box ausdrücklich auf den Standardwert `no-limit` und für die andere auf `1`. Damit darf nur eine Zeile hintereinander mit einem Trennstrich enden.
 
 ```css
 .container {
@@ -162,7 +164,7 @@ p {
 
 {{EmbedLiveSample("Limiting consecutive hyphenated lines", "", 250)}}
 
-Mit `no-limit` in der ersten Box kann das lange Wort nach Bedarf getrennt werden, damit es nicht über den Container hinausragt. Bei `1` in der zweiten Box darf nur eine Zeile hintereinander mit einem getrennten Wort enden. Damit das lange Wort hineinpasst, müsste es jedoch in zwei aufeinanderfolgenden Zeilen getrennt werden. Nach der ersten Trennung ragt der Rest des Wortes daher über den Container hinaus.
+Durch `no-limit` kann das lange Wort in der ersten Box nach Bedarf getrennt werden, damit es nicht über den Container hinausragt. Bei `1` in der zweiten Box darf nur eine Zeile hintereinander mit einem Trennstrich enden. Damit das lange Wort hineinpasst, wären zwei aufeinanderfolgende Zeilen mit Silbentrennung nötig. Deshalb ragt der Rest des Wortes nach der ersten Trennung über den Container hinaus.
 
 ## Spezifikationen
 
@@ -177,5 +179,5 @@ Mit `no-limit` in der ersten Box kann das lange Wort nach Bedarf getrennt werden
 - {{cssxref("hyphens")}}
 - {{cssxref("hyphenate-character")}}
 - {{cssxref("hyphenate-limit-chars")}}
-- [Text umbrechen und Wörter trennen](/de/docs/Web/CSS/Guides/Text/Wrapping_breaking_text)
+- [Text umbrechen und trennen](/de/docs/Web/CSS/Guides/Text/Wrapping_breaking_text)
 - [CSS-Textmodul](/de/docs/Web/CSS/Guides/Text)

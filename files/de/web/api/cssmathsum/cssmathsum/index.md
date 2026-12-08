@@ -1,17 +1,17 @@
 ---
-title: "CSSMathSum: CSSMathSum() Konstruktor"
+title: "CSSMathSum: CSSMathSum()-Konstruktor"
 short-title: CSSMathSum()
 slug: Web/API/CSSMathSum/CSSMathSum
 l10n:
-  sourceCommit: 793b293c6c43b480bf060c2f98ca9240712f461e
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-{{APIRef("CSS Typed Object Model API")}}{{AvailableInWorkers}}{{SeeCompatTable}}
+{{APIRef("CSS Typed Object Model API")}}{{AvailableInWorkers}}
 
-Der **`CSSMathSum()`** Konstruktor erstellt ein neues [`CSSMathSum`](/de/docs/Web/API/CSSMathSum) Objekt, das die Summe der Argumente repräsentiert, die an ihn übergeben werden.
+Der **`CSSMathSum()`**-Konstruktor erstellt ein neues [`CSSMathSum`](/de/docs/Web/API/CSSMathSum)-Objekt, das die Summe der übergebenen Argumente darstellt.
 
-Numerische Argumente werden in [`CSSUnitValue`](/de/docs/Web/API/CSSUnitValue) Objekte mit der Einheit `"number"` eingeschlossen.
-Alle Argumente werden als separate Elemente in seiner [`values`](/de/docs/Web/API/CSSMathSum/values) Eigenschaft gespeichert.
+Numerische Argumente werden in [`CSSUnitValue`](/de/docs/Web/API/CSSUnitValue)-Objekte mit der Einheit `"number"` umgewandelt.
+Alle Argumente werden als separate Einträge in der Eigenschaft [`values`](/de/docs/Web/API/CSSMathSum/values) gespeichert.
 
 ## Syntax
 
@@ -24,7 +24,7 @@ new CSSMathSum(arg1, arg2, /* …, */ argN)
 ### Parameter
 
 - `arg1`, …, `argN`
-  - : Ein oder mehrere Zahlen oder [`CSSNumericValue`](/de/docs/Web/API/CSSNumericValue) Objekte.
+  - : Eine oder mehrere Zahlen oder [`CSSNumericValue`](/de/docs/Web/API/CSSNumericValue)-Objekte.
 
 ### Ausnahmen
 
@@ -37,7 +37,7 @@ new CSSMathSum(arg1, arg2, /* …, */ argN)
 
 ### Grundlegende Verwendung
 
-Der folgende Code erstellt eine `CSSMathSum` Instanz aus drei Werten und liest dann deren `operator` und `values` Eigenschaften aus.
+Der folgende Code erstellt eine `CSSMathSum`-Instanz aus drei Werten und liest anschließend ihre Eigenschaften `operator` und `values` aus.
 
 ```js
 const sum = new CSSMathSum(CSS.px(10), CSS.em(5), CSS.percent(50));
@@ -48,7 +48,7 @@ console.log(sum.values); // CSSNumericArray {0: CSSUnitValue, 1: CSSUnitValue, 2
 console.log(sum.values[0]); // CSSUnitValue {value: 10, unit: "px"}
 ```
 
-### Leere Argumente
+### Keine Argumente
 
 Der Konstruktor löst einen `SyntaxError` aus, wenn er ohne Argumente aufgerufen wird.
 
@@ -63,8 +63,8 @@ try {
 
 ### Umgang mit inkompatiblen Typen
 
-Der Konstruktor löst einen `TypeError` aus, wenn die Werte nicht zu einem kompatiblen Typen führen.
-Im folgenden Code mischen wir eine Länge mit einer Zeit und protokollieren den Fehler.
+Der Konstruktor löst einen `TypeError` aus, wenn sich die Werte nicht in einen kompatiblen Typ auflösen lassen.
+Im folgenden Code kombinieren wir eine Länge mit einer Zeit und protokollieren den Fehler.
 
 ```js
 try {

@@ -1,32 +1,30 @@
 ---
-title: "`headingreset` HTML Globales Attribut"
+title: Globales HTML-Attribut `headingreset`
 short-title: headingreset
 slug: Web/HTML/Reference/Global_attributes/headingreset
 l10n:
-  sourceCommit: f398f522d05bb8bfe739ac2417b00712b7888494
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-{{SeeCompatTable}}
-
-Das **`headingreset`** [globale Attribut](/de/docs/Web/HTML/Reference/Global_attributes) verhindert, dass die [`headingoffset`](/de/docs/Web/HTML/Reference/Global_attributes/headingoffset)-Werte von übergeordneten Elementen auf die [Überschriftenelemente](/de/docs/Web/HTML/Reference/Elements/Heading_Elements) innerhalb des Elements angewendet werden, auf dem es gesetzt ist.
+Das **globale Attribut `headingreset`** verhindert, dass sich die Werte von [`headingoffset`](/de/docs/Web/HTML/Reference/Global_attributes/headingoffset) auf übergeordneten Elementen auf die [Überschriftenelemente](/de/docs/Web/HTML/Reference/Elements/Heading_Elements) innerhalb des Elements auswirken, für das es gesetzt ist. Es gehört zu den [globalen Attributen](/de/docs/Web/HTML/Reference/Global_attributes).
 
 ## Werte
 
-Dies ist ein {{Glossary("Boolean/HTML", "Boolean-Attribut")}}; es tritt in Kraft, wenn es vorhanden ist. Ein Wert dafür wird ignoriert, sodass `headingreset`, `headingreset=""` und `headingreset="false"` denselben Effekt haben.
+Dies ist ein {{Glossary("Boolean/HTML", "boolesches Attribut")}}; es ist wirksam, sobald es vorhanden ist. Ein zugewiesener Wert wird ignoriert. Daher haben `headingreset`, `headingreset=""` und `headingreset="false"` alle dieselbe Wirkung.
 
 ## Beschreibung
 
-Wenn ein Browser die [Überschriftenebene](/de/docs/Web/HTML/Reference/Global_attributes/headingoffset#description) eines Überschriftenelements berechnet, geht er die Kette der Vorfahrenelemente entlang und summiert die gefundenen [`headingoffset`](/de/docs/Web/HTML/Reference/Global_attributes/headingoffset)-Werte. Das `headingreset`-Attribut stoppt diesen Prozess: Offsets, die direkt auf dem Element gesetzt sind, werden immer noch berücksichtigt, aber kein Vorfahre darüber trägt mehr einen Offset bei.
+Wenn ein Browser die [Überschriftenebene](/de/docs/Web/HTML/Reference/Global_attributes/headingoffset#description) eines Überschriftenelements berechnet, durchläuft er die Kette der übergeordneten Elemente und addiert die gefundenen [`headingoffset`](/de/docs/Web/HTML/Reference/Global_attributes/headingoffset)-Werte. Das Attribut `headingreset` beendet diesen Durchlauf: Ein Offset auf dem Element selbst wird weiterhin berücksichtigt, Offsets von darüberliegenden Elementen jedoch nicht.
 
-Verwenden Sie dieses Attribut für Inhalte, die nicht Teil der Struktur des umgebenden Dokuments sind, wie ein {{htmlelement("dialog")}}, ein Popover oder Markup, das aus einer anderen Quelle eingefügt wurde. Deren Überschriften nehmen dann die Ebene des Elementnamens an.
+Verwenden Sie dieses Attribut für Inhalte, die nicht zur Struktur des umgebenden Dokuments gehören, etwa für ein {{htmlelement("dialog")}}, ein Popover oder aus einer anderen Quelle eingefügtes Markup. Die Überschriften darin erhalten dann die Ebene, die ihrem Elementnamen entspricht.
 
-Wenn das Element sowohl `headingoffset` als auch `headingreset` trägt, wird nur der eigene Offset angewendet und alles darüber wird ignoriert.
+Wenn ein Element sowohl `headingoffset` als auch `headingreset` trägt, wird sein eigener Offset angewendet; alle Offsets darüber werden verworfen.
 
 ## Beispiele
 
-### Zurücksetzen von Überschriftenebenen in einem Dialog
+### Überschriftenebenen in einem Dialog zurücksetzen
 
-In diesem Beispiel versetzt das `<section>` seine Überschriften um `2`, sodass die direkt darin befindliche Überschrift auf Ebene 3 ist. Das `<dialog>`-Element hat `headingreset`, daher erreicht der Offset der Sektion nie die Überschrift im Dialog, die auf Ebene 1 bleibt:
+In diesem Beispiel verschiebt das `<section>`-Element die Ebene seiner Überschriften um `2`. Die Überschrift direkt darin befindet sich daher auf Ebene 3. Das `<dialog>`-Element trägt `headingreset`. Deshalb wirkt sich der Offset des Abschnitts nicht auf die Überschrift im Dialog aus; sie bleibt auf Ebene 1:
 
 ```html
 <section headingoffset="2">
@@ -39,9 +37,9 @@ In diesem Beispiel versetzt das `<section>` seine Überschriften um `2`, sodass 
 </section>
 ```
 
-### Verwenden von `headingreset` und `headingoffset` auf demselben Element
+### `headingreset` und `headingoffset` auf demselben Element verwenden
 
-In diesem Beispiel erreicht der äußere Offset von `3` nie die Überschrift. Nur der Offset auf dem Element mit `headingreset` wird angewendet, sodass die Überschrift auf Ebene 2 ist:
+In diesem Beispiel wirkt sich der äußere Offset von `3` nicht auf die Überschrift aus. Nur der Offset auf dem Element mit `headingreset` wird angewendet. Die Überschrift befindet sich daher auf Ebene 2:
 
 ```html
 <div headingoffset="3">
@@ -61,6 +59,6 @@ In diesem Beispiel erreicht der äußere Offset von `3` nie die Überschrift. Nu
 
 ## Siehe auch
 
-- [`headingoffset`](/de/docs/Web/HTML/Reference/Global_attributes/headingoffset) globales Attribut
-- [`<h1>`–`<h6>`](/de/docs/Web/HTML/Reference/Elements/Heading_Elements) Elemente
-- [`aria-level`](/de/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-level) Attribut
+- Globales Attribut [`headingoffset`](/de/docs/Web/HTML/Reference/Global_attributes/headingoffset)
+- Elemente [`<h1>`–`<h6>`](/de/docs/Web/HTML/Reference/Elements/Heading_Elements)
+- Attribut [`aria-level`](/de/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-level)

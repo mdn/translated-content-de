@@ -1,17 +1,17 @@
 ---
-title: "HTMLOutputElement: HTMLOutputElement() Konstruktor"
+title: "HTMLOutputElement: HTMLOutputElement()-Konstruktor"
 short-title: HTMLOutputElement()
 slug: Web/API/HTMLOutputElement/HTMLOutputElement
 l10n:
-  sourceCommit: af9a8ff87cfa6563c9a082162ce4ed7ba0b204e1
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-{{APIRef("HTML DOM")}}{{SeeCompatTable}}
+{{APIRef("HTML DOM")}}
 
-Der **`HTMLOutputElement()`** Konstruktor erstellt ein neues [`HTMLOutputElement`](/de/docs/Web/API/HTMLOutputElement) Objekt.
+Der **`HTMLOutputElement()`**-Konstruktor erstellt ein neues [`HTMLOutputElement`](/de/docs/Web/API/HTMLOutputElement)-Objekt.
 
 > [!NOTE]
-> Derzeit implementiert nur Safari diesen Konstruktor, daher wird die Verwendung von [`Document.createElement()`](/de/docs/Web/API/Document/createElement) für eine breitere Kompatibilität empfohlen — siehe das [Beispiel unten](#programmgesteuertes_erstellen_eines_output-elements).
+> Derzeit implementiert nur Safari diesen Konstruktor. Für eine breitere Kompatibilität wird daher empfohlen, [`Document.createElement()`](/de/docs/Web/API/Document/createElement) zu verwenden – siehe das [Beispiel unten](#ein_output-element_programmatisch_erstellen).
 
 ## Syntax
 
@@ -25,21 +25,21 @@ Keine.
 
 ### Rückgabewert
 
-Ein neues [`HTMLOutputElement`](/de/docs/Web/API/HTMLOutputElement) Objekt.
+Ein neues [`HTMLOutputElement`](/de/docs/Web/API/HTMLOutputElement)-Objekt.
 
 ### Ausnahmen
 
 - {{jsxref("TypeError")}}
-  - : Wird mit der Nachricht `"Illegal constructor"` in Browsern ausgelöst, die diesen Konstruktor nicht unterstützen.
+  - : Wird in Browsern, die diesen Konstruktor nicht unterstützen, mit der Meldung `"Illegal constructor"` ausgelöst.
 
 ## Beispiele
 
-### Programmgesteuertes Erstellen eines output-Elements
+### Ein output-Element programmatisch erstellen
 
 > [!NOTE]
-> In der Praxis würden Sie normalerweise {{htmlelement("output")}}-Elemente mit [`Document.createElement()`](/de/docs/Web/API/Document/createElement) erstellen, anstatt diesen Konstruktor zu verwenden, da `createElement()` in allen Browsern unterstützt wird.
+> In der Praxis würden Sie {{htmlelement("output")}}-Elemente normalerweise mit [`Document.createElement()`](/de/docs/Web/API/Document/createElement) statt mit diesem Konstruktor erstellen, da `createElement()` von allen Browsern unterstützt wird.
 
-Dieses Beispiel erstellt ein {{htmlelement("output")}}-Element mit dem `HTMLOutputElement()` Konstruktor und fügt es in ein Formular ein, das zwei Zahlen addiert.
+Dieses Beispiel erstellt mit dem `HTMLOutputElement()`-Konstruktor ein {{htmlelement("output")}}-Element und fügt es in ein Formular ein, das zwei Zahlen addiert.
 
 ```html
 <form id="my-form">

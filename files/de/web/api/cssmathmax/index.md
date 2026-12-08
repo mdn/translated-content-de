@@ -2,7 +2,7 @@
 title: CSSMathMax
 slug: Web/API/CSSMathMax
 l10n:
-  sourceCommit: 793b293c6c43b480bf060c2f98ca9240712f461e
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
 {{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
@@ -13,39 +13,39 @@ Die **`CSSMathMax`**-Schnittstelle der [CSS Typed Object Model API](/de/docs/Web
 
 ## Konstruktor
 
-- [`CSSMathMax()`](/de/docs/Web/API/CSSMathMax/CSSMathMax) {{Experimental_Inline}}
+- [`CSSMathMax()`](/de/docs/Web/API/CSSMathMax/CSSMathMax)
   - : Erstellt ein neues `CSSMathMax`-Objekt.
 
-## Instanz-Eigenschaften
+## Instanzeigenschaften
 
-_Erbt auch Eigenschaften von seiner Elternschnittstelle, [`CSSMathValue`](/de/docs/Web/API/CSSMathValue)._
+_Erbt außerdem Eigenschaften von der übergeordneten Schnittstelle [`CSSMathValue`](/de/docs/Web/API/CSSMathValue)._
 
 - [`CSSMathMax.values`](/de/docs/Web/API/CSSMathMax/values) {{ReadOnlyInline}}
-  - : Gibt ein [`CSSNumericArray`](/de/docs/Web/API/CSSNumericArray)-Objekt zurück, das eines oder mehrere [`CSSNumericValue`](/de/docs/Web/API/CSSNumericValue)-Objekte enthält.
+  - : Gibt ein [`CSSNumericArray`](/de/docs/Web/API/CSSNumericArray)-Objekt zurück, das ein oder mehrere [`CSSNumericValue`](/de/docs/Web/API/CSSNumericValue)-Objekte enthält.
 
 ## Statische Methoden
 
-_Erbt auch Methoden von seiner Elternschnittstelle, [`CSSMathValue`](/de/docs/Web/API/CSSMathValue)._
+_Erbt außerdem Methoden von der übergeordneten Schnittstelle [`CSSMathValue`](/de/docs/Web/API/CSSMathValue)._
 
-## Instanz-Methoden
+## Instanzmethoden
 
-_Erbt auch Methoden von seiner Elternschnittstelle, [`CSSMathValue`](/de/docs/Web/API/CSSMathValue)._
+_Erbt außerdem Methoden von der übergeordneten Schnittstelle [`CSSMathValue`](/de/docs/Web/API/CSSMathValue)._
 
 ## Beschreibung
 
-Die CSS {{cssxref("max", "max()")}}-Funktion nimmt einen oder mehrere kommagetrennte Werte als Argumente und gibt den größten von ihnen zurück.
+Die CSS-Funktion {{cssxref("max", "max()")}} nimmt einen oder mehrere durch Kommas getrennte Werte als Argumente entgegen und gibt den größten davon zurück.
 
-Wenn alle Argumente absolute Werte sind, wie beispielsweise Pixel-Längen, wird `max()` zur Analysezeit in einen einzelnen Wert aufgelöst, der im CSS Typed Object Model als [`CSSUnitValue`](/de/docs/Web/API/CSSUnitValue) dargestellt wird.
-Wenn der `max()`-Ausdruck zur Analysezeit nicht in einen einzelnen Wert aufgelöst werden kann (z.B. weil eines seiner Argumente eine relative Einheit wie `vw` oder `%` verwendet), wird die Funktion als `CSSMathMax`-Objekt dargestellt, und die Argumente, die an `max()` (oder an den `CSSMathMax()`-Konstruktor) übergeben werden, werden als `values`-Eigenschaft angezeigt.
+Wenn alle Argumente absolute Werte sind, etwa Längenangaben in Pixeln, wird `max()` beim Parsen zu einem einzelnen Wert aufgelöst, der im CSS Typed Object Model durch einen [`CSSUnitValue`](/de/docs/Web/API/CSSUnitValue) repräsentiert wird.
+Wenn sich der `max()`-Ausdruck beim Parsen nicht zu einem einzelnen Wert auflösen lässt (beispielsweise, weil eines seiner Argumente eine relative Einheit wie `vw` oder `%` verwendet), wird die Funktion als `CSSMathMax`-Objekt repräsentiert. Die an `max()` (oder an den `CSSMathMax()`-Konstruktor) übergebenen Argumente sind dann über die Eigenschaft `values` zugänglich.
 
-Beachten Sie, dass `CSSMathMax` die `max()`-Funktion repräsentiert, nicht deren aufgelösten Wert.
-Um den Wert einer Eigenschaft unter Verwendung von `max()` zu bestimmen, müssen Sie ihren berechneten Stil lesen (zum Beispiel mit [`getComputedStyle()`](/de/docs/Web/API/Window/getComputedStyle)).
+Beachten Sie, dass `CSSMathMax` die Funktion `max()` repräsentiert, nicht ihren aufgelösten Wert.
+Um den Wert einer Eigenschaft zu ermitteln, die `max()` verwendet, müssen Sie ihren berechneten Stil auslesen (beispielsweise mit [`getComputedStyle()`](/de/docs/Web/API/Window/getComputedStyle)).
 
 ## Beispiele
 
 ### Grundlegende Verwendung
 
-Der folgende Code erstellt eine `CSSMathMax`-Instanz aus drei Werten und liest dann deren `operator`- und `values`-Eigenschaften aus.
+Der folgende Code erstellt aus drei Werten eine `CSSMathMax`-Instanz und liest anschließend ihre Eigenschaften `operator` und `values` aus.
 
 ```js
 const max = new CSSMathMax(CSS.px(10), CSS.em(5), CSS.percent(50));
@@ -56,9 +56,9 @@ console.log(max.values); // CSSNumericArray {0: CSSUnitValue, 1: CSSUnitValue, 2
 console.log(max.values[0]); // CSSUnitValue {value: 10, unit: "px"}
 ```
 
-### `max()`-Darstellungen
+### Repräsentationen von `max()`
 
-Dieses Beispiel zeigt, wie {{cssxref("max", "max()")}} durch einen [`CSSUnitValue`](/de/docs/Web/API/CSSUnitValue) oder einen `CSSMathMax` dargestellt wird, abhängig davon, ob alle Argumente absolute Werte sind.
+Dieses Beispiel zeigt, wie {{cssxref("max", "max()")}} durch einen [`CSSUnitValue`](/de/docs/Web/API/CSSUnitValue) oder einen `CSSMathMax` repräsentiert wird – je nachdem, ob alle Argumente absolute Werte sind.
 
 #### HTML
 
@@ -72,8 +72,8 @@ Dieses Beispiel zeigt, wie {{cssxref("max", "max()")}} durch einen [`CSSUnitValu
 
 #### CSS
 
-`width` wird mit einem `max()` festgelegt, dessen Argumente alle absolute Längen sind, sodass der Browser es sofort in einen einzelnen festen Wert auflösen kann.
-`font-size` wird mit einem `max()` festgelegt, bei dem ein Argument die relative Einheit `vw` verwendet, sodass der Browser es erst beim Layout auflösen kann (dies wird durch ein `CSSMathMax` dargestellt).
+`width` wird mit einem `max()` festgelegt, dessen Argumente ausschließlich absolute Längenangaben sind. Daher kann der Browser den Ausdruck sofort zu einem einzelnen festen Wert auflösen.
+`font-size` wird mit einem `max()` festgelegt, bei dem ein Argument die relative Einheit `vw` verwendet. Daher kann der Browser den Ausdruck erst beim Layout auflösen (er wird als `CSSMathMax` repräsentiert).
 
 ```css
 #demoBox {
@@ -100,7 +100,7 @@ function log(text) {
 }
 ```
 
-Zuerst finden wir die Stilregel des Demokastens und lesen seine `width`- und `font-size`-Werte mit [`styleMap`](/de/docs/Web/API/CSSStyleRule/styleMap).
+Zunächst suchen wir die Stilregel der Demo-Box und lesen ihre Werte für `width` und `font-size` mithilfe von [`styleMap`](/de/docs/Web/API/CSSStyleRule/styleMap) aus.
 
 ```js
 const demoBox = document.querySelector("#demoBox");
@@ -112,7 +112,7 @@ const width = styleMap.get("width");
 const fontSize = styleMap.get("font-size");
 ```
 
-Wir protokollieren dann den Typ und Wert der Repräsentationen des CSS Typed OM, gefolgt von den berechneten (aufgelösten) Werten.
+Anschließend geben wir den Typ und den Wert der Repräsentationen im CSS Typed OM aus, gefolgt von den berechneten (aufgelösten) Werten.
 
 ```js
 log("width");
@@ -128,8 +128,8 @@ log(` resolved: ${getComputedStyle(demoBox).fontSize}`);
 
 #### Ergebnis
 
-`width` wird durch ein `CSSUnitValue`-Objekt dargestellt, dessen Wert mit der aufgelösten Breite übereinstimmt.
-`font-size` wird durch ein `CSSMathMax`-Objekt dargestellt, das die ursprünglichen Operanden der `max()`-Funktion anzeigt.
+`width` wird durch ein `CSSUnitValue`-Objekt repräsentiert, dessen Wert der aufgelösten Breite entspricht.
+`font-size` wird durch ein `CSSMathMax`-Objekt repräsentiert, das die ursprünglichen Operanden der Funktion `max()` zugänglich macht.
 
 {{EmbedLiveSample("`max()` representations", 300, 300)}}
 

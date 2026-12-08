@@ -1,14 +1,14 @@
 ---
-title: "CSSMathMin: CSSMathMin() Konstruktor"
+title: "CSSMathMin: CSSMathMin()-Konstruktor"
 short-title: CSSMathMin()
 slug: Web/API/CSSMathMin/CSSMathMin
 l10n:
-  sourceCommit: 793b293c6c43b480bf060c2f98ca9240712f461e
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-{{SeeCompatTable}}{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
-Der **`CSSMathMin()`** Konstruktor erstellt ein neues [`CSSMathMin`](/de/docs/Web/API/CSSMathMin)-Objekt, das die CSS {{CSSXref('min','min()')}} Funktion repräsentiert.
+Der **`CSSMathMin()`**-Konstruktor erstellt ein neues [`CSSMathMin`](/de/docs/Web/API/CSSMathMin)-Objekt, das die CSS-Funktion {{CSSXref('min','min()')}} repräsentiert.
 
 ## Syntax
 
@@ -28,13 +28,13 @@ new CSSMathMin(arg1, arg2, /* …, */ argN)
 - `SyntaxError` [`DOMException`](/de/docs/Web/API/DOMException)
   - : Wird ausgelöst, wenn keine Argumente übergeben werden.
 - {{jsxref("TypeError")}}
-  - : Wird ausgelöst, wenn `arg1`, …, `argN` inkompatible Typen haben (zum Beispiel das Mischen einer {{cssxref('length')}} mit einem {{cssxref('angle')}}), sodass kein gemeinsamer Typ für den Vergleich bestimmt werden kann.
+  - : Wird ausgelöst, wenn `arg1`, …, `argN` inkompatible Typen haben (beispielsweise wenn ein {{cssxref('length')}} mit einem {{cssxref('angle')}} kombiniert wird), sodass kein gemeinsamer Typ für den Vergleich bestimmt werden kann.
 
 ## Beispiele
 
 ### Grundlegende Verwendung
 
-Der folgende Code erstellt eine Instanz von `CSSMathMin` aus drei Werten und liest dann dessen `operator`- und `values`-Eigenschaften aus.
+Der folgende Code erstellt eine `CSSMathMin`-Instanz aus drei Werten und liest anschließend ihre Eigenschaften `operator` und `values` aus.
 
 ```js
 const min = new CSSMathMin(CSS.px(10), CSS.em(5), CSS.percent(50));
@@ -47,7 +47,8 @@ console.log(min.values[0]); // CSSUnitValue {value: 10, unit: "px"}
 
 ### Umgang mit inkompatiblen Typen
 
-Der Konstruktor löst einen `TypeError` aus, wenn die Werte nicht zu einem kompatiblen Typen aufgelöst werden können. Im folgenden Code mischen wir eine Länge mit einer Zeit und protokollieren den Fehler.
+Der Konstruktor löst einen `TypeError` aus, wenn die Werte nicht in einen kompatiblen Typ aufgelöst werden können.
+Im folgenden Code wird ein Längenwert mit einem Zeitwert kombiniert und der Fehler protokolliert.
 
 ```js
 try {
@@ -59,7 +60,7 @@ try {
 }
 ```
 
-### Leere Argumente
+### Keine Argumente
 
 Der Konstruktor löst einen `SyntaxError` aus, wenn er ohne Argumente aufgerufen wird.
 

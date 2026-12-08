@@ -1,19 +1,17 @@
 ---
-title: CSS-At-Rule-Deskriptor `font-width`
+title: "`font-width`-CSS-Deskriptor für @-Regeln"
 short-title: font-width
 slug: Web/CSS/Reference/At-rules/@font-face/font-width
 l10n:
-  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-{{SeeCompatTable}}
-
 > [!NOTE]
-> Der Deskriptor `font-width` ist der moderne Ersatz für den Deskriptor {{cssxref("@font-face/font-stretch")}}, der als veralteter Alias weiterbesteht. Obwohl `font-width` der in der Spezifikation bevorzugte Name ist, wird `font-stretch` derzeit von mehr Browsern unterstützt. Weitere Informationen finden Sie im [Beispiel für einen Fallback](#einen_font-stretch-fallback_bereitstellen) und in der Tabelle zur [Browser-Kompatibilität](#browser-kompatibilität).
+> Der Deskriptor `font-width` ist der moderne Ersatz für den Deskriptor {{cssxref("@font-face/font-stretch")}}, der als veralteter Alias erhalten bleibt. Obwohl `font-width` der in der Spezifikation bevorzugte Name ist, wird `font-stretch` derzeit von mehr Browsern unterstützt. Weitere Informationen finden Sie im [Beispiel für einen Fallback](#einen_font-stretch-fallback_bereitstellen) und in der Tabelle zur [Browser-Kompatibilität](#browser-kompatibilität).
 
-Mit dem [CSS](/de/docs/Web/CSS)-Deskriptor **`font-width`** können Sie für die in der At-Rule {{cssxref("@font-face")}} angegebenen Schriftarten eine normale, schmale oder breite Schriftvariante festlegen.
+Mit dem **`font-width`**-Deskriptor von [CSS](/de/docs/Web/CSS) können Sie für die in der {{cssxref("@font-face")}}-@-Regel angegebenen Schriftarten einen normalen, schmaleren oder breiteren Schriftschnitt festlegen.
 
-Für eine bestimmte Schriftfamilie können Sie verschiedene Schriftvarianten herunterladen, die den unterschiedlichen Stilen derselben Schriftfamilie entsprechen. Anschließend können Sie mit dem Deskriptor `font-width` die Breite einer Schriftvariante ausdrücklich festlegen. Die verfügbaren Werte für den Deskriptor `font-width` entsprechen denen der gleichnamigen Eigenschaft {{cssxref("font-width")}}.
+Für eine bestimmte Schriftfamilie können Sie verschiedene Schriftschnitte herunterladen, die den unterschiedlichen Breiten derselben Schriftfamilie entsprechen. Anschließend können Sie mit dem Deskriptor `font-width` die Breite des jeweiligen Schriftschnitts ausdrücklich festlegen. Für den Deskriptor `font-width` sind dieselben Werte verfügbar wie für die entsprechende Eigenschaft {{cssxref("font-width")}}.
 
 ## Syntax
 
@@ -42,21 +40,21 @@ Der Deskriptor `font-width` akzeptiert einen einzelnen Wert aus der folgenden Li
 ### Werte
 
 - `normal`
-  - : Gibt eine Schriftvariante mit normaler Breite an.
+  - : Gibt einen Schriftschnitt mit normaler Breite an.
 - `semi-condensed`, `condensed`, `extra-condensed`, `ultra-condensed`
-  - : Gibt eine schmalere Schriftvariante als `normal` an, wobei `ultra-condensed` am schmalsten ist.
+  - : Gibt einen schmaleren Schriftschnitt als normal an, wobei `ultra-condensed` am schmalsten ist.
 - `semi-expanded`, `expanded`, `extra-expanded`, `ultra-expanded`
-  - : Gibt eine breitere Schriftvariante als `normal` an, wobei `ultra-expanded` am breitesten ist.
+  - : Gibt einen breiteren Schriftschnitt als normal an, wobei `ultra-expanded` am breitesten ist.
 - `<percentage>`
   - : Ein {{cssxref("&lt;percentage&gt;")}}-Wert zwischen 50 % und 200 % (einschließlich). Negative Werte sind für diesen Deskriptor nicht zulässig.
 
-In früheren Versionen der Spezifikation für `font-width` akzeptierte der Deskriptor nur die neun Schlüsselwortwerte. CSS Fonts Level 4 erweitert die Syntax um einen `<percentage>`-Wert. Dadurch können variable Schriftarten eine kontinuierliche Abstufung der Zeichenbreiten anbieten. Bei variablen TrueType- oder OpenType-Schriftarten wird die Variation `wdth` verwendet, um unterschiedliche Breiten umzusetzen.
+In früheren Versionen der Spezifikation für `font-width` akzeptierte der Deskriptor nur die neun Schlüsselwortwerte. CSS Fonts Level 4 erweitert die Syntax, sodass auch ein `<percentage>`-Wert akzeptiert wird. Dadurch können variable Schriftarten eine kontinuierliche Variation der Zeichenbreiten bieten. Bei variablen TrueType- oder OpenType-Schriftarten wird die `wdth`-Variation verwendet, um unterschiedliche Breiten umzusetzen.
 
-Wenn die Schriftart keine Variante bereitstellt, die genau dem angegebenen Wert entspricht, werden Werte unter `100%` einer schmalen Variante und Werte ab `100%` einer breiten Variante zugeordnet.
+Wenn die Schriftart keinen Schriftschnitt bereitstellt, der genau dem angegebenen Wert entspricht, werden Werte unter `100%` einem schmaleren Schriftschnitt und Werte ab `100%` einem breiteren Schriftschnitt zugeordnet.
 
 ### Zuordnung von Schlüsselwörtern zu numerischen Werten
 
-Die folgende Tabelle zeigt, welchen Prozentwerten die Schlüsselwörter entsprechen:
+Die folgende Tabelle zeigt die Zuordnung zwischen Schlüsselwortwerten und Prozentwerten:
 
 <table class="fullwidth-table standard-table">
   <thead>
@@ -107,15 +105,15 @@ Die folgende Tabelle zeigt, welchen Prozentwerten die Schlüsselwörter entsprec
 
 ### Variable Schriftarten
 
-Die meisten Schriftarten haben eine bestimmte Breite, die einem der Schlüsselwortwerte entspricht. Variable Schriftarten können dagegen einen fein abgestuften Breitenbereich unterstützen. So haben Sie mehr Kontrolle über die gewählte Breite. Dafür eignen sich Prozentbereiche.
+Die meisten Schriftarten haben eine bestimmte Breite, die einem der Schlüsselwortwerte entspricht. Variable Schriftarten können dagegen einen fein abgestuften Breitenbereich unterstützen. Dadurch haben Sie mehr Kontrolle über die gewählte Breite. Hierfür sind Prozentwertbereiche nützlich.
 
-Bei variablen TrueType- oder OpenType-Schriftarten wird die Variation `wdth` verwendet, um unterschiedliche Glyphenbreiten umzusetzen.
+Bei variablen TrueType- oder OpenType-Schriftarten wird die `wdth`-Variation verwendet, um unterschiedliche Glyphenbreiten umzusetzen.
 
 ## Barrierefreiheit
 
-Menschen mit Legasthenie oder anderen kognitiven Beeinträchtigungen können Schwierigkeiten haben, zu schmale Schriftarten zu lesen. Das gilt insbesondere, wenn die Schrift ein [geringes Farbkontrastverhältnis](/de/docs/Web/CSS/Reference/Properties/color#accessibility) aufweist.
+Menschen mit Legasthenie oder anderen kognitiven Beeinträchtigungen haben möglicherweise Schwierigkeiten, sehr schmale Schriftarten zu lesen. Dies gilt besonders, wenn die Schrift einen [geringen Farbkontrast](/de/docs/Web/CSS/Reference/Properties/color#accessibility) aufweist.
 
-- [MDN: WCAG verstehen – Erläuterungen zu Richtlinie 1.4](/de/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable#guideline_1.4_make_it_easier_for_users_to_see_and_hear_content_including_separating_foreground_from_background)
+- [MDN: Erläuterungen zur WCAG-Richtlinie 1.4](/de/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable#guideline_1.4_make_it_easier_for_users_to_see_and_hear_content_including_separating_foreground_from_background)
 - [Erfolgskriterium 1.4.8 verstehen | W3C Understanding WCAG 2.0](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-visual-presentation.html)
 
 ## Formale Definition
@@ -128,9 +126,9 @@ Menschen mit Legasthenie oder anderen kognitiven Beeinträchtigungen können Sch
 
 ## Beispiele
 
-### Einen Prozentbereich für font-width festlegen
+### Einen Prozentwertbereich für font-width festlegen
 
-Das folgende Beispiel verwendet die Schriftart [League Mono](https://www.theleagueofmoveabletype.com/league-mono). Mithilfe des Deskriptors `font-width` und unterschiedlicher Schlüsselwörter und Prozentwerte erzeugt es verschiedene Schriftfamilien aus derselben Schriftdatei.
+Das folgende Beispiel verwendet die Schriftart [League Mono](https://www.theleagueofmoveabletype.com/league-mono). Mithilfe des Deskriptors `font-width` und verschiedener Schlüsselwörter und Prozentwerte erzeugt es unterschiedliche Schriftfamilien aus derselben Schriftdatei.
 
 ```html
 <p>League Mono</p>
@@ -174,7 +172,7 @@ p:nth-child(3) {
 
 ### Einen font-stretch-Fallback bereitstellen
 
-Da `font-width` noch nicht von vielen Browsern unterstützt wird, können Sie den älteren Deskriptor {{cssxref("@font-face/font-stretch")}} als Fallback einfügen. Platzieren Sie `font-stretch` vor `font-width`, damit Browser, die den modernen Deskriptor unterstützen, diesen verwenden:
+Da `font-width` noch nicht von vielen Browsern unterstützt wird, empfiehlt es sich, den veralteten Deskriptor {{cssxref("@font-face/font-stretch")}} als Fallback einzubinden. Platzieren Sie `font-stretch` vor `font-width`, damit Browser, die den modernen Deskriptor unterstützen, diesen verwenden:
 
 ```css
 @font-face {
@@ -198,7 +196,7 @@ Da `font-width` noch nicht von vielen Browsern unterstützt wird, können Sie de
 
 ## Siehe auch
 
-- Veralteter Alias-Deskriptor {{cssxref("@font-face/font-stretch")}} mit breiterer Browser-Unterstützung
+- Veralteter Alias-Deskriptor {{cssxref("@font-face/font-stretch")}} mit breiterer Browserunterstützung
 - Deskriptor {{cssxref("@font-face/font-display", "font-display")}}
 - Deskriptor {{cssxref("@font-face/font-family", "font-family")}}
 - Deskriptor {{cssxref("@font-face/font-weight", "font-weight")}}

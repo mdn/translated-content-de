@@ -3,15 +3,15 @@ title: HTML-Attributwert `<script type="speculationrules">`
 short-title: speculationrules
 slug: Web/HTML/Reference/Elements/script/type/speculationrules
 l10n:
-  sourceCommit: b75733c13882d6ec6df21bafd445551c9d77e470
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-Der Wert **`speculationrules`** des Attributs [`type`](/de/docs/Web/HTML/Reference/Elements/script/type) des [Elements `<script>`](/de/docs/Web/HTML/Reference/Elements/script) gibt an, dass der Inhalt des Elements Speculation Rules enthält.
+Der Wert **`speculationrules`** des Attributs [`type`](/de/docs/Web/HTML/Reference/Elements/script/type) des [Elements `<script>`](/de/docs/Web/HTML/Reference/Elements/script) gibt an, dass der Inhalt des Elements Spekulationsregeln enthält.
 
-Speculation Rules haben die Form einer JSON-Struktur, die festlegt, welche Ressourcen der Browser vorab abrufen oder rendern soll. Dies ist Teil der [Speculation Rules API](/de/docs/Web/API/Speculation_Rules_API).
+Spekulationsregeln haben die Form einer JSON-Struktur, die festlegt, welche Ressourcen der Browser vorab abrufen oder vorab rendern soll. Dies ist Teil der [Speculation Rules API](/de/docs/Web/API/Speculation_Rules_API).
 
 > [!NOTE]
-> Speculation Rules können auch in externen Textdateien definiert werden, auf die der HTTP-Header {{httpheader("Speculation-Rules")}} verweist. Dabei wird dieselbe [unten beschriebene JSON-Darstellung](#json-darstellung_von_speculation_rules) verwendet. Ein HTTP-Header ist nützlich, wenn Entwickler das Dokument selbst nicht direkt ändern können.
+> Spekulationsregeln können auch in externen Textdateien definiert werden, auf die der HTTP-Header {{httpheader("Speculation-Rules")}} verweist. Dabei wird dieselbe [unten beschriebene JSON-Darstellung](#json-darstellung_von_spekulationsregeln) verwendet. Ein HTTP-Header ist nützlich, wenn Entwickler das Dokument selbst nicht direkt ändern können.
 
 ## Syntax
 
@@ -27,11 +27,11 @@ Speculation Rules haben die Form einer JSON-Struktur, die festlegt, welche Resso
 ### Ausnahmen
 
 - {{jsxref("TypeError")}}
-  - : Die Definition der Speculation Rules ist kein gültiges JSON-Objekt.
+  - : Die Definition der Spekulationsregeln ist kein gültiges JSON-Objekt.
 
 ## Beschreibung
 
-Ein `<script type="speculationrules">`-Element muss eine gültige JSON-Struktur enthalten, die Speculation Rules definiert. Die folgenden Beispiele zeigen getrennte Regeln für Prefetch und Prerender:
+Ein Element `<script type="speculationrules">` muss eine gültige JSON-Struktur enthalten, die Spekulationsregeln definiert. Die folgenden Beispiele zeigen getrennte Regeln für Prefetching und Prerendering:
 
 ```html
 <script type="speculationrules">
@@ -60,143 +60,143 @@ Ein `<script type="speculationrules">`-Element muss eine gültige JSON-Struktur 
 </script>
 ```
 
-### JSON-Darstellung von Speculation Rules
+### JSON-Darstellung von Spekulationsregeln
 
-Die JSON-Struktur enthält auf der obersten Ebene ein oder mehrere Felder, die jeweils eine Aktion zum Definieren von Speculation Rules darstellen. Derzeit werden folgende Aktionen unterstützt:
+Die JSON-Struktur enthält auf oberster Ebene ein oder mehrere Felder, von denen jedes eine Aktion zur Definition von Spekulationsregeln repräsentiert. Derzeit werden folgende Aktionen unterstützt:
 
 - `"prefetch"` {{optional_inline}}
-  - : Regeln für mögliche zukünftige Navigationen, bei denen der Response-Body des zugehörigen Dokuments vorab heruntergeladen werden soll. Dadurch kann sich die Leistung bei der Navigation zu diesen Dokumenten erheblich verbessern. Beachten Sie, dass keine der von der Seite referenzierten Subressourcen heruntergeladen wird.
+  - : Regeln für mögliche künftige Navigationen, bei denen der Antworttext des zugehörigen Dokuments vorab heruntergeladen werden soll. Wird später zu einem dieser Dokumente navigiert, kann dies die Leistung erheblich verbessern. Beachten Sie, dass keine der von der Seite referenzierten Unterressourcen heruntergeladen wird.
 - `"prerender"` {{optional_inline}} {{experimental_inline}}
-  - : Regeln für mögliche zukünftige Navigationen, bei denen die zugehörigen Dokumente vollständig heruntergeladen, gerendert und in einem unsichtbaren Tab geladen werden sollen. Dazu gehören das Laden aller Subressourcen, die Ausführung des gesamten JavaScript-Codes sowie das Laden von Subressourcen und das Abrufen von Daten, die durch JavaScript ausgelöst werden. Bei der Navigation zu diesen Dokumenten wird die Seite sofort angezeigt, was zu erheblichen Leistungsverbesserungen führt.
+  - : Regeln für mögliche künftige Navigationen, bei denen die zugehörigen Dokumente vollständig heruntergeladen, gerendert und in einem unsichtbaren Tab geladen werden sollen. Dazu gehören das Laden aller Unterressourcen, die Ausführung des gesamten JavaScript sowie das Laden von Unterressourcen und das Abrufen von Daten, die durch JavaScript angestoßen werden. Wird später zu einem dieser Dokumente navigiert, erfolgt die Navigation unmittelbar, was die Leistung erheblich verbessert.
 
 > [!NOTE]
-> Ausführliche Informationen zur effektiven Verwendung von Prefetch und Prerender finden Sie auf der Hauptseite zur [Speculation Rules API](/de/docs/Web/API/Speculation_Rules_API).
+> Ausführliche Informationen zur effektiven Verwendung von Prefetching und Prerendering finden Sie auf der Hauptseite der [Speculation Rules API](/de/docs/Web/API/Speculation_Rules_API).
 
-Jedes Aktionsfeld enthält ein Array mit einem oder mehreren Objekten. Jedes Objekt enthält eine einzelne Regel, die eine Gruppe von URLs und zugehörigen Parametern definiert.
+Jedes Aktionsfeld enthält ein Array mit einem oder mehreren Objekten. Jedes Objekt enthält eine einzelne Regel, die eine Gruppe von URLs und zugehörige Parameter definiert.
 
 Jedes Objekt kann die folgenden Eigenschaften enthalten:
 
 - `"source"`
-  - : Ein String, der die Quelle der URLs angibt, für die die Regel gilt. Diese Angabe ist optional, da sich der Wert immer aus anderen Eigenschaften ableiten lässt.
+  - : Ein String, der die Quelle der URLs angibt, für die die Regel gilt. Die Angabe ist optional, da sich der Wert immer aus anderen Eigenschaften ableiten lässt.
 
     Mögliche Werte sind:
     - `"document"`
-      - : Gibt an, dass die URLs anhand von Navigationslinks im zugehörigen Dokument abgeglichen werden (definiert durch die Elemente {{htmlelement("a")}} und {{htmlelement("area")}}). Grundlage sind die Bedingungen eines `"where"`-Schlüssels. Da ein vorhandener `"where"`-Schlüssel `"source": "document"` impliziert, ist diese Angabe optional.
+      - : Gibt an, dass die URLs aus Navigationslinks im zugehörigen Dokument ermittelt werden (definiert durch die Elemente {{htmlelement("a")}} und {{htmlelement("area")}}), und zwar anhand der Bedingungen eines `"where"`-Schlüssels. Da ein `"where"`-Schlüssel `"source": "document"` impliziert, ist die Angabe optional.
     - `"list"`
-      - : Gibt an, dass die URLs aus einer Liste stammen, die im Schlüssel `"urls"` angegeben ist. Da ein vorhandener `"urls"`-Schlüssel `"source": "list"` impliziert, ist diese Angabe optional.
+      - : Gibt an, dass die URLs aus einer Liste stammen, die im Schlüssel `"urls"` angegeben ist. Da ein `"urls"`-Schlüssel `"source": "list"` impliziert, ist die Angabe optional.
 
 - `"urls"`
-  - : Ein Array von Strings mit einer Liste der URLs, für die die Regel gelten soll. Die URLs können absolut oder relativ sein. Relative URLs werden relativ zur Basis-URL des Dokuments aufgelöst (bei einer Inline-Definition im Dokument) oder relativ zur URL der externen Ressource (wenn diese extern abgerufen wird). `"urls"` und `"where"` können nicht beide in derselben Regel gesetzt werden.
+  - : Ein Array von Strings, das eine Liste von URLs enthält, auf die die Regel angewendet werden soll. Die URLs können absolut oder relativ sein. Relative URLs werden relativ zur Basis-URL des Dokuments aufgelöst (wenn die Regel direkt im Dokument steht) oder relativ zur URL der externen Ressource (wenn die Regel extern abgerufen wird). `"urls"` und `"where"` können nicht in derselben Regel festgelegt werden.
 
 - `"where"`
-  - : Ein Objekt mit den Bedingungen, anhand derer die Regel URLs im zugehörigen Dokument abgleicht. Das `"where"`-Objekt stellt damit einen Test dar, der für jeden Link auf der Seite ausgeführt wird, um festzustellen, ob die Speculation Rule auf ihn angewendet wird. `"where"` und `"urls"` können nicht beide in derselben Regel gesetzt werden.
+  - : Ein Objekt mit den Bedingungen, anhand derer die Regel mit URLs im zugehörigen Dokument abgeglichen wird. Das `"where"`-Objekt stellt damit eine Prüfung dar, die für jeden Link auf der Seite durchgeführt wird, um festzustellen, ob die Spekulationsregel für ihn gilt. `"where"` und `"urls"` können nicht in derselben Regel festgelegt werden.
 
     Dieses Objekt kann genau eine der folgenden Eigenschaften enthalten:
     - `"href_matches"`
-      - : Ein String mit einem URL-Muster oder ein Array mit mehreren URL-Muster-Strings, die der standardmäßigen [Syntax der URL Pattern API](/de/docs/Web/API/URL_Pattern_API) entsprechen. Die Regel wird auf Links im Dokument angewendet, deren URLs mit dem Muster beziehungsweise den Mustern übereinstimmen.
+      - : Ein String mit einem URL-Muster oder ein Array mit mehreren URL-Muster-Strings gemäß der [Syntax der URL Pattern API](/de/docs/Web/API/URL_Pattern_API). Die Regel wird auf Links im Dokument angewendet, deren URLs mit dem oder den Mustern übereinstimmen.
     - `"relative_to"`
-      - : Bei einer `"href_matches"`-Bedingung kann hier angegeben werden, relativ wozu der Abgleich erfolgen soll. Dies funktioniert genauso wie der [`"relative_to"`-Schlüssel auf Regelebene](#relative_to_2), betrifft jedoch nur eine einzelne `"href_matches"`-Bedingung innerhalb eines `"where"`-Schlüssels.
+      - : Gibt bei einer `"href_matches"`-Bedingung an, relativ wozu der Abgleich erfolgen soll. Dies funktioniert genauso wie der [`"relative_to"`-Schlüssel auf Regelebene](#relative_to_2), betrifft jedoch nur eine einzelne `"href_matches"`-Bedingung innerhalb eines `"where"`-Schlüssels.
     - `"selector_matches"`
-      - : Ein String mit einem [CSS-Selektor](/de/docs/Web/CSS/Guides/Selectors) oder ein Array mit mehreren CSS-Selektoren. Die Regel wird auf Links im Dokument angewendet, die mit diesen Selektoren übereinstimmen.
+      - : Ein String mit einem [CSS-Selektor](/de/docs/Web/CSS/Guides/Selectors) oder ein Array mit mehreren CSS-Selektoren. Die Regel wird auf Links im Dokument angewendet, auf die diese Selektoren zutreffen.
     - `"and"`
-      - : Ein Array mit einem oder mehreren Objekten, die Bedingungen enthalten (`"href_matches"`, `"selector_matches"`, `"and"`, `"not"` oder `"or"`). Alle Bedingungen müssen erfüllt sein, damit die Regel angewendet wird.
+      - : Ein Array mit einem oder mehreren Objekten, die Bedingungen enthalten (`"href_matches"`, `"selector_matches"`, `"and"`, `"not"` oder `"or"`). Alle Bedingungen müssen zutreffen, damit die Regel angewendet wird.
     - `"not"`
-      - : Ein Objekt mit einer Bedingung (`"href_matches"`, `"selector_matches"`, `"and"`, `"not"` oder `"or"`). Auf Links, die diese Bedingung erfüllen, wird die Regel _nicht_ angewendet. Auf alle Links, die die Bedingung _nicht_ erfüllen, wird sie angewendet.
+      - : Ein Objekt mit einer Bedingung (`"href_matches"`, `"selector_matches"`, `"and"`, `"not"` oder `"or"`). Trifft die Bedingung zu, wird die Regel _nicht_ angewendet. Auf alle Links, auf die die Bedingung _nicht_ zutrifft, wird die Regel angewendet.
     - `"or"`
-      - : Ein Array mit einem oder mehreren Objekten, die Bedingungen enthalten (`"href_matches"`, `"selector_matches"`, `"and"`, `"not"` oder `"or"`). Es genügt, wenn eine der Bedingungen erfüllt ist, damit die Regel angewendet wird.
+      - : Ein Array mit einem oder mehreren Objekten, die Bedingungen enthalten (`"href_matches"`, `"selector_matches"`, `"and"`, `"not"` oder `"or"`). Es genügt, wenn eine der Bedingungen zutrifft, damit die Regel angewendet wird.
 
-    `"where"`-Bedingungen können über mehrere Ebenen verschachtelt werden, um komplexe Bedingungen zu erstellen. Alternativ können Sie sie auf separate Regeln aufteilen, um sie einfach zu halten. Weitere Erläuterungen und mehrere Anwendungsbeispiele finden Sie in den [Beispielen zur `"where"`-Syntax](#where_syntax_examples).
+    `"where"`-Bedingungen können über mehrere Ebenen verschachtelt werden, um komplexe Bedingungen zu erstellen. Alternativ können Sie sie auf separate Regeln aufteilen, um die einzelnen Regeln einfach zu halten. Weitere Erläuterungen und Anwendungsbeispiele finden Sie in den [Beispielen zur `"where"`-Syntax](#where_syntax_examples).
 
 - `"eagerness"`
-  - : Ein String, der dem Browser einen Hinweis darauf gibt, wie früh er Linkziele per Prefetch oder Prerender laden soll, um Leistungsvorteile gegen den Ressourcenaufwand abzuwägen. Mögliche Werte sind:
+  - : Ein String, der dem Browser einen Hinweis gibt, wie früh er Linkziele vorab abrufen oder rendern soll, um Leistungsvorteile und Ressourcenverbrauch gegeneinander abzuwägen. Mögliche Werte sind:
     - `"immediate"`
-      - : Der Autor hält es für sehr wahrscheinlich, dass dem Link gefolgt wird, und/oder das Abrufen des Dokuments könnte längere Zeit dauern. Prefetch oder Prerender sollte so früh wie möglich beginnen, vorbehaltlich beispielsweise der Nutzereinstellungen und Ressourcenbeschränkungen.
+      - : Der Autor geht davon aus, dass dem Link sehr wahrscheinlich gefolgt wird und/oder das Abrufen des Dokuments viel Zeit in Anspruch nehmen kann. Prefetching oder Prerendering sollte so bald wie möglich beginnen, vorbehaltlich Faktoren wie Benutzereinstellungen und Ressourcenbeschränkungen.
     - `"eager"`
-      - : Der Autor möchte möglichst früh eine große Anzahl möglicher Navigationsziele per Prefetch oder Prerender laden. Dies sollte bereits bei einem schwachen Anzeichen dafür beginnen, dass einem Link gefolgt werden könnte. Beispielsweise könnte der Nutzer den Mauszeiger in Richtung des Links bewegen, den Link kurz mit dem Mauszeiger berühren oder fokussieren oder beim Scrollen anhalten, während der Link gut sichtbar ist.
+      - : Der Autor möchte für eine große Zahl möglicher Navigationen möglichst früh Prefetching oder Prerendering durchführen. Es sollte bereits bei einem schwachen Hinweis beginnen, dass einem Link gefolgt werden könnte. Beispielsweise könnte der Benutzer den Mauszeiger in Richtung des Links bewegen, kurz mit der Maus darauf verweilen oder ihn fokussieren oder beim Scrollen anhalten, während der Link gut sichtbar ist.
     - `"moderate"`
-      - : Der Autor möchte einen Mittelweg zwischen `eager` und `conservative`. Prefetch oder Prerender sollte beginnen, wenn es einen hinreichenden Hinweis darauf gibt, dass der Nutzer dem Link in naher Zukunft folgen wird. Beispielsweise könnte der Nutzer einen Link in den Viewport scrollen und ihn eine Zeit lang mit dem Mauszeiger berühren oder fokussieren.
+      - : Der Autor möchte ein Gleichgewicht zwischen `eager` und `conservative` erreichen. Prefetching oder Prerendering sollte beginnen, wenn es einen hinreichenden Hinweis darauf gibt, dass der Benutzer dem Link in naher Zukunft folgen wird. Beispielsweise könnte der Benutzer einen Link in den sichtbaren Bereich scrollen und eine Weile mit der Maus darauf verweilen oder ihn fokussieren.
     - `"conservative"`
-      - : Der Autor möchte einen gewissen Nutzen aus spekulativem Laden ziehen und dafür nur einen relativ geringen Ressourcenaufwand in Kauf nehmen. Prefetch oder Prerender sollte erst beginnen, wenn der Nutzer anfängt, auf den Link zu klicken, beispielsweise bei [`mousedown`](/de/docs/Web/API/Element/mousedown_event) oder [`pointerdown`](/de/docs/Web/API/Element/pointerdown_event).
+      - : Der Autor möchte einen gewissen Nutzen aus dem spekulativen Laden ziehen und dafür nur einen geringen zusätzlichen Ressourcenverbrauch in Kauf nehmen. Prefetching oder Prerendering sollte erst beginnen, wenn der Benutzer anfängt, auf den Link zu klicken, beispielsweise bei [`mousedown`](/de/docs/Web/API/Element/mousedown_event) oder [`pointerdown`](/de/docs/Web/API/Element/pointerdown_event).
 
-    Wenn `"eagerness"` nicht ausdrücklich angegeben ist, gilt für Listenregeln (`"urls"`) standardmäßig `immediate` und für Dokumentregeln (`"where"`) `conservative`. Der Browser berücksichtigt diesen Hinweis zusammen mit eigenen Heuristiken. Daher kann er einen Link auswählen, den der Autor als weniger dringend eingestuft hat als einen anderen, wenn er diesen Kandidaten für geeigneter hält.
+    Wenn `"eagerness"` nicht ausdrücklich angegeben ist, verwenden Listenregeln (`"urls"`) standardmäßig `immediate` und Dokumentregeln (`"where"`) standardmäßig `conservative`. Der Browser berücksichtigt diesen Hinweis zusammen mit seinen eigenen Heuristiken. Daher kann er einen Link auswählen, für den der Autor eine geringere Eagerness angegeben hat als für einen anderen, wenn er ihn für die bessere Wahl hält.
 
 - `"expects_no_vary_search"` {{experimental_inline}}
-  - : Ein String, der dem Browser einen Hinweis darauf gibt, welcher Wert für den Header {{httpheader("No-Vary-Search")}} in den Responses der Dokumente gesetzt sein wird, für die Prefetch- oder Prerender-Anfragen gestellt werden. Der Browser kann damit im Voraus entscheiden, ob es sinnvoller ist, auf den Abschluss eines bereits laufenden Prefetch- oder Prerender-Vorgangs zu warten oder eine neue Abrufanfrage zu starten, wenn eine Speculation Rule zutrifft. Im [Beispiel zu `"expects_no_vary_search"`](#expects_no_vary_search_example) wird die Verwendung näher erläutert.
+  - : Ein String, der dem Browser einen Hinweis darauf gibt, welcher Wert des Headers {{httpheader("No-Vary-Search")}} in Antworten für Dokumente gesetzt sein wird, für die er Prefetch- oder Prerender-Anfragen sendet. Der Browser kann damit im Voraus entscheiden, ob es sinnvoller ist, den Abschluss eines bereits laufenden Prefetchings oder Prerenderings abzuwarten oder bei Übereinstimmung mit der Spekulationsregel eine neue Abrufanfrage zu starten. Weitere Erläuterungen finden Sie im [Beispiel zu `"expects_no_vary_search"`](#expects_no_vary_search_example).
 
-- `"form_submission"` {{experimental_inline}}
+- `"form_submission"` {{experimental_inline}} {{non-standard_inline}}
   - : Ein boolescher Wert.
-    Bei `true` werden übereinstimmende URLs für eine Navigation durch eine Formularübermittlung vorab gerendert.
-    Der Standardwert ist `false`; in diesem Fall kann eine Formularübermittlung die vorab gerenderte Seite nicht aktivieren.
-    Beachten Sie, dass eine gewöhnliche Navigation zur selben URL, etwa durch Klicken auf einen Link, die vorab gerenderte Seite nicht anzeigt.
+    Bei `true` werden passende URLs für eine Navigation durch das Absenden eines Formulars vorab gerendert.
+    Der Standardwert ist `false`. In diesem Fall kann das Absenden eines Formulars die vorab gerenderte Seite nicht aktivieren.
+    Beachten Sie, dass bei einer gewöhnlichen Navigation zur selben URL, etwa durch einen Klick auf einen Link, die vorab gerenderte Seite nicht angezeigt wird.
 
-    Ein typischer Anwendungsfall ist das Vorabrendern von Ergebnisseiten für Suchanfragen aus einem `GET`-Suchformular, beispielsweise `/search.html?q=cats`. Beispiele finden Sie unter [Suchformularübermittlungen vorab rendern](#suchformularübermittlungen_vorab_rendern).
+    Ein typischer Anwendungsfall ist das Prerendering von Ergebnisseiten für Suchanfragen aus einem `GET`-Suchformular, etwa `/search.html?q=cats`. Beispiele finden Sie unter [Prerendering beim Absenden von Suchformularen](#prerendering_beim_absenden_von_suchformularen).
 
-    Wird die vorab gerenderte Seite für eine Formularübermittlung vorbereitet, gelten dafür auch die Prüfungen des Browsers für Formularübermittlungen.
-    Wenn beispielsweise die CSP-Direktive [`form-action`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/form-action) der Seite die Ziel-URL des Formulars blockiert, verschwendet der Browser keine Ressourcen für das Vorabrendern einer Seite, zu der das Formular niemals navigieren kann.
+    Wird das Prerendering für das Absenden eines Formulars vorbereitet, gelten dafür auch die Prüfungen des Browsers für Formularübermittlungen.
+    Wenn beispielsweise die CSP-Direktive [`form-action`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/form-action) der Seite die Ziel-URL des Formulars blockiert, verschwendet der Browser keine Ressourcen für das Prerendering einer Seite, zu der das Formular nie navigieren kann.
 
     Für die Verwendung von `"form_submission"` gelten einige Einschränkungen:
 
-    - Das Feld `form_submission` ist nur für `"prerender"`-Aktionen relevant. Wenn eine Regel im `"prefetch"`-Array `"form_submission"` enthält, ignoriert der Browser diese Regel.
-    - Vorab gerenderte Seiten werden immer mit {{httpmethod("GET")}} abgerufen. Eine Formularübermittlung mit {{httpmethod("POST")}} an eine übereinstimmende URL lädt die Seite daher wie üblich.
+    - Das Feld `form_submission` ist nur für `"prerender"`-Aktionen relevant. Enthält eine Regel im `"prefetch"`-Array `"form_submission"`, ignoriert der Browser diese Regel.
+    - Prerender-Anfragen verwenden immer {{httpmethod("GET")}}. Beim Absenden eines Formulars mit {{httpmethod("POST")}} an eine passende URL wird die Seite daher normal geladen.
 
-    [`"document"`](#document)-Regeln gleichen nur Links ab. Da die Übermittlungs-URL eines Formulars erst bekannt ist, nachdem der Nutzer das Formular ausgefüllt hat, verwenden Speculation Rules für Formularübermittlungen normalerweise [`"list"`](#list)-Regeln, in denen jede URL ausdrücklich angegeben wird.
-    Für vorhersehbare Werte, etwa häufige Suchbegriffe, können Sie die Regel in das HTML der Seite aufnehmen.
-    Sie können sie auch mit JavaScript hinzufügen, wenn eine Übermittlung wahrscheinlich erscheint, beispielsweise wenn der Nutzer beim Tippen in ein Suchfeld pausiert oder den Mauszeiger über die Schaltfläche zum Absenden bewegt.
-    Der Browser hat keine integrierte Möglichkeit zu erkennen, wann ein Formular gleich übermittelt wird. Deshalb entscheidet die Seite, wann die Regel angewendet wird.
+    [`"document"`](#document)-Regeln gleichen nur Links ab. Da die Ziel-URL eines Formulars erst bekannt ist, nachdem der Benutzer das Formular ausgefüllt hat, verwenden Spekulationsregeln für Formularübermittlungen normalerweise [`"list"`](#list)-Regeln, in denen jede URL ausdrücklich angegeben wird.
+    Für vorhersehbare Werte wie beliebte Suchbegriffe können Sie die Regel in den HTML-Code der Seite aufnehmen.
+    Sie können sie auch mit JavaScript hinzufügen, sobald eine Übermittlung wahrscheinlich erscheint – beispielsweise wenn der Benutzer beim Tippen in ein Suchfeld pausiert oder mit der Maus über der Absenden-Schaltfläche verweilt.
+    Der Browser verfügt über keine integrierte Möglichkeit, ein bevorstehendes Absenden eines Formulars zu erkennen. Die Seite entscheidet daher, wann die Regel angewendet wird.
 
 - `"referrer_policy"`
-  - : Ein String, der eine bestimmte Referrer-Policy für Anfragen an die in der Regel angegebenen URLs festlegt. Mögliche Werte finden Sie unter [`Referrer-Policy`](/de/docs/Web/HTTP/Reference/Headers/Referrer-Policy). Damit kann die verweisende Seite speziell für die spekulative Anfrage eine strengere Policy festlegen als diejenige, die bereits für die Seite gilt – sei es standardmäßig oder durch `Referrer-Policy`.
+  - : Ein String, der eine bestimmte Referrer-Richtlinie für Anfragen an die in der Regel angegebenen URLs festlegt. Mögliche Werte finden Sie unter [`Referrer-Policy`](/de/docs/Web/HTTP/Reference/Headers/Referrer-Policy). Damit kann die verweisende Seite speziell für die spekulative Anfrage eine strengere Richtlinie festlegen als die Richtlinie, die für die Seite bereits gilt – entweder standardmäßig oder durch `Referrer-Policy`.
 
     > [!NOTE]
-    > Ein Cross-Site-Prefetch erfordert eine Referrer-Policy, die mindestens so streng ist wie der Standardwert `"strict-origin-when-cross-origin"` – also `"strict-origin-when-cross-origin"`, `"same-origin"`, `"strict-origin"` oder `"no-referrer"`. Eine weniger strenge Policy in den Speculation Rules setzt eine strengere Policy der verweisenden Seite außer Kraft, sofern sie für den Cross-Site-Fall noch streng genug ist.
+    > Prefetching über Website-Grenzen hinweg erfordert eine Referrer-Richtlinie, die mindestens so streng ist wie der Standardwert `"strict-origin-when-cross-origin"` – also `"strict-origin-when-cross-origin"`, `"same-origin"`, `"strict-origin"` oder `"no-referrer"`. Eine weniger strenge Richtlinie in den Spekulationsregeln überschreibt eine strengere Richtlinie der verweisenden Seite, sofern sie für Anfragen über Website-Grenzen hinweg noch ausreichend streng ist.
 
     > [!NOTE]
-    > Bei Dokumentregeln wird die für den übereinstimmenden Link festgelegte Referrer-Policy verwendet (beispielsweise über das Attribut [`referrerpolicy`](/de/docs/Web/HTML/Reference/Elements/a#referrerpolicy)), sofern die Regel keine Policy angibt, die sie überschreibt.
+    > Bei Dokumentregeln wird die für den passenden Link angegebene Referrer-Richtlinie verwendet, beispielsweise über das Attribut [`referrerpolicy`](/de/docs/Web/HTML/Reference/Elements/a#referrerpolicy), sofern die Regel keine Richtlinie angibt, die sie überschreibt.
 
 - `"relative_to"`
-  - : Ein String, der angibt, relativ wozu URLs abgeglichen werden sollen. Mögliche Werte sind:
+  - : Ein String, der angibt, relativ wozu URLs beim Abgleich von Links interpretiert werden sollen. Mögliche Werte sind:
     - `document`
-      - : URLs sollen relativ zu dem Dokument abgeglichen werden, für das die Speculation Rules festgelegt werden.
+      - : URLs werden relativ zu dem Dokument abgeglichen, für das die Spekulationsregeln festgelegt werden.
     - `ruleset`
-      - : URLs sollen relativ zu der Datei abgeglichen werden, in der die Regeln angegeben sind. Dies ist der Standardwert.
+      - : URLs werden relativ zu der Datei abgeglichen, in der die Regeln angegeben sind. Dies ist der Standardwert.
 
-    Diese Einstellung ist nur für Regeln relevant, die in einer externen Datei definiert sind (angegeben über den Header {{httpheader("Speculation-Rules")}}). Wenn die Regeln innerhalb des Dokuments angegeben werden, für das sie gelten (also in einem Inline-Element `<script>`), macht sie keinen Unterschied.
+    Diese Einstellung ist nur für Regeln relevant, die in einer externen Datei definiert sind (angegeben über den Header {{httpheader("Speculation-Rules")}}). Wenn die Regeln direkt in dem Dokument stehen, für das sie gelten (also in einem Inline-Element `<script>`), macht die Einstellung keinen Unterschied.
 
 - `"requires"` {{experimental_inline}}
-  - : Ein Array von Strings, die Fähigkeiten des Browsers beschreiben, der die Regel verarbeitet. Diese Fähigkeiten müssen vorhanden sein, damit die Regel auf die angegebenen URLs angewendet werden kann.
+  - : Ein Array von Strings mit Funktionen, über die der Browser beim Parsen der Regel verfügen muss, damit die Regel auf die angegebenen URLs angewendet wird.
 
     > [!WARNING]
-    > Prefetch-Vorgänge schlagen in Browsern, die eine angegebene Anforderung nicht erfüllen können, automatisch fehl – selbst wenn diese Browser die [Speculation Rules API](/de/docs/Web/API/Speculation_Rules_API) unterstützen.
+    > Prefetch-Anfragen schlagen in Browsern, die eine angegebene Anforderung nicht erfüllen können, automatisch fehl – selbst wenn sie die [Speculation Rules API](/de/docs/Web/API/Speculation_Rules_API) unterstützen.
 
     Mögliche Werte sind:
     - `"anonymous-client-ip-when-cross-origin"`
-      - : (nur Prefetch) Gibt an, dass die Regel nur zutrifft, wenn der User Agent verhindern kann, dass die IP-Adresse des Clients für den Origin-Server sichtbar wird, wenn eine Cross-Origin-Prefetch-Anfrage gestellt wird. Wie genau dies funktioniert, hängt von der Implementierung des Browsers ab. Beispielsweise:
-        - Die Chrome-Implementierung verbirgt die IP-Adresse über einen Proxy von Google. Deshalb funktioniert dies standardmäßig nur bei von Google kontrollierten Referrern (da die Übermittlung der Ziel-URLs an Google in diesem Fall keine zusätzliche Preisgabe privater Daten darstellt). Auf einer Website, die nicht Google gehört, treffen Regeln mit dieser Anforderung nur für Nutzer zu, die unter `chrome://settings/preloading` „Enhanced preloading“ aktivieren.
-        - Andere Chromium-basierte Browser müssen eigene Lösungen bereitstellen. Umfassende Tests in allen Zielbrowsern sind empfehlenswert.
-        - Eine zukünftige Safari-Implementierung könnte eine Lösung ähnlich [iCloud Private Relay](https://support.apple.com/en-us/102602) verwenden.
-        - Eine zukünftige Firefox-Implementierung könnte auf dem Produkt [Mozilla VPN](https://www.mozilla.org/en-US/products/vpn/) basieren.
+      - : (Nur für Prefetching) Gibt an, dass die Regel nur dann zutrifft, wenn der User Agent verhindern kann, dass die IP-Adresse des Clients für den Ursprungsserver sichtbar wird, falls eine ursprungsübergreifende Prefetch-Anfrage gesendet wird. Wie dies genau funktioniert, hängt von der Implementierung des Browsers ab. Beispiele:
+        - Die Implementierung von Chrome verbirgt die IP-Adresse mithilfe eines Proxys von Google. Daher funktioniert dies standardmäßig nur für Referrer unter Kontrolle von Google (da das Senden der Ziel-URLs an Google in diesem Fall keine zusätzliche Preisgabe privater Informationen darstellt). Auf einer Website, die nicht Google gehört, treffen Regeln mit dieser Anforderung nur auf Benutzer zu, die unter `chrome://settings/preloading` die Option „Enhanced preloading“ aktivieren.
+        - Andere Chromium-basierte Browser müssen eigene Lösungen bereitstellen. Es empfiehlt sich, die Funktion in allen Zielbrowsern gründlich zu testen.
+        - Eine künftige Implementierung in Safari könnte eine Lösung ähnlich [iCloud Private Relay](https://support.apple.com/en-us/102602) verwenden.
+        - Eine künftige Implementierung in Firefox könnte auf dem Produkt [Mozilla VPN](https://www.mozilla.org/en-US/products/vpn/) basieren.
 
 - `"tag"`
-  - : Ein String zur Kennzeichnung einer Regel oder eines Regelsatzes. Er wird bei allen spekulativen Anfragen, für die diese Regel gilt, in den Request-Header {{HTTPHeader("Sec-Speculation-Tags")}} aufgenommen.
+  - : Ein String zur Kennzeichnung einer Regel oder eines Regelsatzes. Er wird bei allen von dieser Regel erfassten spekulativen Anfragen in den Anfrage-Header {{HTTPHeader("Sec-Speculation-Tags")}} aufgenommen.
 
 - `"target_hint"` {{experimental_inline}}
   - : Ein String, der angibt, wo die Seite erwartet, dass der vorab gerenderte Inhalt aktiviert wird.
-    Diese Angabe wird für Prefetch nicht unterstützt.
+    Die Direktive wird für Prefetch-Spekulationen nicht unterstützt.
     Zulässige Werte sind:
     - `"target_hint": "_blank"`
-      - : Vorab gerenderten Inhalt auf einer neuen Seite öffnen.
+      - : Vorab gerenderten Inhalt in einer neuen Seite öffnen.
     - `"target_hint": "_self"`
       - : Vorab gerenderten Inhalt auf der aktuellen Seite öffnen.
-        Dies ist der Standardwert, wenn kein Wert angegeben wird.
+        Dies ist der Standardwert, wenn keiner angegeben wird.
 
 > [!NOTE]
-> Da Speculation Rules ein `<script>`-Element verwenden, müssen sie in der Direktive [`script-src`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src) der [`Content-Security-Policy`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy) ausdrücklich erlaubt werden, sofern die Website diese Direktive verwendet. Dazu wird der Wert `"inline-speculation-rules"` zusammen mit einer Hash- oder Nonce-Quelle hinzugefügt.
+> Da Spekulationsregeln ein Element `<script>` verwenden, müssen sie in der Direktive [`script-src`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src) der [`Content-Security-Policy`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy) ausdrücklich zugelassen werden, sofern die Website diese Direktive verwendet. Dazu wird der Wert `"inline-speculation-rules"` zusammen mit einer Hash- oder Nonce-Quelle hinzugefügt.
 
 ## Beispiele
 
-### Prefetch und Prerender im selben Regelsatz
+### Prefetching und Prerendering im selben Regelsatz
 
-Die grundlegenden Beispiele im Abschnitt „Beschreibung“ enthielten getrennte Speculation Rules für Prefetch und Prerender. Beide lassen sich auch in einem einzigen Regelsatz definieren:
+Die einfachen Beispiele im Abschnitt „Beschreibung“ definieren getrennte Spekulationsregeln für Prefetching und Prerendering. Beides lässt sich auch in einem einzigen Regelsatz definieren:
 
 ```html
 <script type="speculationrules">
@@ -219,11 +219,11 @@ Die grundlegenden Beispiele im Abschnitt „Beschreibung“ enthielten getrennte
 ```
 
 > [!NOTE]
-> Dieser Codeausschnitt enthält ein Beispiel für eine Listenregel (`"urls"`) und eines für eine Dokumentregel (`"where"`).
+> Dieser Codeausschnitt zeigt ein Beispiel für eine Listenregel (`"urls"`) und eines für eine Dokumentregel (`"where"`).
 
 ### Mehrere Regelsätze
 
-Eine einzelne HTML-Datei kann auch mehrere Regelsätze enthalten:
+Eine einzelne HTML-Datei darf auch mehrere Regelsätze enthalten:
 
 ```html
 <script type="speculationrules">
@@ -249,7 +249,7 @@ Eine einzelne HTML-Datei kann auch mehrere Regelsätze enthalten:
 </script>
 ```
 
-Ebenso können mehrere Regeln in einem einzigen Regelsatz enthalten sein:
+Ebenso sind mehrere Regeln in einem einzigen Regelsatz möglich:
 
 ```html
 <script type="speculationrules">
@@ -266,9 +266,9 @@ Ebenso können mehrere Regeln in einem einzigen Regelsatz enthalten sein:
 </script>
 ```
 
-### Regeln dynamisch einfügen
+### Dynamisches Einfügen von Regeln
 
-Das folgende Beispiel erkennt, ob Speculation Rules unterstützt werden. Ist dies der Fall, fügt es per JavaScript dynamisch eine Prerender-Regel hinzu:
+Das folgende Beispiel prüft, ob Spekulationsregeln unterstützt werden. Falls ja, fügt es dynamisch mit JavaScript eine Prerender-Spekulationsregel hinzu:
 
 ```js
 if (
@@ -290,9 +290,9 @@ if (
 }
 ```
 
-### Beispiele für die `"where"`-Syntax
+### Beispiele zur `"where"`-Syntax
 
-Eine Regel mit dem Dokument als Quelle enthält die Eigenschaft `"where"`. Dabei handelt es sich um ein Objekt mit Kriterien, die festlegen, welche Links im Dokument übereinstimmen. `"where"` stellt damit einen Test dar, der für jeden Link auf der Seite ausgeführt wird, um festzustellen, ob die Speculation Rule auf ihn angewendet wird.
+Eine dokumentbasierte Regel enthält die Eigenschaft `"where"`. Ihr Wert ist ein Objekt mit Kriterien, die festlegen, welche Links im Dokument übereinstimmen. `"where"` stellt damit eine Prüfung dar, die für jeden Link auf der Seite durchgeführt wird, um festzustellen, ob die Spekulationsregel für ihn gilt.
 
 Die einfachste Variante gleicht ein einzelnes URL-Muster oder einen einzelnen CSS-Selektor ab:
 
@@ -304,7 +304,7 @@ Die einfachste Variante gleicht ein einzelnes URL-Muster oder einen einzelnen CS
 { "where": { "selector_matches": ".important-link" } }
 ```
 
-`"href_matches"` und `"selector_matches"` können auch auf ein Array von Werten gesetzt werden, sodass mehrere URL-Muster oder CSS-Selektoren gleichzeitig abgeglichen werden:
+Für `"href_matches"` und `"selector_matches"` kann auch ein Array von Werten angegeben werden. So lassen sich mehrere URL-Muster oder CSS-Selektoren gleichzeitig abgleichen:
 
 ```json
 { "where": { "href_matches": ["/next", "/profile"] } }
@@ -314,19 +314,19 @@ Die einfachste Variante gleicht ein einzelnes URL-Muster oder einen einzelnen CS
 { "where": { "selector_matches": [".important-link", "#unique-link"] } }
 ```
 
-URL-Muster und Selektoren können außerdem Platzhalterzeichen (`*`) enthalten. Dadurch kann ein einzelner Wert mit mehreren URLs übereinstimmen. Das folgende Objekt könnte beispielsweise `user/`, `user/settings`, `user/stats` usw. abgleichen.
+URL-Muster und Selektoren können außerdem Platzhalterzeichen (`*`) enthalten, sodass ein einzelner Wert auf mehrere URLs zutrifft. Das folgende Objekt könnte beispielsweise mit `user/`, `user/settings`, `user/stats` usw. übereinstimmen.
 
 ```json
 { "where": { "href_matches": "/user/*" } }
 ```
 
-Auch [Suchparameter (oder Query-Strings)](/de/docs/Web/API/URL/search) können mit `href_matches` berücksichtigt werden. Das folgende Objekt könnte beispielsweise alle Same-Origin-URLs mit einem Suchparameter `category` abgleichen, unabhängig davon, ob dieser der erste oder ein nachfolgender Parameter ist:
+Auch [Suchparameter (oder Query-Strings)](/de/docs/Web/API/URL/search) können mit `href_matches` erfasst werden. Das folgende Objekt könnte beispielsweise mit allen URLs desselben Ursprungs übereinstimmen, die einen Suchparameter `category` enthalten – unabhängig davon, ob er der erste oder ein nachfolgender Parameter ist:
 
 ```json
 { "where": { "href_matches": "/*\\?*(^|&)category=*" } }
 ```
 
-Jede Bedingung kann negiert werden, indem sie in eine `"not"`-Bedingung gesetzt wird. Das bedeutet: Wenn ein Link die Bedingung erfüllt, wird die Speculation Rule _nicht_ auf ihn angewendet; erfüllt er sie _nicht_, wird sie angewendet. Im folgenden Beispiel gilt die Regel für alle Links, die _nicht_ mit dem URL-Muster `/logout` übereinstimmen, nicht aber für Links, die `/logout` entsprechen:
+Jede Bedingung kann durch Einfügen in eine `"not"`-Bedingung verneint werden. Das bedeutet: Trifft die Bedingung auf einen Link zu, wird die Spekulationsregel _nicht_ angewendet; trifft sie _nicht_ zu, wird sie angewendet. Im folgenden Beispiel gilt die Regel für alle Links, die _nicht_ mit dem URL-Muster `/logout` übereinstimmen, aber nicht für Links, die mit `/logout` übereinstimmen:
 
 ```json
 { "where": { "not": { "href_matches": "/logout" } } }
@@ -334,9 +334,9 @@ Jede Bedingung kann negiert werden, indem sie in eine `"not"`-Bedingung gesetzt 
 
 #### Mehrere `"where"`-Bedingungen mit `"and"` oder `"or"` kombinieren
 
-Mehrere Bedingungen können innerhalb von `"and"`- oder `"or"`-Bedingungen kombiniert werden. Ihre Werte sind Arrays mit mehreren Bedingungen. Damit eine Speculation Rule auf einen Link angewendet wird, müssen bei `"and"` alle und bei `"or"` mindestens eine dieser Bedingungen erfüllt sein. Mit `"and"` und `"or"` lassen sich Bedingungen über mehrere Ebenen verschachteln; für die Verschachtelungstiefe ist keine Grenze festgelegt.
+Mehrere Bedingungen können innerhalb einer `"and"`- oder `"or"`-Bedingung kombiniert werden. Deren Wert ist jeweils ein Array mit mehreren Bedingungen. Bei `"and"` müssen alle, bei `"or"` muss mindestens eine davon zutreffen, damit die Spekulationsregel für einen Link gilt. Mit `"and"` und `"or"` lassen sich Bedingungen über mehrere Ebenen verschachteln; eine Grenze für die Verschachtelungstiefe ist nicht festgelegt.
 
-Es kann hilfreich sein, sich das `"where"`-Objekt als Entsprechung einer `if`-Anweisung vorzustellen. Somit ist
+Es kann hilfreich sein, sich das `"where"`-Objekt wie eine `if`-Anweisung vorzustellen. Somit ist
 
 ```plain
 { and: [A, B, { or: [C, { not: D }] }] }
@@ -350,7 +350,7 @@ if (A && B && (C || !D)) {
 }
 ```
 
-Im folgenden vollständigen Beispiel einer Speculation Rule werden alle Same-Origin-Seiten für Prefetch vorgesehen, außer denen, die bekanntermaßen problematisch sind: die Seite `/logout` und alle Links mit der Klasse `.no-prerender`:
+Im folgenden vollständigen Beispiel einer Spekulationsregel werden alle Seiten desselben Ursprungs für das Prefetching vorgesehen, mit Ausnahme derjenigen, die bekanntermaßen problematisch sind: die Seite `/logout` und alle Links mit der Klasse `.no-prerender`:
 
 ```html
 <script type="speculationrules">
@@ -371,11 +371,11 @@ Im folgenden vollständigen Beispiel einer Speculation Rule werden alle Same-Ori
 ```
 
 > [!NOTE]
-> Das obige `where`-Muster umfasst keine Cross-Site-Links. Diese werden für Prefetch unterstützt (sofern der Nutzer für die Zielwebsite keine Cookies gesetzt hat, um Tracking zu verhindern), nicht jedoch für Prerender.
+> Das obige `where`-Muster umfasst keine Links zu anderen Websites. Solche Links werden für Prefetching unterstützt (sofern der Benutzer für die Zielwebsite keine Cookies gesetzt hat, um Tracking zu verhindern), nicht jedoch für Prerendering.
 
-### Beispiel für `"relative_to"`
+### Beispiel zu `"relative_to"`
 
-Bei Regelsätzen, die extern abgerufen werden (also über den Response-Header {{httpheader("Speculation-Rules")}}), werden URLs in Listenregeln und URL-Muster in Dokumentregeln standardmäßig relativ zur URL der externen Textdatei aufgelöst, die sie enthält. Um URLs in einer Listenregel relativ zur Basis-URL des Dokuments aufzulösen, verwenden Sie `"relative_to"` wie folgt:
+Bei Regelsätzen, die extern abgerufen werden (also über den Antwort-Header {{httpheader("Speculation-Rules")}}), werden URLs in Listenregeln und URL-Muster in Dokumentregeln standardmäßig relativ zur URL der externen Textdatei aufgelöst. Um URLs in einer Listenregel relativ zur Basis-URL des Dokuments aufzulösen, verwenden Sie `"relative_to"` wie folgt:
 
 ```json
 {
@@ -384,7 +384,7 @@ Bei Regelsätzen, die extern abgerufen werden (also über den Response-Header {{
 }
 ```
 
-Bei Dokumentregeln kann `"relative_to"` direkt mit `"href_matches"` kombiniert werden. Die Basis-URL des Dokuments wird dann nur für Muster in dieser bestimmten Bedingung verwendet:
+Bei Dokumentregeln kann `"relative_to"` direkt mit `"href_matches"` kombiniert werden. Dann wird die Basis-URL des Dokuments nur für Muster in dieser bestimmten Bedingung verwendet:
 
 ```json
 {
@@ -399,28 +399,28 @@ Bei Dokumentregeln kann `"relative_to"` direkt mit `"href_matches"` kombiniert w
 
 Im obigen Beispiel wird nur das erste `"href_matches"` relativ zur Basis-URL des Dokuments abgeglichen.
 
-`relative_to` ist vor allem dann relevant, wenn sich die JSON-Datei mit den Speculation Rules auf einem anderen Origin befindet als das Dokument, auf das sie angewendet werden soll:
+`relative_to` ist vor allem dann relevant, wenn die JSON-Datei mit den Spekulationsregeln einen anderen Ursprung hat als das Dokument, auf das sie angewendet werden soll:
 
-1. Wenn sich das Dokument unter `https://example.com/some/subpage.html` und die Regeln unter `https://example.com/resources/rules.json` befinden, entspricht `/home` immer `https://example.com/home` – unabhängig davon, ob `relative_to` auf `document` oder `ruleset` gesetzt ist.
+1. Befindet sich das Dokument unter `https://example.com/some/subpage.html` und befinden sich die Regeln unter `https://example.com/resources/rules.json`, entspricht `/home` immer `https://example.com/home` – unabhängig davon, ob `relative_to` auf `document` oder `ruleset` gesetzt ist.
 
-2. Wenn sich das Dokument dagegen unter `https://example.com/some/subpage.html` und die Regeln unter `https://other.example/resources/rules.json` befinden (beispielsweise auf einem Origin eines Drittanbieters oder einem Origin ohne Cookies), gilt:
+2. Befindet sich das Dokument dagegen unter `https://example.com/some/subpage.html` und befinden sich die Regeln unter `https://other.example/resources/rules.json` (beispielsweise bei einem Drittanbieter oder auf einem Ressourcenursprung ohne Cookies), gilt:
    - Mit `"relative_to": "document"` entspricht `/home` der URL `https://example.com/home`.
    - Mit `"relative_to": "ruleset"` entspricht `/home` der URL `https://other.example/home`.
 
    Dies ist der typische Anwendungsfall für `"relative_to"`.
 
-3. Ein weiterer möglicher (aber seltenerer) Anwendungsfall liegt vor, wenn URLs in der Form `home` statt `/home` angegeben werden. Wenn sich das Dokument unter `https://example.com/some/subpage.html` und die Regeln unter `https://example.com/resources/rules.json` befinden, gilt:
+3. Ein weiterer möglicher, aber seltenerer Anwendungsfall liegt vor, wenn Ihre URLs in der Form `home` statt `/home` angegeben sind. Befindet sich das Dokument unter `https://example.com/some/subpage.html` und befinden sich die Regeln unter `https://example.com/resources/rules.json`, gilt:
    - Mit `"relative_to": "document"` entspricht `home` der URL `https://example.com/some/home`.
    - Mit `"relative_to": "ruleset"` entspricht `home` der URL `https://example.com/resources/home`.
 
-### Beispiel für `"expects_no_vary_search"`
+### Beispiel zu `"expects_no_vary_search"`
 
-Betrachten Sie die Übersichtsseite eines Nutzerverzeichnisses unter `/users`, an deren URL ein Parameter `id` angehängt wird, um Informationen zu einem bestimmten Nutzer aufzurufen, beispielsweise `/users?id=345`. Ob diese URL für Caching-Zwecke als identisch betrachtet werden sollte, hängt vom Verhalten der Anwendung ab:
+Betrachten Sie die Startseite eines Benutzerverzeichnisses, `/users`, an deren URL ein Parameter `id` angehängt wird, um Informationen über einen bestimmten Benutzer anzuzeigen, beispielsweise `/users?id=345`. Ob diese URL für das Caching als identisch gelten soll, hängt vom Verhalten der Anwendung ab:
 
-1. Wenn der Parameter dazu führt, dass eine vollständig neue Seite mit den Informationen zum angegebenen Nutzer geladen wird, sollte die URL separat zwischengespeichert werden.
-2. Wenn der Parameter lediglich den angegebenen Nutzer auf derselben Seite hervorhebt und vielleicht ein ausklappbares Panel mit dessen Daten öffnet, sollte die URL für Caching-Zwecke als identisch betrachtet werden. Dies könnte die Ladeleistung der Nutzerseiten verbessern und lässt sich mit einem {{httpheader("No-Vary-Search")}}-Header mit dem Wert `params=("id")` erreichen.
+1. Führt der Parameter dazu, dass eine vollständig neue Seite mit den Informationen zum angegebenen Benutzer geladen wird, sollte die URL separat zwischengespeichert werden.
+2. Führt der Parameter dazu, dass der angegebene Benutzer auf derselben Seite hervorgehoben und möglicherweise ein ausklappbares Panel mit seinen Daten angezeigt wird, sollte die URL für das Caching als gleichwertig gelten. Dies könnte das Laden der Benutzerseiten beschleunigen und lässt sich mit einem {{httpheader("No-Vary-Search")}}-Header mit dem Wert `params=("id")` erreichen.
 
-Welche Auswirkungen hat das auf Speculation Rules? Betrachten Sie den folgenden Code:
+Wie wirkt sich das auf Spekulationsregeln aus? Betrachten Sie den folgenden Code:
 
 ```html
 <script type="speculationrules">
@@ -435,9 +435,9 @@ Welche Auswirkungen hat das auf Speculation Rules? Betrachten Sie den folgenden 
 <a href="/users?id=345">User Bob</a>
 ```
 
-Was geschieht in diesem Fall, wenn der Nutzer eine Navigation zu `/users?id=345` beginnt, bevor die Header des Prefetch für `/users` eingegangen sind? Zu diesem Zeitpunkt weiß der Browser noch nicht, welcher `No-Vary-Search`-Wert gegebenenfalls geliefert wird. Wenn kein `No-Vary-Search`-Wert gesetzt wäre und sich die Anwendung eher wie in Option 1 oben verhielte, wäre der Prefetch nutzlos und der Browser müsste die separate Seite `/users?id=345` von Grund auf abrufen.
+Was geschieht in diesem Fall, wenn der Benutzer eine Navigation zu `/users?id=345` beginnt, bevor die Header für das Prefetching von `/users` eingegangen sind? Zu diesem Zeitpunkt weiß der Browser noch nicht, ob und welcher Wert für `No-Vary-Search` gesetzt wird. Wäre kein `No-Vary-Search`-Wert gesetzt und entspräche das Verhalten der Anwendung eher der obigen Option 1, wäre das Prefetching vergeblich gewesen. Der Browser müsste die separate Seite `/users?id=345` von Grund auf neu abrufen.
 
-Um dies zu vermeiden, können wir angeben, welchen `No-Vary-Search`-Wert der Autor der Seite erwartet. Eine Speculation Rule kann ein Feld `"expects_no_vary_search"` enthalten, dessen Wert ein String mit der Darstellung des erwarteten Header-Werts ist:
+Um dies zu vermeiden, können wir einen Hinweis darauf geben, welchen `No-Vary-Search`-Wert der Seitenautor erwartet. Eine Spekulationsregel kann ein Feld `"expects_no_vary_search"` enthalten, dessen Wert eine String-Darstellung des erwarteten Header-Werts ist:
 
 ```html
 <script type="speculationrules">
@@ -453,9 +453,9 @@ Um dies zu vermeiden, können wir angeben, welchen `No-Vary-Search`-Wert der Aut
 <a href="/users?id=345">User Bob</a>
 ```
 
-Dies zeigt an, dass vom Server das unter Option 2 beschriebene Verhalten erwartet wird. Beginnt eine Navigation, während ein Prefetch für `/users` läuft, weiß der Browser dadurch, dass er auf den Prefetch warten kann, statt sofort einen weiteren Abruf für `/users?id=345` zu starten.
+Dies zeigt an, dass der Server voraussichtlich das unter Option 2 beschriebene Verhalten bereitstellt. Beginnt eine Navigation, während `/users` noch vorab abgerufen wird, weiß der Browser dadurch, dass er das laufende Prefetching abwarten kann, statt sofort eine weitere Anfrage für `/users?id=345` zu starten.
 
-Je nach verwendetem Muster können auch Dokumentregeln zusammen mit `"expects_no_vary_search"` verwendet werden. Beispielsweise im folgenden Fall:
+Je nach verwendetem Muster können auch Dokumentregeln mit `"expects_no_vary_search"` kombiniert werden. Im folgenden Fall beispielsweise:
 
 ```html
 <script type="speculationrules">
@@ -473,14 +473,14 @@ Je nach verwendetem Muster können auch Dokumentregeln zusammen mit `"expects_no
 <a href="/users?id=678">User Ben</a>
 ```
 
-Wenn der Mauszeiger über einen Link bewegt wird, beginnt der Browser, genau diesen Link per Prefetch abzurufen.
+Wenn der Benutzer mit der Maus über einem Link verweilt, beginnt der Browser, genau diesen Link vorab abzurufen.
 
-Bewegt der Nutzer den Mauszeiger über einen anderen Link, bevor der Prefetch abgeschlossen ist, teilt das `expects_no_vary_search`-Muster dem Browser mit, dass er den laufenden Prefetch nicht abbrechen muss. Denn in diesem Zusammenhang (und für Caching-Zwecke) verweisen alle `/users`-URLs mit Werten für den URL-Parameter `id` effektiv auf dieselbe Seite.
+Verweilt der Benutzer vor Abschluss des Prefetchings mit der Maus über einem anderen Link, zeigt das `expects_no_vary_search`-Muster dem Browser an, dass er das laufende Prefetching nicht abbrechen muss. In diesem Kontext – und für das Caching – verweisen alle `/users`-URLs mit Werten für den URL-Parameter `id` effektiv auf dieselbe Seite.
 
 > [!WARNING]
-> Bei der Verwendung von Prerender mit `No-Vary-Search` ist besondere Vorsicht geboten, da die Seite zunächst mit anderen URL-Parametern vorab gerendert werden kann. `No-Vary-Search` wird für URL-Parameter verwendet, bei denen der Server dieselbe Ressource liefert, die aber clientseitig aus verschiedenen Gründen genutzt werden (clientseitiges Rendering, UTM-Parameter für Analysen usw.). Da das erste Vorabrendern mit anderen URL-Parametern erfolgen kann, sollte Code, der von diesen Parametern abhängt, erst nach der Aktivierung der vorab gerenderten Seite ausgeführt werden.
+> Bei der Verwendung von Prerendering mit `No-Vary-Search` ist besondere Vorsicht geboten, da die Seite zunächst mit anderen URL-Parametern vorab gerendert werden kann. `No-Vary-Search` wird für URL-Parameter verwendet, bei denen der Server dieselbe Ressource ausliefert, die der Client jedoch aus verschiedenen Gründen nutzt (clientseitiges Rendering, UTM-Parameter für Analysemessungen usw.). Da das anfängliche Prerendering andere URL-Parameter verwenden kann, sollte Code, der von ihnen abhängt, erst nach der Aktivierung der vorab gerenderten Seite ausgeführt werden.
 
-Mehrere Parameter können als durch Leerzeichen getrenntes Array angegeben werden:
+Mehrere Parameter können als Array mit durch Leerzeichen getrennten Werten angegeben werden:
 
 ```html
 <script type="speculationrules">
@@ -496,11 +496,11 @@ Mehrere Parameter können als durch Leerzeichen getrenntes Array angegeben werde
 ```
 
 > [!NOTE]
-> Da es sich um ein [strukturiertes Feld](https://www.rfc-editor.org/info/rfc8941/) handelt, sollten die Parameter – wie oben gezeigt – durch Leerzeichen getrennte Strings in Anführungszeichen sein und nicht durch Kommas getrennt, wie Entwickler es möglicherweise eher gewohnt sind.
+> Da es sich um ein [strukturiertes Feld](https://www.rfc-editor.org/info/rfc8941/) handelt, sollten die Parameter – wie oben gezeigt – in Anführungszeichen stehende, durch Leerzeichen getrennte Strings sein. Sie dürfen nicht durch Kommas getrennt werden, auch wenn Entwickler dies möglicherweise eher gewohnt sind.
 
-### Beispiel für `eagerness`
+### Beispiel zu `eagerness`
 
-Der folgende Satz von Dokumentregeln zeigt, wie Sie mit `eagerness` angeben können, wie früh der Browser die jeweiligen Gruppen übereinstimmender Links vorab rendern soll.
+Der folgende Satz von Dokumentregeln zeigt, wie `eagerness` verwendet werden kann, um dem Browser Hinweise darauf zu geben, wie früh er die jeweiligen passenden Links vorab rendern soll.
 
 ```html
 <script type="speculationrules">
@@ -519,17 +519,17 @@ Der folgende Satz von Dokumentregeln zeigt, wie Sie mit `eagerness` angeben kön
 </script>
 ```
 
-Hier geben wir Folgendes vor:
+Damit geben wir folgende Hinweise:
 
-- Alle Same-Site-Links im Dokument sollen zurückhaltend vorab gerendert werden (also wenn der Nutzer beginnt, sie zu aktivieren).
-- Alle Produktlinks im Dokument (hier Links mit einer `class` von `.product-link`) sollen frühzeitig vorab gerendert werden (also sobald sich ein Anzeichen dafür zeigt, dass der Nutzer zu ihnen navigieren könnte).
+- Alle im Dokument enthaltenen Links derselben Website sollen konservativ vorab gerendert werden (also dann, wenn der Benutzer beginnt, sie zu aktivieren).
+- Produktlinks im Dokument (hier Links mit einer `class` von `.product-link`) sollen frühzeitig vorab gerendert werden (also bereits, wenn der Benutzer eine Bewegung in Richtung einer Navigation zu ihnen macht).
 
 > [!NOTE]
-> Die Auswirkungen der `eagerness`-Einstellungen sind für Listenregeln weniger nützlich. Standardmäßig werden URLs aus Listenregeln sofort per Prefetch abgerufen oder vorab gerendert, sobald die Regeln verarbeitet wurden. Das entspricht dem erwarteten Verhalten: Diese Regeln dienen dazu, URLs mit hoher Priorität ausdrücklich aufzulisten, damit sie möglichst schnell verfügbar sind. Deshalb hat `eager` in aktuellen Implementierungen dieselbe Wirkung wie `immediate`. Niedrigere `eagerness`-Werte sind für Prefetch und Prerender bei der Interaktion mit Links gedacht. In solchen Fällen werden Sie die Links auf der Seite eher mithilfe von Dokumentregeln ermitteln.
+> Bei Listenregeln sind Einstellungen für `eagerness` weniger nützlich. Standardmäßig werden URLs aus Listenregeln sofort vorab abgerufen oder gerendert, sobald die Regeln geparst wurden. Das entspricht dem vorgesehenen Zweck: Listenregeln dienen dazu, URLs mit hoher Priorität ausdrücklich aufzulisten, die möglichst schnell verfügbar sein sollen. Daher hat `eager` in aktuellen Implementierungen dieselbe Wirkung wie `immediate`. Niedrigere `eagerness`-Einstellungen dienen dazu, Prefetching oder Prerendering bei einer Interaktion mit Links zu starten. In solchen Fällen verwenden Sie eher Dokumentregeln, um die Links auf der Seite zu finden.
 
-### Beispiel für `tag`
+### Beispiel zu `tag`
 
-Ein `tag` kann auf der obersten Ebene eingefügt werden, um den gesamten Regelsatz zu kennzeichnen:
+Ein `tag` kann auf oberster Ebene eingefügt werden, um den gesamten Regelsatz zu kennzeichnen:
 
 ```html
 <script type="speculationrules">
@@ -545,7 +545,7 @@ Ein `tag` kann auf der obersten Ebene eingefügt werden, um den gesamten Regelsa
 </script>
 ```
 
-Oder um einzelne Regeln zu kennzeichnen:
+Es können auch einzelne Regeln gekennzeichnet werden:
 
 ```html
 <script type="speculationrules">
@@ -568,9 +568,9 @@ Oder um einzelne Regeln zu kennzeichnen:
 
 Weitere Beispiele finden Sie unter {{HTTPHeader("Sec-Speculation-Tags")}}.
 
-### Suchformularübermittlungen vorab rendern
+### Prerendering beim Absenden von Suchformularen
 
-Dieses Beispiel zeigt, wie Sie die Ergebnisseite eines Suchformulars für häufige Suchbegriffe vorab rendern können. Dadurch kann sich die Wartezeit auf Ergebnisse verkürzen.
+Dieses Beispiel zeigt, wie Sie die Ergebnisseite eines Suchformulars für beliebte Suchbegriffe vorab rendern können, um die Wartezeit auf Ergebnisse möglicherweise zu verkürzen.
 
 Wir beginnen mit einem typischen Suchformular:
 
@@ -582,7 +582,7 @@ Wir beginnen mit einem typischen Suchformular:
 </form>
 ```
 
-Um die Ergebnisseiten für häufige Suchbegriffe vorab zu rendern, geben Sie für jeden Begriff eine URL an und setzen `"form_submission"` auf `true`:
+Um die Ergebnisseiten für beliebte Suchbegriffe vorab zu rendern, listen Sie für jeden Begriff eine URL auf und setzen Sie `"form_submission"` auf `true`:
 
 ```html
 <script type="speculationrules">
@@ -601,11 +601,11 @@ Um die Ergebnisseiten für häufige Suchbegriffe vorab zu rendern, geben Sie fü
 </script>
 ```
 
-Wenn der Nutzer nach „cats“ sucht, aktiviert der Browser die vorab gerenderte Seite `/search.html?q=cats`, die nahezu sofort erscheint.
+Sucht der Benutzer nach „cats“, aktiviert der Browser die vorab gerenderte Seite `/search.html?q=cats`, die nahezu sofort erscheint.
 
 #### Dynamische Regeln für Formularübermittlungen
 
-Eine statische Liste hilft nur bei Begriffen, die Sie im Voraus kennen. Stattdessen können Sie mit einem `input`-Event-Handler eine Regel für die aktuelle Eingabe des Nutzers hinzufügen:
+Eine statische Liste hilft nur bei Begriffen, die Sie im Voraus vorhersagen. Stattdessen können Sie einen `input`-Event-Handler verwenden, um eine Regel für die aktuelle Eingabe des Benutzers hinzuzufügen:
 
 ```js
 const input = document.getElementById("site-search");
@@ -640,9 +640,9 @@ input.addEventListener("input", () => {
 });
 ```
 
-### Beispiel für `target_hint`
+### Beispiel zu `target_hint`
 
-Mit `target_hint` kann angegeben werden, in welchem Zielfenster passende vorab gerenderte Seiten geöffnet werden sollen:
+Mit `target_hint` lässt sich das Zielfenster angeben, in dem passende vorab gerenderte Inhalte geöffnet werden:
 
 ```html
 <script type="speculationrules">
@@ -659,7 +659,7 @@ Mit `target_hint` kann angegeben werden, in welchem Zielfenster passende vorab g
 </script>
 ```
 
-Die obigen Regeln ermöglichen es, die folgenden Links korrekt für ihre jeweiligen Ziele vorab zu rendern:
+Die obigen Regeln ermöglichen, dass die folgenden Links für ihre jeweiligen Ziele korrekt vorab gerendert werden:
 
 ```html
 <a href="page1.html">Open link in this window</a>
@@ -667,7 +667,7 @@ Die obigen Regeln ermöglichen es, die folgenden Links korrekt für ihre jeweili
 ```
 
 `target_hint` wird nur für Listenregeln benötigt, die `urls` verwenden.
-Für Dokumentregeln (die `where` verwenden) ist es nicht erforderlich, da sich das Ziel dort aus dem Attribut `target` des Link-Elements `<a>` ermitteln lässt.
+Für Dokumentregeln (die `where` verwenden) wird es nicht benötigt, da sich das Ziel dort aus dem Attribut `target` des Link-Elements `<a>` ergibt.
 
 ## Spezifikationen
 

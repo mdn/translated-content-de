@@ -1,41 +1,43 @@
 ---
-title: Übersicht über das Scroll-Anchoring
+title: Überblick über Scroll Anchoring
 short-title: Overview
 slug: Web/CSS/Guides/Scroll_anchoring/Overview
 l10n:
-  sourceCommit: 85fccefc8066bd49af4ddafc12c77f35265c7e2d
+  sourceCommit: 43036a83fff41db9f84a7f2e3b4b75203abbbeb0
 ---
 
-Als Webbenutzer sind Sie wahrscheinlich mit dem Problem vertraut, das durch Scroll-Anchoring gelöst wird. Sie rufen eine lange Seite bei langsamer Verbindung auf und beginnen zu scrollen, um den Inhalt zu lesen; während Sie beschäftigt sind zu lesen, springt der Teil der Seite, den Sie gerade ansehen, plötzlich. Dies geschieht, weil große Bilder oder andere Elemente weiter oben im Inhalt geladen wurden.
+Wenn Sie das Web nutzen, kennen Sie wahrscheinlich das Problem, das Scroll Anchoring löst: Sie öffnen über eine langsame Verbindung eine lange Seite und beginnen zu scrollen, um den Inhalt zu lesen. Während Sie lesen, springt der gerade sichtbare Teil der Seite plötzlich an eine andere Position. Das passiert, weil weiter oben im Inhalt große Bilder oder andere Elemente geladen wurden.
 
-Scroll-Anchoring ist eine Browser-Funktion, die dieses Problem des Springens von Inhalten lösen soll, welches auftritt, wenn Inhalt geladen wird, nachdem der Nutzer bereits zu einem neuen Teil des Dokuments gescrollt hat.
+Scroll Anchoring ist eine Browserfunktion, die solche Sprünge verhindern soll, wenn Inhalte erst geladen werden, nachdem Sie bereits zu einem anderen Teil des Dokuments gescrollt haben.
 
 ## Wie funktioniert es?
 
-Scroll-Anchoring passt die Scroll-Position an, um Änderungen außerhalb des Viewports auszugleichen. Dies bedeutet, dass der Punkt im Dokument, den der Nutzer betrachtet, im Viewport bleibt, was tatsächlich bedeuten kann, dass sich die Scroll-Position in Bezug darauf, wie _weit_ sie sich durch das Dokument bewegt haben, ändert.
+Scroll Anchoring passt die Scrollposition an, um Änderungen außerhalb des Viewports auszugleichen. Dadurch bleibt die Stelle des Dokuments, die Sie gerade betrachten, im Viewport. Ihre Scrollposition kann sich dabei ändern, gemessen daran, wie _weit_ Sie sich durch das Dokument bewegt haben.
 
-## Wie schalte ich Scroll-Anchoring ein?
+## Wie aktiviere ich Scroll Anchoring?
 
-Das müssen Sie nicht! Die Funktion ist in unterstützenden Browsern standardmäßig aktiviert. In den meisten Fällen ist verankertes Scrollen genau das, was Sie wollen — springende Inhalte sind eine schlechte Erfahrung für jeden.
+Scroll Anchoring ist in Browsern, die es unterstützen, standardmäßig aktiviert. Der Browser berücksichtigt jedoch, wenn es per CSS für eine Seite deaktiviert wurde. Um das Standardverhalten auf Ihrer Seite wiederherzustellen, entfernen Sie `overflow-anchor: none` oder setzen Sie `overflow-anchor: auto` für das Element, für das Scroll Anchoring deaktiviert wurde.
 
-## Was, wenn ich es debuggen muss?
+Scroll Anchoring gleicht nur Layoutänderungen aus. Eine Seite kann den Viewport weiterhin direkt verschieben, beispielsweise durch einen Aufruf von [`Window.scrollTo()`](/de/docs/Web/API/Window/scrollTo).
 
-Wenn sich Ihre Seite mit aktiviertem Scroll-Anchoring nicht richtig verhält, liegt das wahrscheinlich daran, dass ein `scroll`-Ereignis-Listener das zusätzliche Scrollen zum Ausgleich der Anchor-Node-Bewegung nicht korrekt handhabt.
+## Wie kann ich Fehler untersuchen?
 
-Sie können in Firefox überprüfen, ob das Deaktivieren von Scroll-Anchoring das Problem behebt, indem Sie `layout.css.scroll-anchoring.enabled` in `about:config` auf `false` setzen. Außerdem können Sie mit dem `layout.css.scroll-anchoring.highlight` Schalter überprüfen, welches Knoten Firefox als Anker verwendet. Dies zeigt eine lila Überlagerung über dem Anker-Knoten an.
+Wenn sich Ihre Seite bei aktiviertem Scroll Anchoring nicht wie erwartet verhält, liegt das wahrscheinlich daran, dass ein `scroll`-Event-Listener die zusätzliche Scrollbewegung zum Ausgleich der Bewegung des Ankerknotens nicht berücksichtigt.
 
-Wenn ein Knoten nicht als geeigneter Anker erscheint, können Sie ihn mit {{cssxref("overflow-anchor")}} ausschließen, wie unten beschrieben.
+Sie können in Firefox prüfen, ob das Deaktivieren von Scroll Anchoring das Problem behebt, indem Sie `layout.css.scroll-anchoring.enabled` unter `about:config` auf `false` setzen. Mit der Einstellung `layout.css.scroll-anchoring.highlight` können Sie außerdem prüfen, welchen Knoten Firefox als Anker verwendet. Der Ankerknoten wird dann violett hervorgehoben.
 
-## Was, wenn ich es deaktivieren muss?
+Wenn ein Knoten als Anker ungeeignet erscheint, können Sie ihn wie unten beschrieben mit {{cssxref("overflow-anchor")}} ausschließen.
 
-Das [CSS Scroll-Anchoring-Modul](/de/docs/Web/CSS/Guides/Scroll_anchoring) bietet die {{cssxref("overflow-anchor")}}-Eigenschaft, mit der das Scroll-Anchoring für das gesamte Dokument oder Teile davon deaktiviert werden kann. Im Wesentlichen handelt es sich um eine Möglichkeit, sich gegen das Verhalten zu entscheiden.
+## Wie kann ich es deaktivieren?
 
-Die einzigen möglichen Werte sind `auto` oder `none`:
+Das [CSS-Modul für Scroll Anchoring](/de/docs/Web/CSS/Guides/Scroll_anchoring) stellt die Eigenschaft {{cssxref("overflow-anchor")}} bereit. Damit können Sie Scroll Anchoring für das gesamte Dokument oder einen Teil davon deaktivieren.
 
-- `auto` ist der Anfangswert; solange der Browser des Benutzers Scroll-Anchoring unterstützt, tritt das Verhalten auf, und sie sollten weniger Inhaltssprünge sehen.
-- `none` bedeutet, dass Sie ausdrücklich beschlossen haben, das Dokument oder Teile davon vom Scroll-Anchoring auszuschließen.
+Die einzigen möglichen Werte sind `auto` und `none`:
 
-Um das gesamte Dokument auszuschließen, können Sie es auf das {{htmlelement("body")}}-Element setzen:
+- `auto` ermöglicht es dem Browser, das Element bei der Auswahl eines Ankers zu berücksichtigen.
+- `none` bedeutet, dass Sie Scroll Anchoring für das Dokument oder einen Teil davon ausdrücklich deaktivieren.
+
+Um Scroll Anchoring für das gesamte Dokument zu deaktivieren, können Sie die Eigenschaft für das {{htmlelement("body")}}-Element setzen:
 
 ```css
 body {
@@ -43,7 +45,7 @@ body {
 }
 ```
 
-Um das Scroll-Anchoring für einen Abschnitt des Dokuments auszuschließen, setzen Sie `overflow-anchor: none` auf das Containerelement des Abschnitts:
+Um Scroll Anchoring für einen Abschnitt des Dokuments zu deaktivieren, setzen Sie `overflow-anchor: none` für das Containerelement des Abschnitts:
 
 ```css
 .container {
@@ -51,20 +53,20 @@ Um das Scroll-Anchoring für einen Abschnitt des Dokuments auszuschließen, setz
 }
 ```
 
-Wenn Sie das Scroll-Anchoring im Dokument oder einem Abschnitt davon ausschließen, kann ein Nachfahre eines ausgeschlossenen Bereichs nicht wieder eingeschlossen werden. Beispielsweise, wenn Sie das gesamte Dokument ausschließen, können Sie `overflow-anchor: auto` nicht auf einem Nachfahren-Knoten setzen, um das Scroll-Anchoring für einen Unterabschnitt wieder einzuschalten.
+Wenn Sie `overflow-anchor: auto` für ein untergeordnetes Element eines Elements setzen, für das Scroll Anchoring deaktiviert wurde, kann dieses untergeordnete Element dadurch nicht als Anker für denselben Scroll-Container verwendet werden. Ein verschachtelter Scroll-Container kann seine eigene Scrollbewegung weiterhin verankern, sofern nicht auch für ihn `overflow-anchor: none` gesetzt ist.
 
-### Unterdrückungsauslöser
+### Auslöser für die Unterdrückung
 
-Es gibt einige _Unterdrückungsauslöser_, die Scroll-Anchoring an Orten deaktivieren, an denen es problematisch sein könnte. Wenn einer der Auslöser auf dem Anker-Knoten oder einem seiner Vorfahren auftritt, wird das Anchoring unterdrückt.
+Es gibt einige _Auslöser für die Unterdrückung_, die Scroll Anchoring dort deaktivieren, wo es problematisch sein könnte. Tritt einer dieser Auslöser beim Ankerknoten oder einem seiner Vorgängerelemente auf, wird das Anchoring unterdrückt.
 
-Diese Unterdrückungsauslöser sind Änderungen am berechneten Wert der folgenden Eigenschaften:
+Zu diesen Auslösern gehören Änderungen am berechneten Wert einer der folgenden Eigenschaften:
 
-- {{cssxref("top")}}, {{cssxref("left")}}, {{cssxref("right")}}, oder {{cssxref("bottom")}}
+- {{cssxref("top")}}, {{cssxref("left")}}, {{cssxref("right")}} oder {{cssxref("bottom")}}
 - {{cssxref("margin")}} oder {{cssxref("padding")}}
-- Alle {{cssxref("width")}}- oder {{cssxref("height")}}-bezogenen Eigenschaften
-- {{cssxref("transform")}} und die einzelnen Transformations-Eigenschaften {{cssxref("translate")}}, {{cssxref("scale")}}, und {{cssxref("rotate")}}
+- Eigenschaften im Zusammenhang mit {{cssxref("width")}} oder {{cssxref("height")}}
+- {{cssxref("transform")}} und die einzelnen Transformations­eigenschaften {{cssxref("translate")}}, {{cssxref("scale")}} und {{cssxref("rotate")}}
 
-Außerdem deaktivieren Änderungen von {{cssxref("position")}} innerhalb des {{Glossary("scroll_container", "Scroll-Containers")}} ebenfalls das Scroll-Anchoring.
+Außerdem deaktivieren Änderungen an {{cssxref("position")}} an beliebiger Stelle innerhalb des {{Glossary("scroll_container", "Scroll-Containers")}} Scroll Anchoring.
 
 ## Spezifikationen
 
@@ -74,9 +76,9 @@ Außerdem deaktivieren Änderungen von {{cssxref("position")}} innerhalb des {{G
 
 {{Compat}}
 
-Um Stile bedingt anzuwenden, basierend darauf, ob Scroll-Anchoring deaktiviert werden kann, verwenden Sie [`@supports`-Feature-Abfragen](/de/docs/Web/CSS/Reference/At-rules/@supports), um die Unterstützung für die `overflow-anchor`-Eigenschaft zu testen.
+Wenn Sie Stile abhängig davon anwenden möchten, ob Scroll Anchoring deaktiviert werden kann, prüfen Sie mit einer [`@supports`-Feature-Abfrage](/de/docs/Web/CSS/Reference/At-rules/@supports), ob die Eigenschaft `overflow-anchor` unterstützt wird.
 
 ## Siehe auch
 
-- [Originale Scroll-Anchoring-Erklärung](https://github.com/WICG/ScrollAnchoring/blob/master/explainer.md) über WICG (2016)
-- [Scroll-Anchoring für Webentwickler](https://blog.chromium.org/2017/04/scroll-anchoring-for-web-developers.html) über Chromium (2017)
+- [Ursprüngliche Erläuterung zu Scroll Anchoring](https://github.com/WICG/ScrollAnchoring/blob/master/explainer.md) von WICG (2016)
+- [Scroll Anchoring für Webentwickler](https://blog.chromium.org/2017/04/scroll-anchoring-for-web-developers.html) von Chromium (2017)

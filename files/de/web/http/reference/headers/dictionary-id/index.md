@@ -3,20 +3,18 @@ title: Dictionary-ID header
 short-title: Dictionary-ID
 slug: Web/HTTP/Reference/Headers/Dictionary-ID
 l10n:
-  sourceCommit: ad5b5e31f81795d692e66dadb7818ba8b220ad15
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-{{SeeCompatTable}}
+Der HTTP-Anfrage-Header **`Dictionary-ID`** verweist auf ein Wörterbuch, das bei {{Glossary("Compression_Dictionary_Transport", "Compression Dictionary Transport")}} verwendet werden kann, um die Antwort des Servers zu komprimieren.
 
-Der HTTP-**`Dictionary-ID`**-Anforderungsheader verweist auf ein Wörterbuch, das im {{Glossary("Compression_Dictionary_Transport", "Kompressionswörterbuchtransport")}} verwendet werden kann, um die Antwort des Servers zu komprimieren.
+Ein Server kann mit dem Header {{httpheader("Use-As-Dictionary")}} in seiner Antwort angeben, dass eine Ressource als Wörterbuch verwendet werden kann. Der Server kann im Header `Use-As-Dictionary` eine `id`-Direktive angeben und dem Wörterbuch damit eine ID zuweisen. Wenn der Browser anschließend eine Ressource anfordert, die mithilfe dieses Wörterbuchs komprimiert werden kann, muss die Anfrage den Header `Dictionary-ID` enthalten. Dessen Wert muss mit der in `Use-As-Dictionary` angegebenen ID übereinstimmen.
 
-Ein Server kann angeben, dass eine Ressource als Wörterbuch verwendet werden kann, indem er den {{httpheader("Use-As-Dictionary")}}-Header mit der Antwort sendet. Der Server kann eine `id`-Anweisung im `Use-As-Dictionary`-Header einschließen und damit einen ID-Wert dem Wörterbuch zuweisen. Falls der Server dies tut, muss bei der Anforderung einer Ressource, die mit dem Wörterbuch komprimiert werden kann, die Anfrage der Ressource den `Dictionary-ID`-Header enthalten, und dessen Wert muss mit der im `Use-As-Dictionary` angegebenen ID übereinstimmen.
+So kann der Server ein Wörterbuch über einen beliebigen Schlüssel identifizieren und finden, statt den {{Glossary("hash_function", "Wörterbuch-Hash")}} als Schlüssel verwenden zu müssen. Bei letzterem Ansatz müsste der Server jede Antwort mit dem Header `Use-As-Dictionary` hashen, da die Ressource möglicherweise später als Wörterbuch verwendet wird.
 
-Dies ermöglicht es dem Server, ein Wörterbuch anhand eines beliebigen Schlüssels zu identifizieren und zu finden, anstatt den {{Glossary("hash_function", "Wörterbuch-Hash")}} als Schlüssel zu verwenden (wenn dieser Ansatz verwendet wird, muss der Server jede Antwort hashen, die den `Use-As-Dictionary`-Header enthält, nur für den Fall, dass die Ressource letztendlich als Wörterbuch verwendet wird).
+Auch wenn der Server das Wörterbuch anhand seiner `Dictionary-ID` identifizieren und finden kann, muss er weiterhin den Hash aus dem Header `Available-Dictionary` prüfen, um sicherzustellen, dass es sich um das richtige Wörterbuch handelt.
 
-Beachten Sie, dass der Server zwar das Wörterbuch anhand seiner `Dictionary-ID` identifizieren und lokalisieren kann, aber dennoch den Hash aus dem `Available-Dictionary`-Header überprüfen muss, um zu bestätigen, dass es eine korrekte Übereinstimmung ist.
-
-Weitere Informationen finden Sie im [Kompressionswörterbuchtransport-Leitfaden](/de/docs/Web/HTTP/Guides/Compression_dictionary_transport).
+Weitere Informationen finden Sie im [Leitfaden zu Compression Dictionary Transport](/de/docs/Web/HTTP/Guides/Compression_dictionary_transport).
 
 ## Syntax
 
@@ -27,17 +25,17 @@ Dictionary-ID: "<string-identifier>"
 ## Direktiven
 
 - `<string-identifier>`
-  - : Eine Zeichenfolge, die die serverseitig zugewiesene ID des Wörterbuchs darstellt.
+  - : Eine Zeichenfolge, die die vom Server zugewiesene ID des Wörterbuchs darstellt.
 
 ## Beispiele
 
-Angenommen, der Server hat einen `Use-As-Dictionary`-Header mit einer `id="dictionary-12345"`-Anweisung gesendet:
+Angenommen, der Server hat einen Header `Use-As-Dictionary` mit der Direktive `id="dictionary-12345"` gesendet:
 
 ```http
 Use-As-Dictionary: match="/js/app.*.js", id="dictionary-12345"
 ```
 
-Wenn der Client eine passende Ressource anfordert, wird dieser `id`-Wert in einem `Dictionary-ID-Header` enthalten sein:
+Wenn der Client eine passende Ressource anfordert, fügt er diesen `id`-Wert in den Header `Dictionary-ID` ein:
 
 ```http
 Accept-Encoding: gzip, br, zstd, dcb, dcz
@@ -55,6 +53,6 @@ Dictionary-ID: "dictionary-12345"
 
 ## Siehe auch
 
-- [Kompressionswörterbuchtransport-Leitfaden](/de/docs/Web/HTTP/Guides/Compression_dictionary_transport)
+- [Leitfaden zu Compression Dictionary Transport](/de/docs/Web/HTTP/Guides/Compression_dictionary_transport)
 - {{HTTPHeader("Available-Dictionary")}}
 - {{HTTPHeader("Use-As-Dictionary")}}

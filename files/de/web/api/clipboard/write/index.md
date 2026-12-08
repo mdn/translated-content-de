@@ -3,16 +3,16 @@ title: "Clipboard: Methode write()"
 short-title: write()
 slug: Web/API/Clipboard/write
 l10n:
-  sourceCommit: 9274067a31863bf4ce49bd8dc3a2623e1f3f7590
+  sourceCommit: 4acc43a772dcd147cc64df2d384b139f7ef0937c
 ---
 
 {{APIRef("Clipboard API")}} {{securecontext_header}}
 
-Die Methode **`write()`** der Schnittstelle [`Clipboard`](/de/docs/Web/API/Clipboard) schreibt Daten wie Bilder, Text und benutzerdefinierte Datentypen in die Zwischenablage des Systems.
+Die Methode **`write()`** der Schnittstelle [`Clipboard`](/de/docs/Web/API/Clipboard) schreibt Daten wie Bilder, Text und benutzerdefinierte Typen in die Zwischenablage des Systems.
 
-Die Methode erwartet ein Array von [`ClipboardItem`](/de/docs/Web/API/ClipboardItem)-Instanzen und gibt eine {{jsxref("Promise")}} zurück, die erfüllt wird, sobald die Daten geschrieben wurden.
-Jedes `ClipboardItem` kann eine oder mehrere Darstellungen eines kopierten Objekts enthalten. Anwendungen, die die Daten lesen, können so das bevorzugte Format auswählen.
-Das ist flexibler als [`writeText()`](/de/docs/Web/API/Clipboard/writeText), das nur Text schreiben kann.
+Die Methode erwartet ein Array von [`ClipboardItem`](/de/docs/Web/API/ClipboardItem)-Instanzen als Argument und gibt eine {{jsxref("Promise")}} zurück, die erfüllt wird, sobald die Daten geschrieben wurden.
+Jedes `ClipboardItem` kann eine oder mehrere Darstellungen eines kopierten Objekts enthalten. So können Anwendungen, die die Daten lesen, das von ihnen bevorzugte Format auswählen.
+Das ist flexibler als [`writeText()`](/de/docs/Web/API/Clipboard/writeText), womit sich nur Text schreiben lässt.
 
 ## Syntax
 
@@ -28,21 +28,22 @@ write(data)
 ### Rückgabewert
 
 Eine {{jsxref("Promise")}}, die erfüllt wird, sobald die Daten in die Zwischenablage geschrieben wurden.
-Wenn das zugrunde liegende Betriebssystem nicht mehrere native Einträge in der Zwischenablage unterstützt, wird nur das erste [`ClipboardItem`](/de/docs/Web/API/ClipboardItem) im Array geschrieben.
+Wenn das zugrunde liegende Betriebssystem nicht mehrere native Einträge in der Systemzwischenablage unterstützt, wird nur das erste [`ClipboardItem`](/de/docs/Web/API/ClipboardItem) im Array geschrieben.
 
 Die Promise wird abgelehnt, wenn die Daten nicht in die Zwischenablage geschrieben werden können.
 
 ### Ausnahmen
 
 - `NotAllowedError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Wird ausgelöst, wenn das Schreiben in die Zwischenablage nicht erlaubt ist.
+  - : Wird ausgelöst, wenn das Schreiben in die Zwischenablage nicht erlaubt ist oder eine Darstellung in `data` einen nicht unterstützten Typ hat.
+    Dazu gehört ein [benutzerdefiniertes Format](/de/docs/Web/API/Clipboard_API#custom_clipboard_formats), bei dem der Text nach dem Präfix `"web "` kein [korrekt strukturierter Medientyp (MIME-Typ)](/de/docs/Web/HTTP/Guides/MIME_types#structure_of_a_mime_type) ist, etwa `"web my-format"`, dem ein Untertyp fehlt.
 
 ## Beschreibung
 
-Jeder Eintrag im Array `data` ist ein [`ClipboardItem`](/de/docs/Web/API/ClipboardItem), das eine oder mehrere Darstellungen der zu schreibenden Daten enthalten kann. Als Schlüssel dienen die jeweiligen {{Glossary("MIME_type", "MIME-Typen")}}.
-Wenn mehrere Darstellungen bereitgestellt werden, kann eine Anwendung beim späteren Einfügen das für sie am besten geeignete Format auswählen.
+Jeder Eintrag im Array `data` ist ein [`ClipboardItem`](/de/docs/Web/API/ClipboardItem), das eine oder mehrere Darstellungen der zu schreibenden Daten enthalten kann, jeweils mit einem {{Glossary("MIME_type", "MIME-Typ")}} als Schlüssel.
+Durch mehrere Darstellungen kann eine Anwendung, die die Daten später einfügt, das am besten geeignete Format auswählen, das sie versteht.
 
-Browser unterstützen üblicherweise das Schreiben von Text, HTML und PNG-Bilddaten und unterstützen möglicherweise benutzerdefinierte Webformate (siehe den Abschnitt [Browser-Kompatibilität](/de/docs/Web/API/ClipboardItem#browser_compatibility) zu `ClipboardItem`).
+Browser unterstützen üblicherweise das Schreiben von Text-, HTML- und PNG-Bilddaten und unterstützen möglicherweise benutzerdefinierte Webformate (siehe den Abschnitt [Browser-Kompatibilität](/de/docs/Web/API/ClipboardItem#browser_compatibility) zu `ClipboardItem`).
 
 ## Sicherheitsaspekte
 
@@ -54,8 +55,8 @@ Weitere Sicherheitsanforderungen werden im Abschnitt [Sicherheitsaspekte](/de/do
 
 ### Text in die Zwischenablage schreiben
 
-Diese Beispielfunktion ersetzt beim Drücken einer Schaltfläche den aktuellen Inhalt der Zwischenablage durch eine angegebene Zeichenfolge.
-Für diesen Fall könnten Sie ebenso gut `Clipboard.writeText()` verwenden.
+Diese Beispielfunktion ersetzt beim Drücken einer Schaltfläche den aktuellen Inhalt der Zwischenablage durch eine bestimmte Zeichenfolge.
+In diesem Fall könnten Sie ebenso gut `Clipboard.writeText()` verwenden.
 
 ```js
 button.addEventListener("click", () => setClipboard("<empty clipboard>"));
@@ -70,14 +71,14 @@ async function setClipboard(text) {
 }
 ```
 
-Die Funktion `setClipboard()` legt in der Konstante `type` den MIME-Typ `"text/plain"` fest. Anschließend definiert sie ein Objekt `clipboardItemData` mit einer einzigen Eigenschaft: Deren Schlüssel ist der MIME-Typ und deren Wert der übergebene Text, der in die Zwischenablage geschrieben werden soll. Danach erstellen wir ein neues [`ClipboardItem`](/de/docs/Web/API/ClipboardItem)-Objekt und übergeben ihm das Objekt `clipboardItemData`.
+Die Funktion `setClipboard()` legt in der Konstante `type` den MIME-Typ `"text/plain"` fest. Anschließend definiert sie ein Objekt `clipboardItemData` mit einer einzigen Eigenschaft: Ihr Schlüssel ist der MIME-Typ, und ihr Wert ist der übergebene Text, der in die Zwischenablage geschrieben werden soll. Danach erstellen wir ein neues [`ClipboardItem`](/de/docs/Web/API/ClipboardItem)-Objekt und übergeben ihm `clipboardItemData`.
 
 Schließlich wird `write()` mit `await` aufgerufen, um die Daten in die Zwischenablage zu schreiben.
 
 ### Canvas-Inhalt in die Zwischenablage schreiben
 
 Dieses Beispiel zeichnet ein blaues Rechteck auf das Canvas.
-Sie können auf das Rechteck klicken, um den Inhalt des Canvas als Bild in die Zwischenablage zu kopieren. Anschließend können Sie ein anderes Element auswählen und den Inhalt aus der Zwischenablage dort einfügen.
+Sie können auf das Rechteck klicken, um den Canvas-Inhalt als Bild in die Zwischenablage zu kopieren. Anschließend können Sie ein anderes Element auswählen und den Inhalt aus der Zwischenablage dort einfügen.
 
 #### HTML
 
@@ -113,7 +114,7 @@ function log(text) {
 #### JavaScript
 
 Zunächst definieren wir eine `async`-Funktion, die ein Canvas in einen Blob umwandelt.
-Sie kapselt die ältere, Callback-basierte Methode [`HTMLCanvasElement.toBlob()`](/de/docs/Web/API/HTMLCanvasElement/toBlob) in einer intuitiveren Funktion auf Basis einer `Promise`.
+Sie verpackt die ältere, Callback-basierte Methode [`HTMLCanvasElement.toBlob()`](/de/docs/Web/API/HTMLCanvasElement/toBlob) in eine intuitivere Funktion auf Basis einer `Promise`.
 
 ```js
 // Async/await method replacing toBlob() callback
@@ -132,7 +133,7 @@ async function getBlobFromCanvas(canvas) {
 
 Als Nächstes richten wir das Canvas ein und fügen einen Event-Listener für das Ereignis `click` hinzu.
 
-Wenn Sie auf das blaue Rechteck klicken, wird das Canvas mit dem Rechteck in einen Blob umgewandelt. Anschließend wird der Blob einem `ClipboardItem` hinzugefügt und in die Zwischenablage geschrieben.
+Wenn Sie auf das blaue Rechteck klicken, wird das Canvas, auf dem es angezeigt wird, in einen Blob umgewandelt. Dieser Blob wird anschließend einem `ClipboardItem` hinzugefügt und in die Zwischenablage geschrieben.
 
 ```js
 const canvas = document.getElementById("canvas");
@@ -160,7 +161,7 @@ async function copyCanvasContentsToClipboard() {
 }
 ```
 
-Wenn Sie einen weniger gebräuchlichen Dateityp oder eine Ressource abrufen, deren Typ Sie nicht im Voraus kennen, können Sie mit [`ClipboardItem.supports()`](/de/docs/Web/API/ClipboardItem/supports_static) prüfen, ob der Dateityp unterstützt wird. Falls nicht, können Sie eine aussagekräftige Fehlermeldung anzeigen.
+Wenn Sie einen weniger verbreiteten Dateityp oder eine Ressource abrufen, deren Typ Sie nicht im Voraus kennen, können Sie mit [`ClipboardItem.supports()`](/de/docs/Web/API/ClipboardItem/supports_static) prüfen, ob der Dateityp unterstützt wird. Falls nicht, können Sie den Benutzern eine hilfreiche Fehlermeldung anzeigen.
 
 Danach definieren wir einen Event-Listener für [`paste`-Ereignisse](/de/docs/Web/API/Element/paste_event) auf dem Element, in dem wir den Inhalt der Zwischenablage als Bild anzeigen möchten.
 Mit der [FileReader API](/de/docs/Web/API/FileReader) können wir den Blob mithilfe der Methode [`readAsDataUrl`](/de/docs/Web/API/FileReader/readAsDataURL) lesen und ein `<img>`-Element mit dem Canvas-Inhalt erstellen:
@@ -197,15 +198,15 @@ img {
 
 #### Ergebnis
 
-Das Ergebnis ist unten dargestellt.
-Klicken Sie zuerst auf das blaue Quadrat. Wählen Sie dann den Text „Paste here“ aus und fügen Sie den Inhalt mit der Tastenkombination Ihres Betriebssystems aus der Zwischenablage ein (unter Windows beispielsweise mit `Ctrl+V`).
+Das Ergebnis ist unten zu sehen.
+Klicken Sie zuerst auf das blaue Quadrat. Markieren Sie dann den Text „Paste here“ und fügen Sie den Inhalt mit der Tastenkombination Ihres Betriebssystems aus der Zwischenablage ein (unter Windows beispielsweise mit `Ctrl+V`).
 
 {{embedlivesample("write_canvas_contents_to_the_clipboard", "", "420", "", "", "", "clipboard-write")}}
 
 ### Ein benutzerdefiniertes Format in die Zwischenablage schreiben
 
-Dieses Beispiel verwendet denselben Code wie [Benutzerdefinierte Formate lesen und schreiben](/de/docs/Web/API/Clipboard_API#reading_and_writing_custom_formats) in der Übersicht zur Clipboard API, zeigt aber nur den für `write()` relevanten Code.
-Weitere Einzelheiten finden Sie in jenem Beispiel.
+Dieses Beispiel verwendet denselben Code wie [Benutzerdefinierte Formate lesen und schreiben](/de/docs/Web/API/Clipboard_API#reading_and_writing_custom_formats) in der Übersicht zur Clipboard API, zeigt aber nur den Code, der für `write()` relevant ist.
+Weitere Einzelheiten finden Sie in diesem Beispiel.
 
 #### HTML
 
@@ -368,13 +369,13 @@ function buildTable(headers, rows) {
 const reload = document.querySelector("#reload_custom");
 
 reload.addEventListener("click", () => {
-  window.location.reload(true);
+  window.location.reload();
 });
 ```
 
 Hier definieren wir den benutzerdefinierten Medientyp („MIME-Typ“), den wir im folgenden Code verwenden.
-Außerdem prüfen wir mit [`ClipboardItem.supports()`](/de/docs/Web/API/ClipboardItem/supports_static), ob dieses Format unterstützt wird, und geben das Ergebnis aus.
-Das Beispiel funktioniert unabhängig davon; lediglich der benutzerdefinierte Typ lässt sich andernfalls nicht lesen oder schreiben.
+Außerdem prüfen wir mit [`ClipboardItem.supports()`](/de/docs/Web/API/ClipboardItem/supports_static), ob dieses Format unterstützt wird, und protokollieren das Ergebnis in der Ausgabe.
+Das Beispiel funktioniert unabhängig vom Ergebnis dieser Prüfung; gegebenenfalls können wir den benutzerdefinierten Typ lediglich nicht lesen oder schreiben.
 
 ```js
 const customType = "web text/x-mdn-inventory+json";
@@ -387,9 +388,9 @@ log(
 ```
 
 Der folgende Code erstellt das `ClipboardItem`, wenn die Kopieren-Schaltfläche gedrückt wird.
-Er erstellt Darstellungen als `text/html`- und `text/plain`-Blobs und fügt den Blob im benutzerdefinierten Format nur hinzu, wenn `ClipboardItem.supports()` bestätigt, dass der Browser es unterstützt.
-Der Blob für das benutzerdefinierte Format unterscheidet sich nur durch das Präfix `web` in seinem Schlüssel.
-Der `text/html`-Blob lässt die im benutzerdefinierten Format gespeicherte Spalte `SKU` aus und dient als Ausweichformat, wenn der Inhalt in Anwendungen und Browser eingefügt wird, die das benutzerdefinierte Format nicht unterstützen.
+Er erstellt Darstellungen als `text/html`- und `text/plain`-Blobs und fügt den Blob im benutzerdefinierten Format nur hinzu, wenn `ClipboardItem.supports()` bestätigt, dass der Browser es akzeptiert.
+Der Blob für das benutzerdefinierte Format hat keine besonderen Eigenschaften: Der einzige Unterschied ist das Präfix `web` in seinem Schlüssel.
+Der `text/html`-Blob lässt die im benutzerdefinierten Format gespeicherte Spalte `SKU` aus und dient als Ausweichlösung, wenn der Inhalt in Anwendungen und Browser eingefügt wird, die das Format nicht unterstützen.
 
 ```js
 const sourceTable = document.querySelector("#source");
@@ -496,8 +497,8 @@ pastePlaintextButton.addEventListener("click", async () => {
 
 #### Ergebnis
 
-Klicken Sie auf die Schaltfläche „Copy“ oder wählen Sie die Tabelle aus und kopieren Sie sie manuell. Dadurch wird die Tabelle als HTML, Klartext und – falls unterstützt – im benutzerdefinierten Format in die Zwischenablage geschrieben.
-Klicken Sie auf die drei „Paste“-Schaltflächen, um zu sehen, wie die jeweilige Darstellung verwendet wird. Eine vollständige Erläuterung finden Sie unter [Benutzerdefinierte Formate lesen und schreiben](/de/docs/Web/API/Clipboard_API#reading_and_writing_custom_formats) in der Übersicht zur Clipboard API.
+Klicken Sie auf die Schaltfläche „Copy“ oder wählen Sie die Tabelle aus und kopieren Sie sie manuell, um sie als HTML, einfachen Text und – sofern unterstützt – im benutzerdefinierten Format in die Zwischenablage zu schreiben.
+Klicken Sie auf die drei „Paste“-Schaltflächen, um zu sehen, wofür die einzelnen Darstellungen verwendet werden. Eine vollständige Erläuterung finden Sie unter [Benutzerdefinierte Formate lesen und schreiben](/de/docs/Web/API/Clipboard_API#reading_and_writing_custom_formats) in der Übersicht zur Clipboard API.
 Klicken Sie auf „Reload“, um das Beispiel zurückzusetzen.
 
 {{EmbedLiveSample("Writing a custom format to the clipboard", "100%", "450", "", "", "", "clipboard-read; clipboard-write")}}

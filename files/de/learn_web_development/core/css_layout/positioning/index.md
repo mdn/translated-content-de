@@ -2,12 +2,12 @@
 title: Positionierung
 slug: Learn_web_development/Core/CSS_layout/Positioning
 l10n:
-  sourceCommit: 1a2a5b56a689b441ebf3be91b90f15746c5a5a01
+  sourceCommit: 43036a83fff41db9f84a7f2e3b4b75203abbbeb0
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/CSS_layout/Test_your_skills/Floats", "Learn_web_development/Core/CSS_layout/Test_your_skills/Position", "Learn_web_development/Core/CSS_layout")}}
 
-Mit Positionierung können Sie Elemente aus dem normalen Dokumentfluss herausnehmen und ihr Verhalten verändern. Beispielsweise können sie übereinanderliegen oder unabhängig vom Scrollen immer an derselben Stelle im Browser-Viewport bleiben. Dieser Artikel erläutert die verschiedenen Werte von {{cssxref("position")}} und ihre Verwendung.
+Mit der Positionierung können Sie Elemente aus dem normalen Dokumentfluss herausnehmen und ihr Verhalten ändern. Beispielsweise können Elemente übereinanderliegen oder unabhängig vom Scrollen immer an derselben Stelle im Browserfenster bleiben. Dieser Artikel erklärt die verschiedenen Werte von {{cssxref("position")}} und ihre Verwendung.
 
 <table>
   <tbody>
@@ -17,7 +17,7 @@ Mit Positionierung können Sie Elemente aus dem normalen Dokumentfluss herausneh
         <a href="/de/docs/Learn_web_development/Core/Structuring_content"
           >Inhalte mit HTML strukturieren</a
         >,
-        <a href="/de/docs/Learn_web_development/Core/Styling_basics">Grundlagen der CSS-Gestaltung</a>,
+        <a href="/de/docs/Learn_web_development/Core/Styling_basics">CSS-Grundlagen der Gestaltung</a>,
         <a href="/de/docs/Learn_web_development/Core/Text_styling/Fundamentals">Grundlagen der Text- und Schriftgestaltung</a>,
         Vertrautheit mit den <a href="/de/docs/Learn_web_development/Core/CSS_layout/Introduction">Grundkonzepten des CSS-Layouts</a>.
       </td>
@@ -26,10 +26,10 @@ Mit Positionierung können Sie Elemente aus dem normalen Dokumentfluss herausneh
       <th scope="row">Lernziele:</th>
       <td>
         <ul>
-          <li>Die Positionierung mit <code>static</code> ist die Standardmethode zur Positionierung von Elementen auf der Seite.</li>
-          <li>Relativ positionierte Elemente bleiben im normalen Dokumentfluss. Die absolute Positionierung (sowie die Positionierung mit <code>fixed</code> oder <code>sticky</code>) nimmt Elemente dagegen vollständig aus dem normalen Dokumentfluss heraus und platziert sie auf einer separaten Ebene.</li>
-          <li>Die endgültige Position im Layout lässt sich mit den Eigenschaften <code>top</code>, <code>bottom</code>, <code>left</code> und <code>right</code> verändern. Deren Wirkung hängt jedoch vom festgelegten Wert für <code>position</code> ab.</li>
-          <li>Der Positionierungskontext eines positionierten Elements wird festgelegt, indem ein Vorfahrenelement positioniert wird.</li>
+          <li>Die Positionierung mit <code>static</code> ist die Standardeinstellung für Elemente auf der Seite.</li>
+          <li>Relativ positionierte Elemente bleiben im normalen Dokumentfluss. Die absolute Positionierung (ebenso wie die fixe und die Sticky-Positionierung) nimmt Elemente dagegen vollständig aus dem normalen Dokumentfluss heraus und platziert sie auf einer eigenen Ebene.</li>
+          <li>Die endgültige Position im Layout lässt sich mit den Eigenschaften <code>top</code>, <code>bottom</code>, <code>left</code> und <code>right</code> verändern. Ihre Wirkung hängt jedoch vom festgelegten Wert für <code>position</code> ab.</li>
+          <li>Der Positionierungskontext eines positionierten Elements lässt sich festlegen, indem ein Vorfahrenelement positioniert wird.</li>
         </ul>
       </td>
     </tr>
@@ -38,7 +38,7 @@ Mit Positionierung können Sie Elemente aus dem normalen Dokumentfluss herausneh
 
 ## Die Übungen durcharbeiten
 
-Wir möchten, dass Sie die folgenden Übungen auf Ihrem lokalen Computer durchführen. Erstellen Sie zunächst eine neue HTML-Datei auf Ihrem System und fügen Sie den folgenden Inhalt ein:
+Wir möchten, dass Sie die folgenden Übungen auf Ihrem lokalen Computer durchführen. Erstellen Sie zunächst eine neue HTML-Datei und fügen Sie den folgenden Inhalt ein:
 
 ```html
 <!doctype html>
@@ -103,21 +103,21 @@ Wir möchten, dass Sie die folgenden Übungen auf Ihrem lokalen Computer durchf�
 
 ## Einführung in die Positionierung
 
-Durch Positionierung können wir interessante Ergebnisse erzielen, indem wir den normalen Dokumentfluss außer Kraft setzen. Vielleicht möchten Sie einige Boxen leicht von ihrer Standardposition im Dokumentfluss verschieben, um ein etwas ungewöhnliches, unregelmäßiges Erscheinungsbild zu erzeugen? Dafür eignet sich die Positionierung. Oder Sie möchten ein UI-Element erstellen, das über anderen Teilen der Seite schwebt und/oder unabhängig davon, wie weit die Seite gescrollt wird, immer an derselben Stelle im Browserfenster bleibt? Auch solche Layouts ermöglicht die Positionierung.
+Mit der Positionierung können wir interessante Ergebnisse erzielen, indem wir den normalen Dokumentfluss überschreiben. Möchten Sie einige Boxen gegenüber ihrer Standardposition im Dokumentfluss leicht verschieben, um einen etwas unregelmäßigen, versetzten Eindruck zu erzeugen? Dafür eignet sich die Positionierung. Oder möchten Sie ein UI-Element erstellen, das über anderen Teilen der Seite schwebt und/oder unabhängig vom Scrollen immer an derselben Stelle im Browserfenster bleibt? Auch solche Layouts lassen sich mit Positionierung umsetzen.
 
 Für HTML-Elemente gibt es verschiedene Arten der Positionierung. Um eine bestimmte Art für ein Element zu aktivieren, verwenden wir die Eigenschaft {{cssxref("position")}}.
 
 ## Statische Positionierung
 
-Die statische Positionierung ist der Standard für jedes Element. Sie bedeutet lediglich: „Platziere das Element an seiner Standardposition im normalen Dokumentfluss – hier gibt es nichts Besonderes zu sehen.“
+Die statische Positionierung ist die Standardeinstellung für jedes Element. Sie bedeutet lediglich: „Platziere das Element an seiner Standardposition im normalen Dokumentfluss – hier passiert nichts Besonderes.“
 
-Um dies zu sehen (und das Beispiel für die folgenden Abschnitte vorzubereiten), fügen Sie zunächst dem zweiten {{htmlelement("p")}}-Element im HTML die `class` `positioned` hinzu:
+Um sich das anzusehen und das Beispiel für die folgenden Abschnitte vorzubereiten, fügen Sie zunächst dem zweiten {{htmlelement("p")}} im HTML die `class` `positioned` hinzu:
 
 ```html
 <p class="positioned">…</p>
 ```
 
-Fügen Sie nun die folgende Regel am Ende Ihres CSS ein:
+Fügen Sie nun die folgende Regel am Ende Ihres CSS hinzu:
 
 ```html hidden live-sample___static
 <h1>Static positioning</h1>
@@ -176,15 +176,15 @@ span {
 }
 ```
 
-Wenn Sie speichern und die Seite neu laden, sehen Sie außer der geänderten Hintergrundfarbe des zweiten Absatzes keinen Unterschied. Das Beispiel sollte so aussehen:
+Wenn Sie speichern und die Seite neu laden, sehen Sie keinen Unterschied – abgesehen von der geänderten Hintergrundfarbe des zweiten Absatzes. Das Beispiel sollte so aussehen:
 
 {{embedlivesample("static", "100%", 500)}}
 
-Das ist erwartungsgemäß – wie bereits erwähnt, ist die statische Positionierung das Standardverhalten!
+Das ist zu erwarten: Wie bereits erwähnt, ist die statische Positionierung das Standardverhalten.
 
 ## Relative Positionierung
 
-Die relative Positionierung ist die erste Positionierungsart, die wir uns näher ansehen. Sie ähnelt der statischen Positionierung sehr. Nachdem das positionierte Element seinen Platz im normalen Dokumentfluss eingenommen hat, können Sie jedoch seine endgültige Position verändern und es beispielsweise mit anderen Elementen auf der Seite überlappen lassen. Ändern Sie die `position`-Deklaration in Ihrem Code wie folgt:
+Die relative Positionierung ist die erste Positionierungsart, die wir uns genauer ansehen. Sie ähnelt der statischen Positionierung sehr. Nachdem das positionierte Element seinen Platz im normalen Dokumentfluss eingenommen hat, können Sie jedoch seine endgültige Position verändern und es dabei auch mit anderen Elementen auf der Seite überlappen lassen. Ändern Sie die `position`-Deklaration in Ihrem Code:
 
 ```css
 .positioned {
@@ -193,11 +193,11 @@ Die relative Positionierung ist die erste Positionierungsart, die wir uns näher
 }
 ```
 
-Wenn Sie jetzt speichern und die Seite neu laden, sehen Sie zunächst überhaupt keine Veränderung. Wie ändern Sie also die Position des Elements? Dazu benötigen Sie die Eigenschaften {{cssxref("top")}}, {{cssxref("bottom")}}, {{cssxref("left")}} und {{cssxref("right")}}, die wir im nächsten Abschnitt erläutern.
+Wenn Sie jetzt speichern und die Seite neu laden, sehen Sie noch keine Veränderung. Wie ändern Sie also die Position des Elements? Dazu benötigen Sie die Eigenschaften {{cssxref("top")}}, {{cssxref("bottom")}}, {{cssxref("left")}} und {{cssxref("right")}}, die wir im nächsten Abschnitt erklären.
 
 ### Einführung in top, bottom, left und right
 
-{{cssxref("top")}}, {{cssxref("bottom")}}, {{cssxref("left")}} und {{cssxref("right")}} werden zusammen mit {{cssxref("position")}} verwendet, um genau festzulegen, wohin ein positioniertes Element verschoben werden soll. Fügen Sie zum Ausprobieren die folgenden Deklarationen zur `.positioned`-Regel in Ihrem CSS hinzu:
+Mit {{cssxref("top")}}, {{cssxref("bottom")}}, {{cssxref("left")}} und {{cssxref("right")}} legen Sie zusammen mit {{cssxref("position")}} fest, wohin das positionierte Element verschoben werden soll. Um dies auszuprobieren, fügen Sie der Regel `.positioned` in Ihrem CSS die folgenden Deklarationen hinzu:
 
 ```css live-sample___relative
 .positioned {
@@ -209,7 +209,7 @@ Wenn Sie jetzt speichern und die Seite neu laden, sehen Sie zunächst überhaupt
 ```
 
 > [!NOTE]
-> Die Werte dieser Eigenschaften können alle [Einheiten](/de/docs/Learn_web_development/Core/Styling_basics/Values_and_units) verwenden, die Sie üblicherweise erwarten würden: Pixel, mm, rem, % usw.
+> Die Werte dieser Eigenschaften können alle üblichen [Einheiten](/de/docs/Learn_web_development/Core/Styling_basics/Values_and_units) verwenden, etwa Pixel, mm, rem, % usw.
 
 Wenn Sie jetzt speichern und die Seite neu laden, erhalten Sie ungefähr dieses Ergebnis:
 
@@ -246,7 +246,7 @@ Wenn Sie jetzt speichern und die Seite neu laden, erhalten Sie ungefähr dieses 
 
 {{embedlivesample("relative", "100%", 500)}}
 
-Interessant, oder? Vermutlich haben Sie aber etwas anderes erwartet. Warum wurde das Element nach unten und rechts verschoben, obwohl wir _top_ und _left_ angegeben haben? Das wirkt möglicherweise widersprüchlich. Stellen Sie es sich so vor, als würde eine unsichtbare Kraft gegen die angegebene Seite der positionierten Box drücken und sie dadurch in die entgegengesetzte Richtung bewegen. Wenn Sie beispielsweise `top: 30px;` angeben, ist es, als würde eine Kraft gegen die Oberseite der Box drücken und sie um `30px` nach unten verschieben.
+Interessant, oder? Vermutlich haben Sie aber etwas anderes erwartet. Warum wurde das Element nach unten und rechts verschoben, obwohl wir _top_ und _left_ angegeben haben? Das mag widersprüchlich erscheinen. Stellen Sie sich eine unsichtbare Kraft vor, die auf die angegebene Seite der positionierten Box drückt und sie so in die entgegengesetzte Richtung verschiebt. Wenn Sie beispielsweise `top: 30px;` angeben, ist es, als würde eine Kraft auf die Oberseite der Box drücken und sie um `30px` nach unten verschieben.
 
 ## Absolute Positionierung
 
@@ -254,7 +254,7 @@ Die absolute Positionierung führt zu ganz anderen Ergebnissen.
 
 ### position: absolute festlegen
 
-Ändern Sie die Positionierungsdeklaration in Ihrem Code wie folgt:
+Ändern Sie die `position`-Deklaration in Ihrem Code wie folgt:
 
 ```css live-sample___absolute
 .positioned {
@@ -300,25 +300,25 @@ Wenn Sie jetzt speichern und die Seite neu laden, sollten Sie ungefähr Folgende
 
 {{embedlivesample("absolute", "100%", 420)}}
 
-Beachten Sie zunächst, dass die Lücke, die das positionierte Element im Dokumentfluss einnehmen sollte, nicht mehr vorhanden ist – das erste und das dritte Element sind zusammengerückt, als gäbe es das zweite nicht mehr! In gewisser Weise stimmt das auch. Ein absolut positioniertes Element befindet sich nicht mehr im normalen Dokumentfluss. Stattdessen liegt es auf einer eigenen Ebene, getrennt von allen anderen Elementen. Das ist sehr nützlich: So können wir eigenständige UI-Funktionen erstellen, die das Layout der übrigen Seitenelemente nicht beeinflussen. Beispiele sind Popup-Infoboxen, Steuerungsmenüs, beim Darüberfahren eingeblendete Bereiche und UI-Elemente, die sich per Drag-and-Drop an eine beliebige Stelle der Seite ziehen lassen.
+Beachten Sie zunächst, dass die Lücke, die das positionierte Element im Dokumentfluss einnehmen sollte, verschwunden ist: Das erste und das dritte Element sind zusammengerückt, als wäre das zweite Element nicht mehr vorhanden. In gewisser Weise stimmt das auch. Ein absolut positioniertes Element ist nicht mehr Teil des normalen Dokumentflusses. Stattdessen befindet es sich auf einer eigenen Ebene, getrennt von allen anderen Elementen. Das ist sehr nützlich: So können wir eigenständige UI-Komponenten erstellen, die das Layout der übrigen Elemente auf der Seite nicht beeinflussen. Beispiele sind Popup-Infoboxen, Steuerungsmenüs, Panels, die beim Darüberfahren mit der Maus erscheinen, sowie UI-Komponenten, die sich per Drag-and-drop beliebig auf der Seite verschieben lassen.
 
-Beachten Sie außerdem, dass sich die Position des Elements geändert hat. Der Grund ist, dass sich {{cssxref("top")}}, {{cssxref("bottom")}}, {{cssxref("left")}} und {{cssxref("right")}} bei absoluter Positionierung anders verhalten. Statt das Element anhand seiner relativen Position im normalen Dokumentfluss zu platzieren, legen sie seinen Abstand zu den jeweiligen Seiten des umschließenden Elements fest. In diesem Fall geben wir an, dass das absolut positionierte Element 30px von der Oberkante des **umschließenden Elements** (hier des **initialen umschließenden Blocks**, siehe unten) und 30px von dessen linker Kante entfernt sein soll.
-
-> [!NOTE]
-> Mit {{cssxref("top")}}, {{cssxref("bottom")}}, {{cssxref("left")}} und {{cssxref("right")}} können Sie bei Bedarf auch die Größe von Elementen verändern. Setzen Sie für Ihre positionierten Elemente testweise `top: 0; bottom: 0; left: 0; right: 0;` und `margin: 0;` und sehen Sie sich an, was passiert! Setzen Sie die Werte anschließend wieder zurück …
+Beachten Sie außerdem, dass sich die Position des Elements geändert hat. Das liegt daran, dass sich {{cssxref("top")}}, {{cssxref("bottom")}}, {{cssxref("left")}} und {{cssxref("right")}} bei absoluter Positionierung anders verhalten. Statt das Element ausgehend von seiner relativen Position im normalen Dokumentfluss zu verschieben, geben sie den Abstand zu den jeweiligen Seiten seines umschließenden Elements an. In diesem Fall soll das absolut positionierte Element 30px vom oberen Rand des **umschließenden Elements** (hier des **anfänglichen umschließenden Blocks**, siehe unten) und 30px vom linken Rand entfernt sein.
 
 > [!NOTE]
-> Ja, Außenabstände wirken sich weiterhin auf positionierte Elemente aus. Ein Zusammenfallen von Außenabständen findet jedoch nicht statt.
+> Bei Bedarf können Sie mit {{cssxref("top")}}, {{cssxref("bottom")}}, {{cssxref("left")}} und {{cssxref("right")}} auch die Größe von Elementen verändern. Probieren Sie für Ihre positionierten Elemente `top: 0; bottom: 0; left: 0; right: 0;` und `margin: 0;` aus und sehen Sie, was passiert. Setzen Sie die Werte danach wieder zurück.
+
+> [!NOTE]
+> Ja, Außenabstände wirken sich weiterhin auf positionierte Elemente aus. Das Zusammenfallen von Außenabständen hingegen nicht.
 
 ### Positionierungskontexte
 
-Welches Element ist das „umschließende Element“ eines absolut positionierten Elements? Das hängt wesentlich vom Wert der Eigenschaft `position` seiner Vorfahrenelemente ab.
+Welches Element ist das „umschließende Element“ eines absolut positionierten Elements? Das hängt wesentlich vom Wert der Eigenschaft `position` bei den Vorfahren des positionierten Elements ab.
 
-Wenn für kein Vorfahrenelement die Eigenschaft `position` ausdrücklich festgelegt ist, sind standardmäßig alle Vorfahrenelemente statisch positioniert. Dadurch wird das absolut positionierte Element vom **initialen umschließenden Block** umschlossen. Dieser hat die Abmessungen des Viewports und ist zugleich der Block, der das {{htmlelement("html")}}-Element enthält. Mit anderen Worten: Das absolut positionierte Element wird außerhalb des {{htmlelement("html")}}-Elements angezeigt und relativ zum ursprünglichen Viewport positioniert.
+Wenn für keines der Vorfahrenelemente die Eigenschaft `position` ausdrücklich festgelegt wurde, haben sie standardmäßig alle eine statische Position. Dadurch wird das absolut positionierte Element vom **anfänglichen umschließenden Block** umschlossen. Dieser Block hat die Abmessungen des Viewports und umschließt auch das Element {{htmlelement("html")}}. Anders ausgedrückt: Das absolut positionierte Element wird außerhalb des Elements {{htmlelement("html")}} dargestellt und relativ zum anfänglichen Viewport positioniert.
 
-Im HTML-Quelltext ist das positionierte Element innerhalb des {{htmlelement("body")}}-Elements verschachtelt. Im fertigen Layout ist es jedoch jeweils 30px vom oberen und linken Rand der Seite entfernt.
+Im HTML-Quelltext ist das positionierte Element in {{htmlelement("body")}} verschachtelt. Im endgültigen Layout liegt es jedoch jeweils 30px vom oberen und linken Rand der Seite entfernt.
 
-Wir können den **Positionierungskontext** ändern – also festlegen, relativ zu welchem Element das absolut positionierte Element platziert wird. Dazu positionieren wir eines seiner Vorfahrenelemente (also eines der Elemente, in denen es verschachtelt ist; relativ zu einem Element, in dem es nicht verschachtelt ist, können Sie es nicht positionieren). Um das auszuprobieren, ergänzen Sie Ihre `body`-Regel um `position: relative`:
+Wir können den **Positionierungskontext** ändern, also festlegen, relativ zu welchem Element das absolut positionierte Element platziert wird. Dazu positionieren wir eines seiner Vorfahrenelemente – also ein Element, in dem es verschachtelt ist. Es kann nicht relativ zu einem Element positioniert werden, in dem es nicht verschachtelt ist. Um dies zu sehen, ergänzen Sie in Ihrer `body`-Regel `position: relative`:
 
 ```css
 body {
@@ -389,13 +389,13 @@ span {
 
 {{embedlivesample("contexts", "100%", 420)}}
 
-Das positionierte Element liegt nun relativ zum {{htmlelement("body")}}-Element.
+Das positionierte Element ist nun relativ zum Element {{htmlelement("body")}} platziert.
 
 ### Einführung in z-index
 
-Die absolute Positionierung bietet viele Möglichkeiten, aber eine weitere Funktion haben wir noch nicht betrachtet. Wenn sich Elemente überlappen, was bestimmt dann, welche Elemente vor und welche hinter anderen erscheinen? Im bisherigen Beispiel gibt es nur ein positioniertes Element im Positionierungskontext. Es erscheint oben, weil positionierte Elemente vor nicht positionierten Elementen angezeigt werden. Was passiert aber, wenn es mehrere gibt?
+Die absolute Positionierung bietet viele Möglichkeiten, aber eine weitere Eigenschaft haben wir noch nicht betrachtet. Wenn sich Elemente überlappen: Was bestimmt, welche Elemente über und welche unter den anderen erscheinen? In unserem bisherigen Beispiel gibt es nur ein positioniertes Element im Positionierungskontext. Es erscheint oben, weil positionierte Elemente über nicht positionierten Elementen liegen. Was passiert aber, wenn es mehrere positionierte Elemente gibt?
 
-Fügen Sie Folgendes zu Ihrem CSS hinzu, um auch den ersten Absatz absolut zu positionieren:
+Fügen Sie Ihrem CSS Folgendes hinzu, um auch den ersten Absatz absolut zu positionieren:
 
 ```css
 p:nth-of-type(1) {
@@ -406,13 +406,13 @@ p:nth-of-type(1) {
 }
 ```
 
-Nun sehen Sie, dass der erste Absatz limettengrün eingefärbt, aus dem Dokumentfluss genommen und etwas oberhalb seiner ursprünglichen Position platziert wurde. Dort, wo sich die beiden Absätze überlappen, liegt er außerdem hinter dem ursprünglichen `.positioned`-Absatz. Das liegt daran, dass der `.positioned`-Absatz in der Quelltextreihenfolge an zweiter Stelle steht: Später im Quelltext stehende positionierte Elemente erscheinen vor früher stehenden positionierten Elementen.
+Jetzt sehen Sie, dass der erste Absatz limettengrün eingefärbt, aus dem Dokumentfluss herausgenommen und etwas oberhalb seiner ursprünglichen Position platziert ist. Dort, wo sich die beiden Absätze überlappen, liegt er außerdem unter dem ursprünglichen Absatz `.positioned`. Das liegt daran, dass `.positioned` in der Quellreihenfolge der zweite Absatz ist: Positionierte Elemente, die später im Quelltext stehen, liegen über früheren positionierten Elementen.
 
-Können Sie die Stapelreihenfolge ändern? Ja, mit der Eigenschaft {{cssxref("z-index")}}. „z-index“ bezieht sich auf die z-Achse. Vielleicht erinnern Sie sich daran, dass wir an früherer Stelle des Kurses horizontale (x-Achse) und vertikale (y-Achse) Koordinaten verwendet haben, um beispielsweise Hintergrundbilder zu positionieren und Schatten zu versetzen. Bei von links nach rechts geschriebenen Sprachen liegt (0,0) oben links auf der Seite (oder im Element). Die x-Achse verläuft von dort nach rechts, die y-Achse nach unten.
+Können Sie die Stapelreihenfolge ändern? Ja, mit der Eigenschaft {{cssxref("z-index")}}. „z-index“ bezieht sich auf die Z-Achse. Vielleicht erinnern Sie sich aus früheren Teilen des Kurses daran, dass Webseiten horizontale (X-Achse) und vertikale (Y-Achse) Koordinaten verwenden, um beispielsweise Hintergrundbilder zu positionieren oder den Versatz von Schlagschatten festzulegen. Bei Sprachen, die von links nach rechts geschrieben werden, liegt (0,0) oben links auf der Seite beziehungsweise im Element. Die X-Achse verläuft nach rechts, die Y-Achse nach unten.
 
-Webseiten haben außerdem eine z-Achse: eine gedachte Linie, die von der Bildschirmoberfläche auf Ihr Gesicht zu verläuft (oder auf etwas anderes, das sich vor dem Bildschirm befindet). Werte von {{cssxref("z-index")}} beeinflussen, wo positionierte Elemente auf dieser Achse liegen. Positive Werte verschieben sie im Stapel nach vorn, negative Werte nach hinten. Standardmäßig haben alle positionierten Elemente einen `z-index` von `auto`, was praktisch 0 entspricht.
+Webseiten haben auch eine Z-Achse: eine gedachte Linie, die von der Bildschirmoberfläche auf Ihr Gesicht zu verläuft (oder auf das, was sich sonst vor dem Bildschirm befindet). Werte für {{cssxref("z-index")}} beeinflussen, wo positionierte Elemente auf dieser Achse liegen. Positive Werte verschieben sie im Stapel nach oben, negative nach unten. Standardmäßig haben positionierte Elemente alle einen `z-index` von `auto`, was praktisch 0 entspricht.
 
-Um die Stapelreihenfolge zu ändern, fügen Sie Ihrer `p:nth-of-type(1)`-Regel die Deklaration `z-index: 1` hinzu:
+Um die Stapelreihenfolge zu ändern, fügen Sie Ihrer Regel `p:nth-of-type(1)` die Deklaration `z-index: 1` hinzu:
 
 ```css live-sample___z-index
 p:nth-of-type(1) {
@@ -424,7 +424,7 @@ p:nth-of-type(1) {
 }
 ```
 
-Nun sollte der limettengrüne Absatz oben erscheinen:
+Jetzt sollte der limettengrüne Absatz oben liegen:
 
 ```html hidden live-sample___z-index
 <h1>z-index</h1>
@@ -458,15 +458,15 @@ Nun sollte der limettengrüne Absatz oben erscheinen:
 
 {{embedlivesample("z-index", "100%", 350)}}
 
-Beachten Sie, dass `z-index` nur Indexwerte ohne Einheit akzeptiert. Sie können nicht festlegen, dass ein Element auf der Z-Achse 23 Pixel weiter vorn liegen soll – so funktioniert diese Eigenschaft nicht. Höhere Werte erscheinen vor niedrigeren; welche Werte Sie verwenden, bleibt Ihnen überlassen. Die Werte 2 und 3 erzielen denselben Effekt wie 300 und 40000.
+Beachten Sie, dass `z-index` nur einheitenlose Indexwerte akzeptiert. Sie können nicht festlegen, dass sich ein Element 23 Pixel höher auf der Z-Achse befinden soll – so funktioniert diese Eigenschaft nicht. Elemente mit höheren Werten liegen über Elementen mit niedrigeren Werten. Welche Werte Sie verwenden, bleibt Ihnen überlassen: 2 und 3 haben denselben Effekt wie 300 und 40000.
 
-## Fixierte Positionierung
+## Fixe Positionierung
 
-Sehen wir uns nun die fixierte Positionierung an. Sie funktioniert genauso wie die absolute Positionierung, mit einem entscheidenden Unterschied: Während die absolute Positionierung ein Element relativ zu seinem nächstgelegenen positionierten Vorfahren fixiert (oder relativ zum initialen umschließenden Block, falls es keinen solchen Vorfahren gibt), fixiert die **fixierte Positionierung** ein Element relativ zum sichtbaren Bereich des Viewports. So können Sie nützliche UI-Elemente erstellen, die an Ort und Stelle bleiben – etwa dauerhaft sichtbare Navigationsmenüs, unabhängig davon, wie weit die Seite gescrollt wird.
+Sehen wir uns nun die fixe Positionierung an. Sie funktioniert fast genauso wie die absolute Positionierung, mit einem entscheidenden Unterschied: Während die absolute Positionierung ein Element relativ zu seinem nächsten positionierten Vorfahren fixiert (oder relativ zum anfänglichen umschließenden Block, wenn es keinen solchen Vorfahren gibt), fixiert die **fixe Positionierung** ein Element relativ zum sichtbaren Bereich des Viewports. So können Sie nützliche UI-Elemente erstellen, die an ihrem Platz bleiben, etwa dauerhaft sichtbare Navigationsmenüs, unabhängig davon, wie weit auf der Seite gescrollt wird.
 
-Ein einfaches Beispiel verdeutlicht, was gemeint ist. Löschen Sie zunächst die vorhandenen Regeln `p:nth-of-type(1)` und `.positioned` aus Ihrem CSS.
+Ein einfaches Beispiel verdeutlicht das. Löschen Sie zunächst die vorhandenen Regeln `p:nth-of-type(1)` und `.positioned` aus Ihrem CSS.
 
-Entfernen Sie anschließend die Deklaration `position: relative;` aus der `body`-Regel und legen Sie wie folgt eine feste Höhe fest:
+Entfernen Sie anschließend die Deklaration `position: relative;` aus der `body`-Regel und fügen Sie eine feste Höhe hinzu:
 
 ```css
 body {
@@ -476,7 +476,7 @@ body {
 }
 ```
 
-Als Nächstes geben wir dem Element {{htmlelement("Heading_Elements", "&lt;h1>")}} die Deklaration `position: fixed;` und platzieren es am oberen Rand des Viewports. Fügen Sie Ihrem CSS die folgende Regel hinzu:
+Nun geben wir dem Element {{htmlelement("Heading_Elements", "&lt;h1>")}} die Deklaration `position: fixed;` und platzieren es am oberen Rand des Viewports. Fügen Sie Ihrem CSS die folgende Regel hinzu:
 
 ```css
 h1 {
@@ -489,11 +489,11 @@ h1 {
 }
 ```
 
-`top: 0;` ist erforderlich, damit die Überschrift am oberen Bildschirmrand bleibt. Wir geben ihr dieselbe Breite wie der Inhaltsspalte sowie einen weißen Hintergrund und etwas Innen- und Außenabstand, damit der darunterliegende Inhalt nicht sichtbar ist.
+`top: 0;` ist erforderlich, damit das Element am oberen Bildschirmrand bleibt. Wir geben der Überschrift dieselbe Breite wie der Inhaltsspalte sowie einen weißen Hintergrund und etwas Innen- und Außenabstand, damit der Inhalt darunter nicht sichtbar ist.
 
-Wenn Sie speichern und die Seite neu laden, sehen Sie einen interessanten Effekt: Die Überschrift bleibt stehen, während der Inhalt scheinbar nach oben scrollt und darunter verschwindet. Beachten Sie aber, dass anfangs ein Teil des Inhalts unter der Überschrift verdeckt ist. Das liegt daran, dass sich die positionierte Überschrift nicht mehr im Dokumentfluss befindet und der übrige Inhalt deshalb nach oben rückt.
+Wenn Sie speichern und die Seite neu laden, sehen Sie einen interessanten Effekt: Die Überschrift bleibt stehen, während der Inhalt nach oben scrollt und darunter verschwindet. Beachten Sie aber, dass ein Teil des Inhalts anfangs von der Überschrift verdeckt wird. Das liegt daran, dass die positionierte Überschrift nicht mehr Teil des Dokumentflusses ist und der restliche Inhalt daher nach oben rückt.
 
-Wir können das verbessern, indem wir die Absätze etwas nach unten verschieben. Legen Sie dafür wie folgt einen oberen Außenabstand für den ersten Absatz fest:
+Das können wir verbessern, indem wir die Absätze etwas nach unten verschieben. Geben Sie dem ersten Absatz einen oberen Außenabstand:
 
 ```css
 p:nth-of-type(1) {
@@ -501,7 +501,7 @@ p:nth-of-type(1) {
 }
 ```
 
-Nun sollten Sie das folgende gerenderte Beispiel sehen:
+Das gerenderte Beispiel sollte nun so aussehen:
 
 ```html hidden live-sample___fixed
 <h1>Fixed positioning</h1>
@@ -567,11 +567,11 @@ p:nth-of-type(1) {
 
 ## Sticky-Positionierung
 
-Es gibt noch einen weiteren Wert für `position`: `position: sticky`. Er ist etwas neuer als die anderen. Im Grunde kombiniert er relative und fixierte Positionierung. Ein so positioniertes Element verhält sich zunächst wie ein relativ positioniertes Element. Sobald es beim Scrollen jedoch einen bestimmten Schwellenwert erreicht (beispielsweise 10px vom oberen Rand des Viewports entfernt), bleibt es dort stehen.
+Ein Element mit `position: sticky` beginnt an seiner normalen Position und scrollt zunächst mit dem umgebenden Inhalt. Sobald es einen festgelegten Abstand erreicht (beispielsweise 10px vom oberen Rand des Viewports), bleibt es beim weiteren Scrollen an diesem Abstand haften. Das Element kann sich dabei nur innerhalb seines [umschließenden Blocks](/de/docs/Web/CSS/Guides/Display/Containing_block) verschieben. Sobald es den gegenüberliegenden Rand dieses Blocks erreicht, scrollt es mit dem Block weiter.
 
 ### Einfaches Beispiel
 
-Mit Sticky-Positionierung können Sie beispielsweise erreichen, dass eine Navigationsleiste zunächst mit der Seite scrollt und ab einem bestimmten Punkt am oberen Seitenrand stehen bleibt.
+Mit der Sticky-Positionierung können Sie beispielsweise eine Navigationsleiste erstellen, die zunächst mit der Seite scrollt und ab einem bestimmten Punkt am oberen Seitenrand haften bleibt.
 
 ```html hidden live-sample___basic-sticky
 <h1>Sticky positioning</h1>
@@ -640,7 +640,7 @@ body {
 
 ### Scrollendes Verzeichnis
 
-Eine interessante und häufige Anwendung von `position: sticky` ist eine scrollende Verzeichnisseite, auf der verschiedene Überschriften am oberen Seitenrand stehen bleiben, sobald sie ihn erreichen. Das Markup für ein solches Beispiel könnte so aussehen:
+Ein interessanter und häufiger Einsatz von `position: sticky` ist eine scrollende Verzeichnisseite, bei der verschiedene Überschriften am oberen Seitenrand haften bleiben, sobald sie ihn erreichen. Das Markup für ein solches Beispiel könnte so aussehen:
 
 ```html live-sample___sticky-scrolling-index
 <h1>Sticky scrolling index</h1>
@@ -667,6 +667,11 @@ Eine interessante und häufige Anwendung von `position: sticky` ist eine scrolle
   <dd>Dime</dd>
   <dd>Dipstick</dd>
   <dd>Drone</dd>
+</dl>
+
+<p>Index continued below.</p>
+
+<dl>
   <dt>E</dt>
   <dd>Egg</dd>
   <dd>Elephant</dd>
@@ -674,7 +679,7 @@ Eine interessante und häufige Anwendung von `position: sticky` ist eine scrolle
 </dl>
 ```
 
-Das CSS sähe wie folgt aus. Im normalen Dokumentfluss scrollen die {{htmlelement("dt")}}-Elemente mit dem Inhalt. Wenn wir dem {{htmlelement("dt")}}-Element `position: sticky` und einen {{cssxref("top")}}-Wert von `0` geben, bleiben die Überschriften am oberen Rand des Viewports stehen, sobald sie ihn erreichen. Jede nachfolgende Überschrift ersetzt dann die vorherige, wenn sie beim Scrollen diese Position erreicht.
+Mit `position: sticky` und einem {{cssxref("top")}}-Wert von `0` bleibt jedes {{htmlelement("dt")}} am oberen Rand des Viewports haften, sobald es ihn erreicht. In der ersten Liste überdeckt jede Überschrift die vorherige, wenn sie den oberen Rand erreicht. Sobald der untere Rand des ersten {{htmlelement("dl")}} den unteren Rand der Überschrift `D` erreicht, scrollt die Überschrift weiter. Der Absatz zwischen den Listen lässt erkennen, wie `D` den Viewport verlässt, bevor `E` haften bleibt.
 
 ```css live-sample___sticky-scrolling-index
 dt {
@@ -691,24 +696,28 @@ dt {
 ```css hidden live-sample___sticky-scrolling-index
 body {
   width: 500px;
-  height: 880px;
   margin: 0 auto;
+  padding-bottom: 100vh;
+}
+
+p {
+  margin-block: 3em;
 }
 ```
 
 {{ EmbedLiveSample('sticky-scrolling-index', '100%', 200) }}
 
-Sticky-Elemente sind relativ zum nächstgelegenen Vorfahren mit einem „Scrollmechanismus“ fixiert. Ob ein solcher Mechanismus vorliegt, wird durch die Eigenschaft [overflow](/de/docs/Web/CSS/Reference/Properties/overflow) der Vorfahren bestimmt.
+Sticky-Elemente haften relativ zum nächsten Vorfahren mit einem „Scrolling-Mechanismus“. Ob ein solcher vorhanden ist, wird durch die Eigenschaft [overflow](/de/docs/Web/CSS/Reference/Properties/overflow) der Vorfahren bestimmt.
 
 ## Zusammenfassung
 
-Ich hoffe, das Experimentieren mit den Grundlagen der Positionierung hat Ihnen Spaß gemacht. Für vollständige Layouts ist sie zwar nicht die ideale Methode, für viele konkrete Aufgaben eignet sie sich jedoch gut.
+Ich hoffe, das Experimentieren mit den Grundlagen der Positionierung hat Ihnen Spaß gemacht. Für vollständige Layouts ist sie zwar nicht die ideale Methode, für viele konkrete Aufgaben aber gut geeignet.
 
-Im nächsten Artikel finden Sie einige Tests, mit denen Sie überprüfen können, wie gut Sie diese Informationen verstanden und behalten haben.
+Im nächsten Artikel finden Sie einige Tests, mit denen Sie prüfen können, wie gut Sie diese Informationen verstanden und behalten haben.
 
 ## Siehe auch
 
 - Die Referenz zur Eigenschaft {{cssxref("position")}}.
-- [Praktische Beispiele zur Positionierung](/de/docs/Learn_web_development/Core/CSS_layout/Practical_positioning_examples) mit weiteren nützlichen Anregungen.
+- [Praktische Beispiele zur Positionierung](/de/docs/Learn_web_development/Core/CSS_layout/Practical_positioning_examples) mit weiteren nützlichen Ideen.
 
 {{PreviousMenuNext("Learn_web_development/Core/CSS_layout/Test_your_skills/Floats", "Learn_web_development/Core/CSS_layout/Test_your_skills/Position", "Learn_web_development/Core/CSS_layout")}}

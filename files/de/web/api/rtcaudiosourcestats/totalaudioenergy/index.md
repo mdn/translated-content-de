@@ -3,24 +3,24 @@ title: "RTCAudioSourceStats: totalAudioEnergy-Eigenschaft"
 short-title: totalAudioEnergy
 slug: Web/API/RTCAudioSourceStats/totalAudioEnergy
 l10n:
-  sourceCommit: 802b6063046dffb7634d2138aadcd92cb22ed40c
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-{{APIRef("WebRTC")}}{{SeeCompatTable}}
+{{APIRef("WebRTC")}}
 
-Die **`totalAudioEnergy`**-Eigenschaft des [`RTCAudioSourceStats`](/de/docs/Web/API/RTCAudioSourceStats)-Wörterbuchs stellt die gesamte Audioenergie der Medienquelle über die Lebensdauer dieses Statistikobjekts dar.
+Die **`totalAudioEnergy`**-Eigenschaft des [`RTCAudioSourceStats`](/de/docs/Web/API/RTCAudioSourceStats)-Dictionary gibt die gesamte Audioenergie der Medienquelle über die Lebensdauer dieses Statistikobjekts an.
 
-Die Gesamtenergie über einen bestimmten Zeitraum kann durch Abziehen des Wertes dieser Eigenschaft, der durch zwei verschiedene `getStats()`-Aufrufe zurückgegeben wird, bestimmt werden.
+Die Gesamtenergie über einen bestimmten Zeitraum lässt sich ermitteln, indem die Werte dieser Eigenschaft aus zwei verschiedenen `getStats()`-Aufrufen voneinander subtrahiert werden.
 
 > [!NOTE]
-> Für die Audioenergie von remote bezogenen Spuren siehe [`RTCInboundRtpStreamStats.totalAudioEnergy`](/de/docs/Web/API/RTCInboundRtpStreamStats/totalAudioEnergy).
+> Informationen zur Audioenergie von Tracks aus entfernten Quellen finden Sie unter [`RTCInboundRtpStreamStats.totalAudioEnergy`](/de/docs/Web/API/RTCInboundRtpStreamStats/totalAudioEnergy).
 
 ## Wert
 
-Eine Zahl, die durch Summierung der Energie aller Samples über die Lebensdauer dieses Statistikobjekts erzeugt wird.
+Eine Zahl, die durch Summieren der Energie jedes Samples über die Lebensdauer dieses Statistikobjekts berechnet wird.
 
-Die Energie jedes Samples wird berechnet, indem der Wert des Samples durch den höchstintensiven kodierbaren Wert geteilt, das Ergebnis quadriert und anschließend mit der Dauer des Samples in Sekunden multipliziert wird.
-Dies wird in der folgenden Gleichung gezeigt:
+Die Energie jedes Samples wird berechnet, indem sein Wert durch den höchsten darstellbaren Intensitätswert geteilt, das Ergebnis quadriert und anschließend mit der Dauer des Samples in Sekunden multipliziert wird.
+Dies wird durch die folgende Gleichung dargestellt:
 
 <!-- prettier-ignore-start -->
 <math display="block">
@@ -28,7 +28,7 @@ Dies wird in der folgenden Gleichung gezeigt:
 </math>
 <!-- prettier-ignore-end -->
 
-Beachten Sie, dass, wenn mehrere Audio-Kanäle verwendet werden, die Audioenergie eines Samples sich auf die höchste Energie eines Kanals bezieht.
+Wenn mehrere Audiokanäle verwendet werden, bezieht sich die Audioenergie eines Samples auf die höchste Energie aller Kanäle.
 
 ## Spezifikationen
 

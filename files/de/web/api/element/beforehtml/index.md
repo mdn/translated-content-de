@@ -3,12 +3,12 @@ title: "Element: beforeHTML()-Methode"
 short-title: beforeHTML()
 slug: Web/API/Element/beforeHTML
 l10n:
-  sourceCommit: 58d3bad21ea0eb40b041258dd92f3b14351594c5
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-{{APIRef("DOM")}}
+{{APIRef("DOM")}}{{SeeCompatTable}}
 
-Die **`beforeHTML()`**-Methode der [`Element`](/de/docs/Web/API/Element)-Schnittstelle ist eine [XSS-sichere Methode](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods). Sie verwendet die [HTML Sanitizer API](/de/docs/Web/API/HTML_Sanitizer_API), um einen HTML-String zu parsen, zu bereinigen und in ein [`DocumentFragment`](/de/docs/Web/API/DocumentFragment) umzuwandeln. Dieses wird in die Liste der Kindelemente des übergeordneten Elements von `Element` eingefügt, unmittelbar vor dem Element.
+Die Methode **`beforeHTML()`** der Schnittstelle [`Element`](/de/docs/Web/API/Element) ist eine [XSS-sichere Methode](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods). Sie parst und bereinigt eine HTML-Zeichenfolge mithilfe der [HTML Sanitizer API](/de/docs/Web/API/HTML_Sanitizer_API), erstellt daraus ein [`DocumentFragment`](/de/docs/Web/API/DocumentFragment) und fügt es unmittelbar vor dem Element in die Liste der Kindknoten seines Elternelements ein.
 
 ## Syntax
 
@@ -20,11 +20,11 @@ beforeHTML(input, options)
 ### Parameter
 
 - `input` {{experimental_inline}}
-  - : Ein String mit dem HTML, das bereinigt und eingefügt werden soll.
+  - : Eine Zeichenfolge mit HTML, das bereinigt und eingefügt werden soll.
 - `options` {{optional_inline}} {{experimental_inline}}
-  - : Ein Optionsobjekt mit den folgenden optionalen Parametern:
+  - : Ein Optionsobjekt mit dem folgenden optionalen Parameter:
     - `sanitizer` {{optional_inline}} {{experimental_inline}}
-      - : Ein [`Sanitizer`](/de/docs/Web/API/Sanitizer)- oder [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig)-Objekt, das festlegt, welche Bestandteile der Eingabe entfernt werden, oder der String `"default"` für die [Standardkonfiguration des Sanitizers](/de/docs/Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration).
+      - : Ein [`Sanitizer`](/de/docs/Web/API/Sanitizer)- oder [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig)-Objekt, das festlegt, welche Bestandteile der Eingabe entfernt werden, oder die Zeichenfolge `"default"` für die [Standardkonfiguration des Sanitizers](/de/docs/Web/API/HTML_Sanitizer_API/Default_sanitizer_configuration).
 
         Wird diese Option weggelassen, kommt die Standardkonfiguration des Sanitizers zum Einsatz.
         Wenn Sie dieselbe Konfiguration mehrfach verwenden, ist ein `Sanitizer` wahrscheinlich effizienter als eine `SanitizerConfig`.
@@ -37,30 +37,29 @@ Keiner (`undefined`).
 
 - {{jsxref("TypeError")}} {{experimental_inline}}
   - : Wird ausgelöst, wenn an `options.sanitizer` einer der folgenden Werte übergeben wird:
-    - Eine [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig), die nicht [gültig](/de/docs/Web/API/SanitizerConfig#valid_configuration) ist.
-      Beispielsweise eine Konfiguration, die sowohl `elements` als auch `removeElements` enthält.
-    - Ein String, dessen Wert nicht `"default"` ist.
-    - Ein Wert, der weder ein [`Sanitizer`](/de/docs/Web/API/Sanitizer) noch eine [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig) noch ein String ist.
+    - Eine [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig), die nicht [gültig](/de/docs/Web/API/SanitizerConfig#valid_configuration) ist. Dazu gehört beispielsweise eine Konfiguration, die sowohl `elements` als auch `removeElements` enthält.
+    - Eine Zeichenfolge, deren Wert nicht `"default"` ist.
+    - Ein Wert, der weder ein [`Sanitizer`](/de/docs/Web/API/Sanitizer)- noch ein [`SanitizerConfig`](/de/docs/Web/API/SanitizerConfig)-Objekt und auch keine Zeichenfolge ist.
 
 - `HierarchyRequestError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Wird ausgelöst, wenn der übergeordnete Knoten ein [`Document`](/de/docs/Web/API/Document), ein {{HTMLElement("html")}}-Element, ein {{HTMLElement("template")}}-Element oder ein [`DocumentFragment`](/de/docs/Web/API/DocumentFragment) ohne Host ist. Dies unterscheidet sich von [`Element.insertAdjacentHTML`](/de/docs/Web/API/Element/insertAdjacentHTML), das bei einem [`Document`](/de/docs/Web/API/Document) als übergeordnetem Knoten einen `NoModificationAllowedError` auslöst.
+  - : Wird ausgelöst, wenn der Elternknoten ein [`Document`](/de/docs/Web/API/Document), ein {{HTMLElement("html")}}-Element, ein {{HTMLElement("template")}}-Element oder ein [`DocumentFragment`](/de/docs/Web/API/DocumentFragment) ohne Host ist. Dies unterscheidet sich von [`Element.insertAdjacentHTML`](/de/docs/Web/API/Element/insertAdjacentHTML), das bei einem [`Document`](/de/docs/Web/API/Document) als Elternknoten `NoModificationAllowedError` auslöst.
 
 ## Beschreibung
 
-**`beforeHTML()`** ist eine [XSS-sichere Methode](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods). Sie verwendet die [HTML Sanitizer API](/de/docs/Web/API/HTML_Sanitizer_API), um einen HTML-String zu parsen, zu bereinigen und in ein [`DocumentFragment`](/de/docs/Web/API/DocumentFragment) umzuwandeln. Dieses wird in die Liste der Kindelemente des übergeordneten Elements von `Element` eingefügt, unmittelbar vor dem Element.
+**`beforeHTML()`** ist eine [XSS-sichere Methode](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods). Sie parst und bereinigt eine HTML-Zeichenfolge mithilfe der [HTML Sanitizer API](/de/docs/Web/API/HTML_Sanitizer_API), erstellt daraus ein [`DocumentFragment`](/de/docs/Web/API/DocumentFragment) und fügt es unmittelbar vor dem Element in die Liste der Kindknoten seines Elternelements ein.
 
-Die Methode verwendet dieselbe Bereinigungslogik wie alle anderen [XSS-sicheren Methoden zum Setzen von HTML](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods).
+Sie verwendet dieselbe Bereinigungslogik wie alle anderen [XSS-sicheren Methoden zum Setzen von HTML](/de/docs/Web/API/HTML_Sanitizer_API#safe_methods).
 
-Wenn der Knoten kein übergeordnetes Element hat oder das übergeordnete Element ein {{HTMLElement("script")}}-Element ist, geschieht nichts (Entsprechendes gilt für SVG-{{SVGElement("script")}}-Elemente).
+Wenn der Knoten keinen Elternknoten hat oder der Elternknoten ein {{HTMLElement("script")}}-Element ist, geschieht nichts. Dasselbe gilt entsprechend für {{SVGElement("script")}}-Elemente in SVG.
 
-Verwenden Sie diese Methode anstelle von [`Element.beforeHTMLUnsafe()`](/de/docs/Web/API/Element/beforeHTMLUnsafe), sofern Sie nicht ausdrücklich unsichere Elemente und Attribute zulassen müssen.
+Verwenden Sie diese Methode anstelle von [`Element.beforeHTMLUnsafe()`](/de/docs/Web/API/Element/beforeHTMLUnsafe), sofern nicht ausdrücklich unsichere Elemente und Attribute zugelassen werden müssen.
 
 ## Beispiele
 
 > [!NOTE]
-> Die Seite zu [`setHTML()`](/de/docs/Web/API/Element/setHTML#examples) enthält weitere Beispiele, darunter ein interaktives Beispiel. Sie zeigen eine ähnliche Verwendung wie bei `beforeHTML()`.
+> Die Seite zu [`setHTML()`](/de/docs/Web/API/Element/setHTML#examples) enthält weitere Beispiele, darunter ein interaktives Beispiel. Diese zeigen ähnliche Verwendungsmöglichkeiten wie bei `beforeHTML()`.
 
-Diese Beispiele zeigen einige Möglichkeiten, mit `beforeHTML()` einen HTML-String zu bereinigen und einzufügen.
+Die folgenden Beispiele zeigen einige Möglichkeiten, mit `beforeHTML()` eine HTML-Zeichenfolge zu bereinigen und einzufügen.
 
 ### Grundlegende Verwendung mit dem Standard-Sanitizer
 
@@ -77,7 +76,7 @@ target.beforeHTML(unsanitizedString);
 
 ### Verwendung eines benutzerdefinierten Sanitizers
 
-Verwendung eines benutzerdefinierten `Sanitizer`, der nur die Elemente {{htmlelement("div")}}, {{htmlelement("p")}}, {{htmlelement("button")}} und {{htmlelement("script")}} zulässt. Beachten Sie, dass {{htmlelement("script")}} XSS-unsicher ist und daher trotzdem entfernt wird:
+Verwendung eines benutzerdefinierten `Sanitizer`, der nur die Elemente {{htmlelement("div")}}, {{htmlelement("p")}}, {{htmlelement("button")}} und {{htmlelement("script")}} zulässt. Da {{htmlelement("script")}} XSS-unsicher ist, wird es dennoch entfernt:
 
 ```js
 const unsanitizedString = "<p><i>abc</i><script>alert(1)<" + "/script> def</p>";
@@ -93,7 +92,7 @@ target.beforeHTML(unsanitizedString, { sanitizer: mySanitizer });
 
 ### Verwendung eines benutzerdefinierten Sanitizers mit `removeElements`
 
-Verwendung einer benutzerdefinierten `SanitizerConfig`, die nur das {{htmlelement("i")}}-Element entfernt, zusätzlich zu den anderen XSS-unsicheren Elementen und Attributen, die diese Methode immer entfernt.
+Verwendung einer benutzerdefinierten `SanitizerConfig`, die das Element {{htmlelement("i")}} entfernt. Andere XSS-unsichere Elemente und Attribute, die diese Methode grundsätzlich entfernt, werden ebenfalls entfernt.
 
 ```js
 const unsanitizedString = "<p><i>abc</i><script>alert(1)<" + "/script> def</p>";

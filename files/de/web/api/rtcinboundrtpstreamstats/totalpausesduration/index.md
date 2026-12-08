@@ -1,25 +1,25 @@
 ---
-title: "RTCInboundRtpStreamStats: totalPausesDuration-Eigenschaft"
+title: "RTCInboundRtpStreamStats: Eigenschaft totalPausesDuration"
 short-title: totalPausesDuration
 slug: Web/API/RTCInboundRtpStreamStats/totalPausesDuration
 l10n:
-  sourceCommit: a4fcf79b60471db6f148fa4ba36f2cdeafbbeb70
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-{{APIRef("WebRTC")}}{{SeeCompatTable}}
+{{APIRef("WebRTC")}}
 
-Die **`totalPausesDuration`**-Eigenschaft des [`RTCRemoteInboundRtpStreamStats`](/de/docs/Web/API/RTCRemoteInboundRtpStreamStats)-Wörterbuchs gibt die gesamte Zeit an, die das Video in diesem Stream pausiert war, in Sekunden.
+Die Eigenschaft **`totalPausesDuration`** des Dictionary [`RTCRemoteInboundRtpStreamStats`](/de/docs/Web/API/RTCRemoteInboundRtpStreamStats) gibt in Sekunden an, wie lange das Video in diesem Stream insgesamt pausiert hat.
 
-Eine Pause wird gezählt, wenn ein neuer Frame mehr als 5 Sekunden nach dem letzten Frame gerendert wird, und die zwischen den Frames benötigte Zeit wird der `totalPausesDuration` hinzugefügt.
+Eine Pause wird gezählt, wenn ein neuer Frame mehr als 5 Sekunden nach dem vorherigen Frame gerendert wird. Die Zeit zwischen diesen Frames wird zu `totalPausesDuration` addiert.
 
-Die durchschnittliche Pausendauer kann berechnet werden mit `totalPausesDuration / pauseCount`.
+Die durchschnittliche Pausendauer kann mit `totalPausesDuration / pauseCount` berechnet werden.
 
 > [!NOTE]
-> Die Eigenschaft ist für Audiostreams nicht definiert.
+> Für Audio-Streams ist die Eigenschaft undefiniert.
 
 ## Wert
 
-Eine positive Zahl, in Sekunden.
+Eine positive Zahl in Sekunden.
 
 ## Spezifikationen
 

@@ -1,32 +1,36 @@
 ---
-title: Sticky-Aktivierung
+title: Dauerhafte Aktivierung
 slug: Glossary/Sticky_activation
 l10n:
-  sourceCommit: ca26363fcc6fc861103d40ac0205e5c5b79eb2fa
+  sourceCommit: a6ffd8652853633f4563bc8a653f200818d3b793
 ---
 
-**Sticky-Aktivierung** (oder "sticky user activation") ist ein Fensterzustand, der anzeigt, dass ein Nutzer seit dem Laden der Seite sinnvoll und direkt mit dem Fenster interagiert hat.
-Sobald der Zustand aktiv ist, dauert er für die Dauer der Sitzung an.
+**Dauerhafte Aktivierung** (oder „dauerhafte Benutzeraktivierung“) ist ein Zustand eines Fensters. Er zeigt an, dass der Benutzer seit dem Laden der Seite direkt und in relevanter Weise mit dem Fenster interagiert hat oder dass die Aktivierung von der vorherigen Seite im selben Tab oder Frame übernommen wurde.
+Sobald dieser Zustand aktiv ist, bleibt er für die Dauer der Sitzung bestehen.
 
-Der Zustand wird nach jeder Nutzerinteraktion aktiviert, wenn das Fenster den Fokus hat, die im Browser eines oder mehrere der folgenden Ereignisse erzeugt:
+Die Aktivierung kann nur von einer vorherigen Seite übernommen werden, wenn diese denselben {{Glossary("Origin", "Origin")}} hatte und ebenfalls dauerhaft aktiviert war. Auch die Aktivierung der vorherigen Seite kann von deren Vorgängerseite übernommen worden sein und so weiter – entlang einer Kette von Seiten mit demselben Origin.
+Eine Seite kann daher dauerhaft aktiviert sein, obwohl der Benutzer nicht mit ihr interagiert hat.
 
-- Ein `mousedown`- oder `pointerdown`-Ereignis für eine Maus.
-- Ein `pointerup`-Ereignis für jede andere Art von Zeiger.
+Der Zustand wird durch eine Benutzerinteraktion aktiviert, wenn das Fenster den Fokus hat und der Browser dadurch eines oder mehrere der folgenden Ereignisse erzeugt:
+
+- Ein `mousedown`- oder `pointerdown`-Ereignis bei einer Maus.
+- Ein `pointerup`-Ereignis bei einer anderen Art von Zeigegerät.
 - Ein `touchend`-Ereignis.
-- Ein `keydown`-Ereignis, ausgenommen für die Escape- oder Browser-Shortcut-Tasten.
+- Ein `keydown`-Ereignis, sofern es nicht durch die Escape-Taste oder ein Browser-Tastenkürzel ausgelöst wird.
 
-Das Fenster wird nicht durch Ereignisse aktiviert, die nicht unbedingt durch absichtliche Interaktion mit dem Fenster verursacht werden, wie z.B. Mausbewegungen oder `wheel`-Ereignisse.
+Ereignisse, die nicht unbedingt auf eine beabsichtigte Interaktion mit dem Fenster zurückgehen, aktivieren es nicht. Dazu gehören etwa Mausbewegungen und `wheel`-Ereignisse.
 
-Sticky-Aktivierung wird verwendet, um den Zugriff auf bestimmte Funktionen zu kontrollieren und diese zu blockieren, wenn der Nutzer nicht mit der Seite interagiert hat.
-Zum Beispiel kann sie verwendet werden, um sicherzustellen, dass gesteuerte Funktionen in Cross-Origin-Frames keinen Code beim Laden der Seite ausführen.
-Siehe [Funktionen, die durch Nutzungsaktivierung gesichert sind](/de/docs/Web/Security/Defenses/User_activation) für weitere Informationen.
+Dauerhafte Aktivierung steuert den Zugriff auf bestimmte Funktionen und sperrt sie, wenn der Benutzer nicht mit der Seite interagiert hat.
+So kann beispielsweise verhindert werden, dass geschützte Funktionen in Frames mit einem anderen Origin beim Laden der Seite Code ausführen.
+Weitere Informationen finden Sie unter [Funktionen, die eine Benutzeraktivierung voraussetzen](/de/docs/Web/Security/Defenses/User_activation).
 
-Die [`UserActivation.hasBeenActive`](/de/docs/Web/API/UserActivation/hasBeenActive) Eigenschaft kann verwendet werden, um im Code den aktuellen Sticky-Aktivierungszustand des Fensters zu prüfen.
+Mit der Eigenschaft [`UserActivation.hasBeenActive`](/de/docs/Web/API/UserActivation/hasBeenActive) können Sie den Zustand der dauerhaften Aktivierung des aktuellen Fensters programmatisch prüfen.
 
 ## Siehe auch
 
-- [Vergleich zwischen vergänglicher und sticky Aktivierung](/de/docs/Web/Security/Defenses/User_activation#comparison_between_transient_and_sticky_activation) in _Funktionen, die durch Nutzungsaktivierung gesichert sind_
+- [Vergleich zwischen vorübergehender und dauerhafter Aktivierung](/de/docs/Web/Security/Defenses/User_activation#comparison_between_transient_and_sticky_activation) in _Funktionen, die eine Benutzeraktivierung voraussetzen_
 - Verwandte Glossarbegriffe:
-  - {{Glossary("Transient_activation", "Vergängliche Aktivierung")}}
+  - {{Glossary("Transient_activation", "Vorübergehende Aktivierung")}}
+- [`UserActivation`](/de/docs/Web/API/UserActivation)
 - [`UserActivation.hasBeenActive`](/de/docs/Web/API/UserActivation/hasBeenActive)
-- [HTML Living Standard > Sticky activation](https://html.spec.whatwg.org/multipage/interaction.html#sticky-activation)
+- [HTML Living Standard > Dauerhafte Aktivierung](https://html.spec.whatwg.org/multipage/interaction.html#sticky-activation)

@@ -1,14 +1,16 @@
 ---
-title: "ClipboardItem: getType() Methode"
+title: "ClipboardItem: getType()-Methode"
 short-title: getType()
 slug: Web/API/ClipboardItem/getType
 l10n:
-  sourceCommit: eaa5b39f80d5fac0e5bf182679dc658b7083d15b
+  sourceCommit: 4acc43a772dcd147cc64df2d384b139f7ef0937c
 ---
 
 {{APIRef("Clipboard API")}} {{securecontext_header}}
 
-Die **`getType()`** Methode des [`ClipboardItem`](/de/docs/Web/API/ClipboardItem) Interfaces gibt ein {{jsxref("Promise")}} zurück, das mit einem [`Blob`](/de/docs/Web/API/Blob) des angeforderten {{Glossary("MIME_type", "MIME-Typs")}} oder einem Fehler aufgelöst wird, wenn der MIME-Typ nicht gefunden wird.
+Die **`getType()`**-Methode der [`ClipboardItem`](/de/docs/Web/API/ClipboardItem)-Schnittstelle gibt eine {{jsxref("Promise")}} zurück, die mit einem [`Blob`](/de/docs/Web/API/Blob) des angeforderten {{Glossary("MIME_type", "MIME-Typs")}} erfüllt wird, oder einen Fehler, wenn der MIME-Typ nicht gefunden wird.
+
+Die [`types`](/de/docs/Web/API/ClipboardItem/types)-Eigenschaft des Elements listet die Typen auf, für die Daten verfügbar sind.
 
 ## Syntax
 
@@ -19,22 +21,22 @@ getType(type)
 ### Parameter
 
 - `type`
-  - : Ein gültiger {{Glossary("MIME_type", "MIME-Typ")}}.
+  - : Ein gültiger {{Glossary("MIME_type", "MIME-Typ")}} oder ein [benutzerdefiniertes Format](/de/docs/Web/API/Clipboard_API#custom_clipboard_formats) wie `"web text/x-my-format"`.
 
 ### Rückgabewert
 
-Ein {{jsxref("Promise")}}, das mit einem [`Blob`](/de/docs/Web/API/Blob) Objekt aufgelöst wird.
+Eine {{jsxref("Promise")}}, die mit einem [`Blob`](/de/docs/Web/API/Blob)-Objekt erfüllt wird.
 
 ### Ausnahmen
 
 - `NotFoundError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Der `type` entspricht keinem bekannten {{Glossary("MIME_type", "MIME-Typ")}}.
+  - : `type` entspricht keinem bekannten {{Glossary("MIME_type", "MIME-Typ")}}.
 - {{jsxref("TypeError")}}
-  - : Kein Parameter ist angegeben oder der `type` entspricht nicht dem eines [`ClipboardItem`](/de/docs/Web/API/ClipboardItem).
+  - : Es wurde kein Parameter angegeben oder `type` gehört nicht zu den Typen des [`ClipboardItem`](/de/docs/Web/API/ClipboardItem).
 
 ## Beispiele
 
-Im folgenden Beispiel geben wir alle Elemente in der Zwischenablage über die [`clipboard.read()`](/de/docs/Web/API/Clipboard/read) Methode zurück. Für jedes Element übergeben wir die [`ClipboardItem.types`](/de/docs/Web/API/ClipboardItem/types) Eigenschaft an die `getType()` Methode, die das entsprechende `Blob` Objekt zurückgibt.
+Im folgenden Beispiel rufen wir mit der Methode [`clipboard.read()`](/de/docs/Web/API/Clipboard/read) alle Elemente aus der Zwischenablage ab. Für jedes Element übergeben wir einen Wert aus der Eigenschaft [`ClipboardItem.types`](/de/docs/Web/API/ClipboardItem/types) an die Methode `getType()`, die das entsprechende `Blob`-Objekt zurückgibt.
 
 ```js
 async function getClipboardContents() {
@@ -64,4 +66,4 @@ async function getClipboardContents() {
 ## Siehe auch
 
 - [Clipboard API](/de/docs/Web/API/Clipboard_API)
-- [Image support for Async Clipboard Artikel](https://web.dev/articles/async-clipboard)
+- [Artikel zur Bildunterstützung für die Async Clipboard API](https://web.dev/articles/async-clipboard)

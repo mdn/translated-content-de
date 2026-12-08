@@ -3,10 +3,10 @@ title: "Sanitizer: Methode removeProcessingInstruction()"
 short-title: removeProcessingInstruction()
 slug: Web/API/Sanitizer/removeProcessingInstruction
 l10n:
-  sourceCommit: 58d3bad21ea0eb40b041258dd92f3b14351594c5
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-{{APIRef("HTML Sanitizer API")}}
+{{APIRef("HTML Sanitizer API")}}{{SeeCompatTable}}
 
 Die Methode **`removeProcessingInstruction()`** der Schnittstelle [`Sanitizer`](/de/docs/Web/API/Sanitizer) entfernt eine zuvor erlaubte {{Glossary("processing_instruction", "Verarbeitungsanweisung")}} aus einer Sanitizer-Konfiguration.
 
@@ -25,12 +25,12 @@ removeProcessingInstruction(processingInstruction)
 
 ### Rückgabewert
 
-`true`, wenn die Operation die Konfiguration so geändert hat, dass die Verarbeitungsanweisung nicht mehr erlaubt ist, und `false`, wenn sie bereits nicht erlaubt war.
+`true`, wenn der Vorgang die Konfiguration so geändert hat, dass die Verarbeitungsanweisung nicht mehr erlaubt ist, und `false`, wenn sie bereits nicht erlaubt war.
 
 Beachten Sie, dass `false` zurückgegeben werden kann, wenn die interne Konfiguration:
 
-- ein [`processingInstructions`](/de/docs/Web/API/SanitizerConfig#processingInstructions)-Array definiert und die Verarbeitungsanweisung bereits nicht darin enthalten ist (sie muss nicht entfernt werden)
-- stattdessen das [`removeElements`](/de/docs/Web/API/SanitizerConfig#removeelements)-Array definiert und die angegebene Verarbeitungsanweisung bereits darin enthalten ist (und somit bereits herausgefiltert wird)
+- ein [`processingInstructions`](/de/docs/Web/API/SanitizerConfig#processingInstructions)-Array definiert und die Verarbeitungsanweisung darin bereits nicht enthalten ist (sie muss daher nicht entfernt werden)
+- stattdessen ein [`removeElements`](/de/docs/Web/API/SanitizerConfig#removeelements)-Array definiert und die angegebene Verarbeitungsanweisung darin bereits vorhanden ist (und daher bereits herausgefiltert wird)
 
 ## Beispiele
 

@@ -1,24 +1,23 @@
 ---
-title: "RTCInboundRtpStreamStats: freezeCount-Eigenschaft"
+title: "RTCInboundRtpStreamStats: Eigenschaft freezeCount"
 short-title: freezeCount
 slug: Web/API/RTCInboundRtpStreamStats/freezeCount
 l10n:
-  sourceCommit: 5f8f306587fbe25beac0d0e9c9fbda366e372f14
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-{{APIRef("WebRTC")}}{{SeeCompatTable}}
+{{APIRef("WebRTC")}}
 
-Die **`freezeCount`**-Eigenschaft des [`RTCInboundRtpStreamStats`](/de/docs/Web/API/RTCInboundRtpStreamStats)-Dictionaries gibt die Gesamtzahl der von diesem Empfänger erlebten Video-Freezes an.
+Die Eigenschaft **`freezeCount`** des Dictionaries [`RTCInboundRtpStreamStats`](/de/docs/Web/API/RTCInboundRtpStreamStats) gibt an, wie oft das Video bei diesem Empfänger insgesamt eingefroren ist.
 
-Ein Freeze wird gezählt, wenn das Intervall zwischen zwei gerenderten Frames gleich oder größer ist als das Größere von "drei Mal die durchschnittliche Dauer" oder "der Durchschnitt + 150 ms".
-Dies stellt sicher, dass sich die Verzögerung, die erforderlich ist, um die Freeze-Anzahl zu erhöhen, angemessen mit der Bildrate skaliert.
+Ein Einfrieren wird gezählt, wenn der Abstand zwischen zwei gerenderten Frames mindestens so groß ist wie der größere der beiden Werte „das Dreifache der durchschnittlichen Dauer“ und „die durchschnittliche Dauer + 150 ms“. Dadurch wird sichergestellt, dass die Verzögerung, ab der der Zähler erhöht wird, angemessen mit der Bildrate skaliert.
 
 > [!NOTE]
-> Der Wert ist für Audiostreams undefiniert.
+> Für Audiostreams ist der Wert undefiniert.
 
 ## Wert
 
-Eine positive ganze Zahl.
+Eine positive Ganzzahl.
 
 ## Spezifikationen
 

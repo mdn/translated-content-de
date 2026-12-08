@@ -2,164 +2,164 @@
 title: RTCInboundRtpStreamStats
 slug: Web/API/RTCInboundRtpStreamStats
 l10n:
-  sourceCommit: 74e7902b0875b6378d77df6d2d925a2d09d19f5d
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
 {{APIRef("WebRTC")}}
 
-Das **`RTCInboundRtpStreamStats`** Wörterbuch der [WebRTC API](/de/docs/Web/API/WebRTC_API) wird verwendet, um Statistiken zu melden, die sich auf das Empfangsende eines RTP-Streams am lokalen Ende der [`RTCPeerConnection`](/de/docs/Web/API/RTCPeerConnection) beziehen.
+Das **`RTCInboundRtpStreamStats`**-Dictionary der [WebRTC-API](/de/docs/Web/API/WebRTC_API) dient dazu, Statistiken über den Empfang eines RTP-Streams auf der lokalen Seite einer [`RTCPeerConnection`](/de/docs/Web/API/RTCPeerConnection) bereitzustellen.
 
-Die Statistiken können durch Iteration des [`RTCStatsReport`](/de/docs/Web/API/RTCStatsReport) erhalten werden, der von [`RTCPeerConnection.getStats()`](/de/docs/Web/API/RTCPeerConnection/getStats) oder [`RTCRtpReceiver.getStats()`](/de/docs/Web/API/RTCRtpReceiver/getStats) zurückgegeben wird, bis Sie einen Bericht mit dem [`type`](/de/docs/Web/API/RTCInboundRtpStreamStats/type) von `inbound-rtp` finden.
+Sie können diese Statistiken abrufen, indem Sie über den [`RTCStatsReport`](/de/docs/Web/API/RTCStatsReport) iterieren, den [`RTCPeerConnection.getStats()`](/de/docs/Web/API/RTCPeerConnection/getStats) oder [`RTCRtpReceiver.getStats()`](/de/docs/Web/API/RTCRtpReceiver/getStats) zurückgibt, bis Sie einen Bericht finden, dessen [`type`](/de/docs/Web/API/RTCInboundRtpStreamStats/type) `inbound-rtp` ist.
 
 ## Instanzeigenschaften
 
 - [`audioLevel`](/de/docs/Web/API/RTCInboundRtpStreamStats/audioLevel)
-  - : Eine Zahl, die den Audiopegel der empfangenen Spur angibt.
-    _Nicht definiert für Videostreams._
+  - : Eine Zahl, die den Audiopegel des empfangenen Tracks angibt.
+    _Für Videostreams nicht definiert._
 - [`bytesReceived`](/de/docs/Web/API/RTCInboundRtpStreamStats/bytesReceived)
-  - : Eine positive Ganzzahl, die die Gesamtzahl der bisher für diese Medienquelle empfangenen Bytes anzeigt.
+  - : Eine positive ganze Zahl, die angibt, wie viele Bytes für diese Medienquelle bisher insgesamt empfangen wurden.
 - [`concealedSamples`](/de/docs/Web/API/RTCInboundRtpStreamStats/concealedSamples)
-  - : Eine positive Ganzzahl, die die Anzahl der verdeckten Samples angibt, da sie sich in Paketen befanden, die verloren gingen oder zu spät ankamen, um abgespielt zu werden.
-    _Nicht definiert für Videostreams._
+  - : Eine positive ganze Zahl, die angibt, wie viele Samples ersetzt werden mussten, weil die Pakete, in denen sie enthalten waren, verloren gingen oder zu spät für die Wiedergabe eintrafen.
+    _Für Videostreams nicht definiert._
 - [`concealmentEvents`](/de/docs/Web/API/RTCInboundRtpStreamStats/concealmentEvents)
-  - : Eine positive Ganzzahl, die die Anzahl der Verschleierungsereignisse angibt, bei denen ein einzelnes Ereignis für alle aufeinanderfolgenden verdeckten Samples nach einem nicht verdeckten Sample gezählt wird.
-    _Nicht definiert für Videostreams._
+  - : Eine positive ganze Zahl, die angibt, wie viele Concealment-Ereignisse aufgetreten sind. Dabei werden alle unmittelbar auf ein nicht ersetztes Sample folgenden, aufeinanderfolgenden ersetzten Samples als ein Ereignis gezählt.
+    _Für Videostreams nicht definiert._
 - [`estimatedPlayoutTimestamp`](/de/docs/Web/API/RTCInboundRtpStreamStats/estimatedPlayoutTimestamp) {{experimental_inline}}
-  - : Ein [`DOMHighResTimeStamp`](/de/docs/Web/API/DOMHighResTimeStamp), der die geschätzte Wiedergabezeit des Tracks dieses Empfängers angibt.
+  - : Ein [`DOMHighResTimeStamp`](/de/docs/Web/API/DOMHighResTimeStamp), der den geschätzten Wiedergabezeitpunkt des Tracks dieses Receivers angibt.
 - [`fecPacketsDiscarded`](/de/docs/Web/API/RTCInboundRtpStreamStats/fecPacketsDiscarded)
-  - : Ein positiver ganzzahliger Wert, der die Anzahl der empfangenen RTP-Forward-Error-Correction-(FEC)-Pakete für diese Quelle angibt, bei denen die Fehlerkorrektur-Payload verworfen wurde.
+  - : Eine positive ganze Zahl, die angibt, wie viele RTP-Pakete für Forward Error Correction (FEC) für diese Quelle empfangen wurden, deren Fehlerkorrektur-Nutzdaten jedoch verworfen wurden.
 - [`fecPacketsReceived`](/de/docs/Web/API/RTCInboundRtpStreamStats/fecPacketsReceived)
-  - : Ein positiver ganzzahliger Wert, der die Gesamtzahl der empfangenen Forward-Error-Correction-(FEC)-Pakete für diese Quelle angibt.
+  - : Eine positive ganze Zahl, die angibt, wie viele Pakete für Forward Error Correction (FEC) für diese Quelle insgesamt empfangen wurden.
 - [`frameHeight`](/de/docs/Web/API/RTCInboundRtpStreamStats/frameHeight)
-  - : Eine positive Ganzzahl, die die Höhe des letzten decodierten Frames in Pixeln angibt.
-    _Nicht definiert für Audiostreams und vor der Dekodierung des ersten Frames._
+  - : Eine positive ganze Zahl, die die Höhe des zuletzt dekodierten Frames in Pixeln angibt.
+    _Für Audiostreams und vor dem Dekodieren des ersten Frames nicht definiert._
 - [`framesAssembledFromMultiplePackets`](/de/docs/Web/API/RTCInboundRtpStreamStats/framesAssembledFromMultiplePackets) {{experimental_inline}}
-  - : Eine positive Ganzzahl, die die Gesamtzahl der korrekt decodierten Frames für diesen RTP-Stream angibt, die aus mehr als einem RTP-Paket bestehen.
-    _Nicht definiert für Audiostreams._
+  - : Eine positive ganze Zahl, die angibt, wie viele korrekt dekodierte Frames dieses RTP-Streams insgesamt aus mehr als einem RTP-Paket bestehen.
+    _Für Audiostreams nicht definiert._
 - [`framesDecoded`](/de/docs/Web/API/RTCInboundRtpStreamStats/framesDecoded)
-  - : Ein langer ganzzahliger Wert, der die Gesamtanzahl der Videoframes angibt, die bis jetzt für diese Medienquelle korrekt decodiert wurden. Dies ist die Anzahl der Frames, die gerendert worden wären, wenn keine verloren gegangen wären.
-    _Nicht definiert für Audiostreams._
+  - : Eine große ganze Zahl, die angibt, wie viele Videoframes für diese Medienquelle bisher insgesamt korrekt dekodiert wurden. Dies ist die Anzahl der Frames, die dargestellt worden wären, wenn keiner verworfen worden wäre.
+    _Für Audiostreams nicht definiert._
 - [`framesPerSecond`](/de/docs/Web/API/RTCInboundRtpStreamStats/framesPerSecond)
-  - : Eine positive Ganzzahl, die die Anzahl der in der letzten Sekunde decodierten Frames angibt.
-    _Nicht definiert für Audiostreams._
+  - : Eine positive ganze Zahl, die angibt, wie viele Frames in der letzten Sekunde dekodiert wurden.
+    _Für Audiostreams nicht definiert._
 - [`framesReceived`](/de/docs/Web/API/RTCInboundRtpStreamStats/framesReceived)
-  - : Eine positive Ganzzahl, die die Gesamtanzahl der vollständigen Frames angibt, die auf diesem RTP-Stream empfangen wurden.
-    _Nicht definiert für Audiostreams._
+  - : Eine positive ganze Zahl, die angibt, wie viele vollständige Frames über diesen RTP-Stream insgesamt empfangen wurden.
+    _Für Audiostreams nicht definiert._
 - [`frameWidth`](/de/docs/Web/API/RTCInboundRtpStreamStats/frameWidth)
-  - : Eine positive Ganzzahl, die die Breite des letzten decodierten Frames in Pixeln angibt.
-    _Nicht definiert für Audiostreams und vor der Dekodierung des ersten Frames._
-- [`freezeCount`](/de/docs/Web/API/RTCInboundRtpStreamStats/freezeCount) {{experimental_inline}}
-  - : Eine positive Ganzzahl, die die Gesamtanzahl der Videounterbrechungen angibt, die dieser Empfänger erfahren hat.
-    _Nicht definiert für Audiostreams._
+  - : Eine positive ganze Zahl, die die Breite des zuletzt dekodierten Frames in Pixeln angibt.
+    _Für Audiostreams und vor dem Dekodieren des ersten Frames nicht definiert._
+- [`freezeCount`](/de/docs/Web/API/RTCInboundRtpStreamStats/freezeCount)
+  - : Eine positive ganze Zahl, die angibt, wie oft das Video bei diesem Receiver insgesamt eingefroren ist.
+    _Für Audiostreams nicht definiert._
 - [`headerBytesReceived`](/de/docs/Web/API/RTCInboundRtpStreamStats/headerBytesReceived)
-  - : Eine positive Ganzzahl, die die Gesamtanzahl der empfangenen RTP-Header- und Auffüllbytes für diese SSRC angibt, einschließlich Übertragungen.
+  - : Eine positive ganze Zahl, die angibt, wie viele Bytes an RTP-Headern und Padding für diese SSRC insgesamt empfangen wurden, einschließlich erneuter Übertragungen.
 - [`insertedSamplesForDeceleration`](/de/docs/Web/API/RTCInboundRtpStreamStats/insertedSamplesForDeceleration)
-  - : Eine positive Ganzzahl, die die Anzahl der hinzugefügten Samples angibt, um die Wiedergabe aus dem Jitter-Puffer zu verlangsamen.
-    _Nicht definiert für Videostreams._
+  - : Eine positive ganze Zahl, die angibt, wie viele Samples eingefügt wurden, um die Wiedergabe aus dem Jitter-Puffer zu verlangsamen.
+    _Für Videostreams nicht definiert._
 - [`jitterBufferDelay`](/de/docs/Web/API/RTCInboundRtpStreamStats/jitterBufferDelay)
-  - : Eine Zahl, die die akkumulierte Zeit angibt, die alle Audiosamples und vollständige Videoframes im Jitter-Puffer verbracht haben, in Sekunden.
+  - : Eine Zahl, die die aufsummierte Verweildauer aller Audiosamples und vollständigen Videoframes im Jitter-Puffer in Sekunden angibt.
 - [`jitterBufferEmittedCount`](/de/docs/Web/API/RTCInboundRtpStreamStats/jitterBufferEmittedCount)
-  - : Eine positive Ganzzahl, die die Gesamtzahl der Audiosamples und/oder Videoframes angibt, die aus dem Jitter-Puffer herausgekommen sind.
+  - : Eine positive ganze Zahl, die angibt, wie viele Audiosamples und/oder Videoframes den Jitter-Puffer insgesamt verlassen haben.
 - [`jitterBufferMinimumDelay`](/de/docs/Web/API/RTCInboundRtpStreamStats/jitterBufferMinimumDelay)
-  - : Eine Zahl, die die minimale Verzögerung angibt, die nur basierend auf den Netzwerkeigenschaften wie Jitter und Paketverlust erreicht werden könnte.
+  - : Eine Zahl, die die minimale Verzögerung angibt, die allein aufgrund von Netzwerkeigenschaften wie Jitter und Paketverlust erreichbar sein könnte.
 - [`jitterBufferTargetDelay`](/de/docs/Web/API/RTCInboundRtpStreamStats/jitterBufferTargetDelay)
-  - : Eine Zahl, die die akkumulierte Ziel-Jitter-Puffer-Verzögerung angibt.
+  - : Eine Zahl, die die aufsummierte Zielverzögerung des Jitter-Puffers angibt.
 - [`keyFramesDecoded`](/de/docs/Web/API/RTCInboundRtpStreamStats/keyFramesDecoded)
-  - : Eine positive Ganzzahl, die die Gesamtanzahl der erfolgreich decodierten Keyframes für diesen RTP-Medienstream angibt.
-    _Nicht definiert für Audiostreams._
+  - : Eine positive ganze Zahl, die angibt, wie viele Keyframes für diesen RTP-Medienstream insgesamt erfolgreich dekodiert wurden.
+    _Für Audiostreams nicht definiert._
 - [`lastPacketReceivedTimestamp`](/de/docs/Web/API/RTCInboundRtpStreamStats/lastPacketReceivedTimestamp)
-  - : Ein [`DOMHighResTimeStamp`](/de/docs/Web/API/DOMHighResTimeStamp), der die Zeit angibt, zu der das letzte Paket für diese Quelle empfangen wurde.
-    Die [`timestamp`](/de/docs/Web/API/RTCInboundRtpStreamStats/timestamp) Eigenschaft hingegen gibt die Zeit an, zu der das Statistikobjekt erstellt wurde.
+  - : Ein [`DOMHighResTimeStamp`](/de/docs/Web/API/DOMHighResTimeStamp), der angibt, wann das letzte Paket für diese Quelle empfangen wurde.
+    Die Eigenschaft [`timestamp`](/de/docs/Web/API/RTCInboundRtpStreamStats/timestamp) gibt dagegen an, wann das Statistikobjekt erstellt wurde.
 - [`mid`](/de/docs/Web/API/RTCInboundRtpStreamStats/mid)
-  - : Eine Zeichenkette, die die Paarung von Quelle und Ziel des Streams des Transceivers eindeutig identifiziert.
-    Dies ist der Wert der entsprechenden [`RTCRtpTransceiver.mid`](/de/docs/Web/API/RTCRtpTransceiver/mid), es sei denn, dieser ist null, in diesem Fall ist die Statistik-Eigenschaft nicht vorhanden.
+  - : Ein String, der die Zuordnung von Quelle und Ziel des Transceiver-Streams eindeutig identifiziert.
+    Dies ist der Wert der entsprechenden Eigenschaft [`RTCRtpTransceiver.mid`](/de/docs/Web/API/RTCRtpTransceiver/mid). Ist dieser Wert null, ist die Statistikeigenschaft nicht vorhanden.
 - [`packetsDiscarded`](/de/docs/Web/API/RTCInboundRtpStreamStats/packetsDiscarded)
-  - : Eine positive Ganzzahl, die die Gesamtanzahl der RTP-Pakete angibt, die aufgrund von später oder zu früh erfolgter Ankunft durch den Jitter-Puffer verworfen wurden.
-- [`pauseCount`](/de/docs/Web/API/RTCInboundRtpStreamStats/pauseCount) {{experimental_inline}}
-  - : Eine positive Ganzzahl, die die Anzahl der Video-Pausen angibt, die dieser Empfänger erlebt hat.
-    _Nicht definiert für Audiostreams._
+  - : Eine positive ganze Zahl, die angibt, wie viele RTP-Pakete der Jitter-Puffer aufgrund zu früher oder zu später Ankunft insgesamt verworfen hat.
+- [`pauseCount`](/de/docs/Web/API/RTCInboundRtpStreamStats/pauseCount)
+  - : Eine positive ganze Zahl, die angibt, wie viele Videopausen bei diesem Receiver aufgetreten sind.
+    _Für Audiostreams nicht definiert._
 - [`playoutId`](/de/docs/Web/API/RTCInboundRtpStreamStats/playoutId) {{experimental_inline}}
-  - : Eine Zeichenkette, die die entsprechende [`RTCAudioPlayoutStats`](/de/docs/Web/API/RTCAudioPlayoutStats) für einen Audiostream identifiziert.
-    _Nicht definiert für Videostreams._
+  - : Ein String, der die zugehörigen [`RTCAudioPlayoutStats`](/de/docs/Web/API/RTCAudioPlayoutStats) für einen Audiostream identifiziert.
+    _Für Videostreams nicht definiert._
 - [`remoteId`](/de/docs/Web/API/RTCInboundRtpStreamStats/remoteId)
-  - : Eine Zeichenkette, die das [`RTCRemoteOutboundRtpStreamStats`](/de/docs/Web/API/RTCRemoteOutboundRtpStreamStats) Objekt identifiziert, das Statistiken für den entfernten Peer für diese gleiche SSRC bereitstellt.
-    Diese ID ist über mehrere Aufrufe von `getStats()` hinweg stabil.
+  - : Ein String, der das [`RTCRemoteOutboundRtpStreamStats`](/de/docs/Web/API/RTCRemoteOutboundRtpStreamStats)-Objekt identifiziert, das Statistiken für die Gegenstelle zu derselben SSRC bereitstellt.
+    Diese ID bleibt über mehrere Aufrufe von `getStats()` hinweg unverändert.
 - [`removedSamplesForAcceleration`](/de/docs/Web/API/RTCInboundRtpStreamStats/removedSamplesForAcceleration)
-  - : Eine positive Ganzzahl, die die Anzahl der entfernten Samples angibt, um die Wiedergabe aus dem Jitter-Puffer zu beschleunigen.
-    _Nicht definiert für Videostreams._
+  - : Eine positive ganze Zahl, die angibt, wie viele Samples entfernt wurden, um die Wiedergabe aus dem Jitter-Puffer zu beschleunigen.
+    _Für Videostreams nicht definiert._
 - [`silentConcealedSamples`](/de/docs/Web/API/RTCInboundRtpStreamStats/silentConcealedSamples)
-  - : Eine positive Ganzzahl, die die Anzahl der stummgeschalteten, verdeckten Samples angibt.
-    _Nicht definiert für Videostreams._
+  - : Eine positive ganze Zahl, die angibt, wie viele Samples durch Stille ersetzt wurden.
+    _Für Videostreams nicht definiert._
 - [`totalAssemblyTime`](/de/docs/Web/API/RTCInboundRtpStreamStats/totalAssemblyTime) {{experimental_inline}}
-  - : Eine Zahl, die die gesamte Zeit angibt, die zum Zusammenstellen von erfolgreich decodierten Videoframes benötigt wurde, die in mehreren RTP-Paketen transportiert wurden, in Sekunden.
-    _Nicht definiert für Audiostreams._
+  - : Eine Zahl, die die Gesamtzeit in Sekunden angibt, die für das Zusammensetzen erfolgreich dekodierter Videoframes aufgewendet wurde, die in mehreren RTP-Paketen übertragen wurden.
+    _Für Audiostreams nicht definiert._
 - [`totalAudioEnergy`](/de/docs/Web/API/RTCInboundRtpStreamStats/totalAudioEnergy)
-  - : Eine Zahl, die die gesamte Audioenergie der empfangenen Spur über die Lebensdauer des Statistikobjekts darstellt.
-    _Nicht definiert für Videostreams._
+  - : Eine Zahl, die die gesamte Audioenergie des empfangenen Tracks über die Lebensdauer des Statistikobjekts angibt.
+    _Für Videostreams nicht definiert._
 - [`totalDecodeTime`](/de/docs/Web/API/RTCInboundRtpStreamStats/totalDecodeTime)
-  - : Eine Zahl, die die gesamte Zeit angibt, die zum Decodieren von Frames in diesem Stream benötigt wurde, in Sekunden.
-    _Nicht definiert für Audiostreams._
-- [`totalFreezesDuration`](/de/docs/Web/API/RTCInboundRtpStreamStats/totalFreezesDuration) {{experimental_inline}}
-  - : Eine positive Zahl, die die gesamte Zeit angibt, die der Stream eingefroren war, in Sekunden.
-    _Nicht definiert für Audiostreams._
+  - : Eine Zahl, die die insgesamt für das Dekodieren von Frames in diesem Stream aufgewendete Zeit in Sekunden angibt.
+    _Für Audiostreams nicht definiert._
+- [`totalFreezesDuration`](/de/docs/Web/API/RTCInboundRtpStreamStats/totalFreezesDuration)
+  - : Eine positive Zahl, die die Gesamtdauer in Sekunden angibt, während der das Bild des Streams eingefroren war.
+    _Für Audiostreams nicht definiert._
 - [`totalInterFrameDelay`](/de/docs/Web/API/RTCInboundRtpStreamStats/totalInterFrameDelay)
-  - : Eine positive Zahl, die die gesamte Zeit angibt, die zwischen aufeinanderfolgend gerenderten Frames verbracht wurde, unmittelbar nachdem ein Frame gerendert wurde.
-    _Nicht definiert für Audiostreams._
-- [`totalPausesDuration`](/de/docs/Web/API/RTCInboundRtpStreamStats/totalPausesDuration) {{experimental_inline}}
-  - : Eine positive Zahl, die die gesamte Zeit angibt, die der Stream mit pausiertem Video verbracht hat, in Sekunden.
-    _Nicht definiert für Audiostreams._
+  - : Eine positive Zahl, die die aufsummierte Zeit zwischen aufeinanderfolgend dargestellten Frames angibt. Sie wird jeweils unmittelbar nach der Darstellung eines Frames erfasst.
+    _Für Audiostreams nicht definiert._
+- [`totalPausesDuration`](/de/docs/Web/API/RTCInboundRtpStreamStats/totalPausesDuration)
+  - : Eine positive Zahl, die die Gesamtdauer der Videopausen im Stream in Sekunden angibt.
+    _Für Audiostreams nicht definiert._
 - [`totalProcessingDelay`](/de/docs/Web/API/RTCInboundRtpStreamStats/totalProcessingDelay)
-  - : Eine positive Zahl, die die gesamte Zeit angibt, die mit der Verarbeitung von Audio- oder Videosamples verbracht wurde, in Sekunden.
+  - : Eine positive Zahl, die die insgesamt für die Verarbeitung von Audio- oder Videosamples aufgewendete Zeit in Sekunden angibt.
 - [`totalSamplesDuration`](/de/docs/Web/API/RTCInboundRtpStreamStats/totalSamplesDuration)
   - : Eine positive Zahl, die die Gesamtdauer aller empfangenen Samples in Sekunden angibt.
-    _Nicht definiert für Videostreams._
+    _Für Videostreams nicht definiert._
 - [`totalSamplesReceived`](/de/docs/Web/API/RTCInboundRtpStreamStats/totalSamplesReceived)
-  - : Eine positive Ganzzahl, die die Gesamtanzahl der auf diesem Stream empfangenen Samples angibt.
-    _Nicht definiert für Videostreams._
+  - : Eine positive ganze Zahl, die angibt, wie viele Samples über diesen Stream insgesamt empfangen wurden.
+    _Für Videostreams nicht definiert._
 - [`totalSquaredInterFrameDelay`](/de/docs/Web/API/RTCInboundRtpStreamStats/totalSquaredInterFrameDelay)
-  - : Eine positive Zahl, die die Summe der Quadrate der Inter-Frame-Verzögerungen zwischen aufeinanderfolgend gerenderten Frames angibt, unmittelbar nachdem ein Frame gerendert wurde.
-    _Nicht definiert für Audiostreams._
+  - : Eine positive Zahl, die die Summe der quadrierten Verzögerungen zwischen aufeinanderfolgend dargestellten Frames angibt. Sie wird jeweils unmittelbar nach der Darstellung eines Frames erfasst.
+    _Für Audiostreams nicht definiert._
 - [`trackIdentifier`](/de/docs/Web/API/RTCInboundRtpStreamStats/trackIdentifier)
-  - : Eine Zeichenkette, die den [`id`](/de/docs/Web/API/MediaStreamTrack/id) Wert des `MediaStreamTrack` bereitstellt, der mit dem einkommenden Stream verbunden ist.
+  - : Ein String mit dem Wert der Eigenschaft [`id`](/de/docs/Web/API/MediaStreamTrack/id) des `MediaStreamTrack`, der dem eingehenden Stream zugeordnet ist.
 
-### Nur lokal gemessene Werte
+### Ausschließlich lokal erhobene Messwerte
 
-Diese Eigenschaften werden lokal berechnet und sind nur für das Gerät verfügbar, das den Medienstream empfängt.
-Ihr Hauptzweck ist die Untersuchung der Fehlerresistenz der Verbindung, da sie Informationen zu verlorenen Paketen, verlorenen Frames und zur Kompression der Daten bereitstellen.
+Diese Eigenschaften werden lokal berechnet und sind nur auf dem Gerät verfügbar, das den Medienstream empfängt.
+Sie dienen hauptsächlich dazu, die Robustheit der Verbindung gegenüber Fehlern zu untersuchen, da sie Informationen über verlorene Pakete, verlorene Frames und den Komprimierungsgrad der Daten liefern.
 
 - [`nackCount`](/de/docs/Web/API/RTCInboundRtpStreamStats/nackCount)
-  - : Eine Zahl, die angibt, wie oft der Empfänger den Sender benachrichtigt hat, dass ein oder mehrere RTP-Pakete verloren gegangen sind, indem ein Negative ACKnowledgement (NACK, auch "Generic NACK" genannt) Paket an den Sender gesendet wurde. Dieser Wert ist nur für den Empfänger verfügbar.
+  - : Eine Zahl, die angibt, wie oft der Receiver den Sender durch Senden eines Negative-ACKnowledgement-Pakets (NACK, auch „Generic NACK“ genannt) darüber informiert hat, dass ein oder mehrere RTP-Pakete verloren gegangen sind. Dieser Wert ist nur für den Receiver verfügbar.
 - [`qpSum`](/de/docs/Web/API/RTCInboundRtpStreamStats/qpSum)
-  - : Eine positive Ganzzahl, die die Summe der QP-Werte für jedes bisher von diesem RTP-Empfänger decodierte Frame auf der durch dieses Statistikobjekt beschriebenen Videospur bereitstellt.
-    _Nur gültig für Videostreams._
+  - : Eine positive ganze Zahl, die die Summe der QP-Werte aller Frames angibt, die dieser RTP-Receiver bisher auf dem von diesem Statistikobjekt beschriebenen Videotrack dekodiert hat.
+    _Nur für Videostreams gültig._
 
-### Statistiken, die beim Empfänger eines RTP-Streams gemessen werden
+### Am Receiver eines RTP-Streams erhobene Statistiken
 
 <!-- RTCReceivedRtpStreamStats -->
 
-Diese Statistiken werden am Empfangsende eines RTP-Streams gemessen, unabhängig davon, ob es sich um ein lokales oder entferntes Ende handelt.
+Diese Statistiken werden am Empfangsende eines RTP-Streams erhoben, unabhängig davon, ob es sich um die lokale Seite oder die Gegenstelle handelt.
 
 - [`packetsReceived`](/de/docs/Web/API/RTCInboundRtpStreamStats/packetsReceived)
-  - : Die Gesamtanzahl der empfangenen RTP-Pakete für diese [synchronisierende Quelle (SSRC)](/de/docs/Web/API/RTCInboundRtpStreamStats/ssrc), einschließlich Übertragungen.
+  - : Die Gesamtzahl der für diese [Synchronisierungsquelle (SSRC)](/de/docs/Web/API/RTCInboundRtpStreamStats/ssrc) empfangenen RTP-Pakete, einschließlich erneuter Übertragungen.
 - [`packetsLost`](/de/docs/Web/API/RTCInboundRtpStreamStats/packetsLost)
-  - : Die Gesamtanzahl der verlorenen RTP-Pakete für diese [synchronisierende Quelle (SSRC)](/de/docs/Web/API/RTCInboundRtpStreamStats/ssrc).
-    Beachten Sie, dass dies negativ sein kann, da mehr Pakete empfangen werden können, als der Empfänger erwartet.
+  - : Die Gesamtzahl der für diese [Synchronisierungsquelle (SSRC)](/de/docs/Web/API/RTCInboundRtpStreamStats/ssrc) verlorenen RTP-Pakete.
+    Beachten Sie, dass dieser Wert negativ sein kann, da mehr Pakete empfangen werden können, als der Receiver erwartet.
 - [`jitter`](/de/docs/Web/API/RTCInboundRtpStreamStats/jitter)
-  - : Paketjitter für diese [synchronisierende Quelle (SSRC)](/de/docs/Web/API/RTCInboundRtpStreamStats/ssrc), gemessen in Sekunden.
+  - : Der Paket-Jitter für diese [Synchronisierungsquelle (SSRC)](/de/docs/Web/API/RTCInboundRtpStreamStats/ssrc), gemessen in Sekunden.
 
-### Gemeinsame RTP-Stream-Statistiken
+### Allgemeine RTP-Stream-Statistiken
 
 <!-- RTCRtpStreamStats -->
 
 - [`codecId`](/de/docs/Web/API/RTCInboundRtpStreamStats/codecId)
-  - : Eine Zeichenkette, die das Objekt eindeutig identifiziert, das überprüft wurde, um das [`RTCCodecStats`](/de/docs/Web/API/RTCCodecStats) Objekt zu erstellen, das mit diesem {{Glossary("RTP", "RTP")}} Stream verbunden ist.
+  - : Ein String, der das Objekt eindeutig identifiziert, das zur Erstellung des mit diesem {{Glossary("RTP", "RTP")}}-Stream verknüpften [`RTCCodecStats`](/de/docs/Web/API/RTCCodecStats)-Objekts untersucht wurde.
 - [`kind`](/de/docs/Web/API/RTCInboundRtpStreamStats/kind)
-  - : Eine Zeichenkette, die angibt, ob der mit dem Stream verbundene [`MediaStreamTrack`](/de/docs/Web/API/MediaStreamTrack) ein Audio- oder Videotrack ist.
+  - : Ein String, der angibt, ob der mit dem Stream verknüpfte [`MediaStreamTrack`](/de/docs/Web/API/MediaStreamTrack) ein Audio- oder ein Videotrack ist.
 - [`ssrc`](/de/docs/Web/API/RTCInboundRtpStreamStats/ssrc)
-  - : Die 32-Bit-Ganzzahl, die die Quelle der RTP-Pakete identifiziert, die dieses Objekt bereitstellt.
-    Dieser Wert wird gemäß der {{RFC(3550)}} Spezifikation generiert.
+  - : Die 32-Bit-Ganzzahl, die die Quelle der RTP-Pakete identifiziert, über die dieses Objekt Auskunft gibt.
+    Dieser Wert wird gemäß der Spezifikation {{RFC(3550)}} erzeugt.
 - [`transportId`](/de/docs/Web/API/RTCInboundRtpStreamStats/transportId)
-  - : Eine Zeichenkette, die das Objekt eindeutig identifiziert, das überprüft wurde, um das [`RTCTransportStats`](/de/docs/Web/API/RTCTransportStats) Objekt zu erstellen, das mit diesem RTP-Stream verbunden ist.
+  - : Ein String, der das Objekt eindeutig identifiziert, das zur Erstellung des mit diesem RTP-Stream verknüpften [`RTCTransportStats`](/de/docs/Web/API/RTCTransportStats)-Objekts untersucht wurde.
 
 ### Allgemeine Instanzeigenschaften
 
@@ -168,11 +168,11 @@ Die folgenden Eigenschaften sind allen WebRTC-Statistikobjekten gemeinsam.
 <!-- RTCStats -->
 
 - [`id`](/de/docs/Web/API/RTCInboundRtpStreamStats/id)
-  - : Eine Zeichenkette, die das Objekt eindeutig identifiziert, das überwacht wird, um diesen Satz von Statistiken zu erstellen.
+  - : Ein String, der das überwachte Objekt, für das diese Statistiken erstellt werden, eindeutig identifiziert.
 - [`timestamp`](/de/docs/Web/API/RTCInboundRtpStreamStats/timestamp)
-  - : Ein [`DOMHighResTimeStamp`](/de/docs/Web/API/DOMHighResTimeStamp) Objekt, das den Zeitpunkt angibt, zu dem die Probe für dieses Statistikobjekt genommen wurde.
+  - : Ein [`DOMHighResTimeStamp`](/de/docs/Web/API/DOMHighResTimeStamp)-Objekt, das angibt, wann die Messung für dieses Statistikobjekt durchgeführt wurde.
 - [`type`](/de/docs/Web/API/RTCInboundRtpStreamStats/type)
-  - : Eine Zeichenkette mit dem Wert `"inbound-rtp"`, die angibt, welche Art von Statistiken das Objekt enthält.
+  - : Ein String mit dem Wert `"inbound-rtp"`, der die Art der im Objekt enthaltenen Statistiken angibt.
 
 ## Spezifikationen
 

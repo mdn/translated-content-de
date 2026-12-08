@@ -3,12 +3,12 @@ title: "CSSMathMax: CSSMathMax()-Konstruktor"
 short-title: CSSMathMax()
 slug: Web/API/CSSMathMax/CSSMathMax
 l10n:
-  sourceCommit: 793b293c6c43b480bf060c2f98ca9240712f461e
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-{{SeeCompatTable}}{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
+{{APIRef("CSS Typed Object Model API")}} {{AvailableInWorkers}}
 
-Der **`CSSMathMax()`**-Konstruktor erstellt ein neues [`CSSMathMax`](/de/docs/Web/API/CSSMathMax)-Objekt, das die CSS-{{CSSXref('max', 'max()')}}-Funktion repräsentiert.
+Der **`CSSMathMax()`**-Konstruktor erstellt ein neues [`CSSMathMax`](/de/docs/Web/API/CSSMathMax)-Objekt, das die CSS-Funktion {{CSSXref('max', 'max()')}} repräsentiert.
 
 ## Syntax
 
@@ -28,13 +28,13 @@ new CSSMathMax(arg1, arg2, /* …, */ argN)
 - `SyntaxError` [`DOMException`](/de/docs/Web/API/DOMException)
   - : Wird ausgelöst, wenn keine Argumente übergeben werden.
 - {{jsxref("TypeError")}}
-  - : Wird ausgelöst, wenn `arg1`, …, `argN` inkompatible Typen haben (zum Beispiel eine Mischung aus einem {{cssxref('length')}} und einem {{cssxref('angle')}}), sodass ein gemeinsamer Typ für den Vergleich nicht bestimmt werden kann.
+  - : Wird ausgelöst, wenn `arg1`, …, `argN` inkompatible Typen haben (beispielsweise wenn ein {{cssxref('length')}}-Wert mit einem {{cssxref('angle')}}-Wert kombiniert wird), sodass kein gemeinsamer Typ für den Vergleich bestimmt werden kann.
 
 ## Beispiele
 
 ### Grundlegende Verwendung
 
-Der folgende Code erstellt eine `CSSMathMax`-Instanz aus drei Werten und liest anschließend die `operator`- und `values`-Eigenschaften aus.
+Der folgende Code erstellt eine `CSSMathMax`-Instanz aus drei Werten und liest anschließend ihre Eigenschaften `operator` und `values` aus.
 
 ```js
 const max = new CSSMathMax(CSS.px(10), CSS.em(5), CSS.percent(50));
@@ -47,7 +47,8 @@ console.log(max.values[0]); // CSSUnitValue {value: 10, unit: "px"}
 
 ### Umgang mit inkompatiblen Typen
 
-Der Konstruktor wirft einen `TypeError`, wenn die Werte nicht auf einen kompatiblen Typ auflösbar sind. Im folgenden Code mischen wir eine Länge mit einer Zeit und protokollieren den Fehler.
+Der Konstruktor löst einen `TypeError` aus, wenn die Werte nicht in einen kompatiblen Typ aufgelöst werden können.
+Im folgenden Code kombinieren wir einen Längenwert mit einem Zeitwert und protokollieren den Fehler.
 
 ```js
 try {
@@ -59,9 +60,9 @@ try {
 }
 ```
 
-### Leere Argumente
+### Keine Argumente
 
-Der Konstruktor wirft einen `SyntaxError`, wenn er ohne Argumente aufgerufen wird.
+Der Konstruktor löst einen `SyntaxError` aus, wenn er ohne Argumente aufgerufen wird.
 
 ```js
 try {

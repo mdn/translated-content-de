@@ -3,20 +3,21 @@ title: "ClipboardItem: types-Eigenschaft"
 short-title: types
 slug: Web/API/ClipboardItem/types
 l10n:
-  sourceCommit: eaa5b39f80d5fac0e5bf182679dc658b7083d15b
+  sourceCommit: 4acc43a772dcd147cc64df2d384b139f7ef0937c
 ---
 
 {{APIRef("Clipboard API")}} {{securecontext_header}}
 
-Die schreibgeschützte **`types`**-Eigenschaft der [`ClipboardItem`](/de/docs/Web/API/ClipboardItem)-Schnittstelle gibt ein {{jsxref("Array")}} von {{Glossary("MIME_type", "MIME-Typen")}} zurück, die innerhalb des [`ClipboardItem`](/de/docs/Web/API/ClipboardItem) verfügbar sind.
+Die schreibgeschützte Eigenschaft **`types`** der Schnittstelle [`ClipboardItem`](/de/docs/Web/API/ClipboardItem) gibt ein {{jsxref("Array")}} der im [`ClipboardItem`](/de/docs/Web/API/ClipboardItem) verfügbaren {{Glossary("MIME_type", "MIME-Typen")}} zurück.
 
 ## Wert
 
 Ein {{jsxref("Array")}} der verfügbaren {{Glossary("MIME_type", "MIME-Typen")}}.
+[Benutzerdefinierte Formate](/de/docs/Web/API/Clipboard_API#custom_clipboard_formats) sind mit ihrem Präfix `"web "` enthalten, beispielsweise `"web text/x-my-format"`.
 
 ## Beispiele
 
-Im untenstehenden Beispiel geben wir alle Elemente in der Zwischenablage über die [`Clipboard.read()`](/de/docs/Web/API/Clipboard/read)-Methode zurück, überprüfen dann die `types`-Eigenschaft auf verfügbare Typen, bevor wir die [`ClipboardItem.getType()`](/de/docs/Web/API/ClipboardItem/getType)-Methode verwenden, um jedes Datenelement als [`Blob`](/de/docs/Web/API/Blob) zurückzugeben. Wenn für den angegebenen Typ keine Inhalte in der Zwischenablage gefunden werden, wird ein Fehler zurückgegeben.
+Im folgenden Beispiel werden zunächst alle Elemente aus der Zwischenablage mit der Methode [`Clipboard.read()`](/de/docs/Web/API/Clipboard/read) abgerufen. Anschließend wird anhand der Eigenschaft `types` geprüft, welche Typen verfügbar sind. Mit der Methode [`ClipboardItem.getType()`](/de/docs/Web/API/ClipboardItem/getType) wird dann jedes Datenelement als [`Blob`](/de/docs/Web/API/Blob) zurückgegeben. Wenn für den angegebenen Typ kein Inhalt in der Zwischenablage gefunden wird, wird ein Fehler zurückgegeben.
 
 ```js
 async function getClipboardContents() {
@@ -46,4 +47,4 @@ async function getClipboardContents() {
 ## Siehe auch
 
 - [Clipboard API](/de/docs/Web/API/Clipboard_API)
-- [Artikel zur Bildunterstützung für Asynchrone Zwischenablage](https://web.dev/articles/async-clipboard)
+- [Artikel zur Unterstützung von Bildern in der Async Clipboard API](https://web.dev/articles/async-clipboard)

@@ -1,21 +1,21 @@
 ---
-title: "RTCInboundRtpStreamStats: totalFreezesDuration Eigenschaft"
+title: "RTCInboundRtpStreamStats: Eigenschaft totalFreezesDuration"
 short-title: totalFreezesDuration
 slug: Web/API/RTCInboundRtpStreamStats/totalFreezesDuration
 l10n:
-  sourceCommit: a4fcf79b60471db6f148fa4ba36f2cdeafbbeb70
+  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
 ---
 
-{{APIRef("WebRTC")}}{{SeeCompatTable}}
+{{APIRef("WebRTC")}}
 
-Die Eigenschaft **`totalFreezesDuration`** des [`RTCRemoteInboundRtpStreamStats`](/de/docs/Web/API/RTCRemoteInboundRtpStreamStats)-Wörterbuchs gibt die gesamte Zeit an, die das Video in diesem Stream eingefroren war, in Sekunden.
+Die Eigenschaft **`totalFreezesDuration`** des Dictionaries [`RTCRemoteInboundRtpStreamStats`](/de/docs/Web/API/RTCRemoteInboundRtpStreamStats) gibt in Sekunden an, wie lange das Video in diesem Stream insgesamt eingefroren war.
 
-Ein Freeze wird gezählt, wenn das Intervall zwischen zwei gerenderten Frames gleich oder größer ist als die größere der beiden Zeiten: "dreimal die durchschnittliche Dauer" oder "der Durchschnitt + 150 ms". Die zwischen den Frames benötigte Zeit wird zur `totalFreezesDuration` addiert.
+Ein Einfrieren wird gezählt, wenn das Intervall zwischen zwei gerenderten Frames mindestens so groß ist wie der größere der beiden Werte „das Dreifache der durchschnittlichen Dauer“ und „die durchschnittliche Dauer + 150 ms“. Die Zeit zwischen den Frames wird zu `totalFreezesDuration` addiert.
 
-Die durchschnittliche Einfrierdauer kann mit `totalFreezesDuration / freezeCount` berechnet werden.
+Die durchschnittliche Dauer eines Einfrierens lässt sich mit `totalFreezesDuration / freezeCount` berechnen.
 
 > [!NOTE]
-> Die Eigenschaft ist für Audiostreams undefiniert.
+> Für Audiostreams ist diese Eigenschaft nicht definiert.
 
 ## Wert
 
