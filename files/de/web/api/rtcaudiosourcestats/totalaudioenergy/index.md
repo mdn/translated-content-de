@@ -1,26 +1,27 @@
 ---
-title: "RTCAudioSourceStats: totalAudioEnergy-Eigenschaft"
+title: "RTCAudioSourceStats: Eigenschaft totalAudioEnergy"
 short-title: totalAudioEnergy
 slug: Web/API/RTCAudioSourceStats/totalAudioEnergy
 l10n:
-  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
+  sourceCommit: 4c23de03632aa63d3de45b736aff5fb86ec42bda
 ---
 
 {{APIRef("WebRTC")}}
 
-Die **`totalAudioEnergy`**-Eigenschaft des [`RTCAudioSourceStats`](/de/docs/Web/API/RTCAudioSourceStats)-Dictionary gibt die gesamte Audioenergie der Medienquelle über die Lebensdauer dieses Statistikobjekts an.
-
-Die Gesamtenergie über einen bestimmten Zeitraum lässt sich ermitteln, indem die Werte dieser Eigenschaft aus zwei verschiedenen `getStats()`-Aufrufen voneinander subtrahiert werden.
+Die Eigenschaft **`totalAudioEnergy`** des [`RTCAudioSourceStats`](/de/docs/Web/API/RTCAudioSourceStats)-Dictionaries gibt die gesamte Audioenergie der Medienquelle während der Lebensdauer dieses Statistikobjekts an.
 
 > [!NOTE]
 > Informationen zur Audioenergie von Tracks aus entfernten Quellen finden Sie unter [`RTCInboundRtpStreamStats.totalAudioEnergy`](/de/docs/Web/API/RTCInboundRtpStreamStats/totalAudioEnergy).
 
 ## Wert
 
-Eine Zahl, die durch Summieren der Energie jedes Samples über die Lebensdauer dieses Statistikobjekts berechnet wird.
+Eine Zahl.
 
-Die Energie jedes Samples wird berechnet, indem sein Wert durch den höchsten darstellbaren Intensitätswert geteilt, das Ergebnis quadriert und anschließend mit der Dauer des Samples in Sekunden multipliziert wird.
-Dies wird durch die folgende Gleichung dargestellt:
+## Beschreibung
+
+Der Wert von `totalAudioEnergy` ist die Summe der Energie aller Audiosamples (jeweils eine einzelne Messung des Schallpegels), die die Medienquelle während der Lebensdauer dieses Statistikobjekts erzeugt hat.
+
+Um die Energie eines Samples zu berechnen, teilen Sie dessen Wert durch den größten darstellbaren Amplitudenwert, also den höchsten Wert, den das Audioformat darstellen kann. Quadrieren Sie anschließend das Ergebnis und multiplizieren Sie es mit der Dauer des Samples in Sekunden. In der folgenden Gleichung steht `sample_level` für den Wert des Samples, `max_level` für den größten darstellbaren Amplitudenwert und `duration` für die Dauer des Samples in Sekunden:
 
 <!-- prettier-ignore-start -->
 <math display="block">
@@ -28,7 +29,9 @@ Dies wird durch die folgende Gleichung dargestellt:
 </math>
 <!-- prettier-ignore-end -->
 
-Wenn mehrere Audiokanäle verwendet werden, bezieht sich die Audioenergie eines Samples auf die höchste Energie aller Kanäle.
+Wenn das Audio mehr als einen Kanal hat, entspricht die Energie eines Samples dem höchsten Energiewert unter seinen Kanälen.
+
+Da es sich um einen fortlaufend aufsummierten Wert handelt, können Sie die Energie für einen bestimmten Zeitraum ermitteln, indem Sie die Werte aus zwei verschiedenen Aufrufen von [`getStats()`](/de/docs/Web/API/RTCPeerConnection/getStats) voneinander subtrahieren. Zusammen mit [`totalSamplesDuration`](/de/docs/Web/API/RTCAudioSourceStats/totalSamplesDuration) können Sie den Wert außerdem verwenden, um den durchschnittlichen Audiopegel während der Lebensdauer des Statistikobjekts oder zwischen zwei Aufrufen von `getStats()` zu berechnen. Die Formeln finden Sie in der [Beschreibung von `RTCAudioSourceStats`](/de/docs/Web/API/RTCAudioSourceStats#description).
 
 ## Spezifikationen
 
