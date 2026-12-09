@@ -2,37 +2,35 @@
 title: DelegatedInkTrailPresenter
 slug: Web/API/DelegatedInkTrailPresenter
 l10n:
-  sourceCommit: f336c5b6795a562c64fe859aa9ee2becf223ad8a
+  sourceCommit: 582aff2ccdae0b5b3a2256d394cae821f4e840b2
 ---
 
 {{APIRef("Ink API")}}{{SeeCompatTable}}
 
-Die **`DelegatedInkTrailPresenter`**-Schnittstelle der [Ink API](/de/docs/Web/API/Ink_API) ermöglicht es, dem Betriebssystem-Kompositor anzuleiten, Tintenstriche zwischen der Dispatching von Zeigerereignissen zu rendern.
+Die **`DelegatedInkTrailPresenter`**-Schnittstelle der [Ink API](/de/docs/Web/API/Ink_API) ermöglicht es, den Compositor auf Betriebssystemebene anzuweisen, Freihandstriche zwischen der Zustellung von Pointer-Events zu rendern.
 
 {{InheritanceDiagram}}
 
 ## Instanzeigenschaften
 
-- [`expectedImprovement`](/de/docs/Web/API/DelegatedInkTrailPresenter/expectedImprovement) {{Deprecated_Inline}} {{Non-standard_Inline}} {{ReadOnlyInline}}
-  - : Gibt einen Wert in Millisekunden zurück, der die erwartete Latenzverbesserung beim Einsatz dieses Presenters angibt.
 - [`presentationArea`](/de/docs/Web/API/DelegatedInkTrailPresenter/presentationArea) {{Experimental_Inline}} {{ReadOnlyInline}}
-  - : Gibt das [`Element`](/de/docs/Web/API/Element) zurück, in dem das Rendern der Tintenstriche beschränkt ist.
+  - : Gibt das [`Element`](/de/docs/Web/API/Element) zurück, auf dessen Bereich das Rendern von Freihandstrichen beschränkt ist.
 
 ## Instanzmethoden
 
 - [`updateInkTrailStartPoint()`](/de/docs/Web/API/DelegatedInkTrailPresenter/updateInkTrailStartPoint) {{Experimental_Inline}}
-  - : Übergibt das [`PointerEvent`](/de/docs/Web/API/PointerEvent), das als letzter Rendering-Punkt für das aktuelle Bild genutzt wurde, damit der Betriebssystem-Kompositor eine delegierte Tintenspur vor dem nächsten Zeigerereignis rendern kann.
+  - : Übergibt das [`PointerEvent`](/de/docs/Web/API/PointerEvent), das als letzter Rendering-Punkt für den aktuellen Frame verwendet wurde. Dadurch kann der Compositor auf Betriebssystemebene eine delegierte Freihandspur rendern, bevor das nächste Pointer-Event zugestellt wird.
 
 ## Beispiel
 
-In diesem Beispiel zeichnen wir eine Spur auf eine 2D-Leinwand. Zu Beginn des Codes rufen wir [`Ink.requestPresenter()`](/de/docs/Web/API/Ink/requestPresenter) auf, übergeben die Leinwand als Präsentationsbereich und speichern das zurückgegebene Versprechen in der Variablen `presenter`.
+In diesem Beispiel zeichnen wir eine Spur auf einen 2D-Canvas. Zu Beginn des Codes rufen wir [`Ink.requestPresenter()`](/de/docs/Web/API/Ink/requestPresenter) auf, übergeben den Canvas als Rendering-Bereich und speichern das zurückgegebene Promise in der Variablen `presenter`.
 
-Später, im `pointermove`-Ereignislistener, wird die neue Position des Spurkopfes jedes Mal auf die Leinwand gezeichnet, wenn das Ereignis ausgelöst wird. Darüber hinaus wird die Methode [`updateInkTrailStartPoint()`](/de/docs/Web/API/DelegatedInkTrailPresenter/updateInkTrailStartPoint) des `DelegatedInkTrailPresenter`-Objekts aufgerufen, das zurückgegeben wird, wenn das `presenter`-Versprechen erfüllt wird; dieses wird übergeben:
+Später wird im Event-Listener für `pointermove` bei jedem Auftreten des Events die neue Position der Spurspitze auf den Canvas gezeichnet. Außerdem wird am `DelegatedInkTrailPresenter`-Objekt, das bei Erfüllung des Promise `presenter` zurückgegeben wird, die Methode [`updateInkTrailStartPoint()`](/de/docs/Web/API/DelegatedInkTrailPresenter/updateInkTrailStartPoint) aufgerufen. Ihr werden folgende Werte übergeben:
 
-- Der letzte vertrauenswürdige Zeigerereignis, der den Rendering-Punkt für das aktuelle Bild darstellt.
-- Ein `style`-Objekt, das Farb- und Durchmessereinstellungen enthält.
+- Das letzte vertrauenswürdige Pointer-Event, das den Rendering-Punkt für den aktuellen Frame repräsentiert.
+- Ein `style`-Objekt mit Einstellungen für Farbe und Durchmesser.
 
-Das Ergebnis ist, dass eine delegierte Tintenlinie, in dem angegebenen Stil, vor dem Standard-Browser-Rendering im Auftrag der App gezeichnet wird, bis zum nächsten Empfang eines `pointermove`-Ereignisses.
+Dadurch wird im angegebenen Stil im Auftrag der Anwendung eine delegierte Freihandspur gezeichnet, die dem standardmäßigen Browser-Rendering voraus ist, bis das nächste `pointermove`-Event eintrifft.
 
 ```js
 const ctx = canvas.getContext("2d");
@@ -78,7 +76,7 @@ canvas.height = window.innerHeight;
 ```
 
 > [!NOTE]
-> Sehen Sie sich dieses Beispiel live an — [Delegated ink trail](https://mabian-ms.github.io/delegated-ink-trail.html).
+> Sie können dieses Beispiel live ansehen: [Delegierte Freihandspur](https://mabian-ms.github.io/delegated-ink-trail.html).
 
 ## Spezifikationen
 
