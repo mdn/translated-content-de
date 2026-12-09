@@ -1,26 +1,28 @@
 ---
-title: Erstellen von Links
+title: Links erstellen
 slug: Learn_web_development/Core/Structuring_content/Creating_links
 l10n:
-  sourceCommit: 0d59135676db5a372b4dd692f0686e6bdfc13b51
+  sourceCommit: 72b6fc7cba022cba6453c42e5d166bdb5fde6591
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Structuring_content/Structuring_documents", "Learn_web_development/Core/Structuring_content/Test_your_skills/Links", "Learn_web_development/Core/Structuring_content")}}
 
-Links (auch bekannt als Hyperlinks) sind wirklich wichtig – sie sind es, die das Web zu einem _Netz_ machen.
-Dieser Artikel zeigt die Syntax, die erforderlich ist, um einen Link zu erstellen, und diskutiert Best Practices für Links.
+Links (auch Hyperlinks genannt) sind sehr wichtig – sie machen das Web erst zu einem _Netz_.
+Dieser Artikel zeigt die Syntax zum Erstellen von Links und erläutert bewährte Vorgehensweisen.
 
 <table>
   <tbody>
     <tr>
       <th scope="row">Voraussetzungen:</th>
       <td>
-        Grundkenntnisse in HTML, wie sie im
+        Grundkenntnisse in HTML, wie sie unter
         <a href="/de/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax"
           >Grundlegende HTML-Syntax</a
-        > behandelt werden. Textuelle Semantik wie <a href="/de/docs/Learn_web_development/Core/Structuring_content/Headings_and_paragraphs"
+        > vermittelt werden. Textsemantik, etwa
+        <a href="/de/docs/Learn_web_development/Core/Structuring_content/Headings_and_paragraphs"
           >Überschriften und Absätze</a
-        > und <a href="/de/docs/Learn_web_development/Core/Structuring_content/Lists"
+        > sowie
+        <a href="/de/docs/Learn_web_development/Core/Structuring_content/Lists"
           >Listen</a
         >.
       </td>
@@ -29,13 +31,12 @@ Dieser Artikel zeigt die Syntax, die erforderlich ist, um einen Link zu erstelle
       <th scope="row">Lernziele:</th>
       <td>
         <ul>
-          <li>Verstehen, warum Links das grundlegende Merkmal des Webs sind. Es gibt kein Web ohne Links.</li>
-          <li>Das <code>href</code>-Attribut.</li>
-          <li>Absolute und relative Pfade und wann man sie verwendet.</li>
-          <li>Pfad-Syntax im Detail — Schrägstriche, Einzelpunkt und Doppelpunkt.</li>
-          <li>Link-Zustände und warum sie wichtig sind — <code>:hover</code>, <code>:focus</code>, <code>:visited</code> und <code>:active</code>.</li>
-          <li>Inline- und Block-Level-Links.</li>
-          <li>Verständnis der Vorteile eines gut geschriebenen Link-Texts, wie z. B. bessere Zugänglichkeit für Screenreader-Benutzer und potenziell positive SEO-Effekte.</li>
+          <li>Verstehen, warum Links das grundlegende Merkmal des Webs sind. Ohne Links gibt es kein Web.</li>
+          <li>Das Attribut <code>href</code>.</li>
+          <li>Absolute und relative Pfade und wann sie verwendet werden.</li>
+          <li>Die Pfadsyntax im Detail – Schrägstriche, ein einzelner Punkt und zwei Punkte.</li>
+          <li>Inline-Links und Links auf Blockebene.</li>
+          <li>Die Vorteile aussagekräftiger Linktexte verstehen, etwa eine bessere Zugänglichkeit für Personen, die Screenreader verwenden, und mögliche positive Auswirkungen auf die Suchmaschinenoptimierung (SEO).</li>
         </ul>
       </td>
     </tr>
@@ -44,22 +45,22 @@ Dieser Artikel zeigt die Syntax, die erforderlich ist, um einen Link zu erstelle
 
 ## Was ist ein Hyperlink?
 
-Hyperlinks sind Merkmale eines HTML-Dokuments, die, wenn sie geklickt oder anderweitig aktiviert werden, den Browser veranlassen, zu anderen Dokumenten oder Ressourcen zu navigieren, manchmal zu bestimmten Teilen von Dokumenten.
-Hyperlinks sind eine der aufregendsten Innovationen, die das Web zu bieten hat.
-Sie sind seit Beginn des Webs ein Merkmal und machen das Web zu einem _Netz_.
-Jede Ressource im Web hat eine Adresse, die als {{Glossary("URL", "URL")}} (Uniform Resource Locator) bekannt ist, auf die Hyperlinks verweisen.
+Hyperlinks sind Bestandteile eines HTML-Dokuments, die den Browser beim Anklicken oder anderweitigen Aktivieren zu anderen Dokumenten oder Ressourcen führen – manchmal auch zu bestimmten Stellen innerhalb eines Dokuments.
+Hyperlinks gehören zu den bedeutendsten Neuerungen des Webs.
+Es gibt sie seit den Anfängen des Webs, und sie machen das Web erst zu einem _Netz_.
+Jede Ressource im Web hat eine Adresse, eine sogenannte {{Glossary("URL", "URL")}} (Uniform Resource Locator), auf die Hyperlinks verweisen.
 
 > [!NOTE]
-> Eine URL kann auf HTML-Dateien, Textdateien, Bilder, Textdokumente, Video- und Audiodateien oder alles andere, das im Web existiert, verweisen.
-> Wenn der Webbrowser nicht weiß, wie er die Datei anzeigen oder bearbeiten soll, wird er Sie fragen, ob Sie die Datei öffnen möchten (in diesem Fall wird das Öffnen oder Bearbeiten der Datei an eine geeignete native App auf dem Gerät übergeben) oder die Datei herunterladen möchten (in diesem Fall können Sie später damit umgehen).
+> Eine URL kann auf HTML-Dateien, Textdateien, Bilder, Textdokumente, Video- und Audiodateien oder andere Ressourcen im Web verweisen.
+> Wenn der Webbrowser nicht weiß, wie er eine Datei anzeigen oder verarbeiten soll, fragt er Sie, ob Sie die Datei öffnen möchten (in diesem Fall übernimmt eine geeignete auf dem Gerät installierte Anwendung diese Aufgabe) oder ob Sie sie herunterladen möchten (um sich später damit zu befassen).
 
-Zum Beispiel enthält die BBC-Homepage viele Links, die nicht nur auf mehrere Nachrichtenberichte, sondern auch auf verschiedene Bereiche der Website (Navigationsfunktionalität), Login-/Registrierungsseiten (Benutzerwerkzeuge) und mehr verweisen.
+Die Startseite der BBC enthält beispielsweise viele Links, die nicht nur zu verschiedenen Nachrichtenartikeln führen, sondern auch zu anderen Bereichen der Website (Navigation), zu Anmelde- und Registrierungsseiten (Benutzerfunktionen) und zu weiteren Zielen.
 
-![Titelseite von bbc.co.uk, zeigt viele Nachrichtenartikel und eine Navigation Menü Funktionalität](updated-bbc-website.png)
+![Startseite von bbc.co.uk mit vielen Nachrichtenmeldungen und einem Navigationsmenü](updated-bbc-website.png)
 
-## Anatomie eines Links
+## Aufbau eines Links
 
-Ein einfacher Link wird erstellt, indem der Text oder andere Inhalte innerhalb eines {{htmlelement("a")}}-Elements umschlossen werden und das [`href`](/de/docs/Web/HTML/Reference/Elements/a#href)-Attribut verwendet wird, das auch als **Hypertext-Referenz** oder **Ziel** bekannt ist und die Webadresse enthält.
+Ein einfacher Link entsteht, indem Sie Text oder andere Inhalte in ein {{htmlelement("a")}}-Element einschließen und das Attribut [`href`](/de/docs/Web/HTML/Reference/Elements/a#href) verwenden. Dieses Attribut wird auch als **Hypertext-Referenz** oder **Ziel** bezeichnet und enthält die Webadresse.
 
 ```html
 <p>
@@ -68,17 +69,17 @@ Ein einfacher Link wird erstellt, indem der Text oder andere Inhalte innerhalb e
 </p>
 ```
 
-Dies ergibt das folgende Ergebnis:
+Das ergibt folgendes Ergebnis:
 
-Ich erstelle einen Link zur [Mozilla-Homepage](https://www.mozilla.org/en-US/).
+Ich erstelle einen Link zur [Mozilla-Startseite](https://www.mozilla.org/en-US/).
 
 > [!NOTE]
-> Scrimbas [Anker-Tags](https://scrimba.com/learn-html-and-css-c0p/~0a?via=mdn) <sup>[_MDN-Lernpartner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup> bietet eine interaktive Demonstration, wie man Links mit HTML erstellt, sowie eine Herausforderung, um Sie dazu zu bringen, Ihre eigenen Links zu erstellen.
+> Das Scrim [Anchor tags](https://scrimba.com/learn-html-and-css-c0p/~0a?via=mdn) von Scrimba <sup>[_MDN-Lernpartner_](/de/docs/MDN/Writing_guidelines/Learning_content#partner_links_and_embeds)</sup> zeigt interaktiv, wie Sie mit HTML Links erstellen, und bietet eine Übung, in der Sie selbst Links erstellen können.
 
-### Block-Level-Links
+### Links auf Blockebene
 
-Wie bereits erwähnt, können fast alle Inhalte in einen Link umgewandelt werden, selbst {{Glossary("Block/CSS", "Block-Level-Elemente")}}.
-Wenn Sie ein Überschriftselement in einen Link verwandeln möchten, umschließen Sie es mit einem Anker (`<a>`)-Element, wie im folgenden Code-Snippet gezeigt:
+Wie bereits erwähnt, lässt sich fast jeder Inhalt in einen Link verwandeln, sogar {{Glossary("Block/CSS", "Elemente auf Blockebene")}}.
+Wenn Sie eine Überschrift zu einem Link machen möchten, schließen Sie das Überschriftenelement wie im folgenden Codeausschnitt in ein Anchor-Element (`<a>`) ein:
 
 ```html
 <a href="https://developer.mozilla.org/en-US/">
@@ -89,12 +90,12 @@ Wenn Sie ein Überschriftselement in einen Link verwandeln möchten, umschließe
 </p>
 ```
 
-Dies verwandelt die Überschrift in einen Link:
+Dadurch wird die Überschrift zu einem Link:
 {{EmbedLiveSample('Block level links', '100%', 150)}}
 
-### Bildlinks
+### Bilder als Links
 
-Um ein Bild in einen Link zu verwandeln, umschließen Sie das {{htmlelement("img")}}-Element mit einem {{htmlelement("a")}}-Element. Das folgende Beispiel verwendet einen relativen Pfad, um auf eine lokal gespeicherte SVG-Bilddatei zu verweisen.
+Um ein Bild in einen Link umzuwandeln, schließen Sie das {{htmlelement("img")}}-Element in ein {{htmlelement("a")}}-Element ein. Das folgende Beispiel verwendet einen relativen Pfad, um auf eine lokal gespeicherte SVG-Bilddatei zu verweisen.
 
 ```css hidden
 img {
@@ -110,15 +111,16 @@ img {
 </a>
 ```
 
-Dies macht das MDN-Logo zu einem Link:
+Dadurch wird das MDN-Logo zu einem Link:
 {{EmbedLiveSample('Image links', '100%', 150)}}
 
 > [!NOTE]
-> Sie erfahren mehr über die Verwendung von Bildern im Web in einem zukünftigen Artikel.
+> Mehr über die Verwendung von Bildern im Web erfahren Sie in einem späteren Artikel.
 
-### Hinzufügen unterstützender Informationen mit dem title-Attribut
+### Zusätzliche Informationen mit dem title-Attribut hinzufügen
 
-Möglicherweise möchten Sie auch ein `title`-Attribut zu Ihren Links hinzufügen. Der Titel enthält zusätzliche Informationen über den Link, wie z. B. welche Art von Informationen die Seite enthält oder Dinge, die auf der Website zu beachten sind.
+Sie können Ihren Links auch ein `title`-Attribut hinzufügen.
+Es enthält zusätzliche Informationen über den Link, beispielsweise welche Informationen die verlinkte Seite bietet oder was auf der Website zu beachten ist.
 
 ```html
 <p>
@@ -131,23 +133,23 @@ Möglicherweise möchten Sie auch ein `title`-Attribut zu Ihren Links hinzufüge
 </p>
 ```
 
-Dies ergibt das folgende Ergebnis, und das Schweben über den Link zeigt den Titel als Tooltip an:
+Das ergibt folgendes Ergebnis. Wenn Sie den Mauszeiger über den Link bewegen, wird der Titel als Tooltip angezeigt:
 
 {{EmbedLiveSample('Adding supporting information with the title attribute', '100%', 150)}}
 
 > [!NOTE]
-> Ein Linktitel wird nur bei Maus-Hover angezeigt, was bedeutet, dass Personen, die sich auf Tastatursteuerung oder Touchscreens zur Navigation durch Webseiten verlassen, Schwierigkeiten haben werden, Titelinformationen zu erhalten.
-> Wenn die Informationen eines Titels wirklich wichtig für die Benutzerfreundlichkeit der Seite sind, sollten Sie sie auf eine Art und Weise präsentieren, die allen Benutzern zugänglich ist, beispielsweise indem Sie sie in den regulären Text einfügen.
+> Der Titel eines Links wird nur angezeigt, wenn der Mauszeiger darüber bewegt wird. Personen, die Webseiten mit der Tastatur oder einem Touchscreen bedienen, können daher nur schwer auf diese Informationen zugreifen.
+> Wenn die Informationen im Titel für die Benutzbarkeit der Seite wichtig sind, sollten Sie sie so bereitstellen, dass sie für alle zugänglich sind – beispielsweise als normalen Text.
 
-### Erstellen eigener Beispiel-Links
+### Eigene Beispiellinks erstellen
 
-Okay, jetzt sind Sie an der Reihe!
+Jetzt sind Sie an der Reihe!
 
-1. Klicken Sie auf **"Play"** im Code-Block unten, um das Beispiel im MDN Playground zu bearbeiten, oder erstellen Sie eine Kopie unserer [Startvorlage](https://github.com/mdn/learning-area/blob/main/html/introduction-to-html/getting-started/index.html) und kopieren Sie den folgenden Code dort hinein.
-2. Verlinken Sie den Text "Eichhörnchen" und "Ostsibirisches Eichhörnchen" auf Wikipedia-Seiten, die die entsprechenden Arten beschreiben. Geben Sie jedem Link ein `title`-Attribut entsprechend dem wissenschaftlichen Namen der Art.
-3. Verlinken Sie den Text "Wikipedia Eichhörnchen Seite" zur Haupt-Wikipedia-Seite für Eichhörnchen.
+1. Klicken Sie im folgenden Codeblock auf **„Play“**, um das Beispiel im MDN Playground zu bearbeiten. Alternativ können Sie eine Kopie unserer [Vorlage für den Einstieg](https://github.com/mdn/learning-area/blob/main/html/introduction-to-html/getting-started/index.html) erstellen und den folgenden Code dort einfügen.
+2. Verlinken Sie die Texte „Red squirrel“ und „Eastern gray squirrel“ mit Wikipedia-Seiten, die die jeweilige Tierart beschreiben. Geben Sie jedem Link ein `title`-Attribut mit dem wissenschaftlichen Namen der Art.
+3. Verlinken Sie den Text „Wikipedia Squirrel page“ mit der Hauptseite von Wikipedia über Eichhörnchen.
 
-Wenn Sie einen Fehler machen, können Sie Ihre Arbeit mit der _Zurücksetzen_-Taste im MDN Playground löschen. Wenn Sie wirklich nicht weiterkommen, können Sie die Lösung unterhalb des Code-Blocks ansehen.
+Falls Sie einen Fehler machen, können Sie Ihre Änderungen im MDN Playground mit der Schaltfläche _Reset_ zurücksetzen. Wenn Sie nicht weiterkommen, finden Sie die Lösung unterhalb des Codeblocks.
 
 ```html live-sample___links-1
 <h1>Squirrels</h1>
@@ -176,7 +178,7 @@ Wenn Sie einen Fehler machen, können Sie Ihre Arbeit mit der _Zurücksetzen_-Ta
 <details>
 <summary>Klicken Sie hier, um die Lösung anzuzeigen</summary>
 
-Ihr fertiges HTML sollte so aussehen:
+Ihr fertiger HTML-Code sollte so aussehen:
 
 ```html
 <h1>Squirrels</h1>
@@ -214,28 +216,28 @@ Ihr fertiges HTML sollte so aussehen:
 
 </details>
 
-## Ein kurzer Überblick über URLs und Pfade
+## Eine kurze Einführung in URLs und Pfade
 
-Linkziele sind URLs. Eine URL oder Uniform Resource Locator ist eine Textzeichenfolge, die angibt, wo sich etwas im Web befindet. Zum Beispiel befindet sich die englische Homepage von Mozilla unter `https://www.mozilla.org/en-US/`.
+Linkziele sind URLs. Eine URL (Uniform Resource Locator) ist eine Zeichenfolge, die angibt, wo sich etwas im Web befindet. Die englischsprachige Startseite von Mozilla befindet sich beispielsweise unter `https://www.mozilla.org/en-US/`.
 
-Ein [Webserver](/de/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server) empfängt Anfragen für URLs und antwortet mit der entsprechenden Ressource. Die meisten Ressourcen werden als Dateien im Dateisystem des Servers gespeichert, daher ähneln die URLs für diese Ressourcen oft Dateipfaden.
+Ein [Webserver](/de/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server) empfängt Anfragen nach URLs und antwortet mit der entsprechenden Ressource. Die meisten Ressourcen sind als Dateien im Dateisystem des Servers gespeichert. Deshalb ähneln ihre URLs häufig Dateipfaden.
 
 > [!NOTE]
-> Dateipfade und URLs sind nicht dasselbe, aber fürs Erste sprechen wir davon, als ob sie es wären, um das Verständnis zu erleichtern. Wir werden mehr über die Unterschiede im Abschnitt [wie übersetzen sich URLs in Dateipfade?](#how_do_urls_translate_into_file_paths) diskutieren.
+> Dateipfade und URLs sind nicht dasselbe. Um das Verständnis zu erleichtern, behandeln wir sie vorerst jedoch so, als wären sie gleich. Die Unterschiede erläutern wir im Abschnitt [Wie werden URLs in Dateipfade übersetzt?](#how_do_urls_translate_into_file_paths).
 
-Schauen wir uns ein Beispiel für eine Server-Verzeichnisstruktur an:
+Sehen wir uns als Beispiel eine Verzeichnisstruktur auf einem Server an:
 
-![Eine einfache Verzeichnisstruktur. Das übergeordnete Verzeichnis heißt creating-hyperlinks und enthält zwei Dateien namens index.html und contacts.html sowie zwei Verzeichnisse namens projects und pdfs, die jeweils eine index.html- und eine project-brief.pdf-Datei enthalten](simple-directory.png)
+![Eine einfache Verzeichnisstruktur. Das übergeordnete Verzeichnis heißt creating-hyperlinks und enthält die Dateien index.html und contacts.html sowie die Verzeichnisse projects und pdfs. Diese enthalten eine index.html-Datei beziehungsweise die Datei project-brief.pdf.](simple-directory.png)
 
-Die **Wurzel** dieser Verzeichnisstruktur heißt `creating-hyperlinks`. Wenn Sie lokal mit einer Website arbeiten, haben Sie ein Verzeichnis, das die gesamte Website enthält. Innerhalb der **Wurzel** haben wir eine `index.html`-Datei und eine `contacts.html`. In einer echten Website wäre `index.html` unsere Homepage oder Zielseite (eine Webseite, die als Einstiegspunkt für eine Website oder einen bestimmten Abschnitt einer Website dient).
+Das **Stammverzeichnis** dieser Verzeichnisstruktur heißt `creating-hyperlinks`. Wenn Sie lokal an einer Website arbeiten, haben Sie ein Verzeichnis, das die gesamte Website enthält. Im **Stammverzeichnis** liegen eine Datei `index.html` und eine Datei `contacts.html`. Auf einer echten Website wäre `index.html` die Startseite oder Landingpage – also eine Webseite, die als Einstiegspunkt für eine Website oder einen bestimmten Bereich dient.
 
-Es gibt auch zwei Verzeichnisse in unserer Wurzel — `pdfs` und `projects`. Diese enthalten jeweils eine Datei — ein PDF (`project-brief.pdf`) und eine `index.html`-Datei. Beachten Sie, dass Sie mehrere `index.html`-Dateien in einem Projekt haben können, solange sie sich an unterschiedlichen Dateisystem-Standorten befinden. Die zweite `index.html` wäre möglicherweise die Hauptzielseite für projektbezogene Informationen.
+In unserem Stammverzeichnis liegen außerdem zwei Verzeichnisse: `pdfs` und `projects`. Sie enthalten jeweils eine Datei: ein PDF (`project-brief.pdf`) beziehungsweise eine `index.html`-Datei. Beachten Sie, dass ein Projekt mehrere `index.html`-Dateien enthalten kann, solange sie an unterschiedlichen Stellen im Dateisystem liegen. Die zweite `index.html` könnte beispielsweise die zentrale Einstiegsseite für projektbezogene Informationen sein.
 
-Schauen wir uns einige Beispiele für Links zwischen einigen verschiedenen Dateien in dieser Verzeichnisstruktur an, um verschiedene Pfadtypen zu demonstrieren.
+Anhand einiger Links zwischen den Dateien dieser Verzeichnisstruktur sehen wir uns nun verschiedene Arten von Pfaden an.
 
-### Gleiches Verzeichnis
+### Dasselbe Verzeichnis
 
-Wenn Sie einen Hyperlink innerhalb der `index.html` der obersten Ebene einfügen möchten, der auf `contacts.html` verweist, können Sie den Pfad einfach als den Dateinamen angeben, auf den Sie verlinken möchten, da er sich im gleichen Verzeichnis wie die aktuelle Datei befindet. Die URL, die Sie verwenden würden, ist `contacts.html`:
+Wenn Sie in der `index.html` im Stammverzeichnis einen Link auf `contacts.html` einfügen möchten, reicht als Pfad der Dateiname aus: Die Zieldatei liegt im selben Verzeichnis wie die aktuelle Datei. Die entsprechende URL lautet `contacts.html`:
 
 ```html
 <p>
@@ -244,7 +246,7 @@ Wenn Sie einen Hyperlink innerhalb der `index.html` der obersten Ebene einfügen
 </p>
 ```
 
-Sie können einen Pfad zu einer Datei im gleichen Verzeichnis auch mit einem einzelnen Punkt gefolgt von einem Schrägstrich beginnen: `./`. Das folgende Beispiel ist äquivalent zum vorherigen, aber einige Leute mögen es, das `./` trotzdem einzubeziehen, weil sie glauben, dass es mehr Klarheit bietet:
+Sie können einen Pfad zu einer Datei im selben Verzeichnis auch mit einem einzelnen Punkt und einem Schrägstrich beginnen: `./`. Das folgende Beispiel entspricht dem vorherigen. Manche verwenden `./` dennoch gern, weil sie den Pfad dadurch eindeutiger finden:
 
 ```html
 <p>
@@ -254,71 +256,71 @@ Sie können einen Pfad zu einer Datei im gleichen Verzeichnis auch mit einem ein
 ```
 
 > [!NOTE]
-> Es gibt einige Fälle, in denen das Einfügen von `./` in Ihren Pfaden einen Unterschied macht, beispielsweise beim Spezifizieren von Pfaden für [JavaScript-Modul](/de/docs/Web/JavaScript/Guide/Modules) Importe, aber Sie müssen sich darüber für statische HTML- und CSS-Links keine Sorgen machen.
+> In manchen Fällen macht es einen Unterschied, ob Ihr Pfad `./` enthält, beispielsweise bei Pfaden für den Import von [JavaScript-Modulen](/de/docs/Web/JavaScript/Guide/Modules). Bei Links in statischem HTML und CSS müssen Sie sich darüber jedoch keine Gedanken machen.
 
-### Tiefer in Unterverzeichnisse gehen
+### In Unterverzeichnisse wechseln
 
-Wenn Sie einen Hyperlink innerhalb der `index.html` der obersten Ebene einfügen möchten, der auf `projects/index.html` verweist, müssen Sie in das `projects`-Verzeichnis gehen, bevor Sie die Datei angeben, auf die Sie verlinken möchten. Dies geschieht, indem Sie den Namen des Verzeichnisses angeben, dann einen Schrägstrich, dann den Namen der Datei. Die URL, die Sie verwenden können, ist `projects/index.html`:
+Wenn Sie in der `index.html` im Stammverzeichnis einen Link auf `projects/index.html` einfügen möchten, müssen Sie zunächst in das Verzeichnis `projects` wechseln und dann die Zieldatei angeben. Dazu schreiben Sie den Verzeichnisnamen, gefolgt von einem Schrägstrich und dem Dateinamen. Die URL lautet `projects/index.html`:
 
 ```html
 <p>Visit my <a href="projects/index.html">project homepage</a>.</p>
 ```
 
-### Zurück in übergeordnete Verzeichnisse gehen
+### In übergeordnete Verzeichnisse zurückwechseln
 
-Wenn Sie einen Hyperlink innerhalb von `projects/index.html` einfügen möchten, der auf `pdfs/project-brief.pdf` verweist, müssen Sie eine Verzeichnisebene nach oben gehen, dann wieder hinunter in das `pdfs`-Verzeichnis. Um ein Verzeichnis nach oben zu gehen, verwenden Sie zwei Punkte — `..` — also ist die URL `../pdfs/project-brief.pdf`:
+Wenn Sie in `projects/index.html` einen Link auf `pdfs/project-brief.pdf` einfügen möchten, müssen Sie zunächst eine Verzeichnisebene nach oben und dann in das Verzeichnis `pdfs` wechseln. Für den Wechsel nach oben verwenden Sie zwei Punkte – `..`. Die URL lautet also `../pdfs/project-brief.pdf`:
 
 ```html
 <p>A link to my <a href="../pdfs/project-brief.pdf">project brief</a>.</p>
 ```
 
 > [!NOTE]
-> Sie können mehrere Instanzen dieser Funktionen kombinieren, um bei Bedarf komplexe Pfade zu erstellen, zum Beispiel: `../../../complex/path/to/my/file.html`.
+> Bei Bedarf können Sie diese Bestandteile zu komplexeren Pfaden kombinieren, beispielsweise `../../../complex/path/to/my/file.html`.
 
-### Verlinkung relativ zum Wurzelverzeichnis
+### Relativ zum Stammverzeichnis verlinken
 
-Die obigen URLs funktionieren, aber bedenken Sie, dass Sie den Link brechen, wenn Sie entweder die verlinkende Datei oder die verlinkte Datei an einen anderen Ort verschieben.
+Die bisherigen URLs funktionieren. Beachten Sie jedoch, dass der Link nicht mehr funktioniert, wenn Sie entweder die verlinkende Datei oder die Zieldatei an einen anderen Ort verschieben.
 
-Wenn Sie einen Link zu einem bestimmten Ort erstellen möchten, der nicht bricht, wenn Sie die verlinkende Datei verschieben, können Sie dies tun, indem Sie einen einzelnen Schrägstrich am Anfang des Pfades setzen — dies zeigt an, dass der Pfad im Wurzelverzeichnis der Site beginnt. Zum Beispiel könnte der vorherige Link innerhalb von `projects/index.html` umgeschrieben werden als:
+Um auf einen festen Ort zu verlinken, ohne dass der Link durch das Verschieben der verlinkenden Datei ungültig wird, setzen Sie einen einzelnen Schrägstrich an den Anfang des Pfads. Er gibt an, dass der Pfad im Stammverzeichnis der Website beginnt. Der vorherige Link in `projects/index.html` ließe sich beispielsweise so umschreiben:
 
 ```html
 <p>A link to my <a href="/pdfs/project-brief.pdf">project brief</a>.</p>
 ```
 
-Jetzt beginnt der Pfad immer im Wurzelverzeichnis (`creating-hyperlinks`), wechselt ins `pdfs`-Verzeichnis und findet die `project-brief.pdf`-Datei. Dies funktioniert weiterhin, wenn Sie die verlinkende Datei an einen anderen Ort verschieben, beispielsweise `a/b/c/d/e/index.html`.
+Der Pfad beginnt nun immer im Stammverzeichnis (`creating-hyperlinks`), führt in das Verzeichnis `pdfs` und verweist dort auf die Datei `project-brief.pdf`. Er funktioniert weiterhin, wenn Sie die verlinkende Datei an einen anderen Ort verschieben, beispielsweise nach `a/b/c/d/e/index.html`.
 
-Wenn Sie die verlinkte `project-brief.pdf`-Datei an einen anderen Ort verschieben, brechen Sie dennoch den Link.
+Wenn Sie dagegen die verlinkte Datei `project-brief.pdf` verschieben, funktioniert der Link nicht mehr.
 
-Zwei Begriffe, auf die Sie im Netz stoßen werden, sind **absoluter Pfad** und **relativer Pfad**.
+Im Web begegnen Ihnen häufig die Begriffe **absoluter Pfad** und **relativer Pfad**.
 
-- Absoluter Pfad: Verweist auf einen Standort, der durch seinen absoluten Standort in Ihrer Site (oder anderswo im Web) definiert ist. Beispielsweise können Sie einen absoluten Link erstellen, der immer auf denselben Ort relativ zum Wurzelverzeichnis der Site verweist, indem Sie den Schrägstrich am Anfang des Pfads verwenden, wie wir es zuvor gesehen haben: `/pdfs/project-brief.pdf`.
-- Relativer Pfad: Verweist auf einen Standort, der _relativ_ zu der Datei ist, von der Sie verlinken. In unserem früheren Beispiel verwendeten wir `projects/index.html`, um einen relativen Link zwischen der aktuellen Datei und einer Datei namens `index.html` herzustellen, die sich in einem `projects`-Unterverzeichnis befindet. Wenn Sie die aktuelle Datei an einen anderen Ort verschieben würden, wäre der Pfad weiterhin relativ zu dieser Datei, würde aber auf einen anderen absoluten Standort verweisen.
+- Absoluter Pfad: Verweist auf einen Ort, der durch seine feste Position auf Ihrer Website (oder anderswo im Web) bestimmt wird. Beispielsweise können Sie mit einem Schrägstrich am Anfang des Pfads einen Link erstellen, der immer auf denselben Ort relativ zum Stammverzeichnis der Website verweist: `/pdfs/project-brief.pdf`.
+- Relativer Pfad: Verweist auf einen Ort _relativ_ zu der Datei, die den Link enthält. Im vorherigen Beispiel haben wir mit `projects/index.html` einen relativen Link zwischen der aktuellen Datei und einer Datei namens `index.html` im Unterverzeichnis `projects` erstellt. Wenn Sie die aktuelle Datei verschieben, bleibt der Pfad relativ zu dieser Datei, verweist dann aber auf einen anderen absoluten Ort.
 
-Diese Begriffe werden nicht immer konsistent verwendet. Zum Beispiel ist `/pdfs/project-brief.pdf` absolut in Bezug auf den Standort der aktuellen Datei, aber relativ zum [Domainnamen](/de/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name). Eine URL, die den vollständigen Domainnamen enthält, wie `https://example.com/pdfs/project-brief.pdf`, ist absolut im Bezug auf das gesamte Web.
+Diese Begriffe werden nicht immer einheitlich verwendet. Beispielsweise ist `/pdfs/project-brief.pdf` in Bezug auf den Ort der aktuellen Datei absolut, in Bezug auf den [Domainnamen](/de/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name) jedoch relativ. Eine URL mit dem vollständigen Domainnamen, etwa `https://example.com/pdfs/project-brief.pdf`, ist in Bezug auf das gesamte Web absolut.
 
-### Verlinken mit vollen URLs
+### Mit vollständigen URLs verlinken
 
-Sie können eine vollständige URL als Pfad angeben, die immer auf denselben Ort im Web zeigt, egal wo sie verwendet wird. Zum Beispiel:
+Sie können als Pfad eine vollständige URL angeben. Sie verweist immer auf denselben Ort im Web, unabhängig davon, wo Sie sie verwenden. Zum Beispiel:
 
 ```html
 <a href="https://www.example.com/projects/">projects</a>
 ```
 
-Dieser Link wird immer auf `https://www.example.com/projects/` verweisen, auch wenn Ihre Site auf eine andere Domain verschoben wird.
+Dieser Link verweist immer auf `https://www.example.com/projects/`, auch wenn Ihre Website auf eine andere Domain umzieht.
 
 ### Interne und externe Links
 
-Wenn ein Link auf eine Ressource auf _Ihrer_ Site verweist, wird er als **interner Link** bezeichnet. Wenn ein Link auf eine Ressource auf einer _anderen_ Site verweist, wird er als **externer Link** bezeichnet.
+Verweist ein Link auf eine Ressource auf _Ihrer_ Website, heißt er **interner Link**. Verweist er auf eine Ressource auf einer _anderen_ Website, heißt er **externer Link**.
 
-Beim Spezifizieren eines externen Links müssen Sie immer die vollständige URL als Pfad angeben, beispielsweise:
+Für einen externen Link müssen Sie immer die vollständige URL als Pfad angeben, beispielsweise:
 
 ```html
 <a href="https://www.some-other-site.com">projects</a>
 ```
 
-Sie können nicht mit einem Pfad wie `/pdfs/project-brief.pdf` oder `projects/index.html` auf eine Position auf einer anderen Site verweisen, da sie beide relativ zu einem Standort auf Ihrer eigenen Site sind, und der Browser benötigt den Domainnamen der Website, um ihn finden zu können.
+Mit einem Pfad wie `/pdfs/project-brief.pdf` oder `projects/index.html` können Sie nicht auf eine andere Website verweisen. Beide Pfade beziehen sich auf einen Ort auf Ihrer eigenen Website. Damit der Browser die andere Website findet, benötigt er ihren Domainnamen.
 
-Beim Spezifizieren eines internen Links können Sie einen relativen oder absoluten Pfad oder eine vollständige URL verwenden. In unserem Beispiel sind diese Links gleichwertig:
+Für einen internen Link können Sie einen relativen oder absoluten Pfad oder eine vollständige URL verwenden. In unserem Beispiel sind diese Links gleichwertig:
 
 ```html
 <a href="https://www.example.com/projects/">projects</a>
@@ -326,20 +328,20 @@ Beim Spezifizieren eines internen Links können Sie einen relativen oder absolut
 <a href="projects">projects</a>
 ```
 
-Wir empfehlen Letzteres ohne den vollständigen Domainnamen, aufgrund der Portabilität. Wie wir bereits gesagt haben, wenn Sie `https://www.example.com/projects/` angeben, wird es immer auf `https://www.example.com/projects/` verweisen. Wenn Sie dann Ihre Website auf eine andere Domain verschieben, zum Beispiel `another-example.com`, müssten alle Ihre vollständigen URL-Links geändert werden. Wenn Sie Pfade wie `/projects` angeben, funktionieren diese immer noch, da sie immer noch relativ zur Verzeichnisstruktur sind.
+Wir empfehlen die Variante ohne vollständigen Domainnamen, weil sie leichter übertragbar ist. Wie bereits erwähnt, verweist `https://www.example.com/projects/` immer auf `https://www.example.com/projects/`. Wenn Sie Ihre Website später auf eine andere Domain verschieben, beispielsweise `another-example.com`, müssen Sie alle Links mit vollständigen URLs ändern. Pfade wie `/projects` funktionieren dagegen weiterhin, da sie sich nach wie vor auf die Verzeichnisstruktur beziehen.
 
 ### Dokumentfragmente
 
-Es ist möglich, an einen bestimmten Teil eines HTML-Dokuments, bekannt als **Dokumentfragment**, zu verlinken, anstatt nur an den oberen Rand des Dokuments.
-Elemente mit einem [`id`](/de/docs/Web/HTML/Reference/Global_attributes/id)-Attribut im Dokument erstellen automatisch ein Dokumentfragment, auf das verlinkt werden kann.
+Sie können statt auf den Anfang eines HTML-Dokuments auch auf einen bestimmten Teil davon verlinken. Dieser wird **Dokumentfragment** genannt.
+Elemente mit einem [`id`](/de/docs/Web/HTML/Reference/Global_attributes/id)-Attribut erzeugen im Dokument automatisch ein Dokumentfragment, auf das verlinkt werden kann.
 
-Der häufigste Anwendungsfall besteht darin, auf eine bestimmte Überschrift zu verlinken, die so aussieht:
+Am häufigsten wird auf eine bestimmte Überschrift verlinkt. Eine solche Überschrift sieht beispielsweise so aus:
 
 ```html
 <h2 id="mailing_address">Mailing address</h2>
 ```
 
-Um auf diese spezifische `id` zu verlinken, fügen Sie sie am Ende des Pfades ein, vorangestellt von einem Hash/Pfund-Symbol (`#`), beispielsweise:
+Um auf diese `id` zu verlinken, fügen Sie sie am Ende des Pfads ein, mit einem Rautezeichen (`#`) davor. Zum Beispiel:
 
 ```html
 <p>
@@ -348,7 +350,7 @@ Um auf diese spezifische `id` zu verlinken, fügen Sie sie am Ende des Pfades ei
 </p>
 ```
 
-Sie können sogar das Dokumentfragment-Referenzierung auf sich selbst verwenden, um auf _einen anderen Teil des aktuellen Dokuments_ zu verlinken:
+Sie können die Referenz auf ein Dokumentfragment auch allein verwenden, um auf _einen anderen Teil des aktuellen Dokuments_ zu verlinken:
 
 ```html
 <p>
@@ -357,50 +359,50 @@ Sie können sogar das Dokumentfragment-Referenzierung auf sich selbst verwenden,
 </p>
 ```
 
-### Wie übersetzen sich URLs in Dateipfade?
+### Wie werden URLs in Dateipfade übersetzt?
 
-Alle bis jetzt gesehenen Linkziele sind _URLs_, die von einem Webserver verarbeitet werden, um die relevante Ressource zu finden.
-**Kein Webinhalt kann direkt das Dateisystem des Servers sehen.**
+Alle bisher betrachteten Linkziele sind _URLs_. Ein Webserver verarbeitet sie, um die entsprechende Ressource zu finden.
+**Webinhalte können nicht direkt auf das Dateisystem des Servers zugreifen.**
 
-Der bisher betrachtete Server erstellt eine {{Glossary("SSG", "statische Website")}}.
-Der Server nimmt einfach den [Pfadnamen](/de/docs/Web/API/URL/pathname)-Teil der URL und sucht direkt nach der entsprechenden Datei in seinem Dateisystem.
-
-> [!NOTE]
-> Viele Server generieren Inhalte für eine URL on-the-fly, anstatt sie aus einer statischen Datei abzurufen. Wenn Sie ein [Webframework](/de/docs/Learn_web_development/Core/Frameworks_libraries) verwenden, kann Ihr Quellcodes-Verzeichnis auch sehr unterschiedlich zu dem sein, was auf den Server bereitgestellt wird. Beim Arbeiten mit Ihrer eigenen Website müssen Sie Ihre Build-Tools und Server-Setup verstehen, um zu wissen, wie URLs Ihren Quelldateien zugeordnet werden.
-
-Wenn wir einen Webserver starten (siehe [Wie richten Sie einen lokalen Testserver ein?](/de/docs/Learn_web_development/Howto/Tools_and_setup/set_up_a_local_testing_server)), der unser Beispielseitenverzeichnis als Wurzel verwendet, und der {{Glossary("domain_name", "Domainname")}} der Website auf `example.com` gesetzt ist, wäre unsere `pdfs/project-brief.pdf`-Datei unter `https://www.example.com/pdfs/project-brief.pdf` verfügbar.
-
-Alle Links werden relativ zur URL des aktuellen Dokuments aufgelöst, so dass:
-
-- Für alle Seiten auf der Domain `https://example.com` ein Link zu `/pdfs/project-brief.pdf` immer einen Link zu `https://www.example.com/pdfs/project-brief.pdf` erstellt, dessen Pfadname `/pdfs/project-brief.pdf` ist. Der Server sucht im Wurzelverzeichnis nach dem `pdfs`-Verzeichnis und dann nach der `project-brief.pdf`-Datei in diesem Verzeichnis.
-- Ein Link zu `projects/index.html` würde einen Link zu `https://www.example.com/projects/index.html` erstellen, jedoch nur, wenn er in einer Datei im Wurzelverzeichnis enthalten ist, wie die `index.html`-Datei der obersten Ebene oder `contacts.html`. Wenn Sie ihn zum Beispiel in einer HTML-Datei unter `pdfs/index.html` einfügen würden, würde er zu `https://www.example.com/pdfs/projects/index.html` verlinken, dessen Pfadname `/pdfs/projects/index.html` ist, der nicht existiert, und Sie hätten einen defekten Link.
-
-#### Die Standard-`index.html`-Seite
-
-Wenn Sie auf eine `index.html`-Datei verweisen, müssen Sie in der Regel das `index.html` nicht in die URL/den Pfad einfügen, da Webserver nach einer Standardzielseite namens `index.html` suchen, wenn kein Dateiname angegeben ist.
-
-Nochmals unseren `projects/index.html`-Pfad betrachtend, könnten wir den Pfad einfach als `projects` schreiben, und dies würde einen Link zu `https://www.example.com/projects/index.html` erstellen. Wenn wir zur Seite navigieren, könnten wir die URL als `https://www.example.com/projects/` schreiben, und es würde uns trotzdem zum richtigen Ort bringen.
+Das bisher betrachtete Serverbeispiel stellt eine {{Glossary("SSG", "statische Website")}} bereit.
+Der Server entnimmt der URL einfach den [Pfadnamen](/de/docs/Web/API/URL/pathname) und sucht im Dateisystem direkt nach der entsprechenden Datei.
 
 > [!NOTE]
-> Der nachgestellte Schrägstrich (`/`) am Ende der URL ist wichtig. Mit ihm würde ein relativer Link zu `contacts.html` innerhalb `projects/index.html` auf `https://www.example.com/projects/contacts.html` aufgelöst werden (das sich im selben Verzeichnis befindet). Ohne ihn würde die URL als Datei behandelt, und der relative Link würde auf `https://www.example.com/contacts.html` aufgelöst werden (das sich ein Verzeichnis höher befindet).
+> Viele Server erzeugen Inhalte für eine URL dynamisch, statt sie aus einer statischen Datei abzurufen. Wenn Sie ein [Web-Framework](/de/docs/Learn_web_development/Core/Frameworks_libraries) verwenden, kann sich auch das Verzeichnis Ihres Quellcodes deutlich von der Struktur unterscheiden, die auf dem Server bereitgestellt wird. Wenn Sie an Ihrer eigenen Website arbeiten, müssen Sie Ihre Build-Werkzeuge und Ihre Serverkonfiguration kennen, um zu verstehen, wie URLs Ihren Quelldateien zugeordnet werden.
+
+Angenommen, wir starten einen Webserver (siehe [Wie richten Sie einen lokalen Testserver ein?](/de/docs/Learn_web_development/Howto/Tools_and_setup/set_up_a_local_testing_server)) mit dem Verzeichnis unserer Beispielwebsite als Stammverzeichnis und legen `example.com` als {{Glossary("domain_name", "Domainnamen")}} der Website fest. Dann wäre unsere Datei `pdfs/project-brief.pdf` unter `https://www.example.com/pdfs/project-brief.pdf` erreichbar.
+
+Alle Links werden relativ zur URL des aktuellen Dokuments aufgelöst. Das bedeutet:
+
+- Auf allen Seiten der Domain `https://example.com` führt ein Link auf `/pdfs/project-brief.pdf` immer zu `https://www.example.com/pdfs/project-brief.pdf`. Deren Pfadname lautet `/pdfs/project-brief.pdf`. Der Server sucht im Stammverzeichnis nach dem Verzeichnis `pdfs` und darin nach der Datei `project-brief.pdf`.
+- Ein Link auf `projects/index.html` führt nur dann zu `https://www.example.com/projects/index.html`, wenn er in einer Datei im Stammverzeichnis steht, etwa in der obersten `index.html`-Datei oder in `contacts.html`. Stünde er beispielsweise in der HTML-Datei `pdfs/index.html`, würde er auf `https://www.example.com/pdfs/projects/index.html` verweisen. Deren Pfadname lautet `/pdfs/projects/index.html`. Da dieser Pfad nicht existiert, wäre der Link ungültig.
+
+#### Die standardmäßige `index.html`-Seite
+
+Wenn Sie auf eine `index.html`-Datei verweisen, müssen Sie `index.html` normalerweise nicht in die URL beziehungsweise den Pfad aufnehmen. Webserver suchen nach einer standardmäßigen Einstiegsseite namens `index.html`, wenn kein Dateiname angegeben ist.
+
+Betrachten wir noch einmal den Pfad `projects/index.html`: Wir könnten stattdessen einfach `projects` schreiben. Dadurch entstünde ein Link zu `https://www.example.com/projects/index.html`. Um die Seite aufzurufen, könnten wir auch `https://www.example.com/projects/` in die Adressleiste eingeben und würden zur richtigen Seite gelangen.
+
+> [!NOTE]
+> Der abschließende Schrägstrich (`/`) am Ende der URL ist wichtig. Mit ihm wird ein relativer Link auf `contacts.html` innerhalb von `projects/index.html` zu `https://www.example.com/projects/contacts.html` aufgelöst (im selben Verzeichnis). Ohne ihn würde die URL als Datei behandelt und der relative Link zu `https://www.example.com/contacts.html` aufgelöst (ein Verzeichnis höher).
 >
-> [Verschiedene Webserver handhaben eine URL wie `https://www.example.com/projects` unterschiedlich](https://github.com/slorber/trailing-slash-guide) — einige leiten automatisch zur URL mit einem nachgestellten Schrägstrich weiter, während einige dasselbe `index.html` ohne Umleitung bereitstellen. Das letztere Verhalten kann relative Links brechen.
+> [Verschiedene Webserver behandeln eine URL wie `https://www.example.com/projects` unterschiedlich](https://github.com/slorber/trailing-slash-guide): Manche leiten automatisch auf die URL mit abschließendem Schrägstrich weiter, andere liefern dieselbe `index.html` aus, ohne weiterzuleiten. Letzteres kann dazu führen, dass relative Links nicht mehr funktionieren.
 
-## Beste Praktiken für Links
+## Bewährte Vorgehensweisen für Links
 
-Es gibt einige Best Practices, die Sie befolgen sollten, wenn Sie Links schreiben. Schauen wir uns diese nun an.
+Beim Erstellen von Links sollten Sie einige bewährte Vorgehensweisen beachten. Sehen wir sie uns an.
 
-### Verwenden Sie klare Link-Formulierungen
+### Aussagekräftige Linktexte verwenden
 
-Es ist einfach, Links auf Ihre Seite zu stellen. Das reicht nicht aus. Wir müssen unsere Links _zugänglich_ für alle Leser machen, unabhängig von ihrem aktuellen Kontext und den bevorzugten Werkzeugen. Zum Beispiel:
+Links auf einer Seite einzufügen ist einfach. Das allein reicht jedoch nicht. Unsere Links müssen für alle Leserinnen und Leser _zugänglich_ sein – unabhängig davon, in welchem Kontext sie ihnen begegnen und welche Hilfsmittel sie verwenden. Zum Beispiel:
 
-- Screenreader-Benutzer mögen es, von Link zu Link auf der Seite zu springen und Links aus dem Kontext zu lesen.
-- Suchmaschinen verwenden Linktexte, um Zieldateien zu indexieren, daher ist es eine gute Idee, Schlüsselwörter in Ihren Linktext aufzunehmen, um effektiv zu beschreiben, worauf verlinkt wird.
-- Visuelle Leser überfliegen die Seite eher, als jedes Wort zu lesen, und ihre Augen werden auf Seitenmerkmale gezogen, die auffallen, wie Links. Sie finden beschreibende Linktexte nützlich.
+- Personen, die Screenreader verwenden, springen auf einer Seite häufig von Link zu Link und lassen sich Links ohne den umgebenden Text vorlesen.
+- Suchmaschinen verwenden Linktexte, um Zieldateien zu indexieren. Deshalb sollten Sie Schlüsselwörter in den Linktext aufnehmen, die das Linkziel treffend beschreiben.
+- Menschen, die eine Seite visuell lesen, überfliegen sie oft, statt jedes Wort zu lesen. Auffällige Elemente wie Links ziehen dabei ihren Blick auf sich. Für sie sind aussagekräftige Linktexte hilfreich.
 
-Schauen wir uns ein spezifisches Beispiel an:
+Sehen wir uns ein konkretes Beispiel an:
 
-**Guter** Linktext: [Laden Sie Firefox herunter](https://www.firefox.com/en-US/?redirect_source=firefox-com)
+**Guter** Linktext: [Firefox herunterladen](https://www.firefox.com/en-US/?redirect_source=firefox-com)
 
 ```html example-good
 <p><a href="https://www.firefox.com/en-US/">Download Firefox</a></p>
@@ -408,7 +410,7 @@ Schauen wir uns ein spezifisches Beispiel an:
 
 <!-- markdownlint-disable descriptive-link-text -->
 
-**Schlechter** Linktext: [Klicken Sie hier](https://www.firefox.com/en-US/), um Firefox herunterzuladen
+**Schlechter** Linktext: [Hier klicken](https://www.firefox.com/en-US/), um Firefox herunterzuladen
 
 ```html example-bad
 <p>
@@ -420,18 +422,16 @@ Schauen wir uns ein spezifisches Beispiel an:
 
 Weitere Tipps:
 
-- Wiederholen Sie nicht die URL als Teil des Linktextes — URLs sehen hässlich aus und klingen noch hässlicher, wenn ein Screenreader sie Buchstabe für Buchstabe vorliest.
-- Sagen Sie nicht "Link" oder "verlinkt mit" im Linktext — es ist nur unnötiger Lärm. Screenreader sagen den Benutzern, dass es einen Link gibt.
-  Visuelle Benutzer werden auch wissen, dass es einen Link gibt, da Links im Allgemeinen in einer anderen Farbe und unterstrichen sind (diese Konvention sollte im Allgemeinen nicht durchbrochen werden, da sich Benutzer daran gewöhnt haben).
-- Halten Sie Ihren Linktext so kurz wie möglich — dies ist hilfreich, da Screenreader den gesamten Linktext interpretieren müssen.
-- Minimieren Sie Instanzen, in denen mehrere Kopien desselben Textes an verschiedene Orte verlinkt sind.
-  Dies kann Probleme für Screenreader-Benutzer verursachen, wenn es eine Liste von Links aus dem Kontext gibt, die mit "Klicken Sie hier", "Klicken Sie hier", "Klicken Sie hier" gekennzeichnet sind.
+- Wiederholen Sie die URL nicht im Linktext. URLs sind schwer zu lesen und klingen noch unverständlicher, wenn ein Screenreader sie Buchstabe für Buchstabe vorliest.
+- Schreiben Sie nicht „Link“ oder „Link zu“ in den Linktext. Das sind überflüssige Informationen: Screenreader kündigen Links an. Auch visuell erkennen Menschen Links in der Regel an einer anderen Farbe und an der Unterstreichung. Von dieser vertrauten Gestaltung sollten Sie normalerweise nicht abweichen.
+- Halten Sie den Linktext so kurz wie möglich. Das ist hilfreich, weil Screenreader den gesamten Linktext wiedergeben müssen.
+- Vermeiden Sie es möglichst, denselben Linktext mehrfach für unterschiedliche Ziele zu verwenden. Für Personen, die Screenreader verwenden, ist eine Liste aus dem Zusammenhang gelöster Links mit Bezeichnungen wie „Hier klicken“, „Hier klicken“, „Hier klicken“ schwer verständlich.
 
-### Verlinken von nicht-HTML-Ressourcen — klare Wegweiser setzen
+### Links auf Nicht-HTML-Ressourcen – klare Hinweise geben
 
-Wenn Sie auf eine Ressource verlinken, die nicht auf der aktuellen Seite als "normale Navigation" geöffnet wird, sollten Sie klare Formulierungen zum Linktext hinzufügen, was passieren wird. Zum Beispiel, wenn Sie eine Ressource herunterladen oder streamen, oder wenn der Link dazu führt, dass ein Popup geöffnet wird oder eine andere potenziell unerwartete Aktion ausgeführt wird, sollte dies im Text angegeben werden. Das ist wichtig für Benutzer mit langsamen Internetverbindungen, die möglicherweise vermeiden möchten, mehrere Megabyte große Assets herunterzuladen. Es hilft auch, Erwartungen für Screenreader-Benutzer zu setzen, die sonst nicht wissen könnten, was passiert.
+Wenn ein Link auf eine Ressource verweist, die nicht im Rahmen einer „normalen Navigation“ auf der aktuellen Seite geöffnet wird, sollte der Linktext deutlich machen, was passieren wird. Das gilt beispielsweise, wenn eine Ressource heruntergeladen oder gestreamt wird, ein Popup geöffnet wird oder eine andere möglicherweise unerwartete Aktion folgt. Für Personen mit langsamen Internetverbindungen ist das wichtig, da sie das Herunterladen mehrerer Megabyte großer Dateien möglicherweise vermeiden möchten. Außerdem wissen Personen, die Screenreader verwenden, so besser, was sie erwartet.
 
-Schauen wir uns einige Beispiele an, um zu sehen, welche Art von Text hier verwendet werden kann:
+Sehen wir uns einige Beispiele für geeignete Formulierungen an:
 
 ```html
 <p>
@@ -447,9 +447,9 @@ Schauen wir uns einige Beispiele an, um zu sehen, welche Art von Text hier verwe
 </p>
 ```
 
-### Verwenden Sie das download-Attribut beim Verlinken auf einen Download
+### Für Download-Links das download-Attribut verwenden
 
-Beim Verlinken auf eine Ressource, die heruntergeladen und nicht im Browser geöffnet werden soll, können Sie das `download`-Attribut verwenden, um einen standardmäßigen Dateinamen zum Speichern bereitzustellen. Hier ist ein Beispiel mit einem Download-Link zur neuesten Windows-Version von Firefox:
+Wenn Sie auf eine Ressource verlinken, die heruntergeladen statt im Browser geöffnet werden soll, können Sie mit dem `download`-Attribut einen vorgeschlagenen Dateinamen für das Speichern angeben. Hier ist ein Beispiel für einen Download-Link zur aktuellen Windows-Version von Firefox:
 
 ```html
 <a
@@ -459,74 +459,74 @@ Beim Verlinken auf eine Ressource, die heruntergeladen und nicht im Browser geö
 </a>
 ```
 
-### Wann Links in einem neuen Tab öffnen
+### Wann Links in einem neuen Tab geöffnet werden sollten
 
-Links öffnen sich standardmäßig im gleichen Tab wie die Seite, auf der sie sich befinden, was dem Benutzer ermöglicht, mit der Zurück-Taste des Browsers zur vorherigen Seite zurückzukehren. Viele Seiten (einschließlich MDN) entscheiden sich jedoch dafür, bestimmte Links, insbesondere externe Links, in einem neuen Tab zu öffnen. Dies wird erreicht, indem das [`target`](/de/docs/Web/HTML/Reference/Elements/a#target)-Attribut auf `"_blank"` gesetzt wird.
+Standardmäßig öffnen sich Links im selben Tab wie die Seite, auf der sie stehen. So können Benutzerinnen und Benutzer mit der Zurück-Schaltfläche des Browsers zur vorherigen Seite zurückkehren. Viele Websites (darunter MDN) öffnen jedoch bestimmte Links, insbesondere externe Links, in einem neuen Tab. Dazu wird das Attribut [`target`](/de/docs/Web/HTML/Reference/Elements/a#target) auf `"_blank"` gesetzt.
 
 ```html
 Firefox is developed by the
 <a href="https://www.mozilla.org/en-US/" target="_blank">Mozilla Foundation</a>.
 ```
 
-Ob Links in einem neuen Tab geöffnet werden, sollte eine bewusste Entscheidung sein, basierend auf Benutzererfahrungsdesign-Überlegungen. Hier sind einige Dinge, über die nachgedacht werden sollte:
+Ob Links in einem neuen Tab geöffnet werden sollen, sollte eine bewusste Entscheidung sein, die sich an der Benutzererfahrung orientiert. Bedenken Sie dabei Folgendes:
 
-- Das Öffnen von Links in einem neuen Tab präsentiert die beiden Dokumente gleichzeitig, was für eine "parallele" Navigationserfahrung nützlich ist. Andererseits sind Links, die sich im gleichen Tab öffnen, eher eine Fortführung der aktuellen Seite.
-- Das Öffnen von Links in einer neuen Registerkarte kann für Benutzer, die gewohnt sind, die Zurück-Taste zu verwenden, verwirrend sein.
-- Auch wenn Links standardmäßig im gleichen Tab geöffnet werden, können Benutzer dennoch wählen, sie in einem neuen Tab zu öffnen, indem sie Tastenkombinationen oder Kontextmenüoptionen verwenden. Andererseits sind Links, die in einem neuen Tab geöffnet werden, schwer im gleichen Tab zu öffnen.
-- Screenreader-Benutzer können durch Links, die in einem neuen Tab geöffnet werden, verwirrt sein, da sie möglicherweise nicht merken, dass ein neuer Tab geöffnet wurde, und sie können den Kontext über ihren Standort auf der Seite verlieren.
+- Wenn ein Link in einem neuen Tab geöffnet wird, stehen beide Dokumente gleichzeitig zur Verfügung. Das ist für eine „parallele“ Navigation nützlich. Links, die im selben Tab geöffnet werden, wirken dagegen eher wie eine Fortsetzung der aktuellen Seite.
+- Ein neuer Tab kann Personen verwirren, die daran gewöhnt sind, die Zurück-Schaltfläche zu verwenden.
+- Auch wenn Links standardmäßig im selben Tab geöffnet werden, können Benutzerinnen und Benutzer sie über Tastenkombinationen oder das Kontextmenü in einem neuen Tab öffnen. Umgekehrt ist es schwierig, einen Link, der einen neuen Tab erzwingt, im selben Tab zu öffnen.
+- Personen, die Screenreader verwenden, bemerken möglicherweise nicht, dass sich ein neuer Tab geöffnet hat. Dadurch können sie die Orientierung verlieren.
 
-Ein gängiger Ansatz ist, externe Links in neuen Tabs zu öffnen und interne Links im gleichen Tab. Einige Designer ziehen es vor, alle Links im gleichen Tab zu öffnen.
-Wenn Sie Links in neuen Tabs öffnen, wird empfohlen, Hinweise für diese Links bereitzustellen, wie ein Symbol neben dem Linktext.
+Ein häufiger Ansatz ist, externe Links in neuen Tabs und interne Links im selben Tab zu öffnen.
+Manche Designerinnen und Designer ziehen es vor, alle Links im selben Tab zu öffnen.
+Wenn Sie Links in neuen Tabs öffnen, sollten Sie dies kennzeichnen, beispielsweise mit einem Symbol neben dem Linktext.
 
-## Erstellen eines Navigationsmenüs
+## Ein Navigationsmenü erstellen
 
-Für diese Übung möchten wir, dass Sie einige Seiten mit einem Navigationsmenü verlinken, um eine Website mit mehreren Seiten zu erstellen. Dies ist eine übliche Methode, um eine Website zu erstellen — dieselbe Seitenstruktur wird auf jeder Seite verwendet, einschließlich desselben Navigationsmenüs, sodass es den Eindruck erweckt, dass Sie sich am selben Ort befinden und andere Inhalte angezeigt werden.
+In dieser Übung verknüpfen Sie mehrere Seiten über ein Navigationsmenü zu einer mehrseitigen Website. So werden Websites häufig aufgebaut: Jede Seite hat dieselbe Grundstruktur, einschließlich desselben Navigationsmenüs. Beim Anklicken eines Links entsteht dadurch der Eindruck, man bliebe an derselben Stelle, während andere Inhalte angezeigt werden.
 
-Sie müssen lokale Kopien der folgenden vier Seiten erstellen, alle im gleichen Verzeichnis. Für eine vollständige Dateiliste siehe das [navigation-menu-start](https://github.com/mdn/learning-area/tree/main/html/introduction-to-html/navigation-menu-start)-Verzeichnis:
+Erstellen Sie lokale Kopien der folgenden vier Seiten und speichern Sie alle im selben Verzeichnis. Eine vollständige Dateiliste finden Sie im Verzeichnis [navigation-menu-start](https://github.com/mdn/learning-area/tree/main/html/introduction-to-html/navigation-menu-start):
 
 - [index.html](https://github.com/mdn/learning-area/blob/main/html/introduction-to-html/navigation-menu-start/index.html)
 - [projects.html](https://github.com/mdn/learning-area/blob/main/html/introduction-to-html/navigation-menu-start/projects.html)
 - [pictures.html](https://github.com/mdn/learning-area/blob/main/html/introduction-to-html/navigation-menu-start/pictures.html)
 - [social.html](https://github.com/mdn/learning-area/blob/main/html/introduction-to-html/navigation-menu-start/social.html)
 
-Sie sollten:
+Gehen Sie wie folgt vor:
 
-1. Fügen Sie eine ungeordnete Liste an der angegebenen Stelle auf einer Seite hinzu, die die Namen der zu verlinkenden Seiten enthält.
-   Ein Navigationsmenü ist normalerweise nur eine Liste von Links, daher ist dies semantisch in Ordnung.
-2. Ändern Sie jeden Seitennamen in einen Link zu dieser Seite.
-3. Kopieren Sie das Navigationsmenü auf jede Seite.
-4. Entfernen Sie auf jeder Seite den Link zu genau dieser Seite — es ist verwirrend und unnötig, wenn eine Seite einen Link zu sich selbst enthält. Und das Fehlen eines Links dient als gute visuelle Erinnerung daran, auf welcher Seite Sie sich gerade befinden.
+1. Fügen Sie an der angegebenen Stelle auf einer der Seiten eine ungeordnete Liste mit den Namen der zu verlinkenden Seiten ein. Ein Navigationsmenü ist normalerweise eine Liste von Links; das ist also auch semantisch passend.
+2. Wandeln Sie jeden Seitennamen in einen Link zur jeweiligen Seite um.
+3. Kopieren Sie das Navigationsmenü auf alle Seiten.
+4. Entfernen Sie auf jeder Seite nur den Link zur jeweiligen Seite selbst. Ein Link von einer Seite auf sich selbst ist verwirrend und unnötig. Außerdem macht das Fehlen des Links optisch deutlich, auf welcher Seite Sie sich gerade befinden.
 
-Das fertige Beispiel sollte ähnlich der folgenden Seite aussehen:
+Das fertige Beispiel sollte ungefähr so aussehen:
 
-![Ein Beispiel für ein einfaches HTML-Navigationsmenü, mit Startseite, Bilder, Projekte und soziale Menüelemente](navigation-example.png)
+![Beispiel für ein einfaches HTML-Navigationsmenü mit den Einträgen Startseite, Bilder, Projekte und Soziales](navigation-example.png)
 
 > [!NOTE]
-> Wenn Sie nicht weiterkommen oder unsicher sind, ob Sie es richtig gemacht haben, können Sie das [navigation-menu-marked-up](https://github.com/mdn/learning-area/tree/main/html/introduction-to-html/navigation-menu-marked-up)-Verzeichnis überprüfen, um die richtige Antwort zu sehen.
+> Wenn Sie nicht weiterkommen oder sich bei Ihrer Lösung unsicher sind, können Sie im Verzeichnis [navigation-menu-marked-up](https://github.com/mdn/learning-area/tree/main/html/introduction-to-html/navigation-menu-marked-up) die richtige Antwort nachsehen.
 
 ## E-Mail-Links
 
-Es ist möglich, Links oder Buttons zu erstellen, die beim Anklicken eine neue ausgehende E-Mail-Nachricht öffnen, anstatt auf eine Ressource oder Seite zu verlinken.
-Dies geschieht mit dem {{HTMLElement("a")}}-Element und dem `mailto:`-URL-Schema.
+Sie können Links oder Schaltflächen erstellen, die beim Anklicken eine neue ausgehende E-Mail öffnen, statt zu einer Ressource oder Seite zu führen.
+Dazu verwenden Sie das Element {{HTMLElement("a")}} und das URL-Schema `mailto:`.
 
-In seiner grundlegendsten und am häufigsten verwendeten Form gibt ein `mailto:`-Link die E-Mail-Adresse des vorgesehenen Empfängers an. Zum Beispiel:
+In seiner einfachsten und häufigsten Form enthält ein `mailto:`-Link die E-Mail-Adresse der vorgesehenen empfangenden Person. Zum Beispiel:
 
 ```html
 <a href="mailto:nowhere@mozilla.org">Send email to nowhere</a>
 ```
 
-Dies ergibt einen Link, der so aussieht: [E-Mail an Nirgendwo senden](mailto:nowhere@mozilla.org).
+Das ergibt einen Link, der so aussieht: [E-Mail an eine nicht vorhandene Adresse senden](mailto:nowhere@mozilla.org).
 
-In der Tat ist die E-Mail-Adresse optional. Wenn Sie sie weglassen und Ihr [`href`](/de/docs/Web/HTML/Reference/Elements/a#href) "mailto:" lautet, wird ein neues ausgehendes E-Mail-Fenster von der E-Mail-Client des Benutzers mit keiner Zieladresse geöffnet.
-Dies ist oft nützlich als "Teilen"-Links, die Benutzer anklicken können, um eine E-Mail an eine Adresse ihrer Wahl zu senden.
+Die E-Mail-Adresse ist tatsächlich optional. Wenn Sie sie weglassen und Ihr [`href`](/de/docs/Web/HTML/Reference/Elements/a#href) „mailto:“ lautet, öffnet das E-Mail-Programm der Benutzerin oder des Benutzers eine neue Nachricht ohne Empfängeradresse.
+Das ist häufig für „Teilen“-Links nützlich, über die eine E-Mail an eine selbst gewählte Adresse gesendet werden kann.
 
-### Spezifizieren von Details
+### Details angeben
 
-Zusätzlich zur E-Mail-Adresse können Sie andere Informationen hinzufügen. Tatsächlich können alle Standard-Mailheader-Felder zu der `mailto`-URL, die Sie angeben, hinzugefügt werden.
-Die am häufigsten verwendeten sind "subject", "cc" und "body" (was kein echtes Header-Feld ist, aber Ihnen ermöglicht, eine kurze Inhaltsnachricht für die neue E-Mail anzugeben).
-Jedes Feld und sein Wert werden als Abfragebegriff angegeben.
+Neben der E-Mail-Adresse können Sie weitere Informationen angeben. Tatsächlich lassen sich alle standardmäßigen E-Mail-Header-Felder zur angegebenen `mailto`-URL hinzufügen.
+Am häufigsten werden „subject“, „cc“ und „body“ verwendet. „body“ ist zwar kein echtes Header-Feld, ermöglicht es aber, einen kurzen Nachrichtentext für die neue E-Mail anzugeben.
+Jedes Feld wird zusammen mit seinem Wert als Abfrageparameter angegeben.
 
-Hier ist ein Beispiel, das ein cc, bcc, Betreff und einen Nachrichtentext enthält:
+Hier ist ein Beispiel mit cc, bcc, Betreff und Nachrichtentext:
 
 ```html
 <a
@@ -536,12 +536,12 @@ Hier ist ein Beispiel, das ein cc, bcc, Betreff und einen Nachrichtentext enthä
 ```
 
 > [!NOTE]
-> Die Werte jedes Feldes müssen mit nicht-druckbaren Zeichen (unsichtbaren Zeichen wie Tabs, Wagenrückläufen und Seitenumbrüchen) und Leerzeichen {{Glossary("Percent-encoding", "url-codiert")}} sein.
-> Beachten Sie auch die Verwendung des Fragezeichens (`?`), um die Haupt-URL von den Feldwerten zu trennen, und der kaufmännischen Unterscheidungen (&), um jedes Feld in der `mailto:`-URL zu trennen.
-> Dies ist die standardmäßige URL-Abfragenotation.
-> Lesen Sie [Die GET-Methode](/de/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data#the_get_method), um zu verstehen, wofür die URL-Abfragenotation üblicherweise verwendet wird.
+> Die Werte aller Felder müssen URL-kodiert sein. Nicht druckbare Zeichen (unsichtbare Zeichen wie Tabulatoren, Wagenrückläufe und Seitenumbrüche) und Leerzeichen müssen {{Glossary("Percent-encoding", "prozentkodiert")}} werden.
+> Beachten Sie außerdem das Fragezeichen (`?`), das die Haupt-URL von den Feldwerten trennt, und die kaufmännischen Und-Zeichen (&), die die einzelnen Felder in der `mailto:`-URL voneinander trennen.
+> Dies ist die übliche Schreibweise für URL-Abfrageparameter.
+> Unter [Die GET-Methode](/de/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data#the_get_method) erfahren Sie, wofür URL-Abfrageparameter häufiger verwendet werden.
 
-Hier sind einige andere Beispiel-`mailto`-URLs:
+Hier sind einige weitere Beispiele für `mailto`-URLs:
 
 - <mailto:>
 - <mailto:nowhere@mozilla.org>
@@ -551,6 +551,6 @@ Hier sind einige andere Beispiel-`mailto`-URLs:
 
 ## Zusammenfassung
 
-Das war es vorerst für Links! Sie werden später im Kurs zu Links zurückkehren, wenn Sie beginnen, sie zu stylen. Als nächstes werden wir Ihnen einige Tests geben, die Sie verwenden können, um zu überprüfen, wie gut Sie die Informationen, die wir zu den Links bereitgestellt haben, verstanden und behalten haben.
+Das war es vorerst zu Links! Später im Kurs beschäftigen Sie sich erneut mit ihnen, wenn Sie lernen, wie man Links gestaltet. Als Nächstes erwarten Sie einige Tests, mit denen Sie überprüfen können, wie gut Sie die Informationen über Links verstanden und behalten haben.
 
 {{PreviousMenuNext("Learn_web_development/Core/Structuring_content/Structuring_documents", "Learn_web_development/Core/Structuring_content/Test_your_skills/Links", "Learn_web_development/Core/Structuring_content")}}

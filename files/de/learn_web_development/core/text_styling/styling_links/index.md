@@ -2,12 +2,12 @@
 title: Links gestalten
 slug: Learn_web_development/Core/Text_styling/Styling_links
 l10n:
-  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
+  sourceCommit: 7a068e1b6785cebf5ae0ff4bfaa24f03c09af266
 ---
 
 {{PreviousMenuNext("Learn_web_development/Core/Text_styling/Styling_lists", "Learn_web_development/Core/Text_styling/Web_fonts", "Learn_web_development/Core/Text_styling")}}
 
-Beim Gestalten von [Links](/de/docs/Learn_web_development/Core/Structuring_content/Creating_links) ist es wichtig zu verstehen, warum die Standardstile für Links wichtig sind, wie sich Linkzustände mithilfe von Pseudoklassen gestalten lassen und wie Links in häufig verwendeten Oberflächenelementen wie Navigationsmenüs und Tabs eingesetzt werden können. In diesem Artikel sehen wir uns all diese Themen an.
+Beim Gestalten von [Links](/de/docs/Learn_web_development/Core/Structuring_content/Creating_links) ist es wichtig zu verstehen, warum die Standardstile für Links wichtig sind, wie sich Linkzustände mithilfe von Pseudoklassen wirkungsvoll gestalten lassen und wie Links für verschiedene, häufig verwendete Oberflächenelemente wie Navigationsmenüs und Tabs gestaltet werden können. In diesem Artikel sehen wir uns all diese Themen an.
 
 <table>
   <tbody>
@@ -26,7 +26,7 @@ Beim Gestalten von [Links](/de/docs/Learn_web_development/Core/Structuring_conte
         <ul>
           <li>Verstehen, warum die Standardstile für Links für die Benutzerfreundlichkeit im Web wichtig sind: Sie sind vertraut und helfen Benutzern, Links zu erkennen.</li>
           <li>Linkzustände gestalten: <code>:hover</code>, <code>:focus</code>, <code>:visited</code> und <code>:active</code>.</li>
-          <li>Verstehen, warum Linkzustände für die Barrierefreiheit und Benutzerfreundlichkeit notwendig sind.</li>
+          <li>Verstehen, warum Linkzustände für Barrierefreiheit und Benutzerfreundlichkeit notwendig sind.</li>
           <li>Icons in Links einfügen.</li>
           <li>Ein Navigationsmenü mit Listen und Links erstellen.</li>
         </ul>
@@ -37,24 +37,24 @@ Beim Gestalten von [Links](/de/docs/Learn_web_development/Core/Structuring_conte
 
 ## Linkzustände
 
-Zunächst sollten Sie das Konzept der Linkzustände verstehen – die verschiedenen Zustände, in denen sich Links befinden können. Diese lassen sich mit unterschiedlichen [Pseudoklassen](/de/docs/Learn_web_development/Core/Styling_basics/Pseudo_classes_and_elements) gestalten:
+Zunächst sollten Sie das Konzept der Linkzustände verstehen: Links können sich in verschiedenen Zuständen befinden. Diese lassen sich mit unterschiedlichen [Pseudoklassen](/de/docs/Learn_web_development/Core/Styling_basics/Pseudo_classes_and_elements) gestalten:
 
 - **Link**: Ein Link mit einem Ziel (also nicht nur ein benannter Anker), der mit der Pseudoklasse {{cssxref(":link")}} gestaltet wird.
-- **Besucht**: Ein Link, der bereits besucht wurde (und im Browserverlauf vorhanden ist), wird mit der Pseudoklasse {{cssxref(":visited")}} gestaltet.
+- **Besucht**: Ein Link, der bereits besucht wurde (und im Browserverlauf enthalten ist), wird mit der Pseudoklasse {{cssxref(":visited")}} gestaltet.
 - **Hover**: Ein Link, über dem sich der Mauszeiger eines Benutzers befindet, wird mit der Pseudoklasse {{cssxref(":hover")}} gestaltet.
-- **Fokus**: Ein Link, der den Fokus hat (z. B. weil ein Tastaturbenutzer ihn mit der <kbd>Tab</kbd>-Taste oder auf ähnliche Weise erreicht hat oder weil er programmgesteuert mit [`HTMLElement.focus()`](/de/docs/Web/API/HTMLElement/focus) fokussiert wurde), wird mit der Pseudoklasse {{cssxref(":focus")}} gestaltet.
-- **Aktiv**: Ein Link, der aktiviert wird (beispielsweise durch Anklicken), wird mit der Pseudoklasse {{cssxref(":active")}} gestaltet.
+- **Fokus**: Ein Link, der den Fokus hat (z. B. weil eine Person ihn mit der Tastatur über die <kbd>Tab</kbd>-Taste oder eine ähnliche Methode angesteuert hat oder weil er programmatisch mit [`HTMLElement.focus()`](/de/docs/Web/API/HTMLElement/focus) fokussiert wurde), wird mit der Pseudoklasse {{cssxref(":focus")}} gestaltet.
+- **Aktiv**: Ein Link, der gerade aktiviert wird (beispielsweise durch einen Klick), wird mit der Pseudoklasse {{cssxref(":active")}} gestaltet.
 
 ## Standardstile
 
-Das folgende Beispiel zeigt, wie ein Link standardmäßig aussieht und sich verhält. Das CSS vergrößert und zentriert allerdings den Text, damit er besser hervorsticht. Sie können Aussehen und Verhalten der Standardgestaltung im Beispiel mit anderen Links auf dieser Seite vergleichen, auf die weitere CSS-Stile angewendet werden. Standardmäßig haben Links die folgenden Eigenschaften:
+Das folgende Beispiel zeigt, wie ein Link standardmäßig aussieht und sich verhält. Das CSS vergrößert und zentriert allerdings den Text, damit er besser hervorsticht. Sie können das Aussehen und Verhalten der Standardstile im Beispiel mit anderen Links auf dieser Seite vergleichen, auf die zusätzliche CSS-Stile angewendet werden. Standardmäßig haben Links folgende Eigenschaften:
 
 - Links sind unterstrichen.
 - Nicht besuchte Links sind blau.
-- Besuchte Links sind violett.
-- Wenn Sie den Mauszeiger über einen Link bewegen, wird er zu einem kleinen Handsymbol.
-- Fokussierte Links haben eine Umrandung. Sie sollten die Links auf dieser Seite mit der Tastatur fokussieren können, indem Sie die Tab-Taste drücken.
-- Aktive Links sind rot. Versuchen Sie, die Maustaste gedrückt zu halten, während Sie auf den Link klicken.
+- Besuchte Links sind lila.
+- Wenn Sie den Mauszeiger über einen Link bewegen, verwandelt er sich in ein kleines Handsymbol.
+- Fokussierte Links haben eine Umrandung. Sie sollten die Links auf dieser Seite mit der Tastatur fokussieren können, indem Sie die Tabulatortaste drücken.
+- Aktive Links sind rot. Versuchen Sie, die Maustaste beim Klicken auf den Link gedrückt zu halten.
 
 ```html
 <p><a href="#">A simple link</a></p>
@@ -70,33 +70,30 @@ p {
 {{ EmbedLiveSample('Default_styles', '100%', 130) }}
 
 > [!NOTE]
-> Alle Linkbeispiele auf dieser Seite verweisen auf den Anfang ihres eingebetteten Fensters. Das leere Fragment (`href="#"`) wird verwendet, um einfache Beispiele zu erstellen und sicherzustellen, dass die Live-Beispiele, die jeweils in einem {{HTMLElement("iframe")}} enthalten sind, nicht beeinträchtigt werden.
+> Alle Linkbeispiele auf dieser Seite verweisen auf den Anfang ihres eingebetteten Fensters. Das leere Fragment (`href="#"`) dient dazu, einfache Beispiele zu erstellen und sicherzustellen, dass die Live-Beispiele, die jeweils in einem {{HTMLElement("iframe")}} enthalten sind, funktionieren.
 
-Interessanterweise sind die Standardstile nahezu dieselben wie in den Anfangstagen der Browser Mitte der 1990er-Jahre. Das liegt daran, dass Benutzer dieses Verhalten kennen und erwarten. Würden Links anders gestaltet, könnte das verwirrend sein. Das bedeutet nicht, dass Sie Links überhaupt nicht gestalten sollten. Sie sollten sich nur nicht zu weit vom erwarteten Verhalten entfernen. Zumindest sollten Sie:
+Interessanterweise sind die Standardstile fast dieselben wie in den Anfangstagen der Browser Mitte der 1990er-Jahre. Das liegt daran, dass Benutzer dieses Verhalten kennen und erwarten. Wären Links anders gestaltet, würde das Verwirrung stiften. Das bedeutet nicht, dass Sie Links überhaupt nicht gestalten sollten. Sie sollten lediglich nicht zu weit vom erwarteten Verhalten abweichen. Zumindest sollten Sie:
 
-- Links unterstreichen, andere Dinge jedoch nicht. Wenn Sie Links nicht unterstreichen möchten, heben Sie sie zumindest auf andere Weise hervor.
-- Dafür sorgen, dass sie beim Bewegen des Mauszeigers darüber und beim Fokussieren reagieren und bei der Aktivierung noch einmal etwas anders aussehen.
+- Links unterstreichen, andere Dinge aber nicht. Wenn Sie Links nicht unterstreichen möchten, heben Sie sie zumindest auf andere Weise hervor.
+- Links auf Hover und Fokus reagieren lassen und beim Aktivieren eine etwas andere Reaktion zeigen.
 
-Die Standardstile lassen sich mit den folgenden CSS-Eigenschaften deaktivieren oder ändern:
+Die Standardstile können mit den folgenden CSS-Eigenschaften deaktiviert oder geändert werden:
 
 - {{cssxref("color")}} für die Textfarbe.
-- {{cssxref("cursor")}} für die Darstellung des Mauszeigers – diese sollten Sie nur aus einem sehr guten Grund deaktivieren.
-- {{cssxref("outline")}} für die Umrandung des Textes. Eine `outline` ähnelt einem Rahmen. Der einzige Unterschied besteht darin, dass ein Rahmen Platz in der Box beansprucht, eine `outline` dagegen nicht: Sie liegt über dem Hintergrund. Die `outline` ist eine nützliche Hilfe für die Barrierefreiheit und sollte nicht entfernt werden, ohne den fokussierten Link auf andere Weise kenntlich zu machen.
+- {{cssxref("cursor")}} für das Aussehen des Mauszeigers. Sie sollten dieses Verhalten nur ändern, wenn Sie einen sehr guten Grund dafür haben.
+- {{cssxref("outline")}} für die Umrandung des Texts. Eine Umrandung ähnelt einem Rahmen. Der einzige Unterschied besteht darin, dass ein Rahmen Platz in der Box einnimmt, eine Umrandung dagegen nicht: Umrandungen liegen über dem Hintergrund. Die Umrandung ist eine nützliche Hilfe für die Barrierefreiheit. Sie sollte daher nicht entfernt werden, ohne eine andere Möglichkeit hinzuzufügen, den fokussierten Link kenntlich zu machen.
 
 > [!NOTE]
-> Sie sind bei der Gestaltung Ihrer Links nicht auf die oben genannten Eigenschaften beschränkt – Sie können beliebige Eigenschaften verwenden.
+> Beim Gestalten Ihrer Links sind Sie nicht auf die genannten Eigenschaften beschränkt. Sie können beliebige Eigenschaften verwenden.
 
 ## Links gestalten
 
-Nachdem wir die Standardzustände genauer betrachtet haben, sehen wir uns nun eine typische Zusammenstellung von Linkstilen an.
+Nachdem wir uns die Standardzustände genauer angesehen haben, betrachten wir nun typische Stile für Links.
 
 Zunächst schreiben wir unsere leeren Regelsätze:
 
 ```css
 a {
-}
-
-a:link {
 }
 
 a:visited {
@@ -112,9 +109,11 @@ a:active {
 }
 ```
 
-Diese Reihenfolge ist wichtig, da die Linkstile aufeinander aufbauen. Beispielsweise gelten die Stile der ersten Regel auch für alle nachfolgenden Zustände. Wenn ein Link aktiviert wird, befindet sich meist auch der Mauszeiger darüber. Wenn Sie die Regeln in die falsche Reihenfolge bringen und in jedem Regelsatz dieselben Eigenschaften ändern, funktioniert das Ergebnis nicht wie erwartet. Um sich die Reihenfolge zu merken, können Sie die Eselsbrücke **L**o**V**e **F**ears **HA**te verwenden.
+Diese Reihenfolge ist wichtig, weil Linkstile aufeinander aufbauen. Beispielsweise gelten die Stile der ersten Regel auch für alle nachfolgenden Zustände. Wenn ein Link aktiviert wird, befindet sich in der Regel auch der Mauszeiger darüber. Wenn Sie die Regeln in der falschen Reihenfolge anordnen und in jedem Regelsatz dieselben Eigenschaften ändern, funktioniert das Ergebnis nicht wie erwartet. Um sich die Reihenfolge zu merken, können Sie eine Eselsbrücke wie **L**o**V**e **F**ears **HA**te verwenden.
 
-Fügen wir nun weitere Angaben hinzu, um die Links passend zu gestalten:
+Die Eselsbrücke beginnt mit **L** für `:link`, aber unsere erste Regel verwendet stattdessen `a`. `a` wählt alle Links aus, während `a:link` nur nicht besuchte Links mit einem `href` auswählt. `a:link` wird in echten Projekten selten verwendet, daher lassen wir es weg.
+
+Ergänzen wir nun weitere Angaben, um die Links passend zu gestalten:
 
 ```css live-sample___styling-links
 body {
@@ -129,10 +128,6 @@ p {
 }
 
 a {
-  outline-color: transparent;
-}
-
-a:link {
   color: #6900ff;
 }
 
@@ -156,7 +151,7 @@ a:active {
 }
 ```
 
-Außerdem stellen wir etwas Beispiel-HTML bereit, auf das wir das CSS anwenden:
+Außerdem stellen wir etwas Beispiel-HTML bereit, auf das das CSS angewendet wird:
 
 ```html live-sample___styling-links
 <p>
@@ -165,27 +160,26 @@ Außerdem stellen wir etwas Beispiel-HTML bereit, auf das wir das CSS anwenden:
 </p>
 ```
 
-Beides zusammen ergibt dieses Ergebnis:
+Zusammen ergibt das folgendes Ergebnis:
 
 {{ EmbedLiveSample('styling-links', '100%', 200) }}
 
-Was haben wir hier also getan? Das Ergebnis sieht deutlich anders aus als die Standardgestaltung, bietet Benutzern aber immer noch ein vertrautes Erscheinungsbild, sodass sie erkennen können, was passiert:
+Was haben wir hier also getan? Das Ergebnis sieht anders aus als die Standardgestaltung, bietet Benutzern aber immer noch ein ausreichend vertrautes Verhalten:
 
-- Die ersten beiden Regeln sind für diese Betrachtung nicht besonders interessant.
-- Die dritte Regel verwendet den Selektor `a`, um die Fokusumrandung zu entfernen (die sich ohnehin je nach Browser unterscheidet).
-- Anschließend verwenden wir die Selektoren `a:link` und `a:visited`, um nicht besuchten und besuchten Links unterschiedliche Farben zuzuweisen.
-- Die nächsten beiden Regeln verwenden `a:focus` und `a:hover`, damit fokussierte Links und Links unter dem Mauszeiger nicht unterstrichen sind und andere Hintergrundfarben erhalten.
-- Schließlich sorgt `a:active` während der Aktivierung für ein umgekehrtes Farbschema der Links. So wird deutlich, dass gerade etwas Wichtiges geschieht!
+- Die dritte Regel verwendet den Selektor `a`, um eine Farbe für alle Links festzulegen. Die standardmäßige Fokus-Umrandung bleibt erhalten, damit Personen, die die Tastatur verwenden, weiterhin erkennen können, welcher Link fokussiert ist.
+- Anschließend geben wir besuchten Links mit dem Selektor `a:visited` eine andere Farbe, damit sie sich von nicht besuchten Links unterscheiden.
+- Die nächsten beiden Regeln verwenden `a:focus` und `a:hover`, um bei fokussierten Links und Links unter dem Mauszeiger die Unterstreichung zu entfernen und unterschiedliche Hintergrundfarben festzulegen.
+- Schließlich wird mit `a:active` das Farbschema der Links während ihrer Aktivierung umgekehrt. So wird deutlich, dass gerade etwas Wichtiges geschieht!
 
 ## Gestalten Sie Ihre eigenen Links
 
-Für diese Aufgabe möchten wir Sie bitten, unseren leeren Regelsätzen eigene Deklarationen hinzuzufügen, damit die Links richtig gut aussehen. Lassen Sie Ihrer Fantasie freien Lauf. Wir sind sicher, dass Sie etwas gestalten können, das noch besser aussieht und genauso funktional ist wie unser obiges Beispiel.
+Für diese Aufgabe möchten wir Sie bitten, unsere leeren Regelsätze um eigene Deklarationen zu ergänzen, damit die Links richtig gut aussehen. Lassen Sie Ihrer Fantasie freien Lauf. Wir sind sicher, dass Ihnen etwas einfällt, das noch besser aussieht und genauso gut funktioniert wie unser Beispiel oben.
 
 1. Klicken Sie im folgenden Codeblock auf **„Play“**, um das Beispiel im MDN Playground zu bearbeiten.
-2. Geben Sie den Links eine Grundgestaltung, die immer angewendet wird. Sie müssen sich nicht auf die Textfarbe beschränken, sollten aber sicherstellen, dass die Links weiterhin als solche erkennbar sind.
-3. Geben Sie _besuchten_ Links eine etwas andere Farbe als die von Ihnen festgelegte Grundgestaltung.
-4. Geben Sie Links in den Zuständen _Fokus_ und _Hover_ einen eigenen Stil, der sie gegenüber anderen Links hervorhebt. Entfernen Sie außerdem die standardmäßige Unterstreichung, wenn Links fokussiert sind oder sich der Mauszeiger darüber befindet.
-5. Geben Sie dem Zustand _Aktiv_ ebenfalls einen anderen Stil.
+2. Geben Sie den Links eine Standardgestaltung, die immer angewendet wird. Sie müssen sich nicht auf die Textfarbe beschränken, sollten aber sicherstellen, dass die Links weiterhin als Links erkennbar sind.
+3. Geben Sie _besuchten_ Links eine etwas andere Farbe als die von Ihnen festgelegte Standardfarbe.
+4. Geben Sie Links im Zustand _focus_ und _hover_ einen eigenen Stil, der sie von anderen Links abhebt. Entfernen Sie außerdem die standardmäßige Unterstreichung, wenn Links fokussiert sind oder sich der Mauszeiger darüber befindet.
+5. Geben Sie dem Zustand _active_ wiederum einen anderen Stil.
 
 Wenn Sie einen Fehler machen, können Sie Ihre Änderungen mit der Schaltfläche _Reset_ im MDN Playground zurücksetzen. Falls Sie nicht weiterkommen, finden Sie unter der Beispielausgabe eine mögliche Lösung.
 
@@ -256,9 +250,9 @@ a:active {
 
 ## Icons in Links einfügen
 
-Häufig werden Links mit Icons versehen, die anzeigen, auf welche Art von Inhalt der Link verweist. Sehen wir uns ein einfaches Beispiel an, das externen Links (Links zu anderen Websites) ein Icon hinzufügt. Icons für externe Links zeigen üblicherweise einen Pfeil, der aus einem Kasten herausweist. Für dieses Beispiel verwenden wir das [Icon für externe Links von icons8.com](https://icons8.com/icon/741/external-link).
+Häufig werden Links mit Icons versehen, um anzuzeigen, zu welcher Art von Inhalt sie führen. Sehen wir uns ein einfaches Beispiel an, das externen Links (Links zu anderen Websites) ein Icon hinzufügt. Icons für externe Links zeigen üblicherweise einen Pfeil, der aus einem Kasten herausweist. Für dieses Beispiel verwenden wir das [Icon für externe Links von icons8.com](https://icons8.com/icon/741/external-link).
 
-Zunächst etwas einfaches HTML, das gestaltet werden soll:
+Zunächst etwas einfaches HTML, das wir gestalten möchten:
 
 ```html-nolint
 <p>
@@ -293,22 +287,22 @@ a[href^="http"]::after {
 
 {{ EmbedLiveSample('Including_icons_on_links', '100%', 150) }}
 
-Was passiert hier? Den Großteil des CSS überspringen wir, da es den vorherigen Beispielen entspricht. Die letzte Regel ist jedoch interessant: Wir verwenden den Pseudoelement-Selektor {{cssxref("::after")}}. Das Pseudoelement mit den Abmessungen `0.8em x 0.8em` wird nach dem Linktext als Inline-Block gerendert. Das Icon, auf das seine Eigenschaft {{cssxref("background-image")}} verweist, wird im Hintergrund des Pseudoelements platziert. Außerdem haben wir mit {{cssxref("margin-left")}} etwas Abstand zwischen dem Icon und dem davorstehenden Wort geschaffen.
+Was geschieht hier? Den Großteil des CSS können wir überspringen, da er mit den vorherigen Beispielen übereinstimmt. Die letzte Regel ist jedoch interessant: Wir verwenden den Pseudoelement-Selektor {{cssxref("::after")}}. Das `0.8em x 0.8em` große Pseudoelement wird nach dem Linktext als Inline-Block dargestellt. Das Icon, auf das seine Eigenschaft {{cssxref("background-image")}} verweist, wird im Hintergrund des Pseudoelements platziert. Außerdem haben wir mit {{cssxref("margin-left")}} etwas Abstand zwischen dem Icon und dem vorangehenden Wort geschaffen.
 
-Wir haben eine [relative Einheit](/de/docs/Learn_web_development/Core/Styling_basics/Values_and_units#relative_length_units) verwendet: `em`. Dadurch wird die Größe des Icons im Verhältnis zur Textgröße des Links festgelegt. Ändert sich die Textgröße des Links, passt sich auch die Größe des Icons entsprechend an.
+Wir haben eine [relative Einheit](/de/docs/Learn_web_development/Core/Styling_basics/Values_and_units#relative_length_units) verwendet: `em`. Dadurch richtet sich die Größe des Icons nach der Textgröße des Links. Wenn sich die Textgröße des Links ändert, passt sich auch die Größe des Icons entsprechend an.
 
-Eine letzte Frage: Wie haben wir nur die externen Links ausgewählt? Wenn Sie Ihre [HTML-Links](/de/docs/Learn_web_development/Core/Structuring_content/Creating_links) richtig schreiben, sollten Sie absolute URLs nur für externe Links verwenden. Für Links zu anderen Bereichen Ihrer eigenen Website sind relative Links effizienter (wie beim ersten Link). Der Text „http“ sollte daher nur in externen Links vorkommen (wie beim zweiten und dritten Link). Dies können wir mit einem [Attributselektor](/de/docs/Learn_web_development/Core/Styling_basics/Attribute_selectors) nutzen: `a[href^="http"]` wählt {{htmlelement("a")}}-Elemente aus, aber nur, wenn sie ein [`href`](/de/docs/Web/HTML/Reference/Elements/a#href)-Attribut haben, dessen Wert mit „http“ beginnt.
+Noch eine letzte Frage: Wie haben wir ausschließlich externe Links ausgewählt? Wenn Sie Ihre [HTML-Links](/de/docs/Learn_web_development/Core/Structuring_content/Creating_links) richtig schreiben, sollten Sie absolute URLs nur für externe Links verwenden. Für Links zu anderen Bereichen Ihrer eigenen Website sind relative Links effizienter (wie beim ersten Link). Der Text „http“ sollte daher nur in externen Links vorkommen (wie beim zweiten und dritten Link). Diese können wir mit einem [Attributselektor](/de/docs/Learn_web_development/Core/Styling_basics/Attribute_selectors) auswählen: `a[href^="http"]` wählt {{htmlelement("a")}}-Elemente aus, aber nur, wenn sie ein [`href`](/de/docs/Web/HTML/Reference/Elements/a#href)-Attribut haben, dessen Wert mit „http“ beginnt.
 
-Das war’s. Kehren Sie zur obigen Aufgabe zurück und probieren Sie diese neue Technik aus!
+Das war’s. Kehren Sie zum Aufgabenabschnitt oben zurück und probieren Sie diese neue Technik aus!
 
 > [!NOTE]
-> Keine Sorge, wenn Sie mit [Hintergründen](/de/docs/Learn_web_development/Core/Styling_basics/Backgrounds_and_borders) und [responsivem Webdesign](/de/docs/Learn_web_development/Core/CSS_layout/Responsive_Design) noch nicht vertraut sind; diese Themen werden an anderer Stelle erklärt.
+> Machen Sie sich keine Sorgen, wenn Sie mit [Hintergründen](/de/docs/Learn_web_development/Core/Styling_basics/Backgrounds_and_borders) und [responsivem Webdesign](/de/docs/Learn_web_development/Core/CSS_layout/Responsive_Design) noch nicht vertraut sind. Diese Themen werden an anderer Stelle erklärt.
 
 ## Links als Schaltflächen gestalten
 
-Die Werkzeuge, die Sie bisher in diesem Artikel kennengelernt haben, lassen sich auch anderweitig einsetzen. Zustände wie Hover können beispielsweise zur Gestaltung vieler verschiedener Elemente verwendet werden, nicht nur von Links. Vielleicht möchten Sie auch Absätze, Listenelemente oder andere Dinge gestalten, wenn sich der Mauszeiger darüber befindet.
+Die Werkzeuge, die Sie bisher in diesem Artikel kennengelernt haben, lassen sich auch anders einsetzen. Beispielsweise können Zustände wie Hover zur Gestaltung vieler verschiedener Elemente verwendet werden, nicht nur für Links. Vielleicht möchten Sie den Hover-Zustand von Absätzen, Listeneinträgen oder anderen Elementen gestalten.
 
-Außerdem werden Links häufig so gestaltet, dass sie wie Schaltflächen aussehen. Ein Navigationsmenü einer Website kann als Gruppe von Links ausgezeichnet und so gestaltet werden, dass es wie eine Reihe von Schaltflächen oder Tabs aussieht, über die Benutzer andere Bereiche der Website erreichen. Sehen wir uns an, wie das funktioniert.
+Außerdem werden Links häufig so gestaltet, dass sie wie Schaltflächen aussehen. Ein Navigationsmenü einer Website kann als Gruppe von Links ausgezeichnet und anschließend so gestaltet werden, dass es wie eine Reihe von Schaltflächen oder Tabs aussieht, über die Benutzer andere Bereiche der Website erreichen können. Sehen wir uns an, wie das funktioniert.
 
 Zunächst etwas HTML:
 
@@ -322,7 +316,7 @@ Zunächst etwas HTML:
 </nav>
 ```
 
-Und nun das CSS:
+Und nun unser CSS:
 
 ```css
 body,
@@ -340,15 +334,9 @@ a {
   flex: 1;
   text-decoration: none;
   outline-color: transparent;
+  background: palegoldenrod;
   text-align: center;
   line-height: 3;
-  color: black;
-}
-
-a:link,
-a:visited,
-a:focus {
-  background: palegoldenrod;
   color: black;
 }
 
@@ -362,24 +350,25 @@ a:active {
 }
 ```
 
-Damit erhalten wir das folgende Ergebnis:
+Das ergibt folgendes Ergebnis:
 
 {{ EmbedLiveSample('Styling_links_as_buttons', '100%', 120) }}
 
 Das HTML definiert ein {{HTMLElement("nav")}}-Element mit der Klasse `"container"`. Das `<nav>` enthält unsere Links.
 
-Das CSS enthält die Gestaltung für den Container und die darin enthaltenen Links.
+Das CSS enthält die Stile für den Container und die darin enthaltenen Links.
 
-- Die zweite Regel besagt:
-  - Der Container ist eine [Flexbox](/de/docs/Learn_web_development/Core/CSS_layout/Flexbox). Die darin enthaltenen Elemente – in diesem Fall die Links – werden zu _Flex-Elementen_.
-  - Der Abstand zwischen den Flex-Elementen beträgt `0.625%` der Containerbreite.
+- Die zweite Regel legt Folgendes fest:
+  - Der Container ist eine [Flexbox](/de/docs/Learn_web_development/Core/CSS_layout/Flexbox). Die darin enthaltenen Elemente – in diesem Fall die Links – sind _Flex-Elemente_.
+  - Der Abstand zwischen den Flex-Elementen beträgt `0.625%` der Breite des Containers.
 - Die dritte Regel gestaltet die Links:
-  - Die erste Deklaration, `flex: 1`, bewirkt, dass die Breiten der Elemente so angepasst werden, dass sie den gesamten verfügbaren Platz im Container nutzen.
-  - Anschließend deaktivieren wir die standardmäßigen Eigenschaften {{cssxref("text-decoration")}} und {{cssxref("outline")}} – sie sollen das Erscheinungsbild nicht beeinträchtigen.
-  - Die letzten drei Deklarationen zentrieren den Text in jedem Link, setzen {{cssxref("line-height")}} auf 3, um den Schaltflächen etwas Höhe zu geben (was zugleich den Text vertikal zentriert), und setzen die Textfarbe auf Schwarz.
+  - Die erste Deklaration, `flex: 1`, bedeutet, dass die Breiten der Elemente so angepasst werden, dass sie den gesamten verfügbaren Platz im Container ausfüllen.
+  - Danach deaktivieren wir die standardmäßigen Eigenschaften {{cssxref("text-decoration")}} und {{cssxref("outline")}}, damit sie das gewünschte Erscheinungsbild nicht beeinträchtigen.
+  - Außerdem erhält jeder Link einen hellgelben Hintergrund, der bei Hover orange und im aktiven Zustand dunkelrot wird.
+  - Die letzten drei Deklarationen zentrieren den Text innerhalb jedes Links, setzen {{cssxref("line-height")}} auf 3, um den Schaltflächen etwas Höhe zu geben (wodurch der Text zugleich vertikal zentriert wird), und setzen die Textfarbe auf Schwarz.
 
 ## Zusammenfassung
 
-Wir hoffen, dass Ihnen dieser Artikel alles vermittelt hat, was Sie vorerst über Links wissen müssen! Der letzte Artikel unseres Moduls zur Textgestaltung erklärt, wie Sie eigene Webfonts auf Ihren Websites verwenden.
+Wir hoffen, dass Ihnen dieser Artikel alles vermittelt hat, was Sie vorerst über Links wissen müssen! Im letzten Artikel unseres Moduls zur Textgestaltung erfahren Sie, wie Sie benutzerdefinierte Webfonts auf Ihren Websites verwenden.
 
 {{PreviousMenuNext("Learn_web_development/Core/Text_styling/Styling_lists", "Learn_web_development/Core/Text_styling/Web_fonts", "Learn_web_development/Core/Text_styling")}}
