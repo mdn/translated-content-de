@@ -1,95 +1,112 @@
 ---
-title: Installieren und Deinstallieren von Web-Apps
+title: Konzepte zur Installation von Web-Apps im Browser
 slug: Web/Progressive_web_apps/Guides/Installing
 l10n:
-  sourceCommit: 03e93e0948768ea78474e77a53795698ebca5836
+  sourceCommit: bc2f6d4665ee18bf7d2b6eba69b29a92f7245894
 ---
 
-Dieser Leitfaden behandelt, wie Benutzer PWAs auf ihren Geräten installieren und deinstallieren können. Wenn Sie erfahren möchten, wie eine Web-App als PWA installierbar gemacht wird, lesen Sie stattdessen [PWAs installierbar machen](/de/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable).
+Dieser Leitfaden erläutert die Konzepte hinter der Installation von [Progressive Web Applications (PWAs)](/de/docs/Web/Progressive_web_apps). Dazu gehören ein Blick auf die Entwicklung dieser Funktion und die Mechanismen, mit denen Browser die Installation und Deinstallation von PWAs ermöglichen.
 
-## Geschichte der Web-App-Installation
+Wenn Sie erfahren möchten, wie Sie eine Web-App als PWA installierbar machen, lesen Sie [PWAs installierbar machen](/de/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable) und [Die Installation aus Ihrer PWA heraus auslösen](/de/docs/Web/Progressive_web_apps/How_to/Trigger_install_prompt).
 
-Browser ermöglichen seit jeher das Speichern von Verknüpfungen zu Websites, das sogenannte „Lesezeichen setzen“. Dabei handelt es sich lediglich um Links zu Websites.
+## Geschichte der Installation von Web-Apps
 
-Einige Betriebssysteme (OS) verfügen über erweiterte Lesezeichenfunktionen, die das Speichern von Lesezeichen an gängigen Orten ermöglichen, etwa auf dem Startbildschirm oder in der Taskleiste, wobei ein Symbol die Website im Standardbrowser des Betriebssystems öffnet. Bei vielen Websites ist dies ebenfalls lediglich ein Link zur Website. Wenn die Website eine [Progressive Web Application (PWA)](/de/docs/Web/Progressive_web_apps) ist, installiert das Speichern auf dem Startbildschirm die PWA auf dem Gerät des Benutzers und integriert sie auf den meisten Geräten vollständig wie eine native Anwendung in das Betriebssystem. So wie PWAs installiert werden können, können sie auch deinstalliert werden.
+Browser ermöglichen es seit jeher, Verknüpfungen zu Websites als „Lesezeichen“ zu speichern. Dabei handelt es sich lediglich um Links zu Websites.
 
-Zunächst behandeln wir die Vorläufer – das Speichern von Links zu Websites.
+Einige Betriebssysteme (OS) bieten erweiterte Lesezeichenfunktionen. Damit lassen sich Lesezeichen mit einem Icon an häufig genutzten Stellen wie dem Startbildschirm oder der Taskleiste speichern. Das Icon öffnet die Website im Standardbrowser des Betriebssystems. Bei vielen Websites ist dies ebenfalls nur ein Link zur Website. Handelt es sich bei der Website jedoch um eine PWA, wird diese beim Hinzufügen zum Startbildschirm auf dem Gerät installiert und auf den meisten Geräten ähnlich wie eine native Anwendung in das Betriebssystem integriert. PWAs lassen sich ebenso wie andere Anwendungen wieder deinstallieren.
+
+Zunächst betrachten wir die Vorläufer dieser Funktion: das Speichern von Links zu Websites.
 
 ### Lesezeichen für Websites
 
-Alle Browser verfügen über Funktionen zum Hinzufügen von Lesezeichen zu Favoriten. Ein Lesezeichen oder Favorit ist eine anklickbare Verknüpfung zu einer Webseite. Lesezeichen ermöglichen schnellen Zugriff auf Websites, ohne dass der Benutzer eine URL eingeben oder anderweitig nach Inhalten suchen muss. Das Setzen von Lesezeichen ist besonders bei langen URLs und beim Zugriff auf häufig besuchte Inhalte nützlich, die nicht die Startseite der Website sind.
+Alle Browser bieten eine Funktion, um Lesezeichen beziehungsweise Favoriten hinzuzufügen. Ein Lesezeichen oder Favorit ist eine anklickbare Verknüpfung zu einer Webseite. Lesezeichen ermöglichen den schnellen Zugriff auf Websites, ohne dass Benutzer eine URL eingeben oder nach dem Inhalt suchen müssen. Sie sind besonders bei langen URLs und für den Zugriff auf häufig besuchte Inhalte nützlich, die sich nicht auf der Startseite einer Website befinden.
 
-Alle Browser ermöglichen Benutzern das Anzeigen und Verwalten ihrer Lesezeichen, einschließlich des Umbenennens und Löschens von Favoriten. Standardmäßig enthält die Darstellung eines Lesezeichens den Textinhalt des {{HTMLElement("title")}}-Elements der mit einem Lesezeichen versehenen Seite sowie ein Symbol, das aus dem {{Glossary("Favicon", "Favicon")}} der Website besteht.
+Alle Browser ermöglichen es Benutzern, ihre Lesezeichen anzuzeigen und zu verwalten, einschließlich des Umbenennens und Löschens von Favoriten. Standardmäßig zeigt ein Lesezeichen den Textinhalt des {{HTMLElement("title")}}-Elements der gespeicherten Seite sowie ein Icon mit dem {{Glossary("Favicon", "Favicon")}} der Website an.
 
-Browser ermöglichen das Speichern, Bearbeiten, Verschieben, Löschen und sonstige Verwalten von Lesezeichen. Die Benutzeroberfläche zur Lesezeichenverwaltung unterscheidet sich je nach Browser.
+Browser ermöglichen es, Lesezeichen zu speichern, zu bearbeiten, zu verschieben, zu löschen und anderweitig zu verwalten. Die Benutzeroberfläche für die Lesezeichenverwaltung unterscheidet sich je nach Browser.
 
 ### Zum Startbildschirm hinzufügen
 
-Smartphones führten, beginnend mit dem iPhone im Jahr 2007, die Funktion „Auf Startbildschirm sichern“ ein. Bei regulären Websites (die keine PWAs sind) ähnelt diese Funktion Lesezeichen, doch statt das Favicon und den Titel der Seite zum Lesezeichenmenü – einer Browserfunktion – hinzuzufügen, fügt das Speichern auf diese Weise [ein Symbol](/de/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata#adding_custom_icons_to_your_site) zum Startbildschirm des Betriebssystems hinzu.
+Smartphones bieten seit der Einführung des iPhone im Jahr 2007 eine Funktion zum „Hinzufügen zum Startbildschirm“. Bei gewöhnlichen Websites, die keine PWAs sind, ähnelt diese Funktion einem Lesezeichen. Statt Favicon und Titel der Seite zum Lesezeichenmenü des Browsers hinzuzufügen, wird dabei jedoch [ein Icon](/de/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata#adding_custom_icons_to_your_site) zum Startbildschirm des Betriebssystems hinzugefügt.
 
-Das Hinzufügen einer Website, die keine PWA ist, zum Startbildschirm installiert die Website nicht auf dem Gerät. Stattdessen wird das vom Entwickler definierte Symbol zum Startbildschirm hinzugefügt, das beim Anklicken den als Lesezeichen gespeicherten Link im Standardbrowser öffnet.
+Wenn eine Website, die keine PWA ist, zum Startbildschirm hinzugefügt wird, wird sie nicht auf dem Gerät installiert. Stattdessen erscheint dort ein von den Entwicklern festgelegtes Icon, das beim Antippen den gespeicherten Link im Standardbrowser öffnet.
 
-![iPhone: Zum Startbildschirm hinzufügen, Installationsaufforderung, Symbol und Löschfunktion.](iphone_pwa.jpg)
+![iPhone: Hinzufügen zum Startbildschirm, Installationsaufforderung, Icon und Löschfunktion.](iphone_pwa.jpg)
 
-Wenn die zum Startbildschirm hinzugefügte Website eine PWA ist, wird die PWA auf dem Gerät installiert.
+Handelt es sich bei der zum Startbildschirm hinzugefügten Website um eine PWA, wird die PWA auf dem Gerät installiert.
 
-Das Löschen des Symbols vom Startbildschirm entfernt das Lesezeichen. Die Löschbestätigung informiert darüber, ob durch das Löschen des Symbols ein Lesezeichen oder eine gesamte Anwendung gelöscht wird.
+Wenn Sie das Icon vom Startbildschirm löschen, wird das Lesezeichen entfernt. Die Bestätigung zum Löschen gibt Auskunft darüber, ob dadurch ein Lesezeichen oder eine vollständige Anwendung gelöscht wird.
 
-## Installieren und Deinstallieren von PWAs
+## PWAs installieren
 
-Die Installation einer PWA erfordert zwar nur wenige Klicks, doch abhängig von den Funktionen der Webanwendung geht das Ergebnis der Installation einer PWA in der Regel weit über das Erstellen eines Links zu einer Seite im Internet hinaus; die Installation einer PWA integriert die Webanwendung stärker in das Gerät des Benutzers.
+Die Installation einer PWA erfordert zwar nur wenige Klicks, kann aber weit mehr bewirken als das Erstellen eines Links zu ihrer URL.
 
-Abhängig von der PWA, dem Gerät sowie den Funktionen des Betriebssystems und Browsers kann die Installation einer PWA native ähnliche Funktionen ermöglichen, beispielsweise der App ein eigenes, eigenständiges Fenster zu geben oder sie als Dateihandler zu registrieren. Das bedeutet auch, dass die Deinstallation einer PWA, die ebenfalls nur wenige Klicks erfordert, mehr bewirkt als lediglich das Entfernen des Symbols der PWA.
+Je nach PWA, Gerät und Funktionen von Betriebssystem und Browser kann die Installation einer PWA native-ähnliche Funktionen ermöglichen. Beispielsweise kann die App ein eigenes Fenster erhalten oder als Handler für Dateien registriert werden. Dadurch wird sie enger in das Gerät des Benutzers integriert.
 
-### PWAs installieren
+Eine Website, die als PWA installiert werden kann, muss Benutzern anzeigen können, dass sie installierbar ist, und ihnen die Installation ermöglichen. Dafür gibt es zwei Möglichkeiten:
 
-Die Benutzeroberfläche zum Installieren einer PWA aus dem Web variiert je nach Browser und Plattform.
+- Der Browser stellt automatisch eine integrierte Benutzeroberfläche zur Installation jeder Website bereit, die die [Kriterien für die Installierbarkeit](/de/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable#installability) einer PWA erfüllt.
+- Websites können mit dem {{htmlelement("install")}}-Element oder der [`Navigator.install()`](/de/docs/Web/API/Navigator/install)-API eine eigene Benutzeroberfläche für die Installation implementieren. Weitere Informationen finden Sie unter [Die Installation aus Ihrer PWA heraus auslösen](/de/docs/Web/Progressive_web_apps/How_to/Trigger_install_prompt).
 
-Die Benutzeroberfläche zur Installation von PWAs unterscheidet sich je nach Kombination aus Gerät und Betriebssystem. Die Benutzeroberfläche „Zum Startbildschirm hinzufügen“ installiert die PWA in Safari unter iOS. Andere Browser, einschließlich Chrome für Android, enthalten den Befehl zur App-Installation im Einstellungsmenü des Browsers. Wenn der Benutzer in Chrome und Edge auf dem Desktop zu einer Seite navigiert und die Seite eine PWA ist, die derzeit nicht durch den Browser installiert wurde, ist ein Installationssymbol in der URL-Leiste sichtbar:
+### Die integrierte Installationsoberfläche des Browsers
 
-![PWA-Installationsaufforderung in der URL-Leiste](pwa-install.png)
+Die Benutzeroberfläche des Browsers zur Installation von PWAs unterscheidet sich je nach Gerät und Betriebssystem.
 
-Wenn der Benutzer das Symbol auswählt, zeigt der Browser eine Aufforderung an, in der gefragt wird, ob die PWA installiert werden soll. Wenn der Benutzer zustimmt, wird die PWA installiert.
+- In Safari unter iOS wird eine PWA über die Benutzeroberfläche „Zum Startbildschirm hinzufügen“ installiert.
+- Andere Browser, darunter Chrome für Android, bieten den Befehl zur App-Installation im Einstellungsmenü des Browsers an.
+- In Chrome und Edge auf Desktop-Geräten erscheint beim Aufrufen einer Seite ein Installations-Icon in der URL-Leiste, wenn die Seite eine PWA ist und diese noch nicht mit dem Browser installiert wurde:
 
-![Bestätigungsaufforderung für die PWA-Installation](installconfirm.jpg)
+  ![Installationsaufforderung für eine PWA in der URL-Leiste](pwa-install.png)
 
-Nach der Installation verhält sich die PWA wie andere Anwendungen, die auf dem Betriebssystem installiert sind. Unter macOS wird das Symbol beispielsweise im Dock angezeigt und verfügt über dieselben Symboloptionen wie andere Anwendungen:
+### Die Installationsaufforderung
 
-![PWA-Symbol im Dock unter macOS](dock.jpg)
+Wenn Benutzer die Installation einer PWA starten, zeigt der Browser eine Aufforderung an, die Installation zu bestätigen. Stimmen sie zu, wird die PWA installiert. In Edge sieht die Aufforderung beispielsweise so aus:
 
-In den meisten Desktopbrowsern befindet sich die Installationsaufforderung in der URL-Leiste. Auf Mobilgeräten befindet sich die Installationsaufforderung in der Regel im Menü der Browseroptionen. Unabhängig vom Browser oder Betriebssystem muss die Installation bestätigt werden.
+![Aufforderung zur Bestätigung der PWA-Installation](installconfirm.jpg)
 
-![PWA-Installation in Chrome für Android mit Bestätigung, Startbildschirmsymbol und Offline-Erlebnis.](android_pwa.jpg)
+Nach der Installation verhält sich die PWA wie andere auf dem Betriebssystem installierte Anwendungen. Unter macOS erscheint ihr Icon beispielsweise im Dock und bietet dieselben Optionen wie die Icons anderer Anwendungen:
 
-Nach der Installation verhält sich die PWA wie andere installierte Anwendungen: Durch Klicken auf das Anwendungssymbol wird die PWA geöffnet, auch wenn der Benutzer offline ist.
+![PWA-Icon im Dock unter macOS](dock.jpg)
 
-Die Installation wird auf allen modernen Desktop- und Mobilgeräten unterstützt. Ob die PWA durch den Browser auf dem Betriebssystem installiert werden kann, unterscheidet sich je nach Kombination aus Browser und Betriebssystem. Die meisten Browser unterstützen die Installation von PWAs auf allen Betriebssystemen – ChromeOS, macOS, Windows, Android, Linux usw. – direkt oder nach der Installation einer Erweiterung.
+In den meisten Desktop-Browsern befindet sich die Installationsaufforderung in der URL-Leiste. Auf Mobilgeräten ist sie in der Regel im Optionsmenü des Browsers zu finden. Unabhängig von Browser und Betriebssystem muss die Installation bestätigt werden.
 
-Firefox erfordert eine [PWA-Erweiterung](https://addons.mozilla.org/en-US/firefox/addon/pwas-for-firefox/).
+![PWA-Installation in Chrome für Android mit Bestätigung, Startbildschirm-Icon und Offline-Nutzung.](android_pwa.jpg)
 
-Vor macOS 14 (Sonoma) konnten PWAs unter macOS von jedem Browser **außer** Safari installiert werden. Für iOS-Versionen vor 16.4 gilt das Gegenteil: Dort konnten PWAs **nur** in Safari installiert werden. PWAs können unter macOS 14.0 oder neuer sowie unter iOS/iPadOS 16.4 oder neuer in jedem unterstützenden Browser installiert werden.
+### Nach der Installation
 
-Wenn eine installierte PWA gestartet wird, kann sie in einem eigenen eigenständigen Fenster angezeigt werden (ohne die vollständige Browser-Benutzeroberfläche), sie läuft jedoch weiterhin effektiv in einem Browserfenster, auch wenn die üblichen Browser-Benutzeroberflächenelemente wie die Adressleiste oder die Schaltfläche „Zurück“ nicht sichtbar sind. Die Anwendung befindet sich dort, wo das Betriebssystem andere Anwendungen speichert, innerhalb eines browserspezifischen Ordners.
+Nach der Installation verhält sich die PWA wie andere installierte Anwendungen: Ein Klick auf das App-Icon öffnet die PWA, auch wenn der Benutzer offline ist.
 
-Von einem Browser installierte PWAs bleiben spezifisch für diesen Browser. Das bedeutet, dass der Browser, mit dem eine PWA installiert wurde, auch zum Ausführen dieser PWA verwendet wird. Es bedeutet außerdem, dass Sie dieselbe PWA über einen anderen Browser installieren können und sich die beiden Apps wie zwei verschiedene Instanzen verhalten und keine Daten gemeinsam nutzen.
+Eine installierte PWA kann beim Start in einem eigenen Fenster ohne die vollständige Browseroberfläche angezeigt werden. Dies hängt davon ab, wie die Entwickler das [Web-App-Manifest](/de/docs/Web/Progressive_web_apps/Manifest) konfiguriert haben. In jedem Fall läuft sie weiterhin in einem Browserfenster, auch wenn übliche Bedienelemente wie die Adressleiste und die Zurück-Schaltfläche nicht sichtbar sind. Die Anwendung befindet sich im selben Ordner, in dem das Betriebssystem andere Anwendungen speichert.
 
-Der Browser, der zur Installation der PWA verwendet wurde, weiß, dass die PWA installiert ist, andere Browser haben jedoch keinen Zugriff auf den Installationsstatus. Wenn Sie beispielsweise eine PWA mit MS Edge installieren, fordert Edge Sie beim Besuch der Website zum Öffnen der PWA auf, während Chrome Sie weiterhin zur Installation der Anwendung auffordert. Wenn Sie die PWA auch mit Chrome installieren, verfügen Sie über zwei Kopien der PWA. Wenn mehrere Instanzen einer PWA geöffnet sind, werden Daten nicht zwischen Instanzen geteilt, die von unterschiedlichen Browsern installiert wurden.
+Von einem Browser installierte PWAs bleiben an diesen Browser gebunden. Das bedeutet, dass die PWA mit dem Browser ausgeführt wird, mit dem sie installiert wurde. Wenn Sie dieselbe PWA mit mehreren Browsern installieren, verhalten sich die verschiedenen Instanzen wie separate Apps und teilen keine Daten.
 
-Wenn Sie auf das Symbol der Web-App tippen, wird sie in der Browserumgebung geöffnet, die die PWA installiert hat, in der Regel ohne die Browser-Benutzeroberfläche darum herum. Dies hängt jedoch davon ab, wie der Entwickler das [Web-App-Manifest](/de/docs/Web/Progressive_web_apps/Manifest) konfiguriert hat. Ebenso hängt die Methode zur Deinstallation der PWA vom Browser ab, der zu ihrer Installation verwendet wurde.
+Der Browser, mit dem die PWA installiert wurde, weiß, dass sie installiert ist. Andere Browser haben dagegen keinen Zugriff auf diesen Installationsstatus. Wenn Sie beispielsweise eine PWA mit MS Edge installieren, bietet Edge Ihnen beim Besuch der Website an, die PWA zu öffnen. Chrome fordert Sie weiterhin auf, die Anwendung zu installieren.
 
-### Deinstallieren
+### Hinweise zur Browser-Unterstützung
 
-Auf den meisten mobilen Betriebssystemen wird eine PWA auf dieselbe Weise deinstalliert wie andere Anwendungen. Auf einigen mobilen Betriebssystemen erscheinen PWAs in derselben Systemsteuerung, in der Anwendungen verwaltet werden, die aus App-Stores heruntergeladen wurden, und können dort deinstalliert werden.
+Die Installation wird auf allen modernen Desktop- und Mobilgeräten unterstützt, allerdings unterscheidet sich die Unterstützung je nach Browser. Die meisten Browser unterstützen die Installation von PWAs auf allen Betriebssystemen – darunter ChromeOS, macOS, Windows, Android und Linux – entweder direkt oder nach der Installation einer Erweiterung.
 
-Unter iOS werden von Safari installierte PWAs im Bildschirm „App-Mediathek“ aufgelistet und sind dort durchsuchbar, werden jedoch nicht zusammen mit anderen installierten Anwendungen unter „Einstellungen“ aufgeführt. Unter iOS zeigt langes Tippen auf ein Symbol die Benutzeroberfläche zum Löschen des Lesezeichens an; das Entfernen des Symbols vom Startbildschirm löscht die PWA.
+Firefox auf Desktop-Geräten benötigt eine [PWA-Erweiterung](https://addons.mozilla.org/en-US/firefox/addon/pwas-for-firefox/).
 
-In einigen Desktop-Betriebssystemen kann eine PWA direkt in der geöffneten PWA deinstalliert werden. Öffnen Sie zum Deinstallieren die PWA. In der oberen rechten Ecke der geöffneten App befindet sich ein Symbol, das erweitert werden muss, um weitere Werkzeuge anzuzeigen. Abhängig vom Browser, der zur Installation der PWA verwendet wurde, gibt es entweder einen Link zum Deinstallieren der PWA oder einen Einstellungslink, der die Einstellungsseite des Browsers mit einem Deinstallationslink öffnet. Klicken Sie entweder auf die Deinstallationsoption im Dropdown-Menü, falls vorhanden, oder navigieren Sie in einem Browser-Tab zu den App-Einstellungen und klicken Sie auf „Deinstallieren“.
+Vor macOS 14 (Sonoma) konnten PWAs unter macOS mit jedem Browser **außer** Safari installiert werden. Bei iOS-Versionen vor 16.4 war es umgekehrt: Dort konnten PWAs **nur** mit Safari installiert werden. Ab macOS 14.0 beziehungsweise iOS/iPadOS 16.4 können PWAs mit jedem Browser installiert werden, der diese Funktion unterstützt.
 
-![App-Einstellungen in MS Edge mit einem Deinstallationslink](remove.jpg)
+## Deinstallation
 
-Durch Auswahl der App-Einstellungen im geöffneten Dropdown-Menü in Edge wird der Tab `edge://apps` des MS-Edge-Browsers geöffnet. Dort wird eine Liste installierter Anwendungen mit Optionen für jede Anwendung bereitgestellt, einschließlich `🗑️ Uninstall`. Bestätigen Sie die Deinstallation. Das war's!
+Auf den meisten mobilen Betriebssystemen wird eine PWA genauso deinstalliert wie andere Anwendungen. Auf einigen mobilen Betriebssystemen erscheinen PWAs in derselben Verwaltungsoberfläche wie Anwendungen aus App-Stores und können dort deinstalliert werden.
 
-In Edge werden die installierten PWAs aufgelistet und können verwaltet werden, indem Sie in Ihrem Edge-Browser [`edge://apps`](https://blogs.windows.com/msedgedev/2022/05/18/find-and-manage-your-installed-apps-and-sites/) aufrufen. In Chrome können Sie die Liste der Google Apps und installierten PWAs anzeigen und verwalten, indem Sie in Ihrem Chrome-Browser `chrome://apps` aufrufen.
+Unter iOS werden mit Safari installierte PWAs in der „App-Mediathek“ aufgeführt und können dort gesucht werden. Unter „Einstellungen“ werden sie jedoch nicht zusammen mit anderen installierten Anwendungen angezeigt. Durch langes Drücken auf ein Icon wird die Benutzeroberfläche zum Löschen des Lesezeichens aufgerufen; das Entfernen des Icons vom Startbildschirm löscht die PWA.
+
+Auf einigen Desktop-Betriebssystemen können Sie eine PWA direkt aus der geöffneten PWA heraus deinstallieren. Gehen Sie dazu wie folgt vor:
+
+1. Öffnen Sie die PWA.
+2. Klicken Sie oben rechts in der geöffneten App auf das Icon für weitere Tools.
+3. Je nach Browser, mit dem die PWA installiert wurde, finden Sie dort entweder einen Link zur Deinstallation oder einen Link zu den Einstellungen. Letzterer öffnet die Einstellungsseite des Browsers mit einem Link zur Deinstallation. Nutzen Sie die verfügbare Option, um die PWA zu deinstallieren.
+
+Wenn Sie in Edge im Menü für weitere Tools die App-Einstellungen auswählen, wird beispielsweise der Tab `edge://apps` geöffnet. Dort werden die installierten Anwendungen aufgelistet, jeweils mit verschiedenen Optionen, darunter `🗑️ Uninstall`.
+
+![App-Einstellungen in MS Edge mit einem Link zur Deinstallation](remove.jpg)
+
+In Chrome können Sie die Liste der Google-Apps und installierten PWAs unter `chrome://apps` anzeigen.
 
 ## Siehe auch
 

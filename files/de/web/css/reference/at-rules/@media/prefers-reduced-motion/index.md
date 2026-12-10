@@ -1,50 +1,50 @@
 ---
-title: "`prefers-reduced-motion` CSS-Medienfunktion"
+title: CSS-Medienmerkmal `prefers-reduced-motion`
 short-title: prefers-reduced-motion
 slug: Web/CSS/Reference/At-rules/@media/prefers-reduced-motion
 l10n:
-  sourceCommit: 2d5e55258ef3f001d0d9fea6b48486bd3056fca6
+  sourceCommit: 2e98afae2b43a891db22dd1651ee7e0abcb9b8db
 ---
 
 > [!WARNING]
-> Ein eingebettetes Beispiel am Ende dieser Seite enthält eine Skalierungsbewegung, die für einige Leser problematisch sein kann. Leser mit vestibulären Bewegungsstörungen sollten möglicherweise die Funktion zur Reduzierung der Bewegung auf ihrem Gerät aktivieren, bevor sie die Animation ansehen.
+> Ein eingebettetes Beispiel am Ende dieser Seite enthält eine Skalierungsanimation, die für manche Leser problematisch sein kann. Personen mit vestibulären Bewegungsstörungen sollten vor dem Ansehen der Animation gegebenenfalls die Einstellung zur Reduzierung von Bewegungen auf ihrem Gerät aktivieren.
 
-Die **`prefers-reduced-motion`** [CSS](/de/docs/Web/CSS) [Medienfunktion](/de/docs/Web/CSS/Reference/At-rules/@media#media_features) wird verwendet, um zu erkennen, ob ein Benutzer eine Einstellung auf seinem Gerät aktiviert hat, um die Menge an nicht wesentlicher Bewegung zu minimieren. Die Einstellung wird verwendet, um dem Browser auf dem Gerät mitzuteilen, dass der Benutzer eine Benutzeroberfläche bevorzugt, die bewegungsbasierte Animationen entfernt, reduziert oder ersetzt.
+Das **`prefers-reduced-motion`**-[CSS](/de/docs/Web/CSS)-[Medienmerkmal](/de/docs/Web/CSS/Reference/At-rules/@media#media_features) erkennt, ob eine Person auf ihrem Gerät eine Einstellung aktiviert hat, die nicht notwendige Bewegungen minimiert. Diese Einstellung teilt dem Browser mit, dass die Person eine Benutzeroberfläche bevorzugt, die bewegungsbasierte Animationen entfernt, reduziert oder ersetzt.
 
-Solche Animationen können bei Personen mit [vestibulären Bewegungsstörungen](https://www.a11yproject.com/posts/understanding-vestibular-disorders/) Unbehagen auslösen. Animationen wie das Skalieren oder Schwenken großer Objekte können Auslöser für vestibuläre Bewegungen sein.
+Solche Animationen können bei Personen mit [vestibulären Bewegungsstörungen](https://www.a11yproject.com/posts/understanding-vestibular-disorders/) Beschwerden auslösen. Insbesondere Animationen, bei denen große Objekte skaliert oder verschoben werden, können solche Beschwerden auslösen.
 
 ## Syntax
 
 - `no-preference`
-  - : Bedeutet, dass ein Benutzer keine Präferenz auf dem Gerät angegeben hat. Dieser Schlüsselwortwert wird als falsch bewertet.
+  - : Gibt an, dass auf dem Gerät keine Präferenz festgelegt wurde. Dieser Schlüsselwortwert wird als falsch ausgewertet.
 - `reduce`
-  - : Bedeutet, dass ein Benutzer die Einstellung auf seinem Gerät für reduzierte Bewegung aktiviert hat. Der `reduce`-Schlüsselwortwert wird als wahr bewertet; daher ist `@media (prefers-reduced-motion)` gleichbedeutend mit `@media (prefers-reduced-motion: reduce)`.
+  - : Gibt an, dass auf dem Gerät die Einstellung zur Reduzierung von Bewegungen aktiviert wurde. Der Schlüsselwortwert `reduce` wird als wahr ausgewertet; daher ist `@media (prefers-reduced-motion)` gleichbedeutend mit `@media (prefers-reduced-motion: reduce)`.
 
 ## Benutzereinstellungen
 
-Verwenden Sie die folgenden Einstellungen, um die `reduce`-Anforderung zu respektieren:
+Mit den folgenden Einstellungen können Sie die Präferenz `reduce` festlegen:
 
-- In GTK/GNOME: Einstellungen > Barrierefreiheit > Sehen > "Reduzierte Animation" einschalten.
-  - In älteren Versionen von GNOME: GNOME Tweaks > Allgemeiner Tab (oder Erscheinungsbild, je nach Version) > Animationen werden ausgeschaltet.
-  - Alternativ fügen Sie `gtk-enable-animations = false` zum `[Settings]`-Block der [GTK 3-Konfigurationsdatei](https://wiki.archlinux.org/title/GTK#Configuration) hinzu.
-  - Zusätzlich versuchen Sie, `gsettings set org.gnome.desktop.interface enable-animations false` auszuführen, um Firefox (und andere Programme, die auf GTK Version 4 basieren) die `reduce`-Einstellung respektieren zu lassen.
+- In GTK/GNOME: Einstellungen > Barrierefreiheit > Sehen > „Reduzierte Animationen“ aktivieren.
+  - In älteren GNOME-Versionen: In GNOME Tweaks unter „Allgemein“ (oder je nach Version „Erscheinungsbild“) die Option „Animationen“ deaktivieren.
+  - Alternativ können Sie `gtk-enable-animations = false` zum Block `[Settings]` der [GTK-3-Konfigurationsdatei](https://wiki.archlinux.org/title/GTK#Configuration) hinzufügen.
+  - Führen Sie zusätzlich `gsettings set org.gnome.desktop.interface enable-animations false` aus, damit Firefox (und andere Programme, die GTK Version 4 verwenden) die Einstellung `reduce` berücksichtigen.
 
-- In Plasma/KDE: Systemeinstellungen > Arbeitsbereich-Verhalten > Allgemeines Verhalten > "Animationsgeschwindigkeit" auf "Sofort" stellen.
-  - Alternativ fügen Sie `AnimationDurationFactor=0` zum `[KDE]`-Block von `~/.config/kdeglobals` hinzu.
-  - Oder führen Sie einfach `kwriteconfig6 --key AnimationDurationFactor 0` in Ihrem Terminal aus.
-- In Windows 10: Einstellungen > Erleichterter Zugriff > Anzeige > Animationen in Windows anzeigen.
+- In Plasma/KDE: Systemeinstellungen > Verhalten des Arbeitsbereichs > Allgemeines Verhalten > „Animationsgeschwindigkeit“ auf „Sofort“ stellen.
+  - Alternativ können Sie `AnimationDurationFactor=0` zum Block `[KDE]` in `~/.config/kdeglobals` hinzufügen.
+  - Oder führen Sie `kwriteconfig6 --key AnimationDurationFactor 0` im Terminal aus.
+- In Windows 10: Einstellungen > Erleichterte Bedienung > Anzeige > Animationen in Windows anzeigen.
 - In Windows 11: Einstellungen > Barrierefreiheit > Visuelle Effekte > Animationseffekte.
-- In macOS bis 15 (Sequoia): Systemeinstellungen > Bedienungshilfen > Anzeige > Bewegung reduzieren.
-- In macOS 25 (Tahoe) und später: Systemeinstellungen > Bedienungshilfen > Bewegung > Bewegung reduzieren.
+- In macOS bis Version 15 (Sequoia): Systemeinstellungen > Bedienungshilfen > Anzeige > Bewegung reduzieren.
+- In macOS ab Version 26 (Tahoe): Systemeinstellungen > Bedienungshilfen > Bewegung > Bewegung reduzieren.
 - In iOS: Einstellungen > Bedienungshilfen > Bewegung.
-- In Android 9+: Einstellungen > Bedienungshilfen > Animationen entfernen.
-- In Firefox `about:config`: Fügen Sie eine numerische Einstellung namens `ui.prefersReducedMotion` hinzu und setzen Sie deren Wert entweder auf `0` für volle Animation oder auf `1`, um eine Präferenz für reduzierte Bewegung anzuzeigen. Änderungen an dieser Einstellung werden sofort wirksam.
+- In Android 9 und höher: Einstellungen > Bedienungshilfen > Animationen entfernen.
+- In Firefox unter `about:config`: Fügen Sie eine numerische Einstellung namens `ui.prefersReducedMotion` hinzu. Setzen Sie ihren Wert auf `0` für vollständige Animationen oder auf `1`, um eine Präferenz für reduzierte Bewegungen anzugeben. Änderungen an dieser Einstellung werden sofort wirksam.
 
 ## Beispiele
 
-Dieses Beispiel verwendet eine Skalierungsanimation, um `prefers-reduced-motion` zu demonstrieren. Wenn Sie die Einstellung zur Reduzierung der Bewegung in den Barrierefreiheitseinstellungen auf Ihrem Gerät aktivieren, erkennt die `prefers-reduced-motion` Medienabfrage Ihre Präferenz, und das CSS innerhalb der reduzierten Bewegungsregeln, mit derselben [Spezifität](/de/docs/Web/CSS/Guides/Cascade/Specificity) aber später in der [CSS-Quellenreihenfolge](/de/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts#source_order), wird Vorrang haben. Dadurch wird die [Animation](/de/docs/Web/CSS/Guides/Animations/Using) auf dem Kasten in die `dissolve` Animation abgeschwächt, die eine gedämpftere Animation ist, die kein Auslöser für vestibuläre Bewegungen ist.
+Dieses Beispiel veranschaulicht `prefers-reduced-motion` anhand einer Skalierungsanimation. Wenn Sie auf Ihrem Gerät in den Einstellungen für Barrierefreiheit die Reduzierung von Bewegungen aktivieren, erkennt die Medienabfrage `prefers-reduced-motion` Ihre Präferenz. Die CSS-Regeln für reduzierte Bewegungen haben dieselbe [Spezifität](/de/docs/Web/CSS/Guides/Cascade/Specificity), stehen aber in der [CSS-Quellreihenfolge](/de/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts#source_order) weiter hinten und haben deshalb Vorrang. Dadurch wird die [Animation](/de/docs/Web/CSS/Guides/Animations/Using) des Kastens durch die zurückhaltendere Animation `dissolve` ersetzt, die keine vestibulären Beschwerden durch Bewegung auslöst.
 
-### Abschwächung der Animation beim Skalieren
+### Skalierungsanimation abschwächen
 
 #### HTML
 
@@ -115,7 +115,7 @@ Dieses Beispiel verwendet eine Skalierungsanimation, um `prefers-reduced-motion`
 
 {{EmbedLiveSample("Toning down the animation scaling")}}
 
-Sie können die Einstellung zur Reduzierung der Bewegung auf [Ihrem Gerät](#benutzereinstellungen) aktivieren, um die Änderung der Animationsskalierung zu sehen. Dieses Beispiel verwendet die Hintergrundfarbe und die Linie über dem Text, um visuell hervorzuheben, wann die Keyframe-Animation wechselt, je nachdem, ob die Einstellung aktiviert oder deaktiviert ist.
+Sie können die Einstellung zur Reduzierung von Bewegungen auf [Ihrem Gerät](#benutzereinstellungen) aktivieren, um die Änderung der Skalierungsanimation zu sehen. Dieses Beispiel verwendet die Hintergrundfarbe und die Linie über dem Text, um sichtbar zu machen, wann die Keyframe-Animation als Reaktion auf das Aktivieren oder Deaktivieren der Einstellung wechselt.
 
 ## Spezifikationen
 
@@ -127,6 +127,6 @@ Sie können die Einstellung zur Reduzierung der Bewegung auf [Ihrem Gerät](#ben
 
 ## Siehe auch
 
-- {{HTTPHeader("Sec-CH-Prefers-Reduced-Motion")}} HTTP-Header [User Agent Client Hint](/de/docs/Web/HTTP/Guides/Client_hints#user_agent_client_hints)
-- [Eine Einführung in die Medienabfrage zur Reduzierung von Bewegung](https://css-tricks.com/introduction-reduced-motion-media-query/) auf CSS-Tricks (2019)
-- [Responsive Design für Bewegung](https://webkit.org/blog/7551/responsive-design-for-motion/) im WebKit Blog (2017)
+- {{HTTPHeader("Sec-CH-Prefers-Reduced-Motion")}}-HTTP-Header als [User Agent Client Hint](/de/docs/Web/HTTP/Guides/Client_hints#user_agent_client_hints)
+- [Eine Einführung in die Medienabfrage für reduzierte Bewegungen](https://css-tricks.com/introduction-reduced-motion-media-query/) auf CSS-Tricks (2019)
+- [Responsives Design für Bewegung](https://webkit.org/blog/7551/responsive-design-for-motion/) im WebKit Blog (2017)

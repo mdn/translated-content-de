@@ -1,27 +1,25 @@
 ---
-title: "HTMLGeolocationElement: isValid-Eigenschaft"
+title: "HTMLGeolocationElement: Eigenschaft isValid"
 short-title: isValid
 slug: Web/API/HTMLGeolocationElement/isValid
 l10n:
-  sourceCommit: 3712f845b54b2754b2b550c7d7dca18f0277c0ad
+  sourceCommit: bc2f6d4665ee18bf7d2b6eba69b29a92f7245894
 ---
 
 {{APIRef("Navigation API")}}{{SeeCompatTable}}
 
-Die **`isValid`**-Schreibgeschützte Eigenschaft des [`HTMLGeolocationElement`](/de/docs/Web/API/HTMLGeolocationElement)-Interfaces gibt einen booleschen Wert zurück, der angibt, ob das zugehörige {{htmlelement("geolocation")}}-Element gültig oder ungültig (blockiert) ist.
+Die schreibgeschützte Eigenschaft **`isValid`** der Schnittstelle [`HTMLGeolocationElement`](/de/docs/Web/API/HTMLGeolocationElement) gibt einen booleschen Wert zurück, der angibt, ob das zugehörige {{htmlelement("geolocation")}}-Element gültig oder ungültig ist. Wenn ein `<geolocation>`-Element ungültig ist (siehe [Ungültigkeit und Blockierung](/de/docs/Web/HTML/Guides/Permission_elements#validation_and_blocking)), kann es nicht verwendet werden.
 
-Wenn ein [Blocker](/de/docs/Web/HTML/Reference/Elements/geolocation#geolocation_blocking) auf einem `<geolocation>`-Element aktiv ist, wird es daran gehindert, zu funktionieren (ungültig), entweder vorübergehend oder dauerhaft, abhängig vom Grund.
-
-Sie können den Grund, warum es ungültig ist, über die [`HTMLGeolocationElement.invalidReason`](/de/docs/Web/API/HTMLGeolocationElement/invalidReason)-Eigenschaft abrufen — sehen Sie sich diese Seite an für eine vollständige Liste möglicher Gründe.
+Den Grund für die Ungültigkeit können Sie über die Eigenschaft [`HTMLGeolocationElement.invalidReason`](/de/docs/Web/API/HTMLGeolocationElement/invalidReason) abrufen.
 
 ## Wert
 
 Ein boolescher Wert:
 
-- Falls `true`, ist das `<geolocation>`-Element gültig und funktionsfähig, was bedeutet, dass es verwendet werden kann, um Standortdaten anzufordern.
-- Falls `false`, ist das `<geolocation>`-Element ungültig und nicht funktionsfähig, was bedeutet, dass es nicht verwendet werden kann, um Standortdaten anzufordern.
+- Bei `true` ist das `<geolocation>`-Element gültig und funktionsfähig. Es kann verwendet werden, um Standortdaten anzufordern.
+- Bei `false` ist das `<geolocation>`-Element ungültig und nicht funktionsfähig. Es kann nicht verwendet werden, um Standortdaten anzufordern.
 
-Standardmäßig `false`.
+Der Standardwert ist `false`.
 
 ## Beispiele
 
@@ -34,10 +32,10 @@ Standardmäßig `false`.
 ```js
 const geo = document.querySelector("geolocation");
 console.log(geo.isValid);
-// true, provided the `<geolocation>` element is not blocked in some way
+// true, provided the `<geolocation>` element is valid
 ```
 
-Sehen Sie sich die Seite [`HTMLGeolocationElement.invalidReason`](/de/docs/Web/API/HTMLGeolocationElement/invalidReason) für ein vollständigeres Beispiel, das `isValid` beinhaltet, an.
+Ein ausführlicheres Beispiel mit `isValid` finden Sie auf der Seite zu [`HTMLGeolocationElement.invalidReason`](/de/docs/Web/API/HTMLGeolocationElement/invalidReason).
 
 ## Spezifikationen
 

@@ -3,16 +3,16 @@ title: "CycleTracker: Manifest und Icons"
 short-title: Manifest und Icons
 slug: Web/Progressive_web_apps/Tutorials/CycleTracker/Manifest_file
 l10n:
-  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
+  sourceCommit: bc2f6d4665ee18bf7d2b6eba69b29a92f7245894
 ---
 
 {{PreviousMenuNext("Web/Progressive_web_apps/Tutorials/CycleTracker/JavaScript_functionality", "Web/Progressive_web_apps/Tutorials/CycleTracker/Service_workers", "Web/Progressive_web_apps/Tutorials/CycleTracker")}}
 
-Die Manifestdatei einer PWA ist eine JSON-Datei, die Informationen über die App bereitstellt. Dadurch kann sie nach der Installation auf dem Gerät der Benutzerin oder des Benutzers wie eine native App aussehen und sich auch so verhalten. Das Manifest enthält Metadaten zur App, darunter ihren Namen, ihre Icons und Vorgaben für ihre Darstellung.
+Eine PWA-Manifestdatei ist eine JSON-Datei, die Informationen über die Funktionen einer App bereitstellt. Dadurch kann die App nach der Installation auf dem Gerät der Nutzer wie eine native App aussehen und sich auch so verhalten. Das Manifest enthält Metadaten zu Ihrer App, darunter ihren Namen, ihre Icons und Vorgaben für ihre Darstellung.
 
-Laut Spezifikation sind zwar alle Schlüssel (oder Eigenschaften) eines Manifests optional. Einige Browser, Betriebssysteme und App-Anbieter verlangen jedoch [bestimmte Eigenschaften](/de/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable#required_manifest_members), damit eine Web-App als PWA gilt. Wenn Sie einen Namen oder Kurznamen, die Start-URL, ein Icon, das bestimmte Mindestanforderungen erfüllt, und die Art der Anwendungsansicht angeben, in der die PWA angezeigt werden soll, erfüllt Ihre App die Manifestanforderungen einer PWA.
+Laut Spezifikation sind alle Manifest-Schlüssel (oder -Member) optional. Manche Browser, Betriebssysteme und App-Anbieter verlangen jedoch [bestimmte Member](/de/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable#required_manifest_members), damit eine Web-App als PWA gilt. Wenn Sie einen Namen oder Kurznamen, eine Start-URL, ein Icon, das bestimmte Mindestanforderungen erfüllt, und den Anzeigemodus der PWA angeben, erfüllt Ihre App die Manifest-Anforderungen einer PWA.
 
-Eine minimale Manifestdatei für unsere App zur Aufzeichnung des Menstruationszyklus könnte so aussehen:
+Eine minimale Manifestdatei für unsere App zur Verfolgung des Menstruationszyklus könnte so aussehen:
 
 ```json
 {
@@ -28,25 +28,25 @@ Eine minimale Manifestdatei für unsere App zur Aufzeichnung des Menstruationszy
 }
 ```
 
-Bevor wir die Manifestdatei speichern und sie in unserer HTML-Datei verlinken, können wir ein weiterhin kurzes, aber aussagekräftigeres JSON-Objekt erstellen. Damit legen wir Identität, Darstellung und Icons der PWA fest. Das obige Beispiel würde funktionieren. Sehen wir uns aber zunächst seine Eigenschaften und einige weitere an, mit denen die Manifestdatei das Erscheinungsbild unserer CycleTracker-PWA genauer definieren kann.
+Bevor wir die Manifestdatei speichern und in unserer HTML-Datei darauf verlinken, können wir ein weiterhin kompaktes, aber aussagekräftigeres JSON-Objekt erstellen, das Identität, Darstellung und Icons der PWA definiert. Das obige Beispiel würde funktionieren. Sehen wir uns aber die Member darin sowie einige weitere Member an, mit denen sich das Erscheinungsbild unserer CycleTracker-PWA genauer festlegen lässt.
 
-## Identität der App
+## App-Identität
 
-Um Ihre PWA zu benennen, muss das JSON eine `name`- oder `short_name`-Eigenschaft oder beide enthalten. Es kann außerdem eine `description` enthalten.
+Damit Ihre PWA identifiziert werden kann, muss das JSON einen `name`- oder `short_name`-Member oder beide enthalten. Zusätzlich kann es eine `description` enthalten.
 
 - [`name`](/de/docs/Web/Progressive_web_apps/Manifest/Reference/name)
-  - : Der Name der PWA. Er wird beispielsweise verwendet, wenn das Betriebssystem Anwendungen auflistet oder eine Beschriftung neben dem App-Icon anzeigt.
+  - : Der Name der PWA. Er wird unter anderem verwendet, wenn das Betriebssystem Anwendungen auflistet, und als Beschriftung neben dem App-Icon angezeigt.
 - [`short_name`](/de/docs/Web/Progressive_web_apps/Manifest/Reference/short_name)
-  - : Der Name, der angezeigt wird, wenn für `name` nicht genügend Platz vorhanden ist. Er dient als Beschriftung für Icons auf Smartphone-Bildschirmen, auch im Dialog „Zum Home-Bildschirm hinzufügen“ unter iOS.
+  - : Der Name der PWA, der angezeigt wird, wenn für den `name` nicht genügend Platz vorhanden ist. Er wird als Beschriftung für Icons auf Smartphone-Bildschirmen verwendet, unter anderem im Dialog „Zum Home-Bildschirm hinzufügen“ unter iOS.
 
-Sind sowohl `name` als auch `short_name` vorhanden, wird in den meisten Fällen `name` verwendet. `short_name` kommt zum Einsatz, wenn der Platz für den App-Namen begrenzt ist.
+Wenn sowohl `name` als auch `short_name` vorhanden sind, wird in den meisten Fällen `name` verwendet. `short_name` kommt zum Einsatz, wenn für den App-Namen nur wenig Platz zur Verfügung steht.
 
 - [`description`](/de/docs/Web/Progressive_web_apps/Manifest/Reference/description)
-  - : Eine Erklärung, was die Anwendung tut. Sie bietet eine {{Glossary("accessible_description", "zugängliche Beschreibung")}} ihres Zwecks und ihrer Funktion.
+  - : Eine Erklärung, was die Anwendung tut. Sie bietet eine {{Glossary("accessible_description", "barrierefreie Beschreibung")}} des Zwecks und der Funktion der Anwendung.
 
 ### Aufgabe
 
-Schreiben Sie die ersten Zeilen Ihrer Manifestdatei. Sie können den folgenden Text, zurückhaltendere oder ausführlichere Werte sowie eine Beschreibung Ihrer Wahl verwenden.
+Schreiben Sie die ersten Zeilen Ihrer Manifestdatei. Sie können den folgenden Text, zurückhaltendere oder aussagekräftigere Werte sowie eine Beschreibung Ihrer Wahl verwenden.
 
 ### Beispiellösung
 
@@ -58,34 +58,34 @@ Schreiben Sie die ersten Zeilen Ihrer Manifestdatei. Sie können den folgenden T
 }
 ```
 
-## Darstellung der App
+## App-Darstellung
 
-Das Erscheinungsbild einer installierten PWA und ihrer Offline-Ansicht wird im Manifest festgelegt. Zu den Eigenschaften für die Darstellung gehören `start_url` und `display` sowie Eigenschaften, mit denen Sie [die Farben Ihrer App anpassen](/de/docs/Web/Progressive_web_apps/How_to/Customize_your_app_colors) können, darunter `theme_color` und `background_color`.
+Das Erscheinungsbild einer installierten PWA und ihrer Offline-Ansicht wird im Manifest definiert. Zu den Manifest-Membern für die Darstellung gehören `start_url` und `display` sowie Member, mit denen Sie [die Farben Ihrer App anpassen](/de/docs/Web/Progressive_web_apps/How_to/Customize_your_app_colors) können, darunter `theme_color` und `background_color`.
 
 - [`start_url`](/de/docs/Web/Progressive_web_apps/Manifest/Reference/start_url)
-  - : Die Startseite, die geöffnet wird, wenn eine Benutzerin oder ein Benutzer die PWA startet.
+  - : Die Startseite, die geöffnet wird, wenn jemand die PWA startet.
 
 - [`display`](/de/docs/Web/Progressive_web_apps/Manifest/Reference/display)
-  - : Steuert den Anzeigemodus der App. Zu den möglichen Werten gehören `fullscreen`, `standalone`, bei dem die [PWA als eigenständige Anwendung](/de/docs/Web/Progressive_web_apps/How_to/Create_a_standalone_app) angezeigt wird, `minimal-ui`, das einer eigenständigen Ansicht ähnelt, aber Bedienelemente für die Navigation enthält, und `browser`, das die App in einer regulären Browseransicht öffnet.
+  - : Steuert den Anzeigemodus der App. Mögliche Werte sind `fullscreen`, `standalone`, bei dem die [PWA als eigenständige Anwendung](/de/docs/Web/Progressive_web_apps/How_to/Create_a_standalone_app) angezeigt wird, `minimal-ui`, das einer eigenständigen Ansicht ähnelt, aber UI-Elemente zur Steuerung der Navigation bietet, und `browser`, das die App in einer regulären Browseransicht öffnet.
 
-Daneben gibt es die Eigenschaft [`orientation`](/de/docs/Web/Progressive_web_apps/Manifest/Reference/orientation), die die Standardausrichtung der PWA als `portrait` oder `landscape` festlegt. Da unsere App in beiden Ausrichtungen gut funktioniert, lassen wir diese Eigenschaft weg.
+Außerdem gibt es den Member [`orientation`](/de/docs/Web/Progressive_web_apps/Manifest/Reference/orientation), der die Standardausrichtung der PWA als `portrait` oder `landscape` festlegt. Da unsere App in beiden Ausrichtungen gut funktioniert, lassen wir diesen Member weg.
 
 ### Farben
 
 - [`theme_color`](/de/docs/Web/Progressive_web_apps/Manifest/Reference/theme_color)
-  - : Die Standardfarbe für [UI-Elemente des Betriebssystems und Browsers](/de/docs/Web/Progressive_web_apps/How_to/Customize_your_app_colors#define_a_theme_color), etwa die Statusleiste in manchen mobilen Ansichten und die Titelleiste der Anwendung auf Desktop-Betriebssystemen.
+  - : Die Standardfarbe für [UI-Elemente des Betriebssystems und des Browsers](/de/docs/Web/Progressive_web_apps/How_to/Customize_your_app_colors#define_a_theme_color), etwa die Statusleiste auf manchen Mobilgeräten und die Titelleiste der Anwendung auf Desktop-Betriebssystemen.
 - [`background_color`](/de/docs/Web/Progressive_web_apps/Manifest/Reference/background_color)
-  - : Eine Platzhalterfarbe, die als [Hintergrund der App](/de/docs/Web/Progressive_web_apps/How_to/Customize_your_app_colors#customize_the_app_window_background_color) angezeigt wird, bis das CSS geladen ist. Für einen nahtlosen Übergang zwischen dem Start und dem Laden der App empfiehlt es sich, den {{cssxref("&lt;color&gt;")}}-Wert zu verwenden, der für {{cssxref("background-color")}} der App festgelegt ist.
+  - : Eine Platzhalterfarbe, die als [Hintergrund der App](/de/docs/Web/Progressive_web_apps/How_to/Customize_your_app_colors#customize_the_app_window_background_color) angezeigt wird, bis das CSS geladen ist. Für einen nahtlosen Übergang zwischen dem Start und dem vollständigen Laden der App empfiehlt es sich, den {{cssxref("&lt;color&gt;")}}-Wert zu verwenden, der für die App als {{cssxref("background-color")}} festgelegt ist.
 
 ### Aufgabe
 
-Ergänzen Sie die Manifestdatei aus der vorherigen Aufgabe um Angaben zur Darstellung.
+Ergänzen Sie die Manifestdatei, die Sie in der vorherigen Aufgabe begonnen haben, um Angaben zur Darstellung.
 
 ### Beispiellösung
 
-Da die Beispielanwendung aus einer einzelnen Seite in einem Unterverzeichnis besteht, können wir `"./"` als `start_url` verwenden oder die Eigenschaft ganz weglassen. Aus demselben Grund können wir die App ohne Browseroberfläche anzeigen, indem wir `display` auf `standalone` setzen.
+Da die Beispielanwendung aus einer einzelnen Seite in einem Unterverzeichnis besteht, können wir `"./"` als `start_url` verwenden oder den Member ganz weglassen. Aus demselben Grund können wir die App ohne Browser-UI anzeigen, indem wir `display` auf `standalone` setzen.
 
-In [unserem CSS](/de/docs/Web/Progressive_web_apps/Tutorials/CycleTracker/HTML_and_CSS#css_content) ist `background-color: #eeffee;` für den `body`-Elementselektor festgelegt. Wir verwenden `#eeffee`, um einen nahtlosen Übergang vom Platzhalter zum geladenen Erscheinungsbild der App zu gewährleisten.
+In [unserem CSS](/de/docs/Web/Progressive_web_apps/Tutorials/CycleTracker/HTML_and_CSS#css_content) ist `background-color: #eeffee;` für den `body`-Elementselektor festgelegt. Wir verwenden `#eeffee`, um einen nahtlosen Übergang von der Platzhalteransicht zur geladenen App zu gewährleisten.
 
 ```json
 {
@@ -101,9 +101,9 @@ In [unserem CSS](/de/docs/Web/Progressive_web_apps/Tutorials/CycleTracker/HTML_a
 
 ## App-Icons
 
-PWA-Icons helfen Benutzerinnen und Benutzern, Ihre App wiederzuerkennen. Sie machen sie optisch ansprechender und leichter auffindbar. Das Icon einer PWA erscheint auf Startbildschirmen, in App-Launchern oder in Suchergebnissen von App-Stores. Die Größe des dargestellten Icons und die Anforderungen an die Datei hängen davon ab, wo und von wem es angezeigt wird. Die Bilder legen Sie im Manifest fest.
+PWA-Icons helfen Nutzern, Ihre App zu erkennen, machen sie optisch ansprechender und erleichtern es, sie zu finden. Das PWA-App-Icon erscheint auf Startbildschirmen, in App-Launchern oder in Suchergebnissen von App-Stores. Die Größe des dargestellten Icons und die Anforderungen an die Datei hängen davon ab, wo und von wem es angezeigt wird. Im Manifest legen Sie die Bilder fest.
 
-Im JSON-Objekt des Manifests gibt die Eigenschaft `icons` ein Array aus einem oder mehreren Icon-Objekten für unterschiedliche Kontexte an. Jedes Objekt enthält `src` und `sizes` sowie optional `type` und `purpose`. `src` gibt die Quelldatei eines einzelnen Bildes an. `sizes` enthält eine durch Leerzeichen getrennte Liste der Größen, für die dieses Bild verwendet werden soll, oder das Schlüsselwort `any`. Der Wert hat dasselbe Format wie das Attribut [`sizes`](/de/docs/Web/HTML/Reference/Elements/link#sizes) des {{HTMLElement("link")}}-Elements. `type` gibt den MIME-Typ des Bildes an.
+Im JSON-Objekt des Manifests gibt der Member `icons` ein Array aus einem oder mehreren Icon-Objekten für verschiedene Kontexte an. Jedes Objekt hat die Member `src` und `sizes` sowie optional `type` und `purpose`. Der `src`-Member jedes Icon-Objekts gibt die Quelle einer einzelnen Bilddatei an. Der `sizes`-Member enthält eine durch Leerzeichen getrennte Liste von Größen, für die das jeweilige Bild verwendet werden soll, oder das Schlüsselwort `any`. Der Wert hat dasselbe Format wie das Attribut [`sizes`](/de/docs/Web/HTML/Reference/Elements/link#sizes) des Elements {{HTMLElement("link")}}. Der `type`-Member gibt den MIME-Typ des Bildes an.
 
 ```json
 {
@@ -130,15 +130,15 @@ Im JSON-Objekt des Manifests gibt die Eigenschaft `icons` ein Array aus einem od
 }
 ```
 
-Alle Icons sollten ein einheitliches Erscheinungsbild haben, damit Benutzerinnen und Benutzer Ihre PWA wiedererkennen. Größere Icons können jedoch mehr Details enthalten. Zwar sind alle Icon-Dateien quadratisch, doch manche Betriebssysteme stellen sie in anderen Formen dar: Sie schneiden Bereiche ab oder „maskieren“ das Icon, damit es zur Benutzeroberfläche passt. Ist das Icon nicht maskierbar, wird es möglicherweise verkleinert und mit einem Hintergrund zentriert. Die [sichere Zone](/de/docs/Web/Progressive_web_apps/How_to/Define_app_icons#support_masking) ist der innere Bereich von 80 % der Bilddatei, der auch dann korrekt dargestellt wird, wenn das Icon kreisförmig maskiert wird. Mit der Eigenschaft `purpose` werden Icons als sicher maskierbar gekennzeichnet. Der Wert `maskable` definiert das [Icon als adaptiv](https://web.dev/articles/maskable-icon).
+Alle Icons sollten ein einheitliches Erscheinungsbild haben, damit Nutzer Ihre PWA wiedererkennen. Je größer ein Icon ist, desto mehr Details kann es enthalten. Zwar sind alle Icon-Dateien quadratisch, manche Betriebssysteme stellen sie jedoch in anderen Formen dar und schneiden dafür Teile ab oder „maskieren“ das Icon. Andere verkleinern und zentrieren ein nicht maskierbares Icon vor einem Hintergrund. Die [Safe Zone](/de/docs/Web/Progressive_web_apps/How_to/Define_app_icons#support_masking) ist der innere Bereich von 80 % der Bilddatei, der auch dann richtig dargestellt wird, wenn das Icon kreisförmig maskiert wird. Mit dem Member `purpose` können Icons als sicher maskierbar gekennzeichnet werden: Der Wert `maskable` definiert das [Icon als adaptiv](https://web.dev/articles/maskable-icon).
 
-In Safari und damit auch unter iOS und iPadOS haben [nicht standardisierte `apple-touch-icon`-Angaben](/de/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata#adding_custom_icons_to_your_site) Vorrang vor den im Manifest definierten Icons, wenn Sie sie über {{HTMLElement("link")}} im {{HTMLElement("head")}} des HTML-Dokuments einbinden.
+In Safari und damit auch unter iOS und iPadOS haben [nicht standardisierte `apple-touch-icon`-Angaben](/de/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata#adding_custom_icons_to_your_site), die Sie über {{HTMLElement("link")}} im {{HTMLElement("head")}} des HTML-Dokuments einfügen, Vorrang vor den im Manifest definierten Icons.
 
 ### Aufgabe
 
-Fügen Sie der Manifestdatei, an der Sie gearbeitet haben, Icons hinzu.
+Fügen Sie der Manifestdatei, an der Sie arbeiten, die Icons hinzu.
 
-Als Anspielung auf die Wörter „cycle“ und „period“ im Namen CycleTracker und auf die gewählte grüne Designfarbe könnten alle unsere Icon-Bilder hellgrüne Quadrate mit einem grünen Kreis sein. Die kleinste Datei, `circle.ico`, könnte nur einen Kreis enthalten, der den Satzpunkt und die Designfarbe der App aufgreift. Die Bilder dazwischen – `circle.svg`, `tire.svg` und `wheel.svg` – könnten mit zunehmender Größe mehr Details zeigen: vom einfachen Kreis über einen Reifen bis hin zum größten Icon, einem detaillierten Rad mit Speichen und Schatten. Das Entwerfen von Icons geht allerdings über den Rahmen dieses Tutorials hinaus.
+Als Anspielung auf die Wörter „cycle“ und „period“ in CycleTracker und passend zu unserer grünen Themenfarbe könnten alle unsere Icon-Bilder hellgrüne Quadrate mit einem grünen Kreis sein. Die kleinste Datei, `circle.ico`, könnte nur einen Kreis enthalten, der sowohl den Punkt als Satzzeichen („period“) als auch die Themenfarbe der App darstellt. Die dazwischenliegenden Bilder `circle.svg`, `tire.svg` und `wheel.svg` könnten mit zunehmender Größe mehr Details zeigen: von einem einfachen Kreis über einen Reifen bis zu einem detaillierten Rad mit Speichen und Schatten für die größten Icons. Das Gestalten von Icons liegt allerdings außerhalb des Rahmens dieses Tutorials.
 
 ```html hidden
 <div>
@@ -197,31 +197,31 @@ img {
 
 Sie haben jetzt eine vollständig nutzbare Manifestdatei. Speichern Sie sie und verlinken Sie sie in unserer HTML-Datei.
 
-Die Dateiendung des Manifests kann, wie in der Spezifikation vorgeschlagen, `.webappmanifest` sein. Da es sich um eine JSON-Datei handelt, wird es jedoch meist mit der von Browsern unterstützten Endung `.json` gespeichert.
+Die Dateiendung des Manifests kann, wie in der Spezifikation vorgeschlagen, `.webappmanifest` sein. Da es sich um eine JSON-Datei handelt, wird jedoch meist die von Browsern unterstützte Endung `.json` verwendet.
 
-Bei PWAs muss die Manifestdatei im HTML-Dokument der App verlinkt sein. Unsere App ist zwar voll funktionsfähig, aber noch keine PWA, weil sie noch nicht auf unsere externe JSON-Manifestdatei verweist. Zum Einbinden der externen JSON-Ressource verwenden wir das `<link>`-Element mit dem Attribut `rel="manifest"` und setzen das Attribut `href` auf den Speicherort der Ressource.
+Bei PWAs muss die Manifestdatei im HTML-Dokument der App verlinkt sein. Unsere App ist bereits voll funktionsfähig, aber noch keine PWA, weil die Verknüpfung zu unserer externen JSON-Manifestdatei fehlt. Um die externe JSON-Ressource einzubinden, verwenden wir das Element `<link>` mit dem Attribut `rel="manifest"` und setzen das Attribut `href` auf den Speicherort der Ressource.
 
 ```html
 <link rel="manifest" href="cycletracker.json" />
 ```
 
-Das `<link>`-Element wird meist zum Verlinken von Stylesheets und bei PWAs auch der erforderlichen Manifestdatei verwendet. Unter anderem dient es außerdem dazu, [Website-Icons festzulegen](/de/docs/Web/HTML/Reference/Attributes/rel#icon), sowohl Favicons als auch Icons für den Startbildschirm und Apps auf Mobilgeräten.
+Das Element `<link>` wird am häufigsten verwendet, um Stylesheets und bei PWAs die erforderliche Manifestdatei zu verlinken. Darüber hinaus dient es unter anderem dazu, [Website-Icons festzulegen](/de/docs/Web/HTML/Reference/Attributes/rel#icon), sowohl Favicons als auch Icons für den Startbildschirm und Apps auf Mobilgeräten.
 
 ```html
 <link rel="icon" href="icons/circle.svg" />
 ```
 
-Wenn Sie die Endung `.webmanifest` verwenden und Ihr Server den entsprechenden MIME-Typ nicht unterstützt, setzen Sie `type="application/manifest+json"`.
+Wenn Sie die Endung `.webmanifest` verwenden, setzen Sie `type="application/manifest+json"`, falls Ihr Server diesen MIME-Typ nicht unterstützt.
 
 ### Aufgabe
 
-Speichern Sie die Manifestdatei, die Sie in den obigen Schritten erstellt haben, und verlinken Sie sie anschließend in der Datei `index.html`.
+Speichern Sie die Manifestdatei, die Sie in den vorherigen Schritten erstellt haben, und verlinken Sie sie anschließend in der Datei `index.html`.
 
 Optional können Sie in Ihrem HTML auch ein Shortcut-Icon verlinken.
 
 ### Beispiellösung
 
-Der {{HTMLelement("head")}} von `index.html` könnte nun so aussehen:
+Der {{HTMLelement("head")}} von `index.html` könnte jetzt so aussehen:
 
 ```html
 <head>
@@ -236,33 +236,33 @@ Der {{HTMLelement("head")}} von `index.html` könnte nun so aussehen:
 
 Sehen Sie sich die [Datei `cycletracker.json`](https://mdn.github.io/pwa-examples/cycletracker/manifest_file/cycletracker.json) und den [Quellcode des Projekts](https://github.com/mdn/pwa-examples/tree/main/cycletracker/manifest_file) auf GitHub an.
 
-Mit einer Manifestdatei und beim Laden über eine `https://`-URL (oder `localhost`) erkennen die [meisten Browser](/de/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable#browser_support) Ihre Website als PWA. Einige bieten dann an, sie zu installieren. Damit unsere PWA auch offline funktioniert, müssen wir noch einen Service Worker hinzufügen.
+Wenn eine Manifestdatei vorhanden ist und die Website über eine `https://`-URL (oder `localhost`) geladen wird, erkennen [die meisten Browser](/de/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable#installation_from_browser_ui) sie als PWA; manche bieten auch ihre Installation an. Damit unsere PWA offline funktioniert, müssen wir noch einen Service Worker hinzufügen.
 
 ## Manifestdateien debuggen
 
-Einige Browser-Entwicklertools geben Einblick in das App-Manifest. In den Entwicklertools von Edge, Firefox und Chrome sind die Eigenschaften des Manifests und ihre Werte im Bereich „Application“ sichtbar.
+Einige Entwicklerwerkzeuge für Browser bieten Einblicke in das App-Manifest. In den Entwicklerwerkzeugen von Edge, Firefox und Chrome sind die Manifest-Member und ihre Werte im Bereich „Application“ sichtbar.
 
-![In den Entwicklertools enthält der linke Bereich Links zum Manifest. Rechts steht „App Manifest“; der Dateiname ist ein Link zur JSON-Datei.](debugger_devtools.jpg)
+![In den Entwicklerwerkzeugen enthält der linke Bereich Links zum Manifest. Rechts steht „App Manifest“; der Dateiname ist ein Link zur JSON-Datei.](debugger_devtools.jpg)
 
 Der Bereich „App Manifest“ zeigt den Namen der Manifestdatei als Link sowie Abschnitte für Identität, Darstellung und Icons.
 
-![Die Eigenschaften für Identität und Darstellung im Manifest mit ihren Werten, sofern vorhanden.](manifest_identity_and_presentation.jpg)
+![Die Manifest-Member für Identität und Darstellung mit ihren Werten, sofern vorhanden.](manifest_identity_and_presentation.jpg)
 
-Unterstützte Manifest-Eigenschaften werden zusammen mit ihren Werten angezeigt. Obwohl wir in diesem Screenshot weder `orientation` noch `id` angegeben haben, sind beide Eigenschaften aufgeführt. Der App-Bereich hilft Ihnen, die Manifest-Eigenschaften zu prüfen und mehr über sie zu erfahren: In diesem Beispiel zeigt er, dass Sie das Feld `id` auf „/“ setzen müssen, um eine zur aktuellen Identität passende App-ID festzulegen.
+Unterstützte Manifest-Member werden zusammen mit allen angegebenen Werten angezeigt. In diesem Screenshot sind auch `orientation` und `id` aufgeführt, obwohl wir diese Member nicht angegeben haben. Im App-Bereich können Sie die Manifest-Member einsehen und zusätzliche Hinweise erhalten: In diesem Beispiel erfahren wir, dass wir das Feld `id` auf „/“ setzen müssen, um eine App-ID anzugeben, die der aktuellen Identität entspricht.
 
-Chrome und Edge zeigen außerdem Fehler, Warnungen, Protocol Handler und Informationen zur Verbesserung des Manifests und der Icons an.
+Chrome und Edge zeigen außerdem Fehler und Warnungen, Protokoll-Handler sowie Informationen an, mit denen sich Manifest und Icons verbessern lassen.
 
-Unsere Web-App hat keine Protocol Handler; dieses Thema wird im Tutorial nicht behandelt. Hätten wir welche hinzugefügt, würden sie unter „Protocol Handlers“ erscheinen. Da dieser Abschnitt leer ist, verlinken die Entwicklertools stattdessen auf weitere Informationen zum Thema.
+Unsere Web-App hat keine Protokoll-Handler; dieses Thema wird in diesem Tutorial nicht behandelt. Hätten wir welche hinzugefügt, würden sie unter „Protocol Handlers“ erscheinen. Da dieser Abschnitt leer ist, verlinken die Entwicklerwerkzeuge stattdessen auf weiterführende Informationen zum Thema.
 
-![Die vier Icons aus der Manifestdatei. Der Hintergrund ist ausgeblendet, weil die Option „Nur den minimalen sicheren Bereich für maskierbare Icons anzeigen“ aktiviert ist.](manifest_icons.jpg)
+![Die vier Icons aus der Manifestdatei, ohne Hintergrund, da die Option „show only the minimum safe area for maskable icons“ aktiviert ist.](manifest_icons.jpg)
 
-Der Manifestbereich bietet auch Informationen zum sicheren Bereich maskierbarer Icons und einen Link zu einem [PWA-Bildgenerator](https://www.pwabuilder.com/imageGenerator). Dieses Tool erstellt mehr als 100 quadratische PNG-Bilder für Android, Apple-Betriebssysteme und Windows sowie ein JSON-Objekt, das alle Bilder und ihre Größen auflistet. Die erzeugten Bilder entsprechen möglicherweise nicht Ihren Anforderungen. Die Liste der Bildgrößen für die einzelnen Betriebssysteme verdeutlicht aber, wie unterschiedlich die Umgebungen sind, in denen PWAs bereitgestellt werden können.
+Der Manifestbereich zeigt außerdem Informationen zum sicheren Bereich für maskierbare Icons und einen Link zu einem [PWA-Bildgenerator](https://www.pwabuilder.com/imageGenerator). Dieses Tool erstellt mehr als 100 quadratische PNG-Bilder für Android, Apple-Betriebssysteme und Windows sowie ein JSON-Objekt, das alle Bilder und ihre Größen auflistet. Die erzeugten Bilder entsprechen möglicherweise nicht Ihren Anforderungen. Die Liste der für jedes Betriebssystem erzeugten Bildgrößen zeigt jedoch, wie unterschiedlich die Umgebungen sind, in denen PWAs bereitgestellt und angezeigt werden können.
 
-Die Entwicklertools helfen Ihnen auch zu erkennen, welche Manifest-Eigenschaften unterstützt werden. Beachten Sie, dass die Firefox-Entwicklertools Einträge für `dir`, `lang`, `orientation`, `scope` und `id` anzeigen, obwohl unsere Manifestdatei diese Eigenschaften nicht enthält. Firefox zeigt außerdem für jedes Icon den Wert von `purpose` an. Ist die Eigenschaft nicht ausdrücklich festgelegt, wird `any` angezeigt.
+Mit den Entwicklerwerkzeugen lässt sich erkennen, welche Manifest-Member unterstützt werden. Beachten Sie, dass die Firefox-Entwicklerwerkzeuge Einträge für `dir`, `lang`, `orientation`, `scope` und `id` anzeigen, obwohl diese Member in unserer Manifestdatei fehlen. Firefox zeigt für jedes Icon auch den Wert des Members `purpose` an. Wenn `purpose` nicht ausdrücklich festgelegt ist, wird `any` angezeigt.
 
-![Der Manifestbereich in den Firefox-Entwicklertools zeigt Werte für die nicht angegebenen Eigenschaften dir, scope und id sowie die Eigenschaften lang und orientation ohne zugehörige Werte.](manifest_firefox.jpg)
+![Der Manifestbereich in den Firefox-Entwicklerwerkzeugen: Für die nicht angegebenen Member dir, scope und id werden Werte angezeigt, für lang und orientation dagegen keine.](manifest_firefox.jpg)
 
-## Als Nächstes
+## Nächster Schritt
 
 Damit unsere PWA offline funktioniert, müssen wir [einen Service Worker hinzufügen](/de/docs/Web/Progressive_web_apps/Tutorials/CycleTracker/Service_workers). Das werden wir ohne Framework tun.
 
