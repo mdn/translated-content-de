@@ -3,20 +3,20 @@ title: Cross-Origin-Embedder-Policy-Report-Only (COEP) header
 short-title: Cross-Origin-Embedder-Policy-Report-Only
 slug: Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy-Report-Only
 l10n:
-  sourceCommit: 2d0aa21573c6ceb33aeadf94ce6cd84588b74123
+  sourceCommit: 6d2e3efdf9ac0f62935d504c1fe87f5128e81f37
 ---
 
-Der HTTP **`Cross-Origin-Embedder-Policy-Report-Only`** (COEP) {{Glossary("response_header", "Antwort-Header")}} konfiguriert die _report-only_-Richtlinie des aktuellen Dokuments für das Laden und Einbetten von Cross-Origin-Ressourcen, die im `no-cors`-Modus angefordert werden.
+Der HTTP-{{Glossary("response_header", "Response-Header")}} **`Cross-Origin-Embedder-Policy-Report-Only`** (COEP) konfiguriert die _reine Berichtsrichtlinie_ des aktuellen Dokuments für das Laden und Einbetten von Cross-Origin-Ressourcen, die im Modus `no-cors` angefordert werden.
 
-Der Header ermöglicht es Webseitenadministratoren, über Ressourcen zu berichten, die durch {{HTTPHeader("Cross-Origin-Embedder-Policy")}} blockiert würden, ohne zu verhindern, dass sie geladen werden. Dies ermöglicht eine sanftere Einführung der Durchsetzung.
+Mit diesem Header können Website-Administratoren Meldungen über Ressourcen erhalten, die durch {{HTTPHeader("Cross-Origin-Embedder-Policy")}} blockiert würden, ohne deren Laden zu verhindern. So lässt sich die Richtlinie schrittweise einführen.
 
-Verstöße gegen die Richtlinie können über die [Reporting-API](/de/docs/Web/API/Reporting_API) gemeldet werden. Berichte können auf der Seite, für die die Richtlinie festgelegt wird, mithilfe eines [`ReportingObserver`](/de/docs/Web/API/ReportingObserver) beobachtet und an Serverendpunkte gesendet werden, die in einem {{HTTPHeader("Reporting-Endpoints")}} HTTP-Antwort-Header definiert sind und mit dem [`report-to`](#report-to_endpoint_name)-Parameter ausgewählt werden. Weitere Informationen finden Sie unter [`COEPViolationReport`](/de/docs/Web/API/COEPViolationReport).
+Verstöße gegen die Richtlinie können über die [Reporting API](/de/docs/Web/API/Reporting_API) gemeldet werden. Berichte können auf der Seite, für die die Richtlinie festgelegt wurde, mit einem [`ReportingObserver`](/de/docs/Web/API/ReportingObserver) beobachtet und an Server-Endpunkte gesendet werden. Diese werden in einem {{HTTPHeader("Reporting-Endpoints")}}-HTTP-Response-Header definiert und über den Parameter [`report-to`](#report-to_endpoint_name) ausgewählt. Weitere Informationen finden Sie unter [`COEPViolationReport`](/de/docs/Web/API/COEPViolationReport).
 
 <table class="properties">
   <tbody>
     <tr>
       <th scope="row">Header-Typ</th>
-      <td>{{Glossary("Response_header", "Antwort-Header")}}</td>
+      <td>{{Glossary("Response_header", "Response-Header")}}</td>
     </tr>
   </tbody>
 </table>
@@ -29,31 +29,36 @@ Cross-Origin-Embedder-Policy-Report-Only: <token>; <parameter>
 
 ### Direktiven
 
-Der Header sollte nur mit einem Token und einem `report-to`-Endpunkt gesetzt werden.
+Der Header sollte nur mit einem einzelnen Token und einem `report-to`-Endpunkt gesetzt werden.
 
-Das mehrfache Setzen des Headers oder mit mehreren Tokens ist gleichbedeutend mit dem Setzen von `unsafe-none`. Das Weglassen von `report-to` macht den Header funktional inaktiv.
+Wird der Header mehrfach oder mit mehreren Token gesetzt, entspricht dies dem Wert `unsafe-none`. Ohne `report-to` hat der Header keine praktische Wirkung.
 
-Der `<token>`-Wert kann sein:
+Der Wert `<token>` kann einer der folgenden sein:
 
 - `unsafe-none`
-  - : Ermöglicht es dem Dokument, Cross-Origin-Ressourcen zu laden, die im `no-cors`-Modus angefordert werden, **ohne** explizite Erlaubnis durch den {{HTTPHeader("Cross-Origin-Resource-Policy")}}-Header zu geben. Dies ist der Standardwert.
+  - : Ermöglicht dem Dokument, im Modus `no-cors` angeforderte Cross-Origin-Ressourcen **ohne** ausdrückliche Erlaubnis über den {{HTTPHeader("Cross-Origin-Resource-Policy")}}-Header zu laden.
+    Dies ist der Standardwert.
 
 - `require-corp`
-  - : Ein Dokument kann nur Ressourcen laden, die im `no-cors`-Modus von derselben Herkunft angefordert wurden, oder Ressourcen, die den {{HTTPHeader("Cross-Origin-Resource-Policy")}}-Header explizit auf einen Wert gesetzt haben, der das Einbetten erlaubt.
+  - : Ein Dokument kann nur Ressourcen vom selben Origin laden, die im Modus `no-cors` angefordert werden, oder Ressourcen, deren {{HTTPHeader("Cross-Origin-Resource-Policy")}}-Header ausdrücklich auf einen Wert gesetzt ist, der ihre Einbettung erlaubt.
 
-    Das Laden von Cross-Origin-Ressourcen wird durch COEP blockiert, es sei denn:
-    - Die Ressource wird im `no-cors`-Modus angefordert und die Antwort enthält einen {{HTTPHeader("Cross-Origin-Resource-Policy")}}-Header, der erlaubt, dass sie in die Dokumentherkunft geladen wird.
-    - Die Ressource wird im `cors`-Modus angefordert; zum Beispiel in HTML mit dem [`crossorigin`](/de/docs/Web/HTML/Reference/Attributes/crossorigin)-Attribut oder in JavaScript durch eine Anforderung mit [`{mode="cors"}`](/de/docs/Web/API/RequestInit#cors). Beachten Sie, dass Anfragen im `cors`-Modus nicht von COEP blockiert oder COEP-Verstöße auslösen werden, aber immer noch von CORS erlaubt sein müssen.
+    COEP blockiert das Laden von Cross-Origin-Ressourcen, sofern nicht eine der folgenden Bedingungen erfüllt ist:
+    - Die Ressource wird im Modus `no-cors` angefordert und die Antwort enthält einen {{HTTPHeader("Cross-Origin-Resource-Policy")}}-Header, der das Laden in den Origin des Dokuments erlaubt.
+    - Die Ressource wird im Modus `cors` angefordert, beispielsweise in HTML mit dem Attribut [`crossorigin`](/de/docs/Web/HTML/Reference/Attributes/crossorigin) oder in JavaScript durch eine Anfrage mit [`{mode="cors"}`](/de/docs/Web/API/RequestInit#cors).
+      Beachten Sie, dass Anfragen im Modus `cors` weder durch COEP blockiert werden noch COEP-Verstöße auslösen. Sie müssen jedoch weiterhin durch CORS erlaubt sein.
 
 - `credentialless`
-  - : Ein Dokument kann Cross-Origin-Ressourcen laden, die im [`no-cors`-Modus](/de/docs/Web/API/Request/mode) angefordert werden, **ohne** eine explizite Erlaubnis über den {{HTTPHeader("Cross-Origin-Resource-Policy")}}-Header. In diesem Fall werden Anfragen ohne Anmeldeinformationen gesendet: Cookies werden in der Anfrage weggelassen und in der Antwort ignoriert.
+  - : Ein Dokument kann Cross-Origin-Ressourcen, die im [Modus `no-cors`](/de/docs/Web/API/Request/mode) angefordert werden, **ohne** ausdrückliche Erlaubnis über den {{HTTPHeader("Cross-Origin-Resource-Policy")}}-Header laden.
+    In diesem Fall werden die Anfragen ohne Anmeldedaten gesendet: Cookies werden in der Anfrage weggelassen und in der Antwort ignoriert.
 
-    Das Cross-Origin-Ladeverhalten für andere [Anforderungsmodi](/de/docs/Web/API/Request/mode#cors) ist dasselbe wie für [`require-corp`](#require-corp). Zum Beispiel muss eine im `cors`-Modus angeforderte Cross-Origin-Ressource CORS unterstützen (und von CORS erlaubt werden).
+    Für andere [Anfragemodi](/de/docs/Web/API/Request/mode#cors) verhält sich das Laden von Cross-Origin-Ressourcen wie bei [`require-corp`](#require-corp).
+    Beispielsweise muss eine im Modus `cors` angeforderte Cross-Origin-Ressource CORS unterstützen und durch CORS erlaubt sein.
 
-Der `<parameter>` ist optional und kann sein:
+Der Wert `<parameter>` ist optional und kann Folgendes sein:
 
 - `report-to <endpoint_name>` {{optional_inline}}
-  - : Der `<endpoint_name>` ist der Name des Endpunkts, an den Richtlinienverstöße gesendet werden. Die Zuordnung zwischen dem Namen und einem bestimmten Endpunkt wird separat im {{httpheader("Reporting-Endpoints")}}-HTTP-Header definiert.
+  - : `<endpoint_name>` ist der Name des Endpunkts, an den Richtlinienverstöße gesendet werden.
+    Die Zuordnung des Namens zu einem bestimmten Endpunkt wird separat im {{httpheader("Reporting-Endpoints")}}-HTTP-Header definiert.
 
 ## Spezifikationen
 
@@ -70,6 +75,6 @@ Der `<parameter>` ist optional und kann sein:
 - [`Window.crossOriginIsolated`](/de/docs/Web/API/Window/crossOriginIsolated) und [`WorkerGlobalScope.crossOriginIsolated`](/de/docs/Web/API/WorkerGlobalScope/crossOriginIsolated)
 - [`ReportingObserver`](/de/docs/Web/API/ReportingObserver)
 - [`COEPViolationReport`](/de/docs/Web/API/COEPViolationReport)
-- [Reporting-API](/de/docs/Web/API/Reporting_API)
+- [Reporting API](/de/docs/Web/API/Reporting_API)
 - [Cross Origin Opener Policy](https://web.dev/articles/why-coop-coep#coep) in _Why you need "cross-origin isolated" for powerful features_ auf web.dev (2020)
-- [COOP und COEP erklärt: Artur Janc, Charlie Reis, Anne van Kesteren](https://docs.google.com/document/d/1zDlfvfTJ_9e8Jdc8ehuV4zMEu9ySMCiTGMS9y0GU92k/edit?tab=t.0) (2020)
+- [COOP and COEP explained: Artur Janc, Charlie Reis, Anne van Kesteren](https://docs.google.com/document/d/1zDlfvfTJ_9e8Jdc8ehuV4zMEu9ySMCiTGMS9y0GU92k/edit?tab=t.0) (2020)

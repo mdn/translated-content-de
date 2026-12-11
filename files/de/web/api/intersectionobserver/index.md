@@ -2,45 +2,46 @@
 title: IntersectionObserver
 slug: Web/API/IntersectionObserver
 l10n:
-  sourceCommit: 1b61fe3aa68b972468514d5ab13ed93497b13a96
+  sourceCommit: 832482e02d94d0a0fa864620c922366c09522ae1
 ---
 
 {{APIRef("Intersection Observer API")}}
 
-Das **`IntersectionObserver`**-Interface der [Intersection Observer API](/de/docs/Web/API/Intersection_Observer_API) bietet eine Möglichkeit, Änderungen in der Überschneidung eines Ziel-Elements mit einem übergeordneten Element oder mit einem Dokument auf oberster Ebene zu beobachten. Das übergeordnete Element oder der Viewport wird als Wurzel bezeichnet.
+Die Schnittstelle **`IntersectionObserver`** der [Intersection Observer API](/de/docs/Web/API/Intersection_Observer_API) ermöglicht es, Änderungen an der Überschneidung eines Zielelements mit einem übergeordneten Element oder mit dem {{Glossary("viewport", "Viewport")}} eines Top-Level-Dokuments asynchron zu beobachten. Das übergeordnete Element oder der Viewport wird als Root bezeichnet.
 
-Wenn ein `IntersectionObserver` erstellt wird, wird er so konfiguriert, dass er auf bestimmte Sichtbarkeitsverhältnisse innerhalb der Wurzel achtet. Die Konfiguration kann nicht geändert werden, nachdem der `IntersectionObserver` erstellt wurde, sodass ein konkretes Beobachterobjekt nur nützlich ist, um spezifische Änderungen im Sichtbarkeitsgrad zu beobachten; Sie können jedoch mehrere Ziel-Elemente mit demselben Beobachter beobachten.
+Beim Erstellen eines `IntersectionObserver` wird festgelegt, bei welchen Sichtbarkeitsverhältnissen innerhalb des Root-Bereichs er Änderungen beobachten soll. Diese Konfiguration kann nach der Erstellung des `IntersectionObserver` nicht mehr geändert werden. Ein bestimmtes Observer-Objekt eignet sich daher nur zum Beobachten bestimmter Änderungen des Sichtbarkeitsgrads. Sie können jedoch mit demselben Observer mehrere Zielelemente beobachten.
 
 ## Konstruktor
 
 - [`IntersectionObserver()`](/de/docs/Web/API/IntersectionObserver/IntersectionObserver)
-  - : Erstellt ein neues `IntersectionObserver`-Objekt, das eine angegebene Callback-Funktion ausführt, wenn es erkennt, dass die Sichtbarkeit eines Ziel-Elements einen oder mehrere Schwellenwerte überschritten hat.
+  - : Erstellt ein neues `IntersectionObserver`-Objekt, das eine angegebene Callback-Funktion ausführt, wenn die Sichtbarkeit eines Zielelements einen oder mehrere Schwellenwerte überschreitet.
 
-## Instanz-Eigenschaften
+## Instanzeigenschaften
 
-- [`IntersectionObserver.delay`](/de/docs/Web/API/IntersectionObserver/delay) {{ReadOnlyInline}} {{experimental_inline}}
-  - : Eine ganze Zahl, die die minimale Verzögerung zwischen Benachrichtigungen dieses Beobachters angibt.
+- [`IntersectionObserver.delay`](/de/docs/Web/API/IntersectionObserver/delay) {{ReadOnlyInline}}
+  - : Eine Ganzzahl, die die Mindestverzögerung zwischen Benachrichtigungen dieses Observers angibt.
 - [`IntersectionObserver.root`](/de/docs/Web/API/IntersectionObserver/root) {{ReadOnlyInline}}
-  - : Das [`Element`](/de/docs/Web/API/Element) oder [`Document`](/de/docs/Web/API/Document), dessen Begrenzungen als Begrenzungsrahmen bei der Überprüfung von Überschneidungen verwendet werden. Wenn dem Konstruktor kein `root`-Wert übergeben wurde oder sein Wert `null` ist, wird der Viewport des Dokuments auf oberster Ebene verwendet.
+  - : Das [`Element`](/de/docs/Web/API/Element) oder [`Document`](/de/docs/Web/API/Document), dessen Begrenzungen beim Prüfen auf Überschneidungen als Begrenzungsrahmen verwendet werden. Wurde dem Konstruktor kein Wert für `root` übergeben oder ist der Wert `null`, wird der Viewport des Top-Level-Dokuments verwendet.
 - [`IntersectionObserver.rootMargin`](/de/docs/Web/API/IntersectionObserver/rootMargin) {{ReadOnlyInline}}
-  - : Ein Versatzrechteck, das auf den Begrenzungsrahmen der Wurzel angewendet wird, wenn Überschneidungen berechnet werden, um ihn effektiv zu verkleinern oder zu vergrößern. Der von dieser Eigenschaft zurückgegebene Wert kann von dem bei der Konstruktoraufruf angegebenen Wert abweichen, da er an interne Anforderungen angepasst werden kann. Jeder Versatz kann in Pixeln (`px`) oder Prozent (`%`) angegeben werden. Der Standardwert ist "0px 0px 0px 0px".
+  - : Ein Versatzrechteck, das bei der Berechnung von Überschneidungen auf den {{Glossary("bounding_box", "Begrenzungsrahmen")}} des Root-Bereichs angewendet wird und diesen für die Berechnung effektiv verkleinert oder vergrößert. Der von dieser Eigenschaft zurückgegebene Wert kann sich von dem beim Aufruf des Konstruktors angegebenen Wert unterscheiden, da er an interne Anforderungen angepasst werden kann. Jeder Versatz kann in Pixeln (`px`) oder Prozent (`%`) angegeben werden. Der Standardwert ist „0px 0px 0px 0px“.
 - [`IntersectionObserver.scrollMargin`](/de/docs/Web/API/IntersectionObserver/scrollMargin) {{ReadOnlyInline}}
-  - : Ein Versatzrechteck, das auf jeden {{Glossary("scroll_container", "Scrollcontainer")}} auf dem Pfad von der Überschneidungswurzel zum Ziel angewendet wird, um die bei der Berechnung von Überschneidungen verwendeten Clipping-Rechtecke effektiv zu verkleinern oder zu vergrößern. Der von dieser Eigenschaft zurückgegebene Wert kann von dem bei der Konstruktoraufruf angegebenen Wert abweichen.
+  - : Ein Versatzrechteck, das auf jeden {{Glossary("scroll_container", "Scroll-Container")}} auf dem Weg vom Root-Bereich der Überschneidung zum Zielelement angewendet wird. Dadurch werden die für die Berechnung von Überschneidungen verwendeten Beschneidungsrechtecke effektiv verkleinert oder vergrößert.
+    Der von dieser Eigenschaft zurückgegebene Wert kann sich von dem beim Aufruf des Konstruktors angegebenen Wert unterscheiden.
 - [`IntersectionObserver.thresholds`](/de/docs/Web/API/IntersectionObserver/thresholds) {{ReadOnlyInline}}
-  - : Eine Liste von Schwellenwerten, sortiert in aufsteigender numerischer Reihenfolge, wobei jeder Schwellenwert das Verhältnis der Überschneidungsfläche zur Begrenzungsrahmenfläche eines beobachteten Ziels darstellt. Benachrichtigungen für ein Ziel werden generiert, wenn einer dieser Schwellenwerte für dieses Ziel überschritten wird. Wenn dem Konstruktor kein Wert übergeben wurde, wird 0 verwendet.
+  - : Eine in aufsteigender numerischer Reihenfolge sortierte Liste von Schwellenwerten. Jeder Schwellenwert gibt das Verhältnis der Überschneidungsfläche zur Fläche des Begrenzungsrahmens eines beobachteten Zielelements an. Für ein Zielelement werden Benachrichtigungen erzeugt, wenn einer dieser Schwellenwerte überschritten wird. Wurde dem Konstruktor kein Wert übergeben, wird 0 verwendet.
 - [`IntersectionObserver.trackVisibility`](/de/docs/Web/API/IntersectionObserver/trackVisibility) {{ReadOnlyInline}} {{experimental_inline}}
-  - : Ein boolescher Wert, der angibt, ob dieser `IntersectionObserver` überprüft, dass das Ziel keine beeinträchtigte Sichtbarkeit hat.
+  - : Ein boolescher Wert, der angibt, ob dieser `IntersectionObserver` prüft, dass die Sichtbarkeit des Zielelements nicht beeinträchtigt ist.
 
-## Instanz-Methoden
+## Instanzmethoden
 
 - [`IntersectionObserver.disconnect()`](/de/docs/Web/API/IntersectionObserver/disconnect)
-  - : Stoppt das `IntersectionObserver`-Objekt darin, irgendein Ziel zu beobachten.
+  - : Beendet die Beobachtung aller Ziele durch das `IntersectionObserver`-Objekt.
 - [`IntersectionObserver.observe()`](/de/docs/Web/API/IntersectionObserver/observe)
-  - : Gibt dem `IntersectionObserver` ein Ziel-Element an, das beobachtet werden soll.
+  - : Weist den `IntersectionObserver` an, ein Zielelement zu beobachten.
 - [`IntersectionObserver.takeRecords()`](/de/docs/Web/API/IntersectionObserver/takeRecords)
   - : Gibt ein Array von [`IntersectionObserverEntry`](/de/docs/Web/API/IntersectionObserverEntry)-Objekten für alle beobachteten Ziele zurück.
 - [`IntersectionObserver.unobserve()`](/de/docs/Web/API/IntersectionObserver/unobserve)
-  - : Gibt dem `IntersectionObserver` an, die Beobachtung eines bestimmten Ziel-Elements zu stoppen.
+  - : Weist den `IntersectionObserver` an, die Beobachtung eines bestimmten Zielelements zu beenden.
 
 ## Beispiele
 

@@ -2,32 +2,32 @@
 title: InstallResultEvent
 slug: Web/API/InstallResultEvent
 l10n:
-  sourceCommit: bc2f6d4665ee18bf7d2b6eba69b29a92f7245894
+  sourceCommit: 832482e02d94d0a0fa864620c922366c09522ae1
 ---
 
-{{APIRef("HTML DOM")}}
+{{APIRef("HTML DOM")}}{{SeeCompatTable}}
 
-Die Schnittstelle **`InstallResultEvent`** repräsentiert Ereignisse, die ausgelöst werden, wenn der Versuch eines Browsers abgeschlossen ist, eine {{Glossary("Progressive_web_apps", "progressive Web-App (PWA)")}} zu installieren. Dieser Versuch wird dadurch ausgelöst, dass der Benutzer eine {{htmlelement("install")}}-Schaltfläche betätigt.
+Das **`InstallResultEvent`**-Interface repräsentiert Ereignisse, die ausgelöst werden, wenn der Versuch eines Browsers abgeschlossen ist, eine {{Glossary("Progressive_web_apps", "Progressive Web App (PWA)")}} zu installieren. Dieser Versuch wird dadurch gestartet, dass der Benutzer auf eine {{htmlelement("install")}}-Schaltfläche klickt.
 
 {{InheritanceDiagram}}
 
 ## Konstruktor
 
-- [`InstallResultEvent()`](/de/docs/Web/API/InstallResultEvent/InstallResultEvent)
+- [`InstallResultEvent()`](/de/docs/Web/API/InstallResultEvent/InstallResultEvent) {{experimental_inline}}
   - : Erstellt eine neue `InstallResultEvent`-Objektinstanz.
 
 ## Instanzeigenschaften
 
-_Diese Schnittstelle erbt auch die Eigenschaften ihrer übergeordneten Schnittstelle [`Event`](/de/docs/Web/API/Event)._
+_Dieses Interface erbt außerdem die Eigenschaften seines übergeordneten Interfaces [`Event`](/de/docs/Web/API/Event)._
 
-- [`InstallResultEvent.result`](/de/docs/Web/API/InstallResultEvent/result) {{ReadOnlyInline}}
+- [`InstallResultEvent.result`](/de/docs/Web/API/InstallResultEvent/result) {{ReadOnlyInline}} {{experimental_inline}}
   - : Ein Aufzählungswert, der das Ergebnis der PWA-Installation angibt.
 
 ## Beispiele
 
 ### Installationsergebnis abfragen
 
-Bei einem {{htmlelement("install")}}-Element können wir das Installationsergebnis prüfen, indem wir einen Event-Listener für das Ereignis [`installresult`](/de/docs/Web/API/HTMLInstallElement/installresult_event) hinzufügen. Innerhalb des Event-Handlers verwenden wir eine [`switch`](/de/docs/Web/JavaScript/Reference/Statements/switch)-Anweisung, um die Eigenschaft [`result`](/de/docs/Web/API/InstallResultEvent/result) abzufragen und eine verständliche Beschreibung auszugeben.
+Bei einem {{htmlelement("install")}}-Element können Sie das Installationsergebnis prüfen, indem Sie einen Event-Listener für das [`installresult`](/de/docs/Web/API/HTMLInstallElement/installresult_event)-Ereignis hinzufügen. Im Event-Handler verwenden Sie eine [`switch`](/de/docs/Web/JavaScript/Reference/Statements/switch)-Anweisung, um die Eigenschaft [`result`](/de/docs/Web/API/InstallResultEvent/result) auszuwerten und eine verständliche Beschreibung auszugeben.
 
 ```js
 const installElem = document.querySelector("install");
@@ -61,4 +61,4 @@ installElem.addEventListener("installresult", (e) => {
 
 - {{htmlelement("install")}}
 - [`HTMLInstallElement`](/de/docs/Web/API/HTMLInstallElement)
-- Ereignis [`installresult`](/de/docs/Web/API/HTMLInstallElement/installresult_event)
+- [`installresult`](/de/docs/Web/API/HTMLInstallElement/installresult_event)-Ereignis

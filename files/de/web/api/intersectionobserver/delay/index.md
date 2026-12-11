@@ -3,21 +3,20 @@ title: "IntersectionObserver: delay-Eigenschaft"
 short-title: delay
 slug: Web/API/IntersectionObserver/delay
 l10n:
-  sourceCommit: 707183bfb6cffe53650c03e7e7c369ad089f55ae
+  sourceCommit: 832482e02d94d0a0fa864620c922366c09522ae1
 ---
 
-{{APIRef("Intersection Observer API")}}{{SeeCompatTable}}
+{{APIRef("Intersection Observer API")}}
 
-Die **`delay`** schreibgeschützte Eigenschaft des [`IntersectionObserver`](/de/docs/Web/API/IntersectionObserver)-Interfaces gibt die minimale Verzögerung zwischen Benachrichtigungen von diesem Observer an.
+Die schreibgeschützte Eigenschaft **`delay`** des Interfaces [`IntersectionObserver`](/de/docs/Web/API/IntersectionObserver) gibt den Mindestabstand zwischen Benachrichtigungen dieses Observers an.
 
-Die Verzögerung wird verwendet, um die Häufigkeit der Benachrichtigungen zu begrenzen, wenn die [Sichtbarkeit verfolgt wird](/de/docs/Web/API/IntersectionObserver/trackVisibility), da dies eine rechnerisch aufwendige Operation ist. Die Empfehlung beim Verfolgen der Sichtbarkeit ist, die Verzögerung auf den größtmöglichen tolerierbaren Wert zu setzen.
+Die Verzögerung begrenzt, wie häufig Benachrichtigungen beim [Verfolgen der Sichtbarkeit](/de/docs/Web/API/IntersectionObserver/trackVisibility) gesendet werden, da dies rechenintensiv ist. Beim Verfolgen der Sichtbarkeit wird empfohlen, die Verzögerung auf den größten noch akzeptablen Wert festzulegen.
 
 ## Wert
 
 Eine positive Zahl in Millisekunden.
 
-Der Wert wird mit dem [`option.delay`](/de/docs/Web/API/IntersectionObserver/IntersectionObserver#delay)-Argument an den `IntersectionObserver()`-Konstruktor übergeben.
-Der Wert wird auf 100 oder mehr begrenzt, wenn [`trackVisibility`](/de/docs/Web/API/IntersectionObserver/trackVisibility) `true` ist, andernfalls ist der Standardwert 0.
+Der Wert wird über das Argument [`option.delay`](/de/docs/Web/API/IntersectionObserver/IntersectionObserver#delay) des Konstruktors `IntersectionObserver()` festgelegt. Wenn [`trackVisibility`](/de/docs/Web/API/IntersectionObserver/trackVisibility) `true` ist, wird der Wert auf mindestens 100 begrenzt; andernfalls beträgt der Standardwert 0.
 
 ## Spezifikationen
 
@@ -29,4 +28,4 @@ Der Wert wird auf 100 oder mehr begrenzt, wenn [`trackVisibility`](/de/docs/Web/
 
 ## Siehe auch
 
-- [Timing element visibility with the Intersection Observer API](/de/docs/Web/API/Intersection_Observer_API/Timing_element_visibility)
+- [Sichtbarkeitsdauer von Elementen mit der Intersection Observer API messen](/de/docs/Web/API/Intersection_Observer_API/Timing_element_visibility)

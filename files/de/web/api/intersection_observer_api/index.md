@@ -2,46 +2,46 @@
 title: Intersection Observer API
 slug: Web/API/Intersection_Observer_API
 l10n:
-  sourceCommit: 9f46f08d20b21498293cbf6b84f508103272ec6f
+  sourceCommit: 832482e02d94d0a0fa864620c922366c09522ae1
 ---
 
 {{DefaultAPISidebar("Intersection Observer API")}}
 
-Die Intersection Observer API bietet eine Möglichkeit, Änderungen in der Überlappung eines Zielelements mit einem Vorfahrelement oder mit dem Viewport eines obersten Dokuments asynchron zu beobachten.
+Die Intersection Observer API bietet eine Möglichkeit, Änderungen an der Überschneidung eines Zielelements mit einem übergeordneten Element oder mit dem {{Glossary("viewport", "Viewport")}} eines Dokuments der obersten Ebene asynchron zu beobachten.
 
 ## Überblick
 
-Historisch gesehen war das Ermitteln der Sichtbarkeit eines Elements oder der relativen Sichtbarkeit zweier Elemente zueinander eine schwierige Aufgabe, für die Lösungen unzuverlässig waren und dazu neigten, den Browser und die Webseiten, auf die der Nutzer zugreift, zu verlangsamen. Mit der Reife des Webs ist der Bedarf an dieser Art von Informationen gewachsen. Informationen über die Überlappung werden aus vielen Gründen benötigt, wie zum Beispiel:
+In der Vergangenheit war es schwierig, die Sichtbarkeit eines Elements oder die relative Sichtbarkeit zweier Elemente zueinander zu ermitteln. Die verfügbaren Lösungen waren unzuverlässig und konnten dazu führen, dass der Browser und die besuchten Websites träge reagierten. Mit der Weiterentwicklung des Webs ist der Bedarf an solchen Informationen gestiegen. Informationen über Überschneidungen werden aus vielen Gründen benötigt, zum Beispiel:
 
-- Lazy-Loading von Bildern oder anderem Inhalt beim Scrollen der Seite.
-- Implementierung von "unendlichem Scrollen" auf Webseiten, bei denen immer mehr Inhalt geladen und gerendert wird, während Sie scrollen, sodass der Benutzer nicht durch Seiten blättern muss.
-- Berichterstattung über die Sichtbarkeit von Anzeigen, um Werbeeinnahmen zu berechnen.
-- Entscheidung, ob Aufgaben oder Animationsprozesse basierend darauf ausgeführt werden sollen, ob der Nutzer das Ergebnis sehen wird oder nicht.
+- Um Bilder oder andere Inhalte erst beim Scrollen einer Seite zu laden (Lazy Loading).
+- Um Websites mit „unendlichem Scrollen“ umzusetzen, bei denen beim Scrollen immer weitere Inhalte geladen und dargestellt werden, sodass Benutzer nicht zwischen Seiten wechseln müssen.
+- Um die Sichtbarkeit von Werbung zu erfassen und Werbeeinnahmen zu berechnen.
+- Um anhand der Frage, ob Benutzer das Ergebnis sehen werden, zu entscheiden, ob Aufgaben oder Animationen ausgeführt werden sollen.
 
-Früher erforderte die Implementierung der Überlappungserkennung das Hinzufügen von Event-Handlern und Schleifen, die Methoden wie [`Element.getBoundingClientRect()`](/de/docs/Web/API/Element/getBoundingClientRect) aufrufen, um die benötigten Informationen für jedes betroffene Element zu sammeln. Da dieser gesamte Code auf dem Hauptthread ausgeführt wird, kann sogar ein einziges Ereignis Leistungsprobleme verursachen. Wenn eine Webseite mit diesen Tests beladen ist, können die Dinge richtig unschön werden.
+Früher wurden zur Erkennung von Überschneidungen Event-Handler und Schleifen eingesetzt, die Methoden wie [`Element.getBoundingClientRect()`](/de/docs/Web/API/Element/getBoundingClientRect) aufriefen, um die benötigten Informationen für jedes betroffene Element zu ermitteln. Da all dieser Code auf dem Haupt-Thread ausgeführt wird, kann schon eine einzige solche Routine Leistungsprobleme verursachen. Wenn eine Website viele dieser Prüfungen durchführt, kann die Situation besonders problematisch werden.
 
-Betrachten Sie eine Webseite, die unendliches Scrollen verwendet. Sie verwendet eine von einem Anbieter bereitgestellte Bibliothek, um die auf der Seite periodisch platzierten Anzeigen zu verwalten, hat animierte Grafiken hier und da und verwendet eine benutzerdefinierte Bibliothek, die Benachrichtigungsboxen und Ähnliches zeichnet. Jede dieser Komponenten hat ihre eigenen Routinen zur Erkennung der Überlappung, die alle auf dem Hauptthread laufen. Der Autor der Website bemerkt möglicherweise nicht einmal, dass dies passiert, da er möglicherweise nur sehr wenig über die inneren Abläufe der beiden verwendeten Bibliotheken weiß. Während der Benutzer die Seite scrollt, feuern diese Routinen zur Erkennung der Überlappung ständig während des Scroll-Codes, was zu einer Erfahrung führt, die den Benutzer frustriert zurücklässt, sowohl mit dem Browser als auch mit der Webseite und seinem Computer.
+Stellen Sie sich eine Webseite mit unendlichem Scrollen vor. Sie verwendet eine Bibliothek eines Drittanbieters, um regelmäßig auf der Seite platzierte Werbung zu verwalten, enthält hier und da animierte Grafiken und nutzt eine eigene Bibliothek, die Benachrichtigungsfelder und Ähnliches zeichnet. Jede dieser Komponenten hat eigene Routinen zur Erkennung von Überschneidungen, die alle auf dem Haupt-Thread laufen. Den Entwicklern der Website ist das möglicherweise nicht einmal bewusst, da sie die interne Funktionsweise der verwendeten Bibliotheken kaum kennen. Während Benutzer durch die Seite scrollen, werden diese Routinen im Rahmen der Scroll-Verarbeitung ständig ausgeführt. Das Ergebnis kann eine frustrierende Erfahrung mit dem Browser, der Website und dem Computer sein.
 
-Die Intersection Observer API ermöglicht es, eine Callback-Funktion zu registrieren, die jedes Mal ausgeführt wird, wenn ein bestimmtes Element eine Überlappung mit einem anderen Element (oder dem {{Glossary("viewport", "Viewport")}}) betritt oder verlässt, oder wenn sich die Überlappung zwischen zwei Elementen um einen bestimmten Betrag ändert. Auf diese Weise müssen Websites nichts mehr auf dem Hauptthread tun, um diese Art der Elementüberlappung zu beobachten, und der Browser kann die Verwaltung der Überlappungen optimieren, wie es ihm am besten erscheint.
+Mit der Intersection Observer API kann Code eine Callback-Funktion registrieren, die ausgeführt wird, wenn ein bestimmtes Element eine Überschneidung mit einem anderen Element (oder dem {{Glossary("viewport", "Viewport")}}) beginnt oder beendet oder wenn sich die Überschneidung zweier Elemente um einen festgelegten Betrag ändert. Websites müssen diese Überschneidungen dadurch nicht mehr selbst auf dem Haupt-Thread überwachen. Stattdessen kann der Browser ihre Verwaltung nach eigenem Ermessen optimieren.
 
-Eine Sache, die die Intersection Observer API nicht kann: Logik basierend auf der genauen Anzahl von Pixeln auszulösen, die sich überlappen, oder spezifisch basierend darauf, welche es sind. Sie löst nur den allgemeinen Anwendungsfall "Wenn sie sich irgendwo um _N_% überlappen, muss ich etwas tun" aus.
+Eines kann die Intersection Observer API nicht: Logik anhand der exakten Anzahl überlappender Pixel oder anhand der konkreten Pixel auslösen. Sie deckt nur den häufigen Anwendungsfall ab: „Wenn sie sich ungefähr um _N_ % überschneiden, muss ich etwas tun.“
 
 ## Konzepte und Verwendung
 
-Die Intersection Observer API ermöglicht es Ihnen, einen Callback zu konfigurieren, der aufgerufen wird, wenn einer dieser Umstände eintritt:
+Mit der Intersection Observer API können Sie eine Callback-Funktion konfigurieren, die unter einer der folgenden Bedingungen aufgerufen wird:
 
-- Ein **Ziel**element überlappt entweder den Viewport des Geräts oder ein angegebenes Element. Dieses angegebene Element wird im Kontext der Intersection Observer API **Wurzelelement** oder **Root** genannt.
-- Das erste Mal, wenn der Observer angewiesen wird, ein Zielelement zu beobachten.
+- Ein **Zielelement** überschneidet sich mit dem Viewport des Geräts oder mit einem angegebenen Element. Das angegebene Element wird im Kontext der Intersection Observer API als **Root-Element** oder **Root** bezeichnet.
+- Der Observer wird erstmals angewiesen, ein Zielelement zu beobachten.
 
-Normalerweise möchten Sie Überlappungsänderungen in Bezug auf den nächsten scrollbaren Vorfahren des Zielelements beobachten oder, wenn das Zielelement kein Nachfahre eines scrollbaren Elements ist, den Viewport des Geräts verwenden. Um Überlappungen relativ zum Viewport des Geräts zu beobachten, geben Sie `null` für die Option `root` an. Lesen Sie weiter für eine detailliertere Erklärung der Optionen des Intersection Observers.
+In der Regel möchten Sie Änderungen der Überschneidung relativ zum nächsten scrollbaren Vorfahren des Zielelements beobachten. Wenn das Zielelement kein Nachfahre eines scrollbaren Elements ist, verwenden Sie stattdessen den Viewport des Geräts. Um Überschneidungen relativ zum Viewport des Geräts zu beobachten, geben Sie für die Option `root` den Wert `null` an. Eine ausführlichere Erläuterung der Optionen für Intersection Observer folgt weiter unten.
 
-Unabhängig davon, ob Sie den Viewport oder ein anderes Element als Wurzel verwenden, funktioniert die API auf die gleiche Weise, indem sie eine von Ihnen bereitgestellte Callback-Funktion ausführt, wann immer sich die Sichtbarkeit des Zielelements so ändert, dass es gewünschte Mengen an Überlappung mit der Wurzel kreuzt.
+Unabhängig davon, ob Sie den Viewport oder ein anderes Element als Root verwenden, funktioniert die API gleich: Sie führt die von Ihnen bereitgestellte Callback-Funktion aus, wenn sich die Sichtbarkeit des Zielelements so ändert, dass festgelegte Überschneidungsgrade mit dem Root über- oder unterschritten werden.
 
-Der Grad der Überlappung zwischen dem Zielelement und seiner Wurzel ist das **Überlappungsverhältnis**. Dies ist eine Darstellung des Prozentsatzes des Zielelements, das als Wert zwischen 0.0 und 1.0 sichtbar ist.
+Der Grad der Überschneidung zwischen dem Zielelement und seinem Root ist das **Überschneidungsverhältnis**. Es gibt den sichtbaren Anteil des Zielelements als Wert zwischen 0,0 und 1,0 an.
 
-### Erstellen eines Intersection Observer
+### Einen Intersection Observer erstellen
 
-Erstellen Sie den Intersection Observer, indem Sie seinen Konstruktor aufrufen und ihm eine Callback-Funktion übergeben, die ausgeführt wird, wenn ein Schwellenwert in die eine oder andere Richtung überschritten wird:
+Erstellen Sie einen Intersection Observer, indem Sie seinen Konstruktor aufrufen und ihm eine Callback-Funktion übergeben. Diese wird ausgeführt, sobald ein Schwellenwert in die eine oder andere Richtung überschritten wird:
 
 ```js
 const options = {
@@ -54,38 +54,38 @@ const options = {
 const observer = new IntersectionObserver(callback, options);
 ```
 
-Ein Schwellenwert von 1.0 bedeutet, dass der Callback ausgelöst wird, wenn 100 % des Ziels innerhalb des Elements sichtbar sind, das durch die `root` Option angegeben ist.
+Ein Schwellenwert von 1,0 bedeutet, dass der Callback aufgerufen wird, wenn das Ziel innerhalb des durch die Option `root` angegebenen Elements zu 100 % sichtbar ist.
 
-#### Optionen des Intersection Observers
+#### Optionen für Intersection Observer
 
-Das übergeordnete Objekt, das an den Konstruktor [`IntersectionObserver()`](/de/docs/Web/API/IntersectionObserver/IntersectionObserver) übergeben wird, ermöglicht es Ihnen, die Umstände zu kontrollieren, unter denen der Callback des Observers ausgelöst wird. Es hat die folgenden Felder:
+Mit dem `options`-Objekt, das an den Konstruktor [`IntersectionObserver()`](/de/docs/Web/API/IntersectionObserver/IntersectionObserver) übergeben wird, steuern Sie, unter welchen Bedingungen der Callback des Observers aufgerufen wird. Es besitzt folgende Felder:
 
 - `root`
-  - : Das Element, das als Viewport zur Überprüfung der Sichtbarkeit des Ziels verwendet wird. Muss der Vorfahre des Ziels sein. Standardmäßig wird der Browser-Viewport verwendet, wenn nicht angegeben oder wenn `null`.
+  - : Das Element, das als Viewport zur Prüfung der Sichtbarkeit des Ziels verwendet wird. Es muss ein Vorfahre des Ziels sein. Wenn es nicht angegeben wird oder `null` ist, wird standardmäßig der Browser-Viewport verwendet.
 - `rootMargin`
-  - : Rand um die Wurzel. Ein String mit einem bis vier Werten ähnlich wie die CSS-Eigenschaft {{cssxref("margin")}}, z. B. `"10px 20px 30px 40px"` (oben, rechts, unten, links). Die Werte können nur in Pixeln (`px`) oder Prozent (`%`) angegeben werden. Dieses Set von Werten dient dazu, jede Seite des Begrenzungsrahmens des Wurzelelements vor der Berechnung der Überlappungen zu vergrößern oder zu verkleinern. Negative Werte verkleinern den Begrenzungsrahmen des Wurzelelements und positive Werte erweitern ihn. Der Standardwert, wenn nicht angegeben, ist `"0px 0px 0px 0px"`.
+  - : Ein Rand um den Root. Eine Zeichenfolge mit einem bis vier Werten, ähnlich der CSS-Eigenschaft {{cssxref("margin")}}, zum Beispiel `"10px 20px 30px 40px"` (oben, rechts, unten, links). Die Werte dürfen nur in Pixeln (`px`) oder Prozent (`%`) angegeben werden. Mit diesen Werten werden die Seiten des Begrenzungsrechtecks des Root-Elements vor der Berechnung von Überschneidungen erweitert oder verkleinert. Negative Werte verkleinern das Begrenzungsrechteck des Root-Elements, positive Werte vergrößern es. Wenn kein Wert angegeben wird, lautet der Standardwert `"0px 0px 0px 0px"`.
 - `scrollMargin`
-  - : Rand um die verschachtelten {{Glossary("scroll_container", "scrolling containers")}}, der die gleichen Werte annimmt/die gleichen Standardwerte hat wie `rootMargin`.
-    Die Ränder werden auf verschachtelte scrollbare Container angewendet, bevor Überlappungen berechnet werden.
-    Positive Werte vergrößern das Clipping-Rechteck des Containers, sodass Ziele überlappen können, bevor sie sichtbar werden, während negative Werte das Clipping-Rechteck verkleinern.
+  - : Ein Rand um verschachtelte {{Glossary("scroll_container", "Scroll-Container")}}. Er akzeptiert dieselben Werte und hat denselben Standardwert wie `rootMargin`.
+    Die Ränder werden vor der Berechnung von Überschneidungen auf verschachtelte scrollbare Container angewendet.
+    Positive Werte vergrößern das Clipping-Rechteck des Containers, sodass sich Ziele bereits überschneiden können, bevor sie sichtbar werden. Negative Werte verkleinern das Clipping-Rechteck.
 - `threshold`
-  - : Entweder eine einzelne Zahl oder ein Array von Zahlen, die angeben, bei welchem Prozentsatz der Sichtbarkeit des Ziels der Callback des Observers ausgeführt werden sollte. Wenn Sie nur feststellen möchten, wann die Sichtbarkeit die Grenze von 50 % überschreitet, können Sie einen Wert von 0,5 verwenden. Wenn Sie möchten, dass der Callback jedes Mal ausgeführt wird, wenn die Sichtbarkeit um weitere 25 % überschreitet, würden Sie das Array \[0, 0.25, 0.5, 0.75, 1] spezifizieren. Der Standardwert ist 0 (was bedeutet, dass der Callback ausgeführt wird, sobald das Zielelement die Grenze der Wurzel überlappt oder berührt, auch wenn noch keine Pixel sichtbar sind). Ein Wert von 1.0 bedeutet, dass der Schwellenwert nicht als überschritten angesehen wird, bis jedes Pixel sichtbar ist.
-- `delay` {{experimental_inline}}
-  - : Wenn Sie die Sichtbarkeit eines Ziels verfolgen ([trackVisibility](#trackvisibility) ist `true`), kann dies verwendet werden, um die Mindestverzögerung in Millisekunden zwischen Benachrichtigungen von diesem Observer festzulegen.
-    Die Begrenzung der Benachrichtigungsrate ist wünschenswert, da die Berechnung der Sichtbarkeit rechenintensiv ist.
-    Wenn Sie die Sichtbarkeit verfolgen, wird der Wert auf 100 festgelegt, wenn ein Wert unter 100 liegt, und Sie sollten den größten erträglichen Wert verwenden.
-    Der Standardwert ist 0.
+  - : Eine einzelne Zahl oder ein Array von Zahlen, die angeben, bei welchem sichtbaren Anteil des Ziels der Callback des Observers ausgeführt werden soll. Wenn Sie nur erkennen möchten, wann die Sichtbarkeit die 50-%-Marke überschreitet, können Sie den Wert 0,5 verwenden. Soll der Callback bei jedem weiteren Schritt von 25 % ausgeführt werden, geben Sie das Array \[0, 0.25, 0.5, 0.75, 1] an. Der Standardwert ist 0. Das bedeutet, dass der Callback ausgeführt wird, sobald sich das Zielelement mit dem Root überschneidet oder dessen Grenze berührt, selbst wenn noch keine Pixel sichtbar sind. Bei einem Wert von 1,0 gilt der Schwellenwert erst dann als überschritten, wenn jedes Pixel sichtbar ist.
+- `delay`
+  - : Wenn die Sichtbarkeit von Zielen verfolgt wird ([trackVisibility](#trackvisibility) ist `true`), lässt sich damit die Mindestverzögerung zwischen Benachrichtigungen dieses Observers in Millisekunden festlegen.
+    Eine Begrenzung der Benachrichtigungshäufigkeit ist sinnvoll, da die Berechnung der Sichtbarkeit rechenintensiv ist.
+    Wird die Sichtbarkeit verfolgt, werden Werte unter 100 auf 100 gesetzt. Sie sollten den höchsten noch vertretbaren Wert verwenden.
+    Standardmäßig beträgt der Wert 0.
 - `trackVisibility` {{experimental_inline}}
-  - : Ein boolesches Wert, das angibt, ob dieser `IntersectionObserver` Änderungen in der Sichtbarkeit eines Ziels verfolgt.
+  - : Ein boolescher Wert, der angibt, ob dieser `IntersectionObserver` Änderungen der Sichtbarkeit eines Ziels verfolgt.
 
-    Wenn `false`, meldet der Browser Überlappungen, wenn das Zielelement in den Viewport des Wurzelelements scrollt.
-    Wenn `true`, überprüft der Browser zusätzlich, ob das Ziel tatsächlich sichtbar ist, und nicht durch andere Elemente verdeckt oder möglicherweise durch ein Filter, reduzierte Deckkraft oder eine Transformation verzerrt oder verborgen wurde.
-    Der Standardwert ist `false`, da das Verfolgen der Sichtbarkeit rechenintensiv ist.
-    Wenn dies eingestellt ist, sollte auch eine [`delay`](#delay) festgelegt werden.
+    Bei `false` meldet der Browser Überschneidungen, wenn das Zielelement in den Viewport des Root-Elements scrollt.
+    Bei `true` prüft der Browser zusätzlich, ob das Ziel tatsächlich sichtbar ist und weder von anderen Elementen verdeckt noch möglicherweise durch einen Filter, verringerte Deckkraft oder eine Transformation verzerrt oder verborgen wurde.
+    Der Standardwert ist `false`, da die Verfolgung der Sichtbarkeit rechenintensiv ist.
+    Wenn diese Option aktiviert ist, sollte auch ein [`delay`](#delay) festgelegt werden.
 
-#### Intersection Change Callbacks
+#### Callbacks bei Änderungen der Überschneidung
 
-Der Callback, der dem Konstruktor `IntersectionObserver()` übergeben wird, erhält eine Liste von [`IntersectionObserverEntry`](/de/docs/Web/API/IntersectionObserverEntry) Objekten und den Observer:
+Der an den Konstruktor `IntersectionObserver()` übergebene Callback erhält eine Liste von [`IntersectionObserverEntry`](/de/docs/Web/API/IntersectionObserverEntry)-Objekten und den Observer:
 
 ```js
 const callback = (entries, observer) => {
@@ -103,11 +103,11 @@ const callback = (entries, observer) => {
 };
 ```
 
-Die Liste der vom Callback empfangenen Einträge umfasst ein [`IntersectionObserverEntry`](/de/docs/Web/API/IntersectionObserverEntry) Objekt für jedes Ereignis beim Überschreiten eines Schwellenwerts – es können mehrere Einträge gleichzeitig empfangen werden, entweder von mehreren Zielen oder von einem einzigen Ziel, das mehrere Schwellenwerte in kurzer Zeit überschreitet. Die Einträge werden mit einer Warteschlange übermittelt, sodass sie nach dem Zeitpunkt, zu dem sie generiert wurden, geordnet sein sollten. Sie sollten jedoch vorzugsweise [`IntersectionObserverEntry.time`](/de/docs/Web/API/IntersectionObserverEntry/time) verwenden, um sie korrekt zu ordnen. Jeder Eintrag beschreibt, wie viel eines gegebenen Elements mit dem Wurzelelement überlappt, ob das Element als überlappend betrachtet wird oder nicht, usw. Der Eintrag enthält nur Informationen über diesen besonderen Moment – wenn Sie Informationen benötigen, die eine Verfolgung im Laufe der Zeit erfordern, wie die Scrollrichtung und -geschwindigkeit, müssen Sie diese möglicherweise selbst berechnen, indem Sie zuvor empfangene Einträge speichern.
+Die Liste, die der Callback erhält, enthält für jedes Ereignis, bei dem ein Schwellenwert überschritten wird, ein [`IntersectionObserverEntry`](/de/docs/Web/API/IntersectionObserverEntry)-Objekt. Mehrere Einträge können gleichzeitig eingehen, entweder von mehreren Zielen oder von einem einzelnen Ziel, das innerhalb kurzer Zeit mehrere Schwellenwerte überschreitet. Die Einträge werden über eine Warteschlange übermittelt und sollten daher nach ihrem Entstehungszeitpunkt geordnet sein. Verwenden Sie für eine korrekte Sortierung jedoch vorzugsweise [`IntersectionObserverEntry.time`](/de/docs/Web/API/IntersectionObserverEntry/time). Jeder Eintrag beschreibt unter anderem, wie stark sich ein bestimmtes Element mit dem Root-Element überschneidet und ob das Element als sich überschneidend gilt. Ein Eintrag enthält nur Informationen zu diesem konkreten Zeitpunkt. Wenn Sie Informationen benötigen, die eine Beobachtung über einen längeren Zeitraum erfordern, etwa Scrollrichtung und -geschwindigkeit, müssen Sie diese gegebenenfalls selbst berechnen, indem Sie zuvor empfangene Einträge speichern.
 
-Seien Sie sich bewusst, dass Ihr Callback auf dem Hauptthread ausgeführt wird. Er sollte so schnell wie möglich arbeiten; wenn etwas zeitaufwändiges erledigt werden muss, verwenden Sie [`Window.requestIdleCallback()`](/de/docs/Web/API/Window/requestIdleCallback).
+Beachten Sie, dass Ihr Callback auf dem Haupt-Thread ausgeführt wird. Er sollte so schnell wie möglich arbeiten. Wenn zeitaufwendige Arbeiten erforderlich sind, verwenden Sie [`Window.requestIdleCallback()`](/de/docs/Web/API/Window/requestIdleCallback).
 
-Der folgende Codeausschnitt zeigt einen Callback, der einen Zähler führt, wie oft Elemente von einer Nicht-Überlappung mit der Wurzel zu einer Überlappung von mindestens 75% wechseln. Bei einem Schwellenwert von 0.0 (Standard) wird der Callback ungefähr bei der Übergabe des booleschen Werts von [`isIntersecting`](/de/docs/Web/API/IntersectionObserverEntry/isIntersecting) aufgerufen. Der Ausschnitt überprüft daher zunächst, ob der Übergang ein positiver ist, und ermittelt dann, ob [`intersectionRatio`](/de/docs/Web/API/IntersectionObserverEntry/intersectionRatio) über 75% liegt, in welchem Fall der Zähler erhöht wird.
+Der folgende Codeausschnitt zeigt einen Callback, der zählt, wie oft Elemente vom Zustand ohne Überschneidung mit dem Root in einen Zustand mit mindestens 75 % Überschneidung wechseln. Bei einem Schwellenwert von 0,0 (dem Standardwert) wird der Callback ungefähr dann aufgerufen, wenn sich der boolesche Wert von [`isIntersecting`](/de/docs/Web/API/IntersectionObserverEntry/isIntersecting) ändert. Daher prüft der Codeausschnitt zunächst, ob es sich um einen Übergang in den Zustand mit Überschneidung handelt. Anschließend ermittelt er, ob [`intersectionRatio`](/de/docs/Web/API/IntersectionObserverEntry/intersectionRatio) über 75 % liegt, und erhöht gegebenenfalls den Zähler.
 
 ```js
 const intersectionCallback = (entries) => {
@@ -123,9 +123,9 @@ const intersectionCallback = (entries) => {
 };
 ```
 
-#### Ein Element zum Beobachten festlegen
+#### Ein zu beobachtendes Element festlegen
 
-Sobald Sie den Observer erstellt haben, müssen Sie ihm ein Zielelement zum Beobachten geben:
+Nachdem Sie den Observer erstellt haben, müssen Sie ihm ein Zielelement zur Beobachtung übergeben:
 
 ```js
 const target = document.querySelector("#listItem");
@@ -135,36 +135,36 @@ observer.observe(target);
 // it waits until we assign a target to our observer (even if the target is currently not visible)
 ```
 
-Immer wenn das Ziel einen für den `IntersectionObserver` angegebenen Schwellenwert erreicht, wird der Callback ausgelöst.
+Sobald das Ziel einen für den `IntersectionObserver` festgelegten Schwellenwert erreicht, wird der Callback aufgerufen.
 
-Beachten Sie auch, dass das Ziel ein Nachfahre des Wurzelelements sein muss, wenn Sie die `root` Option angegeben haben.
+Beachten Sie außerdem: Wenn Sie die Option `root` angegeben haben, muss das Ziel ein Nachfahre des Root-Elements sein.
 
-### Wie die Überlappung berechnet wird
+### Wie Überschneidungen berechnet werden
 
-Alle von der Intersection Observer API betrachteten Bereiche sind Rechtecke; Elemente, die unregelmäßig geformt sind, werden als belegt durch das kleinste Rechteck angesehen, das alle Teile des Elements einschließt. Auch wenn der sichtbare Teil eines Elements nicht rechteckig ist, wird das Überlappungsrechteck des Elements als das kleinste Rechteck angesehen, das alle sichtbaren Teile des Elements enthält.
+Alle von der Intersection Observer API berücksichtigten Flächen sind Rechtecke. Bei unregelmäßig geformten Elementen wird das kleinste Rechteck zugrunde gelegt, das sämtliche Teile des Elements umschließt. Ist der sichtbare Teil eines Elements nicht rechteckig, gilt entsprechend das kleinste Rechteck, das alle sichtbaren Teile des Elements enthält, als dessen Überschneidungsrechteck.
 
-Es ist nützlich, ein wenig darüber zu verstehen, wie die verschiedenen von [`IntersectionObserverEntry`](/de/docs/Web/API/IntersectionObserverEntry) bereitgestellten Eigenschaften eine Überlappung beschreiben.
+Es ist hilfreich zu verstehen, wie die verschiedenen Eigenschaften von [`IntersectionObserverEntry`](/de/docs/Web/API/IntersectionObserverEntry) eine Überschneidung beschreiben.
 
-#### Das Überlappungselement und der Rand des Wurzelelements
+#### Der Intersection Root und der Root-Rand
 
-Bevor wir die Überlappung eines Elements mit einem Container verfolgen können, müssen wir wissen, was dieser Container ist. Dieser Container ist das **Überlappungselement** oder **Wurzelelement**. Dies kann entweder ein spezifisches Element im Dokument sein, das ein Vorfahre des zu beobachtenden Elements ist, oder `null`, um den Viewport des Dokuments als Container zu verwenden.
+Bevor wir die Überschneidung eines Elements mit einem Container verfolgen können, müssen wir wissen, welcher Container gemeint ist. Dieser Container ist der **Intersection Root** oder das **Root-Element**. Das kann ein bestimmtes Element im Dokument sein, das ein Vorfahre des zu beobachtenden Elements ist. Alternativ kann `null` angegeben werden, um den Viewport des Dokuments als Container zu verwenden.
 
-Das **_Wurzelüberlappungsrechteck_** ist das Rechteck, das verwendet wird, um gegen das Ziel oder die Ziele zu prüfen. Dieses Rechteck wird folgendermaßen bestimmt:
+Das **_Überschneidungsrechteck des Root_** ist das Rechteck, mit dem das Ziel oder die Ziele verglichen werden. Es wird folgendermaßen bestimmt:
 
-- Wenn das Überlappungselement die implizite Wurzel ist (das ist das oberste [`Document`](/de/docs/Web/API/Document)), ist das Wurzelüberlappungsrechteck das Rechteck des Viewports.
-- Wenn das Überlappungselement einen Overflow-Clip hat, ist das Wurzelüberlappungsrechteck der Inhaltsbereich des Wurzelelements.
-- Andernfalls ist das Wurzelüberlappungsrechteck das Begrenzungs-Client-Rechteck des Überlappungselements (wie es durch Aufrufen von [`getBoundingClientRect()`](/de/docs/Web/API/Element/getBoundingClientRect) darauf zurückgegeben wird).
+- Ist der Intersection Root der implizite Root, also das [`Document`](/de/docs/Web/API/Document) der obersten Ebene, entspricht das Überschneidungsrechteck des Root dem Rechteck des Viewports.
+- Hat der Intersection Root einen Overflow-Clip, entspricht das Überschneidungsrechteck des Root dem Inhaltsbereich des Root-Elements.
+- Andernfalls entspricht das Überschneidungsrechteck des Root dessen begrenzendem Client-Rechteck, wie es ein Aufruf von [`getBoundingClientRect()`](/de/docs/Web/API/Element/getBoundingClientRect) zurückgibt.
 
-Das Wurzelüberlappungsrechteck kann weiter angepasst werden, indem der **Wurzelrand**, `rootMargin`, beim Erstellen des [`IntersectionObserver`](/de/docs/Web/API/IntersectionObserver) festgelegt wird. Die Werte in `rootMargin` definieren Offsets, die zu jeder Seite des Begrenzungsrahmens des Überlappungselements hinzugefügt werden, um die endgültigen Wurzelüberlappungsgrenzen zu erstellen (die bei der Ausführung des Callbacks in [`IntersectionObserverEntry.rootBounds`](/de/docs/Web/API/IntersectionObserverEntry/rootBounds) offengelegt werden). Positive Werte erweitern die Box, während negative Werte sie verkleinern. Jeder Offsetwert kann nur in Pixeln (px) oder als Prozentsatz (%) ausgedrückt werden.
+Das Überschneidungsrechteck des Root kann zusätzlich angepasst werden, indem beim Erstellen des [`IntersectionObserver`](/de/docs/Web/API/IntersectionObserver) der **Root-Rand** `rootMargin` festgelegt wird. Die Werte in `rootMargin` definieren Abstände, die den jeweiligen Seiten des Begrenzungsrechtecks des Intersection Root hinzugefügt werden. So entstehen die endgültigen Grenzen des Root-Rechtecks, die beim Ausführen des Callbacks in [`IntersectionObserverEntry.rootBounds`](/de/docs/Web/API/IntersectionObserverEntry/rootBounds) bereitgestellt werden. Positive Werte vergrößern das Rechteck, negative verkleinern es. Jeder Abstandswert kann nur in Pixeln (px) oder Prozent (%) angegeben werden.
 
-Der Effekt der Erweiterung der Box mit dem Wurzelrand besteht darin, Ziele überlappen zu lassen, bevor sie sichtbar werden.
-Dies kann z. B. verwendet werden, um das Laden von Bildern zu starten, kurz bevor sie in den Sichtbereich kommen, anstatt erst, wenn sie sichtbar werden.
+Durch das Vergrößern des Rechtecks mithilfe des Root-Rands können Ziele, die über den sichtbaren Bereich hinausragen, den Root bereits überschneiden, bevor sie sichtbar werden.
+So können beispielsweise Bilder schon kurz vor dem Zeitpunkt geladen werden, an dem sie ins Blickfeld kommen, statt erst dann, wenn sie sichtbar werden.
 
-Im untenstehenden Beispiel haben wir ein scrollbares Feld und ein Element, das anfangs nicht sichtbar ist.
-Sie können den rechten Rand der Wurzel anpassen und sehen, dass:
+Im folgenden Beispiel gibt es ein scrollbares Feld und ein Element, das anfangs außerhalb des sichtbaren Bereichs liegt.
+Sie können den rechten Root-Rand anpassen und Folgendes beobachten:
 
-- Wenn der Rand positiv ist, wird das rote Element als im Überlappungszustand mit der Wurzel angesehen, selbst wenn es nicht sichtbar ist, da es mit dem Randbereich der Wurzel überlappt.
-- Wenn der Rand negativ ist, wird selbst wenn das rote Element beginnt, sichtbar zu werden, es immer noch nicht als im Überlappungszustand mit der Wurzel angesehen, da der Begrenzungsrahmen der Wurzel verkleinert wird.
+- Ist der Rand positiv, gilt das rote Element als sich mit dem Root überschneidend, obwohl es nicht sichtbar ist, weil es sich mit dem Randbereich des Root überschneidet.
+- Ist der Rand negativ, gilt das rote Element selbst dann noch nicht als sich mit dem Root überschneidend, wenn es bereits sichtbar wird. Der Grund ist das verkleinerte Begrenzungsrechteck des Root.
 
 ```html hidden
 <div class="demo">
@@ -265,32 +265,32 @@ scrollAmount.addEventListener("input", () => {
 });
 ```
 
-{{EmbedLiveSample("das Überlappungselement und den Wurzelrand", "", 200)}}
+{{EmbedLiveSample("the intersection root and root margin", "", 200)}}
 
-#### Das Überlappungselement und der Scrollrand
+#### Der Intersection Root und der Scroll-Rand
 
-Betrachten Sie den Fall, in dem Sie ein Wurzelelement haben, das verschachtelte {{Glossary("scroll_container", "Scroll-Container")}} enthält und Sie Überlappungen mit einem Ziel innerhalb eines dieser scrollbaren Container beobachten möchten.
-Überlappungen mit dem Zielelement beginnen standardmäßig dann beobachtbar zu werden, wenn das Ziel innerhalb des vom Wurzel festgelegten Bereichs sichtbar ist;
-mit anderen Worten, wenn der Container im Wurzelbereich in den Sichtbereich gescrollt wird und das Ziel innerhalb des Clipping-Rechtecks seines Containers gescrollt wird.
+Stellen Sie sich ein Root-Element vor, das verschachtelte {{Glossary("scroll_container", "Scroll-Container")}} enthält. Sie möchten Überschneidungen mit einem Ziel innerhalb eines dieser scrollbaren Container beobachten.
+Standardmäßig werden Überschneidungen mit dem Zielelement beobachtbar, sobald das Ziel innerhalb des durch den Root definierten Bereichs sichtbar ist.
+Anders ausgedrückt: Der Container muss in den sichtbaren Bereich des Root gescrollt worden sein und das Ziel innerhalb des Clipping-Rechtecks seines Containers sichtbar sein.
 
-Sie können einen Scrollrand verwenden, um Überlappungen zu beobachten, bevor oder nachdem das Ziel innerhalb seines Scroll-Containers in den Sichtbereich gescrollt wird.
-Der Rand wird allen verschachtelten Scroll-Containern im Wurzel hinzugefügt, einschließlich des Wurzelelements, wenn es ebenfalls ein Scroll-Container ist, und hat den Effekt, entweder den Clipping-Bereich (positive Ränder) zu vergrößern oder (negative Ränder) zu verkleinernd.
+Mit einem Scroll-Rand können Sie Überschneidungen bereits beobachten, bevor das Ziel in seinem Scroll-Container sichtbar wird, oder erst danach.
+Der Rand wird auf alle verschachtelten Scroll-Container im Root angewendet, einschließlich des Root-Elements, falls es selbst ein Scroll-Container ist. Dadurch wird der zur Berechnung von Überschneidungen verwendete Clipping-Bereich vergrößert (positive Ränder) oder verkleinert (negative Ränder).
 
 > [!NOTE]
-> Sie könnten einen Intersection Observer auf jedem Scroll-Container erstellen, für den Sie einen Scroll-Rand wünschen, und die Root-Margin-Eigenschaft verwenden, um einen ähnlichen Effekt zu erzielen.
-> Die Verwendung eines Scrollrands ist ergonomischer, da Sie in den meisten Fällen nur einen Intersection Observer für alle verschachtelten Ziele haben können.
+> Sie könnten für jeden Scroll-Container, für den Sie einen Scroll-Rand benötigen, einen eigenen Intersection Observer erstellen und mit der Eigenschaft für den Root-Rand einen ähnlichen Effekt erzielen.
+> Ein Scroll-Rand ist einfacher zu handhaben, da in den meisten Fällen ein einziger Intersection Observer für alle verschachtelten Ziele genügt.
 
-Im untenstehenden Beispiel haben wir ein scrollbares Feld und ein anfänglich nicht sichtbares Bild-Karussell.
-Ein Observer auf dem Wurzelelement beobachtet die Bildelementziele innerhalb des Karussells.
-Wenn ein Bildelement beginnt, mit dem Wurzelelement zu überlappen, wird das Bild geladen, die Überlappung protokolliert und der Observer entfernt.
+Im folgenden Beispiel gibt es ein scrollbares Feld und ein Bilderkarussell, das anfangs außerhalb des sichtbaren Bereichs liegt.
+Ein Observer auf dem Root-Element beobachtet die Bildelemente innerhalb des Karussells.
+Sobald sich ein Bildelement mit dem Root-Element überschneidet, wird das Bild geladen, die Überschneidung protokolliert und die Beobachtung für dieses Bild beendet.
 
-Scrollen Sie herunter, um das Karussell anzuzeigen.
+Scrollen Sie nach unten, um das Karussell anzuzeigen.
 Die sichtbaren Bilder sollten sofort geladen werden.
-Wenn Sie durch das Karussell scrollen, sollten Sie beobachten, dass die Bilder geladen werden, sobald das Element sichtbar wird.
+Wenn Sie im Karussell scrollen, sollten Sie beobachten können, dass Bilder geladen werden, sobald das jeweilige Element sichtbar wird.
 
-Nach dem Zurücksetzen des Beispiels können Sie die bereitgestellte Steuerung verwenden, um den Scrollrand-Prozentsatz zu ändern.
-Wenn Sie einen positiven Wert wie 20% einstellen, wird das Clip-Rechteck des Scroll-Containers um 20% vergrößert und Sie sollten beobachten, dass Bilder erkannt und geladen werden, bevor sie sichtbar werden.
-Ähnlich bedeutet ein negativer Wert, dass die Überlappung erkannt wird, wenn Bilder bereits im Sichtbereich sind.
+Nachdem Sie das Beispiel zurückgesetzt haben, können Sie mit dem bereitgestellten Steuerelement den prozentualen Scroll-Rand ändern.
+Wenn Sie einen positiven Wert wie 20 % festlegen, wird das Clipping-Rechteck des Scroll-Containers um 20 % vergrößert. Sie sollten dann beobachten können, dass Bilder erkannt und geladen werden, bevor sie ins Blickfeld kommen.
+Bei einem negativen Wert wird die Überschneidung dagegen erst erkannt, wenn die Bilder bereits sichtbar sind.
 
 ```html hidden
 <button id="reset" type="button">Reset</button>
@@ -484,26 +484,26 @@ if ("IntersectionObserver" in window) {
 }
 ```
 
-{{EmbedLiveSample("Das Überlappungselement und der Scrollrand","100%","500px")}}
+{{EmbedLiveSample("The intersection root and scroll margin","100%","500px")}}
 
 #### Schwellenwerte
 
-Anstatt jede unendlich kleine Änderung in der Sichtbarkeit eines Zielelements zu melden, verwendet die Intersection Observer API **Schwellenwerte**. Wenn Sie einen Observer erstellen, können Sie eine oder mehrere numerische Werte angeben, die Prozentsätze des sichtbaren Zielelements darstellen. Dann berichtet die API nur Änderungen der Sichtbarkeit, die diese Schwellenwerte überschreiten.
+Die Intersection Observer API meldet nicht jede noch so kleine Änderung des sichtbaren Anteils eines Zielelements, sondern verwendet **Schwellenwerte**. Beim Erstellen eines Observers können Sie einen oder mehrere numerische Werte angeben, die sichtbare Anteile des Zielelements darstellen. Die API meldet dann nur Änderungen der Sichtbarkeit, bei denen einer dieser Schwellenwerte über- oder unterschritten wird.
 
-Zum Beispiel, wenn Sie jedes Mal informiert werden möchten, wenn die Sichtbarkeit eines Ziels rückwärts oder vorwärts durch jede 25% Markierung geht, würden Sie das Array \[0, 0.25, 0.5, 0.75, 1] als Liste der Schwellenwerte bei der Erstellung des Observers angeben.
+Wenn Sie beispielsweise jedes Mal benachrichtigt werden möchten, wenn sich die Sichtbarkeit eines Ziels in die eine oder andere Richtung über eine der 25-%-Marken bewegt, geben Sie beim Erstellen des Observers das Array \[0, 0.25, 0.5, 0.75, 1] als Liste der Schwellenwerte an.
 
-Wenn der Callback aufgerufen wird, empfängt er eine Liste von `IntersectionObserverEntry` Objekten, eines für jedes beobachtete Ziel, dessen Grad der Überlappung mit der Wurzel sich so verändert hat, dass die Menge, die freigelegt wird, einen der Schwellenwerte überschreitet, in beide Richtungen.
+Wenn der Callback aufgerufen wird, erhält er eine Liste von `IntersectionObserverEntry`-Objekten. Sie enthält für jedes beobachtete Ziel einen Eintrag, dessen Überschneidungsgrad mit dem Root sich so verändert hat, dass einer der Schwellenwerte in die eine oder andere Richtung überschritten wurde.
 
-Sie können sehen, ob das Ziel _derzeit_ die Wurzel überlappt, indem Sie die [`isIntersecting`](/de/docs/Web/API/IntersectionObserverEntry/isIntersecting) Eigenschaft des Eintrags ansehen; wenn ihr Wert `true` ist, überlappt das Ziel mindestens teilweise das Wurzelelement oder das Dokument. Dies ermöglicht es Ihnen festzustellen, ob der Eintrag einen Übergang von der Überlappung der Elemente zu einer nicht mehr vorhandenen Überlappung oder einen Übergang von keiner Überlappung zur Überlappung darstellt.
+Ob sich das Ziel _derzeit_ mit dem Root überschneidet, erkennen Sie an der Eigenschaft [`isIntersecting`](/de/docs/Web/API/IntersectionObserverEntry/isIntersecting) des Eintrags. Hat sie den Wert `true`, überschneidet sich das Ziel zumindest teilweise mit dem Root-Element oder dem Dokument. So können Sie feststellen, ob der Eintrag einen Übergang vom Zustand mit Überschneidung zu einem Zustand ohne Überschneidung oder den umgekehrten Übergang beschreibt.
 
-Beachten Sie, dass es möglich ist, ein Rechteck ohne Überlappung zu haben, was passieren kann, wenn die Überlappung genau an der Grenze zwischen den beiden liegt oder die Fläche von [`boundingClientRect`](/de/docs/Web/API/IntersectionObserverEntry/boundingClientRect) null ist. Dieser Zustand, bei dem Ziel und Wurzel eine Grenzlinie teilen, wird nicht als ausreichend betrachtet, um als Übergang in einen Überlappungszustand angesehen zu werden.
+Beachten Sie, dass ein Überschneidungsrechteck mit einer Fläche von null möglich ist. Das kann vorkommen, wenn die Überschneidung genau auf der gemeinsamen Grenze liegt oder die Fläche von [`boundingClientRect`](/de/docs/Web/API/IntersectionObserverEntry/boundingClientRect) null ist. Wenn Ziel und Root lediglich eine Grenzlinie gemeinsam haben, gilt dies nicht als Übergang in einen Zustand mit Überschneidung.
 
-Um ein Gefühl dafür zu bekommen, wie Schwellenwerte funktionieren, versuchen Sie, das untenstehende Feld zu scrollen. Jede farbige Box darin zeigt den Prozentsatz ihrer selbst, die in allen vier Ecken sichtbar ist, an, sodass Sie diese Verhältnisse im Laufe der Zeit ändern können, während Sie den Container scrollen. Jede Box hat eine unterschiedliche Reihe von Schwellenwerten:
+Um ein Gefühl dafür zu bekommen, wie Schwellenwerte funktionieren, scrollen Sie im folgenden Feld. Jedes farbige Feld darin zeigt in allen vier Ecken an, welcher Anteil von ihm sichtbar ist. So können Sie beobachten, wie sich diese Verhältnisse beim Scrollen des Containers ändern. Für jedes Feld gelten andere Schwellenwerte:
 
-- Die erste Box hat einen Schwellenwert für jeden Prozentpunkt der Sichtbarkeit; das heißt, das [`IntersectionObserver.thresholds`](/de/docs/Web/API/IntersectionObserver/thresholds) Array ist `[0.00, 0.01, 0.02, /*…,*/ 0.99, 1.00]`.
-- Die zweite Box hat einen einzigen Schwellenwert bei der 50% Marke.
-- Die dritte Box hat Schwellenwerte alle 10% der Sichtbarkeit (0%, 10%, 20% usw.).
-- Die letzte Box hat Schwellenwerte jeweils 25%.
+- Das erste Feld hat für jeden Prozentpunkt der Sichtbarkeit einen Schwellenwert. Das Array [`IntersectionObserver.thresholds`](/de/docs/Web/API/IntersectionObserver/thresholds) lautet also `[0.00, 0.01, 0.02, /*…,*/ 0.99, 1.00]`.
+- Das zweite Feld hat einen einzigen Schwellenwert bei 50 %.
+- Das dritte Feld hat für jeweils 10 % Sichtbarkeit einen Schwellenwert (0 %, 10 %, 20 % usw.).
+- Das letzte Feld hat für jeweils 25 % einen Schwellenwert.
 
 ```html hidden
 <template id="boxTemplate">
@@ -667,48 +667,48 @@ intersectionCallback = (entries) => {
 startup();
 ```
 
-{{EmbedLiveSample("Schwellenwerte", 500, 500)}}
+{{EmbedLiveSample("Thresholds", 500, 500)}}
 
-#### Verfolgung der Sichtbarkeit und Verzögerung
+#### Sichtbarkeit verfolgen und Verzögerung festlegen
 
-Standardmäßig bietet der Observer Benachrichtigungen, wenn das Zielelement in den Viewport des Wurzelelements gescrollt wird.
-Während dies in vielen Situationen alles ist, was benötigt wird, ist es manchmal wichtig, dass Überlappungen nicht gemeldet werden, wenn das Ziel "visuell beeinträchtigt" wurde.
-Zum Beispiel ist es bei der Messung von Analytik oder Werbeeinblendungen wichtig, dass Zielelemente nicht verborgen oder verzerrt sind, ganz oder teilweise.
+Standardmäßig benachrichtigt der Observer Sie, wenn das Zielelement in den Viewport des Root-Elements scrollt.
+Das reicht in vielen Situationen aus. Manchmal ist es jedoch wichtig, dass Überschneidungen nicht gemeldet werden, wenn das Ziel „visuell beeinträchtigt“ ist.
+Bei der Erfassung von Analysedaten oder Werbeeinblendungen ist es beispielsweise wichtig, dass Zielelemente weder ganz noch teilweise verborgen oder verzerrt sind.
 
-Die `trackVisibility` Einstellung weist den Observer an, nur Überlappungen für Ziele zu melden, die der Browser nicht als visuell beeinträchtigt ansieht, wie durch Ändern der Opazität oder Anwenden eines Filters oder einer Transformation.
-Der Algorithmus ist konservativ und kann Elemente weglassen, die technisch sichtbar sind, wie solche mit nur einer leichten Opazitätsreduktion.
+Mit der Einstellung `trackVisibility` weisen Sie den Observer an, nur Überschneidungen von Zielen zu melden, die der Browser nicht als visuell beeinträchtigt einstuft, etwa durch eine veränderte Deckkraft oder einen angewendeten Filter beziehungsweise eine Transformation.
+Der Algorithmus ist zurückhaltend und lässt möglicherweise Elemente aus, die technisch gesehen sichtbar sind, beispielsweise solche mit nur leicht verringerter Deckkraft.
 
-Die Berechnung der Sichtbarkeit ist rechenintensiv und sollte nur bei Bedarf verwendet werden.
-Wenn Sie die Sichtbarkeit verfolgen, sollte auch eine [`delay`](/de/docs/Web/API/IntersectionObserver/delay) festgelegt werden, um das minimale Berichtsintervall zu begrenzen.
-Die Empfehlung ist, das Limit auf den größtmöglichen Wert einzustellen (die Mindestverzögerung bei der Sichtbarkeitsverfolgung beträgt 100 Millisekunden).
+Die Berechnung der Sichtbarkeit ist rechenintensiv und sollte nur verwendet werden, wenn sie erforderlich ist.
+Wenn Sie die Sichtbarkeit verfolgen, sollten Sie außerdem ein [`delay`](/de/docs/Web/API/IntersectionObserver/delay) festlegen, um ein Mindestintervall zwischen Meldungen zu bestimmen.
+Es wird empfohlen, die Verzögerung auf den höchsten noch vertretbaren Wert zu setzen. Bei der Verfolgung der Sichtbarkeit beträgt die Mindestverzögerung 100 Millisekunden.
 
-#### Clipping und das Überlappungsrechteck
+#### Clipping und das Überschneidungsrechteck
 
-Der Browser berechnet das endgültige Überlappungsrechteck wie folgt; all das wird für Sie erledigt, aber es kann hilfreich sein, diese Schritte zu verstehen, um besser zu begreifen, wann Überlappungen auftreten werden.
+Der Browser berechnet das endgültige Überschneidungsrechteck wie folgt. Diese Schritte erfolgen automatisch, doch ihr Verständnis kann Ihnen helfen, genauer nachzuvollziehen, wann Überschneidungen auftreten.
 
-1. Das Begrenzungsrechteck des Zielelements (das heißt, das kleinste Rechteck, das alle Begrenzungsrahmen aller Komponenten einschließt, die das Element ausmachen) wird durch Aufrufen von [`getBoundingClientRect()`](/de/docs/Web/API/Element/getBoundingClientRect) auf dem Ziel erhalten.
-   Dies ist das größte, das das Überlappungsrechteck sein kann. Die verbleibenden Schritte entfernen alle Teile, die nicht überlappen.
-2. Beginnend beim unmittelbaren Elternblock des Ziels und nach außen gehend, wird das Clipping jeder enthaltenden Block auf das Überlappungsrechteck angewendet.
-   Das Clipping eines Blocks wird basierend auf der Überlappung der beiden Blocks und dem Clipping-Modus (falls vorhanden) bestimmt, der durch die {{cssxref("overflow")}} Eigenschaft angegeben wird. Das Festlegen von `overflow` auf einen Wert außer `visible` verursacht das Clipping.
-3. Wenn eines der enthaltenden Elemente die Wurzel eines verschachtelten Browsing-Kontextes ist (wie das Dokument, das in einem {{HTMLElement("iframe")}} enthalten ist), wird das Überlappungsrechteck auf den Viewport des enthaltenen Kontexts beschnitten, und die Rekursion nach oben durch die Container geht mit dem enthaltenden Block des Containers weiter. Wenn also die oberste Ebene eines `<iframe>` erreicht wird, wird das Überlappungsrechteck auf den Viewport des Rahmens zurechtgeschnitten, dann ist das nächste Block in der Rekursion durch den Überlappungselement der Elternelement des Rahmens.
-4. Wenn die Rekursion nach oben die Überlappungselement erreicht, wird das resultierende Rechteck auf den Koordinatenraum des Überlappungselements abgebildet.
-5. Das resultierende Rechteck wird dann durch Überlappung mit dem [Wurzelüberlappungsrechteck](#das_Überlappungselement_und_der_Wurzelrand) aktualisiert.
-6. Dieses Rechteck wird schließlich auf den Koordinatenraum des [`Dokuments`](/de/docs/Web/API/Document) des Ziels abgebildet.
+1. Das Begrenzungsrechteck des Zielelements, also das kleinste Rechteck, das die Begrenzungsrechtecke aller Bestandteile des Elements vollständig umfasst, wird durch Aufruf von [`getBoundingClientRect()`](/de/docs/Web/API/Element/getBoundingClientRect) für das Ziel ermittelt.
+   Dies ist die größtmögliche Ausdehnung des Überschneidungsrechtecks. In den folgenden Schritten werden alle Bereiche entfernt, die sich nicht überschneiden.
+2. Beginnend beim unmittelbar übergeordneten Block des Ziels und von dort nach außen wird das Clipping jedes umschließenden Blocks, sofern vorhanden, auf das Überschneidungsrechteck angewendet.
+   Das Clipping eines Blocks wird anhand der Überschneidung der beiden Blöcke und des gegebenenfalls durch die Eigenschaft {{cssxref("overflow")}} festgelegten Clipping-Modus bestimmt. Jeder Wert für `overflow` außer `visible` führt zu Clipping.
+3. Ist eines der umschließenden Elemente der Root eines verschachtelten Browsing-Kontexts, beispielsweise das Dokument in einem {{HTMLElement("iframe")}}, wird das Überschneidungsrechteck auf den Viewport dieses Kontexts beschnitten. Anschließend wird die Verarbeitung über den umschließenden Block des Containers nach oben fortgesetzt. Wird also die oberste Ebene eines `<iframe>` erreicht, wird das Überschneidungsrechteck auf den Viewport des Frames beschnitten. Danach wird das übergeordnete Element des Frames als nächster Block auf dem Weg zum Intersection Root verarbeitet.
+4. Sobald die Verarbeitung nach oben den Intersection Root erreicht, wird das resultierende Rechteck in dessen Koordinatensystem übertragen.
+5. Das resultierende Rechteck wird anschließend mit dem [Überschneidungsrechteck des Root](#der_intersection_root_und_der_root-rand) geschnitten.
+6. Abschließend wird dieses Rechteck in das Koordinatensystem des [`document`](/de/docs/Web/API/Document) des Ziels übertragen.
 
 ## Schnittstellen
 
 - [`IntersectionObserver`](/de/docs/Web/API/IntersectionObserver)
-  - : Die primäre Schnittstelle für die Intersection Observer API. Bietet Methoden zur Erstellung und Verwaltung eines Observers, der jede Anzahl von Zielelementen für dieselbe Überlappungskonfiguration beobachten kann. Jeder Observer kann asynchron Änderungen der Überlappung zwischen einem oder mehreren Zielelementen und einem gemeinsamen Vorfahrenelement oder mit ihrem obersten [`Dokument`](/de/docs/Web/API/Document) Viewport beobachten. Der Vorfahre oder der Viewport wird als **Wurzel** bezeichnet.
+  - : Die zentrale Schnittstelle der Intersection Observer API. Sie bietet Methoden zum Erstellen und Verwalten eines Observers, der beliebig viele Zielelemente mit derselben Überschneidungskonfiguration beobachten kann. Jeder Observer kann Änderungen der Überschneidung zwischen einem oder mehreren Zielelementen und einem gemeinsamen Vorfahren oder dem {{Glossary("viewport", "Viewport")}} ihres [`Document`](/de/docs/Web/API/Document) der obersten Ebene asynchron beobachten. Der Vorfahre oder Viewport wird als **Root** bezeichnet.
 - [`IntersectionObserverEntry`](/de/docs/Web/API/IntersectionObserverEntry)
-  - : Beschreibt die Überlappung zwischen dem Zielelement und seinem Wurzelcontainer zu einem bestimmten Übergangsmoment. Objekte dieses Typs können nur auf zwei Arten erhalten werden: als Eingabe für Ihren `IntersectionObserver` Callback oder durch Aufrufen von [`IntersectionObserver.takeRecords()`](/de/docs/Web/API/IntersectionObserver/takeRecords).
+  - : Beschreibt die Überschneidung zwischen dem Zielelement und seinem Root-Container zu einem bestimmten Zeitpunkt eines Übergangs. Objekte dieses Typs erhalten Sie nur auf zwei Arten: als Eingabe für Ihren `IntersectionObserver`-Callback oder durch Aufruf von [`IntersectionObserver.takeRecords()`](/de/docs/Web/API/IntersectionObserver/takeRecords).
 
 ## Ein einfaches Beispiel
 
-Dieses einfache Beispiel bewirkt, dass sich ein Zielelement in seiner Farbe und Transparenz ändert, während es mehr oder weniger sichtbar wird. Bei [Timing element visibility with the Intersection Observer API](/de/docs/Web/API/Intersection_Observer_API/Timing_element_visibility) finden Sie ein umfangreicheres Beispiel, das zeigt, wie die Zeit gemessen wird, wie lange eine Gruppe von Elementen (wie Anzeigen) für den Nutzer sichtbar sind und wie auf diese Informationen reagiert wird, indem Statistiken aufgezeichnet oder Elemente aktualisiert werden.
+In diesem einfachen Beispiel ändern sich Farbe und Transparenz eines Zielelements, je nachdem, wie viel davon sichtbar ist. Unter [Die Sichtbarkeitsdauer von Elementen mit der Intersection Observer API messen](/de/docs/Web/API/Intersection_Observer_API/Timing_element_visibility) finden Sie ein ausführlicheres Beispiel. Es zeigt, wie Sie messen können, wie lange eine Gruppe von Elementen, etwa Werbeanzeigen, für Benutzer sichtbar ist, und wie Sie auf diese Informationen reagieren können, indem Sie Statistiken erfassen oder Elemente aktualisieren.
 
 ### HTML
 
-Das HTML für dieses Beispiel ist sehr kurz, mit einem primären Element, das die Box ist, die wir anvisieren (mit der kreativen ID `"box"`) und einigen Inhalten innerhalb der Box.
+Das HTML für dieses Beispiel ist sehr kurz. Es enthält als zentrales Element das Feld, das wir beobachten werden (mit der ID `"box"`), sowie einige Inhalte innerhalb des Felds.
 
 ```html
 <div id="box">
@@ -718,7 +718,7 @@ Das HTML für dieses Beispiel ist sehr kurz, mit einem primären Element, das di
 
 ### CSS
 
-Das CSS ist für die Zwecke dieses Beispiels nicht besonders wichtig; es legt das Element so an und stellt sicher, dass die Eigenschaften {{cssxref("background-color")}} und {{cssxref("border")}} an [CSS-Übergängen](/de/docs/Web/CSS/Guides/Transitions) teilnehmen können, die wir verwenden, um die Änderungen am Element zu bewirken, während es mehr oder weniger verdeckt wird.
+Das CSS ist für dieses Beispiel nicht besonders wichtig. Es legt das Layout des Elements fest und sorgt dafür, dass die Attribute {{cssxref("background-color")}} und {{cssxref("border")}} an [CSS-Übergängen](/de/docs/Web/CSS/Guides/Transitions) teilnehmen können. Diese verwenden wir, um das Aussehen des Elements zu ändern, wenn es mehr oder weniger verdeckt wird.
 
 ```css
 #box {
@@ -752,11 +752,11 @@ Das CSS ist für die Zwecke dieses Beispiels nicht besonders wichtig; es legt da
 
 ### JavaScript
 
-Schließlich werfen wir einen Blick auf den JavaScript-Code, der die Intersection Observer API verwendet, um Dinge geschehen zu lassen.
+Sehen wir uns abschließend den JavaScript-Code an, der die Intersection Observer API verwendet.
 
 #### Einrichtung
 
-Zunächst müssen wir einige Variablen vorbereiten und den Observer installieren.
+Zunächst müssen wir einige Variablen vorbereiten und den Observer einrichten.
 
 ```js
 const numSteps = 20.0;
@@ -769,22 +769,22 @@ let decreasingColor = "rgb(190 40 40 / ratio)";
 createObserver();
 ```
 
-Die Konstanten und Variablen, die wir hier einrichten, sind:
+Wir richten folgende Konstanten und Variablen ein:
 
 - `numSteps`
-  - : Eine Konstante, die angibt, wie viele Schwellenwerte wir zwischen einem Sichtbarkeitsverhältnis von 0,0 und 1,0 haben möchten.
+  - : Eine Konstante, die angibt, wie viele Schwellenwerte wir zwischen einem Sichtbarkeitsverhältnis von 0,0 und 1,0 verwenden möchten.
 - `prevRatio`
-  - : Diese Variable wird verwendet, um das Sichtbarkeitsverhältnis zu speichern, das beim letzten Überschreiten eines Schwellenwerts vorhanden war; dies ermöglicht es uns herauszufinden, ob das Zielelement mehr oder weniger sichtbar wird.
+  - : In dieser Variablen wird das Sichtbarkeitsverhältnis gespeichert, das beim letzten Überschreiten eines Schwellenwerts vorlag. Damit können wir feststellen, ob das Zielelement sichtbarer oder weniger sichtbar wird.
 - `increasingColor`
-  - : Ein String, der eine Farbe definiert, die wir auf das Zielelement anwenden, wenn das Sichtbarkeitsverhältnis zunimmt. Das Wort "ratio" in diesem String wird durch das aktuelle Sichtbarkeitsverhältnis des Ziels ersetzt, sodass sich das Element nicht nur farblich ändert, sondern auch zunehmend undurchsichtig wird, wenn es weniger verdeckt wird.
+  - : Eine Zeichenfolge, die eine Farbe definiert, die wir auf das Zielelement anwenden, wenn das Sichtbarkeitsverhältnis steigt. Das Wort „ratio“ in dieser Zeichenfolge wird durch das aktuelle Sichtbarkeitsverhältnis des Ziels ersetzt. Dadurch ändert das Element nicht nur seine Farbe, sondern wird auch zunehmend deckend, je weniger es verdeckt ist.
 - `decreasingColor`
-  - : Ebenso ist dies ein String, der eine Farbe definiert, die wir verwenden, wenn das Sichtbarkeitsverhältnis abnimmt.
+  - : Ebenso ist dies eine Zeichenfolge, die eine Farbe definiert, die wir anwenden, wenn das Sichtbarkeitsverhältnis sinkt.
 
-Wir erhalten eine Referenz zu dem Element mit der ID `"box"` durch [`querySelector()`](/de/docs/Web/API/Document/querySelector), dann rufen wir die Methode `createObserver()` auf, die wir in einem Moment erstellen werden, um den Aufbau und die Installation des Intersection Observers zu handhaben.
+Mit [`querySelector()`](/de/docs/Web/API/Document/querySelector) erhalten wir eine Referenz auf das Element mit der ID `"box"`. Anschließend rufen wir die Methode `createObserver()` auf, die wir gleich erstellen werden und die den Intersection Observer erstellt und einrichtet.
 
-#### Erstellen des Intersection Observers
+#### Den Intersection Observer erstellen
 
-Die Methode `createObserver()` wird einmal nach dem Laden der Seite aufgerufen, um tatsächlich den neuen [`IntersectionObserver`](/de/docs/Web/API/IntersectionObserver) zu erstellen und den Prozess der Überwachung des Zielelements zu starten.
+Die Methode `createObserver()` wird aufgerufen, sobald die Seite vollständig geladen ist. Sie erstellt den neuen [`IntersectionObserver`](/de/docs/Web/API/IntersectionObserver) und beginnt mit der Beobachtung des Zielelements.
 
 ```js
 function createObserver() {
@@ -799,17 +799,17 @@ function createObserver() {
 }
 ```
 
-Dies beginnt mit dem Einrichten eines `options` Objekts, das die Einstellungen für den Observer enthält. Wir möchten Änderungen in der Sichtbarkeit des Zielelements in Bezug auf den Viewport des Dokuments beobachten, daher ist `root` `null`. Wir benötigen keinen Rand, also der Margin-Offset, `rootMargin`, ist als "0px" angegeben. Dies führt dazu, dass der Observer Änderungen in der Überlappung zwischen den Grenzen des Zielelements und denen des Viewports ohne hinzugefügten (oder subtrahierten) Raum beobachtet.
+Zunächst wird ein `options`-Objekt mit den Einstellungen für den Observer angelegt. Wir möchten Änderungen der Sichtbarkeit des Zielelements relativ zum Viewport des Dokuments beobachten. Deshalb ist `root` auf `null` gesetzt. Wir benötigen keinen Rand; daher wird für `rootMargin` der Wert "0px" angegeben. So beobachtet der Observer Änderungen der Überschneidung zwischen den Grenzen des Zielelements und denen des Viewports, ohne zusätzlichen oder abgezogenen Bereich.
 
-Die Liste der Sichtbarkeitsverhältnis-Schwellenwerte, `threshold`, wird durch die Funktion `buildThresholdList()` erstellt. Die Schwellenwertliste wird in diesem Beispiel programmgesteuert erstellt, da es eine Reihe von ihnen gibt und die Anzahl anpassbar sein soll.
+Die Liste der Schwellenwerte für das Sichtbarkeitsverhältnis, `threshold`, wird von der Funktion `buildThresholdList()` erstellt. In diesem Beispiel wird die Liste programmatisch erzeugt, weil sie mehrere Werte enthält und deren Anzahl anpassbar sein soll.
 
-Sobald `options` bereit ist, erstellen wir den neuen Observer, indem wir den [`IntersectionObserver()`](/de/docs/Web/API/IntersectionObserver/IntersectionObserver) Konstruktor aufrufen, eine Funktion angeben, die aufgerufen wird, wenn eine unserer Schwellenwerte überschritten wird, `handleIntersect()`, und unser Set von Optionen. Wir rufen dann [`observe()`](/de/docs/Web/API/IntersectionObserver/observe) am zurückgegebenen Observer auf und übergeben ihm das gewünschte Zielelement.
+Sobald `options` bereit ist, erstellen wir den neuen Observer durch Aufruf des Konstruktors [`IntersectionObserver()`](/de/docs/Web/API/IntersectionObserver/IntersectionObserver). Dabei geben wir die Funktion `handleIntersect()`, die beim Überschreiten eines unserer Schwellenwerte aufgerufen werden soll, und unsere Optionen an. Anschließend rufen wir für den zurückgegebenen Observer [`observe()`](/de/docs/Web/API/IntersectionObserver/observe) auf und übergeben das gewünschte Zielelement.
 
-Wir könnten uns entscheiden, mehrere Elemente auf Änderungen der Sichtbarkeitsüberlappung im Hinblick auf den Viewport zu überwachen, indem wir für jedes dieser Elemente `observer.observe()` aufrufen, wenn wir dies tun wollten.
+Wenn wir Änderungen der Sichtbarkeit mehrerer Elemente relativ zum Viewport beobachten möchten, können wir `observer.observe()` für jedes dieser Elemente aufrufen.
 
-#### Erstellen des Arrays der Schwellenwertverhältnisse
+#### Das Array der Schwellenwertverhältnisse erstellen
 
-Die Funktion `buildThresholdList()`, die die Liste der Schwellenwerte erstellt, sieht folgendermaßen aus:
+Die Funktion `buildThresholdList()`, die die Liste der Schwellenwerte erstellt, sieht so aus:
 
 ```js
 function buildThresholdList() {
@@ -826,14 +826,14 @@ function buildThresholdList() {
 }
 ```
 
-Dies erstellt das Array von Schwellenwerten - jedes davon ist ein Verhältnis zwischen 0.0 und 1.0, indem der Wert `i/numSteps` zum `thresholds` Array für jede ganze Zahl `i` zwischen 1 und `numSteps` hinzugefügt wird. Es fügt auch 0 hinzu, um diesen Wert einzuschließen. Das Ergebnis, bei dem der Standardwert von `numSteps` (20) verwendet wird, ist die folgende Liste von Schwellenwerten:
+Sie erstellt ein Array von Schwellenwerten, die jeweils ein Verhältnis zwischen 0,0 und 1,0 darstellen. Dazu fügt sie für jede ganze Zahl `i` zwischen 1 und `numSteps` den Wert `i/numSteps` zum Array `thresholds` hinzu. Außerdem fügt sie 0 hinzu, damit auch dieser Wert enthalten ist. Beim Standardwert von `numSteps` (20) ergibt sich folgende Liste von Schwellenwerten:
 
 <table class="standard-table">
     <thead>
       <tr>
-        <th>#</th>
+        <th>Nr.</th>
         <th>Verhältnis</th>
-        <th>#</th>
+        <th>Nr.</th>
         <th>Verhältnis</th>
       </tr>
     </thead>
@@ -905,11 +905,11 @@ Dies erstellt das Array von Schwellenwerten - jedes davon ist ein Verhältnis zw
     </tbody>
 </table>
 
-Natürlich könnten wir das Array der Schwellenwerte in unseren Code fest einprogrammieren und oft werden Sie das tun. Aber dieses Beispiel lässt Raum für die Hinzufügung von Steuerungen, um die Granularität anzupassen, zum Beispiel.
+Natürlich könnten wir das Array der Schwellenwerte auch fest in den Code schreiben, und häufig ist das die einfachste Lösung. Dieses Beispiel lässt jedoch Raum, beispielsweise Steuerelemente zum Anpassen der Abstufung hinzuzufügen.
 
-#### Handhabung von Überlappungsänderungen
+#### Änderungen der Überschneidung verarbeiten
 
-Wenn der Browser erkennt, dass das Zielelement (in unserem Fall das mit der ID `"box"`) so enthüllt oder verdeckt wurde, dass sein Sichtbarkeitsverhältnis einen unserer Schwellenwerte überschreitet, ruft es unsere Handler-Funktion `handleIntersect()` auf:
+Wenn der Browser erkennt, dass das Zielelement – in unserem Fall das Element mit der ID `"box"` – so weit sichtbar oder verdeckt geworden ist, dass sein Sichtbarkeitsverhältnis einen Schwellenwert aus unserer Liste überschreitet, ruft er unsere Handler-Funktion `handleIntersect()` auf:
 
 ```js
 function handleIntersect(entries, observer) {
@@ -931,19 +931,19 @@ function handleIntersect(entries, observer) {
 }
 ```
 
-Für jeden [`IntersectionObserverEntry`](/de/docs/Web/API/IntersectionObserverEntry) in der Liste `entries` sehen wir nach, ob das [`intersectionRatio`](/de/docs/Web/API/IntersectionObserverEntry/intersectionRatio) des Eintrags steigt; wenn es so ist, setzen wir das {{cssxref("background-color")}} des Ziels auf den String in `increasingColor` (denken Sie daran, es ist `"rgb(40 40 190 / ratio)"`), ersetzt das Wort "ratio" durch das `intersectionRatio` des Eintrags. Das Ergebnis: Nicht nur ändert sich die Farbe, sondern die Transparenz des Zielelements ändert sich ebenfalls; wenn das Überlappungsverhältnis sinkt, sinkt der Alphawert der Hintergrundfarbe ebenfalls mit ihm, was zu einem Element führt, das durchsichtiger wird.
+Für jeden [`IntersectionObserverEntry`](/de/docs/Web/API/IntersectionObserverEntry) in der Liste `entries` prüfen wir, ob dessen [`intersectionRatio`](/de/docs/Web/API/IntersectionObserverEntry/intersectionRatio) steigt. Falls ja, setzen wir {{cssxref("background-color")}} des Ziels auf die Zeichenfolge in `increasingColor` (zur Erinnerung: `"rgb(40 40 190 / ratio)"`) und ersetzen darin das Wort „ratio“ durch den Wert von `intersectionRatio` des Eintrags. Dadurch ändert sich nicht nur die Farbe, sondern auch die Transparenz des Zielelements: Sinkt das Überschneidungsverhältnis, sinkt auch der Alphawert der Hintergrundfarbe und das Element wird transparenter.
 
-Ebenso, wenn das `intersectionRatio` sinkt, verwenden wir den String `decreasingColor` und ersetzen das Wort "ratio" darin durch das `intersectionRatio`, bevor wir das `background-color` des Zielelements setzen.
+Sinkt `intersectionRatio`, verwenden wir entsprechend die Zeichenfolge `decreasingColor` und ersetzen darin „ratio“ durch `intersectionRatio`, bevor wir `background-color` des Zielelements setzen.
 
-Schließlich, um zu verfolgen, ob das Überlappungsverhältnis steigt oder sinkt, speichern wir das aktuelle Verhältnis in der Variablen `prevRatio`.
+Um verfolgen zu können, ob das Überschneidungsverhältnis steigt oder sinkt, speichern wir schließlich den aktuellen Wert in der Variablen `prevRatio`.
 
 ### Ergebnis
 
-Unten ist der resultierende Inhalt. Scrollen Sie diese Seite nach oben und unten und beachten Sie, wie sich das Erscheinungsbild der Box ändert, während Sie dies tun.
+Unten sehen Sie das Ergebnis. Scrollen Sie auf dieser Seite nach oben und unten und achten Sie darauf, wie sich dabei das Aussehen des Felds verändert.
 
 {{EmbedLiveSample('A_simple_example', 400, 400)}}
 
-Es gibt ein noch umfangreicheres Beispiel bei [Timing element visibility with the Intersection Observer API](/de/docs/Web/API/Intersection_Observer_API/Timing_element_visibility).
+Ein noch ausführlicheres Beispiel finden Sie unter [Die Sichtbarkeitsdauer von Elementen mit der Intersection Observer API messen](/de/docs/Web/API/Intersection_Observer_API/Timing_element_visibility).
 
 ## Spezifikationen
 
@@ -955,6 +955,6 @@ Es gibt ein noch umfangreicheres Beispiel bei [Timing element visibility with th
 
 ## Siehe auch
 
-- [Intersection Observer polyfill](https://github.com/w3c/IntersectionObserver)
-- [Timing element visibility with the Intersection Observer API](/de/docs/Web/API/Intersection_Observer_API/Timing_element_visibility)
+- [Intersection Observer Polyfill](https://github.com/w3c/IntersectionObserver)
+- [Die Sichtbarkeitsdauer von Elementen mit der Intersection Observer API messen](/de/docs/Web/API/Intersection_Observer_API/Timing_element_visibility)
 - [`IntersectionObserver`](/de/docs/Web/API/IntersectionObserver) und [`IntersectionObserverEntry`](/de/docs/Web/API/IntersectionObserverEntry)
