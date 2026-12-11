@@ -3,22 +3,22 @@ title: Accept-Encoding header
 short-title: Accept-Encoding
 slug: Web/HTTP/Reference/Headers/Accept-Encoding
 l10n:
-  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
+  sourceCommit: be35405059b9fb289689a9c168e0833fb76faa29
 ---
 
-Der HTTP-{{Glossary("request_header", "Anfrage-")}} und {{Glossary("response_header", "Antwort-Header")}} **`Accept-Encoding`** gibt an, welche Inhaltskodierungen (üblicherweise Komprimierungsalgorithmen) der Absender versteht.
-Bei Anfragen verwendet der Server [Inhaltsaushandlung](/de/docs/Web/HTTP/Guides/Content_negotiation), um eine der vom Client vorgeschlagenen Kodierungen auszuwählen, und teilt dem Client seine Wahl mit dem Antwort-Header {{HTTPHeader("Content-Encoding")}} mit.
-Bei Antworten gibt der Header an, welche Inhaltskodierungen der Server in Nachrichten an die angeforderte Ressource versteht, damit die Kodierung bei nachfolgenden Anfragen an diese Ressource verwendet werden kann.
-Beispielsweise ist `Accept-Encoding` in einer {{HTTPStatus("415", "415 Unsupported Media Type")}}-Antwort enthalten, wenn bei einer Anfrage an eine Ressource (z. B. {{HTTPMethod("PUT")}}) eine nicht unterstützte Kodierung verwendet wurde.
+Der HTTP-**`Accept-Encoding`**-{{Glossary("request_header", "Anfrage-")}} und {{Glossary("response_header", "Antwort-Header")}} gibt an, welche Inhaltskodierung (üblicherweise ein Komprimierungsalgorithmus) der Absender versteht.
+Bei Anfragen wählt der Server mittels [Inhaltsaushandlung](/de/docs/Web/HTTP/Guides/Content_negotiation) eine der vom Client vorgeschlagenen Kodierungen aus und teilt dem Client seine Wahl mit dem Antwort-Header {{HTTPHeader("Content-Encoding")}} mit.
+In Antworten gibt der Header an, welche Inhaltskodierungen der Server in Nachrichten an die angeforderte Ressource versteht, damit die Kodierung bei späteren Anfragen an diese Ressource verwendet werden kann.
+Beispielsweise ist `Accept-Encoding` in einer {{HTTPStatus("415", "415 Unsupported Media Type")}}-Antwort enthalten, wenn bei einer Anfrage an eine Ressource (z. B. mit {{HTTPMethod("PUT")}}) eine nicht unterstützte Kodierung verwendet wurde.
 
-Selbst wenn Client und Server dieselben Komprimierungsalgorithmen unterstützen, kann der Server entscheiden, den Body einer Antwort nicht zu komprimieren, sofern auch der Wert `identity` akzeptabel ist.
+Selbst wenn Client und Server dieselben Komprimierungsalgorithmen unterstützen, kann der Server entscheiden, den Antwortinhalt nicht zu komprimieren, sofern auch der Wert `identity` akzeptabel ist.
 Das kommt häufig in zwei Fällen vor:
 
-1. Die Daten sind bereits komprimiert. Eine erneute Komprimierung verringert die übertragene Datenmenge daher nicht und kann den Umfang des Inhalts in manchen Fällen sogar vergrößern.
+1. Die Daten sind bereits komprimiert. Eine erneute Komprimierung verringert die übertragene Datenmenge dann nicht und kann den Inhalt in manchen Fällen sogar vergrößern.
    Das gilt beispielsweise für bereits komprimierte Bildformate wie JPEG.
-2. Der Server ist überlastet und kann keine Rechenressourcen für die Komprimierung bereitstellen. Microsoft empfiehlt beispielsweise, nicht zu komprimieren, wenn ein Server mehr als 80 % seiner Rechenleistung nutzt.
+2. Der Server ist überlastet und kann keine Rechenressourcen für die Komprimierung bereitstellen. Microsoft empfiehlt beispielsweise, nicht zu komprimieren, wenn ein Server mehr als 80 % seiner Rechenleistung beansprucht.
 
-Solange die Direktiven `identity;q=0` oder `*;q=0` den Wert `identity`, der keine Kodierung bedeutet, nicht ausdrücklich ausschließen, darf der Server niemals einen {{HTTPStatus("406", "406 Not Acceptable")}}-Fehler zurückgeben.
+Solange die Direktiven `identity;q=0` oder `*;q=0` den Wert `identity`, der keine Kodierung bedeutet, nicht ausdrücklich ausschließen, darf der Server niemals einen Fehler {{HTTPStatus("406", "406 Not Acceptable")}} zurückgeben.
 
 > [!NOTE]
 > Die IANA führt [eine Liste offizieller Inhaltskodierungen](https://www.iana.org/assignments/http-parameters#content-coding).
@@ -67,15 +67,15 @@ Accept-Encoding: deflate, gzip;q=1.0, *;q=0.5
 - `zstd`
   - : Ein Komprimierungsformat, das den [Zstandard](https://en.wikipedia.org/wiki/Zstd)-Algorithmus verwendet.
 - `dcb`
-  - : Ein Format, das den [Dictionary-Compressed-Brotli](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-compression-dictionary#name-dictionary-compressed-brotl)-Algorithmus verwendet. Siehe [Compression Dictionary Transport](/de/docs/Web/HTTP/Guides/Compression_dictionary_transport).
+  - : Ein Format, das den [Dictionary-Compressed-Brotli](https://httpwg.org/specs/rfc9842.html#dictionary-compressed-brotli)-Algorithmus verwendet. Siehe [Übertragung von Komprimierungswörterbüchern](/de/docs/Web/HTTP/Guides/Compression_dictionary_transport).
 - `dcz`
-  - : Ein Format, das den [Dictionary-Compressed-Zstandard](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-compression-dictionary#name-dictionary-compressed-zstan)-Algorithmus verwendet. Siehe [Compression Dictionary Transport](/de/docs/Web/HTTP/Guides/Compression_dictionary_transport).
+  - : Ein Format, das den [Dictionary-Compressed-Zstandard](https://httpwg.org/specs/rfc9842.html#dictionary-compressed-zstandard)-Algorithmus verwendet. Siehe [Übertragung von Komprimierungswörterbüchern](/de/docs/Web/HTTP/Guides/Compression_dictionary_transport).
 - `identity`
-  - : Bezeichnet die Identitätsfunktion (also keine Veränderung oder Komprimierung). Dieser Wert gilt immer als akzeptabel, auch wenn er nicht angegeben wird.
+  - : Bezeichnet die Identitätsfunktion (also ohne Veränderung oder Komprimierung). Dieser Wert gilt immer als akzeptabel, auch wenn er nicht angegeben wird.
 - `*` (Platzhalter)
-  - : Entspricht jeder Inhaltskodierung, die nicht bereits im Header aufgeführt ist. Dies ist der Standardwert, wenn der Header nicht vorhanden ist. Die Direktive bedeutet nicht, dass ein bestimmter Algorithmus unterstützt wird, sondern zeigt an, dass keine Präferenz angegeben wird.
-- `;q=` (Gewichtung mit Qualitätswerten)
-  - : Jedem Wert wird mithilfe eines relativen {{Glossary("Quality_values", "Qualitätswerts")}}, der als _Gewichtung_ bezeichnet wird, eine Präferenz zugewiesen.
+  - : Entspricht jeder Inhaltskodierung, die nicht bereits im Header aufgeführt ist. Dies ist der Standardwert, wenn der Header fehlt. Diese Direktive bedeutet nicht, dass ein bestimmter Algorithmus unterstützt wird, sondern gibt an, dass keine Präferenz besteht.
+- `;q=` (Gewichtung durch Qualitätswerte)
+  - : Die Werte werden nach Präferenz geordnet. Diese wird durch einen relativen {{Glossary("Quality_values", "Qualitätswert")}} ausgedrückt, der als _Gewicht_ bezeichnet wird.
 
 ## Beispiele
 
@@ -91,8 +91,8 @@ Accept-Encoding: gzip, deflate, br, zstd
 
 ### Gewichtete Accept-Encoding-Werte
 
-Der folgende Header zeigt `Accept-Encoding`-Präferenzen mithilfe von Qualitätswerten zwischen `0` (niedrigste Priorität) und `1` (höchste Priorität).
-Die Brotli-Komprimierung hat die Gewichtung `1.0`, sodass `br` die erste Wahl des Clients ist, gefolgt von `gzip` mit der Priorität `0.8` und allen anderen Inhaltskodierungen mit `0.1`:
+Der folgende Header zeigt `Accept-Encoding`-Präferenzen anhand eines Qualitätswerts zwischen `0` (niedrigste Priorität) und `1` (höchste Priorität).
+Die Brotli-Komprimierung hat den Wert `1.0`. Damit ist `br` die erste Wahl des Clients, gefolgt von `gzip` mit der Priorität `0.8` und allen anderen Inhaltskodierungen mit `0.1`:
 
 ```http
 Accept-Encoding: br;q=1.0, gzip;q=0.8, *;q=0.1
@@ -115,4 +115,4 @@ Accept-Encoding: br;q=1.0, gzip;q=0.8, *;q=0.1
 - {{Glossary("Brotli_compression", "Brotli-Komprimierung")}}
 - {{Glossary("GZip_compression", "GZip-Komprimierung")}}
 - {{Glossary("Zstandard_compression", "Zstandard-Komprimierung")}}
-- [Leitfaden zu Compression Dictionary Transport](/de/docs/Web/HTTP/Guides/Compression_dictionary_transport)
+- [Leitfaden zur Übertragung von Komprimierungswörterbüchern](/de/docs/Web/HTTP/Guides/Compression_dictionary_transport)

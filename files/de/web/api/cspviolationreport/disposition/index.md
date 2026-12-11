@@ -1,14 +1,14 @@
 ---
-title: "CSPViolationReport: disposition Eigenschaft"
+title: "CSPViolationReport: disposition-Eigenschaft"
 short-title: disposition
 slug: Web/API/CSPViolationReport/disposition
 l10n:
-  sourceCommit: 6720d579bd658f02c56363805e97e69f93dc79f1
+  sourceCommit: be83e528d8ad641e7978c5e166562072081d28f4
 ---
 
 {{APIRef("Reporting API")}}
 
-Die **`disposition`**-Eigenschaft des [`CSPViolationReport`](/de/docs/Web/API/CSPViolationReport) Wörterbuchs zeigt an, ob der Benutzeragent so konfiguriert ist, dass Verstöße gegen die [Content Security Policy (CSP)](/de/docs/Web/HTTP/Guides/CSP) durchgesetzt oder nur gemeldet werden.
+Die Eigenschaft **`disposition`** des [`CSPViolationReport`](/de/docs/Web/API/CSPViolationReport)-Dictionary gibt an, ob der User Agent so konfiguriert ist, dass er Verstöße gegen die [Content Security Policy (CSP)](/de/docs/Web/HTTP/Guides/CSP) durchsetzt oder nur meldet.
 
 ## Wert
 
@@ -16,21 +16,21 @@ Mögliche Werte sind:
 
 - `"enforce"`
   - : Die Richtlinie wird durchgesetzt und die Ressourcenanforderung wird blockiert.
-    Dies wird für Verstöße gegen Richtlinien verwendet, die mit {{httpheader("Content-Security-Policy")}} festgelegt wurden.
+    Dies gilt für Verstöße gegen Richtlinien, die mit {{httpheader("Content-Security-Policy")}} festgelegt wurden.
 - `"report"`
   - : Der Verstoß wird gemeldet, aber die Ressourcenanforderung wird nicht blockiert.
-    Dies wird für Verstöße gegen Richtlinien verwendet, die mit {{httpheader("Content-Security-Policy-Report-Only")}} festgelegt wurden.
+    Dies gilt für Verstöße gegen Richtlinien, die mit {{httpheader("Content-Security-Policy-Report-Only")}} festgelegt wurden.
 
 ## Beispiele
 
-### CSP Inline-Skript-Verstoß zeigt die disposition
+### CSP-Verstoß durch ein Inline-Skript mit Anzeige von disposition
 
-Dieses Beispiel löst einen CSP-Verstoß mit einem Inline-Skript aus und meldet den Verstoß mit einem [`ReportingObserver`](/de/docs/Web/API/ReportingObserver).
-Die `disposition` wird protokolliert.
+Dieses Beispiel löst mit einem Inline-Skript einen CSP-Verstoß aus und meldet ihn mithilfe eines [`ReportingObserver`](/de/docs/Web/API/ReportingObserver).
+Der Wert von `disposition` wird protokolliert.
 
 #### HTML
 
-Die folgende HTML-Datei verwendet das [`<meta>`](/de/docs/Web/HTML/Reference/Elements/meta) Element, um die {{httpheader('Content-Security-Policy')}} `default-src` auf `self` zu setzen, was es ermöglicht, Skripte und andere Ressourcen von derselben Domain zu laden, jedoch keine Inline-Skripte auszuführen.
+Die folgende HTML-Datei verwendet das Element [`<meta>`](/de/docs/Web/HTML/Reference/Elements/meta), um `default-src` in {{httpheader('Content-Security-Policy')}} auf `self` festzulegen. Dadurch können Skripte und andere Ressourcen von derselben Domain geladen werden, Inline-Skripte dürfen jedoch nicht ausgeführt werden.
 Das Dokument enthält außerdem ein Inline-Skript, das daher einen CSP-Verstoß auslösen sollte.
 
 ```html
@@ -58,10 +58,10 @@ Das Dokument enthält außerdem ein Inline-Skript, das daher einen CSP-Verstoß 
 #### JavaScript (main.js)
 
 Das obige Dokument lädt auch das externe Skript `main.js`, das unten gezeigt wird.
-Da es von derselben Domain wie das HTML geladen wird, wird es nicht von der CSP blockiert.
+Da es von derselben Domain wie das HTML geladen wird, wird es von der CSP nicht blockiert.
 
-Das Skript erstellt einen neuen [`ReportingObserver`](/de/docs/Web/API/ReportingObserver), um Inhaltsverstoßberichte des Typs `"csp-violation"` zu beobachten.
-Jedes Mal, wenn die Rückruffunktion aufgerufen wird, erhalten wir den Körper des ersten Eintrags des Berichtsarrays und verwenden ihn, um die Datei, die Zeile und die Spalte des Verstoßes in der Konsole zu protokollieren.
+Das Skript erstellt einen neuen [`ReportingObserver`](/de/docs/Web/API/ReportingObserver), um Berichte über CSP-Verstöße vom Typ `"csp-violation"` zu beobachten.
+Bei jedem Aufruf der Callback-Funktion lesen wir den Inhalt des ersten Eintrags im Berichtsarray aus und protokollieren damit die Datei, Zeile und Spalte des Verstoßes in der Konsole.
 
 ```js
 // main.js
@@ -80,19 +80,19 @@ const observer = new ReportingObserver(
 observer.observe();
 ```
 
-Beachten Sie, dass, obwohl es möglicherweise mehrere Berichte im zurückgegebenen Array gibt, wir der Kürze halber nur die Werte des ersten Elements protokollieren.
+Beachten Sie, dass das zurückgegebene Array mehrere Berichte enthalten kann. Der Kürze halber protokollieren wir jedoch nur die Werte des ersten Elements.
 
 #### Ergebnisse
 
-Wenn der obige Code bereitgestellt wird, wäre die Protokollausgabe:
+Wenn der obige Code bereitgestellt wird, sieht die Protokollausgabe wie folgt aus:
 
 ```plain
 disposition: enforce
 ```
 
 > [!NOTE]
-> Wenn `Content-Security-Policy-Reporting-Only` aktiviert wäre, wäre die disposition `report`.
-> Beachten Sie jedoch, dass `Content-Security-Policy-Reporting-Only` bereitgestellt werden muss: Es kann nicht im `<meta>`-Element gesetzt werden, wie wir es oben getan haben.
+> Wenn `Content-Security-Policy-Report-Only` aktiviert wäre, hätte `disposition` den Wert `report`.
+> Beachten Sie jedoch, dass `Content-Security-Policy-Report-Only` als HTTP-Header ausgeliefert werden muss: Es kann nicht wie oben im Element `<meta>` festgelegt werden.
 
 ## Spezifikationen
 

@@ -1,26 +1,26 @@
 ---
-title: Übertragung von Kompressionswörterbüchern
+title: Compression Dictionary Transport
 slug: Glossary/Compression_dictionary_transport
 l10n:
-  sourceCommit: 2547f622337d6cbf8c3794776b17ed377d6aad57
+  sourceCommit: be35405059b9fb289689a9c168e0833fb76faa29
 ---
 
-**Übertragung von Kompressionswörterbüchern** ist eine Methode, bei der ein gemeinsames Kompressionswörterbuch anstelle des standardmäßigen statischen Wörterbuchs in {{Glossary("Brotli_compression", "Brotli-Kompression")}} oder {{Glossary("Zstandard_compression", "Zstandard-Kompression")}} verwendet wird, um die Transportgröße von HTTP-Antworten drastisch zu reduzieren.
+**Compression Dictionary Transport** ermöglicht die Verwendung eines gemeinsam genutzten Komprimierungswörterbuchs anstelle des statischen Standardwörterbuchs der {{Glossary("Brotli_compression", "Brotli-Komprimierung")}} oder {{Glossary("Zstandard_compression", "Zstandard-Komprimierung")}}. Dadurch lässt sich die Übertragungsgröße von HTTP-Antworten erheblich reduzieren.
 
-Zum Beispiel, wenn `app.v2.js` heruntergeladen wird und der Client bereits `app.v1.js` hat, kann er auf Text von `app.v1.js` als Wörterbuch verweisen und nur das Delta sowie eine kleine Menge an Referenzen zur `v1`-Datei effektiv herunterladen.
+Wenn ein Client beispielsweise `app.v2.js` herunterlädt und bereits über `app.v1.js` verfügt, kann er diese Datei als Wörterbuch verwenden. So müssen im Wesentlichen nur die Unterschiede und einige Verweise auf die Datei `v1` übertragen werden.
 
-Weitere Informationen finden Sie im [Leitfaden zur Übertragung von Kompressionswörterbüchern](/de/docs/Web/HTTP/Guides/Compression_dictionary_transport).
+Weitere Informationen finden Sie im [Leitfaden zu Compression Dictionary Transport](/de/docs/Web/HTTP/Guides/Compression_dictionary_transport).
 
 ## Siehe auch
 
-- [Leitfaden zur Übertragung von Kompressionswörterbüchern](/de/docs/Web/HTTP/Guides/Compression_dictionary_transport)
+- [Leitfaden zu Compression Dictionary Transport](/de/docs/Web/HTTP/Guides/Compression_dictionary_transport)
 - Verwandte Glossarbegriffe:
-  - {{Glossary("Brotli_compression", "Brotli-Kompression")}}
-  - {{Glossary("Zstandard_compression", "Zstandard-Kompression")}}
+  - {{Glossary("Brotli_compression", "Brotli-Komprimierung")}}
+  - {{Glossary("Zstandard_compression", "Zstandard-Komprimierung")}}
 - [`<link rel="compression-dictionary">`](/de/docs/Web/HTML/Reference/Attributes/rel/compression-dictionary)
 - {{HTTPHeader("Accept-encoding")}}
 - {{HTTPHeader("Content-encoding")}}
 - {{HTTPHeader("Available-Dictionary")}}
 - {{HTTPHeader("Dictionary-ID")}}
 - {{HTTPHeader("Use-As-Dictionary")}}
-- [Entwurf der Spezifikation](https://datatracker.ietf.org/doc/draft-ietf-httpbis-compression-dictionary/)
+- [RFC 9842: Compression Dictionary Transport](https://httpwg.org/specs/rfc9842.html)
