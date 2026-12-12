@@ -3,10 +3,10 @@ title: Cache-Control header
 short-title: Cache-Control
 slug: Web/HTTP/Reference/Headers/Cache-Control
 l10n:
-  sourceCommit: d15e4dc0a813a9accd0e36b818bdadc8ac3ab413
+  sourceCommit: 4c2dd661f375a02207fb78c49b876193224b400b
 ---
 
-Der HTTP-Header **`Cache-Control`** enthält in Anfragen und Antworten _Direktiven_ (Anweisungen), die das [Caching](/de/docs/Web/HTTP/Guides/Caching) in Browsern und gemeinsam genutzten Caches (z. B. Proxys, CDNs) steuern.
+Der HTTP-Header **`Cache-Control`** enthält sowohl in Anfragen als auch in Antworten _Direktiven_ (Anweisungen), die das [Caching](/de/docs/Web/HTTP/Guides/Caching) in Browsern und gemeinsam genutzten Caches (z. B. Proxys und CDNs) steuern.
 
 <table class="properties">
   <tbody>
@@ -36,15 +36,15 @@ Der HTTP-Header **`Cache-Control`** enthält in Anfragen und Antworten _Direktiv
 Cache-Control: <directive>, <directive>, ...
 ```
 
-Cache-Direktiven folgen diesen Regeln:
+Für Cache-Direktiven gelten folgende Regeln:
 
-- Caching-Direktiven unterscheiden nicht zwischen Groß- und Kleinschreibung. Dennoch wird Kleinschreibung empfohlen, da einige Implementierungen Direktiven in Großschreibung nicht erkennen.
+- Cache-Direktiven unterscheiden nicht zwischen Groß- und Kleinschreibung. Kleinschreibung wird jedoch empfohlen, da einige Implementierungen Direktiven in Großbuchstaben nicht erkennen.
 - Mehrere Direktiven sind zulässig und müssen durch Kommas getrennt werden (z. B. `Cache-control: max-age=180, public`).
-- Einige Direktiven haben ein optionales Argument. Wenn ein Argument angegeben wird, wird es durch ein Gleichheitszeichen (`=`) vom Namen der Direktive getrennt. Üblicherweise sind Argumente für Direktiven Ganzzahlen und werden daher nicht in Anführungszeichen gesetzt (z. B. `Cache-control: max-age=12`).
+- Einige Direktiven haben ein optionales Argument. Wird ein Argument angegeben, wird es durch ein Gleichheitszeichen (`=`) vom Namen der Direktive getrennt. In der Regel sind die Argumente Ganzzahlen und stehen daher nicht in Anführungszeichen (z. B. `Cache-control: max-age=12`).
 
 ### Cache-Direktiven
 
-Die folgende Tabelle führt die Standarddirektiven von `Cache-Control` auf:
+Die folgende Tabelle führt die standardmäßigen `Cache-Control`-Direktiven auf:
 
 | Anfrage                               | Antwort                                             |
 | ------------------------------------- | --------------------------------------------------- |
@@ -65,51 +65,51 @@ Die folgende Tabelle führt die Standarddirektiven von `Cache-Control` auf:
 | -                                     | [`stale-while-revalidate`](#stale-while-revalidate) |
 | [`stale-if-error`](#stale-if-error_2) | [`stale-if-error`](#stale-if-error)                 |
 
-Hinweis: Informationen zur Unterstützung finden Sie in der [Kompatibilitätstabelle](#browser-kompatibilität); User-Agents, die diese Direktiven nicht erkennen, sollten sie ignorieren.
+Hinweis: Ob die Direktiven unterstützt werden, können Sie der [Kompatibilitätstabelle](#browser-kompatibilität) entnehmen. User Agents sollten Direktiven ignorieren, die sie nicht erkennen.
 
 ## Begriffe
 
-Dieser Abschnitt definiert die in diesem Dokument verwendeten Begriffe, von denen einige aus der Spezifikation stammen.
+Dieser Abschnitt definiert die in diesem Dokument verwendeten Begriffe. Einige davon stammen aus der Spezifikation.
 
 - (HTTP-)Cache
-  - : Eine Implementierung, die Anfragen und Antworten zur Wiederverwendung bei nachfolgenden Anfragen speichert. Sie kann entweder ein gemeinsam genutzter Cache oder ein privater Cache sein.
+  - : Implementierung, die Anfragen und Antworten aufbewahrt, um Antworten für spätere Anfragen wiederzuverwenden. Dabei kann es sich um einen gemeinsam genutzten oder einen privaten Cache handeln.
 - Gemeinsam genutzter Cache
-  - : Ein Cache, der sich zwischen dem Origin-Server und Clients befindet (z. B. Proxy, CDN). Er speichert eine einzelne Antwort und verwendet sie für mehrere Benutzer wieder — Entwickler sollten daher vermeiden, personalisierte Inhalte im gemeinsam genutzten Cache zu speichern.
+  - : Cache zwischen dem Ursprungsserver und den Clients (z. B. Proxy oder CDN). Er speichert eine Antwort und verwendet sie für mehrere Benutzer wieder. Deshalb sollten Entwickler vermeiden, personalisierte Inhalte in einem gemeinsam genutzten Cache speichern zu lassen.
 - Privater Cache
-  - : Ein Cache, der beim Client vorhanden ist. Er wird auch _lokaler Cache_ oder _Browser-Cache_ genannt. Er kann personalisierte Inhalte für einen einzelnen Benutzer speichern und wiederverwenden.
+  - : Cache auf dem Client. Er wird auch _lokaler Cache_ oder _Browser-Cache_ genannt. Er kann personalisierte Inhalte für einen einzelnen Benutzer speichern und wiederverwenden.
 - Antwort speichern
-  - : Eine Antwort in Caches speichern, wenn die Antwort cachebar ist. Die zwischengespeicherte Antwort wird jedoch nicht immer unverändert wiederverwendet. (Üblicherweise bedeutet „Cache“, eine Antwort zu speichern.)
+  - : Eine Antwort in Caches speichern, wenn sie cachefähig ist. Die gespeicherte Antwort wird jedoch nicht immer unverändert wiederverwendet. (Üblicherweise bedeutet „cachen“, eine Antwort zu speichern.)
 - Antwort wiederverwenden
-  - : Zwischengespeicherte Antworten für nachfolgende Anfragen wiederverwenden.
+  - : Gespeicherte Antworten für spätere Anfragen wiederverwenden.
 - Antwort revalidieren
-  - : Den Origin-Server fragen, ob die gespeicherte Antwort noch [aktuell](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist. Üblicherweise erfolgt die Revalidierung über eine bedingte Anfrage.
-- Aktuelle Antwort
-  - : Zeigt an, dass die Antwort [aktuell](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist. Dies bedeutet üblicherweise, dass die Antwort abhängig von den Anfrage-Direktiven für nachfolgende Anfragen wiederverwendet werden kann.
+  - : Den Ursprungsserver fragen, ob die gespeicherte Antwort noch [frisch](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist. Die Revalidierung erfolgt in der Regel über eine bedingte Anfrage.
+- Frische Antwort
+  - : Eine Antwort, die [frisch](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist. In der Regel bedeutet dies, dass sie abhängig von den Anfrage-Direktiven für spätere Anfragen wiederverwendet werden kann.
 - Veraltete Antwort
-  - : Zeigt an, dass die Antwort eine [veraltete Antwort](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist. Dies bedeutet üblicherweise, dass die Antwort nicht unverändert wiederverwendet werden kann. Cache-Speicher müssen veraltete Antworten nicht sofort entfernen, da eine Revalidierung den Zustand der Antwort wieder von veraltet zu [aktuell](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ändern könnte.
+  - : Eine [veraltete Antwort](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age). In der Regel kann sie nicht unverändert wiederverwendet werden. Caches müssen veraltete Antworten nicht sofort entfernen, da eine Revalidierung ergeben kann, dass die Antwort wieder [frisch](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist.
 - Alter
-  - : Die Zeit seit der Erstellung einer Antwort. Sie ist ein Kriterium dafür, ob eine Antwort [aktuell oder veraltet](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist.
+  - : Die Zeit, die seit der Erstellung einer Antwort vergangen ist. Sie ist ein Kriterium dafür, ob eine Antwort [frisch oder veraltet](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist.
 
 ## Direktiven
 
-Dieser Abschnitt führt Direktiven auf, die das Caching beeinflussen — sowohl Antwort-Direktiven als auch Anfrage-Direktiven.
+Dieser Abschnitt führt die Direktiven auf, die das Caching beeinflussen – sowohl Antwort- als auch Anfrage-Direktiven.
 
 ### Antwort-Direktiven
 
 #### `max-age`
 
-Die Antwort-Direktive `max-age=N` gibt an, dass die Antwort bis _N_ Sekunden nach ihrer Erstellung [aktuell](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) bleibt.
+Die Antwort-Direktive `max-age=N` gibt an, dass die Antwort bis _N_ Sekunden nach ihrer Erstellung [frisch](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) bleibt.
 
 ```http
 Cache-Control: max-age=604800
 ```
 
-Gibt an, dass Caches diese Antwort speichern und für nachfolgende Anfragen wiederverwenden können, solange sie [aktuell](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist.
+Sie gibt an, dass Caches diese Antwort speichern und für spätere Anfragen wiederverwenden können, solange sie [frisch](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist.
 
-Beachten Sie, dass `max-age` nicht die seit Empfang der Antwort vergangene Zeit bezeichnet; sie bezeichnet die seit der Erstellung der Antwort auf dem Origin-Server vergangene Zeit.
-Wenn der oder die anderen Caches — auf dem Netzwerkpfad, den die Antwort genommen hat — die Antwort also 100 Sekunden lang speichern (angegeben durch das Antwort-Header-Feld `Age`), zieht der Browser-Cache 100 Sekunden von ihrer [Aktualitätsdauer](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ab.
+Beachten Sie, dass `max-age` nicht die seit dem Empfang der Antwort vergangene Zeit angibt, sondern die seit ihrer Erstellung auf dem Ursprungsserver vergangene Zeit.
+Wenn andere Caches auf dem Netzwerkweg der Antwort sie beispielsweise 100 Sekunden lang speichern (angegeben durch das Antwort-Header-Feld `Age`), zieht der Browser-Cache 100 Sekunden von ihrer [Frische-Lebensdauer](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ab.
 
-Wenn der Wert von `max-age` negativ ist (z. B. `-1`) oder keine Ganzzahl ist (z. B. `3599.99`), ist das Caching-Verhalten nicht spezifiziert. Caches wird empfohlen, den Wert so zu behandeln, als wäre er `0` (dies wird im Abschnitt [Calculating Freshness Lifetime](https://httpwg.org/specs/rfc9111.html#calculating.freshness.lifetime) der HTTP-Spezifikation erwähnt).
+Ist der Wert von `max-age` negativ (z. B. `-1`) oder keine Ganzzahl (z. B. `3599.99`), ist das Caching-Verhalten nicht festgelegt. Caches wird empfohlen, den Wert wie `0` zu behandeln (siehe den Abschnitt [Calculating Freshness Lifetime](https://httpwg.org/specs/rfc9111.html#calculating.freshness.lifetime) der HTTP-Spezifikation).
 
 ```http
 Cache-Control: max-age=604800
@@ -118,8 +118,8 @@ Age: 100
 
 #### `s-maxage`
 
-Die Antwort-Direktive `s-maxage` gibt an, wie lange die Antwort in einem gemeinsam genutzten Cache [aktuell](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) bleibt.
-Die Direktive `s-maxage` wird von privaten Caches ignoriert und überschreibt für gemeinsam genutzte Caches den durch die Direktive `max-age` oder den Header `Expires` angegebenen Wert, sofern diese vorhanden sind.
+Die Antwort-Direktive `s-maxage` gibt an, wie lange die Antwort in einem gemeinsam genutzten Cache [frisch](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) bleibt.
+Private Caches ignorieren `s-maxage`. Für gemeinsam genutzte Caches hat die Direktive Vorrang vor einem vorhandenen Wert der Direktive `max-age` oder des Headers `Expires`.
 
 ```http
 Cache-Control: s-maxage=604800
@@ -127,25 +127,25 @@ Cache-Control: s-maxage=604800
 
 #### `no-cache`
 
-Die Antwort-Direktive `no-cache` gibt an, dass die Antwort in Caches gespeichert werden kann, aber vor jeder Wiederverwendung mit dem Origin-Server validiert werden muss, selbst wenn der Cache vom Origin-Server getrennt ist.
+Die Antwort-Direktive `no-cache` gibt an, dass die Antwort in Caches gespeichert werden darf, aber vor jeder Wiederverwendung beim Ursprungsserver validiert werden muss – selbst wenn der Cache keine Verbindung zum Ursprungsserver hat.
 
 ```http
 Cache-Control: no-cache
 ```
 
-Wenn Caches beim Wiederverwenden gespeicherter Inhalte stets auf Inhaltsaktualisierungen prüfen sollen, ist `no-cache` die zu verwendende Direktive. Sie erreicht dies, indem sie Caches verpflichtet, jede Anfrage mit dem Origin-Server zu revalidieren.
+Wenn Caches bei jeder Wiederverwendung gespeicherter Inhalte prüfen sollen, ob die Inhalte aktualisiert wurden, verwenden Sie `no-cache`. Die Direktive verpflichtet Caches dazu, jede Anfrage beim Ursprungsserver zu revalidieren.
 
-Beachten Sie, dass `no-cache` nicht „nicht cachen“ bedeutet. `no-cache` erlaubt Caches, eine Antwort zu speichern, verlangt jedoch ihre Revalidierung vor der Wiederverwendung. Wenn mit „nicht cachen“ eigentlich „nicht speichern“ gemeint ist, verwenden Sie die Direktive `no-store`.
+Beachten Sie, dass `no-cache` nicht „nicht cachen“ bedeutet. `no-cache` erlaubt Caches, eine Antwort zu speichern, verlangt aber vor ihrer Wiederverwendung eine Revalidierung. Wenn Sie verhindern möchten, dass die Antwort überhaupt gespeichert wird, verwenden Sie `no-store`.
 
 > [!NOTE]
-> Die Direktive `no-cache` garantiert keine Revalidierung bei Navigationen im Verlauf — etwa bei Verwendung der Schaltfläche <kbd>Zurück</kbd>.
-> Wenn der Back/Forward Cache ({{Glossary("bfcache", "bfcache")}}) verwendet wird, stellt der Browser einen Snapshot der Seite ohne Revalidierung wieder her.
-> Auch wenn bfcache nicht verwendet wird, kann der Browser die zwischengespeicherte Antwort dennoch ohne Revalidierung bereitstellen.
-> Dies ist [durch die Spezifikation erlaubt](https://httpwg.org/specs/rfc7234.html#history.lists), da Navigationen im Verlauf üblicherweise als Wiederherstellung eines Snapshots einer historischen Sitzung und nicht als neue Anfrage für eine zuvor besuchte Seite behandelt werden.
+> Die Direktive `no-cache` garantiert keine Revalidierung bei der Navigation im Browserverlauf, etwa über die Schaltfläche <kbd>Zurück</kbd>.
+> Wenn der Back/Forward Cache ({{Glossary("bfcache", "bfcache")}}) verwendet wird, stellt der Browser einen Schnappschuss der Seite wieder her, ohne sie zu revalidieren.
+> Auch ohne bfcache kann der Browser die gespeicherte Antwort unter Umständen ohne Revalidierung ausliefern.
+> Dies ist [laut Spezifikation zulässig](https://httpwg.org/specs/rfc7234.html#history.lists), da die Navigation im Browserverlauf üblicherweise als Wiederherstellung eines Schnappschusses einer früheren Sitzung behandelt wird und nicht als neue Anfrage für eine zuvor besuchte Seite.
 
 #### `must-revalidate`
 
-Die Antwort-Direktive `must-revalidate` gibt an, dass die Antwort in Caches gespeichert werden und wiederverwendet werden kann, solange sie [aktuell](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist. Wenn die Antwort [veraltet](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) wird, muss sie vor der Wiederverwendung mit dem Origin-Server validiert werden.
+Die Antwort-Direktive `must-revalidate` gibt an, dass die Antwort in Caches gespeichert und wiederverwendet werden darf, solange sie [frisch](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist. Sobald sie [veraltet](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist, muss sie vor der Wiederverwendung beim Ursprungsserver validiert werden.
 
 Üblicherweise wird `must-revalidate` zusammen mit `max-age` verwendet.
 
@@ -153,21 +153,21 @@ Die Antwort-Direktive `must-revalidate` gibt an, dass die Antwort in Caches gesp
 Cache-Control: max-age=604800, must-revalidate
 ```
 
-HTTP erlaubt Caches, [veraltete Antworten](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) wiederzuverwenden, wenn sie vom Origin-Server getrennt sind. `must-revalidate` verhindert dies — entweder wird die gespeicherte Antwort mit dem Origin-Server revalidiert, oder es wird eine 504-Antwort (Gateway Timeout) erzeugt.
+HTTP erlaubt Caches, [veraltete Antworten](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) wiederzuverwenden, wenn sie keine Verbindung zum Ursprungsserver haben. `must-revalidate` verhindert dies: Entweder wird die gespeicherte Antwort beim Ursprungsserver revalidiert oder eine Antwort mit dem Status 504 (Gateway Timeout) erzeugt.
 
 > [!NOTE]
-> Die Direktive `must-revalidate` garantiert keine Revalidierung bei Navigationen im Verlauf — etwa bei Verwendung der Schaltfläche <kbd>Zurück</kbd>.
-> Wenn der Back/Forward Cache ({{Glossary("bfcache", "bfcache")}}) verwendet wird, stellt der Browser einen Snapshot der Seite ohne Revalidierung wieder her.
-> Auch wenn bfcache nicht verwendet wird, kann der Browser die zwischengespeicherte Antwort dennoch ohne Revalidierung bereitstellen.
-> Dies ist [durch die Spezifikation erlaubt](https://httpwg.org/specs/rfc7234.html#history.lists), da Navigationen im Verlauf üblicherweise als Wiederherstellung eines Snapshots einer historischen Sitzung und nicht als neue Anfrage für eine zuvor besuchte Seite behandelt werden.
+> Die Direktive `must-revalidate` garantiert keine Revalidierung bei der Navigation im Browserverlauf, etwa über die Schaltfläche <kbd>Zurück</kbd>.
+> Wenn der Back/Forward Cache ({{Glossary("bfcache", "bfcache")}}) verwendet wird, stellt der Browser einen Schnappschuss der Seite wieder her, ohne sie zu revalidieren.
+> Auch ohne bfcache kann der Browser die gespeicherte Antwort unter Umständen ohne Revalidierung ausliefern.
+> Dies ist [laut Spezifikation zulässig](https://httpwg.org/specs/rfc7234.html#history.lists), da die Navigation im Browserverlauf üblicherweise als Wiederherstellung eines Schnappschusses einer früheren Sitzung behandelt wird und nicht als neue Anfrage für eine zuvor besuchte Seite.
 
 #### `proxy-revalidate`
 
-Die Antwort-Direktive `proxy-revalidate` entspricht `must-revalidate`, jedoch ausschließlich für gemeinsam genutzte Caches.
+Die Antwort-Direktive `proxy-revalidate` entspricht `must-revalidate`, gilt aber ausschließlich für gemeinsam genutzte Caches.
 
 #### `no-store`
 
-Die Antwort-Direktive `no-store` gibt an, dass Caches jeder Art, ob privat oder gemeinsam genutzt, diese Antwort nicht speichern sollen.
+Die Antwort-Direktive `no-store` gibt an, dass kein Cache – weder ein privater noch ein gemeinsam genutzter – diese Antwort speichern soll.
 
 ```http
 Cache-Control: no-store
@@ -175,27 +175,29 @@ Cache-Control: no-store
 
 #### `private`
 
-Die Antwort-Direktive `private` gibt an, dass die Antwort nur in einem privaten Cache gespeichert werden kann (z. B. lokalen Caches in Browsern).
+Die Antwort-Direktive `private` gibt an, dass die Antwort nur in einem privaten Cache gespeichert werden darf (z. B. in einem lokalen Browser-Cache).
 
 ```http
 Cache-Control: private
 ```
 
-Sie sollten die Direktive `private` für benutzerpersonalisierte Inhalte hinzufügen, insbesondere für nach einer Anmeldung empfangene Antworten und für über Cookies verwaltete Sitzungen.
+Fügen Sie `private` bei personalisierten Inhalten hinzu, insbesondere bei Antworten nach einer Anmeldung und bei Sitzungen, die über Cookies verwaltet werden.
 
-Wenn Sie vergessen, einer Antwort mit personalisierten Inhalten `private` hinzuzufügen, kann diese Antwort in einem gemeinsam genutzten Cache gespeichert und für mehrere Benutzer wiederverwendet werden, wodurch personenbezogene Informationen offengelegt werden können.
+Wenn Sie `private` bei einer Antwort mit personalisierten Inhalten vergessen, kann die Antwort in einem gemeinsam genutzten Cache gespeichert und für mehrere Benutzer wiederverwendet werden. Dadurch können persönliche Informationen offengelegt werden.
+
+Setzen Sie `private` auch bei Antworten, die eine [Nonce für eine Content Security Policy (CSP)](/de/docs/Web/HTTP/Guides/CSP#nonces) enthalten. Gemeinsam genutzte Caches vermeiden das Speichern von Antworten mit Nonces nicht automatisch. Ohne `private` kann daher dieselbe Nonce an mehrere Benutzer ausgeliefert werden, was den Schutz vor XSS schwächt.
 
 #### `public`
 
-Die Antwort-Direktive `public` gibt an, dass die Antwort in einem gemeinsam genutzten Cache gespeichert werden kann. Antworten auf Anfragen mit Header-Feldern `Authorization` dürfen nicht in einem gemeinsam genutzten Cache gespeichert werden; die Direktive `public` bewirkt jedoch, dass solche Antworten in einem gemeinsam genutzten Cache gespeichert werden.
+Die Antwort-Direktive `public` gibt an, dass die Antwort in einem gemeinsam genutzten Cache gespeichert werden darf. Antworten auf Anfragen mit einem `Authorization`-Header-Feld dürfen normalerweise nicht in einem gemeinsam genutzten Cache gespeichert werden. Mit `public` dürfen solche Antworten dort gespeichert werden.
 
 ```http
 Cache-Control: public
 ```
 
-Im Allgemeinen sendet der Browser bei Seiten unter Basic Auth oder Digest Auth Anfragen mit dem Header `Authorization`. Dies bedeutet, dass die Antwort für eingeschränkte Benutzer mit Konten zugriffsgesteuert ist und grundsätzlich nicht in gemeinsam genutzten Caches gespeichert werden kann, selbst wenn sie `max-age` enthält.
+Wenn Seiten durch Basic Auth oder Digest Auth geschützt sind, sendet der Browser Anfragen im Allgemeinen mit dem Header `Authorization`. Das bedeutet, dass der Zugriff auf die Antwort auf berechtigte Benutzer mit einem Konto beschränkt ist. Sie kann daher grundsätzlich nicht in einem gemeinsam genutzten Cache gespeichert werden, selbst wenn sie `max-age` enthält.
 
-Sie können die Direktive `public` verwenden, um diese Einschränkung aufzuheben.
+Mit `public` können Sie diese Einschränkung aufheben.
 
 ```http
 Cache-Control: public, max-age=604800
@@ -203,91 +205,91 @@ Cache-Control: public, max-age=604800
 
 Beachten Sie, dass auch `s-maxage` oder `must-revalidate` diese Einschränkung aufheben.
 
-Wenn eine Anfrage keinen Header `Authorization` hat oder Sie in der Antwort bereits `s-maxage` oder `must-revalidate` verwenden, müssen Sie `public` nicht verwenden.
+Wenn eine Anfrage keinen `Authorization`-Header enthält oder Sie in der Antwort bereits `s-maxage` oder `must-revalidate` verwenden, benötigen Sie `public` nicht.
 
 #### `must-understand`
 
-Die Antwort-Direktive `must-understand` gibt an, dass ein Cache die Antwort nur speichern soll, wenn er die Anforderungen für das Caching anhand des Statuscodes versteht.
+Die Antwort-Direktive `must-understand` gibt an, dass ein Cache die Antwort nur speichern soll, wenn er die vom Statuscode abhängigen Anforderungen an das Caching versteht.
 
-`must-understand` sollte für ein Fallback-Verhalten mit `no-store` kombiniert werden.
+Für ein Fallback-Verhalten sollte `must-understand` mit `no-store` kombiniert werden.
 
 ```http
 Cache-Control: must-understand, no-store
 ```
 
-Wenn ein Cache `must-understand` nicht unterstützt, wird die Direktive ignoriert. Wenn auch `no-store` vorhanden ist, wird die Antwort nicht gespeichert.
+Unterstützt ein Cache `must-understand` nicht, ignoriert er die Direktive. Ist auch `no-store` vorhanden, wird die Antwort nicht gespeichert.
 
-Wenn ein Cache `must-understand` unterstützt, speichert er die Antwort unter Berücksichtigung der Cache-Anforderungen anhand ihres Statuscodes.
+Unterstützt ein Cache `must-understand`, speichert er die Antwort unter Berücksichtigung der Anforderungen, die sich aus ihrem Statuscode ergeben.
 
 #### `no-transform`
 
-Einige Intermediäre transformieren Inhalte aus verschiedenen Gründen. Beispielsweise konvertieren manche Bilder, um die Übertragungsgröße zu verringern. In einigen Fällen ist dies für den Inhaltsanbieter unerwünscht.
+Manche zwischengeschalteten Systeme verändern Inhalte aus verschiedenen Gründen. Beispielsweise konvertieren einige Bilder, um die Übertragungsgröße zu verringern. In manchen Fällen ist dies für den Inhaltsanbieter unerwünscht.
 
-`no-transform` gibt an, dass kein Intermediär die Inhalte der Antwort transformieren soll, unabhängig davon, ob er einen Cache implementiert.
+`no-transform` gibt an, dass kein zwischengeschaltetes System den Inhalt der Antwort verändern soll – unabhängig davon, ob es einen Cache implementiert.
 
 #### `immutable`
 
-Die Antwort-Direktive `immutable` gibt an, dass die Antwort nicht aktualisiert wird, solange sie [aktuell](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist.
+Die Antwort-Direktive `immutable` gibt an, dass die Antwort nicht aktualisiert wird, solange sie [frisch](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist.
 
 ```http
 Cache-Control: public, max-age=604800, immutable
 ```
 
-Eine moderne bewährte Praxis für statische Ressourcen besteht darin, Versionsnummern oder Hashes in ihre URLs aufzunehmen und die Ressourcen niemals zu verändern — stattdessen werden die Ressourcen bei Bedarf mit neueren Versionen aktualisiert, die neue Versionsnummern oder Hashes haben, sodass ihre URLs unterschiedlich sind. Dies wird als Muster des **Cache-Busting** bezeichnet.
+Eine bewährte Vorgehensweise für statische Ressourcen ist, Versionsnummern oder Hashes in ihre URLs aufzunehmen und die Ressourcen selbst nie zu verändern. Stattdessen werden sie bei Bedarf durch _neue_ Versionen mit neuen Versionsnummern oder Hashes ersetzt, sodass sich auch ihre URLs unterscheiden. Dieses Verfahren heißt **Cache Busting**.
 
 ```html
 <script src="https://example.com/react.0.0.0.js"></script>
 ```
 
-Wenn ein Benutzer den Browser neu lädt, sendet der Browser bedingte Anfragen zur Validierung an den Origin-Server. Für diese Art statischer Ressourcen ist jedoch selbst beim Neuladen des Browsers keine Revalidierung erforderlich, da sie niemals geändert werden.
-`immutable` teilt einem Cache mit, dass die Antwort unveränderlich ist, solange sie [aktuell](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist, und vermeidet diese Art unnötiger bedingter Anfragen an den Server.
+Wenn ein Benutzer die Seite im Browser neu lädt, sendet der Browser bedingte Anfragen zur Validierung an den Ursprungsserver. Bei solchen statischen Ressourcen ist eine Revalidierung jedoch selbst beim Neuladen unnötig, da sie nie verändert werden.
+`immutable` teilt einem Cache mit, dass die Antwort unveränderlich ist, solange sie [frisch](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist, und vermeidet so unnötige bedingte Anfragen an den Server.
 
-Wenn Sie ein Cache-Busting-Muster für Ressourcen verwenden und darauf ein langes `max-age` anwenden, können Sie auch `immutable` hinzufügen, um Revalidierungen zu vermeiden.
+Wenn Sie für Ressourcen Cache Busting verwenden und einen langen `max-age`-Zeitraum festlegen, können Sie zusätzlich `immutable` angeben, um Revalidierungen zu vermeiden.
 
 #### `stale-while-revalidate`
 
-Die Antwort-Direktive `stale-while-revalidate` gibt an, dass der Cache eine veraltete Antwort wiederverwenden darf, während er sie revalidiert.
+Die Antwort-Direktive `stale-while-revalidate` gibt an, dass der Cache eine veraltete Antwort wiederverwenden darf, während er sie im Hintergrund revalidiert.
 
 ```http
 Cache-Control: max-age=604800, stale-while-revalidate=86400
 ```
 
-Im obigen Beispiel ist die Antwort 7 Tage lang (604800 s) [aktuell](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age).
-Nach 7 Tagen wird sie [veraltet](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age), aber der Cache darf sie für alle Anfragen wiederverwenden, die am folgenden Tag (86400 s) erfolgen, sofern er die Antwort im Hintergrund revalidiert.
+Im obigen Beispiel ist die Antwort sieben Tage (604800 Sekunden) lang [frisch](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age).
+Nach sieben Tagen ist sie [veraltet](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age). Der Cache darf sie jedoch für Anfragen innerhalb des folgenden Tages (86400 Sekunden) wiederverwenden, sofern er die Antwort im Hintergrund revalidiert.
 
-Die Revalidierung macht den Cache wieder [aktuell](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age), sodass es für Clients so erscheint, als wäre er während dieses Zeitraums immer [aktuell](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) gewesen — dadurch wird die Latenzeinbuße durch die Revalidierung effektiv verborgen.
+Durch die Revalidierung ist die Antwort im Cache wieder [frisch](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age). Für Clients wirkt es daher, als wäre sie während des gesamten Zeitraums [frisch](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) gewesen. Die durch die Revalidierung entstehende Verzögerung bleibt ihnen praktisch verborgen.
 
-Wenn während dieses Zeitraums keine Anfrage erfolgt, wird der Cache [veraltet](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age), und die nächste Anfrage revalidiert normal.
+Wenn während dieses Zeitraums keine Anfrage erfolgt, bleibt die Antwort im Cache [veraltet](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age), und bei der nächsten Anfrage findet eine normale Revalidierung statt.
 
 #### `stale-if-error`
 
-Die Antwort-Direktive `stale-if-error` gibt an, dass der Cache eine [veraltete Antwort](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) wiederverwenden kann, wenn ein Upstream-Server einen Fehler erzeugt oder der Fehler lokal erzeugt wird. Hier gilt jede Antwort mit dem Statuscode 500, 502, 503 oder 504 als Fehler.
+Die Antwort-Direktive `stale-if-error` gibt an, dass der Cache eine [veraltete Antwort](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) wiederverwenden darf, wenn ein vorgelagerter Server einen Fehler erzeugt oder lokal ein Fehler auftritt. Als Fehler gilt hier jede Antwort mit dem Statuscode 500, 502, 503 oder 504.
 
 ```http
 Cache-Control: max-age=604800, stale-if-error=86400
 ```
 
-Im obigen Beispiel ist die Antwort 7 Tage lang (604800 s) [aktuell](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age). Danach wird sie [veraltet](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age), kann bei Auftreten eines Fehlers jedoch weitere 1 Tag (86400 s) verwendet werden.
+Im obigen Beispiel ist die Antwort sieben Tage (604800 Sekunden) lang [frisch](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age). Danach ist sie [veraltet](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age), darf bei einem Fehler aber noch einen weiteren Tag (86400 Sekunden) verwendet werden.
 
-Nach Ablauf des Zeitraums für `stale-if-error` erhält der Client jeden erzeugten Fehler.
+Nach Ablauf dieses Zeitraums erhält der Client die jeweils erzeugte Fehlerantwort.
 
 ### Anfrage-Direktiven
 
 #### `no-cache`
 
-Die Anfrage-Direktive `no-cache` fordert Caches auf, die Antwort vor der Wiederverwendung mit dem Origin-Server zu validieren.
+Die Anfrage-Direktive `no-cache` fordert Caches auf, die Antwort vor der Wiederverwendung beim Ursprungsserver zu validieren.
 
 ```http
 Cache-Control: no-cache
 ```
 
-`no-cache` erlaubt Clients, die aktuellste Antwort anzufordern, selbst wenn der Cache eine [aktuelle](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) Antwort besitzt.
+Mit `no-cache` können Clients die aktuellste Antwort anfordern, auch wenn sich bereits eine [frische](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) Antwort im Cache befindet.
 
-Browser fügen Anfragen üblicherweise `no-cache` hinzu, wenn Benutzer eine Seite **zwangsweise neu laden**.
+Browser fügen Anfragen üblicherweise `no-cache` hinzu, wenn Benutzer eine Seite **erzwungen neu laden**.
 
 #### `no-store`
 
-Die Anfrage-Direktive `no-store` erlaubt einem Client, anzufordern, dass Caches die Anfrage und die entsprechende Antwort nicht speichern — selbst wenn die Antwort des Origin-Servers gespeichert werden könnte.
+Mit der Anfrage-Direktive `no-store` kann ein Client Caches auffordern, weder die Anfrage noch die zugehörige Antwort zu speichern – selbst wenn die Antwort des Ursprungsservers gespeichert werden dürfte.
 
 ```http
 Cache-Control: no-store
@@ -295,89 +297,89 @@ Cache-Control: no-store
 
 #### `max-age`
 
-Die Anfrage-Direktive `max-age=N` gibt an, dass der Client eine gespeicherte Antwort zulässt, die innerhalb von _N_ Sekunden auf dem Origin-Server erstellt wurde — wobei _N_ eine beliebige nicht negative Ganzzahl einschließlich `0` sein kann.
+Die Anfrage-Direktive `max-age=N` gibt an, dass der Client eine gespeicherte Antwort akzeptiert, die innerhalb der letzten _N_ Sekunden auf dem Ursprungsserver erstellt wurde. _N_ kann jede nicht negative Ganzzahl sein, einschließlich `0`.
 
 ```http
 Cache-Control: max-age=10800
 ```
 
-Im obigen Fall könnte der Cache diese Antwort nicht wiederverwenden, wenn die Antwort mit `Cache-Control: max-age=10800` vor mehr als 3 Stunden erstellt wurde, berechnet aus `max-age` und dem Header `Age`.
+Wurde die Antwort mit `Cache-Control: max-age=10800` im obigen Fall vor mehr als drei Stunden erstellt (berechnet anhand von `max-age` und dem Header `Age`), könnte der Cache sie nicht wiederverwenden.
 
-Viele Browser verwenden diese Direktive beim **Neuladen**, wie unten erläutert.
+Viele Browser verwenden diese Direktive beim **Neuladen**, wie nachfolgend erläutert.
 
 ```http
 Cache-Control: max-age=0
 ```
 
-`max-age=0` ist ein Workaround für `no-cache`, da viele alte Cache-Implementierungen (HTTP/1.0) `no-cache` nicht unterstützen. Browser verwenden `max-age=0` weiterhin beim „Neuladen“ aus Gründen der Abwärtskompatibilität und alternativ `no-cache`, um ein „zwangsweises Neuladen“ auszulösen.
+`max-age=0` ist ein Ersatz für `no-cache`, da viele alte Cache-Implementierungen (HTTP/1.0) `no-cache` nicht unterstützen. Aus Gründen der Abwärtskompatibilität verwenden Browser beim „Neuladen“ auch heute noch `max-age=0`. Für ein „erzwungenes Neuladen“ verwenden sie alternativ `no-cache`.
 
-Wenn der Wert von `max-age` negativ ist (z. B. `-1`) oder keine Ganzzahl ist (z. B. `3599.99`), ist das Caching-Verhalten nicht spezifiziert. Caches wird empfohlen, den Wert so zu behandeln, als wäre er `0`.
+Ist der Wert von `max-age` negativ (z. B. `-1`) oder keine Ganzzahl (z. B. `3599.99`), ist das Caching-Verhalten nicht festgelegt. Caches wird empfohlen, den Wert wie `0` zu behandeln.
 
 > [!NOTE]
-> Die Direktive `max-age` garantiert keine Revalidierung bei Navigationen im Verlauf — etwa bei Verwendung der Schaltfläche <kbd>Zurück</kbd>.
-> Wenn der Back/Forward Cache ({{Glossary("bfcache", "bfcache")}}) verwendet wird, stellt der Browser einen Snapshot der Seite ohne Revalidierung wieder her.
-> Auch wenn bfcache nicht verwendet wird, kann der Browser die zwischengespeicherte Antwort dennoch ohne Revalidierung bereitstellen.
-> Dies ist [durch die Spezifikation erlaubt](https://httpwg.org/specs/rfc7234.html#history.lists), da Navigationen im Verlauf üblicherweise als Wiederherstellung eines Snapshots einer historischen Sitzung und nicht als neue Anfrage für eine zuvor besuchte Seite behandelt werden.
+> Die Direktive `max-age` garantiert keine Revalidierung bei der Navigation im Browserverlauf, etwa über die Schaltfläche <kbd>Zurück</kbd>.
+> Wenn der Back/Forward Cache ({{Glossary("bfcache", "bfcache")}}) verwendet wird, stellt der Browser einen Schnappschuss der Seite wieder her, ohne sie zu revalidieren.
+> Auch ohne bfcache kann der Browser die gespeicherte Antwort unter Umständen ohne Revalidierung ausliefern.
+> Dies ist [laut Spezifikation zulässig](https://httpwg.org/specs/rfc7234.html#history.lists), da die Navigation im Browserverlauf üblicherweise als Wiederherstellung eines Schnappschusses einer früheren Sitzung behandelt wird und nicht als neue Anfrage für eine zuvor besuchte Seite.
 
 #### `max-stale`
 
-Die Anfrage-Direktive `max-stale=N` gibt an, dass der Client eine gespeicherte Antwort zulässt, die innerhalb von _N_ Sekunden [veraltet](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist.
-Wenn kein Wert für _N_ angegeben wird, akzeptiert der Client eine veraltete Antwort jedes Alters.
+Die Anfrage-Direktive `max-stale=N` gibt an, dass der Client eine gespeicherte Antwort akzeptiert, die seit höchstens _N_ Sekunden [veraltet](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist.
+Wird kein Wert für _N_ angegeben, akzeptiert der Client eine veraltete Antwort unabhängig von ihrem Alter.
 
 ```http
 Cache-Control: max-stale=3600
 ```
 
-Beispielsweise gibt eine Anfrage mit dem obigen Header an, dass der Browser eine veraltete Antwort aus dem Cache akzeptiert, die innerhalb der letzten Stunde abgelaufen ist.
+Eine Anfrage mit dem obigen Header gibt beispielsweise an, dass der Browser eine gespeicherte Antwort akzeptiert, die innerhalb der letzten Stunde veraltet ist.
 
-Clients können diesen Header verwenden, wenn der Origin-Server nicht verfügbar oder zu langsam ist und sie zwischengespeicherte Antworten aus Caches akzeptieren können, auch wenn diese etwas alt sind.
+Clients können diesen Header verwenden, wenn der Ursprungsserver nicht erreichbar oder zu langsam ist und sie auch eine etwas ältere Antwort aus einem Cache akzeptieren können.
 
-Beachten Sie, dass die wichtigsten Browser Anfragen mit `max-stale` nicht unterstützen.
+Beachten Sie, dass die gängigen Browser Anfragen mit `max-stale` nicht unterstützen.
 
 #### `min-fresh`
 
-Die Anfrage-Direktive `min-fresh=N` gibt an, dass der Client eine gespeicherte Antwort zulässt, die noch mindestens _N_ Sekunden [aktuell](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist.
+Die Anfrage-Direktive `min-fresh=N` gibt an, dass der Client eine gespeicherte Antwort akzeptiert, die noch mindestens _N_ Sekunden [frisch](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) bleibt.
 
 ```http
 Cache-Control: min-fresh=600
 ```
 
-Im obigen Fall könnte der Cache diese Antwort nicht wiederverwenden, wenn die Antwort mit `Cache-Control: max-age=3600` vor 51 Minuten in Caches gespeichert wurde.
+Wurde die Antwort mit `Cache-Control: max-age=3600` im obigen Fall vor 51 Minuten in Caches gespeichert, könnte der Cache sie nicht wiederverwenden.
 
-Clients können diesen Header verwenden, wenn der Benutzer verlangt, dass die Antwort nicht nur [aktuell](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist, sondern auch für einen bestimmten Zeitraum nicht aktualisiert wird.
+Clients können diesen Header verwenden, wenn ein Benutzer verlangt, dass die Antwort nicht nur [frisch](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) ist, sondern auch für einen bestimmten Zeitraum nicht aktualisiert wird.
 
-Beachten Sie, dass die wichtigsten Browser Anfragen mit `min-fresh` nicht unterstützen.
+Beachten Sie, dass die gängigen Browser Anfragen mit `min-fresh` nicht unterstützen.
 
 #### `no-transform`
 
-Hat dieselbe Bedeutung wie `no-transform` für eine Antwort, jedoch stattdessen für eine Anfrage.
+Hat dieselbe Bedeutung wie `no-transform` in einer Antwort, gilt jedoch für eine Anfrage.
 
 #### `only-if-cached`
 
-Der Client gibt an, dass eine bereits zwischengespeicherte Antwort zurückgegeben werden soll. Wenn ein Cache eine gespeicherte Antwort hat, auch eine veraltete, wird sie zurückgegeben. Wenn keine zwischengespeicherte Antwort verfügbar ist, wird eine Antwort [504 Gateway Timeout](/de/docs/Web/HTTP/Reference/Status/504) zurückgegeben.
+Der Client gibt an, dass eine bereits gespeicherte Antwort zurückgegeben werden soll. Wenn ein Cache eine Antwort gespeichert hat, wird diese zurückgegeben, selbst wenn sie veraltet ist. Ist keine gespeicherte Antwort verfügbar, wird eine Antwort mit dem Status [504 Gateway Timeout](/de/docs/Web/HTTP/Reference/Status/504) zurückgegeben.
 
 #### `stale-if-error`
 
-Die Anfrage-Direktive `stale-if-error` gibt an, dass der Browser bei einem Fehler eines beliebigen zwischengeschalteten Servers für einen bestimmten Origin an veralteten Inhalten interessiert ist.
+Die Anfrage-Direktive `stale-if-error` gibt an, dass der Browser bei einem Fehler für einen bestimmten Ursprung auch veraltete Inhalte von einem zwischengeschalteten Server akzeptiert.
 Dies wird von keinem Browser unterstützt (siehe [Browser-Kompatibilität](#browser-kompatibilität)).
 
 ## Anwendungsfälle
 
 ### Speichern verhindern
 
-Wenn Sie nicht möchten, dass eine Antwort in Caches gespeichert wird, verwenden Sie die Direktive `no-store`.
+Wenn eine Antwort nicht in Caches gespeichert werden soll, verwenden Sie die Direktive `no-store`.
 
 ```http
 Cache-Control: no-store
 ```
 
-Beachten Sie, dass `no-cache` „sie kann gespeichert, aber vor der Wiederverwendung nicht ohne Validierung verwendet werden“ bedeutet — es dient also nicht dazu, das Speichern einer Antwort zu verhindern.
+Beachten Sie, dass `no-cache` bedeutet: „Die Antwort darf gespeichert werden, aber vor einer Wiederverwendung muss sie validiert werden.“ Die Direktive verhindert also nicht das Speichern einer Antwort.
 
 ```http example-bad
 Cache-Control: no-cache
 ```
 
-Theoretisch sollte bei widersprüchlichen Direktiven die restriktivste Direktive berücksichtigt werden. Das folgende Beispiel ist daher im Grunde bedeutungslos, da `private`, `no-cache`, `max-age=0` und `must-revalidate` mit `no-store` im Widerspruch stehen.
+Theoretisch sollte bei widersprüchlichen Direktiven die strengste Direktive gelten. Das folgende Beispiel ist daher im Wesentlichen bedeutungslos, da `private`, `no-cache`, `max-age=0` und `must-revalidate` mit `no-store` im Widerspruch stehen.
 
 ```http example-bad
 # conflicted
@@ -387,9 +389,9 @@ Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
 Cache-Control: no-store
 ```
 
-### Statische Assets mit „Cache-Busting“ cachen
+### Statische Ressourcen mit „Cache Busting“ cachen
 
-Wenn Sie statische Assets mit Versions- oder Hashing-Mechanismen erstellen, ist das Hinzufügen einer Version oder eines Hashs zum Dateinamen oder Query-String eine gute Methode zur Verwaltung des Cachings.
+Wenn Sie statische Ressourcen mithilfe von Versionsnummern oder Hashes erstellen, können Sie das Caching gut steuern, indem Sie die Versionsnummer oder den Hash zum Dateinamen oder Query-String hinzufügen.
 
 Zum Beispiel:
 
@@ -399,9 +401,9 @@ Zum Beispiel:
 <img src="/assets/hero.png" width="900" height="400" />
 ```
 
-Die Version der React-Bibliothek ändert sich, wenn Sie die Bibliothek aktualisieren, und `hero.png` ändert sich ebenfalls, wenn Sie das Bild bearbeiten. Daher lassen sich diese nicht gut mit `max-age` in einem Cache speichern.
+Die Version der React-Bibliothek ändert sich, wenn Sie die Bibliothek aktualisieren. Auch `hero.png` ändert sich, wenn Sie das Bild bearbeiten. Daher ist es schwierig, diese Ressourcen mit `max-age` zu cachen.
 
-In einem solchen Fall können Sie die Caching-Anforderungen erfüllen, indem Sie eine bestimmte nummerierte Version der Bibliothek verwenden und den Hash des Bildes in dessen URL aufnehmen.
+In diesem Fall können Sie eine bestimmte, nummerierte Version der Bibliothek verwenden und den Hash des Bildes in dessen URL aufnehmen.
 
 ```html
 <!-- index.html -->
@@ -409,52 +411,52 @@ In einem solchen Fall können Sie die Caching-Anforderungen erfüllen, indem Sie
 <img src="/assets/hero.png?hash=deadbeef" width="900" height="400" />
 ```
 
-Sie können einen langen Wert für `max-age` und `immutable` hinzufügen, weil sich der Inhalt niemals ändert.
+Sie können einen langen `max-age`-Zeitraum und `immutable` angeben, da sich die Inhalte unter diesen URLs nie ändern.
 
 ```http
 # /assets/*
 Cache-Control: max-age=31536000, immutable
 ```
 
-Wenn Sie die Bibliothek aktualisieren oder das Bild bearbeiten, sollte der neue Inhalt eine neue URL erhalten und Caches werden nicht wiederverwendet. Dies wird als „Cache-Busting“-Muster bezeichnet.
+Wenn Sie die Bibliothek aktualisieren oder das Bild bearbeiten, sollten die neuen Inhalte eine neue URL erhalten. Die vorhandenen Cache-Einträge werden dann nicht wiederverwendet. Dieses Verfahren heißt „Cache Busting“.
 
-Verwenden Sie `no-cache`, um sicherzustellen, dass die HTML-Antwort selbst nicht aus dem Cache wiederverwendet wird. `no-cache` kann eine Revalidierung verursachen, und der Client erhält korrekt eine neue Version der HTML-Antwort und der statischen Assets.
+Verwenden Sie `no-cache`, damit die HTML-Antwort selbst vor der Wiederverwendung revalidiert wird. So kann der Client eine neue Version der HTML-Antwort und der statischen Ressourcen erhalten.
 
 ```http
 # /index.html
 Cache-Control: no-cache
 ```
 
-Hinweis: Wenn `index.html` durch Basic Authentication oder Digest Authentication geschützt ist, werden Dateien unter `/assets` nicht im gemeinsam genutzten Cache gespeichert. Wenn Dateien unter `/assets/` für die Speicherung in einem gemeinsam genutzten Cache geeignet sind, benötigen Sie außerdem eine der Direktiven `public`, `s-maxage` oder `must-revalidate`.
+Hinweis: Wenn `index.html` durch Basic Authentication oder Digest Authentication geschützt ist, werden Dateien unter `/assets` nicht im gemeinsam genutzten Cache gespeichert. Wenn sich Dateien unter `/assets/` für die Speicherung in einem gemeinsam genutzten Cache eignen, benötigen Sie zusätzlich `public`, `s-maxage` oder `must-revalidate`.
 
-### Stets aktuelle Inhalte
+### Immer aktuelle Inhalte
 
-Für dynamisch generierte Inhalte oder statische Inhalte, die häufig aktualisiert werden, möchten Sie, dass ein Benutzer stets die aktuellste Version erhält.
+Bei dynamisch erzeugten oder häufig aktualisierten statischen Inhalten möchten Sie sicherstellen, dass Benutzer stets die aktuellste Version erhalten.
 
-Wenn Sie keinen Header `Cache-Control` hinzufügen, weil die Antwort nicht gecacht werden soll, kann dies zu einem unerwarteten Ergebnis führen. Cache-Speicher dürfen sie heuristisch cachen — wenn Sie also Anforderungen an das Caching haben, sollten Sie diese immer explizit im Header `Cache-Control` angeben.
+Wenn Sie den Header `Cache-Control` weglassen, weil die Antwort nicht gecacht werden soll, kann dies unerwartete Folgen haben: Caches dürfen die Antwort anhand heuristischer Regeln speichern. Wenn Sie Anforderungen an das Caching haben, sollten Sie diese daher immer ausdrücklich im Header `Cache-Control` angeben.
 
-Das Hinzufügen von `no-cache` zur Antwort führt zu einer Revalidierung beim Server, sodass Sie jedes Mal eine [aktuelle](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) Antwort bereitstellen können — oder, wenn der Client bereits eine neue Antwort hat, einfach mit `304 Not Modified` antworten können.
+Wenn Sie der Antwort `no-cache` hinzufügen, muss sie beim Server revalidiert werden. So können Sie jedes Mal eine [frische](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) Antwort ausliefern. Hat der Client bereits die aktuelle Version, können Sie stattdessen mit `304 Not Modified` antworten.
 
 ```http
 Cache-Control: no-cache
 ```
 
-Die meisten HTTP/1.0-Caches unterstützen keine `no-cache`-Direktiven, daher wurde in der Vergangenheit `max-age=0` als Workaround verwendet. Nur `max-age=0` kann jedoch dazu führen, dass eine [veraltete Antwort](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) wiederverwendet wird, wenn Caches vom Origin-Server getrennt sind. `must-revalidate` löst dieses Problem. Deshalb entspricht das folgende Beispiel `no-cache`.
+Die meisten HTTP/1.0-Caches unterstützen die Direktive `no-cache` nicht. Deshalb wurde früher ersatzweise `max-age=0` verwendet. `max-age=0` allein kann jedoch dazu führen, dass eine [veraltete Antwort](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) wiederverwendet wird, wenn ein Cache keine Verbindung zum Ursprungsserver hat. `must-revalidate` verhindert dies. Deshalb ist das folgende Beispiel gleichbedeutend mit `no-cache`.
 
 ```http
 Cache-Control: max-age=0, must-revalidate
 ```
 
-Mittlerweile können Sie jedoch einfach stattdessen `no-cache` verwenden.
+Heute können Sie stattdessen einfach `no-cache` verwenden.
 
-### Einen bereits gespeicherten Cache leeren
+### Einen bereits gefüllten Cache leeren
 
-Es gibt keine Cache-Direktiven, um bereits gespeicherte Antworten aus Caches auf _zwischengeschalteten_ Servern zu löschen.
+Es gibt keine Cache-Direktiven, mit denen sich bereits gespeicherte Antworten aus Caches auf _zwischengeschalteten_ Servern entfernen lassen.
 
-Stellen Sie sich vor, dass Clients oder Caches eine [aktuelle](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) Antwort für einen Pfad speichern, ohne dass eine Anfrage zum Server gesendet wird. Ein Server kann für diesen Pfad nichts tun.
+Stellen Sie sich vor, Clients oder Caches haben für einen Pfad eine [frische](/de/docs/Web/HTTP/Guides/Caching#fresh_and_stale_based_on_age) Antwort gespeichert und senden deshalb keine Anfrage an den Server. Der Server kann für diesen Pfad dann nichts bewirken.
 
-[`Clear-Site-Data: cache`](/de/docs/Web/HTTP/Reference/Headers/Clear-Site-Data#cache) kann verwendet werden, um jede gespeicherte Antwort für eine Website im Browser-Cache zu löschen; verwenden Sie dies daher mit Vorsicht.
-Beachten Sie, dass dies keine gemeinsam genutzten oder zwischengeschalteten Caches betrifft.
+Mit [`Clear-Site-Data: cache`](/de/docs/Web/HTTP/Reference/Headers/Clear-Site-Data#cache) können Sie alle im Browser-Cache gespeicherten Antworten für eine Website löschen. Verwenden Sie dies daher mit Bedacht.
+Gemeinsam genutzte oder zwischengeschaltete Caches sind davon nicht betroffen.
 
 ## Spezifikationen
 
@@ -468,8 +470,8 @@ Beachten Sie, dass dies keine gemeinsam genutzten oder zwischengeschalteten Cach
 
 - [HTTP-Caching](/de/docs/Web/HTTP/Guides/Caching)
 - [Caching-Tutorial für Webautoren und Webmaster](https://mnot.net/cache_docs/)
-- [Bewährte Praktiken für Caching und Fallstricke bei max-age](https://jakearchibald.com/2016/caching-best-practices/)
-- [Cache-Control für Laien](https://csswizardry.com/2019/03/cache-control-for-civilians/)
+- [Bewährte Caching-Verfahren und Fallstricke bei max-age](https://jakearchibald.com/2016/caching-best-practices/)
+- [Cache-Control verständlich erklärt](https://csswizardry.com/2019/03/cache-control-for-civilians/)
 - [RFC 9111 – HTTP-Caching](https://httpwg.org/specs/rfc9111.html)
 - [RFC 5861 – HTTP-Cache-Control-Erweiterungen für veraltete Inhalte](https://httpwg.org/specs/rfc5861.html)
 - [RFC 8246 – Unveränderliche HTTP-Antworten](https://httpwg.org/specs/rfc8246.html)

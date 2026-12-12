@@ -1,87 +1,87 @@
 ---
-title: Content-Security-Policy (CSP)
+title: Content Security Policy (CSP)
 slug: Web/HTTP/Guides/CSP
 l10n:
-  sourceCommit: 6720d579bd658f02c56363805e97e69f93dc79f1
+  sourceCommit: 4c2dd661f375a02207fb78c49b876193224b400b
 ---
 
-**Content Security Policy** (CSP) ist eine Funktion, die dabei hilft, bestimmte Arten von Sicherheitsbedrohungen zu verhindern oder das Risiko dieser Bedrohungen zu minimieren. Sie besteht aus einer Reihe von Anweisungen, die eine Website an einen Browser sendet. Diese Anweisungen weisen den Browser an, Beschränkungen für die Dinge zu setzen, die der Code, der die Website bildet, tun darf.
+**Content Security Policy** (CSP) ist eine Sicherheitsfunktion, die dazu beiträgt, bestimmte Arten von Sicherheitsrisiken zu verhindern oder zu verringern. Sie besteht aus einer Reihe von Anweisungen, die eine Website an einen Browser übermittelt. Diese Anweisungen schränken ein, was der Code der Website tun darf.
 
-Der primäre Anwendungsfall für CSP ist die Steuerung, welche Ressourcen, insbesondere JavaScript-Ressourcen, ein Dokument laden darf. Dies wird hauptsächlich als Schutz vor {{Glossary("cross-site_scripting", "Cross-Site Scripting")}} (XSS)-Angriffen verwendet, bei denen ein Angreifer bösartigen Code in die Website des Opfers einschleusen kann.
+Der wichtigste Anwendungsfall für CSP ist die Steuerung der Ressourcen, die ein Dokument laden darf, insbesondere JavaScript-Ressourcen. Dies dient vor allem dem Schutz vor {{Glossary("cross-site_scripting", "Cross-Site-Scripting")}}-Angriffen (XSS), bei denen Angreifer bösartigen Code in die Website eines Opfers einschleusen können.
 
-Ein CSP kann auch andere Zwecke haben, wie z.B. den Schutz vor [Clickjacking](/de/docs/Web/Security/Attacks/Clickjacking) und die Sicherstellung, dass die Seiten einer Website über HTTPS geladen werden.
+Eine CSP kann auch anderen Zwecken dienen, etwa dem Schutz vor [Clickjacking](/de/docs/Web/Security/Attacks/Clickjacking) und der Sicherstellung, dass die Seiten einer Website über HTTPS geladen werden.
 
-In diesem Leitfaden beginnen wir damit, zu beschreiben, wie ein CSP an einen Browser geliefert wird und wie es auf hoher Ebene aussieht.
+In diesem Leitfaden beschreiben wir zunächst, wie eine CSP an einen Browser übermittelt wird und wie sie grundsätzlich aufgebaut ist.
 
-Dann beschreiben wir, wie es verwendet werden kann, um:
+Anschließend erläutern wir, wie Sie mit einer CSP:
 
-1. [Zu kontrollieren, welche Ressourcen geladen werden](#kontrolle_der_ressourcenladung), um XSS zu verhindern.
-2. [Einbettung zu beschränken](#schutz_gegen_clickjacking), um Clickjacking zu vermeiden.
-3. [Unsichere Anfragen aufzurüsten](#aufrüsten_unsicherer_anfragen), um sicherzustellen, dass alle Ressourcen über HTTPS bereitgestellt werden.
-4. [Die Verwendung von Trusted Types zu verlangen](#trusted_types_erfordern), um Client-seitige XSS zu verhindern.
+1. [steuern, welche Ressourcen geladen werden](#steuern_des_ladens_von_ressourcen), um vor XSS zu schützen.
+2. [das Einbetten einschränken](#schutz_vor_clickjacking), um vor Clickjacking zu schützen.
+3. [unsichere Anfragen auf HTTPS umstellen](#unsichere_anfragen_auf_https_umstellen), damit möglichst alle Ressourcen über HTTPS bereitgestellt werden.
+4. [die Verwendung von Trusted Types vorschreiben](#trusted_types_vorschreiben), um clientseitige XSS-Angriffe abzuwehren.
 
-Beachten Sie, dass es keine Abhängigkeit zwischen den verschiedenen Anwendungsfällen gibt: Wenn Sie Clickjacking-Schutz hinzufügen möchten, aber keine XSS-Minderung, können Sie einfach die Direktiven für diesen Anwendungsfall hinzufügen.
+Die verschiedenen Anwendungsfälle sind voneinander unabhängig: Wenn Sie beispielsweise einen Schutz vor Clickjacking, aber keine XSS-Abwehr hinzufügen möchten, können Sie nur die dafür erforderlichen Direktiven festlegen.
 
-Schließlich beschreiben wir [Strategien zur Implementierung eines CSP](#testen_ihrer_richtlinie) und Tools, die helfen können, diesen Prozess zu erleichtern.
+Abschließend beschreiben wir [Strategien für die Einführung einer CSP](#ihre_richtlinie_testen) und Werkzeuge, die diesen Prozess erleichtern.
 
-## Überblick über CSP
+## CSP im Überblick
 
-Ein CSP sollte an den Browser im {{httpheader("Content-Security-Policy")}}-Response-Header übergeben werden. Es sollte in allen Antworten auf alle Anfragen gesetzt werden, nicht nur im Hauptdokument.
+Eine CSP sollte im {{httpheader("Content-Security-Policy")}}-Antwort-Header an den Browser übermittelt werden. Er sollte für alle Antworten auf alle Anfragen gesetzt werden, nicht nur für das Hauptdokument.
 
-Sie können es auch mit dem [`http-equiv`](/de/docs/Web/HTML/Reference/Elements/meta/http-equiv)-Attribut des {{htmlelement("meta")}} Elements Ihres Dokuments angeben, und dies ist eine nützliche Option für einige Anwendungsfälle, wie eine clientseitig gerenderte {{Glossary("SPA", "Single Page App")}}, die nur statische Ressourcen hat, da Sie sich dann nicht auf eine Serverinfrastruktur verlassen müssen. Diese Option unterstützt jedoch nicht alle CSP-Funktionen.
+Sie können eine CSP auch über das Attribut [`http-equiv`](/de/docs/Web/HTML/Reference/Elements/meta/http-equiv) des {{htmlelement("meta")}}-Elements Ihres Dokuments festlegen. Das ist für manche Anwendungsfälle nützlich, etwa für eine clientseitig gerenderte {{Glossary("SPA", "Single-Page-App")}}, die nur statische Ressourcen verwendet: So müssen Sie sich nicht auf eine Serverinfrastruktur verlassen. Diese Möglichkeit unterstützt allerdings nicht alle CSP-Funktionen.
 
-Die Richtlinie wird als eine Reihe von _Direktiven_ angegeben, die durch Semikolons getrennt sind. Jede Direktive steuert einen anderen Aspekt der Sicherheitsrichtlinie. Jede Direktive hat einen Namen, gefolgt von einem Leerzeichen, gefolgt von einem Wert. Verschiedene Direktiven können unterschiedliche Syntaxen haben.
+Die Richtlinie besteht aus einer Reihe von _Direktiven_, die durch Semikolons getrennt sind. Jede Direktive steuert einen anderen Aspekt der Sicherheitsrichtlinie. Sie besteht aus einem Namen, einem Leerzeichen und einem Wert. Unterschiedliche Direktiven können unterschiedliche Syntaxregeln haben.
 
-Zum Beispiel betrachten Sie den folgenden CSP:
+Betrachten Sie beispielsweise diese CSP:
 
 ```http
 Content-Security-Policy: default-src 'self'; img-src 'self' example.com
 ```
 
-Es setzt zwei Direktiven:
+Sie legt zwei Direktiven fest:
 
-- die `default-src` Direktive ist auf `'self'` gesetzt
-- die `img-src` Direktive ist auf `'self' example.com` gesetzt.
+- Die Direktive `default-src` wird auf `'self'` gesetzt.
+- Die Direktive `img-src` wird auf `'self' example.com` gesetzt.
 
-![Ein CSP, aufgeteilt in seine Direktiven.](csp-overview.svg)
+![Eine CSP, aufgeteilt in ihre Direktiven.](csp-overview.svg)
 
-Die erste Direktive, `default-src`, weist den Browser an, nur Ressourcen zu laden, die gleichen Ursprungs wie das Dokument sind, es sei denn, andere spezifischere Direktiven legen eine andere Richtlinie für andere Ressourcentypen fest. Die zweite, `img-src`, weist den Browser an, Bilder zu laden, die gleichen Ursprungs sind oder von `example.com` bereitgestellt werden.
+Die erste Direktive, `default-src`, weist den Browser an, nur Ressourcen zu laden, die denselben Origin wie das Dokument haben, sofern keine spezifischere Direktive für einen Ressourcentyp eine andere Richtlinie festlegt. Die zweite Direktive, `img-src`, erlaubt dem Browser, Bilder mit demselben Origin oder von `example.com` zu laden.
 
-Im nächsten Abschnitt werfen wir einen Blick auf die verfügbaren Tools zur Kontrolle von Ressourcenladungen, die die Hauptfunktion eines CSP ist.
+Im nächsten Abschnitt betrachten wir die Möglichkeiten zur Steuerung des Ladens von Ressourcen – die Hauptfunktion einer CSP.
 
-## Kontrolle der Ressourcenladung
+## Steuern des Ladens von Ressourcen
 
-Ein CSP kann verwendet werden, um die Ressourcen, die ein Dokument laden darf, zu kontrollieren. Dies wird in erster Linie zum Schutz vor Cross-Site Scripting (XSS)-Angriffen verwendet.
+Mit einer CSP lässt sich steuern, welche Ressourcen ein Dokument laden darf. Dies dient in erster Linie dem Schutz vor Cross-Site-Scripting-Angriffen (XSS).
 
-In diesem Abschnitt sehen wir zunächst, wie die Kontrolle von Ressourcenladungen dabei helfen kann, XSS zu verhindern, und dann auf die Tools, die CSP bereitstellt, um zu steuern, welche Ressourcen geladen werden. Schließlich beschreiben wir eine spezielle empfohlene Strategie, die als "Strict CSP" bezeichnet wird.
+In diesem Abschnitt sehen wir uns zunächst an, wie die Steuerung des Ladens von Ressourcen vor XSS schützen kann. Anschließend betrachten wir die dafür verfügbaren CSP-Funktionen. Zum Schluss beschreiben wir eine besonders empfohlene Strategie, die als „Strict CSP“ bezeichnet wird.
 
-### XSS und Ressourcenladung
+### XSS und das Laden von Ressourcen
 
-Ein Cross-Site Scripting (XSS)-Angriff ist einer, bei dem ein Angreifer seinen Code im Kontext der Zielwebsite ausführen kann. Dieser Code kann dann alles tun, was der eigene Code der Website tun könnte, einschließlich, zum Beispiel:
+Bei einem Cross-Site-Scripting-Angriff (XSS) gelingt es Angreifern, eigenen Code im Kontext der angegriffenen Website auszuführen. Dieser Code kann dann alles tun, was auch der Code der Website selbst tun könnte, zum Beispiel:
 
-- Zugriff auf oder Änderung des Inhalts der geladenen Seiten der Website
-- Zugriff auf oder Änderung von Inhalten im lokalen Speicher
-- HTTP-Anfragen mit den Anmeldeinformationen des Benutzers machen, wodurch der Angreifer sich als dieser ausgeben oder auf sensible Daten zugreifen kann
+- auf den Inhalt geladener Seiten der Website zugreifen oder ihn verändern
+- auf Inhalte im lokalen Speicher zugreifen oder sie verändern
+- HTTP-Anfragen mit den Anmeldedaten der Benutzer ausführen und sich so als diese ausgeben oder auf sensible Daten zugreifen
 
-Ein XSS-Angriff ist möglich, wenn eine Website einige Eingaben akzeptiert, die von einem Angreifer erstellt worden sein könnten (zum Beispiel URL-Parameter oder ein Kommentar zu einem Blogpost) und diese dann in die Seite einbindet, ohne sie zu _bereinigen_: das heißt, ohne sicherzustellen, dass sie nicht als JavaScript ausgeführt werden können.
+Ein XSS-Angriff ist möglich, wenn eine Website Eingaben akzeptiert, die von Angreifern manipuliert worden sein könnten – beispielsweise URL-Parameter oder einen Kommentar zu einem Blogbeitrag –, und sie ohne _Bereinigung_ in eine Seite einfügt. Das bedeutet, dass nicht sichergestellt wird, dass die Eingaben nicht als JavaScript ausgeführt werden können.
 
-Websites sollten sich vor XSS dadurch schützen, dass sie diese Eingaben bereinigen, bevor sie in die Seite eingebunden werden.
+Websites sollten sich vor XSS schützen, indem sie solche Eingaben bereinigen, bevor sie sie in eine Seite einfügen.
 
 > [!NOTE]
-> Ein CSP kann eigentlich auf zwei verschiedene Arten helfen, sich gegen XSS zu schützen:
+> Eine CSP kann auf zwei verschiedene Arten zum Schutz vor XSS beitragen:
 >
-> - Es kann helfen sicherzustellen, dass Eingaben bereinigt werden, bevor sie im Client verwendet werden: Dies besprechen wir später im Abschnitt [Verlangen von Trusted Types](#trusted_types_erfordern).
-> - Durch die Steuerung der Ressourcenladungen kann ein CSP eine Verteidigung in der Tiefe gegen XSS bieten, die Website vor Angriffen schützen, selbst wenn die Bereinigung fehlschlägt. Dies ist die XSS-Verteidigung, die wir in diesem Abschnitt besprechen werden.
+> - Sie kann sicherstellen helfen, dass Eingaben bereinigt werden, bevor sie im Client verwendet werden. Dies besprechen wir später unter [Trusted Types vorschreiben](#trusted_types_vorschreiben).
+> - Durch die Steuerung des Ladens von Ressourcen bietet eine CSP eine zusätzliche Schutzschicht gegen XSS, die die Website auch dann schützt, wenn die Bereinigung fehlschlägt. Diesen XSS-Schutz behandeln wir in diesem Abschnitt.
 
-Wenn die Bereinigung fehlschlägt, kann der eingeschleuste bösartige Code verschiedene Formen in dem Dokument annehmen, einschließlich:
+Schlägt die Bereinigung fehl, kann eingeschleuster bösartiger Code in verschiedenen Formen im Dokument auftreten, darunter:
 
-- Ein {{htmlelement("script")}} Tag, das auf eine bösartige Quelle verweist:
+- Ein {{htmlelement("script")}}-Tag, das auf eine bösartige Quelle verweist:
 
   ```html
   <script src="https://evil.example.com/hacker.js"></script>
   ```
 
-- Ein `<script>` Tag, das Inline-JavaScript enthält:
+- Ein `<script>`-Tag mit Inline-JavaScript:
 
   ```html
   <script>
@@ -98,94 +98,96 @@ Wenn die Bereinigung fehlschlägt, kann der eingeschleuste bösartige Code versc
     alt="" />
   ```
 
-- Eine `javascript:` URL:
+- Eine `javascript:`-URL:
 
   ```html
   <iframe src="javascript:console.log(`You've been hacked!`)"></iframe>
   ```
 
-- Ein String-Argument für ein unsicheres API wie [`eval()`](/de/docs/Web/JavaScript/Reference/Global_Objects/eval):
+- Ein String-Argument für eine unsichere API wie [`eval()`](/de/docs/Web/JavaScript/Reference/Global_Objects/eval):
 
   ```js
   eval("console.log(`You've been hacked!`)");
   ```
 
-Durch die Steuerung der Ressourcenladung kann ein CSP Schutz gegen all diese bieten. Mit einem CSP können Sie:
+Durch die Steuerung des Ladens von Ressourcen kann eine CSP vor all diesen Fällen schützen. Mit einer CSP können Sie:
 
-- die erlaubten Quellen für JavaScript-Dateien und andere Ressourcen definieren, wodurch effektiv das Laden von `https://evil.example.com` blockiert wird
-- Inline-Scripttags deaktivieren
-- nur Scripttags mit dem korrekten {{Glossary("Nonce", "Nonce")}} oder Hash zulassen
+- zulässige Quellen für JavaScript-Dateien und andere Ressourcen festlegen und so das Laden von `https://evil.example.com` verhindern
+- Inline-Script-Tags deaktivieren
+- nur Script-Tags zulassen, die den richtigen {{Glossary("Nonce", "Nonce")}} oder Hash aufweisen
 - Inline-Event-Handler deaktivieren
-- `javascript:` URLs deaktivieren
+- `javascript:`-URLs deaktivieren
 - gefährliche APIs wie `eval()` deaktivieren
 
-Im nächsten Abschnitt werden wir die Tools durchgehen, die CSP bereitstellt, um diese Dinge zu tun.
+Im nächsten Abschnitt betrachten wir die CSP-Funktionen, mit denen sich dies umsetzen lässt.
 
 > [!NOTE]
-> Das Setzen eines CSP ist keine Alternative zur Bereinigung von Eingaben. Websites sollten Eingaben bereinigen _und_ ein CSP setzen, um eine Verteidigung in der Tiefe gegen XSS zu bieten.
+> Eine CSP ersetzt nicht die Bereinigung von Eingaben. Websites sollten Eingaben bereinigen _und_ eine CSP festlegen, um einen mehrschichtigen Schutz vor XSS zu schaffen.
 
 ### Fetch-Direktiven
 
-Fetch-Direktiven werden verwendet, um eine bestimmte Kategorie von Ressourcen zu spezifizieren, die ein Dokument laden darf — wie JavaScript, CSS Stylesheets, Bilder, Schriftarten usw.
+Mit Fetch-Direktiven legen Sie fest, welche Ressourcen einer bestimmten Kategorie ein Dokument laden darf – etwa JavaScript, CSS-Stylesheets, Bilder oder Schriftarten.
 
-Es gibt unterschiedliche Fetch-Direktiven für unterschiedliche Arten von Ressourcen. Zum Beispiel:
+Für verschiedene Ressourcentypen gibt es unterschiedliche Fetch-Direktiven. Zum Beispiel:
 
-- [`script-src`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src) legt erlaubte Quellen für JavaScript fest.
-- [`style-src`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/style-src) legt erlaubte Quellen für CSS Stylesheets fest.
-- [`img-src`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/img-src) legt erlaubte Quellen für Bilder fest.
+- [`script-src`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src) legt zulässige Quellen für JavaScript fest.
+- [`style-src`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/style-src) legt zulässige Quellen für CSS-Stylesheets fest.
+- [`img-src`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/img-src) legt zulässige Quellen für Bilder fest.
 
-Eine spezielle Fetch-Direktive ist `default-src`, die eine Fallback-Richtlinie für alle Ressourcen festlegt, deren Direktiven nicht explizit aufgeführt sind.
+Eine besondere Fetch-Direktive ist `default-src`. Sie legt eine Ersatzrichtlinie für alle Ressourcen fest, deren Direktiven nicht ausdrücklich aufgeführt sind.
 
-Für die vollständige Liste der Fetch-Direktiven siehe die [Referenzdokumentation](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy#fetch_directives).
+Eine vollständige Liste der Fetch-Direktiven finden Sie in der [Referenzdokumentation](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy#fetch_directives).
 
-Jede Fetch-Direktive wird entweder als das Einzelwort `'none'` oder als eine oder mehrere _Quellen-Ausdrücke_ angegeben, getrennt durch Leerzeichen. Wenn mehr als eine Quellen-Ausdruck aufgelistet ist: Wenn eine der Methoden die Ressource erlaubt, dann ist die Ressource erlaubt.
+Als Wert einer Fetch-Direktive wird entweder ausschließlich das Schlüsselwort `'none'` oder mindestens ein _Quellausdruck_ angegeben. Mehrere Quellausdrücke werden durch Leerzeichen getrennt. Wenn mehrere Quellausdrücke aufgeführt sind, ist eine Ressource zulässig, sobald einer davon sie erlaubt.
 
-Zum Beispiel setzt der folgende CSP zwei Fetch-Direktiven:
+Die folgende CSP legt beispielsweise zwei Fetch-Direktiven fest:
 
-- `default-src` erhält den einzigen Quellen-Ausdruck `'self'`
-- `img-src` erhält zwei Quellen-Ausdrücke: `'self'` und `example.com`
+- `default-src` erhält den einzelnen Quellausdruck `'self'`.
+- `img-src` erhält zwei Quellausdrücke: `'self'` und `example.com`.
 
-![CSP-Diagramm zeigt Quellen-Ausdrücke](csp-source-expressions.svg)
+![CSP-Diagramm mit Quellausdrücken](csp-source-expressions.svg)
 
-Die Wirkung davon ist, dass:
+Das bewirkt Folgendes:
 
-- Bilder entweder gleichen Ursprungs mit dem Dokument sein müssen oder von `example.com` geladen werden
-- alle anderen Ressourcen müssen gleichen Ursprungs mit dem Dokument sein.
+- Bilder müssen denselben Origin wie das Dokument haben oder von `example.com` geladen werden.
+- Alle anderen Ressourcen müssen denselben Origin wie das Dokument haben.
 
-In den folgenden Abschnitten beschreiben wir einige der Möglichkeiten, wie Sie Quellen-Ausdrücke verwenden können, um Ressourcenladungen zu kontrollieren. Beachten Sie, dass obwohl wir sie einzeln beschreiben, diese Ausdrücke generell kombiniert werden können: zum Beispiel kann eine einzelne Fetch-Direktive Nonces sowie Hostnamen enthalten.
+In den nächsten Abschnitten beschreiben wir einige Möglichkeiten, mit Quellausdrücken das Laden von Ressourcen zu steuern. Obwohl wir die Ausdrücke einzeln behandeln, lassen sie sich grundsätzlich kombinieren: Eine einzelne Fetch-Direktive kann beispielsweise sowohl Nonces als auch Hostnamen enthalten.
 
-#### Blockieren von Ressourcen
+#### Ressourcen blockieren
 
-Um einen Ressourcentyp vollständig zu blockieren, verwenden Sie das Schlüsselwort `'none'`. Zum Beispiel blockiert die folgende Direktive alle {{htmlelement("object")}} und {{htmlelement("embed")}} Ressourcen:
+Um einen Ressourcentyp vollständig zu blockieren, verwenden Sie das Schlüsselwort `'none'`. Die folgende Direktive blockiert beispielsweise alle {{htmlelement("object")}}- und {{htmlelement("embed")}}-Ressourcen:
 
 ```http
 Content-Security-Policy: object-src 'none'
 ```
 
-Beachten Sie, dass `'none'` nicht mit irgendeiner anderen Methode in einer bestimmten Direktive kombiniert werden kann: in der Praxis, wenn irgendwelche anderen Quellen-Ausdrücke neben `'none'` gegeben sind, werden sie ignoriert.
+Beachten Sie, dass `'none'` innerhalb einer Direktive nicht mit anderen Methoden kombiniert werden kann: Wenn neben `'none'` weitere Quellausdrücke angegeben werden, werden diese in der Praxis ignoriert.
 
 #### Nonces
 
-Ein `nonce` ist der empfohlene Ansatz zum Einschränken des Ladens von {{htmlelement("script")}} und {{htmlelement("style")}} Ressourcen.
+Ein `nonce` ist der empfohlene Ansatz, um das Laden von {{htmlelement("script")}}- und {{htmlelement("style")}}-Ressourcen einzuschränken.
 
-Mit einem Nonce generiert der Server einen zufälligen Wert für jede HTTP-Antwort und fügt ihn in eine `script-src` und/oder `style-src` Direktive ein:
+Bei diesem Ansatz erzeugt der Server für jede HTTP-Antwort einen Zufallswert und fügt ihn in eine `script-src`- und/oder `style-src`-Direktive ein:
 
 ```http
 Content-Security-Policy:
   script-src 'nonce-416d1177-4d12-4e3b-b7c9-f6c409789fb8'
 ```
 
-Der Server fügt diesen Wert dann als Wert des `nonce` Attributs in allen `<script>` und/oder `<style>` Tags ein, die sie im Dokument einbinden möchten.
+Anschließend verwendet der Server diesen Wert als Wert des Attributs `nonce` für alle `<script>`- und/oder `<style>`-Tags, die er in das Dokument aufnehmen möchte.
 
-Der Browser vergleicht die beiden Werte und lädt die Ressource nur, wenn sie übereinstimmen. Die Idee ist, dass selbst wenn ein Angreifer in der Lage ist, etwas JavaScript auf die Seite einzufügen, er nicht wissen wird, welchen Nonce der Server verwenden wird, sodass der Browser das Skript nicht ausführen wird.
+Der Browser vergleicht die beiden Werte und lädt die Ressource nur, wenn sie übereinstimmen. Der Gedanke dahinter: Selbst wenn Angreifer JavaScript in die Seite einschleusen können, wissen sie nicht, welchen Nonce der Server verwenden wird. Der Browser verweigert daher die Ausführung des Scripts.
 
-Damit dieser Ansatz funktioniert, darf es für einen Angreifer nicht möglich sein, den Nonce zu erraten.
+Damit dieser Ansatz funktioniert, dürfen Angreifer den Nonce nicht erraten können.
 
-**Dies bedeutet in der Praxis, dass der Nonce für jede HTTP-Antwort unterschiedlich und nicht vorhersehbar sein muss.**
+**In der Praxis bedeutet das, dass der Nonce für jede HTTP-Antwort unterschiedlich und nicht vorhersehbar sein muss.**
 
-Dies bedeutet wiederum, dass der Server kein statisches HTML bereitstellen kann, da er jedes Mal einen neuen Nonce einfügen muss. Typischerweise verwendet der Server eine Template-Engine, um den Nonce einzufügen.
+Das wiederum bedeutet, dass der Server kein statisches HTML ausliefern kann, da er jedes Mal einen neuen Nonce einfügen muss. Üblicherweise verwendet der Server dafür eine Template-Engine.
 
-Hier ist ein Ausschnitt von [Express](/de/docs/Learn_web_development/Extensions/Server-side/Express_Nodejs)-Code zur Veranschaulichung:
+Außerdem sollten Sie verhindern, dass gemeinsam genutzte [HTTP-Caches](/de/docs/Web/HTTP/Guides/Caching), etwa CDNs oder Reverse-Proxys, Antworten mit einem Nonce speichern und wiederverwenden. Da HTTP-Caching-Spezifikationen nicht verlangen, dass gemeinsam genutzte Caches Antworten mit einem CSP-Nonce als nicht zwischenspeicherbar behandeln, könnte eine zwischengespeicherte Antwort mit demselben Nonce an mehrere Benutzer ausgeliefert werden. Dadurch könnten Angreifer den Nonce erfahren und die Richtlinie umgehen. Um gemeinsames Caching zu verhindern, aber privates Browser-Caching weiterhin zu ermöglichen, setzen Sie für Antworten mit Nonces den {{httpheader("Cache-Control")}}-Header mit der Direktive [`private`](/de/docs/Web/HTTP/Reference/Headers/Cache-Control#private) (`Cache-Control: private`) – nicht `no-store`, das Caching vollständig deaktiviert.
+
+Der folgende Ausschnitt aus [Express](/de/docs/Learn_web_development/Extensions/Server-side/Express_Nodejs) veranschaulicht dies:
 
 ```js
 function content(nonce) {
@@ -203,35 +205,35 @@ app.get("/", (req, res) => {
 });
 ```
 
-Bei jeder Anforderung generiert der Server einen neuen Nonce, fügt ihn in das CSP und in die {{htmlelement("script")}} Tags im zurückgegebenen Dokument ein. Beachten Sie, dass der Server:
+Bei jeder Anfrage erzeugt der Server einen neuen Nonce und fügt ihn sowohl in die CSP als auch in die {{htmlelement("script")}}-Tags des zurückgegebenen Dokuments ein. Beachten Sie, dass der Server:
 
-- einen neuen Nonce für jede Anforderung generiert
-- Nonces sowohl mit externen als auch mit Inline-Skripten verwenden kann
-- denselben Nonce für alle `<script>` Tags im Dokument verwendet
+- für jede Anfrage einen neuen Nonce erzeugt
+- Nonces sowohl für externe als auch für Inline-Scripts verwenden kann
+- denselben Nonce für alle `<script>`-Tags im Dokument verwendet
 
-Es ist wichtig, dass der Server irgendeine Art von Templating verwendet, um Nonces einzufügen, und sie nicht einfach in alle `<script>` Tags einfügt: andernfalls könnte der Server versehentlich Nonces in Skripte einfügen, die von einem Angreifer eingeschleust wurden.
+Wichtig ist, dass der Server Nonces mithilfe einer Template-Technik einfügt und sie nicht einfach allen `<script>`-Tags hinzufügt. Andernfalls könnte er versehentlich auch Scripts mit Nonces versehen, die von Angreifern eingeschleust wurden.
 
-Beachten Sie, dass Nonces nur für Elemente verwendet werden können, die ein `nonce` Attribut haben: das heißt, nur `<script>` und `<style>` Elemente.
+Nonces können nur für Elemente verwendet werden, die ein `nonce`-Attribut besitzen, also nur für `<script>`- und `<style>`-Elemente.
 
 #### Hashes
 
-Fetch-Direktiven können auch einen Hash des Skripts verwenden, um dessen Integrität zu gewährleisten. Mit dieser Methode:
+Fetch-Direktiven können auch einen Hash des Scripts verwenden, um dessen Integrität sicherzustellen. Bei dieser Methode führt der Server folgende Schritte aus:
 
-1. Berechnet der Server einen Hash der Skriptinhalte mithilfe einer {{Glossary("hash_function", "Hash-Funktion")}} (eine von SHA-256, SHA-384 oder SHA-512)
-2. Erzeugt eine {{Glossary("Base64", "Base64")}}-Kodierung des Ergebnisses
-3. Fügt ein Präfix hinzu, das den verwendeten Hash-Algorithmus angibt (eines von `sha256-`, `sha384-` oder `sha512-`).
+1. Er berechnet mit einer {{Glossary("hash_function", "Hashfunktion")}} – SHA-256, SHA-384 oder SHA-512 – einen Hash des Script-Inhalts.
+2. Er kodiert das Ergebnis mit {{Glossary("Base64", "Base64")}}.
+3. Er stellt ein Präfix voran, das den verwendeten Hashalgorithmus kennzeichnet: `sha256-`, `sha384-` oder `sha512-`.
 
-Dann fügt es das Ergebnis der Direktive hinzu:
+Anschließend fügt er das Ergebnis der Direktive hinzu:
 
 ```http
 Content-Security-Policy: script-src 'sha256-cd9827ad...'
 ```
 
-Wenn der Browser das Dokument erhält, hashiert er das Skript, vergleicht das Ergebnis mit dem Wert aus dem Header und lädt das Skript nur, wenn sie übereinstimmen.
+Wenn der Browser das Dokument empfängt, berechnet er den Hash des Scripts, vergleicht ihn mit dem Wert aus dem Header und lädt das Script nur bei Übereinstimmung.
 
-Externe Skripte müssen auch das [`integrity`](/de/docs/Web/HTML/Reference/Elements/script#integrity) Attribut enthalten, damit diese Methode funktioniert.
+Damit diese Methode für externe Scripts funktioniert, müssen diese zusätzlich das Attribut [`integrity`](/de/docs/Web/HTML/Reference/Elements/script#integrity) enthalten.
 
-Hier ist ein Ausschnitt von Express-Code, um dies zu veranschaulichen:
+Der folgende Express-Codeausschnitt veranschaulicht dies:
 
 ```js
 const hash1 = "sha256-ex2O7MWOzfczthhKm6azheryNVoERSFrPrdvxRtP8DI=";
@@ -250,37 +252,37 @@ app.get("/", (req, res) => {
 });
 ```
 
-Beachten Sie, dass:
+Beachten Sie:
 
-- Wir haben einen separaten Hash für jedes Skript im Dokument.
-- Für das externe Skript "main.js" geben wir auch das `integrity` Attribut an und geben ihm denselben Wert.
-- Anders als bei dem Beispiel mit Nonces können sowohl das CSP als auch der Inhalt statisch sein, da die Hashes gleich bleiben. Dies macht Hash-basierte Richtlinien besser geeignet für statische Seiten oder Websites, die sich auf clientseitiges Rendering verlassen.
+- Für jedes Script im Dokument gibt es einen eigenen Hash.
+- Für das externe Script „main.js“ fügen wir außerdem das Attribut `integrity` mit demselben Wert hinzu.
+- Anders als beim Beispiel mit Nonces können sowohl die CSP als auch der Inhalt statisch sein, da die Hashes gleich bleiben. Hashbasierte Richtlinien eignen sich daher besser für statische Seiten oder Websites, die clientseitiges Rendering verwenden.
 
-#### Richtlinien basierend auf Protokollen
+#### Schemabasierte Richtlinien
 
-Fetch-Direktiven können ein Protokoll wie `https:` auflisten, um Ressourcen zuzulassen, die über dieses Protokoll bereitgestellt werden. Dies ermöglicht es einer Richtlinie beispielsweise, HTTPS für alle Ressourcenladungen zu verlangen:
+Fetch-Direktiven können ein Schema wie `https:` aufführen, um Ressourcen zuzulassen, die über dieses Schema bereitgestellt werden. Damit kann eine Richtlinie beispielsweise für das Laden aller Ressourcen HTTPS vorschreiben:
 
 ```http
 Content-Security-Policy: default-src https:
 ```
 
-#### Richtlinien basierend auf Ort
+#### Standortbasierte Richtlinien
 
-Fetch-Direktiven können Ressourcenladungen basierend darauf steuern, wo sich die Ressource befindet.
+Fetch-Direktiven können das Laden von Ressourcen anhand ihres Standorts steuern.
 
-Das Schlüsselwort `'self'` erlaubt Ressourcen, die gleichen Ursprungs mit dem Dokument selbst sind:
+Das Schlüsselwort `'self'` erlaubt Ressourcen, die denselben Origin wie das Dokument selbst haben:
 
 ```http
 Content-Security-Policy: img-src 'self'
 ```
 
-Sie können auch einen oder mehrere Hostnamen angeben, möglicherweise mit Wildcards, und nur von diesen Hosts bereitgestellte Ressourcen werden zugelassen. Dies könnte beispielsweise verwendet werden, um Inhalte von einem vertrauenswürdigen CDN bereitzustellen.
+Sie können auch einen oder mehrere Hostnamen angeben, gegebenenfalls mit Wildcards. Dann sind nur Ressourcen zulässig, die von diesen Hosts bereitgestellt werden. So können Sie beispielsweise Inhalte von einem vertrauenswürdigen CDN zulassen.
 
 ```http
 Content-Security-Policy: img-src *.example.org
 ```
 
-Sie können mehrere Standorte angeben. Die folgende Direktive erlaubt nur Bilder, die gleichen Ursprungs mit dem aktuellen Dokument sind oder von einer Subdomain von "example.org" bereitgestellt werden oder von "example.com" stammen:
+Sie können mehrere Standorte angeben. Die folgende Direktive erlaubt nur Bilder, die denselben Origin wie das aktuelle Dokument haben, von einer Subdomain von „example.org“ oder von „example.com“ bereitgestellt werden:
 
 ```http
 Content-Security-Policy: img-src 'self' *.example.org  example.com
@@ -288,9 +290,9 @@ Content-Security-Policy: img-src 'self' *.example.org  example.com
 
 #### Inline-JavaScript
 
-Wenn ein CSP entweder eine `default-src` oder eine `script-src` Direktive enthält, wird Inline-JavaScript nicht ausgeführt, es sei denn, es werden zusätzliche Maßnahmen ergriffen, um es zu aktivieren. Dazu gehören:
+Wenn eine CSP eine `default-src`- oder `script-src`-Direktive enthält, wird Inline-JavaScript nur ausgeführt, wenn es durch zusätzliche Maßnahmen zugelassen wird. Dazu gehören:
 
-- JavaScript, das in einem `<script>`-Element auf der Seite enthalten ist:
+- JavaScript innerhalb eines `<script>`-Elements auf der Seite:
 
   ```html
   <script>
@@ -304,28 +306,28 @@ Wenn ein CSP entweder eine `default-src` oder eine `script-src` Direktive enthä
   <img src="x" onerror="console.log('Hello from an inline event handler')" />
   ```
 
-- JavaScript in einer `javascript:` URL:
+- JavaScript in einer `javascript:`-URL:
 
   ```html
   <a href="javascript:console.log('Hello from a javascript: URL')">Click me</a>
   ```
 
-Das `unsafe-inline` Schlüsselwort kann verwendet werden, um diese Einschränkung aufzuheben. Beispielsweise erfordert die folgende Direktive, dass alle Ressourcen gleichen Ursprungs sind, erlaubt jedoch Inline-JavaScript:
+Mit dem Schlüsselwort `unsafe-inline` lässt sich diese Einschränkung aufheben. Die folgende Direktive verlangt beispielsweise, dass alle Ressourcen denselben Origin haben, erlaubt aber Inline-JavaScript:
 
 ```http example-bad
 Content-Security-Policy: default-src 'self' 'unsafe-inline'
 ```
 
 > [!WARNING]
-> Entwickler sollten `'unsafe-inline'` vermeiden, da dies den Hauptzweck der CSP zunichtemacht. Inline-JavaScript ist einer der häufigsten XSS-Vektoren, und eines der grundlegenden Ziele eines CSP besteht darin, dessen unkontrollierten Einsatz zu verhindern.
+> Entwickler sollten `'unsafe-inline'` vermeiden, da es einen großen Teil des Zwecks einer CSP zunichtemacht. Inline-JavaScript ist einer der häufigsten XSS-Angriffsvektoren. Ein grundlegendes Ziel einer CSP ist es, seine unkontrollierte Verwendung zu verhindern.
 
-Inline-`<script>`-Elemente sind zulässig, wenn sie durch einen Nonce oder einen Hash geschützt sind, wie oben beschrieben.
+Inline-`<script>`-Elemente sind zulässig, wenn sie wie oben beschrieben durch einen Nonce oder Hash geschützt sind.
 
-Wenn eine Direktive Nonce- oder Hash-Ausdrücke enthält, wird das `unsafe-inline` Schlüsselwort von Browsern ignoriert.
+Wenn eine Direktive Nonce- oder Hash-Ausdrücke enthält, ignorieren Browser das Schlüsselwort `unsafe-inline`.
 
 #### `eval()` und ähnliche APIs
 
-Wie Inline-JavaScript, sind auch `eval()` und ähnliche APIs nicht erlaubt, wenn das CSP entweder eine `default-src` oder eine `script-src` Direktive enthält. Dies umfasst unter anderem die folgenden APIs:
+Wie bei Inline-JavaScript gilt: Wenn eine CSP eine `default-src`- oder `script-src`-Direktive enthält, dürfen `eval()` und ähnliche APIs nicht ausgeführt werden. Dazu gehören unter anderem:
 
 - [`eval()`](/de/docs/Web/JavaScript/Reference/Global_Objects/eval) selbst:
 
@@ -333,35 +335,34 @@ Wie Inline-JavaScript, sind auch `eval()` und ähnliche APIs nicht erlaubt, wenn
   eval('console.log("hello from eval()")');
   ```
 
-- Der {{jsxref("Function/Function()", "Function()")}} Konstruktor:
+- Der Konstruktor {{jsxref("Function/Function()", "Function()")}}:
 
   ```js
   const sum = new Function("a", "b", "return a + b");
   ```
 
-- Das String-Argument für [`setTimeout()`](/de/docs/Web/API/Window/setTimeout) und [`setInterval()`](/de/docs/Web/API/Window/setInterval):
+- Das String-Argument von [`setTimeout()`](/de/docs/Web/API/Window/setTimeout) und [`setInterval()`](/de/docs/Web/API/Window/setInterval):
 
   ```js
   setTimeout("console.log('hello from setTimeout')", 1);
   ```
 
-Das `unsafe-eval` Schlüsselwort kann verwendet werden, um dieses Verhalten aufzuheben, und aus den gleichen Gründen wie `unsafe-inline`: **Entwickler sollten `unsafe-eval` vermeiden**.
+Mit dem Schlüsselwort `unsafe-eval` lässt sich dieses Verhalten aufheben. Wie bei `unsafe-inline` gilt aus denselben Gründen: **Entwickler sollten `unsafe-eval` vermeiden**.
 
-Manchmal kann es schwierig sein, die Verwendung von `eval()` und den anderen Methoden zu entfernen: in diesen Situationen kann das [Trusted Types API](/de/docs/Web/API/Trusted_Types_API) es sicherer machen, indem es sicherstellt, dass die Eingabe einer definierten Richtlinie entspricht.
-Das `trusted-types-eval` Schlüsselwort sollte verwendet werden, um das Verhalten in diesem Fall aufzuheben.
-Anders als `unsafe-inline` hebt es das Verhalten nur in Browsern mit unterstützten und aktivierten Trusted Types auf,
-wodurch sichergestellt wird, dass die Methoden in Browsern, die Trusted Types nicht unterstützen, blockiert bleiben.
+Manchmal ist es schwierig, die Verwendung von `eval()` und den anderen Methoden zu entfernen. In solchen Fällen kann die [Trusted Types API](/de/docs/Web/API/Trusted_Types_API) die Verwendung sicherer machen, indem sie sicherstellt, dass die Eingabe einer definierten Richtlinie entspricht.
+Um das Verhalten in diesem Fall aufzuheben, sollte das Schlüsselwort `trusted-types-eval` verwendet werden.
+Anders als `unsafe-inline` hebt es die Einschränkung nur in Browsern auf, in denen Trusted Types unterstützt und aktiviert werden. Dadurch bleiben die Methoden in Browsern ohne Trusted-Types-Unterstützung blockiert.
 
-Anders als `unsafe-inline`, funktioniert das `unsafe-eval` Schlüsselwort immer noch in einer Direktive, die Nonce- oder Hash-Ausdrücke enthält.
+Anders als `unsafe-inline` funktioniert das Schlüsselwort `unsafe-eval` auch in einer Direktive, die Nonce- oder Hash-Ausdrücke enthält.
 
 ### Strict CSP
 
-Um die Skriptladung abzuschwächen und gegen XSS zu schützen, wird als empfohlene Praxis die Verwendung von [Nonce-](#nonces) oder [Hash-](#hashes) basierten Fetch-Direktiven empfohlen. Dies wird als _strict CSP_ bezeichnet. Diese Art von CSP hat zwei wesentliche Vorteile gegenüber einer ortsabhängigen CSP (normalerweise als _Allowlist CSP_ bezeichnet):
+Um das Laden von Scripts als Schutz vor XSS zu steuern, empfiehlt es sich, [Nonce-](#nonces) oder [Hash-](#hashes)basierte Fetch-Direktiven zu verwenden. Dies wird als _Strict CSP_ bezeichnet. Gegenüber einer standortbasierten CSP, meist _Allowlist-CSP_ genannt, hat dieser CSP-Typ zwei wesentliche Vorteile:
 
-- Allowlist-CSPs sind schwer richtig zu implementieren und oft whitelisten Richtlinien versehentlich unsichere Domains, und bieten daher keinen effektiven Schutz gegen XSS (siehe [CSP Is Dead, Long Live CSP! On the Insecurity of Whitelists and the Future of Content Security Policy](https://dl.acm.org/doi/pdf/10.1145/2976749.2978363)).
-- Allowlist-CSPs können sehr umfangreich und schwer zu pflegen sein, insbesondere wenn Sie Skripte verwenden, die außerhalb Ihrer Kontrolle liegen. Laut [How I learned to stop worrying and love the Content Security Policy](https://www.netlify.com/blog/general-availability-content-security-policy-csp-nonce-integration/), um Google Analytics zu integrieren, wird ein Entwickler gebeten, 187 Google Domains zur Allowlist hinzuzufügen.
+- Allowlist-CSPs sind schwer korrekt einzurichten. Häufig geben solche Richtlinien versehentlich unsichere Domains frei und bieten deshalb keinen wirksamen Schutz vor XSS (siehe [CSP Is Dead, Long Live CSP! On the Insecurity of Whitelists and the Future of Content Security Policy](https://dl.acm.org/doi/pdf/10.1145/2976749.2978363)).
+- Allowlist-CSPs können sehr umfangreich und schwer zu pflegen sein, insbesondere wenn Scripts verwendet werden, auf die Sie keinen Einfluss haben. Laut [How I learned to stop worrying and love the Content Security Policy](https://www.netlify.com/blog/general-availability-content-security-policy-csp-nonce-integration/) sollen Entwickler allein für die Einbindung von Google Analytics 187 Google-Domains zur Allowlist hinzufügen.
 
-Eine auf Nonces basierende strict CSP sieht so aus:
+Eine Nonce-basierte Strict CSP sieht so aus:
 
 ```http
 Content-Security-Policy:
@@ -370,13 +371,13 @@ Content-Security-Policy:
   base-uri 'none';
 ```
 
-In diesem CSP tun wir:
+In dieser CSP:
 
-- Verwenden Sie Nonces, um zu steuern, welche JavaScript-Ressourcen geladen werden dürfen
-- Blockieren Sie alle Objekteinbettungen
-- Blockieren Sie die Nutzung des `<base>` Elements zur Setzung eines Basis-URIs.
+- steuern wir mit Nonces, welche JavaScript-Ressourcen geladen werden dürfen
+- blockieren wir alle eingebetteten Objekte
+- blockieren wir jede Verwendung des `<base>`-Elements zum Festlegen einer Basis-URI
 
-Eine auf Hashes basierende strict CSP ist die gleiche, außer dass sie Hashes anstelle von Nonces verwenden:
+Eine Hash-basierte Strict CSP ist genauso aufgebaut, verwendet jedoch Hashes statt Nonces:
 
 ```http
 Content-Security-Policy:
@@ -385,15 +386,15 @@ Content-Security-Policy:
   base-uri 'none';
 ```
 
-Nonce-basierte Direktiven sind leichter zu pflegen, wenn Sie in der Lage sind, Antworten, einschließlich des Inhalts selbst, dynamisch zu generieren. Andernfalls müssen Sie Hash-basierte Direktiven verwenden. Das Problem bei Hash-basierten Direktiven ist, dass Sie den Hash neu berechnen und anwenden müssen, wenn Änderungen an den Skriptinhalten vorgenommen werden.
+Nonce-basierte Direktiven sind leichter zu pflegen, wenn Sie Antworten einschließlich ihres Inhalts dynamisch erzeugen können. Andernfalls müssen Sie Hash-basierte Direktiven verwenden. Deren Nachteil ist, dass Sie den Hash bei jeder Änderung des Script-Inhalts neu berechnen und eintragen müssen.
 
-#### Das `strict-dynamic` Schlüsselwort
+#### Das Schlüsselwort `strict-dynamic`
 
-Wie oben gezeigt, ist die Strict CSP schwierig zu implementieren, wenn Sie Skripte verwenden, die nicht unter Ihrer Kontrolle stehen. Wenn ein Drittanbieter-Skript weitere Skripte lädt oder Inline-Skripte verwendet, wird dies fehlschlagen, da das Drittanbieter-Skript den Nonce oder Hash nicht übergibt.
+Wie oben dargestellt, ist eine Strict CSP schwierig umzusetzen, wenn Sie Scripts verwenden, auf die Sie keinen Einfluss haben. Lädt ein Script eines Drittanbieters weitere Scripts oder verwendet es Inline-Scripts, schlägt dies fehl, weil das Drittanbieter-Script den Nonce oder Hash nicht weitergibt.
 
-Das `strict-dynamic` Schlüsselwort wird bereitgestellt, um dieses Problem zu lösen. Es ist ein Schlüsselwort, das in einer Fetch-Direktive enthalten sein kann, und die Wirkung hat, dass wenn ein Skript einen Nonce oder einen Hash hat, dann wird diesem Skript erlaubt, weitere Skripte zu laden, die selbst keine Nonces oder Hashes haben. Das heißt, das Vertrauen, das ein Nonce oder ein Hash in ein Skript setzt, wird auf die Skripte, die das ursprüngliche Skript lädt (und die, die _sie_ laden usw.), weitergegeben.
+Das Schlüsselwort `strict-dynamic` soll dieses Problem lösen. Es kann in eine Fetch-Direktive aufgenommen werden und bewirkt Folgendes: Wenn ein Script einen Nonce oder Hash besitzt, darf es weitere Scripts laden, die selbst keinen Nonce oder Hash besitzen. Das durch einen Nonce oder Hash gewährte Vertrauen wird also an Scripts weitergegeben, die das ursprüngliche Script lädt – und auch an Scripts, die _diese_ wiederum laden.
 
-Betrachten Sie zum Beispiel ein Dokument wie dieses:
+Betrachten Sie beispielsweise dieses Dokument:
 
 ```html
 <html lang="en-US">
@@ -408,7 +409,7 @@ Betrachten Sie zum Beispiel ein Dokument wie dieses:
 </html>
 ```
 
-Es enthält ein Skript "main.js", das ein weiteres Skript "main2.js" erstellt und hinzufügt:
+Es enthält das Script „main.js“, das ein weiteres Script, „main2.js“, erstellt und hinzufügt:
 
 ```js
 console.log("hello");
@@ -419,16 +420,16 @@ scriptElement.src = `main2.js`;
 document.head.appendChild(scriptElement);
 ```
 
-Wir liefern unser Dokument mit einem CSP wie diesem:
+Wir liefern das Dokument mit folgender CSP aus:
 
 ```http
 Content-Security-Policy:
   script-src 'sha256-gEh1+8U9S1vkEuQSmmUMTZjyNSu5tIoECP4UXIEjMTk='
 ```
 
-Das "main.js"-Skript wird erlaubt sein, weil sein Hash mit dem Wert in der CSP übereinstimmt. Aber sein Versuch, "main2.js" zu laden, wird fehlschlagen.
+Das Script „main.js“ darf geladen werden, weil sein Hash mit dem Wert in der CSP übereinstimmt. Sein Versuch, „main2.js“ zu laden, schlägt jedoch fehl.
 
-Wenn wir `'strict-dynamic'` zur CSP hinzufügen, wird "main.js" erlaubt sein, "main2.js" zu laden:
+Wenn wir der CSP `'strict-dynamic'` hinzufügen, darf „main.js“ auch „main2.js“ laden:
 
 ```http
 Content-Security-Policy:
@@ -436,11 +437,11 @@ Content-Security-Policy:
   'strict-dynamic'
 ```
 
-Das `'strict-dynamic'` Schlüsselwort erleichtert es sehr, Nonce- oder Hash-basierte CSPs zu erstellen und zu pflegen, insbesondere wenn eine Website Drittanbieter-Skripte verwendet. Es macht Ihre CSP jedoch weniger sicher, da, wenn die Skripte, die Sie einbinden, `<script>` Elemente basierend auf potenziellen XSS-Quellen erstellen, die CSP diese nicht schützt.
+Das Schlüsselwort `'strict-dynamic'` erleichtert die Erstellung und Pflege Nonce- oder Hash-basierter CSPs erheblich, besonders wenn eine Website Scripts von Drittanbietern verwendet. Allerdings macht es Ihre CSP weniger sicher: Wenn die eingebundenen Scripts `<script>`-Elemente auf Grundlage möglicher XSS-Quellen erstellen, schützt die CSP nicht davor.
 
-#### Refactoring von Inline-JavaScript und `eval()`
+#### Inline-JavaScript und `eval()` umgestalten
 
-Wie oben gesehen, ist Inline-JavaScript standardmäßig in einer CSP nicht erlaubt. Mit Nonces oder Hashes kann ein Entwickler dennoch Inline-`<script>`-Tags verwenden, aber Sie müssen immer noch den Code umgestalten, um andere verbotene Muster zu entfernen, einschließlich inline-Event-Handlern, `javascript:` URLs, und Verwendungen von `eval()`. Zum Beispiel sollten Inline-Event-Handler in der Regel durch Aufrufe zu [`addEventListener()`](/de/docs/Web/API/EventTarget/addEventListener) ersetzt werden:
+Wie oben beschrieben, lässt eine CSP Inline-JavaScript standardmäßig nicht zu. Mit Nonces oder Hashes können Entwickler Inline-`<script>`-Tags verwenden. Andere nicht zulässige Muster müssen Sie jedoch aus dem Code entfernen, darunter Inline-Event-Handler, `javascript:`-URLs und die Verwendung von `eval()`. Inline-Event-Handler sollten beispielsweise in der Regel durch Aufrufe von [`addEventListener()`](/de/docs/Web/API/EventTarget/addEventListener) ersetzt werden:
 
 ```html example-bad
 <p onclick="console.log('Hello from an inline event handler')">click me</p>
@@ -459,84 +460,86 @@ Wie oben gesehen, ist Inline-JavaScript standardmäßig in einer CSP nicht erlau
 </script>
 ```
 
-## Schutz gegen Clickjacking
+## Schutz vor Clickjacking
 
-Die [`frame-ancestors`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors) Direktive kann verwendet werden, um zu kontrollieren, welche Dokumente, falls vorhanden, dieses Dokument in einem verschachtelten Browsing-Kontext wie einem {{htmlelement("iframe")}} einbetten dürfen. Dies ist ein effektiver Schutz gegen Clickjacking-Angriffe, da diese Angriffe darauf angewiesen sind, die Zielseite in einer vom Angreifer kontrollierten Seite einzubetten.
+Mit der Direktive [`frame-ancestors`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors) lässt sich steuern, welche Dokumente dieses Dokument gegebenenfalls in einen verschachtelten Browsing-Kontext wie ein {{htmlelement("iframe")}} einbetten dürfen. Das schützt wirksam vor Clickjacking-Angriffen, da diese darauf angewiesen sind, die angegriffene Website in eine von Angreifern kontrollierte Website einzubetten.
 
-Die Syntax von `frame-ancestors` ist ein Teilmengen von der Fetch-Direktiven-Syntax: Sie können den einzigen Schlüsselwortwert `'none'` oder einen oder mehrere Quellen-Ausdrücke angeben. Die einzigen Quellen-Ausdrücke, die Sie verwenden können, sind jedoch Protokolle, Hostnamen oder das `'self'` Schlüsselwort.
+Die Syntax von `frame-ancestors` ist eine Teilmenge der Syntax von Fetch-Direktiven: Sie können entweder ausschließlich das Schlüsselwort `'none'` oder einen oder mehrere Quellausdrücke angeben. Als Quellausdrücke sind allerdings nur Schemata, Hostnamen und das Schlüsselwort `'self'` zulässig.
 
-Es sei denn, dass Ihre Seite einbettbar sein muss, sollten Sie `frame-ancestors` auf `'none'` setzen:
+Sofern Ihre Website nicht eingebettet werden muss, sollten Sie `frame-ancestors` auf `'none'` setzen:
 
 ```http
 Content-Security-Policy: frame-ancestors 'none'
 ```
 
-Diese Direktive ist ein flexibler Ersatz für den {{httpheader("X-Frame-Options")}} Header.
+Diese Direktive ist ein flexiblerer Ersatz für den Header {{httpheader("X-Frame-Options")}}.
 
-## Aufrüsten unsicherer Anfragen
+## Unsichere Anfragen auf HTTPS umstellen
 
-Webentwickler werden stark ermutigt, alle ihre Inhalte über HTTPS bereitzustellen. Beim Upgrade einer Seite auf HTTPS wird manchmal das Hauptdokument über HTTPS bereitgestellt, aber die Ressourcen werden über HTTP bereitgestellt, zum Beispiel mit Markup wie diesem:
+Webentwicklern wird dringend empfohlen, alle Inhalte über HTTPS bereitzustellen. Bei der Umstellung einer Website auf HTTPS kommt es manchmal vor, dass das Hauptdokument bereits über HTTPS, seine Ressourcen aber noch über HTTP ausgeliefert werden, beispielsweise mit folgendem Markup:
 
 ```html
 <script src="http://example.org/my-cat.js"></script>
 ```
 
-Dies wird als _gemischter Inhalt_ bezeichnet, und das Vorhandensein unsicherer Ressourcen schwächt den durch HTTPS gebotenen Schutz erheblich. Unter dem von Browsern implementierten [Algorithmus für gemischte Inhalte](/de/docs/Web/Security/Defenses/Mixed_content) wird unsicherer Inhalt kategorisiert in "aufrüstbaren Inhalt" und "blockierbaren Inhalt". Aufrüstbarer Inhalt wird auf HTTPS umgestellt, und blockbarer Inhalt wird blockiert, was die Seite möglicherweise zerstört.
+Dies wird als _Mixed Content_ bezeichnet. Unsichere Ressourcen schwächen den Schutz durch HTTPS erheblich. Nach dem von Browsern implementierten [Mixed-Content-Algorithmus](/de/docs/Web/Security/Defenses/Mixed_content) werden unsichere Ressourcen eines über HTTPS bereitgestellten Dokuments in „aktualisierbare Inhalte“ und „blockierbare Inhalte“ eingeteilt. Aktualisierbare Inhalte werden auf HTTPS umgestellt, blockierbare Inhalte werden blockiert – was dazu führen kann, dass die Seite nicht mehr richtig funktioniert.
 
-Die ultimative Lösung für gemischten Inhalt ist, dass Entwickler alle Ressourcen über HTTPS laden. Selbst wenn eine Seite in der Lage ist, allen Content über HTTPS bereitzustellen, kann es jedoch immer noch sehr schwierig (oder sogar effektiv unmöglich, wenn es sich um archivierten Inhalt handelt) sein, dass ein Entwickler alle URLs, die die Seite zum Laden von Ressourcen verwendet, umschreibt.
+Die endgültige Lösung für Mixed Content besteht darin, alle Ressourcen über HTTPS zu laden. Selbst wenn eine Website tatsächlich alle Inhalte über HTTPS bereitstellen kann, kann es für Entwickler jedoch sehr schwierig oder – bei archivierten Inhalten – praktisch unmöglich sein, alle zum Laden von Ressourcen verwendeten URLs umzuschreiben.
 
-Die [`upgrade-insecure-requests`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/upgrade-insecure-requests) Direktive ist dafür gedacht, dieses Problem zu lösen. Diese Direktive hat keinen Wert: Um sie zu setzen, geben Sie einfach den Namen der Direktive an:
+Die Direktive [`upgrade-insecure-requests`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/upgrade-insecure-requests) soll dieses Problem lösen. Sie hat keinen Wert; um sie festzulegen, genügt der Name der Direktive:
 
 ```http
 Content-Security-Policy: upgrade-insecure-requests
 ```
 
-Wenn diese Direktive in einem Dokument gesetzt ist, wird der Browser alle HTTP-URLs in den folgenden Fällen automatisch zu HTTPS umstellen:
+Ist diese Direktive für ein Dokument gesetzt, stellt der Browser HTTP-URLs in folgenden Fällen automatisch auf HTTPS um:
 
-- Anfragen zum Laden von Ressourcen (wie Bilder, Skripte oder Schriftarten)
-- Navigationsanfragen (wie Linkziele), die gleichen Ursprungs mit dem Dokument sind
-- Navigationsanfragen in verschachtelten Browsing-Kontexten, wie iframes
-- Formularübermittlungen
+- Anfragen zum Laden von Ressourcen wie Bildern, Scripts oder Schriftarten
+- Navigationsanfragen, etwa zu Linkzielen, die denselben Origin wie das Dokument haben
+- Navigationsanfragen in verschachtelten Browsing-Kontexten wie iframes
+- das Absenden von Formularen
 
-Top-Level-Navigationsanfragen, deren Ziel eine andere Herkunft ist, werden jedoch nicht umgestellt.
+Navigationsanfragen auf oberster Ebene zu einem anderen Origin werden dagegen nicht umgestellt.
 
-Stellen Sie zum Beispiel vor, das Dokument bei `https://example.org` wird mit einem CSP bereitgestellt, das die `upgrade-insecure-requests` Direktive enthält, und das Dokument enthält Markup wie dieses:
+Angenommen, das Dokument unter `https://example.org` wird mit einer CSP ausgeliefert, die die Direktive `upgrade-insecure-requests` enthält, und das Dokument enthält folgendes Markup:
 
 ```html
 <script src="http://example.org/my-cat.js"></script>
 <script src="http://not-example.org/another-cat.js"></script>
 ```
 
-Der Browser wird beide Abfragen automatisch zu HTTPS umstellen.
+Der Browser stellt beide Anfragen automatisch auf HTTPS um.
 
-Angenommen, das Dokument enthält auch diese:
+Angenommen, das Dokument enthält außerdem Folgendes:
 
 ```html
 <a href="http://example.org/more-cats">See some more cats!</a>
 <a href="http://not-example.org/even-more-cats">More cats, on another site!</a>
 ```
 
-Der Browser wird den ersten Link zu HTTPS umstellen, aber nicht den zweiten, da es zu einer anderen Herkunft navigiert.
+Der Browser stellt den ersten Link auf HTTPS um, den zweiten jedoch nicht, da er zu einem anderen Origin führt.
 
-Diese Direktive ist kein Ersatz für den {{httpheader("Strict-Transport-Security")}} Header (auch bekannt als HSTS), da er keine externen Links zu einer Seite umstellt. Seiten sollten diese Direktive und den `Strict-Transport-Security` Header verwenden.
+Diese Direktive ersetzt nicht den Header {{httpheader("Strict-Transport-Security")}} (auch als HSTS bekannt), da sie externe Links zu einer Website nicht umstellt. Websites sollten sowohl diese Direktive als auch den Header `Strict-Transport-Security` verwenden.
 
-## Trusted Types erfordern
+## Trusted Types vorschreiben
 
-Die Direktiven [`require-trusted-types-for`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) und [`trusted-types`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/trusted-types) ermöglichen es Ihnen, sich gegen Client-seitige [Cross-Site Scripting (XSS)](/de/docs/Web/Security/Attacks/XSS) Angriffe zu verteidigen, indem Sie sicherstellen, dass jede Eingabe vor der Übergabe an ein Webplattform-API, das sie andernfalls als Code ausführen könnte, durch eine Transformation übergeben wurde.
+Mit den Direktiven [`require-trusted-types-for`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) und [`trusted-types`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/trusted-types) können Sie sich gegen clientseitige [Cross-Site-Scripting-Angriffe (XSS)](/de/docs/Web/Security/Attacks/XSS) schützen. Sie stellen sicher, dass jede Eingabe eine Transformation durchlaufen hat, die sie sicher macht, bevor sie an eine Webplattform-API übergeben wird, die sie andernfalls als Code ausführen könnte.
+Mit den Direktiven [`require-trusted-types-for`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) und [`trusted-types`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/trusted-types) lässt sich die Verwendung der [Trusted Types API](/de/docs/Web/API/Trusted_Types_API) erzwingen.
+So können Sie sich gegen clientseitige [Cross-Site-Scripting-Angriffe (XSS)](/de/docs/Web/Security/Attacks/XSS) schützen, indem Sie vorschreiben, dass jede Eingabe eine Transformationsfunktion durchlaufen muss. Dadurch kann sie sicher gemacht werden, bevor sie an eine Webplattform-API übergeben wird, die sie andernfalls als Code ausführen könnte.
 
-### Injektionssenken und Bereinigung
+### Injection Sinks und Bereinigung
 
-Einige APIs in der Webplattform sind als _Injektionssenken_ bekannt. Dies sind APIs, die einige Eingaben erhalten können, normalerweise in Form eines Strings, und diese Eingaben als Code ausführen können. In diesem Leitfaden haben wir bereits `eval()` gesehen, aber es gibt viele andere Injektionssenken, wie [`Element.innerHTML`](/de/docs/Web/API/Element/innerHTML) oder [`Document.write()`](/de/docs/Web/API/Document/write).
+Einige Webplattform-APIs werden als _Injection Sinks_ bezeichnet. Diese APIs können Eingaben entgegennehmen, üblicherweise als String, und sie als Code interpretieren. In diesem Leitfaden haben wir bereits `eval()` kennengelernt. Es gibt jedoch viele weitere Injection Sinks, etwa [`Element.innerHTML`](/de/docs/Web/API/Element/innerHTML) und [`Document.write()`](/de/docs/Web/API/Document/write).
 
-Wenn ein Angreifer es schafft, einige speziell gestaltete Eingaben an Ihre Website zu liefern, und Ihre Website diese an eine dieser Injektionssenken übergibt, dann kann der Angreifer bösartigen Code ausführen.
+Wenn Angreifer Ihrer Website speziell präparierte Eingaben bereitstellen können und Ihre Website diese an einen solchen Injection Sink übergibt, können sie bösartigen Code ausführen.
 
-Einige Injektionssenken, wie `eval()`, sind sehr schwer sicher zu verwenden, und wir haben gesehen, dass ein CSP sie typischerweise [vollständig blockiert](#eval_and_similar_apis). Andere können sicherer gemacht werden, wenn die Eingabe an sie verarbeitet wird, um unsichere Elemente zu entfernen. Diese Praxis wird [_Bereinigung_](/de/docs/Web/Security/Attacks/XSS#sanitization) genannt.
+Einige Injection Sinks, etwa `eval()`, lassen sich nur sehr schwer sicher verwenden. Wie bereits beschrieben, [blockiert eine CSP sie üblicherweise vollständig](#eval_and_similar_apis). Andere lassen sich sicherer verwenden, wenn ihre Eingaben verarbeitet werden, um unsichere Bestandteile zu entfernen. Dieses Verfahren wird als [_Bereinigung_](/de/docs/Web/Security/Attacks/XSS#sanitization) bezeichnet.
 
-### Das Trusted Types API
+### Die Trusted Types API
 
-Mit dem [Trusted Types API](/de/docs/Web/API/Trusted_Types_API) können Sie _Trusted Types_ in Injektionssenken übergeben, anstatt Strings. Trusted Types sind Objekte, die aus der Übergabe potenziell gefährlicher Eingaben durch eine Transformation resultieren. Diese Transformation bereinigt in der Regel die Eingabe, indem sie alle Elemente entfernt, die sie ausführbar machen könnten (wie {{htmlelement("script")}}-Tags).
+Mit der [Trusted Types API](/de/docs/Web/API/Trusted_Types_API) können Sie _Trusted Types_ statt Strings an Injection Sinks übergeben. Trusted Types sind Objekte, die entstehen, indem potenziell gefährliche Eingaben eine Transformationsfunktion durchlaufen. Diese Transformation bereinigt die Eingaben üblicherweise, indem sie Bestandteile entfernt, durch die sie ausführbar werden könnten – beispielsweise {{htmlelement("script")}}-Tags.
 
-Standardmäßig könnte Ihr Code wählen, ob er Trusted Types oder nicht bereinigte Strings an Injektionssenken übergeben möchte. Wenn Sie jedoch die [`require-trusted-types-for`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) Direktive in Ihrem CSP einfügen und ihr den Wert `'script'` geben, wird der Browser Ihrer Seite nur erlauben, Trusted Types an Injektionssenken zu übergeben. Zum Beispiel wird der folgende Code eine Ausnahme auslösen:
+Standardmäßig könnte Ihr Code wahlweise Trusted Types oder unbereinigte Strings an Injection Sinks übergeben. Wenn Sie jedoch die Direktive [`require-trusted-types-for`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/require-trusted-types-for) mit dem Wert `'script'` in Ihre CSP aufnehmen, erlaubt der Browser Ihrer Website nur noch, Trusted Types an Injection Sinks zu übergeben. Der folgende Code löst beispielsweise eine Ausnahme aus:
 
 ```js example-bad
 const possiblyXSS = "<p>I might be XSS</p>";
@@ -546,59 +549,59 @@ target.innerHTML = possiblyXSS;
 // Will throw an exception if `require-trusted-types-for` is set
 ```
 
-Trusted Type-Objekte werden unter Verwendung eines benutzerdefinierten _Policy_-Objekts erstellt. Ihr Code kann jede Art von Policy-Objekt erstellen, einschließlich solcher, deren Transformationsfunktion die Eingabe tatsächlich nicht bereinigt und Sie daher nicht schützt. Um dieses Risiko zu minimieren, können Sie die [`trusted-types`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/trusted-types) Direktive einfügen. Diese listet die Namen akzeptabler Policies auf, und der Browser erlaubt nur, dass diese benannten Policies verwendet werden.
+Trusted-Type-Objekte werden mithilfe eines benutzerdefinierten _Richtlinienobjekts_ erstellt. Ihr Code kann beliebige Richtlinienobjekte erstellen – auch solche, deren Transformationsfunktion die Eingaben gar nicht bereinigt und daher keinen Schutz bietet. Um dieses Risiko zu verringern, können Sie die Direktive [`trusted-types`](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/trusted-types) aufnehmen. Sie listet die Namen zulässiger Richtlinien auf; der Browser erlaubt dann nur die Verwendung dieser benannten Richtlinien.
 
-## Testen Ihrer Richtlinie
+## Ihre Richtlinie testen
 
-Um den Einsatz zu erleichtern, kann CSP im nur Berichtsmodus implementiert werden.
-Die Richtlinie wird nicht erzwungen, aber jede Verletzung wird an den in der Richtlinie angegebenen Berichts-Endpunkt gesendet. Darüber hinaus kann ein nur Berichts-Header verwendet werden, um eine zukünftige Überarbeitung einer Richtlinie zu testen, ohne sie tatsächlich einzusetzen.
+Um die Einführung zu erleichtern, kann eine CSP im reinen Berichtsmodus bereitgestellt werden.
+Die Richtlinie wird dann nicht durchgesetzt, aber Verstöße werden an den in der Richtlinie angegebenen Meldeendpunkt gesendet. Außerdem können Sie mit einem Header für den reinen Berichtsmodus eine künftige Fassung Ihrer Richtlinie testen, ohne sie tatsächlich einzuführen.
 
-Sie können den {{HTTPHeader("Content-Security-Policy-Report-Only")}} HTTP-Header verwenden, um Ihre Richtlinie anzugeben, wie folgt:
+Sie können Ihre Richtlinie mit dem HTTP-Header {{HTTPHeader("Content-Security-Policy-Report-Only")}} festlegen:
 
 ```http
 Content-Security-Policy-Report-Only: policy
 ```
 
-Wenn sowohl ein {{HTTPHeader("Content-Security-Policy-Report-Only")}} Header als auch ein {{HTTPHeader("Content-Security-Policy")}} Header in derselben Antwort vorhanden sind, werden beide Richtlinien umgesetzt.
-Die in den `Content-Security-Policy` Headers spezifizierte Richtlinie wird durchgesetzt, während die `Content-Security-Policy-Report-Only` Richtlinie Berichte generiert, aber nicht durchgesetzt wird.
+Wenn sowohl ein {{HTTPHeader("Content-Security-Policy-Report-Only")}}- als auch ein {{HTTPHeader("Content-Security-Policy")}}-Header in derselben Antwort vorhanden sind, werden beide Richtlinien berücksichtigt.
+Die in `Content-Security-Policy`-Headern festgelegte Richtlinie wird durchgesetzt. Die Richtlinie aus `Content-Security-Policy-Report-Only` erzeugt dagegen Berichte, wird aber nicht durchgesetzt.
 
-Beachten Sie, dass im Gegensatz zu einer normalen Inhalts-Sicherheitsrichtlinie eine Nur-Berichts-Richtlinie nicht in einem `<meta>` Element geliefert werden kann.
+Anders als eine normale Content Security Policy kann eine Richtlinie im reinen Berichtsmodus nicht über ein `<meta>`-Element übermittelt werden.
 
-### Berichterstattung von Verstößen
+### Meldung von Verstößen
 
-Die empfohlene Methode zur Berichterstattung von CSP-Verstößen ist die Verwendung der [Reporting API](/de/docs/Web/API/Reporting_API), die Endpunkte im {{HTTPHeader("Reporting-Endpoints")}} deklarieren und einen davon als CSP-Berichtsziel mithilfe der `Content-Security-Policy` Header-{{CSP("report-to")}}-Direktive festlegen.
+Die empfohlene Methode zur Meldung von CSP-Verstößen ist die [Reporting API](/de/docs/Web/API/Reporting_API). Dazu deklarieren Sie Endpunkte in {{HTTPHeader("Reporting-Endpoints")}} und legen mit der Direktive {{CSP("report-to")}} des `Content-Security-Policy`-Headers einen davon als Ziel für CSP-Berichte fest.
 
 > [!WARNING]
-> Sie können auch die CSP {{CSP("report-uri")}} Direktive verwenden, um eine Ziel-URL für CSP-Verstoßberichte anzugeben.
-> Dies sendet ein leicht unterschiedliches JSON-Berichtsformat über eine `POST`-Operation mit einem {{HTTPHeader("Content-Type")}} von `application/csp-report`.
-> Dieser Ansatz ist veraltet, aber Sie sollten beide deklarieren, bis {{CSP("report-to")}} in allen Browsern unterstützt wird.
-> Für weitere Informationen über den Ansatz siehe das {{CSP("report-uri")}}-Thema.
+> Sie können auch mit der CSP-Direktive {{CSP("report-uri")}} eine Ziel-URL für Berichte über CSP-Verstöße festlegen.
+> Dabei wird über eine `POST`-Operation ein etwas anders aufgebauter JSON-Bericht mit dem {{HTTPHeader("Content-Type")}} `application/csp-report` gesendet.
+> Dieser Ansatz ist veraltet. Bis {{CSP("report-to")}} von allen Browsern unterstützt wird, sollten Sie jedoch beide Direktiven angeben.
+> Weitere Informationen zu diesem Ansatz finden Sie unter {{CSP("report-uri")}}.
 
-Ein Server kann die Clients darüber informieren, wohin Berichte gesendet werden sollen, indem er den {{HTTPHeader("Reporting-Endpoints")}} HTTP-Antwortheader verwendet.
-Dieser Header definiert eine oder mehrere Endpunkt-URLs als Komma-getrennte Liste.
-Zum Beispiel, um einen Berichtsendpunkt namens `csp-endpoint` zu definieren, der Berichte unter `https://example.com/csp-reports` akzeptiert, könnte der Header der Server-Antwort so aussehen:
+Ein Server kann Clients mit dem HTTP-Antwort-Header {{HTTPHeader("Reporting-Endpoints")}} mitteilen, wohin sie Berichte senden sollen.
+Dieser Header definiert eine oder mehrere Endpunkt-URLs als kommagetrennte Liste.
+Um beispielsweise einen Meldeendpunkt namens `csp-endpoint` zu definieren, der Berichte unter `https://example.com/csp-reports` entgegennimmt, könnte der Antwort-Header des Servers so aussehen:
 
 ```http
 Reporting-Endpoints: csp-endpoint="https://example.com/csp-reports"
 ```
 
-Wenn Sie mehrere Endpunkte haben möchten, die unterschiedliche Arten von Berichten behandeln, würden Sie sie folgendermaßen angeben:
+Wenn Sie mehrere Endpunkte für unterschiedliche Berichtstypen benötigen, geben Sie sie so an:
 
 ```http
 Reporting-Endpoints: csp-endpoint="https://example.com/csp-reports",
                      hpkp-endpoint="https://example.com/hpkp-reports"
 ```
 
-Sie können dann die `Content-Security-Policy` Header-{{CSP("report-to")}}-Direktive verwenden, um festzulegen, dass ein bestimmter definierter Endpunkt für die Berichterstattung verwendet werden soll.
-Zum Beispiel, um CSP-Verstoßberichte an `https://example.com/csp-reports` für die `default-src` zu senden, könnten Sie Antwortheader senden, die folgendermaßen aussehen:
+Anschließend können Sie mit der Direktive {{CSP("report-to")}} des `Content-Security-Policy`-Headers festlegen, welcher definierte Endpunkt für die Meldung verwendet werden soll.
+Um beispielsweise Berichte über CSP-Verstöße bei `default-src` an `https://example.com/csp-reports` zu senden, könnten Sie Antwort-Header wie die folgenden senden:
 
 ```http
 Reporting-Endpoints: csp-endpoint="https://example.com/csp-reports"
 Content-Security-Policy: default-src 'self'; report-to csp-endpoint
 ```
 
-Wenn ein CSP-Verstoß auftritt, sendet der Browser den Bericht als JSON-Objekt an den angegebenen Endpunkt über eine HTTP {{httpmethod("POST")}}-Operation mit einem {{HTTPHeader("Content-Type")}} von `application/reports+json`.
-Der Bericht ist eine serialisierte Form des [`CSPViolationReport`](/de/docs/Web/API/CSPViolationReport) Objekts, das eine `type` Eigenschaft mit einem Wert von `"csp-violation"` enthält.
+Bei einem CSP-Verstoß sendet der Browser den Bericht als JSON-Objekt über eine HTTP-{{httpmethod("POST")}}-Operation an den angegebenen Endpunkt. Dabei verwendet er den {{HTTPHeader("Content-Type")}} `application/reports+json`.
+Der Bericht ist eine serialisierte Form des Objekts [`CSPViolationReport`](/de/docs/Web/API/CSPViolationReport) und enthält eine Eigenschaft `type` mit dem Wert `"csp-violation"`.
 
 Ein typisches Objekt könnte so aussehen:
 
@@ -624,13 +627,13 @@ Ein typisches Objekt könnte so aussehen:
 }
 ```
 
-Sie müssen einen Server einrichten, um Berichte mit dem angegebenen JSON-Format und -Inhaltstyp zu empfangen.
-Der Server, der diese Anfragen bearbeitet, kann die eingehenden Berichte dann speichern oder verarbeiten, wie es Ihrer Anforderung am besten entspricht.
+Sie müssen einen Server einrichten, der Berichte mit diesem JSON-Format und Content-Type entgegennimmt.
+Der Server kann die eingehenden Berichte anschließend entsprechend Ihren Anforderungen speichern oder verarbeiten.
 
 ## Siehe auch
 
-- [CSP-Fehler und Warnungen](/de/docs/Web/HTTP/Guides/CSP/Errors)
-- [Cross-Site Scripting mit einer strikten Content Security Policy mindern](https://web.dev/articles/strict-csp) auf web.dev (2024)
-- [Content Security Policy: Ein erfolgreicher Kompromiss zwischen Härtung und Minderung](https://infocondb.org/con/locomocosec/locomocosec-2019/content-security-policy-a-successful-mess-between-hardening-and-mitigation)
-- [Content Security Policy Spickzettel](https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html) auf owasp.org
+- [CSP-Fehler und -Warnungen](/de/docs/Web/HTTP/Guides/CSP/Errors)
+- [Cross-Site-Scripting mit einer Strict Content Security Policy eindämmen](https://web.dev/articles/strict-csp) auf web.dev (2024)
+- [Content Security Policy: A successful mess between hardening and mitigation](https://infocondb.org/con/locomocosec/locomocosec-2019/content-security-policy-a-successful-mess-between-hardening-and-mitigation)
+- [Content Security Policy Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html) auf owasp.org
 - [CSP Evaluator](https://csp-evaluator.withgoogle.com/)
