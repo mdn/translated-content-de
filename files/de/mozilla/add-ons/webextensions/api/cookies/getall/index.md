@@ -2,14 +2,14 @@
 title: cookies.getAll()
 slug: Mozilla/Add-ons/WebExtensions/API/cookies/getAll
 l10n:
-  sourceCommit: 09109b6f9444d22215ba330ec1e64e73980b2a6c
+  sourceCommit: 5d263f16ed54b120ac8cbf4dadcc758e1ed19472
 ---
 
-Die **`getAll()`** Methode der {{WebExtAPIRef("cookies")}} API ruft alle Cookies aus einem Cookie-Store ab, die den angegebenen Details entsprechen.
+Die Methode **`getAll()`** der {{WebExtAPIRef("cookies")}}-API ruft alle Cookies aus einem Cookie-Speicher ab, die den angegebenen Kriterien entsprechen.
 
-Um diese Methode zu nutzen, muss eine Erweiterung die Berechtigung `"cookies"` und relevante Host-Berechtigungen besitzen. Sehen Sie für weitere Details die [Cookie-Berechtigungen](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#permissions) ein.
+Um diese Methode zu verwenden, benötigt eine Erweiterung die Berechtigung `"cookies"` und die entsprechenden Host-Berechtigungen. Weitere Informationen finden Sie unter [Berechtigungen für `cookies`](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#permissions).
 
-Dies ist eine asynchrone Funktion, die ein [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise) zurückgibt.
+Diese asynchrone Funktion gibt ein [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise) zurück.
 
 ## Syntax
 
@@ -22,47 +22,47 @@ let getting = browser.cookies.getAll(
 ### Parameter
 
 - `details`
-  - : Ein `object`, das Details enthält, die verwendet werden, um die abzurufenden Cookies zu identifizieren. Die enthaltenen Eigenschaften sind wie folgt (siehe [Cookie-Typ](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies/Cookie#type) für weitere Informationen hierzu):
+  - : Ein `object` mit Kriterien für die abzurufenden Cookies. Es kann die folgenden Eigenschaften enthalten (weitere Informationen dazu finden Sie unter [Cookie-Typ](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies/Cookie#type)):
     - `domain` {{optional_inline}}
-      - : Ein `string`, das eine Domain darstellt, mit der die Cookies verbunden sein müssen (sie können entweder mit dieser genauen Domain oder einem ihrer Subdomains verbunden sein).
+      - : Ein `string`, der eine Domain angibt, der die Cookies zugeordnet sein müssen. Sie können entweder genau dieser Domain oder einer ihrer Subdomains zugeordnet sein.
     - `firstPartyDomain` {{optional_inline}}
-      - : Ein `string`, das die Erstparteien-Domain darstellt, mit der das abzurufende Cookie verbunden ist.
+      - : Ein `string`, der die First-Party-Domain angibt, der das abzurufende Cookie zugeordnet ist.
 
-        Diese Eigenschaft muss angegeben werden, wenn der Browser die Isolierung der Erstpartei aktiviert hat. Wenn Sie `null` übergeben, sind Cookies mit jedem Wert für `firstPartyDomain` und Cookies, die kein `firstPartyDomain` gesetzt haben, in den Ergebnissen enthalten. Sehen Sie [Isolation der Erstpartei](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#first-party_isolation).
+        Diese Eigenschaft muss angegeben werden, wenn im Browser die First-Party-Isolierung aktiviert ist. Wenn Sie `null` übergeben, werden sowohl Cookies mit einem beliebigen Wert für `firstPartyDomain` als auch Cookies ohne gesetzte `firstPartyDomain` in die Ergebnisse aufgenommen. Siehe [First-Party-Isolierung](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#first-party_isolation).
 
     - `name` {{optional_inline}}
-      - : Ein `string`, das einen Namen darstellt, den die Cookies haben müssen.
+      - : Ein `string`, der den Namen angibt, den die Cookies haben müssen.
     - `partitionKey` {{optional_inline}}
-      - : Ein `object`, das definiert, aus welchen [Speicherpartitionen](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#storage_partitioning) Cookies zurückgegeben werden sollen:
-        - Falls weggelassen, werden nur Cookies aus unpartitioniertem Speicher zurückgegeben.
-        - Falls enthalten ohne `topLevelSite`, werden alle Cookies aus partitioniertem und unpartitioniertem Speicher zurückgegeben.
-        - Falls enthalten mit der angegebenen `topLevelSite`, werden Cookies aus dem angegebenen Partitionsspeicher zurückgegeben.
+      - : Ein `object`, das festlegt, aus welchen [Speicherpartitionen](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#storage_partitioning) Cookies zurückgegeben werden:
+        - Wenn die Eigenschaft weggelassen wird, werden nur Cookies aus nicht partitioniertem Speicher zurückgegeben.
+        - Wenn sie ohne `topLevelSite` angegeben wird, werden alle Cookies aus partitioniertem und nicht partitioniertem Speicher zurückgegeben.
+        - Wenn sie mit `topLevelSite` angegeben wird, werden Cookies aus der angegebenen Speicherpartition zurückgegeben.
 
         Dieses Objekt enthält:
         - `topLevelSite` {{optional_inline}}
-          - : Ein `string`, das die Erstparteien-URL der Top-Level-Site-Speicherpartition darstellt, die die Cookies enthält.
+          - : Ein `string`, der die First-Party-URL der Speicherpartition der Top-Level-Site angibt, die die Cookies enthält.
 
     - `path` {{optional_inline}}
-      - : Ein `string`, das einen Pfad darstellt — der Pfad der Cookies muss mit diesem übereinstimmen.
+      - : Ein `string`, der einen Pfad angibt. Der Pfad der Cookies muss mit diesem Pfad übereinstimmen.
     - `secure` {{optional_inline}}
-      - : Ein `boolean` — filtert Cookies nach ihrer `secure` Eigenschaft, sodass Sie sichere oder nicht sichere Cookies filtern können.
+      - : Ein `boolean`, der Cookies anhand ihrer Eigenschaft `secure` filtert. So können Sie nach sicheren oder nicht sicheren Cookies filtern.
     - `session` {{optional_inline}}
-      - : Ein `boolean` — filtert die Cookies nach ihrer `session` Eigenschaft, sodass Sie Session- oder persistente Cookies filtern können.
+      - : Ein `boolean`, der Cookies anhand ihrer Eigenschaft `session` filtert. So können Sie nach Session-Cookies oder persistenten Cookies filtern.
     - `storeId` {{optional_inline}}
-      - : Ein `string`, der den Cookie-Store darstellt, aus dem Cookies abgerufen werden sollen. Falls weggelassen, wird der Cookie-Store des aktuellen Ausführungskontextes verwendet.
+      - : Ein `string`, der den Cookie-Speicher angibt, aus dem Cookies abgerufen werden sollen. Wenn die Eigenschaft weggelassen wird, wird der Cookie-Speicher des aktuellen Ausführungskontexts verwendet.
     - `url` {{optional_inline}}
-      - : Ein `string`, das eine URL darstellt, mit der die abgerufenen Cookies verbunden sein müssen.
+      - : Ein `string`, der eine URL angibt, der die abgerufenen Cookies zugeordnet sein müssen.
 
 ### Rückgabewert
 
-Ein [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise), das mit einem Array von {{WebExtAPIRef('cookies.Cookie')}} Objekten erfüllt wird, die den im Parameter `details` angegebenen Eigenschaften entsprechen. Es werden nur nicht abgelaufene Cookies zurückgegeben. Die zurückgegebenen Cookies sind nach Pfadlänge sortiert, von der längsten zur kürzesten. Wenn mehrere Cookies die gleiche Pfadlänge haben, werden die mit der frühesten Erstellungszeit zuerst zurückgegeben.
+Ein [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise), das mit einem Array von {{WebExtAPIRef('cookies.Cookie')}}-Objekten erfüllt wird, die den im Parameter `details` angegebenen Eigenschaften entsprechen. Es werden nur nicht abgelaufene Cookies zurückgegeben. Die zurückgegebenen Cookies sind nach Pfadlänge sortiert, vom längsten zum kürzesten Pfad. Wenn mehrere Cookies dieselbe Pfadlänge haben, stehen die zuerst erstellten Cookies an erster Stelle.
 
 > [!NOTE]
-> Vor Firefox 133 gab Firefox die Cookies nach Erstellungszeit sortiert zurück, mit der frühesten Erstellungszeit zuerst.
+> Vor Firefox 133 sortierte Firefox die zurückgegebenen Cookies nach Erstellungszeitpunkt, wobei die zuerst erstellten Cookies an erster Stelle standen.
 
 ## Beispiele
 
-Dieses Beispiel ruft alle Cookies ab, die der Browser mit dem Namen "favorite-color" gespeichert hat. Wenn das Ergebnis zurückgegeben wird, gibt der Code den Wert jedes Ergebnisses in die Konsole aus.
+Dieses Beispiel ruft alle Cookies ab, die der Browser unter dem Namen „favorite-color“ gespeichert hat. Sobald das Ergebnis vorliegt, gibt der Code den Wert jedes zurückgegebenen Cookies in der Konsole aus.
 
 ```js
 function logCookies(cookies) {
@@ -85,7 +85,7 @@ browser.cookies
 {{Compat}}
 
 > [!NOTE]
-> Diese API basiert auf Chromiums [`chrome.cookies`](https://developer.chrome.com/docs/extensions/reference/api/cookies#method-getAll) API. Diese Dokumentation basiert auf [`cookies.json`](https://chromium.googlesource.com/chromium/src/+/master/chrome/common/extensions/api/cookies.json) im Chromium-Code.
+> Diese API basiert auf der [`chrome.cookies`](https://developer.chrome.com/docs/extensions/reference/api/cookies#method-getAll)-API von Chromium. Diese Dokumentation wurde aus [`cookies.json`](https://chromium.googlesource.com/chromium/src/+/main/extensions/common/api/cookies.json) im Chromium-Code abgeleitet.
 
 <!--
 // Copyright 2015 The Chromium Authors. All rights reserved.

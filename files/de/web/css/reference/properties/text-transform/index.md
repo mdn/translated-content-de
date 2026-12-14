@@ -3,10 +3,10 @@ title: "`text-transform` CSS property"
 short-title: text-transform
 slug: Web/CSS/Reference/Properties/text-transform
 l10n:
-  sourceCommit: 8cabac65af6de8faa8ef7af3389d4b6b601a4cb4
+  sourceCommit: 7e96a92b2cc0e21df7df4e8b76d2fcffed9f98bf
 ---
 
-Die [CSS](/de/docs/Web/CSS)-Eigenschaft **`text-transform`** legt fest, wie die Groß- und Kleinschreibung des Textes eines Elements verändert wird. Mit ihr lässt sich Text vollständig in Groß- oder Kleinbuchstaben oder mit einem Großbuchstaben am Anfang jedes Wortes darstellen. Sie kann außerdem die Lesbarkeit von Ruby-Annotationen verbessern.
+Die [CSS](/de/docs/Web/CSS)-Eigenschaft **`text-transform`** legt fest, wie die Groß- und Kleinschreibung des Textes eines Elements geändert wird. Mit ihr lässt sich Text vollständig in Groß- oder Kleinbuchstaben darstellen oder der erste Buchstabe jedes Wortes großschreiben. Sie kann außerdem die Lesbarkeit von Ruby-Annotationen verbessern.
 
 {{InteractiveExample("CSS Demo: text-transform")}}
 
@@ -60,16 +60,18 @@ text-transform: math-auto;
 }
 ```
 
-Die Eigenschaft `text-transform` berücksichtigt sprachspezifische Regeln für die Groß- und Kleinschreibung, darunter:
+Die Eigenschaft `text-transform` berücksichtigt sprachspezifische Regeln für die Groß- und Kleinschreibung, darunter die folgenden:
 
-- In Turksprachen wie Türkisch (`tr`), Aserbaidschanisch (`az`), Krimtatarisch (`crh`), Wolgatatarisch (`tt`) und Baschkirisch (`ba`) gibt es zwei Arten von `i`, mit und ohne Punkt, sowie zwei zugehörige Paare aus Klein- und Großbuchstaben: `i`/`İ` und `ı`/`I`.
-- Im Deutschen (`de`) wird `ß` bei der Umwandlung in Großbuchstaben zu `SS`.
+- In Turksprachen wie Türkisch (`tr`), Aserbaidschanisch (`az`), Krimtatarisch (`crh`), Wolgatatarisch (`tt`) und Baschkirisch (`ba`) gibt es zwei Formen des `i`, mit und ohne Punkt, sowie zwei zugehörige Paare aus Klein- und Großbuchstaben: `i`/`İ` und `ı`/`I`.
+- Im Deutschen (`de`) wird aus `ß` bei der Umwandlung in Großbuchstaben `SS`.
 - Im Niederländischen (`nl`) wird der Digraph `ij` zu `IJ`, auch bei `text-transform: capitalize`, das nur den ersten Buchstaben eines Wortes großschreibt.
-- Im Griechischen (`el`) verlieren Vokale ihren Akzent, wenn das gesamte Wort in Großbuchstaben geschrieben wird (`ά`/`Α`). Eine Ausnahme ist das disjunktive Eta (`ή`/`Ή`). Auch Diphthonge mit einem Akzent auf dem ersten Vokal verlieren den Akzent und erhalten stattdessen ein Trema auf dem zweiten Vokal (`άι`/`ΑΪ`).
-- Im Griechischen (`el`) hat der Kleinbuchstabe Sigma zwei Formen: `σ` und `ς`. `ς` wird nur am Ende eines Wortes verwendet. Wenn `text-transform: lowercase` auf ein großes Sigma (`Σ`) angewendet wird, muss der Browser anhand des Kontexts die richtige Kleinbuchstabenform wählen.
-- Im Irischen (`ga`) bleiben bestimmte vorangestellte Buchstaben klein, wenn der Anfangsbuchstabe des Stammworts großgeschrieben wird. Beispielsweise ändert `text-transform: uppercase` `ar aon tslí` in `AR AON tSLÍ` und nicht, wie vielleicht erwartet, in `AR AON TSLÍ` (nur Firefox). In manchen Fällen wird bei der Umwandlung in Großbuchstaben auch ein Bindestrich entfernt: Aus `an t-uisce` wird `AN tUISCE` (und `text-transform: lowercase` fügt den Bindestrich wieder korrekt ein).
+- Im Griechischen (`el`) verlieren Vokale ihren Akzent, wenn das gesamte Wort in Großbuchstaben geschrieben wird (`ά`/`Α`). Eine Ausnahme bildet das disjunktive Eta (`ή`/`Ή`). Außerdem verlieren Diphthonge mit einem Akzent auf dem ersten Vokal diesen Akzent; stattdessen erhält der zweite Vokal ein Trema (`άι`/`ΑΪ`).
+- Im Griechischen (`el`) hat das kleingeschriebene Sigma zwei Formen: `σ` und `ς`. `ς` wird nur am Ende eines Wortes verwendet. Wenn `text-transform: lowercase` auf ein großgeschriebenes Sigma (`Σ`) angewendet wird, muss der Browser anhand des Kontexts die richtige Kleinbuchstabenform wählen.
+- Im Irischen (`ga`) bleiben bestimmte vorangestellte Buchstaben klein, wenn der Anfangsbuchstabe des Stammworts großgeschrieben wird. Beispielsweise wandelt `text-transform: uppercase` `ar aon tslí` in `AR AON tSLÍ` um und nicht, wie vielleicht zu erwarten wäre, in `AR AON TSLÍ` (nur Firefox). In einigen Fällen wird bei der Umwandlung in Großbuchstaben auch ein Bindestrich entfernt: Aus `an t-uisce` wird `AN tUISCE` (bei `text-transform: lowercase` wird der Bindestrich korrekt wieder eingefügt).
 
 Die Sprache wird durch das HTML-Attribut [`lang`](/de/docs/Web/HTML/Reference/Global_attributes/lang) oder das XML-Attribut [`xml:lang`](/de/docs/Web/SVG/Reference/Attribute/xml:lang) festgelegt.
+
+Eine Änderung der Groß- und Kleinschreibung kann die Bedeutung eines Wortes verändern. Im Englischen kann `eta` beispielsweise den siebten Buchstaben des griechischen Alphabets bezeichnen, während `ETA` für _estimated time of arrival_ (voraussichtliche Ankunftszeit) stehen kann. Ein Text kann auch mehrere Schriftsysteme kombinieren. Daher können `uppercase` und `lowercase` Zeichen mit Groß- und Kleinschreibung in einem Text verändern, der überwiegend eine Schrift ohne diese Unterscheidung verwendet. Berücksichtigen Sie die Konventionen der jeweiligen Sprache, bevor Sie eines der beiden Schlüsselwörter auf lokalisierte Inhalte anwenden.
 
 > [!NOTE]
 > Die Unterstützung sprachspezifischer Regeln unterscheidet sich je nach Browser. Prüfen Sie daher die [Tabelle zur Browser-Kompatibilität](#browser-kompatibilität).
@@ -95,31 +97,31 @@ text-transform: unset;
 ```
 
 - `capitalize`
-  - : Ein Schlüsselwort, das den ersten _Buchstaben_ jedes Wortes in einen Großbuchstaben umwandelt. Andere Zeichen bleiben unverändert (ihre im Text des Elements angegebene Groß- oder Kleinschreibung bleibt erhalten). Als Buchstabe gilt hier ein Zeichen, das zu den allgemeinen Unicode-Kategorien für Buchstaben oder Zahlen gehört. Satzzeichen und Symbole am Anfang eines Wortes werden daher ignoriert.
+  - : Ein Schlüsselwort, das den ersten _Buchstaben_ jedes Wortes in einen Großbuchstaben umwandelt. Andere Zeichen bleiben unverändert (ihre ursprüngliche Groß- oder Kleinschreibung im Text des Elements bleibt erhalten). Als Buchstabe gilt hier ein Zeichen, das zu den allgemeinen Unicode-Kategorien für Buchstaben oder Zahlen gehört. Satzzeichen und Symbole am Anfang eines Wortes werden daher ignoriert.
 
     > [!WARNING]
-    > In vielen Sprachen gilt es als falsch, jedes Wort eines Satzes großzuschreiben, auch in Titeln und Namen. Wenn Sie nicht wissen, auf welche Sprache der Textstil angewendet wird, sollten Sie `capitalize` vermeiden. Außerdem erzeugt `capitalize` keine sprachgerechte Titelschreibweise, da es sprachspezifische Regeln – etwa das Auslassen von Artikeln im Englischen – nicht berücksichtigt.
+    > In vielen Sprachen gilt es als falsch, jedes Wort eines Satzes großzuschreiben, selbst in Titeln und Namen. Wenn Sie die Sprache des Textes nicht kennen, auf den der Stil angewendet wird, sollten Sie `capitalize` nicht verwenden. Außerdem erzeugt `capitalize` keine sprachgerechte Schreibung von Titeln, da sprachspezifische Regeln – etwa das Auslassen von Artikeln im Englischen – nicht berücksichtigt werden.
 
     > [!NOTE]
-    > Das Schlüsselwort `capitalize` war in CSS 1 und CSS 2.1 nicht ausreichend spezifiziert. Dadurch unterschieden sich Browser darin, wie sie den ersten Buchstaben bestimmten (Firefox behandelte `-` und `_` als Buchstaben, andere Browser dagegen nicht. Sowohl WebKit als auch Gecko behandelten buchstabenähnliche Symbole wie `ⓐ` fälschlicherweise als Buchstaben). CSS Text Level 3 legt das korrekte Verhalten präzise fest und beseitigt damit diese Unklarheiten. Die Zeile zu `capitalize` in der Tabelle zur Browser-Kompatibilität gibt an, ab welcher Version die verschiedenen Engines dieses nun genau definierte Verhalten unterstützen.
+    > Das Schlüsselwort `capitalize` war in CSS 1 und CSS 2.1 nicht genau genug spezifiziert. Dadurch unterschieden sich Browser bei der Bestimmung des ersten Buchstabens: Firefox betrachtete `-` und `_` als Buchstaben, andere Browser hingegen nicht. Sowohl WebKit als auch Gecko betrachteten buchstabenähnliche Symbole wie `ⓐ` fälschlicherweise als Buchstaben. CSS Text Level 3 legt das korrekte Verhalten genau fest und beseitigt damit diese Unklarheiten. Die Zeile zu `capitalize` in der Tabelle zur Browser-Kompatibilität zeigt, ab welcher Version die verschiedenen Engines dieses nun genau definierte Verhalten unterstützen.
 
 - `uppercase`
   - : Ein Schlüsselwort, das alle Zeichen in Großbuchstaben umwandelt.
 - `lowercase`
   - : Ein Schlüsselwort, das alle Zeichen in Kleinbuchstaben umwandelt.
 - `none`
-  - : Ein Schlüsselwort, das Änderungen der Groß- und Kleinschreibung aller Zeichen verhindert.
+  - : Ein Schlüsselwort, das Änderungen an der Groß- und Kleinschreibung aller Zeichen verhindert.
 - `full-width`
-  - : Ein Schlüsselwort, das die Darstellung eines Zeichens – insbesondere eines Ideogramms oder eines Zeichens der lateinischen Schrift – innerhalb eines Quadrats erzwingt. So kann es an den Zeichen der üblichen ostasiatischen Schriften (etwa Chinesisch oder Japanisch) ausgerichtet werden.
+  - : Ein Schlüsselwort, das Zeichen – hauptsächlich Ideogramme und Zeichen lateinischer Schriften – in einem quadratischen Zeichenfeld darstellt, sodass sie sich an die in ostasiatischen Schriften wie Chinesisch oder Japanisch übliche Ausrichtung anpassen.
 - `full-size-kana`
-  - : Dieses Schlüsselwort wird im Allgemeinen für den Annotationstext von {{htmlelement("ruby")}} verwendet. Es wandelt alle kleinen Kana-Zeichen in die entsprechenden Kana in voller Größe um, damit sie bei den für Ruby typischen kleinen Schriftgrößen besser lesbar sind.
+  - : Dieses Schlüsselwort wird üblicherweise für den Text von {{htmlelement("ruby")}}-Annotationen verwendet. Es wandelt alle kleinen Kana-Zeichen in die entsprechenden Kana-Zeichen normaler Größe um, um die Lesbarkeit bei den für Ruby typischen kleinen Schriftgrößen zu verbessern.
 - `math-auto`
-  - : Wird verwendet, um Text dort, wo es angebracht ist, automatisch in mathematischer Kursivschrift darzustellen. Es wandelt lateinische und griechische Buchstaben sowie einige andere mathematische Symbole in [kursive mathematische Symbole](https://www.unicode.org/charts/PDF/U1D400.pdf) um, allerdings nur, wenn es auf einen Textknoten angewendet wird, der genau ein Zeichen enthält. Beispielsweise wird aus „x“ ein „𝑥“ (U+1D465), während „exp“ unverändert bleibt.
-    Es wird hauptsächlich verwendet, um das Verhalten von {{mathmlelement("mi")}}-Elementen in MathML festzulegen. Im Allgemeinen sollten Sie MathML-Markup verwenden, das die passende Formatierung automatisch anwendet.
+  - : Dient dazu, Text bei Bedarf automatisch in mathematischer Kursivschrift darzustellen. Es wandelt lateinische und griechische Buchstaben sowie einige andere mathematische Symbole in [kursive mathematische Symbole](https://www.unicode.org/charts/PDF/U1D400.pdf) um, allerdings nur, wenn es auf einen Textknoten angewendet wird, der genau ein Zeichen enthält. Beispielsweise wird aus „x“ „𝑥“ (U+1D465), während „exp“ unverändert bleibt.
+    Es wird hauptsächlich verwendet, um das Verhalten von {{mathmlelement("mi")}}-Elementen in MathML festzulegen. Im Allgemeinen sollten Sie MathML-Markup verwenden, das die passende Darstellung automatisch anwendet.
 
 ## Barrierefreiheit
 
-Längere Textabschnitte, die mit dem `text-transform`-Wert `uppercase` dargestellt werden, können für Menschen mit kognitiven Beeinträchtigungen wie Legasthenie schwer lesbar sein.
+Längere Textabschnitte, die mit dem Wert `uppercase` für `text-transform` dargestellt werden, können für Menschen mit kognitiven Beeinträchtigungen wie Legasthenie schwer lesbar sein.
 
 - [MDN: WCAG verstehen – Erläuterungen zu Richtlinie 1.4](/de/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable#guideline_1.4_make_it_easier_for_users_to_see_and_hear_content_including_separating_foreground_from_background)
 - [W3C: WCAG 2.2 verstehen](https://w3c.github.io/wcag/guidelines/22/#visual-presentation)
@@ -190,7 +192,7 @@ strong {
 }
 ```
 
-Dieses Beispiel zeigt, wie Wörter mit einem Großbuchstaben beginnen.
+Dieses Beispiel zeigt, wie die Anfangsbuchstaben von Wörtern großgeschrieben werden.
 
 {{ EmbedLiveSample('Example using "capitalize" (general)', '100%', '100px') }}
 
@@ -224,7 +226,7 @@ strong {
 }
 ```
 
-Dieses Beispiel zeigt, dass Satzzeichen am Anfang eines Wortes ignoriert werden. Das Schlüsselwort wirkt auf den ersten Buchstaben, also auf das erste Unicode-Zeichen, das zu den allgemeinen Kategorien für Buchstaben oder Zahlen gehört.
+Dieses Beispiel zeigt, dass Satzzeichen am Anfang eines Wortes ignoriert werden. Das Schlüsselwort wirkt auf den ersten Buchstaben, also das erste Unicode-Zeichen, das zu einer der allgemeinen Kategorien für Buchstaben oder Zahlen gehört.
 
 {{ EmbedLiveSample('Example using "capitalize" (punctuation)', '100%', '100px') }}
 
@@ -250,7 +252,7 @@ strong {
 }
 ```
 
-Dieses Beispiel zeigt, dass Symbole am Anfang eines Wortes ignoriert werden. Das Schlüsselwort wirkt auf den ersten Buchstaben, also auf das erste Unicode-Zeichen, das zu den allgemeinen Kategorien für Buchstaben oder Zahlen gehört.
+Dieses Beispiel zeigt, dass Symbole am Anfang eines Wortes ignoriert werden. Das Schlüsselwort wirkt auf den ersten Buchstaben, also das erste Unicode-Zeichen, das zu einer der allgemeinen Kategorien für Buchstaben oder Zahlen gehört.
 
 {{ EmbedLiveSample('Example using "capitalize" (symbols)', '100%', '100px') }}
 
@@ -338,7 +340,7 @@ strong {
 }
 ```
 
-Dieses Beispiel zeigt, dass griechische Vokale mit Ausnahme des disjunktiven _Eta_ ihren Akzent verlieren und dass aus dem Akzent auf dem ersten Vokal eines Vokalpaars ein Trema auf dem zweiten Vokal wird.
+Dieses Beispiel zeigt, dass griechische Vokale mit Ausnahme des disjunktiven _Eta_ ihren Akzent verlieren und dass der Akzent auf dem ersten Vokal eines Vokalpaars zu einem Trema auf dem zweiten Vokal wird.
 
 {{ EmbedLiveSample('Example using "uppercase" (Greek vowels)', '100%', '100px') }}
 
@@ -398,7 +400,7 @@ strong {
 }
 ```
 
-Dieses Beispiel zeigt, wie das griechische Sigma (`Σ`) je nach Kontext in das normale kleine Sigma (`σ`) oder die Variante am Wortende (`ς`) umgewandelt wird.
+Dieses Beispiel zeigt, wie das griechische Sigma (`Σ`) je nach Kontext in das reguläre kleingeschriebene Sigma (`σ`) oder die Form am Wortende (`ς`) umgewandelt wird.
 
 {{ EmbedLiveSample('Example using "lowercase" (Greek Σ)', '100%', '100px') }}
 
@@ -424,7 +426,7 @@ strong {
 }
 ```
 
-Dieses Beispiel zeigt, wie die litauischen Buchstaben `Ĩ` und `J́` bei der Umwandlung in Kleinbuchstaben ihren Punkt behalten.
+Dieses Beispiel zeigt, dass die litauischen Buchstaben `Ĩ` und `J́` bei der Umwandlung in Kleinbuchstaben ihren Punkt behalten.
 
 {{ EmbedLiveSample('Example using "lowercase" (Lithuanian)', '100%', '100px') }}
 
@@ -457,11 +459,11 @@ strong {
 }
 ```
 
-Einige Zeichen gibt es in zwei Formen mit unterschiedlichen Unicode-Codepunkten: in normaler und in voller Breite. Die vollbreite Form ermöglicht eine gleichmäßige Darstellung zusammen mit asiatischen ideografischen Zeichen.
+Einige Zeichen gibt es in zwei Formen mit unterschiedlichen Unicode-Codepunkten: mit normaler Breite und in voller Breite. Die Form in voller Breite ermöglicht eine harmonische Darstellung zusammen mit asiatischen Ideogrammen.
 
 {{ EmbedLiveSample('Example using "full-width" (general)', '100%', '175px') }}
 
-### Beispiel mit „full-width“ (japanische halbbreite Katakana)
+### Beispiel mit „full-width“ (japanisches Katakana in halber Breite)
 
 ```html
 <p>
@@ -484,7 +486,7 @@ strong {
 }
 ```
 
-Japanische halbbreite Katakana wurden verwendet, um Katakana in 8-Bit-Zeichencodierungen darzustellen. Anders als bei gewöhnlichen (vollbreiten) Katakana-Zeichen wird ein Buchstabe mit Dakuten (Stimmhaftigkeitszeichen) durch zwei Codepunkte dargestellt: den Grundbuchstaben und das Dakuten. `full-width` verbindet diese bei der Umwandlung in vollbreite Zeichen zu einem einzigen Codepunkt.
+Japanisches Katakana in halber Breite wurde verwendet, um Katakana in 8-Bit-Zeichencodierungen darzustellen. Anders als bei regulären Katakana-Zeichen in voller Breite wird ein Zeichen mit Dakuten (Stimmhaftigkeitszeichen) durch zwei Codepunkte dargestellt: das Grundzeichen und das Dakuten. `full-width` kombiniert diese bei der Umwandlung in Zeichen voller Breite zu einem einzigen Codepunkt.
 
 {{ EmbedLiveSample('Example using "full-width" (Japanese half-width katakana)', '100%', '175px') }}
 
@@ -505,7 +507,7 @@ p:nth-of-type(2) {
 
 ### Beispiel mit „math-auto“
 
-In diesem Beispiel verwenden wir reines HTML-Markup, um eine mathematische Formel zu erstellen:
+In diesem Beispiel erstellen wir eine mathematische Formel ausschließlich mit HTML-Markup:
 
 ```html
 <div>
@@ -529,7 +531,7 @@ Wir weisen jedem `.math-id`-Element `text-transform: math-auto` zu. Beachten Sie
 
 {{ EmbedLiveSample('Example using "math-auto"', '', '100px') }}
 
-Für mathematische Formeln empfiehlt sich jedoch [MathML](/de/docs/Web/MathML), da es eine zuverlässigere und barrierefreiere Darstellung mathematischer Inhalte ermöglicht. Hier ist dieselbe Formel mit MathML:
+Für mathematische Formeln empfiehlt sich jedoch [MathML](/de/docs/Web/MathML), da es eine robustere und barrierefreiere Darstellung mathematischer Inhalte ermöglicht. Hier ist dieselbe Formel mit MathML:
 
 ```xml
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">

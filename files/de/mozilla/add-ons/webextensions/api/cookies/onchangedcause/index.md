@@ -2,29 +2,29 @@
 title: cookies.OnChangedCause
 slug: Mozilla/Add-ons/WebExtensions/API/cookies/OnChangedCause
 l10n:
-  sourceCommit: 09109b6f9444d22215ba330ec1e64e73980b2a6c
+  sourceCommit: 5d263f16ed54b120ac8cbf4dadcc758e1ed19472
 ---
 
-Der `OnChangedCause`-Typ der {{WebExtAPIRef("cookies")}} API stellt den Grund dar, warum ein Cookie geändert wurde.
+Der Typ `OnChangedCause` der {{WebExtAPIRef("cookies")}}-API gibt an, warum sich ein Cookie geändert hat.
 
 ## Typ
 
-Werte dieses Typs sind Strings. Mögliche Werte sind:
+Werte dieses Typs sind Zeichenfolgen. Mögliche Werte sind:
 
 - `evicted`
-  - : Ein Cookie wurde automatisch durch Garbage Collection entfernt.
+  - : Ein Cookie wurde im Rahmen der Garbage Collection automatisch entfernt.
 - `expired`
-  - : Ein Cookie wurde automatisch aufgrund des Ablaufs entfernt.
+  - : Ein Cookie wurde nach Ablauf seiner Gültigkeit automatisch entfernt.
 - `explicit`
-  - : Ein Cookie wurde über einen expliziten Aufruf von {{WebExtAPIRef("cookies.remove()")}} eingefügt oder entfernt.
+  - : Ein Cookie wurde durch einen expliziten Aufruf von {{WebExtAPIRef("cookies.remove()")}} eingefügt oder entfernt.
 - `expired_overwrite`
   - : Ein Cookie wurde durch ein Cookie mit einem bereits abgelaufenen Ablaufdatum überschrieben.
 - `overwrite`
-  - : Ein Aufruf von {{WebExtAPIRef("cookies.set()")}} hat dieses Cookie mit einem anderen überschrieben.
+  - : Ein Aufruf von {{WebExtAPIRef("cookies.set()")}} hat dieses Cookie durch ein anderes überschrieben.
 
 ## Beispiele
 
-Sie können auf das {{WebExtAPIRef("cookies.onChanged")}}-Ereignis lauschen, um benachrichtigt zu werden, wenn sich Cookies ändern. Dem Listener wird ein `changeInfo`-Objekt übergeben, das eine Eigenschaft `cause` enthält, deren Wert der `OnChangeCaused`-String ist:
+Sie können auf das Ereignis {{WebExtAPIRef("cookies.onChanged")}} reagieren, um über Änderungen an Cookies benachrichtigt zu werden. An den Listener wird ein `changeInfo`-Objekt übergeben, das eine `cause`-Eigenschaft enthält. Deren Wert ist die Zeichenfolge `OnChangeCaused`:
 
 ```js
 browser.cookies.onChanged.addListener((changeInfo) => {
@@ -44,7 +44,7 @@ browser.cookies.onChanged.addListener((changeInfo) => {
 {{Compat}}
 
 > [!NOTE]
-> Diese API basiert auf Chromium's [`chrome.cookies`](https://developer.chrome.com/docs/extensions/reference/api/cookies#type-OnChangedCause) API. Diese Dokumentation ist abgeleitet von [`cookies.json`](https://chromium.googlesource.com/chromium/src/+/master/chrome/common/extensions/api/cookies.json) im Chromium-Code.
+> Diese API basiert auf der [`chrome.cookies`](https://developer.chrome.com/docs/extensions/reference/api/cookies#type-OnChangedCause)-API von Chromium. Diese Dokumentation wurde aus [`cookies.json`](https://chromium.googlesource.com/chromium/src/+/main/extensions/common/api/cookies.json) im Chromium-Code abgeleitet.
 
 <!--
 // Copyright 2015 The Chromium Authors. All rights reserved.

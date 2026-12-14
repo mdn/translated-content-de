@@ -2,19 +2,19 @@
 title: cookies.get()
 slug: Mozilla/Add-ons/WebExtensions/API/cookies/get
 l10n:
-  sourceCommit: 09109b6f9444d22215ba330ec1e64e73980b2a6c
+  sourceCommit: 5d263f16ed54b120ac8cbf4dadcc758e1ed19472
 ---
 
-Die **`get()`**-Methode der {{WebExtAPIRef("cookies")}} API ruft Informationen zu einem Cookie ab, basierend auf dem Namen und der URL des Cookies.
+Die Methode **`get()`** der {{WebExtAPIRef("cookies")}}-API ruft Informationen über ein Cookie anhand seines Namens und seiner URL ab.
 
-Um diese Methode zu verwenden, muss eine Erweiterung die Berechtigung `"cookies"` sowie die relevanten Hostberechtigungen besitzen. Weitere Details finden Sie unter [`cookie` permissions](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#permissions).
+Um diese Methode zu verwenden, benötigt eine Erweiterung die Berechtigung `"cookies"` sowie die entsprechenden Host-Berechtigungen. Weitere Informationen finden Sie unter [Cookie-Berechtigungen](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#permissions).
 
-Wenn es mehr als ein Cookie mit demselben Namen für eine URL gibt, wird das Cookie mit dem längsten Pfad zurückgegeben. Bei Cookies mit derselben Pfadlänge wird das Cookie mit der frühesten Erstellungszeit zurückgegeben. Wenn kein übereinstimmendes Cookie gefunden wird, wird `null` zurückgegeben.
+Wenn für eine URL mehrere Cookies mit demselben Namen vorhanden sind, wird das Cookie mit dem längsten Pfad zurückgegeben. Bei Cookies mit gleich langen Pfaden wird das Cookie mit dem frühesten Erstellungszeitpunkt zurückgegeben. Wenn kein passendes Cookie gefunden wird, wird `null` zurückgegeben.
 
 > [!NOTE]
-> Vor Firefox 133 wurde bei mehreren Cookies mit demselben Namen das Cookie mit der frühesten Erstellungszeit in Firefox zurückgegeben.
+> Vor Firefox 133 gab Firefox bei mehreren Cookies mit demselben Namen das Cookie mit dem frühesten Erstellungszeitpunkt zurück.
 
-Dies ist eine asynchrone Funktion, die ein [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise) zurückgibt.
+Dies ist eine asynchrone Funktion, die eine [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise) zurückgibt.
 
 ## Syntax
 
@@ -27,28 +27,28 @@ let getting = browser.cookies.get(
 ### Parameter
 
 - `details`
-  - : Ein `object`, das die Details enthält, die verwendet werden, um ein abzurufendes Cookie zu identifizieren. Es kann folgende Eigenschaften beinhalten:
+  - : Ein `object` mit Angaben, anhand derer das abzurufende Cookie ermittelt wird. Es kann die folgenden Eigenschaften enthalten:
     - `firstPartyDomain` {{optional_inline}}
-      - : Ein `string`, der die First-Party-Domain repräsentiert, mit der das abzurufende Cookie verknüpft ist. Diese Eigenschaft muss angegeben werden, wenn der Browser die First-Party-Isolierung aktiviert hat. Siehe [First-party isolation](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#first-party_isolation).
+      - : Ein `string`, der die First-Party-Domain angibt, der das abzurufende Cookie zugeordnet ist. Diese Eigenschaft muss angegeben werden, wenn im Browser die First-Party-Isolation aktiviert ist. Siehe [First-Party-Isolation](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#first-party_isolation).
     - `name`
-      - : Ein `string`, der den Namen des abzurufenden Cookies repräsentiert.
+      - : Ein `string`, der den Namen des abzurufenden Cookies angibt.
     - `partitionKey` {{optional_inline}}
-      - : Ein `object`, das die [storage partition](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#storage_partitioning) beschreibt, die das Cookie enthält. Schließen Sie dieses Objekt mit `topLevelSite` ein, um ein Cookie aus partitioniertem Speicher zu erhalten. Ansonsten wird das Cookie aus nicht partitioniertem Speicher zurückgegeben. Dieses Objekt enthält:
+      - : Ein `object`, das die [Speicherpartition](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#storage_partitioning) angibt, die das Cookie enthält. Geben Sie dieses Objekt mit `topLevelSite` an, um ein Cookie aus partitioniertem Speicher abzurufen. Andernfalls wird das Cookie aus nicht partitioniertem Speicher zurückgegeben. Dieses Objekt enthält:
         - `topLevelSite` {{optional_inline}}
-          - : Ein `string`, der die First-Party-URL der obersten Site-Speicherpartition enthält, die das Cookie enthält.
+          - : Ein `string`, der die First-Party-URL der Speicherpartition der obersten Website angibt, die das Cookie enthält.
 
     - `storeId` {{optional_inline}}
-      - : Ein `string`, der die ID des [cookie store](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies/CookieStore) repräsentiert, in dem das Cookie gesucht werden soll (wie von {{WebExtAPIRef("cookies.getAllCookieStores()")}} zurückgegeben). Standardmäßig wird der Cookie-Speicher des aktuellen Ausführungskontexts verwendet.
+      - : Ein `string`, der die ID des [Cookie-Speichers](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies/CookieStore) angibt, in dem nach dem Cookie gesucht wird (wie von {{WebExtAPIRef("cookies.getAllCookieStores()")}} zurückgegeben). Standardmäßig wird der Cookie-Speicher des aktuellen Ausführungskontexts verwendet.
     - `url`
-      - : Ein `string`, das die URL repräsentiert, mit der das abzurufende Cookie verknüpft ist. Dieses Argument kann eine vollständige URL sein, wobei alle Daten nach dem URL-Pfad (z.B. der Abfrage-String) ignoriert werden. Wenn [Host-Berechtigungen](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions) für diese URL nicht in der [Manifestdatei](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json) der Erweiterung angegeben sind, schlägt der API-Aufruf fehl.
+      - : Ein `string`, der die URL angibt, der das abzurufende Cookie zugeordnet ist. Dieses Argument kann eine vollständige URL sein; in diesem Fall werden alle Daten nach dem URL-Pfad (z. B. der Abfragestring) ignoriert. Wenn in der [Manifestdatei](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json) der Erweiterung keine [Host-Berechtigungen](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions) für diese URL angegeben sind, schlägt der API-Aufruf fehl.
 
 ### Rückgabewert
 
-Ein [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise), der mit einem {{WebExtAPIRef('cookies.Cookie', 'Cookie')}}-Objekt erfüllt wird, das Details über das Cookie enthält, oder `null`, wenn das Cookie nicht gefunden wird.
+Eine [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise), die mit einem {{WebExtAPIRef('cookies.Cookie', 'Cookie')}}-Objekt mit Angaben zum Cookie erfüllt wird, oder mit `null`, wenn das Cookie nicht gefunden wird.
 
 ## Beispiele
 
-Dieses Beispiel versucht, das Cookie mit dem Namen "favorite-color" zu erhalten, das mit der URL des aktiven Tabs verknüpft ist:
+Dieses Beispiel versucht, das Cookie mit dem Namen „favorite-color“ abzurufen, das der URL des aktiven Tabs zugeordnet ist:
 
 ```js
 function logCookie(cookie) {
@@ -79,7 +79,7 @@ getActive.then(getCookie);
 {{Compat}}
 
 > [!NOTE]
-> Diese API basiert auf der [`chrome.cookies`](https://developer.chrome.com/docs/extensions/reference/api/cookies#method-get)-API von Chromium. Diese Dokumentation ist abgeleitet von [`cookies.json`](https://chromium.googlesource.com/chromium/src/+/master/chrome/common/extensions/api/cookies.json) im Chromium-Code.
+> Diese API basiert auf der [`chrome.cookies`](https://developer.chrome.com/docs/extensions/reference/api/cookies#method-get)-API von Chromium. Diese Dokumentation wurde aus [`cookies.json`](https://chromium.googlesource.com/chromium/src/+/main/extensions/common/api/cookies.json) im Chromium-Code abgeleitet.
 
 <!--
 // Copyright 2015 The Chromium Authors. All rights reserved.

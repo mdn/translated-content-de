@@ -2,14 +2,14 @@
 title: cookies.CookieStore
 slug: Mozilla/Add-ons/WebExtensions/API/cookies/CookieStore
 l10n:
-  sourceCommit: 09109b6f9444d22215ba330ec1e64e73980b2a6c
+  sourceCommit: 5d263f16ed54b120ac8cbf4dadcc758e1ed19472
 ---
 
-Der `CookieStore`-Typ der {{WebExtAPIRef("cookies")}} API repräsentiert einen Cookie-Speicher im Browser.
+Der Typ `CookieStore` der {{WebExtAPIRef("cookies")}}-API repräsentiert einen Cookie-Speicher im Browser.
 
-Fenster in unterschiedlichen Browsermodi können verschiedene Cookie-Speicher verwenden. Zum Beispiel verwendet ein privates Browsing-Fenster (oder Inkognito-Modus) einen separaten Cookie-Speicher von einem nicht-privaten Fenster. Außerdem kann ein Fenster in Firefox mehrere Cookie-Speicher haben, wenn [Container-Tabs](https://wiki.mozilla.org/Security/Contextual_Identity_Project/Containers) verwendet werden.
+Fenster in verschiedenen Browsermodi können unterschiedliche Cookie-Speicher verwenden. Beispielsweise verwendet ein Fenster im privaten Modus (oder Inkognitomodus) einen anderen Cookie-Speicher als ein nicht privates Fenster. In Firefox kann ein Fenster außerdem mehrere Cookie-Speicher haben, wenn [Container-Tabs](https://wiki.mozilla.org/Security/Contextual_Identity_Project/Containers) verwendet werden.
 
-Siehe [Arbeiten mit der Cookies-API](/de/docs/Mozilla/Add-ons/WebExtensions/Work_with_the_Cookies_API#cookie_stores) für weitere Informationen über Cookie-Speicher.
+Weitere Informationen zu Cookie-Speichern finden Sie unter [Mit der Cookies-API arbeiten](/de/docs/Mozilla/Add-ons/WebExtensions/Work_with_the_Cookies_API#cookie_stores).
 
 ## Typ
 
@@ -18,14 +18,14 @@ Werte dieses Typs sind Objekte, die folgende Eigenschaften enthalten können:
 - `id`
   - : Ein `string`, der die eindeutige Kennung des Cookie-Speichers enthält.
 - `incognito` {{optional_inline}}
-  - : Ein boolescher Wert, der anzeigt, ob es sich um einen Inkognito-Cookie-Speicher handelt.
-    Diese Eigenschaft wird in Chrome oder Safari nicht unterstützt. Jedoch können Sie Inkognito-Cookie-Speicher in Chrome identifizieren, da deren `id` immer "1" ist.
+  - : Ein boolescher Wert, der angibt, ob es sich um einen Cookie-Speicher für den Inkognitomodus handelt.
+    Diese Eigenschaft wird in Chrome und Safari nicht unterstützt. In Chrome können Sie Cookie-Speicher für den Inkognitomodus jedoch daran erkennen, dass ihre `id` immer "1" ist.
 - `tabIds`
-  - : Ein `array` von `integers`, das alle Browser-Tabs identifiziert, die diesen Cookie-Speicher teilen.
+  - : Ein `array` von `integers`, das alle Browser-Tabs identifiziert, die diesen Cookie-Speicher gemeinsam nutzen.
 
 ## Beispiele
 
-In diesem Schnipsel wird die Methode {{WebExtAPIRef("cookies.getAllCookieStores()")}} verwendet, um alle verfügbaren Cookie-Speicher im Browser abzurufen. Anschließend wird jede Cookie-Speicher-ID und die Tabs, die jeden Cookie-Speicher teilen, ausgegeben.
+In diesem Codeausschnitt wird die Methode {{WebExtAPIRef("cookies.getAllCookieStores()")}} verwendet, um alle im Browser verfügbaren Cookie-Speicher abzurufen. Anschließend werden die ID jedes Cookie-Speichers und die Tabs ausgegeben, die ihn gemeinsam nutzen.
 
 ```js
 function logStores(cookieStores) {
@@ -37,7 +37,7 @@ function logStores(cookieStores) {
 browser.cookies.getAllCookieStores().then(logStores);
 ```
 
-Dieses Codebeispiel erfasst alle Cookie-Speicher und gibt dann die Gesamtanzahl der Speicher und wie viele davon Inkognito sind, aus.
+Dieser Codeausschnitt ruft alle Cookie-Speicher ab und protokolliert anschließend die Gesamtzahl der Speicher sowie die Anzahl der Speicher für den Inkognitomodus.
 
 ```js
 browser.cookies.getAllCookieStores().then((stores) => {
@@ -55,7 +55,7 @@ browser.cookies.getAllCookieStores().then((stores) => {
 {{Compat}}
 
 > [!NOTE]
-> Diese API basiert auf Chromiums [`chrome.cookies`](https://developer.chrome.com/docs/extensions/reference/api/cookies#type-CookieStore) API. Diese Dokumentation wurde von [`cookies.json`](https://chromium.googlesource.com/chromium/src/+/master/chrome/common/extensions/api/cookies.json) im Chromium-Code abgeleitet.
+> Diese API basiert auf der [`chrome.cookies`](https://developer.chrome.com/docs/extensions/reference/api/cookies#type-CookieStore)-API von Chromium. Diese Dokumentation wurde aus [`cookies.json`](https://chromium.googlesource.com/chromium/src/+/main/extensions/common/api/cookies.json) im Chromium-Code abgeleitet.
 
 <!--
 // Copyright 2015 The Chromium Authors. All rights reserved.

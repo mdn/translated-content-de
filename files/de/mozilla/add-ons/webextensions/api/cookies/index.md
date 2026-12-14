@@ -2,29 +2,29 @@
 title: cookies
 slug: Mozilla/Add-ons/WebExtensions/API/cookies
 l10n:
-  sourceCommit: 09109b6f9444d22215ba330ec1e64e73980b2a6c
+  sourceCommit: 5d263f16ed54b120ac8cbf4dadcc758e1ed19472
 ---
 
-Ermöglicht Erweiterungen, Cookies zu erhalten, zu setzen und zu entfernen, sowie benachrichtigt zu werden, wenn sie sich ändern.
+Ermöglicht Erweiterungen, Cookies abzurufen, zu setzen und zu entfernen sowie über Änderungen an ihnen benachrichtigt zu werden.
 
 ## Berechtigungen
 
-Damit eine Erweiterung diese API nutzen kann, muss sie die `"cookies"` [API-Berechtigung](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions#api_permissions) in ihrer [manifest.json](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json)-Datei sowie die [Host-Berechtigungen](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions#host_permissions) für alle Sites angeben, deren Cookies sie aufrufen möchte. Die Erweiterung kann alle Cookies abrufen, setzen oder entfernen, die von einer URL gelesen, geschrieben oder gelöscht werden können, die zu den Host-Berechtigungen passt. Zum Beispiel:
+Damit eine Erweiterung diese API verwenden kann, muss sie in ihrer Datei [manifest.json](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json) die [API-Berechtigung](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions#api_permissions) `"cookies"` sowie [Host-Berechtigungen](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions#host_permissions) für alle Websites angeben, auf deren Cookies sie zugreifen möchte. Die Erweiterung kann alle Cookies abrufen, setzen oder entfernen, die von einer URL gelesen, geschrieben oder gelöscht werden können, die den Host-Berechtigungen entspricht. Zum Beispiel:
 
 - `http://*.example.com/`
   - : Eine Erweiterung mit dieser Host-Berechtigung kann:
-    - Ein nicht-sicheres Cookie für `www.example.com` mit jedem Pfad lesen.
-    - Ein sicheres oder nicht-sicheres Cookie für `www.example.com` mit jedem Pfad schreiben.
+    - Ein nicht sicheres Cookie für `www.example.com` mit einem beliebigen Pfad lesen.
+    - Ein sicheres oder nicht sicheres Cookie für `www.example.com` mit einem beliebigen Pfad schreiben.
 
     Sie kann _nicht_:
     - Ein sicheres Cookie für `www.example.com` lesen.
 
 - `http://www.example.com/`
   - : Eine Erweiterung mit dieser Host-Berechtigung kann:
-    - Ein nicht-sicheres Cookie für `www.example.com` mit jedem Pfad lesen.
-    - Ein nicht-sicheres Cookie für `.example.com` mit jedem Pfad lesen.
-    - Ein sicheres oder nicht-sicheres Cookie für `www.example.com` mit jedem Pfad schreiben.
-    - Ein sicheres oder nicht-sicheres Cookie für `.example.com` mit jedem Pfad schreiben.
+    - Ein nicht sicheres Cookie für `www.example.com` mit einem beliebigen Pfad lesen.
+    - Ein nicht sicheres Cookie für `.example.com` mit einem beliebigen Pfad lesen.
+    - Ein sicheres oder nicht sicheres Cookie für `www.example.com` mit einem beliebigen Pfad schreiben.
+    - Ein sicheres oder nicht sicheres Cookie für `.example.com` mit einem beliebigen Pfad schreiben.
 
     Sie kann _nicht_:
     - Ein Cookie für `foo.example.com` lesen oder schreiben.
@@ -32,69 +32,69 @@ Damit eine Erweiterung diese API nutzen kann, muss sie die `"cookies"` [API-Bere
 
 - `*://*.example.com/`
   - : Eine Erweiterung mit dieser Host-Berechtigung kann:
-    - Ein sicheres oder nicht-sicheres Cookie für `www.example.com` mit jedem Pfad lesen oder schreiben.
+    - Ein sicheres oder nicht sicheres Cookie für `www.example.com` mit einem beliebigen Pfad lesen oder schreiben.
 
 ## Tracking-Schutz
 
-Tracker verwenden Drittanbieter-Cookies, also Cookies, die von einer anderen Website als der aufgerufenen gesetzt werden, um die besuchten Websites zu identifizieren. Zum Beispiel:
+Tracker verwenden Cookies von Drittanbietern, also Cookies, die von einer anderen Website als der gerade besuchten gesetzt werden, um festzustellen, welche Websites Sie besuchen. Zum Beispiel:
 
-1. Sie besuchen `a-shopping-site.com`, das `ad-tracker.com` verwendet, um Werbung im Web auszuliefern. `ad-tracker.com` setzt ein Cookie, das mit der Domain `ad-tracker.com` verbunden ist. Während Sie sich auf `a-shopping-site.com` befinden, erhält `ad-tracker.com` Informationen über die von Ihnen angesehenen Produkte.
-2. Sie besuchen nun `a-news-site.com`, das `ad-tracker.com` verwendet, um Werbung auszuliefern. `ad-tracker.com` liest sein Cookie aus und nutzt die von `a-shopping-site.com` gesammelten Informationen, um zu entscheiden, welche Werbung Ihnen angezeigt wird.
+1. Sie besuchen `a-shopping-site.com`, das `ad-tracker.com` nutzt, um Werbung im Web auszuliefern. `ad-tracker.com` setzt ein Cookie, das der Domain `ad-tracker.com` zugeordnet ist. Während Sie sich auf `a-shopping-site.com` befinden, erhält `ad-tracker.com` Informationen über die Produkte, die Sie sich ansehen.
+2. Anschließend besuchen Sie `a-news-site.com`, das ebenfalls `ad-tracker.com` nutzt, um Werbung auszuliefern. `ad-tracker.com` liest sein Cookie und verwendet die auf `a-shopping-site.com` gesammelten Informationen, um zu entscheiden, welche Werbung Ihnen angezeigt wird.
 
-Firefox enthält zwei Funktionen, um Tracking zu verhindern: [dynamische Partitionierung](#speicher-partitionierung) und [First-Party-Isolation](#first-party-isolation). Diese Funktionen trennen Cookies so, dass Tracker keine Verbindung zwischen den besuchten Websites herstellen können. So kann `ad-tracker.com` im obigen Beispiel das auf `a-news-site.com` erstellte Cookie nicht sehen, wenn `a-shopping-site.com` besucht wird.
+Firefox bietet zwei Funktionen, um Tracking zu verhindern: [dynamische Partitionierung](#speicherpartitionierung) und [First-Party-Isolation](#first-party-isolation). Diese Funktionen trennen Cookies voneinander, sodass Tracker keine Verbindung zwischen besuchten Websites herstellen können. Im vorangehenden Beispiel kann `ad-tracker.com` das auf `a-news-site.com` erstellte Cookie daher nicht sehen, wenn Sie `a-shopping-site.com` besuchen.
 
-Ab Firefox 103 ist die dynamische Partitionierung die standardmäßig verwendete Funktion. Wenn der Benutzer oder eine Erweiterung jedoch die First-Party-Isolation aktiviert, hat diese Vorrang vor der dynamischen Partitionierung.
+Seit Firefox 103 wird standardmäßig die dynamische Partitionierung verwendet. Wenn jedoch der Benutzer oder eine Erweiterung die First-Party-Isolation aktiviert, hat diese Vorrang vor der dynamischen Partitionierung.
 
 > [!NOTE]
-> Wenn das private Surfen die dynamische Partitionierung nutzt, müssen Cookies beim normalen Surfen möglicherweise nicht partitioniert werden. Siehe [Status der Partitionierung in Firefox](/de/docs/Web/Privacy/Guides/State_Partitioning#status_of_partitioning_in_firefox) für Details.
+> Wenn beim privaten Surfen die dynamische Partitionierung verwendet wird, werden Cookies beim normalen Surfen möglicherweise nicht partitioniert. Weitere Informationen finden Sie unter [Status der Partitionierung in Firefox](/de/docs/Web/Privacy/Guides/State_Partitioning#status_of_partitioning_in_firefox).
 
-### Speicher-Partitionierung
+### Speicherpartitionierung
 
-Bei Verwendung der [dynamischen Partitionierung](/de/docs/Web/Privacy/Guides/State_Partitioning#dynamic_partitioning) partitioniert Firefox den Speicher, der über JavaScript-APIs zugänglich ist, nach der Top-Level-Site und bietet gleichzeitig angemessenen Zugriff auf unpartitionierten Speicher, um gängige Anwendungsfälle zu ermöglichen. Diese Funktion wird schrittweise eingeführt. Siehe [Status der Partitionierung in Firefox](/de/docs/Web/Privacy/Guides/State_Partitioning#status_of_partitioning_in_firefox) für Details zur Implementierung.
+Bei der [dynamischen Partitionierung](/de/docs/Web/Privacy/Guides/State_Partitioning#dynamic_partitioning) partitioniert Firefox den Speicher, auf den JavaScript-APIs zugreifen können, nach der jeweils übergeordneten Website. Zugleich ermöglicht Firefox, wo es für gängige Anwendungsfälle erforderlich ist, einen geeigneten Zugriff auf nicht partitionierten Speicher. Diese Funktion wird schrittweise eingeführt. Einzelheiten zur Implementierung finden Sie unter [Status der Partitionierung in Firefox](/de/docs/Web/Privacy/Guides/State_Partitioning#status_of_partitioning_in_firefox).
 
-Speicherpartitionen werden durch die URL mit Schema der Top-Level-{{Glossary("Site", "Website")}} gekennzeichnet, und wenn die dynamische Partitionierung aktiv ist, ist der Schlüsselwert über die `partitionKey.topLevelSite`-Eigenschaft in der Cookies-API verfügbar, zum Beispiel `partitionKey: {topLevelSite: "http://site"}`.
+Speicherpartitionen werden anhand der URL der übergeordneten {{Glossary("Site", "Website")}} einschließlich ihres Schemas identifiziert. Wenn die dynamische Partitionierung aktiv ist, ist dieser Schlüsselwert über die Eigenschaft `partitionKey.topLevelSite` der cookies-API verfügbar, zum Beispiel `partitionKey: {topLevelSite: "http://site"}`.
 
-Im Allgemeinen befinden sich Top-Level-Dokumente im unpartitionierten Speicher, während Drittanbieter-Iframes im partitionierten Speicher sind. Wenn kein Partitionsschlüssel bestimmt werden kann, wird der Standardwert (unpartitionierter Speicher) verwendet. Während alle HTTP(S)-Sites als Partitionsschlüssel verwendet werden können, können `moz-extension:-` URLs dies nicht. Daher verwenden Iframes in Firefox-Erweiterungsdokumenten keinen partitionierten Speicher.
+Im Allgemeinen verwenden Dokumente auf der obersten Ebene nicht partitionierten Speicher, während iframes von Drittanbietern partitionierten Speicher verwenden. Wenn kein Partitionsschlüssel ermittelt werden kann, wird standardmäßig nicht partitionierter Speicher verwendet. Beispielsweise können alle HTTP(S)-Websites als Partitionsschlüssel verwendet werden, `moz-extension:-`-URLs hingegen nicht. Daher verwenden iframes in Erweiterungsdokumenten von Firefox keinen partitionierten Speicher.
 
-Standardmäßig arbeiten {{WebExtAPIRef("cookies.get()")}}, {{WebExtAPIRef("cookies.getAll()")}}, {{WebExtAPIRef("cookies.set()")}} und {{WebExtAPIRef("cookies.remove()")}} mit Cookies im unpartitionierten Speicher. Um mit Cookies im partitionierten Speicher in diesen APIs zu arbeiten, muss `topLevelSite` im `partitionKey` gesetzt werden. Die Ausnahme ist `getAll`, bei dem die Einstellung von `partitionKey` ohne `topLevelSite` sowohl partitionierte als auch unpartitionierte Cookies zurückgibt. {{WebExtAPIRef("cookies.onChanged")}} wird für alle Cookies ausgelöst, auf die die Erweiterung zugreifen kann, einschließlich Cookies im partitionierten Speicher. Um sicherzustellen, dass das richtige Cookie geändert wird, sollten Erweiterungen den Wert von der `cookie.partitionKey`-Eigenschaft aus dem Ereignis lesen und dessen Wert an {{WebExtAPIRef("cookies.set()")}} und {{WebExtAPIRef("cookies.remove()")}} übergeben.
+Standardmäßig arbeiten {{WebExtAPIRef("cookies.get()")}}, {{WebExtAPIRef("cookies.getAll()")}}, {{WebExtAPIRef("cookies.set()")}} und {{WebExtAPIRef("cookies.remove()")}} mit Cookies im nicht partitionierten Speicher. Um mit diesen APIs auf Cookies im partitionierten Speicher zuzugreifen, muss `topLevelSite` in `partitionKey` gesetzt werden. Eine Ausnahme bildet `getAll`: Wenn `partitionKey` ohne `topLevelSite` gesetzt wird, gibt es Cookies aus partitioniertem und nicht partitioniertem Speicher zurück. {{WebExtAPIRef("cookies.onChanged")}} wird für jedes Cookie ausgelöst, auf das die Erweiterung zugreifen kann, einschließlich Cookies im partitionierten Speicher. Damit das richtige Cookie geändert wird, sollten Erweiterungen die Eigenschaft `cookie.partitionKey` aus dem Ereignis auslesen und ihren Wert an {{WebExtAPIRef("cookies.set()")}} und {{WebExtAPIRef("cookies.remove()")}} übergeben.
 
 ### First-Party-Isolation
 
-Wenn die First-Party-Isolation aktiviert ist, werden Cookies durch die Domain der ursprünglichen Seite qualifiziert, die der Benutzer besucht hat (im Wesentlichen die Domain, die dem Benutzer in der URL-Leiste angezeigt wird, auch bekannt als "First-Party-Domain").
+Wenn die First-Party-Isolation aktiviert ist, werden Cookies anhand der Domain der ursprünglich vom Benutzer besuchten Seite unterschieden (im Wesentlichen der Domain, die dem Benutzer in der Adressleiste angezeigt wird und auch als „First-Party-Domain“ bezeichnet wird).
 
-Die First-Party-Isolation kann vom Benutzer aktiviert werden, indem die Konfiguration des Browsers angepasst wird und von Erweiterungen mit der Einstellung {{WebExtAPIRef("privacy.websites","firstPartyIsolate")}} in der {{WebExtAPIRef("privacy")}} API gesetzt werden. Beachten Sie, dass die First-Party-Isolation standardmäßig im [Tor Browser](https://www.torproject.org/) aktiviert ist.
+Benutzer können die First-Party-Isolation durch Anpassung der Browserkonfiguration aktivieren. Erweiterungen können sie über die Einstellung {{WebExtAPIRef("privacy.websites","firstPartyIsolate")}} in der API {{WebExtAPIRef("privacy")}} festlegen. Beachten Sie, dass die First-Party-Isolation im [Tor Browser](https://www.torproject.org/) standardmäßig aktiviert ist.
 
-Die `cookies`-API repräsentiert die First-Party-Domain mithilfe des Attributs `firstPartyDomain`. Alle Cookies, die gesetzt werden, während die First-Party-Isolation eingeschaltet ist, haben dieses Attribut, das auf die Domain der ursprünglichen Seite gesetzt ist. In dem vorhergehenden Beispiel ist dies für ein Cookie `a-shopping-site.com` und für das andere `a-news-site.com`. Wenn die First-Party-Isolation deaktiviert ist, wird für alle Cookies, die von Websites gesetzt werden, diese Eigenschaft auf einen leeren String gesetzt.
+Die `cookies`-API stellt die First-Party-Domain über das Attribut `firstPartyDomain` dar. Bei allen Cookies, die bei aktivierter First-Party-Isolation gesetzt werden, enthält dieses Attribut die Domain der ursprünglich besuchten Seite. Im vorangehenden Beispiel ist das für das eine Cookie `a-shopping-site.com` und für das andere `a-news-site.com`. Wenn die First-Party-Isolation deaktiviert ist, ist diese Eigenschaft bei allen von Websites gesetzten Cookies eine leere Zeichenfolge.
 
-Die {{WebExtAPIRef("cookies.get()")}}, {{WebExtAPIRef("cookies.getAll()")}}, {{WebExtAPIRef("cookies.set()")}} und {{WebExtAPIRef("cookies.remove()")}} APIs akzeptieren alle eine `firstPartyDomain`-Option.
+Die APIs {{WebExtAPIRef("cookies.get()")}}, {{WebExtAPIRef("cookies.getAll()")}}, {{WebExtAPIRef("cookies.set()")}} und {{WebExtAPIRef("cookies.remove()")}} akzeptieren alle die Option `firstPartyDomain`.
 
-Wenn die First-Party-Isolation aktiviert ist, müssen Sie diese Option angeben, andernfalls schlägt der API-Aufruf fehl und gibt ein abgelehntes Promise zurück. Für `get()`, `set()` und `remove()` müssen Sie einen Zeichenfolgenwert übergeben. Für `getAll()` können Sie hier auch `null` übergeben, und dies ruft alle Cookies ab, unabhängig davon, ob sie einen nicht leeren Wert für `firstPartyDomain` haben oder nicht.
+Wenn die First-Party-Isolation aktiviert ist, müssen Sie diese Option angeben. Andernfalls schlägt der API-Aufruf fehl und gibt ein abgelehntes Promise zurück. Für `get()`, `set()` und `remove()` müssen Sie einen Zeichenfolgenwert übergeben. Bei `getAll()` können Sie hier auch `null` übergeben. Dadurch werden alle Cookies abgerufen, unabhängig davon, ob sie einen nicht leeren Wert für `firstPartyDomain` haben.
 
-Wenn die First-Party-Isolation deaktiviert ist, ist der Parameter `firstPartyDomain` optional und hat standardmäßig einen leeren String. Ein nicht-leerer String kann verwendet werden, um Cookies mit der First-Party-Isolation abzurufen oder zu ändern. Ebenso gibt das Übergeben von `null` als `firstPartyDomain` an `getAll()` alle Cookies zurück.
+Wenn die First-Party-Isolation deaktiviert ist, ist der Parameter `firstPartyDomain` optional und hat standardmäßig den Wert einer leeren Zeichenfolge. Mit einer nicht leeren Zeichenfolge können Sie Cookies mit First-Party-Isolation abrufen oder ändern. Ebenso gibt `getAll()` alle Cookies zurück, wenn `null` als `firstPartyDomain` übergeben wird.
 
 ## Typen
 
 - {{WebExtAPIRef("cookies.Cookie")}}
-  - : Repräsentiert Informationen über ein HTTP-Cookie.
+  - : Stellt Informationen über ein HTTP-Cookie dar.
 - {{WebExtAPIRef("cookies.CookieStore")}}
-  - : Repräsentiert einen Cookiespeicher im Browser.
+  - : Stellt einen Cookie-Speicher im Browser dar.
 - {{WebExtAPIRef("cookies.OnChangedCause")}}
-  - : Repräsentiert den Grund, warum sich ein Cookie geändert hat.
+  - : Gibt den Grund für die Änderung eines Cookies an.
 - {{WebExtAPIRef("cookies.SameSiteStatus")}}
-  - : Repräsentiert den Same-Site-Status des Cookies.
+  - : Stellt den Same-Site-Status des Cookies dar.
 
 ## Methoden
 
 - {{WebExtAPIRef("cookies.get()")}}
   - : Ruft Informationen über ein einzelnes Cookie ab.
 - {{WebExtAPIRef("cookies.getAll()")}}
-  - : Ruft alle Cookies ab, die einem gegebenen Filtersatz entsprechen.
+  - : Ruft alle Cookies ab, die einem bestimmten Satz von Filtern entsprechen.
 - {{WebExtAPIRef("cookies.set()")}}
-  - : Setzt ein Cookie mit den angegebenen Cookie-Daten; kann gleichwertige Cookies überschreiben, falls sie existieren.
+  - : Setzt ein Cookie mit den angegebenen Cookie-Daten; dabei können vorhandene gleichwertige Cookies überschrieben werden.
 - {{WebExtAPIRef("cookies.remove()")}}
-  - : Löscht ein Cookie nach Name.
+  - : Löscht ein Cookie anhand seines Namens.
 - {{WebExtAPIRef("cookies.getAllCookieStores()")}}
-  - : Listet alle vorhandenen Cookiespeicher auf.
+  - : Listet alle vorhandenen Cookie-Speicher auf.
 
 ## Ereignishandler
 
@@ -108,7 +108,7 @@ Wenn die First-Party-Isolation deaktiviert ist, ist der Parameter `firstPartyDom
 {{Compat}}
 
 > [!NOTE]
-> Diese API basiert auf Chromiums [`chrome.cookies`](https://developer.chrome.com/docs/extensions/reference/api/cookies) API. Diese Dokumentation stammt aus [`cookies.json`](https://chromium.googlesource.com/chromium/src/+/master/chrome/common/extensions/api/cookies.json) im Chromium-Code.
+> Diese API basiert auf der API [`chrome.cookies`](https://developer.chrome.com/docs/extensions/reference/api/cookies) von Chromium. Diese Dokumentation wurde aus [`cookies.json`](https://chromium.googlesource.com/chromium/src/+/main/extensions/common/api/cookies.json) im Chromium-Code abgeleitet.
 
 <!--
 // Copyright 2015 The Chromium Authors. All rights reserved.

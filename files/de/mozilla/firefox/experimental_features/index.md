@@ -3,27 +3,27 @@ title: Experimentelle Funktionen in Firefox
 short-title: Experimentelle Funktionen
 slug: Mozilla/Firefox/Experimental_features
 l10n:
-  sourceCommit: f329cfb8fa2861363dbd76f686f69ceef91142f0
+  sourceCommit: 4cdad53ab878d7611668cdfc83be3c3e914e35a6
 ---
 
 Diese Seite listet experimentelle und teilweise implementierte Funktionen von Firefox auf, darunter sich weiterentwickelnde oder vorgeschlagene Webplattform-Standards.
-Jeder der folgenden Einträge enthält Informationen darüber, in welchen Versionen eine Funktion enthalten ist (Nightly, Beta, Developer Edition oder Release), ob sie standardmäßig aktiviert ist und mit welcher **Einstellung** Sie die Funktion aktivieren oder konfigurieren können.
-Die Beschreibung jeder Funktion enthält außerdem Links zu relevanten [Bugzilla-Bugs](https://bugzilla.mozilla.org), mit denen die Funktion implementiert oder aktiviert wird.
-So können Sie experimentelle Funktionen ausprobieren und Feedback geben, bevor sie offiziell veröffentlicht werden.
+Jeder der folgenden Einträge enthält Informationen darüber, in welchen Versionen eine Funktion enthalten ist (Nightly, Beta, Developer Edition oder Release), ob sie standardmäßig aktiviert ist und wie die **Einstellung** heißt, mit der Sie die Funktion aktivieren oder konfigurieren können.
+Die Beschreibung jeder Funktion enthält außerdem Links zu den relevanten [Bugzilla-Fehlerberichten](https://bugzilla.mozilla.org), in denen die Funktion implementiert oder aktiviert wird.
+Mit diesen Informationen können Sie experimentelle Funktionen ausprobieren und Feedback geben, bevor sie offiziell veröffentlicht werden.
 
-Im Lebenszyklus erscheinen neue Funktionen normalerweise zuerst in [Nightly](https://www.firefox.com/en-US/channel/desktop/#nightly), wo sie für frühes Feedback und Tests häufig standardmäßig aktiviert sind.
-Wenn keine größeren Probleme auftreten, werden sie in die Vorabversionen [Beta](https://www.firefox.com/en-US/channel/desktop/#beta) und [Developer Edition](https://www.firefox.com/en-US/channel/desktop/developer/) aufgenommen. Schließlich werden freigegebene Funktionen über den Kanal [stable Release](https://www.firefox.com/en-US/) veröffentlicht.
+Im Entwicklungszyklus erscheinen neue Funktionen normalerweise zuerst in [Nightly](https://www.firefox.com/en-US/channel/desktop/#nightly), wo sie für frühes Feedback und Tests häufig standardmäßig aktiviert sind.
+Wenn keine größeren Probleme gefunden werden, werden sie in die Vorabversionen [Beta](https://www.firefox.com/en-US/channel/desktop/#beta) und [Developer Edition](https://www.firefox.com/en-US/channel/desktop/developer/) aufgenommen. Schließlich werden freigegebene Funktionen über den Kanal der [stabilen Release-Version](https://www.firefox.com/en-US/) veröffentlicht.
 Sobald eine Funktion in einer Release-Version standardmäßig aktiviert ist, gilt sie nicht mehr als experimentell und wird von dieser Seite entfernt.
 
-Um diese Funktionen zu aktivieren, geben Sie `about:config` in die Adressleiste von Firefox ein, suchen Sie nach der zugehörigen **Einstellung** und ändern Sie deren Wert. Dabei handelt es sich meist um einen Wechsel zwischen `true` und `false`.
+Um diese Funktionen zu aktivieren, geben Sie `about:config` in die Firefox-Adressleiste ein, suchen Sie nach der zugehörigen **Einstellung** und ändern Sie deren Wert. Dabei wird normalerweise zwischen `true` und `false` umgeschaltet.
 Je nach Funktion müssen Sie den Browser möglicherweise neu starten, damit die Änderung wirksam wird.
-Weitere Informationen zum Verwalten von Einstellungen in Firefox finden Sie im Hilfeartikel zum [Konfigurationseditor von Firefox](https://support.mozilla.org/en-US/kb/about-config-editor-firefox).
+Weitere Informationen zur Verwaltung von Einstellungen in Firefox finden Sie im Supportartikel zum [Firefox-Konfigurationseditor](https://support.mozilla.org/en-US/kb/about-config-editor-firefox).
 
 ## HTML
 
 ### Layout für input type="search"
 
-Das Layout für `input type="search"` wurde aktualisiert. Dadurch erscheint in einem Suchfeld ein Symbol zum Löschen, sobald jemand mit der Eingabe beginnt. Dies entspricht der Implementierung in anderen Browsern. (Weitere Informationen finden Sie unter [Firefox-Bug 558594](https://bugzil.la/558594).)
+Das Layout für `input type="search"` wurde aktualisiert. Dadurch erscheint in einem Suchfeld ein Symbol zum Löschen des Inhalts, sobald jemand mit der Eingabe beginnt. Das entspricht dem Verhalten anderer Browser. (Weitere Informationen finden Sie unter [Firefox-Bug 558594](https://bugzil.la/558594).)
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -35,9 +35,9 @@ Das Layout für `input type="search"` wurde aktualisiert. Dadurch erscheint in e
 - `layout.forms.input-type-search.enabled`
   - : Zum Aktivieren auf `true` setzen.
 
-### Anzeige von Passwörtern umschalten
+### Passwortanzeige umschalten
 
-HTML-Elemente zur Passworteingabe ([`<input type="password">`](/de/docs/Web/HTML/Reference/Elements/input/password)) enthalten ein Augensymbol, mit dem sich der Passworttext ein- und ausblenden lässt ([Firefox-Bug 502258](https://bugzil.la/502258)).
+HTML-Passworteingabeelemente ([`<input type="password">`](/de/docs/Web/HTML/Reference/Elements/input/password)) enthalten ein Augensymbol, mit dem sich der Passworttext ein- oder ausblenden lässt ([Firefox-Bug 502258](https://bugzil.la/502258)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -79,9 +79,9 @@ Das HTML-Element [`<input type="color">`](/de/docs/Web/HTML/Reference/Elements/i
 
 ### `<script type="speculationrules">`
 
-Die [Speculation Rules API](/de/docs/Web/API/Speculation_Rules_API) bietet einen Mechanismus, um die Leistung künftiger Navigationen zu verbessern. Dazu wird festgelegt, welche Ressourcen anhand von Faktoren wie dem Verhalten der Nutzer gegenüber Links vorab geladen oder gerendert werden sollen.
+Die [Speculation Rules API](/de/docs/Web/API/Speculation_Rules_API) bietet einen Mechanismus, um die Leistung künftiger Navigationen zu verbessern. Dazu wird anhand von Faktoren wie dem Verhalten der Benutzer bei Links festgelegt, welche Ressourcen vorab abgerufen oder gerendert werden sollen.
 
-Die anfängliche Unterstützung umfasste nur [`prefetch`](/de/docs/Web/HTML/Reference/Elements/script/type/speculationrules#prefetch), wobei Ressourcen durch eine [`urls`](/de/docs/Web/HTML/Reference/Elements/script/type/speculationrules#urls)-Liste und die Prioritätsstufe [`immediate`](/de/docs/Web/HTML/Reference/Elements/script/type/speculationrules#immediate) angegeben wurden. Dazu gehört auch die Unterstützung des Werts `navigational-prefetch` für die Eigenschaft [`PerformanceResourceTiming.deliveryType`](/de/docs/Web/API/PerformanceResourceTiming/deliveryType). ([Firefox-Bug 2041381](https://bugzil.la/2041381)).
+Die anfängliche Unterstützung umfasste nur [`prefetch`](/de/docs/Web/HTML/Reference/Elements/script/type/speculationrules#prefetch), wobei Ressourcen über eine [`urls`](/de/docs/Web/HTML/Reference/Elements/script/type/speculationrules#urls)-Liste und die Eagerness-Stufe [`immediate`](/de/docs/Web/HTML/Reference/Elements/script/type/speculationrules#immediate) bestimmt wurden. Dazu gehört auch die Unterstützung des Werts `navigational-prefetch` für die Eigenschaft [`PerformanceResourceTiming.deliveryType`](/de/docs/Web/API/PerformanceResourceTiming/deliveryType). ([Firefox-Bug 2041381](https://bugzil.la/2041381)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -93,9 +93,9 @@ Die anfängliche Unterstützung umfasste nur [`prefetch`](/de/docs/Web/HTML/Refe
 - `dom.speculation_rules.enabled`
   - : Zum Aktivieren auf `true` setzen.
 
-#### Mittlere Prioritätsstufe
+#### Moderate Eagerness
 
-Bei der Prioritätsstufe [`moderate`](/de/docs/Web/HTML/Reference/Elements/script/type/speculationrules#moderate) beginnt ein passendes Vorabladen, sobald der Nutzer den Mauszeiger kurz über einem Link hält (standardmäßig 200 Millisekunden). ([Firefox-Bug 2061013](https://bugzil.la/2061013)).
+Bei der Eagerness-Stufe [`moderate`](/de/docs/Web/HTML/Reference/Elements/script/type/speculationrules#moderate) beginnt ein passender Vorabruf, sobald der Benutzer den Mauszeiger kurz über einen Link hält (standardmäßig 200 Millisekunden). ([Firefox-Bug 2061013](https://bugzil.la/2061013)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -109,7 +109,7 @@ Bei der Prioritätsstufe [`moderate`](/de/docs/Web/HTML/Reference/Elements/scrip
 
 #### Speculation-Rules-Header
 
-Der HTTP-Antwortheader {{httpheader("Speculation-Rules")}} listet die URLs externer Dateien mit Speculation Rules auf und bietet damit eine Alternative zu einem Inline-Element `<script type="speculationrules">`. Der Header gilt nur für Dokumente auf oberster Ebene, und jede Datei muss mit dem MIME-Typ `application/speculationrules+json` bereitgestellt werden. ([Firefox-Bug 2020709](https://bugzil.la/2020709)).
+Der HTTP-Antwortheader {{httpheader("Speculation-Rules")}} listet die URLs externer Dateien mit Spekulationsregeln auf und bietet damit eine Alternative zu einem Inline-Element `<script type="speculationrules">`. Der Header gilt nur für Top-Level-Dokumente. Jede Datei muss mit dem MIME-Typ `application/speculationrules+json` bereitgestellt werden. ([Firefox-Bug 2020709](https://bugzil.la/2020709)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -121,9 +121,9 @@ Der HTTP-Antwortheader {{httpheader("Speculation-Rules")}} listet die URLs exter
 - `dom.speculation_rules.enabled`
   - : Zum Aktivieren auf `true` setzen.
 
-### Lazy Loading für Video und Audio
+### Verzögertes Laden von Video und Audio
 
-Das Attribut `loading` der Elemente {{HTMLElement("video", "", "#loading")}} und {{HTMLElement("audio", "", "#loading")}} sowie die entsprechende Eigenschaft [`HTMLMediaElement.loading`](/de/docs/Web/API/HTMLMediaElement/loading) werden jetzt unterstützt. Bei `loading="lazy"` verschiebt der Browser das Laden des Mediums und des Vorschaubilds des Videos sowie den Start der `autoplay`-Wiedergabe, bis sich das Element in der Nähe des Viewports befindet. ([Firefox-Bug 2005072](https://bugzil.la/2005072)).
+Das Attribut `loading` der Elemente {{HTMLElement("video", "", "#loading")}} und {{HTMLElement("audio", "", "#loading")}} sowie die es widerspiegelnde Eigenschaft [`HTMLMediaElement.loading`](/de/docs/Web/API/HTMLMediaElement/loading) werden jetzt unterstützt. Mit `loading="lazy"` verschiebt der Browser das Laden des Mediums und des Vorschaubilds des Videos sowie den Beginn der `autoplay`-Wiedergabe, bis sich das Element in der Nähe des Viewports befindet. ([Firefox-Bug 2005072](https://bugzil.la/2005072)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -139,7 +139,7 @@ Das Attribut `loading` der Elemente {{HTMLElement("video", "", "#loading")}} und
 
 ### `circle()` und `ellipse()` erlauben die Schlüsselwörter `farthest-corner` und `closest-corner`
 
-Die Schlüsselwörter `farthest-corner` und `closest-corner` können jetzt verwendet werden, um die Radien der CSS-Grundformen [`ellipse()`](/de/docs/Web/CSS/Reference/Values/basic-shape/ellipse) und [`circle()`](/de/docs/Web/CSS/Reference/Values/basic-shape/circle) anzugeben.
+Die Schlüsselwörter `farthest-corner` und `closest-corner` können jetzt verwendet werden, um die Radien der grundlegenden CSS-Formen [`ellipse()`](/de/docs/Web/CSS/Reference/Values/basic-shape/ellipse) und [`circle()`](/de/docs/Web/CSS/Reference/Values/basic-shape/circle) anzugeben.
 (Weitere Informationen finden Sie unter [Firefox-Bug 2037673](https://bugzil.la/2037673).)
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
@@ -152,9 +152,9 @@ Die Schlüsselwörter `farthest-corner` und `closest-corner` können jetzt verwe
 - `layout.css.ellipse-corners.enabled`
   - : Zum Aktivieren auf `true` setzen.
 
-### Hexadezimalfelder zur Anzeige unerwarteter Steuerzeichen
+### Hexadezimalfelder zur Darstellung unerwarteter Steuerzeichen
 
-Diese Funktion stellt Steuerzeichen (Unicode-Kategorie Cc) mit Ausnahme von _Tabulator_ (`U+0009`), _Zeilenvorschub_ (`U+000A`), _Seitenvorschub_ (`U+000C`) und _Wagenrücklauf_ (`U+000D`) als Hexadezimalfeld dar, wenn sie unerwartet auftreten. (Weitere Informationen finden Sie unter [Firefox-Bug 1099557](https://bugzil.la/1099557).)
+Diese Funktion stellt Steuerzeichen (Unicode-Kategorie Cc) außer _Tabulator_ (`U+0009`), _Zeilenvorschub_ (`U+000A`), _Seitenvorschub_ (`U+000C`) und _Wagenrücklauf_ (`U+000D`) als Hexadezimalfelder dar, wenn sie an einer Stelle auftreten, an der sie nicht erwartet werden. (Weitere Informationen finden Sie unter [Firefox-Bug 1099557](https://bugzil.la/1099557).)
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -168,7 +168,7 @@ Diese Funktion stellt Steuerzeichen (Unicode-Kategorie Cc) mit Ausnahme von _Tab
 
 ### Eigenschaft initial-letter
 
-Die CSS-Eigenschaft {{cssxref("initial-letter")}} ist Teil der Spezifikation [CSS Inline Layout](https://drafts.csswg.org/css-inline/) und ermöglicht es Ihnen festzulegen, wie abgesenkte, erhöhte und eingerückte Initialen dargestellt werden. (Weitere Informationen finden Sie unter [Firefox-Bug 1223880](https://bugzil.la/1223880).)
+Die CSS-Eigenschaft {{cssxref("initial-letter")}} ist Teil der Spezifikation [CSS Inline Layout](https://drafts.csswg.org/css-inline/) und ermöglicht es Ihnen festzulegen, wie Initialbuchstaben dargestellt werden, die nach unten, nach oben oder in den Textblock hinein versetzt sind. (Weitere Informationen finden Sie unter [Firefox-Bug 1223880](https://bugzil.la/1223880).)
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -182,7 +182,7 @@ Die CSS-Eigenschaft {{cssxref("initial-letter")}} ist Teil der Spezifikation [CS
 
 ### Funktion fit-content()
 
-Die Funktion [`fit-content()`](/de/docs/Web/CSS/Reference/Values/fit-content_function) bei der Verwendung mit {{cssxref("width")}} und anderen Größeneigenschaften. Für die Größenbestimmung von Tracks in CSS Grid Layout wird diese Funktion bereits umfassend unterstützt. (Weitere Informationen finden Sie unter [Firefox-Bug 1312588](https://bugzil.la/1312588).)
+Die Funktion [`fit-content()`](/de/docs/Web/CSS/Reference/Values/fit-content_function) kann für {{cssxref("width")}} und andere Größen-Eigenschaften verwendet werden. Für die Größe von Tracks im CSS-Grid-Layout wird diese Funktion bereits umfassend unterstützt. (Weitere Informationen finden Sie unter [Firefox-Bug 1312588](https://bugzil.la/1312588).)
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -194,9 +194,9 @@ Die Funktion [`fit-content()`](/de/docs/Web/CSS/Reference/Values/fit-content_fun
 - `layout.css.fit-content-function.enabled`
   - : Zum Aktivieren auf `true` setzen.
 
-### Media-Feature prefers-reduced-transparency
+### Medienmerkmal prefers-reduced-transparency
 
-Mit dem CSS-Media-Feature {{cssxref("@media/prefers-reduced-transparency")}} können Sie erkennen, ob ein Nutzer auf seinem Gerät eine Einstellung aktiviert hat, die transparente oder durchscheinende Ebeneneffekte minimiert.
+Mit dem CSS-Medienmerkmal {{cssxref("@media/prefers-reduced-transparency")}} können Sie erkennen, ob ein Benutzer auf seinem Gerät die Einstellung aktiviert hat, mit der transparente oder halbtransparente Ebeneneffekte reduziert werden.
 Weitere Informationen finden Sie unter [Firefox-Bug 1736914](https://bugzil.la/1736914).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
@@ -209,9 +209,9 @@ Weitere Informationen finden Sie unter [Firefox-Bug 1736914](https://bugzil.la/1
 - `layout.css.prefers-reduced-transparency.enabled`
   - : Zum Aktivieren auf `true` setzen.
 
-### Media-Feature inverted-colors
+### Medienmerkmal inverted-colors
 
-Mit dem CSS-Media-Feature {{cssxref("@media/inverted-colors")}} können Sie erkennen, ob ein User Agent oder das zugrunde liegende Betriebssystem Farben invertiert.
+Mit dem CSS-Medienmerkmal {{cssxref("@media/inverted-colors")}} können Sie erkennen, ob ein User Agent oder das zugrunde liegende Betriebssystem Farben invertiert.
 Weitere Informationen finden Sie unter [Firefox-Bug 1794628](https://bugzil.la/1794628).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
@@ -226,9 +226,9 @@ Weitere Informationen finden Sie unter [Firefox-Bug 1794628](https://bugzil.la/1
 
 ### Transform-Eigenschaften mit Herstellerpräfix
 
-Die mit `-moz-` präfigierten Eigenschaften für [CSS-Transformationen](/de/docs/Web/CSS/Guides/Transforms) können deaktiviert werden, indem die Einstellung `layout.css.prefixes.transforms` auf `false` gesetzt wird. Sie sollen deaktiviert werden, sobald die standardisierten CSS-Zoom-Eigenschaften ausreichend unterstützt werden. ([Firefox-Bug 1886134](https://bugzil.la/1886134), [Firefox-Bug 1855763](https://bugzil.la/1855763)).
+Die [CSS-Transform-Eigenschaften](/de/docs/Web/CSS/Guides/Transforms) mit dem Präfix `-moz-` können deaktiviert werden, indem die Einstellung `layout.css.prefixes.transforms` auf `false` gesetzt wird. Sie sollen deaktiviert werden, sobald die standardisierten CSS-Zoom-Eigenschaften ausreichend unterstützt werden. ([Firefox-Bug 1886134](https://bugzil.la/1886134), [Firefox-Bug 1855763](https://bugzil.la/1855763)).
 
-Konkret deaktiviert diese Einstellung die folgenden präfigierten Eigenschaften:
+Diese Einstellung deaktiviert konkret die folgenden Eigenschaften mit Präfix:
 
 - `-moz-backface-visibility`
 - `-moz-perspective`
@@ -249,7 +249,7 @@ Konkret deaktiviert diese Einstellung die folgenden präfigierten Eigenschaften:
 
 ### Symmetrisches `letter-spacing`
 
-Die CSS-Eigenschaft {{cssxref("letter-spacing")}} verteilt den angegebenen Zeichenabstand jetzt gleichmäßig auf beide Seiten jedes Zeichens. Das unterscheidet sich vom bisherigen Verhalten, bei dem der Abstand hauptsächlich auf einer Seite hinzugefügt wird. Dieser Ansatz kann die Abstände im Text verbessern, insbesondere bei Text mit gemischten Schreibrichtungen.
+Die CSS-Eigenschaft {{cssxref("letter-spacing")}} verteilt den angegebenen Zeichenabstand jetzt gleichmäßig auf beide Seiten jedes Zeichens. Das unterscheidet sich vom bisherigen Verhalten, bei dem der Abstand hauptsächlich auf einer Seite hinzugefügt wird. Dieser Ansatz kann die Textabstände verbessern, insbesondere bei Text mit gemischten Schreibrichtungen.
 ([Firefox-Bug 1891446](https://bugzil.la/1891446)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
@@ -264,12 +264,12 @@ Die CSS-Eigenschaft {{cssxref("letter-spacing")}} verteilt den angegebenen Zeich
 
 ### Pseudoelemente nach elementbasierten Pseudoelementen zulassen
 
-Die Arbeit daran hat begonnen, [Pseudoelemente](/de/docs/Web/CSS/Reference/Selectors/Pseudo-elements) wie {{cssxref("::first-letter")}} und {{cssxref("::before")}} an [elementbasierte Pseudoelemente](/de/docs/Web/CSS/Reference/Selectors/Pseudo-elements#element-backed_pseudo-elements) wie {{cssxref("::details-content")}} und {{cssxref("::file-selector-button")}} anzuhängen.
+Es wurde damit begonnen, das Anhängen von [Pseudoelementen](/de/docs/Web/CSS/Reference/Selectors/Pseudo-elements) wie {{cssxref("::first-letter")}} und {{cssxref("::before")}} an [elementbasierte Pseudoelemente](/de/docs/Web/CSS/Reference/Selectors/Pseudo-elements#element-backed_pseudo-elements) wie {{cssxref("::details-content")}} und {{cssxref("::file-selector-button")}} zu ermöglichen.
 
-Dadurch können Nutzer beispielsweise den ersten Buchstaben des Elements {{htmlElement("details")}} mit dem CSS-Selektor `::details-content::first-letter` gestalten oder mit dem CSS-Selektor `::file-selector-button::before` Inhalt vor einem {{HTMLElement("input") }} mit [`type="file"`](/de/docs/Web/HTML/Reference/Elements/input/file) hinzufügen.
+Dadurch können Benutzer beispielsweise mit dem CSS-Selektor `::details-content::first-letter` den ersten Buchstaben eines {{htmlElement("details")}}-Elements gestalten oder mit dem CSS-Selektor `::file-selector-button::before` Inhalt vor einem {{HTMLElement("input") }}-Element mit [`type="file"`](/de/docs/Web/HTML/Reference/Elements/input/file) einfügen.
 
 Derzeit kann nur die Unterstützung für `::details-content::first-letter` mit `@supports(::details-content::first-letter)` geprüft werden.
-Das Pseudoelement `::file-selector-button` ist noch nicht als elementbasiertes Pseudoelement gekennzeichnet, sodass es keine Möglichkeit gibt, dies zu prüfen.
+Das Pseudoelement `::file-selector-button` ist noch nicht als elementbasiertes Pseudoelement gekennzeichnet. Daher lässt sich diese Unterstützung nicht prüfen.
 ([Firefox-Bug 1953557](https://bugzil.la/1953557), [Firefox-Bug 1941406](https://bugzil.la/1941406)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
@@ -281,7 +281,7 @@ Das Pseudoelement `::file-selector-button` ist noch nicht als elementbasiertes P
 
 ### `@custom-media`-At-Regel
 
-Die CSS-At-Regel {{cssxref("@custom-media")}} definiert Aliase für lange oder komplexe Media Queries. Statt dieselbe fest codierte `<media-query-list>` in mehreren `@media`-At-Regeln zu wiederholen, kann sie einmal in einer `@custom-media`-At-Regel definiert und bei Bedarf im gesamten Stylesheet referenziert werden. ([Firefox-Bug 1744292](https://bugzil.la/1744292)).
+Die CSS-At-Regel {{cssxref("@custom-media")}} definiert Aliase für lange oder komplexe Medienabfragen. Statt dieselbe fest codierte `<media-query-list>` in mehreren `@media`-At-Regeln zu wiederholen, können Sie sie einmal in einer `@custom-media`-At-Regel definieren und bei Bedarf im gesamten Stylesheet darauf verweisen. ([Firefox-Bug 1744292](https://bugzil.la/1744292)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -295,7 +295,7 @@ Die CSS-At-Regel {{cssxref("@custom-media")}} definiert Aliase für lange oder k
 
 ### Wert `base-select` für die CSS-Eigenschaft `appearance`
 
-Mit dem Wert [`base-select`](/de/docs/Web/CSS/Reference/Properties/appearance#base-select) für die CSS-Eigenschaft {{cssxref("appearance")}}, der nur für das Element {{htmlelement("select")}} und das Pseudoelement {{cssxref("::picker()", "::picker(select)")}} relevant ist, können Sie diese vollständig gestalten. Derzeit wird nur die Gestaltung des Elements `<select>` unterstützt. Die Gestaltung des Pseudoelements `::picker(select)` wird in künftigen Versionen hinzugefügt. Diese Funktion ist Teil der Arbeit an [anpassbaren Select-Elementen](/de/docs/Learn_web_development/Extensions/Forms/Customizable_select). Für ihre Verwendung müssen zwei Einstellungen aktiviert werden. ([Firefox-Bug 1974787](https://bugzil.la/1974787)).
+Der Wert [`base-select`](/de/docs/Web/CSS/Reference/Properties/appearance#base-select) für die CSS-Eigenschaft {{cssxref("appearance")}} ist nur für das Element {{htmlelement("select")}} und das Pseudoelement {{cssxref("::picker()", "::picker(select)")}} relevant und ermöglicht es Ihnen, diese vollständig zu gestalten. Derzeit wird nur die Gestaltung des `<select>`-Elements unterstützt. Die Gestaltung des Pseudoelements `::picker(select)` wird in künftigen Versionen ergänzt. Diese Funktion ist Teil der Arbeiten an [anpassbaren Select-Elementen](/de/docs/Learn_web_development/Extensions/Forms/Customizable_select). Für ihre Verwendung müssen zwei Einstellungen aktiviert werden. ([Firefox-Bug 1974787](https://bugzil.la/1974787)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -311,8 +311,8 @@ Mit dem Wert [`base-select`](/de/docs/Web/CSS/Reference/Properties/appearance#ba
 
 ### Absolut positionierte Elemente in mehrspaltigen Containern und beim Drucken
 
-Absolut positionierte Elemente in [mehrspaltigen Containern](/de/docs/Web/CSS/Guides/Multicol_layout) und beim Drucken werden jetzt korrekt positioniert und fragmentiert.
-Dies verbessert die Interoperabilität mit anderen Browsern und verhindert Layoutprobleme wie überlappenden Text oder den Verlust von Inhalten.
+Absolut positionierte Elemente innerhalb von [mehrspaltigen Containern](/de/docs/Web/CSS/Guides/Multicol_layout) und beim Drucken werden jetzt korrekt positioniert und aufgeteilt.
+Das verbessert die Interoperabilität mit anderen Browsern und verhindert Layoutprobleme wie überlappenden Text oder verlorene Inhalte.
 ([Firefox-Bug 2018797](https://bugzil.la/2018797)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
@@ -325,9 +325,9 @@ Dies verbessert die Interoperabilität mit anderen Browsern und verhindert Layou
 - `layout.abspos.fragmentainer-aware-positioning.enabled`
   - : Zum Aktivieren auf `true` setzen.
 
-### Bereichssyntax in `@container style()`-Abfragen
+### Bereichssyntax für `@container style()`-Abfragen
 
-Abfragen mit [`style()`](/de/docs/Web/CSS/Guides/Containment/Container_size_and_style_queries#container_style_queries) in der CSS-At-Regel [`@container`](/de/docs/Web/CSS/Reference/At-rules/@container) unterstützen jetzt die _Bereichssyntax_. Damit können Sie prüfen, ob ein Container eine gültige benutzerdefinierte CSS-Eigenschaft besitzt, deren Wert mit Vergleichsoperatoren wie `>`, `<`, `>=` und `<=` vergleichen und entsprechend Stile auf seine Kindelemente anwenden. ([Firefox-Bug 2024601](https://bugzil.la/2024601)).
+[`style()`](/de/docs/Web/CSS/Guides/Containment/Container_size_and_style_queries#container_style_queries)-Abfragen der CSS-At-Regel [`@container`](/de/docs/Web/CSS/Reference/At-rules/@container) unterstützen jetzt die _Bereichssyntax_. Damit können Sie prüfen, ob ein Container eine gültige benutzerdefinierte CSS-Eigenschaft besitzt, deren Wert mit Vergleichsoperatoren wie `>`, `<`, `>=` und `<=` vergleichen und entsprechend Stile auf seine Kindelemente anwenden. ([Firefox-Bug 2024601](https://bugzil.la/2024601)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -341,7 +341,7 @@ Abfragen mit [`style()`](/de/docs/Web/CSS/Guides/Containment/Container_size_and_
 
 ### Attribute externer Ressourcen aktualisieren
 
-Die CSS-Eigenschaft {{cssxref("link-parameters")}} und die CSS-Funktion {{cssxref("param")}} werden jetzt unterstützt. Damit können Attribute externer Ressourcen, etwa von SVGs, aktualisiert werden, deren Attribute mit der CSS-Funktion {{cssxref("env")}} gesetzt wurden. So kann eine einzige externe Ressource verwendet werden, statt mehrere Varianten zu erstellen, die sich nur in Farben oder anderen Werten unterscheiden. ([Firefox-Bug 2046153](https://bugzil.la/2046153)).
+Die CSS-Eigenschaft {{cssxref("link-parameters")}} und die CSS-Funktion {{cssxref("param")}} werden jetzt unterstützt. Damit können Benutzer Attribute externer Ressourcen, etwa von SVGs, aktualisieren, deren Attribute mit der CSS-Funktion {{cssxref("env")}} festgelegt wurden. So kann eine einzige externe Ressource verwendet werden, statt mehrere Varianten zu erstellen, die sich nur in Farben oder anderen Werten unterscheiden. ([Firefox-Bug 2046153](https://bugzil.la/2046153)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -355,7 +355,7 @@ Die CSS-Eigenschaft {{cssxref("link-parameters")}} und die CSS-Funktion {{cssxre
 
 ### Inhalte mit `line-clamp` abschneiden
 
-Die CSS-Eigenschaft {{cssxref("line-clamp")}} funktioniert jetzt ohne das Herstellerpräfix `-webkit-`, unterstützt derzeit jedoch die Werte `no-ellipsis` und `<string>` nicht. ([Firefox-Bug 2042986](https://bugzil.la/2042986)).
+Die CSS-Eigenschaft {{cssxref("line-clamp")}} funktioniert jetzt ohne das Herstellerpräfix `-webkit-`. In diesem Entwicklungsstadium unterstützt sie allerdings noch nicht die Werte `no-ellipsis` und `<string>`. ([Firefox-Bug 2042986](https://bugzil.la/2042986)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -369,7 +369,7 @@ Die CSS-Eigenschaft {{cssxref("line-clamp")}} funktioniert jetzt ohne das Herste
 
 ### Prozentwerte für `text-decoration-inset`
 
-Die CSS-Eigenschaft {{cssxref("text-decoration-inset")}} unterstützt jetzt Prozentwerte. Der Prozentwert gibt die Größe des Einzugs als Prozentsatz der Inline-Größe der dekorierten Box oder jedes einzelnen Box-Fragments an, abhängig vom Wert von {{cssxref("box-decoration-break")}}. ([Firefox-Bug 2044602](https://bugzil.la/2044602)).
+Die CSS-Eigenschaft {{cssxref("text-decoration-inset")}} unterstützt jetzt Prozentwerte. Der Prozentwert gibt die Größe des Einzugs als Prozentsatz der Inline-Größe der dekorierten Box oder jedes einzelnen Boxfragments an, abhängig vom Wert von {{cssxref("box-decoration-break")}}. ([Firefox-Bug 2044602](https://bugzil.la/2044602)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -398,7 +398,7 @@ Mit der Funktion `named-feature()` in der At-Regel {{cssxref("@supports")}} kön
 
 ### `corner-shape`-Eigenschaften
 
-Die Kurzschreibweise {{cssxref("corner-shape")}} und die zugehörigen einzelnen Eigenschaften werden jetzt in Nightly unterstützt. Mit diesen Eigenschaften können Sie Eckenformen durch einen der Schlüsselwortwerte von {{cssxref("corner-shape-value")}} oder durch die Funktion {{cssxref("superellipse")}} anpassen.
+Die Kurzform-Eigenschaft {{cssxref("corner-shape")}} und die zugehörigen Einzeleigenschaften werden jetzt in Nightly unterstützt. Mit diesen Eigenschaften können Sie die Form von Ecken mithilfe eines Schlüsselwortwerts von {{cssxref("corner-shape-value")}} oder der Funktion {{cssxref("superellipse")}} anpassen.
 ([Firefox-Bug 2070927](https://bugzil.la/2070927)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
@@ -413,7 +413,7 @@ Die Kurzschreibweise {{cssxref("corner-shape")}} und die zugehörigen einzelnen 
 
 ### Eigenschaft `margin-trim`
 
-Die Eigenschaft {{cssxref("margin-trim")}} wird jetzt in Nightly für Blockcontainer unterstützt. Sie entfernt die Außenabstände von Kindelementen entlang der Blockachse am Anfang, am Ende oder an beiden Rändern des Containers, während die Abstände zwischen Geschwisterelementen erhalten bleiben.
+Die Eigenschaft {{cssxref("margin-trim")}} wird jetzt in Nightly für Blockcontainer unterstützt. Sie entfernt die Außenabstände von Kindelementen entlang der Blockachse am Anfang, am Ende oder an beiden Kanten des Containers, während die Außenabstände zwischen Geschwisterelementen erhalten bleiben.
 ([Firefox-Bug 2051240](https://bugzil.la/2051240)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
@@ -430,13 +430,13 @@ Die Eigenschaft {{cssxref("margin-trim")}} wird jetzt in Nightly für Blockconta
 
 Der Wert {{cssxref("quotes", "match-parent", "#match-parent")}} der CSS-Eigenschaft {{cssxref("quotes")}} wird jetzt in Nightly unterstützt.
 
-Dieser Wert bewirkt, dass ein Element dieselben Paare von Anführungszeichen wie sein Elternelement verwendet.
-Wenn der Wert `quotes` des Elternelements eine explizite Liste von Paaren ist, verwendet das Element Anführungszeichen aus dieser Liste.
-Wenn der Wert `auto` ist, verwendet das Element die für die Sprache des Elternelements vorgesehenen Anführungszeichen.
-Welches öffnende und schließende Paar verwendet wird, hängt von der Verschachtelungsebene des Zitats ab.
+Durch diesen Wert verwendet ein Element dieselben Anführungszeichenpaare wie sein Elternelement.
+Wenn der `quotes`-Wert des Elternelements eine ausdrückliche Liste von Paaren ist, verwendet das Element Anführungszeichen aus dieser Liste.
+Ist der Wert `auto`, verwendet das Element die Anführungszeichen für die Sprache des Elternelements.
+Welches Paar öffnender und schließender Anführungszeichen verwendet wird, hängt von der Verschachtelungstiefe des Zitats ab.
 
 Die Standardstile von Firefox für verschachtelte {{htmlelement("q")}}-Elemente verwenden diesen Wert.
-Dadurch verwendet ein verschachteltes Zitat automatisch denselben Anführungszeichenstil wie das äußere Zitat, selbst wenn das verschachtelte Zitat in einer anderen Sprache verfasst ist.
+Dadurch verwendet ein verschachteltes Zitat automatisch denselben Anführungszeichenstil wie das äußere Zitat, selbst wenn es in einer anderen Sprache verfasst ist.
 ([Firefox-Bug 1752382](https://bugzil.la/1752382)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
@@ -451,7 +451,7 @@ Dadurch verwendet ein verschachteltes Zitat automatisch denselben Anführungszei
 
 ### Eigenschaft `text-autospace-size`
 
-Die Eigenschaft {{cssxref("text-autospace-size")}} wird jetzt in Nightly unterstützt. Sie legt fest, wie viel Abstand {{cssxref("text-autospace")}} zwischen chinesischen, japanischen oder koreanischen (CJK) Zeichen und Nicht-CJK-Zeichen einfügt.
+Die Eigenschaft {{cssxref("text-autospace-size")}} wird jetzt in Nightly unterstützt. Sie legt fest, wie viel Abstand {{cssxref("text-autospace")}} zwischen chinesischen, japanischen und koreanischen Zeichen (CJK) und Nicht-CJK-Zeichen einfügt.
 ([Firefox-Bug 2086765](https://bugzil.la/2086765)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
@@ -466,7 +466,7 @@ Die Eigenschaft {{cssxref("text-autospace-size")}} wird jetzt in Nightly unterst
 
 ### `prefers-color-scheme` berücksichtigt `<meta name="color-scheme">`
 
-Das Media-Feature {{cssxref("@media/prefers-color-scheme", "prefers-color-scheme")}} berücksichtigt das durch ein Element [`<meta name="color-scheme">`](/de/docs/Web/HTML/Reference/Elements/meta/name/color-scheme) deklarierte Farbschema, wenn das Element genau ein Farbschema angibt. Das ermöglicht eine bessere Auswahl von Bildern und Videos anhand des Farbschemas. Außerdem lassen sich Umschalter zwischen Farbschemata einfacher implementieren.
+Das Medienmerkmal {{cssxref("@media/prefers-color-scheme", "prefers-color-scheme")}} berücksichtigt das von einem [`<meta name="color-scheme">`](/de/docs/Web/HTML/Reference/Elements/meta/name/color-scheme)-Element angegebene Farbschema, wenn das Element genau ein Farbschema angibt. Dies ermöglicht eine bessere Auswahl von Bildern und Videos passend zum Farbschema. Außerdem lassen sich Umschalter für Designs damit leichter implementieren.
 ([Firefox-Bug 2085572](https://bugzil.la/2085572)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
@@ -496,7 +496,7 @@ Die CSS-Funktion {{cssxref("random-item")}} wählt zufällig einen Wert aus eine
 
 ### CSS-Funktion `ident()`
 
-Die CSS-Funktion {{cssxref("ident_function", "ident()")}} fügt eine oder mehrere Zeichenfolgen, Ganzzahlen und Bezeichner zu einem einzigen CSS-Bezeichner zusammen, beispielsweise um aus einem Wert von {{cssxref("var()")}} oder {{cssxref("attr()")}} einen Namen zu bilden. Sie kann in Werten von CSS-Eigenschaften verwendet werden, die einen Bezeichner akzeptieren. ([Firefox-Bug 2088337](https://bugzil.la/2088337)).
+Die CSS-Funktion {{cssxref("ident_function", "ident()")}} fügt eine oder mehrere Zeichenfolgen, Ganzzahlen und Bezeichner zu einem einzigen CSS-Bezeichner zusammen, beispielsweise um aus einem Wert von {{cssxref("var()")}} oder {{cssxref("attr()")}} einen Namen zu bilden. Sie kann in CSS-Eigenschaftswerten verwendet werden, die einen Bezeichner zulassen. ([Firefox-Bug 2088337](https://bugzil.la/2088337)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -510,7 +510,7 @@ Die CSS-Funktion {{cssxref("ident_function", "ident()")}} fügt eine oder mehrer
 
 ### CSS-Funktion `inherit()`
 
-Die CSS-Funktion [`inherit()`](/de/docs/Web/CSS/Reference/Values/inherit_function) gibt den berechneten Wert einer [benutzerdefinierten Eigenschaft](/de/docs/Web/CSS/Reference/Properties/--*) des Elternelements zurück und akzeptiert optional einen Fallback-Wert. Damit lässt sich aus dem Wert des Elternelements oder dem Fallback-Wert ein neuer Wert ableiten, beispielsweise indem `inherit()` in `calc()` verschachtelt wird.
+Die CSS-Funktion [`inherit()`](/de/docs/Web/CSS/Reference/Values/inherit_function) gibt den berechneten Wert einer [benutzerdefinierten Eigenschaft](/de/docs/Web/CSS/Reference/Properties/--*) des Elternelements zurück und akzeptiert einen optionalen Ersatzwert. Dadurch lässt sich aus dem Wert des Elternelements oder dem Ersatzwert ein neuer Wert ableiten, beispielsweise indem `inherit()` innerhalb von `calc()` verschachtelt wird.
 ([Firefox-Bug 2091710](https://bugzil.la/2091710)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
@@ -525,13 +525,13 @@ Die CSS-Funktion [`inherit()`](/de/docs/Web/CSS/Reference/Values/inherit_functio
 
 ## SVG
 
-**In diesem Veröffentlichungszyklus gibt es keine experimentellen Funktionen.**
+**In diesem Release-Zyklus gibt es keine experimentellen Funktionen.**
 
 ## MathML
 
 ### `href` für andere MathML-Elemente als `<a>` deaktivieren
 
-Wenn diese Funktion aktiviert ist, erzeugt das globale Attribut [`href`](/de/docs/Web/MathML/Reference/Global_attributes/href) auf anderen MathML-Elementen als `<a>` keinen Hyperlink mehr. Damit entspricht Firefox der [MathML-Core-Spezifikation](https://w3c.github.io/mathml-core/#the-a-element), die Hyperlinks nur für das Element `<a>` definiert. ([Firefox-Bug 2026848](https://bugzil.la/2026848)).
+Wenn diese Funktion aktiviert ist, erstellt das globale Attribut [`href`](/de/docs/Web/MathML/Reference/Global_attributes/href) auf anderen MathML-Elementen als `<a>` keinen Hyperlink mehr. Damit entspricht Firefox der [MathML-Core-Spezifikation](https://w3c.github.io/mathml-core/#the-a-element), die Hyperlinks nur für das Element `<a>` definiert. ([Firefox-Bug 2026848](https://bugzil.la/2026848)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -543,9 +543,9 @@ Wenn diese Funktion aktiviert ist, erzeugt das globale Attribut [`href`](/de/doc
 - `mathml.href_link_on_non_anchor_element.disabled`
   - : Zum Aktivieren auf `true` setzen.
 
-### Interface `MathMLAnchorElement` implementieren
+### Schnittstelle `MathMLAnchorElement` implementieren
 
-Wenn diese Funktion aktiviert ist, wird das MathML-Element [`<a>`](/de/docs/Web/MathML/Reference/Element/a) im DOM korrekt durch das Interface [`MathMLAnchorElement`](/de/docs/Web/API/MathMLAnchorElement) statt durch das generische Interface [`MathMLElement`](/de/docs/Web/API/MathMLElement) repräsentiert. ([Firefox-Bug 2059312](https://bugzil.la/2059312)).
+Wenn diese Funktion aktiviert ist, wird das MathML-Element [`<a>`](/de/docs/Web/MathML/Reference/Element/a) im DOM korrekt durch die Schnittstelle [`MathMLAnchorElement`](/de/docs/Web/API/MathMLAnchorElement) statt durch die allgemeine Schnittstelle [`MathMLElement`](/de/docs/Web/API/MathMLElement) repräsentiert. ([Firefox-Bug 2059312](https://bugzil.la/2059312)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -559,7 +559,7 @@ Wenn diese Funktion aktiviert ist, wird das MathML-Element [`<a>`](/de/docs/Web/
 
 ### Neue Eigenschaften von `MathMLAnchorElement`
 
-Das Interface [`MathMLAnchorElement`](/de/docs/Web/API/MathMLAnchorElement) unterstützt jetzt die Eigenschaften [`download`](/de/docs/Web/API/MathMLAnchorElement/download), [`ping`](/de/docs/Web/API/MathMLAnchorElement/ping), [`rel`](/de/docs/Web/API/MathMLAnchorElement/rel), [`relList`](/de/docs/Web/API/MathMLAnchorElement/relList) und [`referrerPolicy`](/de/docs/Web/API/MathMLAnchorElement/referrerPolicy). ([Firefox-Bug 2064612](https://bugzil.la/2064612)).
+Die Schnittstelle [`MathMLAnchorElement`](/de/docs/Web/API/MathMLAnchorElement) unterstützt jetzt die Eigenschaften [`download`](/de/docs/Web/API/MathMLAnchorElement/download), [`ping`](/de/docs/Web/API/MathMLAnchorElement/ping), [`rel`](/de/docs/Web/API/MathMLAnchorElement/rel), [`relList`](/de/docs/Web/API/MathMLAnchorElement/relList) und [`referrerPolicy`](/de/docs/Web/API/MathMLAnchorElement/referrerPolicy). ([Firefox-Bug 2064612](https://bugzil.la/2064612)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -587,13 +587,13 @@ Dazu gehören alle Instanzmethoden von `Intl.Locale`, deren Name mit „get“ b
 | Release                | —                      | —                        |
 
 - `javascript.options.experimental.intl_locale_info`
-  - : Zum Aktivieren in Nightly auf `true` setzen.
+  - : In Nightly zum Aktivieren auf `true` setzen.
 
-### Zusicherungen für Puffergrenzen in regulären Ausdrücken
+### Puffergrenzen-Assertions in regulären Ausdrücken
 
-Die [Zusicherungen für Puffergrenzen `\A`, `\z` und `\Z`](/de/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion) werden jetzt unterstützt.
-Mit `\A` und `\z` können Sie den Anfang beziehungsweise das Ende der gesamten Eingabe abgleichen. `\Z` gleicht das Ende der Eingabe ab und ignoriert dabei einen Zeilenabschluss.
-Die Zusicherungen werden vom Flag [`m`](/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp/multiline) nicht beeinflusst (anders als `^` und `$`) und können nur im [Unicode-bewussten Modus](/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode-aware_mode) verwendet werden (wenn das Flag `u` oder `v` gesetzt ist).
+Die [Puffergrenzen-Assertions `\A`, `\z` und `\Z`](/de/docs/Web/JavaScript/Reference/Regular_expressions/Buffer_boundary_assertion) werden jetzt unterstützt.
+Mit `\A` und `\z` können Sie den Anfang beziehungsweise das Ende der gesamten Eingabe abgleichen. `\Z` gleicht das Ende der Eingabe ab und ignoriert dabei ein Zeilenendezeichen.
+Die Assertions werden vom Flag [`m`](/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp/multiline) nicht beeinflusst (anders als `^` und `$`) und können nur im [Unicode-fähigen Modus](/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode-aware_mode) verwendet werden (wenn das Flag `u` oder `v` gesetzt ist).
 ([Firefox-Bug 2047706](https://bugzil.la/2047706)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
@@ -604,11 +604,11 @@ Die Zusicherungen werden vom Flag [`m`](/de/docs/Web/JavaScript/Reference/Global
 | Release                | —                      | —                        |
 
 - `javascript.options.experimental.regexp_buffer_boundaries`
-  - : Zum Aktivieren in Nightly auf `true` setzen.
+  - : In Nightly zum Aktivieren auf `true` setzen.
 
 ### TC39-Vorschlag zu export `*` default
 
-Der [TC39-Vorschlag zu export `*` default](https://github.com/tc39/proposal-export-star-default) ermöglicht es, mit [`export * from`](/de/docs/Web/JavaScript/Reference/Statements/export#re-exporting_aggregating) sowohl den Default-Export eines Moduls als auch seine benannten Exporte erneut zu exportieren. Ohne diese Änderung lässt `export * from` den Default-Export eines Moduls aus.
+Der [TC39-Vorschlag zu export `*` default](https://github.com/tc39/proposal-export-star-default) ermöglicht es, mit [`export * from`](/de/docs/Web/JavaScript/Reference/Statements/export#re-exporting_aggregating)-Deklarationen neben den benannten Exporten eines Moduls auch dessen Standardexport erneut zu exportieren. Ohne diese Erweiterung lässt `export * from` den Standardexport eines Moduls aus.
 ([Firefox-Bug 2065611](https://bugzil.la/2065611)).
 
 Beachten Sie, dass sich dieser Vorschlag in einem sehr frühen Stadium befindet und noch ändern kann.
@@ -623,9 +623,9 @@ Beachten Sie, dass sich dieser Vorschlag in einem sehr frühen Stadium befindet 
 - `javascript.options.experimental.export_star_default`
   - : Zum Aktivieren auf `true` setzen.
 
-### TC39-Vorschlag zur verzögerten Modulauswertung
+### TC39-Vorschlag zur verzögerten Auswertung von Modulen
 
-Der [TC39-Vorschlag zur verzögerten Modulauswertung](https://github.com/tc39/proposal-defer-import-eval) führt die Deklaration [`import defer`](/de/docs/Web/JavaScript/Reference/Statements/import/defer) und die Syntax [`import.defer()`](/de/docs/Web/JavaScript/Reference/Operators/import/defer) ein. Ein auf diese Weise importiertes Modul wird zusammen mit seinen Abhängigkeiten vorab geladen. Sein Code wird jedoch erst ausgeführt, wenn erstmals auf einen seiner Exporte zugegriffen wird. Dadurch verlangsamen nicht sofort benötigte Module den Start nicht. Module, die `await` auf oberster Ebene verwenden, werden weiterhin sofort ausgeführt. ([Firefox-Bug 1952263](https://bugzil.la/1952263)).
+Der [TC39-Vorschlag zur verzögerten Auswertung von Modulen](https://github.com/tc39/proposal-defer-import-eval) führt die Deklaration [`import defer`](/de/docs/Web/JavaScript/Reference/Statements/import/defer) und die Syntax [`import.defer()`](/de/docs/Web/JavaScript/Reference/Operators/import/defer) ein. Ein auf diese Weise importiertes Modul wird zusammen mit seinen Abhängigkeiten im Voraus geladen. Sein Code wird aber erst ausgeführt, wenn zum ersten Mal auf einen seiner Exporte zugegriffen wird. So verlangsamen Module, die nicht sofort benötigt werden, den Start nicht. Module, die `await` auf oberster Ebene verwenden, werden weiterhin sofort ausgeführt. ([Firefox-Bug 1952263](https://bugzil.la/1952263)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -635,14 +635,14 @@ Der [TC39-Vorschlag zur verzögerten Modulauswertung](https://github.com/tc39/pr
 | Release                | —                      | —                        |
 
 - `javascript.options.experimental.defer_import_eval`
-  - : Zum Aktivieren in Nightly auf `true` setzen.
+  - : In Nightly zum Aktivieren auf `true` setzen.
 
 ## APIs
 
 ### Absturzberichte
 
 Absturzberichte können jetzt über die [Reporting API](/de/docs/Web/API/Reporting_API) an den Endpunkt `default` gesendet werden.
-Beachten Sie, dass Firefox [`CrashReportContext`](/de/docs/Web/API/CrashReportContext) im Berichtskörper nicht unterstützt.
+Beachten Sie, dass Firefox die Angabe von [`CrashReportContext`](/de/docs/Web/API/CrashReportContext) im Berichtskörper nicht unterstützt.
 ([Firefox-Bug 2036160](https://bugzil.la/2036160)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
@@ -689,7 +689,7 @@ Sie können jetzt einen [`ReadableStream`](/de/docs/Web/API/ReadableStream) als 
 
 #### Farbraum für Canvas 2D
 
-Die Option [`colorSpace`](/de/docs/Web/API/HTMLCanvasElement/getContext#colorspace) von [`HTMLCanvasElement.getContext()`](/de/docs/Web/API/HTMLCanvasElement/getContext) und [`OffscreenCanvas.getContext()`](/de/docs/Web/API/OffscreenCanvas/getContext) wird für `2d`-Kontexte unterstützt. [`CanvasRenderingContext2D.getContextAttributes()`](/de/docs/Web/API/CanvasRenderingContext2D/getContextAttributes) gibt den ausgewählten Farbraum zurück. Auch Bilddaten besitzen einen Farbraum, der über die Eigenschaft [`ImageData.colorSpace`](/de/docs/Web/API/ImageData/colorSpace) zurückgegeben wird. Die Einstellung `colorSpace` des Konstruktors [`ImageData()`](/de/docs/Web/API/ImageData/ImageData) und der Methoden [`createImageData()`](/de/docs/Web/API/CanvasRenderingContext2D/createImageData) und [`getImageData()`](/de/docs/Web/API/CanvasRenderingContext2D/getImageData) legt ihn fest. Unterstützte Werte sind `"srgb"` und `"display-p3"`. Pixeldaten werden noch nicht zwischen Farbräumen konvertiert. ([Firefox-Bug 1841326](https://bugzil.la/1841326)).
+Die Option [`colorSpace`](/de/docs/Web/API/HTMLCanvasElement/getContext#colorspace) von [`HTMLCanvasElement.getContext()`](/de/docs/Web/API/HTMLCanvasElement/getContext) und [`OffscreenCanvas.getContext()`](/de/docs/Web/API/OffscreenCanvas/getContext) wird für `2d`-Kontexte unterstützt. [`CanvasRenderingContext2D.getContextAttributes()`](/de/docs/Web/API/CanvasRenderingContext2D/getContextAttributes) gibt den ausgewählten Farbraum zurück. Auch Bilddaten haben einen Farbraum, den die Eigenschaft [`ImageData.colorSpace`](/de/docs/Web/API/ImageData/colorSpace) zurückgibt. Die Einstellung `colorSpace` des Konstruktors [`ImageData()`](/de/docs/Web/API/ImageData/ImageData) sowie der Methoden [`createImageData()`](/de/docs/Web/API/CanvasRenderingContext2D/createImageData) und [`getImageData()`](/de/docs/Web/API/CanvasRenderingContext2D/getImageData) legt diesen Farbraum fest. Unterstützte Werte sind `"srgb"` und `"display-p3"`. Pixeldaten werden noch nicht zwischen Farbräumen konvertiert. ([Firefox-Bug 1841326](https://bugzil.la/1841326)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -703,14 +703,14 @@ Die Option [`colorSpace`](/de/docs/Web/API/HTMLCanvasElement/getContext#colorspa
 
 #### WebGL: Erweiterungen im Entwurfsstadium
 
-Wenn diese Einstellung aktiviert ist, können alle WebGL-Erweiterungen verwendet werden, die sich derzeit im Entwurfsstadium befinden und getestet werden. Zurzeit testet Firefox keine WebGL-Erweiterungen.
+Wenn diese Einstellung aktiviert ist, können alle WebGL-Erweiterungen verwendet werden, die sich derzeit im Entwurfsstadium befinden und getestet werden. Derzeit testet Firefox keine WebGL-Erweiterungen.
 
 #### WebGPU API
 
-Die [WebGPU API](/de/docs/Web/API/WebGPU_API) bietet Low-Level-Unterstützung für Berechnungen und das Rendern von Grafiken mit der [Grafikverarbeitungseinheit](https://en.wikipedia.org/wiki/Graphics_Processing_Unit) (GPU) des Geräts oder Computers eines Nutzers.
-Ab Version 142 ist sie unter Windows in allen Kontexten außer Service Workern aktiviert.
-Ab Version 147 ist sie unter macOS auf Apple Silicon in allen Browserkontexten außer Service Workern aktiviert.
-Auf anderen Plattformen wie Linux und macOS auf Intel Silicon ist sie in Nightly aktiviert.
+Die [WebGPU API](/de/docs/Web/API/WebGPU_API) bietet Low-Level-Unterstützung für Berechnungen und Grafik-Rendering mithilfe des [Grafikprozessors](https://en.wikipedia.org/wiki/Graphics_Processing_Unit) (GPU) des Geräts oder Computers eines Benutzers.
+Seit Version 142 ist sie unter Windows in allen Kontexten außer Service Workern aktiviert.
+Seit Version 147 ist sie unter macOS auf Apple Silicon in allen Browsing-Kontexten außer Service Workern aktiviert.
+Auf anderen Plattformen, etwa Linux und macOS auf Intel-Prozessoren, ist sie in Nightly aktiviert.
 Den Fortschritt bei dieser API können Sie unter [Firefox-Bug 1602129](https://bugzil.la/1602129) verfolgen.
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert?                                                      |
@@ -727,7 +727,7 @@ Den Fortschritt bei dieser API können Sie unter [Firefox-Bug 1602129](https://b
 
 ### WebRTC und Medien
 
-Die folgenden experimentellen Funktionen umfassen Funktionen von Medien-APIs wie der [WebRTC API](/de/docs/Web/API/WebRTC_API), der [Web Audio API](/de/docs/Web/API/Web_Audio_API), der [Media Source Extensions API](/de/docs/Web/API/Media_Source_Extensions_API), der [Encrypted Media Extensions API](/de/docs/Web/API/Encrypted_Media_Extensions_API) und der [Media Capture and Streams API](/de/docs/Web/API/Media_Capture_and_Streams_API).
+Zu den folgenden experimentellen Funktionen gehören Funktionen aus Medien-APIs wie der [WebRTC API](/de/docs/Web/API/WebRTC_API), der [Web Audio API](/de/docs/Web/API/Web_Audio_API), der [Media Source Extensions API](/de/docs/Web/API/Media_Source_Extensions_API), der [Encrypted Media Extensions API](/de/docs/Web/API/Encrypted_Media_Extensions_API) und der [Media Capture and Streams API](/de/docs/Web/API/Media_Capture_and_Streams_API).
 
 #### Audio Session API
 
@@ -745,7 +745,7 @@ Die [Audio Session API](/de/docs/Web/API/Audio_Session_API) bietet Webanwendunge
 
 #### HTMLMediaElement-Eigenschaften: audioTracks und videoTracks
 
-Wenn Sie diese Funktion aktivieren, werden die Eigenschaften [`HTMLMediaElement.audioTracks`](/de/docs/Web/API/HTMLMediaElement/audioTracks) und [`HTMLMediaElement.videoTracks`](/de/docs/Web/API/HTMLMediaElement/videoTracks) allen HTML-Medienelementen hinzugefügt. Da Firefox derzeit jedoch keine mehreren Audio- und Videospuren unterstützt, funktionieren die häufigsten Anwendungsfälle dieser Eigenschaften nicht. Deshalb sind beide standardmäßig deaktiviert. Weitere Informationen finden Sie unter [Firefox-Bug 1057233](https://bugzil.la/1057233).
+Wenn Sie diese Funktion aktivieren, werden die Eigenschaften [`HTMLMediaElement.audioTracks`](/de/docs/Web/API/HTMLMediaElement/audioTracks) und [`HTMLMediaElement.videoTracks`](/de/docs/Web/API/HTMLMediaElement/videoTracks) allen HTML-Medienelementen hinzugefügt. Da Firefox derzeit jedoch keine mehreren Audio- und Videospuren unterstützt, funktionieren die häufigsten Anwendungsfälle für diese Eigenschaften nicht. Deshalb sind beide standardmäßig deaktiviert. Weitere Informationen finden Sie unter [Firefox-Bug 1057233](https://bugzil.la/1057233).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -759,7 +759,7 @@ Wenn Sie diese Funktion aktivieren, werden die Eigenschaften [`HTMLMediaElement.
 
 #### Asynchrones Hinzufügen und Entfernen bei SourceBuffer
 
-Damit werden dem Interface [`SourceBuffer`](/de/docs/Web/API/SourceBuffer) die Promise-basierten Methoden [`appendBufferAsync()`](/de/docs/Web/API/SourceBuffer/appendBufferAsync) und [`removeAsync()`](/de/docs/Web/API/SourceBuffer/removeAsync) zum Hinzufügen und Entfernen von Medienquellpuffern hinzugefügt. Weitere Informationen finden Sie unter [Firefox-Bug 1280613](https://bugzil.la/1280613) und [Firefox-Bug 778617](https://bugzil.la/778617).
+Dadurch werden der Schnittstelle [`SourceBuffer`](/de/docs/Web/API/SourceBuffer) die Promise-basierten Methoden [`appendBufferAsync()`](/de/docs/Web/API/SourceBuffer/appendBufferAsync) und [`removeAsync()`](/de/docs/Web/API/SourceBuffer/removeAsync) zum Hinzufügen und Entfernen von Medienquellen-Puffern hinzugefügt. Weitere Informationen finden Sie unter [Firefox-Bug 1280613](https://bugzil.la/1280613) und [Firefox-Bug 778617](https://bugzil.la/778617).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -773,8 +773,8 @@ Damit werden dem Interface [`SourceBuffer`](/de/docs/Web/API/SourceBuffer) die P
 
 #### Strenge der AVIF-Konformitätsprüfung
 
-Mit der Einstellung `image.avif.compliance_strictness` lässt sich die _Strenge_ bei der Verarbeitung von [AVIF](/de/docs/Web/Media/Guides/Formats/Image_types#avif_image)-Bildern steuern.
-Dadurch können Firefox-Nutzer Bilder anzeigen, die in einigen anderen Browsern dargestellt werden, auch wenn sie die Spezifikation nicht streng einhalten.
+Mit der Einstellung `image.avif.compliance_strictness` können Sie steuern, wie _streng_ [AVIF](/de/docs/Web/Media/Guides/Formats/Image_types#avif_image)-Bilder bei der Verarbeitung auf Konformität geprüft werden.
+So können Firefox-Benutzer auch Bilder anzeigen, die in manchen anderen Browsern gerendert werden, selbst wenn sie die Spezifikation nicht vollständig einhalten.
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardwert |
 | ---------------------- | ---------------------- | ------------ |
@@ -784,10 +784,10 @@ Dadurch können Firefox-Nutzer Bilder anzeigen, die in einigen anderen Browsern 
 | Release                | 92                     | 1            |
 
 - `image.avif.compliance_strictness`
-  - : Numerischer Wert für den Grad der _Strenge_. Zulässige Werte sind:
-    - `0`: Tolerant. Bilder mit Verstößen gegen Empfehlungen („should“) und Anforderungen („shall“) werden akzeptiert, sofern sie sicher oder eindeutig interpretiert werden können.
-    - `1` **(Standardwert)**: Gemischt. Verstöße gegen Anforderungen („shall“) werden abgelehnt, Verstöße gegen Empfehlungen („should“) jedoch zugelassen.
-    - `2`: Streng. Alle Verstöße gegen festgelegte Anforderungen oder Empfehlungen werden abgelehnt.
+  - : Numerischer Wert, der die _Strenge_ angibt. Zulässige Werte sind:
+    - `0`: Tolerant. Bilder werden trotz Verstößen gegen Empfehlungen („should“) und Anforderungen („shall“) der Spezifikation akzeptiert, sofern sie sicher oder eindeutig interpretiert werden können.
+    - `1` **(Standardwert)**: Gemischt. Verstöße gegen Anforderungen („shall“) werden zurückgewiesen, Verstöße gegen Empfehlungen („should“) dagegen zugelassen.
+    - `2`: Streng. Alle Verstöße gegen festgelegte Anforderungen oder Empfehlungen werden zurückgewiesen.
 
 ### WebVR API (deaktiviert)
 
@@ -806,7 +806,7 @@ Sie ist in allen Versionen standardmäßig deaktiviert ([Firefox-Bug 1750902](ht
 
 ### GeometryUtils-Methoden: convertPointFromNode(), convertRectFromNode() und convertQuadFromNode()
 
-Die `GeometryUtils`-Methoden `convertPointFromNode()`, `convertRectFromNode()` und `convertQuadFromNode()` bilden den angegebenen Punkt, das Rechteck oder das Viereck vom [`Node`](/de/docs/Web/API/Node), auf dem sie aufgerufen werden, auf einen anderen Knoten ab. (Weitere Informationen finden Sie unter [Firefox-Bug 918189](https://bugzil.la/918189).)
+Die `GeometryUtils`-Methoden `convertPointFromNode()`, `convertRectFromNode()` und `convertQuadFromNode()` bilden den angegebenen Punkt, das Rechteck beziehungsweise das Viereck von dem [`Node`](/de/docs/Web/API/Node), für den sie aufgerufen werden, auf einen anderen Knoten ab. (Weitere Informationen finden Sie unter [Firefox-Bug 918189](https://bugzil.la/918189).)
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -836,7 +836,7 @@ Die `GeometryUtils`-Methode `getBoxQuads()` gibt die CSS-Boxen eines [`Node`](/d
 
 #### Grundlegende Zahlungsabwicklung
 
-Die [Payment Request API](/de/docs/Web/API/Payment_Request_API) ermöglicht die Abwicklung webbasierter Zahlungen innerhalb von Webinhalten oder Apps. Aufgrund eines Fehlers, der beim Testen der Benutzeroberfläche aufgetreten ist, haben wir beschlossen, die Veröffentlichung dieser API zu verschieben, während mögliche Änderungen an der API diskutiert werden. Die Arbeiten daran laufen weiter. (Weitere Informationen finden Sie unter [Firefox-Bug 1318984](https://bugzil.la/1318984).)
+Die [Payment Request API](/de/docs/Web/API/Payment_Request_API) ermöglicht die Abwicklung webbasierter Zahlungen innerhalb von Webinhalten oder Apps. Wegen eines Fehlers, der beim Testen der Benutzeroberfläche aufgetreten ist, haben wir beschlossen, die Veröffentlichung dieser API zu verschieben, während mögliche Änderungen an der API besprochen werden. Die Arbeit daran läuft weiter. (Weitere Informationen finden Sie unter [Firefox-Bug 1318984](https://bugzil.la/1318984).)
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -853,7 +853,7 @@ Die [Payment Request API](/de/docs/Web/API/Payment_Request_API) ermöglicht die 
 ### Web Share API
 
 Die [Web Share API](/de/docs/Web/API/Web_Share_API) ermöglicht es, Dateien, URLs und andere Daten von einer Website aus zu teilen.
-Diese Funktion ist auf Android in allen Versionen aktiviert, auf Desktop-Systemen jedoch nur über eine Einstellung verfügbar (sofern unten nichts anderes angegeben ist).
+Diese Funktion ist unter Android in allen Versionen aktiviert, auf Desktop-Systemen jedoch nur über eine Einstellung verfügbar, sofern unten nichts anderes angegeben ist.
 
 | Veröffentlichungskanal | Geändert in Version | Standardmäßig aktiviert?                          |
 | ---------------------- | ------------------- | ------------------------------------------------- |
@@ -867,7 +867,7 @@ Diese Funktion ist auf Android in allen Versionen aktiviert, auf Desktop-Systeme
 
 ### Notifications API
 
-Bei Benachrichtigungen ist die Eigenschaft [`requireInteraction`](/de/docs/Web/API/Notification/requireInteraction) auf Windows-Systemen und in Nightly standardmäßig auf true gesetzt ([Firefox-Bug 1794475](https://bugzil.la/1794475)).
+Unter Windows und in der Nightly-Version ist die Eigenschaft [`requireInteraction`](/de/docs/Web/API/Notification/requireInteraction) für Benachrichtigungen standardmäßig auf true gesetzt ([Firefox-Bug 1794475](https://bugzil.la/1794475)).
 
 | Veröffentlichungskanal | Geändert in Version | Standardmäßig aktiviert? |
 | ---------------------- | ------------------- | ------------------------ |
@@ -881,7 +881,7 @@ Bei Benachrichtigungen ist die Eigenschaft [`requireInteraction`](/de/docs/Web/A
 
 ### Container Timing API
 
-Die [Container Timing API](/de/docs/Web/API/PerformanceContainerTiming) meldet, wann der Inhalt eines Container-Elements gerendert wird. Damit können Sie die Renderzeit eines Seitenbereichs statt des gesamten Viewports messen.
+Die [Container Timing API](/de/docs/Web/API/PerformanceContainerTiming) meldet, wann der Inhalt eines Containerelements gezeichnet wird. Damit können Sie die Rendering-Zeit eines Seitenbereichs messen, statt nur die des gesamten Viewports.
 ([Firefox-Bug 1940240](https://bugzil.la/1940240)).
 
 | Veröffentlichungskanal | Geändert in Version | Standardmäßig aktiviert? |
@@ -896,9 +896,9 @@ Die [Container Timing API](/de/docs/Web/API/PerformanceContainerTiming) meldet, 
 
 ### Schlüsselkapselung in Web Crypto
 
-Die [Web Crypto API](/de/docs/Web/API/Web_Crypto_API) unterstützt ML-KEM, einen Algorithmus, mit dem sich zwei Parteien auf einen gemeinsamen geheimen Schlüssel einigen können und der auch gegen Angriffe durch Quantencomputer sicher bleiben soll. Eine Partei übergibt den öffentlichen Schlüssel der anderen Partei an die [`SubtleCrypto`](/de/docs/Web/API/SubtleCrypto)-Methoden `encapsulateKey()` oder `encapsulateBits()`. Diese geben den gemeinsamen Schlüssel und einen Chiffretext zurück, der an die andere Partei gesendet wird. Die andere Partei übergibt diesen Chiffretext und ihren eigenen privaten Schlüssel an `decapsulateKey()` oder `decapsulateBits()`, um denselben gemeinsamen Schlüssel zu erhalten.
+Die [Web Crypto API](/de/docs/Web/API/Web_Crypto_API) unterstützt ML-KEM. Dieser Algorithmus ermöglicht es zwei Parteien, einen gemeinsamen geheimen Schlüssel zu vereinbaren, und ist darauf ausgelegt, auch gegen Angriffe mit Quantencomputern sicher zu bleiben. Eine Partei übergibt den öffentlichen Schlüssel der anderen Partei an die [`SubtleCrypto`](/de/docs/Web/API/SubtleCrypto)-Methoden `encapsulateKey()` oder `encapsulateBits()`. Diese geben den gemeinsamen Schlüssel zusammen mit einem Chiffretext zurück, der an die andere Partei gesendet wird. Die andere Partei übergibt diesen Chiffretext und ihren eigenen privaten Schlüssel an `decapsulateKey()` oder `decapsulateBits()`, um denselben gemeinsamen Schlüssel zu erhalten.
 
-Die Algorithmusnamen `ML-KEM-512`, `ML-KEM-768` und `ML-KEM-1024` werden unterstützt, ebenso die entsprechenden [`usages`](/de/docs/Web/API/CryptoKey/usages) und die neuen Schlüsselformate `raw-public` und `raw-seed` für [`SubtleCrypto.importKey()`](/de/docs/Web/API/SubtleCrypto/importKey) und [`SubtleCrypto.exportKey()`](/de/docs/Web/API/SubtleCrypto/exportKey). ([Firefox-Bug 1943614](https://bugzil.la/1943614)).
+Die Algorithmusnamen `ML-KEM-512`, `ML-KEM-768` und `ML-KEM-1024` werden unterstützt, ebenso die passenden [`usages`](/de/docs/Web/API/CryptoKey/usages) und die neuen Schlüsselformate `raw-public` und `raw-seed` für [`SubtleCrypto.importKey()`](/de/docs/Web/API/SubtleCrypto/importKey) und [`SubtleCrypto.exportKey()`](/de/docs/Web/API/SubtleCrypto/exportKey). ([Firefox-Bug 1943614](https://bugzil.la/1943614)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -910,9 +910,9 @@ Die Algorithmusnamen `ML-KEM-512`, `ML-KEM-768` und `ML-KEM-1024` werden unterst
 - `dom.webcrypto.encapsulation.enabled`
   - : Zum Aktivieren auf `true` setzen.
 
-### Promises für den Ladevorgang
+### Promises für den Dokumentladevorgang
 
-Die Eigenschaften `document.parsed`, `document.contentLoaded` und `document.loaded` werden jetzt unterstützt. Jede gibt ein {{jsxref("Promise")}} zurück, das erfüllt wird, sobald das Parsen des Dokuments abgeschlossen ist, `DOMContentLoaded` ausgelöst wurde beziehungsweise `load` ausgelöst wurde. ([Firefox-Bug 2091511](https://bugzil.la/2091511))
+Die Eigenschaften `document.parsed`, `document.contentLoaded` und `document.loaded` werden jetzt unterstützt. Sie geben jeweils ein {{jsxref("Promise")}} zurück, das erfüllt wird, wenn das Parsen des Dokuments abgeschlossen ist, wenn `DOMContentLoaded` ausgelöst wurde beziehungsweise wenn das Dokument und seine Unterressourcen vollständig geladen sind. ([Firefox-Bug 2091511](https://bugzil.la/2091511)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -928,7 +928,7 @@ Die Eigenschaften `document.parsed`, `document.contentLoaded` und `document.load
 
 ### Kennzeichnung unsicherer Seiten
 
-Die beiden Einstellungen `security.insecure_connection_text_*` fügen in der Adressleiste neben dem herkömmlichen Schlosssymbol den Text „Nicht sicher“ hinzu, wenn eine Seite unsicher geladen wird (also über {{Glossary("HTTP", "HTTP")}} statt über {{Glossary("HTTPS", "HTTPS")}}). Die Einstellung `browser.urlbar.trimHttps` entfernt das Präfix `https:` aus URLs in der Adressleiste. Weitere Informationen finden Sie unter [Firefox-Bug 1853418](https://bugzil.la/1853418).
+Die beiden Einstellungen `security.insecure_connection_text_*` fügen in der Adressleiste neben dem herkömmlichen Schlosssymbol den Texthinweis „Nicht sicher“ hinzu, wenn eine Seite unsicher geladen wird (also über {{Glossary("HTTP", "HTTP")}} statt über {{Glossary("HTTPS", "HTTPS")}}). Die Einstellung `browser.urlbar.trimHttps` entfernt das Präfix `https:` aus URLs in der Adressleiste. Weitere Informationen finden Sie unter [Firefox-Bug 1853418](https://bugzil.la/1853418).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -938,15 +938,15 @@ Die beiden Einstellungen `security.insecure_connection_text_*` fügen in der Adr
 | Release                | 60                     | Nein                     |
 
 - `security.insecure_connection_text.enabled`
-  - : Auf `true` setzen, um die Textkennzeichnung im normalen Browsermodus zu aktivieren.
+  - : Auf `true` setzen, um den Texthinweis im normalen Browsing-Modus zu aktivieren.
 - `security.insecure_connection_text.pbmode.enabled`
-  - : Auf `true` setzen, um die Textkennzeichnung im privaten Browsermodus zu aktivieren.
+  - : Auf `true` setzen, um den Texthinweis im privaten Browsing-Modus zu aktivieren.
 - `browser.urlbar.trimHttps`
   - : Auf `true` setzen, um das Präfix `https:` aus URLs in der Adressleiste zu entfernen.
 
 ### Inhalte für Erwachsene mit `<meta name="rating">` einschränken
 
-Das nicht standardisierte Element [`<meta name="rating">`](/de/docs/Web/HTML/Reference/Elements/meta) kann in eine Webseite eingefügt werden, um deren Inhalt als eingeschränkt beziehungsweise für Erwachsene zu kennzeichnen. Zum Zeitpunkt der Erstellung dieses Textes gibt es zwei mögliche Werte für `content`: `adult` ([von Google definiert](https://developers.google.com/search/docs/specialty/explicit/guidelines#add-metadata)) und `RTA-5042-1996-1400-1577-RTA` ([von ASACP definiert](https://www.rtalabel.org/?content=howto#top)). Beide haben dieselbe Wirkung (künftig können weitere Optionen hinzukommen).
+Das nicht standardisierte Element [`<meta name="rating">`](/de/docs/Web/HTML/Reference/Elements/meta) kann in eine Webseite eingebunden werden, um deren Inhalte als eingeschränkt beziehungsweise nur für Erwachsene geeignet zu kennzeichnen. Zum Zeitpunkt der Erstellung dieses Textes gibt es zwei mögliche Werte für `content`: `adult` ([von Google definiert](https://developers.google.com/search/docs/specialty/explicit/guidelines#add-metadata)) und `RTA-5042-1996-1400-1577-RTA` ([von ASACP definiert](https://www.rtalabel.org/?content=howto#top)). Beide haben dieselbe Wirkung; künftig könnten weitere Optionen hinzukommen.
 
 Die folgenden `<meta>`-Elemente sind gleichwertig:
 
@@ -955,7 +955,7 @@ Die folgenden `<meta>`-Elemente sind gleichwertig:
 <meta name="rating" content="RTA-5042-1996-1400-1577-RTA" />
 ```
 
-Browser, die dieses Element erkennen, können Maßnahmen ergreifen, um den Zugriff auf den Inhalt einzuschränken. Die Implementierung in Firefox ersetzt die Seite durch den Inhalt von `about:restricted`. Dort wird Nutzern erklärt, dass sie versuchen, eingeschränkte Inhalte aufzurufen, warum sie diese nicht ansehen können, und eine Schaltfläche zum Zurückkehren zur vorherigen Seite angeboten.
+Browser, die dieses Element erkennen, können dann Maßnahmen ergreifen, um den Zugriff auf den Inhalt einzuschränken. Die Firefox-Implementierung ersetzt die Seite durch den Inhalt von `about:restricted`. Dort wird den Benutzern erklärt, dass sie versuchen, eingeschränkte Inhalte aufzurufen, warum sie diese nicht ansehen können, und eine Schaltfläche angeboten, mit der sie zur vorherigen Seite zurückkehren können.
 
 Weitere Informationen finden Sie unter [Firefox-Bug 1991135](https://bugzil.la/1991135).
 
@@ -967,16 +967,16 @@ Weitere Informationen finden Sie unter [Firefox-Bug 1991135](https://bugzil.la/1
 | Release                | 146                    | Nein                     |
 
 - `security.restrict_to_adults.always`
-  - : Auf `true` setzen, um den Zugriff auf Webseiten einzuschränken, die sich durch ein Element `<meta name="rating">` selbst als Inhalte für Erwachsene kennzeichnen.
+  - : Auf `true` setzen, um den Zugriff auf Webseiten einzuschränken, die sich durch ein `<meta name="rating">`-Element selbst als Inhalte für Erwachsene kennzeichnen.
 - `security.restrict_to_adults.respect_platform`
-  - : Auf `true` setzen, um den Zugriff auf Webseiten, die sich durch ein Element `<meta name="rating">` selbst als Inhalte für Erwachsene kennzeichnen, nur dann einzuschränken, wenn auf dem zugrunde liegenden Betriebssystem entsprechende Einstellungen zur Kindersicherung aktiviert sind (beispielsweise wenn die macOS-Einstellungen für _Inhalt & Datenschutz_ explizite Webinhalte einschränken).
+  - : Auf `true` setzen, um den Zugriff auf Webseiten, die sich durch ein `<meta name="rating">`-Element selbst als Inhalte für Erwachsene kennzeichnen, nur dann einzuschränken, wenn im zugrunde liegenden Betriebssystem entsprechende Jugendschutzeinstellungen aktiviert sind (beispielsweise wenn die macOS-Einstellungen für _Inhalt & Datenschutz_ explizite Webinhalte einschränken).
 
 ### Permissions Policy / Feature Policy
 
-Mit der [Permissions Policy](/de/docs/Web/HTTP/Guides/Permissions_Policy) können Webentwickler bestimmte Funktionen und APIs im Browser gezielt aktivieren, deaktivieren und ihr Verhalten ändern. Sie ähnelt CSP, steuert jedoch Funktionen statt sicherheitsrelevantes Verhalten.
-In Firefox ist sie als **Feature Policy** implementiert, dem Namen einer früheren Version der Spezifikation.
+Mit der [Permissions Policy](/de/docs/Web/HTTP/Guides/Permissions_Policy) können Webentwickler bestimmte Funktionen und APIs im Browser gezielt aktivieren, deaktivieren und ihr Verhalten ändern. Sie ähnelt CSP, steuert aber Funktionen statt sicherheitsbezogenem Verhalten.
+In Firefox ist sie als **Feature Policy** implementiert – unter dem Namen, der in einer früheren Version der Spezifikation verwendet wurde.
 
-Beachten Sie, dass unterstützte Richtlinien über das Attribut [`allow`](/de/docs/Web/HTML/Reference/Elements/iframe#allow) auf `<iframe>`-Elementen festgelegt werden können, auch wenn die Nutzereinstellung nicht gesetzt ist.
+Beachten Sie, dass unterstützte Richtlinien über das Attribut [`allow`](/de/docs/Web/HTML/Reference/Elements/iframe#allow) von `<iframe>`-Elementen festgelegt werden können, auch wenn die Benutzereinstellung nicht gesetzt ist.
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -990,7 +990,7 @@ Beachten Sie, dass unterstützte Richtlinien über das Attribut [`allow`](/de/do
 
 ### Privacy Preserving Attribution API (PPA)
 
-Die [PPA API](https://support.mozilla.org/en-US/kb/privacy-preserving-attribution) bietet mithilfe des neuen Objekts `navigator.privateAttribution` mit den Methoden `saveImpression()` und `measureConversion()` eine Alternative zum Tracking von Nutzern bei der Zuordnung von Werbeerfolgen. Weitere Informationen zu PPA finden Sie in der [ursprünglichen Erläuterung](https://github.com/mozilla/explainers/tree/main/archive/ppa-experiment) und der [vorgeschlagenen Spezifikation](https://w3c.github.io/ppa/). Dieses Experiment kann für Websites über einen [Origin Trial](https://wiki.mozilla.org/Origin_Trials) oder im Browser durch Setzen der Einstellung auf `1` aktiviert werden. ([Firefox-Bug 1900929](https://bugzil.la/1900929)).
+Die [PPA API](https://support.mozilla.org/en-US/kb/privacy-preserving-attribution) bietet eine Alternative zur Verfolgung von Benutzern für die Zuordnung von Werbewirkungen. Dafür verwendet sie das neue Objekt `navigator.privateAttribution` mit den Methoden `saveImpression()` und `measureConversion()`. Weitere Informationen zu PPA finden Sie in der [ursprünglichen Erläuterung](https://github.com/mozilla/explainers/tree/main/archive/ppa-experiment) und im [Spezifikationsvorschlag](https://w3c.github.io/ppa/). Dieses Experiment kann für Websites über einen [Origin Trial](https://wiki.mozilla.org/Origin_Trials) oder im Browser durch Setzen der Einstellung auf `1` aktiviert werden. ([Firefox-Bug 1900929](https://bugzil.la/1900929)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
 | ---------------------- | ---------------------- | ------------------------ |
@@ -1006,9 +1006,9 @@ Die [PPA API](https://support.mozilla.org/en-US/kb/privacy-preserving-attributio
 
 ### Integritätsrichtlinie für Stylesheet-Ressourcen
 
-Die HTTP-Header {{httpheader("Integrity-Policy")}} und {{httpheader("Integrity-Policy-Report-Only")}} werden jetzt für Stilressourcen unterstützt. Damit können Websites [Integritätsgarantien für Unterressourcen](/de/docs/Web/Security/Defenses/Subresource_Integrity) für Styles entweder erzwingen oder lediglich Verstöße gegen die Richtlinie melden.
-Beachten Sie, dass Firefox Reporting-Endpunkte ignoriert und Verstöße in der Entwicklerkonsole protokolliert.
-Wenn `Integrity-Policy` verwendet wird, blockiert der Browser das Laden von Styles, auf die ein {{HTMLElement("link")}}-Element mit [`rel="stylesheet"`](/de/docs/Web/HTML/Reference/Attributes/rel#stylesheet) verweist, sofern das Attribut [`integrity`](/de/docs/Web/HTML/Reference/Elements/script#integrity) fehlt oder der Integritäts-Hash nicht mit der Ressource auf dem Server übereinstimmt.
+Die HTTP-Header {{httpheader("Integrity-Policy")}} und {{httpheader("Integrity-Policy-Report-Only")}} werden jetzt für Stylesheet-Ressourcen unterstützt. Damit können Websites [Subresource-Integrity-Garantien](/de/docs/Web/Security/Defenses/Subresource_Integrity) für Styles entweder durchsetzen oder lediglich Verstöße gegen die Richtlinie melden.
+Beachten Sie, dass Firefox Endpunkte für Meldungen ignoriert und Verstöße in der Entwicklerkonsole protokolliert.
+Wird `Integrity-Policy` verwendet, blockiert der Browser das Laden von Styles, auf die ein {{HTMLElement("link")}}-Element mit [`rel="stylesheet"`](/de/docs/Web/HTML/Reference/Attributes/rel#stylesheet) verweist, wenn das Attribut [`integrity`](/de/docs/Web/HTML/Reference/Elements/script#integrity) fehlt oder der Integritäts-Hash nicht mit der Ressource auf dem Server übereinstimmt.
 ([Firefox-Bug 1976656](https://bugzil.la/1976656)).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
@@ -1023,11 +1023,11 @@ Wenn `Integrity-Policy` verwendet wird, blockiert der Browser das Laden von Styl
 
 ### Idempotency-Key
 
-Der HTTP-Anfrageheader {{httpheader("Idempotency-Key")}} kann vom Client-Code einer Website verwendet werden, um {{HTTPMethod("POST")}}- oder {{HTTPMethod("PATCH")}}-Anfragen {{Glossary("idempotent", "idempotent")}} zu machen, wenn der Server dies unterstützt.
+Der HTTP-Anfrageheader {{httpheader("Idempotency-Key")}} kann vom Clientcode einer Website verwendet werden, um {{HTTPMethod("POST")}}- oder {{HTTPMethod("PATCH")}}-Anfragen {{Glossary("idempotent", "idempotent")}} zu machen, wenn der Server dies unterstützt.
 Laut Spezifikation sollte der Server dokumentieren und bekannt geben, welche Endpunkte diesen Header benötigen, welches Format der Schlüssel hat und welche Fehlerantworten zu erwarten sind.
 
-Firefox fügt den Header _automatisch_ mit einem eindeutigen Schlüssel für jede neue `POST`-Anfrage hinzu, sofern ihn der clientseitige Code der Seite nicht bereits hinzugefügt hat.
-Das vereinfacht den Client-Code für die Zusammenarbeit mit Servern, die diese Funktion unterstützen.
+Firefox fügt den Header _automatisch_ mit einem eindeutigen Schlüssel zu jeder neuen `POST`-Anfrage hinzu, sofern er nicht bereits vom Clientcode der Seite hinzugefügt wurde.
+Das vereinfacht den Clientcode für die Zusammenarbeit mit Servern, die diese Funktion unterstützen.
 
 ([Firefox-Bug 1830022](https://bugzil.la/1830022)).
 
@@ -1044,7 +1044,7 @@ Das vereinfacht den Client-Code für die Zusammenarbeit mit Servern, die diese F
 ### SameSite=Lax als Standardwert
 
 [`SameSite`-Cookies](/de/docs/Web/HTTP/Reference/Headers/Set-Cookie#samesitesamesite-value) haben standardmäßig den Wert `Lax`.
-Mit dieser Einstellung werden Cookies nur gesendet, wenn ein Nutzer zur ursprünglichen Website navigiert, nicht aber bei websiteübergreifenden Unteranfragen, etwa zum Laden von Bildern oder Frames in eine Drittanbieter-Website.
+Mit dieser Einstellung werden Cookies nur gesendet, wenn ein Benutzer zur Ursprungswebsite navigiert, nicht aber bei websiteübergreifenden Unteranfragen zum Laden von Bildern oder Frames in eine fremde Website und ähnlichen Vorgängen.
 Weitere Informationen finden Sie unter [Firefox-Bug 1617609](https://bugzil.la/1617609).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
@@ -1057,13 +1057,13 @@ Weitere Informationen finden Sie unter [Firefox-Bug 1617609](https://bugzil.la/1
 - `network.cookie.sameSite.laxByDefault`
   - : Zum Aktivieren auf `true` setzen.
 
-### Platzhalter in Access-Control-Allow-Headers umfasst Authorization nicht
+### Platzhalter in Access-Control-Allow-Headers gilt nicht für Authorization
 
-[`Access-Control-Allow-Headers`](/de/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Headers) ist ein Antwortheader auf eine {{Glossary("Preflight_request", "CORS-Preflight-Anfrage")}}, der angibt, welche Anfrageheader in der endgültigen Anfrage enthalten sein dürfen.
+[`Access-Control-Allow-Headers`](/de/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Headers) ist ein Antwortheader auf eine {{Glossary("Preflight_request", "CORS-Preflight-Anfrage")}}. Er gibt an, welche Anfrageheader in der endgültigen Anfrage enthalten sein dürfen.
 Die Antwortdirektive kann einen Platzhalter (`*`) enthalten. Dieser gibt an, dass die endgültige Anfrage alle Header außer dem Header `Authorization` enthalten darf.
 
-Standardmäßig nimmt Firefox den Header `Authorization` in die endgültige Anfrage auf, nachdem es eine Antwort mit `Access-Control-Allow-Headers: *` erhalten hat.
-Setzen Sie die Einstellung auf `false`, damit Firefox den Header `Authorization` nicht aufnimmt.
+Standardmäßig nimmt Firefox den Header `Authorization` nach einer Antwort mit `Access-Control-Allow-Headers: *` dennoch in die endgültige Anfrage auf.
+Setzen Sie die Einstellung auf `false`, um sicherzustellen, dass Firefox den Header `Authorization` nicht aufnimmt.
 Weitere Informationen finden Sie unter [Firefox-Bug 1687364](https://bugzil.la/1687364).
 
 | Veröffentlichungskanal | Hinzugefügt in Version | Standardmäßig aktiviert? |
@@ -1078,9 +1078,9 @@ Weitere Informationen finden Sie unter [Firefox-Bug 1687364](https://bugzil.la/1
 
 ## Entwicklerwerkzeuge
 
-Die Entwicklerwerkzeuge von Mozilla werden ständig weiterentwickelt. Wir experimentieren mit neuen Ideen, fügen Funktionen hinzu und testen sie in Nightly und Developer Edition, bevor sie in Beta und Release übernommen werden. Die folgenden Funktionen sind die derzeitigen experimentellen Funktionen der Entwicklerwerkzeuge.
+Die Entwicklerwerkzeuge von Mozilla werden ständig weiterentwickelt. Wir experimentieren mit neuen Ideen, fügen Funktionen hinzu und testen sie in den Kanälen Nightly und Developer Edition, bevor sie in Beta und Release übernommen werden. Die folgenden Funktionen sind die derzeitigen experimentellen Funktionen der Entwicklerwerkzeuge.
 
-**In diesem Veröffentlichungszyklus gibt es keine experimentellen Funktionen.**
+**In diesem Release-Zyklus gibt es keine experimentellen Funktionen.**
 
 ## Siehe auch
 

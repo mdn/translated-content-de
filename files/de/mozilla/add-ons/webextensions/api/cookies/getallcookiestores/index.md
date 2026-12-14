@@ -2,12 +2,12 @@
 title: cookies.getAllCookieStores()
 slug: Mozilla/Add-ons/WebExtensions/API/cookies/getAllCookieStores
 l10n:
-  sourceCommit: 09109b6f9444d22215ba330ec1e64e73980b2a6c
+  sourceCommit: 5d263f16ed54b120ac8cbf4dadcc758e1ed19472
 ---
 
-Die **`getAllCookieStores()`** Methode der {{WebExtAPIRef("cookies")}} API gibt eine Liste aller Cookie-Speicher zurück.
+Die Methode **`getAllCookieStores()`** der {{WebExtAPIRef("cookies")}}-API gibt eine Liste aller Cookie-Speicher zurück.
 
-Um diese Methode zu verwenden, muss eine Erweiterung über die Berechtigung `"cookies"` verfügen. Weitere Details finden Sie unter [`cookie` permissions](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#permissions).
+Um diese Methode zu verwenden, benötigt eine Erweiterung die Berechtigung `"cookies"`. Weitere Informationen finden Sie unter [Berechtigungen für `cookie`](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#permissions).
 
 Dies ist eine asynchrone Funktion, die ein [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise) zurückgibt.
 
@@ -23,11 +23,11 @@ Keine.
 
 ### Rückgabewert
 
-Ein [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise), das mit einem `Array` von {{WebExtAPIRef('cookies.CookieStore')}} Objekten erfüllt wird, die alle Cookie-Speicher repräsentieren.
+Ein [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise), das mit einem `array` von {{WebExtAPIRef('cookies.CookieStore')}}-Objekten erfüllt wird, die alle Cookie-Speicher repräsentieren.
 
 ## Beispiele
 
-In diesem Beispiel wird die Methode `getAllCookieStores()` verwendet, um alle im Browser verfügbaren Cookie-Speicher abzurufen und die ID jedes Cookie-Speichers sowie die Tabs, die sich jeden Cookie-Speicher teilen, auszugeben.
+In diesem Beispiel wird die Methode `getAllCookieStores()` verwendet, um alle im Browser verfügbaren Cookie-Speicher abzurufen und die ID jedes Cookie-Speichers sowie die Tabs auszugeben, die den jeweiligen Cookie-Speicher gemeinsam nutzen.
 
 ```js
 function logStores(cookieStores) {
@@ -39,7 +39,7 @@ function logStores(cookieStores) {
 browser.cookies.getAllCookieStores().then(logStores);
 ```
 
-Jedes Mitglied des `cookieStores` Arrays ist ein {{WebExtAPIRef("cookies.CookieStore")}} Objekt.
+Jedes Element des Arrays `cookieStores` ist ein {{WebExtAPIRef("cookies.CookieStore")}}-Objekt.
 
 {{WebExtExamples}}
 
@@ -48,7 +48,7 @@ Jedes Mitglied des `cookieStores` Arrays ist ein {{WebExtAPIRef("cookies.CookieS
 {{Compat}}
 
 > [!NOTE]
-> Diese API basiert auf der [`chrome.cookies`](https://developer.chrome.com/docs/extensions/reference/api/cookies#method-getAllCookieStores) API von Chromium. Diese Dokumentation ist abgeleitet von [`cookies.json`](https://chromium.googlesource.com/chromium/src/+/master/chrome/common/extensions/api/cookies.json) im Chromium-Code.
+> Diese API basiert auf der [`chrome.cookies`](https://developer.chrome.com/docs/extensions/reference/api/cookies#method-getAllCookieStores)-API von Chromium. Diese Dokumentation wurde aus [`cookies.json`](https://chromium.googlesource.com/chromium/src/+/main/extensions/common/api/cookies.json) im Chromium-Code abgeleitet.
 
 <!--
 // Copyright 2015 The Chromium Authors. All rights reserved.

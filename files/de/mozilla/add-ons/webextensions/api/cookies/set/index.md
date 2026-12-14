@@ -2,12 +2,12 @@
 title: cookies.set()
 slug: Mozilla/Add-ons/WebExtensions/API/cookies/set
 l10n:
-  sourceCommit: 32823bbafa2cb4112e4fa541b313d3cdca1a563c
+  sourceCommit: 5d263f16ed54b120ac8cbf4dadcc758e1ed19472
 ---
 
-Setzt ein Cookie. Diese Methode entspricht dem Senden eines HTTP `Set-Cookie`-Headers während einer Anfrage an eine URL.
+Setzt ein Cookie. Diese Methode entspricht dem Senden eines HTTP-Headers `Set-Cookie` während einer Anfrage an eine URL.
 
-Um diese Methode verwenden zu können, muss eine Erweiterung die Berechtigung `"cookies"` sowie relevante Host-Berechtigungen haben. Siehe [`cookie` Berechtigungen](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#permissions) für weitere Details.
+Um diese Methode zu verwenden, benötigt eine Erweiterung die Berechtigung `"cookies"` sowie die entsprechenden Host-Berechtigungen. Weitere Informationen finden Sie unter [Cookie-Berechtigungen](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#permissions).
 
 ## Syntax
 
@@ -20,52 +20,52 @@ let setting = browser.cookies.set(
 ### Parameter
 
 - `details`
-  - : Ein `object`, das die Details des zu setzenden Cookies enthält. Es kann diese Eigenschaften haben:
+  - : Ein `object` mit den Angaben zum Cookie, das Sie setzen möchten. Es kann folgende Eigenschaften enthalten:
     - `domain` {{optional_inline}}
-      - : Ein `string`, der die Domain des Cookies darstellt. Falls weggelassen, wird das Cookie zu einem Host-only-Cookie.
+      - : Ein `string`, der die Domain des Cookies angibt. Wird die Eigenschaft weggelassen, wird das Cookie zu einem Host-only-Cookie.
     - `expirationDate` {{optional_inline}}
-      - : Ein `number`, der das Ablaufdatum des Cookies in Sekunden nach dem UNIX-Epoch angibt. Es kann Millisekunden im Bruchteil enthalten. Wenn weggelassen, wird das Cookie zu einem Sitzungs-Cookie.
+      - : Eine `number`, die das Ablaufdatum des Cookies in Sekunden seit der UNIX-Epoche angibt. Der Nachkommateil kann Millisekunden enthalten. Wird die Eigenschaft weggelassen, wird das Cookie zu einem Sitzungscookie.
     - `firstPartyDomain` {{optional_inline}}
-      - : Ein `string`, das die First-Party-Domain darstellt, mit der das Cookie verknüpft ist. Diese Eigenschaft muss angegeben werden, wenn der Browser die First-Party-Isolation aktiviert hat. Siehe [First-Party-Isolation](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#first-party_isolation).
+      - : Ein `string`, der die First-Party-Domain angibt, der das Cookie zugeordnet ist. Diese Eigenschaft muss angegeben werden, wenn im Browser die First-Party-Isolation aktiviert ist. Siehe [First-Party-Isolation](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#first-party_isolation).
     - `httpOnly` {{optional_inline}}
-      - : Ein `boolean`, der angibt, ob das Cookie als HttpOnly (`true`) markiert ist oder nicht (`false`). Wenn weggelassen, ist der Standardwert `false`.
+      - : Ein `boolean`, der angibt, ob das Cookie als HttpOnly gekennzeichnet ist (`true`) oder nicht (`false`). Wird die Eigenschaft weggelassen, ist der Standardwert `false`.
     - `name` {{optional_inline}}
-      - : Ein `string`, der den Namen des Cookies darstellt. Falls weggelassen, ist der Name standardmäßig ein leerer String (`""`).
+      - : Ein `string`, der den Namen des Cookies angibt. Wird die Eigenschaft weggelassen, ist der Standardwert ein leerer String (`""`).
     - `partitionKey` {{optional_inline}}
-      - : Ein `object`, das die [Speicherpartition](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#storage_partitioning) repräsentiert, in der das Cookie gesetzt werden soll. Schließen Sie dieses Objekt ein, um ein Cookie im partitionierten Speicher zu setzen. Dieses Objekt enthält:
+      - : Ein `object`, das die [Speicherpartition](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#storage_partitioning) angibt, in der das Cookie gesetzt werden soll. Geben Sie dieses Objekt an, um ein Cookie in partitioniertem Speicher zu setzen. Das Objekt enthält:
         - `topLevelSite` {{optional_inline}}
-          - : Ein `string`, das die First-Party-URL der obersten Site-Speicherpartition enthält, die das Cookie enthält.
+          - : Ein `string`, der die First-Party-URL der Speicherpartition der Top-Level-Site angibt, in der sich das Cookie befindet.
 
     - `path` {{optional_inline}}
-      - : Ein `string`, der den Pfad des Cookies darstellt. Wenn weggelassen, ist dies standardmäßig der Pfadanteil des URL-Parameters.
+      - : Ein `string`, der den Pfad des Cookies angibt. Wird die Eigenschaft weggelassen, ist der Standardwert der Pfadanteil des URL-Parameters.
     - `sameSite` {{optional_inline}}
-      - : Ein {{WebExtAPIRef("cookies.SameSiteStatus")}} Wert, der den SameSite-Zustand des Cookies angibt. Wenn weggelassen, ist der Standard `unspecified`.
+      - : Ein {{WebExtAPIRef("cookies.SameSiteStatus")}}-Wert, der den SameSite-Status des Cookies angibt. Wird die Eigenschaft weggelassen, ist der Standardwert `unspecified`.
     - `secure` {{optional_inline}}
-      - : Ein `boolean`, der angibt, ob das Cookie als sicher (`true`) markiert ist oder nicht (`false`). Wenn weggelassen, ist der Standardwert `false`.
+      - : Ein `boolean`, der angibt, ob das Cookie als sicher gekennzeichnet ist (`true`) oder nicht (`false`). Wird die Eigenschaft weggelassen, ist der Standardwert `false`.
     - `storeId` {{optional_inline}}
-      - : Ein `string`, der die ID des Cookie-Speichers darstellt, in dem das Cookie gesetzt werden soll. Wenn weggelassen, wird das Cookie im Cookiespeicher des aktuellen Ausführungskontexts gesetzt.
+      - : Ein `string`, der die ID des Cookie-Speichers angibt, in dem das Cookie gesetzt werden soll. Wird die Eigenschaft weggelassen, wird das Cookie im Cookie-Speicher des aktuellen Ausführungskontexts gesetzt.
     - `url`
-      - : Ein `string`, der die Request-URI darstellt, die mit dem Cookie verknüpft werden soll. Dieser Wert kann die standardmäßigen Domain- und Pfadwerte des erstellten Cookies beeinflussen. Falls für diese URL keine Host-Berechtigungen in der Manifest-Datei angegeben sind, schlägt der Methodenaufruf fehl.
+      - : Ein `string`, der die Anfrage-URI angibt, der das Cookie zugeordnet werden soll. Dieser Wert kann die Standardwerte für Domain und Pfad des erstellten Cookies beeinflussen. Sind die Host-Berechtigungen für diese URL nicht in der Manifestdatei angegeben, schlägt der Methodenaufruf fehl.
     - `value` {{optional_inline}}
-      - : Ein `string`, der den Wert des Cookies darstellt. Falls weggelassen, ist der Wert standardmäßig ein leerer String (`""`).
+      - : Ein `string`, der den Wert des Cookies angibt. Wird die Eigenschaft weggelassen, ist der Standardwert ein leerer String (`""`).
 
 ### Rückgabewert
 
-Ein [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise), das mit einem {{WebExtAPIRef('cookies.Cookie')}} Objekt erfüllt wird, das Details über das gesetzte Cookie enthält.
+Eine [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise), die mit einem {{WebExtAPIRef('cookies.Cookie')}}-Objekt erfüllt wird, das Angaben zum gesetzten Cookie enthält.
 
-Wenn es mehr als ein Cookie mit demselben Namen für eine URL gibt, wird das Cookie mit dem längsten Pfad zurückgegeben. Für Cookies mit derselben Pfadlänge wird das Cookie mit der frühesten Erstellungszeit zurückgegeben.
+Gibt es für eine URL mehrere Cookies mit demselben Namen, wird das Cookie mit dem längsten Pfad zurückgegeben. Bei Cookies mit gleich langen Pfaden wird das Cookie mit dem frühesten Erstellungszeitpunkt zurückgegeben.
 
 > [!NOTE]
-> Vor Firefox 133, wenn es mehr als ein Cookie mit demselben Namen gab, hat Firefox das Cookie mit der frühesten Erstellungszeit zurückgegeben.
+> Vor Firefox 133 gab Firefox bei mehreren Cookies mit demselben Namen das Cookie mit dem frühesten Erstellungszeitpunkt zurück.
 
-Wenn das angeforderte Cookie ungültig ist oder der Aufruf aus anderen Gründen fehlschlägt, wird das Promise mit einer Fehlermeldung zurückgewiesen.
+Wenn das angeforderte Cookie ungültig ist oder der Aufruf aus einem anderen Grund fehlschlägt, wird die Promise mit einer Fehlermeldung zurückgewiesen.
 
 > [!NOTE]
 > Vor Firefox 145 wurden ungültige Cookies erstellt.
 
 ## Beispiele
 
-Dieses Beispiel setzt ein Cookie für das Dokument, das durch den aktiven Tab gehostet wird:
+Dieses Beispiel setzt ein Cookie für das Dokument, das im aktiven Tab geladen ist:
 
 ```js
 let getActive = browser.tabs.query({ active: true, currentWindow: true });
@@ -87,7 +87,7 @@ function setCookie(tabs) {
 {{Compat}}
 
 > [!NOTE]
-> Diese API basiert auf der Chromium-API [`chrome.cookies`](https://developer.chrome.com/docs/extensions/reference/api/cookies#method-set). Diese Dokumentation stammt von [`cookies.json`](https://chromium.googlesource.com/chromium/src/+/master/chrome/common/extensions/api/cookies.json) im Chromium-Code.
+> Diese API basiert auf der Chromium-API [`chrome.cookies`](https://developer.chrome.com/docs/extensions/reference/api/cookies#method-set). Diese Dokumentation basiert auf [`cookies.json`](https://chromium.googlesource.com/chromium/src/+/main/extensions/common/api/cookies.json) im Chromium-Code.
 
 <!--
 // Copyright 2015 The Chromium Authors. All rights reserved.

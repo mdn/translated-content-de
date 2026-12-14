@@ -2,50 +2,50 @@
 title: cookies.Cookie
 slug: Mozilla/Add-ons/WebExtensions/API/cookies/Cookie
 l10n:
-  sourceCommit: 4f75a883f60a0ebd730def108aa66251942bb833
+  sourceCommit: 5d263f16ed54b120ac8cbf4dadcc758e1ed19472
 ---
 
-Der `Cookie`-Typ der {{WebExtAPIRef("cookies")}} API repräsentiert Informationen über einen HTTP-Cookie.
+Der Typ `Cookie` der {{WebExtAPIRef("cookies")}}-API enthält Informationen über ein HTTP-Cookie.
 
 ## Typ
 
-Werte dieses Typs sind Objekte, die diese Eigenschaften enthalten können:
+Werte dieses Typs sind Objekte, die folgende Eigenschaften enthalten können:
 
 - `domain`
-  - : Ein `string`, der die Domain repräsentiert, zu der der Cookie gehört (z. B. "www.google.com" oder "example.com").
+  - : Ein `string`, der die Domain angibt, zu der das Cookie gehört (z. B. „www.google.com“ oder „example.com“).
 - `expirationDate` {{optional_inline}}
-  - : Eine `number`, die das Ablaufdatum des Cookies als Sekunden nach dem UNIX-Epoch darstellt. Schließt Millisekunden im Bruchteil ein. Nicht für Sitzungscookies angegeben.
+  - : Eine `number`, die das Ablaufdatum des Cookies in Sekunden seit der UNIX-Epoche angibt. Der Nachkommateil enthält Millisekunden. Für Session-Cookies ist diese Eigenschaft nicht vorhanden.
 - `firstPartyDomain`
-  - : Ein `string`, der die mit dem Cookie verbundene Erstpartei-Domain darstellt. Dies ist ein leerer String, wenn der Cookie gesetzt wurde, während die Isolation von Erstparteien ausgeschaltet war. Siehe [Erstparteien-Isolation](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#first-party_isolation).
+  - : Ein `string`, der die mit dem Cookie verknüpfte First-Party-Domain angibt. Wenn das Cookie gesetzt wurde, während die First-Party-Isolierung deaktiviert war, ist dies eine leere Zeichenfolge. Siehe [First-Party-Isolierung](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#first-party_isolation).
 - `hostOnly`
-  - : Ein `boolean`, `true` wenn der Cookie ein Host-Only-Cookie ist (d.h. der Host der Anfrage muss genau mit der Domain des Cookies übereinstimmen), oder `false` andernfalls.
+  - : Ein `boolean`: `true`, wenn das Cookie ein Host-only-Cookie ist (d.h. der Host der Anfrage muss genau mit der Domain des Cookies übereinstimmen), andernfalls `false`.
 - `httpOnly`
-  - : Ein `boolean`, `true` wenn der Cookie als HttpOnly markiert ist (d.h. der Cookie ist für clientseitige Skripte unzugänglich), oder `false` andernfalls.
+  - : Ein `boolean`: `true`, wenn das Cookie als HttpOnly gekennzeichnet ist (d.h. clientseitige Skripte können nicht darauf zugreifen), andernfalls `false`.
 - `name`
-  - : Ein `string`, der den Namen des Cookies darstellt.
+  - : Ein `string`, der den Namen des Cookies angibt.
 - `partitionKey` {{optional_inline}}
-  - : Ein `object`, das die Beschreibung der [Speicherpartition](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#storage_partitioning) enthält, in der sich der Cookie befindet. Dieses Objekt wird weggelassen (null), wenn der Cookie nicht in partioniertem Speicher ist. Dieses Objekt enthält die folgenden Eigenschaften:
+  - : Ein `object`, das die [Speicherpartition](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#storage_partitioning) beschreibt, in der sich das Cookie befindet. Diese Eigenschaft fehlt (null), wenn sich das Cookie nicht in partitioniertem Speicher befindet. Das Objekt enthält folgende Eigenschaft:
     - `topLevelSite`
-      - : Ein `string`, der die Erstpartei-URL der Speicherpartition des Cookies darstellt, wenn der Cookie in einem nach Top-Level-Site partitionierten Speicher ist.
+      - : Ein `string`, der die First-Party-URL der Speicherpartition des Cookies angibt, wenn sich das Cookie in einem nach Top-Level-Site partitionierten Speicher befindet.
 
 - `path`
-  - : Ein `string`, der den Pfad des Cookies darstellt.
+  - : Ein `string`, der den Pfad des Cookies angibt.
 - `secure`
-  - : Ein `boolean`, `true` wenn der Cookie als sicher markiert ist (d.h. sein Gültigkeitsbereich ist auf sichere Kanäle beschränkt, typischerweise HTTPS), oder `false` andernfalls.
+  - : Ein `boolean`: `true`, wenn das Cookie als sicher gekennzeichnet ist (d.h. seine Verwendung ist auf sichere Verbindungen, üblicherweise HTTPS, beschränkt), andernfalls `false`.
 - `session`
-  - : Ein `boolean`, `true` wenn der Cookie ein Sitzungscookie ist, oder `false` wenn es ein persistenter Cookie mit Ablaufdatum ist.
+  - : Ein `boolean`: `true`, wenn das Cookie ein Session-Cookie ist, oder `false`, wenn es ein dauerhaftes Cookie mit einem Ablaufdatum ist.
 - `sameSite`
   - : Ein {{WebExtAPIRef("cookies.SameSiteStatus")}}-Wert, der den SameSite-Status des Cookies angibt.
 - `storeId`
-  - : Ein `string`, der die ID des Cookie-Speichers darstellt, der diesen Cookie enthält, wie von {{WebExtAPIRef("cookies.getAllCookieStores()")}} bereitgestellt.
+  - : Ein `string`, der die ID des Cookie-Speichers angibt, in dem sich dieses Cookie befindet, wie von {{WebExtAPIRef("cookies.getAllCookieStores()")}} bereitgestellt.
 - `value`
-  - : Ein `string`, der den Wert des Cookies darstellt.
+  - : Ein `string`, der den Wert des Cookies angibt.
 
 ## Beispiele
 
-Die meisten Methoden der Cookies-API verwenden ein `Cookie`-Objekt als Eingabeparameter oder als Teil des Rückgabewertes. Beispielsweise gibt ein Aufruf von {{WebExtAPIRef("cookies.getAll()")}} ein Array von `Cookie`-Objekten zurück.
+Bei den meisten Methoden der cookies-API wird ein `Cookie`-Objekt als Eingabeparameter oder als Teil des Rückgabewerts verwendet. Beispielsweise gibt ein Aufruf von {{WebExtAPIRef("cookies.getAll()")}} ein Array von `Cookie`-Objekten zurück.
 
-Dieses Beispiel fragt nach allen Cookies und protokolliert dann einige der Werte jedes der resultierenden `Cookie`-Objekte:
+Dieses Beispiel ruft alle Cookies ab und protokolliert anschließend einige Werte aus jedem der zurückgegebenen `Cookie`-Objekte:
 
 ```js
 function logCookies(cookies) {
@@ -68,7 +68,7 @@ gettingAll.then(logCookies);
 {{Compat}}
 
 > [!NOTE]
-> Diese API basiert auf der [`chrome.cookies`](https://developer.chrome.com/docs/extensions/reference/api/cookies#type-Cookie) API von Chromium. Diese Dokumentation ist von [`cookies.json`](https://chromium.googlesource.com/chromium/src/+/master/chrome/common/extensions/api/cookies.json) im Chromium-Code abgeleitet.
+> Diese API basiert auf der [`chrome.cookies`](https://developer.chrome.com/docs/extensions/reference/api/cookies#type-Cookie)-API von Chromium. Diese Dokumentation wurde aus [`cookies.json`](https://chromium.googlesource.com/chromium/src/+/main/extensions/common/api/cookies.json) im Chromium-Code abgeleitet.
 
 <!--
 // Copyright 2015 The Chromium Authors. All rights reserved.

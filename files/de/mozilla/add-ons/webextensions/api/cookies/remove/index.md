@@ -2,17 +2,17 @@
 title: cookies.remove()
 slug: Mozilla/Add-ons/WebExtensions/API/cookies/remove
 l10n:
-  sourceCommit: 09109b6f9444d22215ba330ec1e64e73980b2a6c
+  sourceCommit: 5d263f16ed54b120ac8cbf4dadcc758e1ed19472
 ---
 
-Die **`remove()`** Methode der {{WebExtAPIRef("cookies")}} API löscht ein Cookie, basierend auf seinem Namen und der URL.
+Die Methode **`remove()`** der {{WebExtAPIRef("cookies")}}-API löscht ein Cookie anhand seines Namens und seiner URL.
 
-Um diese Methode zu verwenden, muss eine Erweiterung die Berechtigung `"cookies"` und relevante Host-Berechtigungen besitzen. Weitere Details finden Sie unter [`cookie` Berechtigungen](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#permissions).
+Um diese Methode zu verwenden, benötigt eine Erweiterung die Berechtigung `"cookies"` und die entsprechenden Host-Berechtigungen. Weitere Informationen finden Sie unter [Cookie-Berechtigungen](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#permissions).
 
-Wenn es mehr als ein Cookie mit demselben Namen für eine URL gibt, wird das Cookie mit dem längsten Pfad gelöscht. Bei Cookies mit derselben Pfadlänge wird das Cookie mit der frühesten Erstellungszeit gelöscht. Wenn kein passendes Cookie gefunden wird, wird `null` zurückgegeben.
+Wenn für eine URL mehrere Cookies mit demselben Namen vorhanden sind, wird das Cookie mit dem längsten Pfad gelöscht. Bei Cookies mit gleich langen Pfaden wird das zuerst erstellte Cookie gelöscht. Wenn kein passendes Cookie gefunden wird, wird `null` zurückgegeben.
 
 > [!NOTE]
-> Vor Firefox 133 wurde, wenn es mehr als ein Cookie mit demselben Namen gab, von Firefox das Cookie mit der frühesten Erstellungszeit gelöscht.
+> Vor Firefox 133 löschte Firefox bei mehreren Cookies mit demselben Namen das zuerst erstellte Cookie.
 
 Dies ist eine asynchrone Funktion, die ein [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise) zurückgibt.
 
@@ -27,28 +27,28 @@ let removing = browser.cookies.remove(
 ### Parameter
 
 - `details`
-  - : Ein `object`, das Informationen enthält, um das zu löschende Cookie zu identifizieren. Es enthält folgende Eigenschaften:
+  - : Ein `object` mit Informationen zur Identifizierung des zu löschenden Cookies. Es enthält die folgenden Eigenschaften:
     - `firstPartyDomain` {{optional_inline}}
-      - : Ein `string`, der die mit dem zu löschenden Cookie assoziierte first-party Domain darstellt. Diese Eigenschaft muss angegeben werden, wenn der Browser First-Party Isolation aktiviert hat. Siehe [First-party Isolation](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#first-party_isolation).
+      - : Ein `string`, der die First-Party-Domain angibt, der das zu löschende Cookie zugeordnet ist. Diese Eigenschaft muss angegeben werden, wenn im Browser die First-Party-Isolation aktiviert ist. Siehe [First-Party-Isolation](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#first-party_isolation).
     - `name`
-      - : Ein `string`, der den Namen des zu löschenden Cookies darstellt.
+      - : Ein `string`, der den Namen des zu löschenden Cookies angibt.
     - `partitionKey` {{optional_inline}}
-      - : Ein `object`, das die [Storage-Partition](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#storage_partitioning) enthält, die das Cookie enthält. Dieses Objekt muss angegeben werden, um ein Cookie aus partitioniertem Speicher zu entfernen. Dieses Objekt enthält:
+      - : Ein `object`, das die [Speicherpartition](/de/docs/Mozilla/Add-ons/WebExtensions/API/cookies#storage_partitioning) angibt, die das Cookie enthält. Geben Sie dieses Objekt an, um ein Cookie aus partitioniertem Speicher zu löschen. Das Objekt enthält:
         - `topLevelSite` {{optional_inline}}
-          - : Ein `string`, das die first-party URL der obersten Speicherpartition, die das Cookie enthält, darstellt.
+          - : Ein `string`, der die First-Party-URL der Speicherpartition der Top-Level-Site angibt, die das Cookie enthält.
 
     - `storeId` {{optional_inline}}
-      - : Ein `string`, das die ID des Cookie-Speichers, in dem das Cookie gefunden werden soll, darstellt. Wenn nicht angegeben, wird das Cookie im Cookie-Speicher des aktuellen Ausführungskontexts gesucht.
+      - : Ein `string`, der die ID des Cookie-Speichers angibt, in dem nach dem Cookie gesucht werden soll. Wenn diese Eigenschaft nicht angegeben wird, wird im Cookie-Speicher des aktuellen Ausführungskontexts nach dem Cookie gesucht.
     - `url`
-      - : Ein `string`, der die mit dem Cookie assoziierte URL darstellt. Der API-Aufruf schlägt fehl, wenn die Erweiterung keine [Host-Berechtigungen](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions#host_permissions) für diese URL hat.
+      - : Ein `string`, der die dem Cookie zugeordnete URL angibt. Der API-Aufruf schlägt fehl, wenn die Erweiterung für diese URL keine [Host-Berechtigungen](/de/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions#host_permissions) besitzt.
 
 ### Rückgabewert
 
-Ein [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise), das mit einem {{WebExtAPIRef('cookies.Cookie')}} Objekt erfüllt wird, das Details über das entfernte Cookie enthält. Wenn ein Cookie, das dem `details`-Parameter entspricht, nicht gefunden wird, wird das Versprechen mit `null` erfüllt. Wenn der Aufruf fehlschlägt, wird das Versprechen mit einer Fehlermeldung abgelehnt.
+Ein [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise), das mit einem {{WebExtAPIRef('cookies.Cookie')}}-Objekt erfüllt wird, das Einzelheiten zum gelöschten Cookie enthält. Wenn kein Cookie gefunden wird, das dem Parameter `details` entspricht, wird das Promise mit `null` erfüllt. Schlägt der Aufruf fehl, wird das Promise mit einer Fehlermeldung zurückgewiesen.
 
 ## Beispiele
 
-Dieses Beispiel versucht, das Cookie mit dem Namen "favorite-color" zu entfernen, dessen URL mit der URL des Dokuments übereinstimmt, das vom aktiven Tab gehostet wird:
+Dieses Beispiel versucht, das Cookie namens „favorite-color“ zu löschen, dessen URL mit der URL des Dokuments im aktiven Tab übereinstimmt:
 
 ```js
 function onRemoved(cookie) {
@@ -78,7 +78,7 @@ getActive.then(removeCookie);
 {{Compat}}
 
 > [!NOTE]
-> Diese API basiert auf Chromiums [`chrome.cookies`](https://developer.chrome.com/docs/extensions/reference/api/cookies#method-remove) API. Diese Dokumentation ist abgeleitet von [`cookies.json`](https://chromium.googlesource.com/chromium/src/+/master/chrome/common/extensions/api/cookies.json) im Chromium Code.
+> Diese API basiert auf Chromiums [`chrome.cookies`](https://developer.chrome.com/docs/extensions/reference/api/cookies#method-remove)-API. Diese Dokumentation wurde aus [`cookies.json`](https://chromium.googlesource.com/chromium/src/+/main/extensions/common/api/cookies.json) im Chromium-Code abgeleitet.
 
 <!--
 // Copyright 2015 The Chromium Authors. All rights reserved.
