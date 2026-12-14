@@ -1,14 +1,14 @@
 ---
-title: HTML-Element `<install>`
+title: "`<install>` HTML-Installationselement"
 short-title: <install>
 slug: Web/HTML/Reference/Elements/install
 l10n:
-  sourceCommit: bc2f6d4665ee18bf7d2b6eba69b29a92f7245894
+  sourceCommit: 5dc5c4318de74fc4b62261d87ce29fbde7a64fda
 ---
 
 {{SeeCompatTable}}
 
-Das [HTML](/de/docs/Web/HTML)-Element **`<install>`** erstellt eine Schaltfläche, die den Browser beim Anklicken anweist, eine {{Glossary("Progressive_web_apps", "Progressive Web App (PWA)")}} zu installieren, sofern diese installierbar ist. Dabei kann es sich um die App handeln, die die Schaltfläche enthält, oder um eine App an einem anderen Speicherort desselben oder eines anderen Ursprungs.
+Das HTML-Element **`<install>`** erstellt eine Schaltfläche, die den Browser beim Betätigen anweist, eine {{Glossary("Progressive_web_apps", "Progressive Web App (PWA)")}} zu installieren, sofern diese die Voraussetzungen für die Installation erfüllt. Dabei kann es sich um die App handeln, die die Installationsschaltfläche enthält, oder um eine App an einem anderen Ort desselben oder eines anderen Ursprungs.
 
 ## Attribute
 
@@ -18,36 +18,36 @@ Dieses Element unterstützt die [globalen Attribute](/de/docs/Web/HTML/Reference
   - : Eine Zeichenfolge mit einer URL, die auf das [Web-App-Manifest](/de/docs/Web/Progressive_web_apps/Manifest) der zu installierenden PWA verweist. Wird das Attribut weggelassen, versucht der Browser, das aktuelle Dokument als PWA zu installieren.
 
 - `manifestId` {{experimental_inline}}
-  - : Eine Zeichenfolge mit einer URL, die die ID der zu installierenden PWA darstellt. Das Attribut kann weggelassen werden, wenn auch `manifest` weggelassen wird oder wenn `manifest` angegeben ist und das referenzierte Manifest ein [`id`](/de/docs/Web/Progressive_web_apps/Manifest/Reference/id)-Feld enthält.
+  - : Eine Zeichenfolge mit einer URL, die die ID der zu installierenden PWA repräsentiert. Dieses Attribut kann weggelassen werden, wenn auch das Attribut `manifest` weggelassen wird oder wenn `manifest` angegeben ist und das referenzierte Manifest ein [`id`](/de/docs/Web/Progressive_web_apps/Manifest/Reference/id)-Feld enthält.
 
-    Wird `manifestId` ohne `manifest` angegeben, schlägt die Installation fehl.
+    Wird das Attribut `manifestId` ohne das Attribut `manifest` angegeben, schlägt die Installation fehl.
 
-Für die Werte von `manifest` und `manifestId` können Sie absolute oder relative URLs angeben. Die durch diese Werte dargestellten URLs sind jedoch immer absolut: Eine relative URL wird anhand der Basis-URL des aktuellen Dokuments aufgelöst.
+Für die Werte von `manifest` und `manifestId` können Sie absolute oder relative URLs angeben. Beachten Sie jedoch, dass die durch sie repräsentierten Werte immer absolut sind: Eine relative URL wird anhand der Basis-URL des aktuellen Dokuments aufgelöst.
 
 ## Beschreibung
 
 Das Element `<install>` stellt ein deklaratives, vom Browser definiertes Steuerelement bereit, das den Browser anweist, eine {{Glossary("Progressive_web_apps", "Progressive Web App (PWA)")}} auf dem Gerät der nutzenden Person zu installieren. Es ist ein [Berechtigungselement](/de/docs/Web/HTML/Guides/Permission_elements).
 
-Dabei wird derselbe Bestätigungsdialog für die Installation verwendet wie bei der integrierten Installationsfunktion des Browsers. Das Element bietet jedoch einige Vorteile: Entwickler können damit eine Installationserfahrung schaffen, die über unterstützende Browser hinweg einheitlicher ist, flexibler eingebunden werden kann und leichter zu finden ist.
+Es verwendet denselben Bestätigungsdialog für die Installation wie die integrierte Installationsfunktion des Browsers, bietet aber einige Vorteile. Entwickler können damit ein Installationserlebnis schaffen, das in unterstützten Browsern einheitlicher ist, sich flexibler einbinden lässt und leichter zu finden ist.
 
 > [!NOTE]
-> Es gibt eine entsprechende DOM-Methode, [`Navigator.install()`](/de/docs/Web/API/Navigator/install), die einen programmatischen Mechanismus zum Erstellen einer solchen Installationsschaltfläche bereitstellt.
+> Mit [`Navigator.install()`](/de/docs/Web/API/Navigator/install) gibt es eine entsprechende DOM-Methode, die einen programmatischen Mechanismus zum Erstellen einer solchen Installationsschaltfläche bereitstellt.
 
-Die DOM-API-Schnittstelle des Elements, [`HTMLInstallElement`](/de/docs/Web/API/HTMLInstallElement), stellt Funktionen bereit, um den aktuellen Gültigkeitsstatus, die Manifest-URL und die Manifest-ID abzurufen. Außerdem bietet sie Ereignisse, mit denen Sie auf Änderungen des Gültigkeitsstatus reagieren und das Ergebnis des Installationsversuchs erfassen können.
+Die DOM-API-Schnittstelle des Elements, [`HTMLInstallElement`](/de/docs/Web/API/HTMLInstallElement), stellt Funktionen bereit, um auf den aktuellen Gültigkeitsstatus, die Manifest-URL und die Manifest-ID zuzugreifen. Außerdem bietet sie Events, mit denen Sie Code als Reaktion auf Änderungen des Gültigkeitsstatus ausführen und das Ergebnis des Installationsversuchs melden können.
 
-Weitere Informationen zu Funktionen, die `<install>` mit anderen Berechtigungselementen gemeinsam hat – etwa zum Festlegen der Sprache der Schaltfläche, zu Fallback-Inhalten, Validierung und Blockierungsmechanismen, Einschränkungen bei der Gestaltung sowie Barrierefreiheitsfunktionen – finden Sie im [Leitfaden zu Berechtigungselementen](/de/docs/Web/HTML/Guides/Permission_elements).
+Weitere Informationen zu Funktionen, die `<install>` mit anderen Berechtigungselementen gemeinsam hat, finden Sie in unserem [Leitfaden zu Berechtigungselementen](/de/docs/Web/HTML/Guides/Permission_elements). Dazu gehören das Festlegen der Sprache der Schaltfläche, das Einfügen von Fallback-Inhalten, Validierungs- und Blockierungsmechanismen, Einschränkungen bei der Gestaltung sowie Barrierefreiheitsfunktionen.
 
 ### Verwendungsszenarien
 
-Es gibt drei verschiedene Szenarien, in denen `<install>` nützlich ist:
+Es gibt drei unterschiedliche Szenarien, in denen `<install>` nützlich ist:
 
-1. **Installation vom selben Ursprung: Aktuelle Website installieren.** Wenn Sie lediglich ermöglichen möchten, dass Nutzende die gerade angezeigte Website als PWA installieren, können Sie ein `<install>`-Element ohne Attribute bereitstellen. Der Browser findet das Manifest der App über deren [`<link rel="manifest">`](/de/docs/Web/HTML/Reference/Attributes/rel/manifest)-Element.
+1. **Installation vom selben Ursprung: Aktuelle Website installieren**. Wenn Sie es Nutzenden ermöglichen möchten, die gerade besuchte Website als PWA zu installieren, können Sie ein `<install>`-Element ohne Attribute bereitstellen. Der Browser findet das Manifest der App dann über ihr [`<link rel="manifest">`](/de/docs/Web/HTML/Reference/Attributes/rel/manifest)-Element.
 
    ```html
    <install></install>
    ```
 
-2. **Installation vom selben Ursprung: Mehrere Apps von einer Startseite installieren.** Wenn Ihre Website mehrere PWAs in getrennten Unterverzeichnissen enthält, können Sie auf der Startseite mehrere `<install>`-Elemente mit unterschiedlichen `manifest`-Attributen bereitstellen, die auf die Manifeste der jeweiligen Apps verweisen.
+2. **Installation vom selben Ursprung: Mehrere Apps von einer Startseite installieren**. Wenn Ihre Website mehrere PWAs in getrennten Unterverzeichnissen enthält, können Sie auf der Startseite mehrere `<install>`-Elemente mit unterschiedlichen `manifest`-Attributen bereitstellen, die auf die Manifeste der jeweiligen Apps verweisen.
 
    ```html
    <p>
@@ -64,7 +64,7 @@ Es gibt drei verschiedene Szenarien, in denen `<install>` nützlich ist:
    </p>
    ```
 
-3. **Ursprungsübergreifende Installation: App-Store eines Drittanbieters.** Ein App-Katalog eines Drittanbieters kann die Installation beliebiger Apps mit einem Klick ermöglichen, indem er auf die jeweiligen App-Manifeste verweist:
+3. **Ursprungsübergreifende Installation: App-Store eines Drittanbieters.** Ein App-Katalog eines Drittanbieters kann die Installation beliebiger Apps mit einem Klick ermöglichen, indem er auf das jeweilige App-Manifest verweist:
 
    ```html
    <p>
@@ -79,9 +79,9 @@ Es gibt drei verschiedene Szenarien, in denen `<install>` nützlich ist:
 
 ### `manifestId` angeben
 
-Für die Installation einer App ist eine Manifest-ID erforderlich, die die Identität der App darstellt. In den bisherigen Beispielen auf dieser Seite wurde angenommen, dass die App-Manifeste ein [`id`](/de/docs/Web/Progressive_web_apps/Manifest/Reference/id)-Feld enthalten. Das ist die empfohlene Vorgehensweise: Siehe [Immer ein `id` angeben](/de/docs/Web/Progressive_web_apps/Manifest/Reference/id#always_include_an_id). Da der Browser die ID im Manifest finden kann, sind in Ihren `<install>`-Elementen keine `manifestId`-Attribute erforderlich.
+Für die Installation einer App ist eine Manifest-ID erforderlich, die die Identität der App repräsentiert. In den bisherigen Beispielen auf dieser Seite haben wir angenommen, dass die App-Manifeste ein [`id`](/de/docs/Web/Progressive_web_apps/Manifest/Reference/id)-Feld enthalten. Dies ist die empfohlene Vorgehensweise: Siehe [Immer eine `id` angeben](/de/docs/Web/Progressive_web_apps/Manifest/Reference/id#always_include_an_id). Da der Browser die ID im Manifest finden kann, sind `manifestId`-Attribute in Ihren `<install>`-Elementen nicht erforderlich.
 
-Wenn Ihr Manifest kein `id`-Feld enthält, verwendet der Browser dessen [`start_url`](/de/docs/Web/Progressive_web_apps/Manifest/Reference/start_url) als ID. Sie müssen diesen Wert jedoch zusätzlich im `manifestId`-Attribut des `<install>`-Elements angeben. Stimmt er nicht mit der ID der App überein, schlägt die Installation fehl ([`InstallResultEvent.result`](/de/docs/Web/API/InstallResultEvent/result) hat dann den Wert `invalid-data`).
+Wenn Ihr Manifest kein `id`-Feld enthält, verwendet der Browser dessen [`start_url`](/de/docs/Web/Progressive_web_apps/Manifest/Reference/start_url) als ID. Sie müssen diese jedoch auch im Attribut `manifestId` des `<install>`-Elements angeben. Stimmt dieser Wert nicht mit der ID der App überein, schlägt die Installation fehl ([`InstallResultEvent.result`](/de/docs/Web/API/InstallResultEvent/result) hat dann den Wert `invalid-data`).
 
 Zum Beispiel:
 
@@ -97,11 +97,11 @@ Zum Beispiel:
 
 ### Voraussetzungen für die Installation einer PWA über `<install>`
 
-Damit eine App über ein `<install>`-Element installiert werden kann, müssen die folgenden Voraussetzungen erfüllt sein:
+Damit eine App über ein `<install>`-Element installiert werden kann, müssen folgende Voraussetzungen erfüllt sein:
 
-- Die App muss die grundlegenden Kriterien für die [Installierbarkeit](/de/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable#installability) einer PWA erfüllen: Sie muss ein gültiges Manifest haben und über HTTPS oder von einer `localhost`-Adresse bereitgestellt werden.
-- Für die App muss eine Manifest-ID verfügbar sein, entweder über das `id`-Feld der Manifestdatei oder über das `manifestId`-Attribut des `<install>`-Elements.
-- Das `<install>`-Element muss sich in einem Browsing-Kontext auf oberster Ebene befinden. Innerhalb eines {{htmlelement("iframe")}} funktioniert es nicht.
+- Die App muss die grundlegenden Kriterien für die [Installierbarkeit](/de/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable#installability) einer PWA erfüllen: Sie muss über ein gültiges Manifest verfügen und über HTTPS oder von einer `localhost`-Adresse bereitgestellt werden.
+- Für die App muss eine Manifest-ID verfügbar sein, entweder im `id`-Feld der Manifestdatei oder im Attribut `manifestId` des `<install>`-Elements.
+- Das `<install>`-Element muss sich in einem Browsing-Kontext der obersten Ebene befinden. Es funktioniert nicht, wenn es in ein {{htmlelement("iframe")}} eingebettet ist.
 
 ## Sicherheitsaspekte
 
@@ -116,7 +116,7 @@ Vollständige Demos finden Sie hier:
 
 ### Aktuelles Dokument installieren
 
-Um das aktuelle Dokument als PWA zu installieren, können Sie ein `<install>`-Element ohne Attribute einfügen. Die daraus entstehende Installationsschaltfläche funktioniert, sofern das Web-App-Manifest ein [`id`](/de/docs/Web/Progressive_web_apps/Manifest/Reference/id)-Feld enthält. Der Browser findet das Manifest der App über deren [`<link rel="manifest">`](/de/docs/Web/HTML/Reference/Attributes/rel/manifest)-Element.
+Um das aktuelle Dokument als PWA zu installieren, können Sie ein `<install>`-Element ohne Attribute einfügen. Die daraus entstehende Installationsschaltfläche funktioniert, sofern das Web-App-Manifest ein [`id`](/de/docs/Web/Progressive_web_apps/Manifest/Reference/id)-Feld enthält. Der Browser findet das Manifest der App über ihr [`<link rel="manifest">`](/de/docs/Web/HTML/Reference/Attributes/rel/manifest)-Element.
 
 ```html
 <install></install>
@@ -124,7 +124,7 @@ Um das aktuelle Dokument als PWA zu installieren, können Sie ein `<install>`-El
 
 ### Andere Dokumente installieren
 
-Ein App-Katalog eines Drittanbieters kann die Installation beliebiger Apps mit einem Klick ermöglichen. Dazu enthält er `<install>`-Elemente, deren `manifest`-Attribute die jeweiligen App-Manifeste angeben:
+Ein App-Katalog eines Drittanbieters kann die Installation beliebiger Apps mit einem Klick ermöglichen, indem er `<install>`-Elemente einbindet, deren `manifest`-Attribute die jeweiligen App-Manifeste angeben:
 
 ```html
 <p>
@@ -149,10 +149,10 @@ Ein App-Katalog eines Drittanbieters kann die Installation beliebiger Apps mit e
       </th>
       <td>
         <a href="/de/docs/Web/HTML/Guides/Content_categories#flow_content"
-          >Fließinhalt</a
+          >Flow-Inhalt</a
         >,
         <a href="/de/docs/Web/HTML/Guides/Content_categories#phrasing_content"
-          >Textinhalt</a
+          >Phrasing-Inhalt</a
         >, interaktiver Inhalt, wahrnehmbarer Inhalt.
       </td>
     </tr>
@@ -162,11 +162,11 @@ Ein App-Katalog eines Drittanbieters kann die Installation beliebiger Apps mit e
     </tr>
     <tr>
       <th scope="row">Weglassen von Tags</th>
-      <td>Keines; sowohl das Start- als auch das End-Tag sind erforderlich.</td>
+      <td>Nicht erlaubt; sowohl das Start- als auch das End-Tag sind erforderlich.</td>
     </tr>
     <tr>
       <th scope="row">Erlaubte Elternelemente</th>
-      <td>Jedes Element, das Textinhalt akzeptiert.</td>
+      <td>Jedes Element, das Phrasing-Inhalt akzeptiert.</td>
     </tr>
     <tr>
       <th scope="row">Implizite ARIA-Rolle</th>

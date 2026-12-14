@@ -3,10 +3,10 @@ title: CSS-Eigenschaft `flex-flow`
 short-title: flex-flow
 slug: Web/CSS/Reference/Properties/flex-flow
 l10n:
-  sourceCommit: 6354422058e438a2599e4eab71eaec8eb40850fa
+  sourceCommit: 06dfc38cc06d4d3ee2cfec09e16cf453e76e4065
 ---
 
-Die [CSS](/de/docs/Web/CSS)-[Kurzform](/de/docs/Web/CSS/Guides/Cascade/Shorthand_properties)-Eigenschaft **`flex-flow`** legt die Richtung eines Flex-Containers sowie sein Umbruchverhalten fest.
+Die **`flex-flow`**-[CSS](/de/docs/Web/CSS)-[Kurzschreibweise](/de/docs/Web/CSS/Guides/Cascade/Shorthand_properties) legt die Richtung eines Flex-Containers und sein Umbruchverhalten fest.
 
 {{InteractiveExample("CSS Demo: flex-flow")}}
 
@@ -64,9 +64,9 @@ flex-flow: column balance wrap;
 }
 ```
 
-## Bestandteileigenschaften
+## Zusammengefasste Eigenschaften
 
-Diese Eigenschaft ist eine Kurzform für die folgenden CSS-Eigenschaften:
+Diese Eigenschaft ist eine Kurzschreibweise für die folgenden CSS-Eigenschaften:
 
 - {{cssxref("flex-direction")}}
 - {{cssxref("flex-wrap")}}
@@ -91,7 +91,7 @@ flex-flow: balance wrap-reverse;
 flex-flow: row nowrap;
 flex-flow: column wrap;
 flex-flow: column-reverse wrap-reverse;
-flex-flow: row-reverse balance wrap
+flex-flow: row-reverse balance wrap;
 
 /* Global values */
 flex-flow: inherit;
@@ -106,15 +106,15 @@ flex-flow: unset;
 Diese Eigenschaft wird als durch Leerzeichen getrennte Liste von Schlüsselwörtern der folgenden Typen angegeben:
 
 - {{cssxref("flex-direction")}}
-  - : Ein Schlüsselwort, das die Hauptachse und Richtung festlegt, in der Flex-Elemente im Flex-Container platziert werden.
+  - : Ein Schlüsselwort, das die Hauptachse und die Richtung festlegt, in der Flex-Elemente im Flex-Container angeordnet werden.
 - {{cssxref("flex-wrap")}}
-  - : Ein oder zwei Schlüsselwörter, die festlegen, ob Flex-Elemente in mehrere Zeilen umbrochen werden können, und, falls Umbruch erlaubt ist, die Richtung bestimmen, in der die Zeilen gestapelt werden, sowie, ob sie ausgeglichen werden.
+  - : Ein oder zwei Schlüsselwörter, die festlegen, ob Flex-Elemente auf mehrere Zeilen umgebrochen werden können. Wenn ein Umbruch erlaubt ist, legen sie außerdem fest, in welcher Richtung die Zeilen gestapelt werden und ob sie ausgeglichen werden.
 
 ## Beschreibung
 
-Die Kurzform-Eigenschaft `flex-flow` legt die Eigenschaften {{cssxref("flex-direction")}} und {{cssxref("flex-wrap")}} fest und definiert damit die Richtung eines Flex-Containers und sein Umbruchverhalten. Sie kann außerdem festlegen, dass Flex-Elemente ausgeglichen werden, wenn ein Umbruch erlaubt ist.
+Die Kurzschreibweise `flex-flow` legt die Eigenschaften {{cssxref("flex-direction")}} und {{cssxref("flex-wrap")}} fest und bestimmt damit die Richtung eines Flex-Containers und sein Umbruchverhalten. Sie kann außerdem festlegen, dass Flex-Elemente bei erlaubtem Umbruch ausgeglichen auf die Zeilen verteilt werden.
 
-Beispielsweise legt `column-reverse wrap` die Hauptachse auf die Blockrichtung mit umgekehrtem Hauptanfang und Hauptende fest, wobei Flex-Elemente umbrochen werden dürfen und bei Bedarf neue Zeilen erstellt werden.
+Beispielsweise setzt `column-reverse wrap` die Hauptachse auf die Blockrichtung, wobei main-start und main-end vertauscht werden. Die Flex-Elemente dürfen dabei umgebrochen werden, sodass bei Bedarf neue Zeilen entstehen.
 
 ```css
 .container {
@@ -122,7 +122,7 @@ Beispielsweise legt `column-reverse wrap` die Hauptachse auf die Blockrichtung m
 }
 ```
 
-Um die Flex-Elemente gleichmäßig über jede Flex-Zeile zu verteilen, können Sie zusätzlich zu `wrap` das Schlüsselwort [`balance`](/de/docs/Web/CSS/Reference/Properties/flex-wrap#balance) für `flex-wrap` einschließen:
+Um die Flex-Elemente gleichmäßig auf die Flex-Zeilen zu verteilen, können Sie zusätzlich zu `wrap` das `flex-wrap`-Schlüsselwort [`balance`](/de/docs/Web/CSS/Reference/Properties/flex-wrap#balance) angeben:
 
 ```css
 .container {
@@ -142,7 +142,7 @@ Um die Flex-Elemente gleichmäßig über jede Flex-Zeile zu verteilen, können S
 
 ### Grundlegende Verwendung
 
-Dieses Beispiel demonstriert die Verwendung der Kurzform `flex-flow` für einen Flex-Container, sodass die Elemente in umgekehrter Reihenfolge über mehrere Zeilen angeordnet werden.
+Dieses Beispiel zeigt, wie Sie die Kurzschreibweise `flex-flow` auf einem Flex-Container verwenden, damit die Elemente in umgekehrter Reihenfolge über mehrere Zeilen angeordnet werden.
 
 #### HTML
 
@@ -179,7 +179,7 @@ Wir fügen eine Liste von Wörtern in alphabetischer Reihenfolge ein:
 
 #### CSS
 
-Wir legen {{HTMLElement("ul")}} mit der Eigenschaft {{cssxref("display")}} als Flex-Container fest, definieren eine {{cssxref("width")}}, fügen ein {{cssxref("gap")}} hinzu, damit zwischen Flex-Elementen und Flex-Zeilen etwas Platz ist, und setzen dann `flex-flow`, um die Elemente in umgekehrter Reihenfolge umzubrechen. Zusätzliche CSS-Regeln wurden der Kürze halber ausgeblendet.
+Wir machen das {{HTMLElement("ul")}} mit der Eigenschaft {{cssxref("display")}} zu einem Flex-Container, legen eine {{cssxref("width")}} fest und fügen mit {{cssxref("gap")}} Abstände zwischen den Flex-Elementen und Flex-Zeilen hinzu. Anschließend setzen wir `flex-flow` so, dass die Elemente in umgekehrter Reihenfolge umgebrochen werden. Weiterer CSS-Code wurde der Kürze halber ausgeblendet.
 
 ```css
 ul {
@@ -222,5 +222,5 @@ li:nth-of-type(even) {
 
 ## Siehe auch
 
-- [Grundlegende Konzepte von Flexbox](/de/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts)
-- [Anordnung von Flex-Elementen](/de/docs/Web/CSS/Guides/Flexible_box_layout/Ordering_items)
+- [Grundkonzepte von Flexbox](/de/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts)
+- [Flex-Elemente anordnen](/de/docs/Web/CSS/Guides/Flexible_box_layout/Ordering_items)

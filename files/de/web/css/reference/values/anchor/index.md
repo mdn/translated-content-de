@@ -1,12 +1,12 @@
 ---
-title: Die CSS-Funktion `anchor()`
+title: CSS-Funktion `anchor()`
 short-title: anchor()
 slug: Web/CSS/Reference/Values/anchor
 l10n:
-  sourceCommit: 93149226b6b94a770731d262508f5c4aa10bcbed
+  sourceCommit: 06dfc38cc06d4d3ee2cfec09e16cf453e76e4065
 ---
 
-Die [CSS](/de/docs/Web/CSS)-[Funktion](/de/docs/Web/CSS/Reference/Values/Functions) **`anchor()`** kann in den Werten von [Inset-Eigenschaften](#eigenschaften-die-anchor-funktionswerte-akzeptieren) eines **ankerpositionierten** Elements verwendet werden. Sie gibt einen Längenwert zurück, der sich auf die Position der Kanten des zugehörigen Ankerelements bezieht.
+Die [CSS](/de/docs/Web/CSS)-[Funktion](/de/docs/Web/CSS/Reference/Values/Functions) **`anchor()`** kann in den Werten der [Inset-Eigenschaften](#eigenschaften_die_anchor-funktionswerte_akzeptieren) eines **relativ zu einem Anker positionierten** Elements verwendet werden. Sie gibt einen Längenwert zurück, der sich auf die Position der Kanten des zugehörigen Ankerelements bezieht.
 
 ## Syntax
 
@@ -14,7 +14,7 @@ Die [CSS](/de/docs/Web/CSS)-[Funktion](/de/docs/Web/CSS/Reference/Values/Functio
 /* side or percentage */
 top: anchor(bottom);
 top: anchor(50%);
-top: calc(anchor(bottom) + 10px)
+top: calc(anchor(bottom) + 10px);
 inset-block-end: anchor(start);
 
 /* side of named anchor */
@@ -38,19 +38,19 @@ anchor(<anchor-name> <anchor-side>, <length-percentage>)
 Die Parameter sind:
 
 - `<anchor-name>` {{optional_inline}}
-  - : Der Wert der Eigenschaft {{cssxref("anchor-name")}} des Ankerelements, relativ zu dem Sie eine Seite des Elements positionieren möchten. Dies ist ein `<dashed-ident>`-Wert. Wird er weggelassen, wird der **Standardanker** des Elements verwendet: der Anker, auf den seine Eigenschaft {{cssxref("position-anchor")}} verweist oder der ihm über das HTML-Attribut [`anchor`](/de/docs/Web/HTML/Reference/Global_attributes/anchor) zugeordnet ist.
+  - : Der Wert der Eigenschaft {{cssxref("anchor-name")}} eines Ankerelements, relativ zu dem Sie eine Seite des Elements positionieren möchten. Dies ist ein `<dashed-ident>`-Wert. Wird er weggelassen, wird der **Standardanker** des Elements verwendet, auf den seine Eigenschaft {{cssxref("position-anchor")}} verweist oder der dem Element über das HTML-Attribut [`anchor`](/de/docs/Web/HTML/Reference/Global_attributes/anchor) zugeordnet ist.
 
     > [!NOTE]
-    > Die Angabe eines `<anchor-name>` innerhalb einer `anchor()`-Funktion ordnet einem Element keinen Anker zu; sie positioniert das Element lediglich relativ zu diesem Anker. Um die Zuordnung herzustellen, ist weiterhin die CSS-Eigenschaft {{cssxref("position-anchor")}} oder das HTML-Attribut [`anchor`](/de/docs/Web/HTML/Reference/Global_attributes/anchor) erforderlich.
+    > Die Angabe eines `<anchor-name>` innerhalb einer `anchor()`-Funktion ordnet einem Element keinen Anker zu; sie positioniert das Element lediglich relativ zu diesem Anker. Für die Zuordnung ist weiterhin die CSS-Eigenschaft {{cssxref("position-anchor")}} oder das HTML-Attribut [`anchor`](/de/docs/Web/HTML/Reference/Global_attributes/anchor) erforderlich.
 
 - `<anchor-side>`
-  - : Gibt die Seite des Ankers oder den relativen Abstand von der `start`-Seite an, zu der das Element positioniert wird. Wenn ein physischer oder logischer Wert verwendet wird, der mit der Inset-Eigenschaft, für die `anchor()` festgelegt ist, nicht [kompatibel](#kompatibilität-von-inset-eigenschaften-und-anchor-side-werten) ist, wird der Ersatzwert verwendet. Gültige Werte sind:
+  - : Gibt die Seite des Ankers oder den relativen Abstand von der `start`-Seite an, auf die sich die Positionierung des Elements bezieht. Wird ein physischer oder logischer Wert verwendet, der mit der Inset-Eigenschaft, für die `anchor()` angegeben ist, nicht [kompatibel](#kompatibilität_von_inset-eigenschaften_und_anchor-side-werten) ist, wird der Fallback-Wert verwendet. Gültige Werte sind:
     - `top`
-      - : Die Oberkante des Ankerelements.
+      - : Die obere Kante des Ankerelements.
     - `right`
       - : Die rechte Kante des Ankerelements.
     - `bottom`
-      - : Die Unterkante des Ankerelements.
+      - : Die untere Kante des Ankerelements.
     - `left`
       - : Die linke Kante des Ankerelements.
     - `inside`
@@ -58,20 +58,20 @@ Die Parameter sind:
     - `outside`
       - : Die gegenüberliegende Seite der Inset-Eigenschaft.
     - `start`
-      - : Der logische Anfang des [umfassenden Blocks](/de/docs/Web/CSS/Guides/Display/Containing_block) des Ankerelements entlang der Achse der Inset-Eigenschaft, für die die Funktion `anchor()` festgelegt ist.
+      - : Der logische Anfang des [umschließenden Blocks](/de/docs/Web/CSS/Guides/Display/Containing_block) des Ankerelements entlang der Achse der Inset-Eigenschaft, für die die Funktion `anchor()` angegeben ist.
     - `end`
-      - : Das logische Ende des umfassenden Blocks des Ankerelements entlang der Achse der Inset-Eigenschaft, für die die Funktion `anchor()` festgelegt ist.
+      - : Das logische Ende des umschließenden Blocks des Ankerelements entlang der Achse der Inset-Eigenschaft, für die die Funktion `anchor()` angegeben ist.
     - `self-start`
-      - : Der logische Anfang des Inhalts des Ankerelements entlang der Achse der Inset-Eigenschaft, für die die Funktion `anchor()` festgelegt ist.
+      - : Der logische Anfang des Inhalts des Ankerelements entlang der Achse der Inset-Eigenschaft, für die die Funktion `anchor()` angegeben ist.
     - `self-end`
-      - : Das logische Ende des Inhalts des Ankerelements entlang der Achse der Inset-Eigenschaft, für die die Funktion `anchor()` festgelegt ist.
+      - : Das logische Ende des Inhalts des Ankerelements entlang der Achse der Inset-Eigenschaft, für die die Funktion `anchor()` angegeben ist.
     - `center`
-      - : Die Mitte der Achse der Inset-Eigenschaft, für die die Funktion `anchor()` festgelegt ist.
+      - : Die Mitte der Achse der Inset-Eigenschaft, für die die Funktion `anchor()` angegeben ist.
     - {{cssxref("percentage")}}
-      - : Gibt den Abstand als Prozentsatz vom Anfang des Inhalts des Elements entlang der Achse der Inset-Eigenschaft an, für die die Funktion `anchor()` festgelegt ist.
+      - : Gibt den Abstand vom Anfang des Elementinhalts entlang der Achse der Inset-Eigenschaft, für die die Funktion `anchor()` angegeben ist, als Prozentsatz an.
 
 - {{cssxref("length-percentage")}} {{optional_inline}}
-  - : Gibt einen Ersatzwert an, auf den die Funktion zurückgreifen soll, wenn die `anchor()`-Funktion andernfalls ungültig wäre.
+  - : Gibt einen Fallback-Wert an, zu dem die Funktion aufgelöst werden soll, wenn `anchor()` andernfalls ungültig wäre.
 
 ### Rückgabewert
 
@@ -79,17 +79,17 @@ Gibt einen {{cssxref("length")}}-Wert zurück.
 
 ## Beschreibung
 
-Mit der Funktion `anchor()` lässt sich ein Element relativ zu den Kanten eines Ankerelements positionieren. Sie ist nur innerhalb der Werte von {{Glossary("inset_properties", "Inset-Eigenschaften")}} für absolut oder fest positionierte Elemente gültig.
+Mit der Funktion `anchor()` können Sie ein Element relativ zu den Kanten eines Ankerelements positionieren. Sie ist nur in Werten von {{Glossary("inset_properties", "Inset-Eigenschaften")}} für absolut oder fest positionierte Elemente gültig.
 
-Sie gibt einen `<length>`-Wert zurück, der den Abstand zwischen der zur Inset-Eigenschaft gehörenden Kante des umfassenden Blocks und der durch den Wert `<anchor-side>` angegebenen Kante des Ankerelements beschreibt. Da sie einen `<length>`-Wert zurückgibt, kann sie innerhalb [anderer CSS-Funktionen](/de/docs/Web/CSS/Reference/Values/Functions) verwendet werden, die Längenwerte akzeptieren, darunter {{cssxref("calc()")}}, {{cssxref("clamp()")}} usw.
+Sie gibt einen `<length>`-Wert zurück, der den Abstand zwischen der Kante des umschließenden Blocks, die der Inset-Eigenschaft entspricht, und der durch `<anchor-side>` angegebenen Kante des Ankerelements angibt. Da sie einen `<length>`-Wert zurückgibt, kann sie innerhalb [anderer CSS-Funktionen](/de/docs/Web/CSS/Reference/Values/Functions) verwendet werden, die Längenwerte akzeptieren, darunter {{cssxref("calc()")}}, {{cssxref("clamp()")}} usw.
 
-Wenn kein Anker mit dem durch `<anchor-name>` angegebenen Namen existiert oder dem positionierten Element kein Anker zugeordnet ist (z. B. über die Eigenschaft {{cssxref("position-anchor")}}), gilt der erste Parameter als ungültig. Falls vorhanden, wird dann der Ersatzwert `<length-percentage>` verwendet. Wenn beispielsweise für das positionierte Element `top: anchor(bottom, 50px)` angegeben ist, ihm aber kein Anker zugeordnet wurde, wird der Ersatzwert verwendet. `top` erhält dann den berechneten Wert `50px`.
+Wenn kein Anker mit dem durch `<anchor-name>` angegebenen Namen vorhanden ist oder dem positionierten Element kein Anker zugeordnet ist (z. B. über die Eigenschaft {{cssxref("position-anchor")}}), gilt der erste Parameter als ungültig. Falls vorhanden, wird dann der Fallback-Wert `<length-percentage>` verwendet. Wäre beispielsweise für das positionierte Element `top: anchor(bottom, 50px)` angegeben, ohne dass ihm ein Anker zugeordnet ist, würde der Fallback-Wert verwendet: Der berechnete Wert von `top` wäre `50px`.
 
-Ausführliche Informationen zu den Funktionen und zur Verwendung von Ankern finden Sie im Modul [CSS-Ankerpositionierung](/de/docs/Web/CSS/Guides/Anchor_positioning) und im Leitfaden [CSS-Ankerpositionierung verwenden](/de/docs/Web/CSS/Guides/Anchor_positioning/Using).
+Ausführliche Informationen zu Ankerfunktionen und ihrer Verwendung finden Sie im Modul [CSS-Ankerpositionierung](/de/docs/Web/CSS/Guides/Anchor_positioning) und im Leitfaden [CSS-Ankerpositionierung verwenden](/de/docs/Web/CSS/Guides/Anchor_positioning/Using).
 
 ### Eigenschaften, die `anchor()`-Funktionswerte akzeptieren
 
-Die folgenden CSS-{{Glossary("inset_properties", "Inset-Eigenschaften")}} akzeptieren eine `anchor()`-Funktion als Wertbestandteil:
+Die folgenden CSS-{{Glossary("inset_properties", "Inset-Eigenschaften")}} akzeptieren eine `anchor()`-Funktion als Bestandteil ihres Werts:
 
 - {{cssxref("top")}}
 - {{cssxref("left")}}
@@ -105,22 +105,22 @@ Die folgenden CSS-{{Glossary("inset_properties", "Inset-Eigenschaften")}} akzept
 
 ### Kompatibilität von Inset-Eigenschaften und `<anchor-side>`-Werten
 
-Wenn Sie eine `anchor()`-Funktion im Wert einer Inset-Eigenschaft verwenden, muss der in der Funktion angegebene Parameter `<anchor-side>` mit der Achse kompatibel sein, auf der die Inset-Eigenschaft liegt.
+Wenn Sie eine `anchor()`-Funktion im Wert einer Inset-Eigenschaft verwenden, muss der darin angegebene Parameter `<anchor-side>` mit der Achse der Inset-Eigenschaft kompatibel sein.
 
-Das bedeutet, dass physische `<anchor-side>`-Werte in Werten physischer Inset-Eigenschaften verwendet werden können, wenn die Eigenschaft dieselbe Achsenrichtung wie `<anchor-side>` hat. Anders ausgedrückt: Die Seiten `top` und `bottom` sind in Werten der Eigenschaften `left` und `right` ungültig; die Seiten `left` und `right` sind in Werten der Eigenschaften `top` und `bottom` ungültig. Beispielsweise ist `top: anchor(bottom)` gültig, weil beide Werte vertikal sind. `top: anchor(left)` ist dagegen ungültig, weil `left` ein horizontaler Wert ist. Bei `top: anchor(left, 50px)` wird der Ersatzwert verwendet, sodass `top` den berechneten Wert `50px` erhält. Ist kein Ersatzwert vorhanden, verhält sich die Inset-Eigenschaft so, als wäre sie auf `auto` gesetzt.
+Physische `<anchor-side>`-Werte können innerhalb der Werte physischer Inset-Eigenschaften verwendet werden, wenn die Eigenschaft und `<anchor-side>` dieselbe Achsenrichtung haben. Anders ausgedrückt: Die Seiten `top` und `bottom` sind in den Werten der Eigenschaften `left` und `right` nicht gültig; ebenso sind `left` und `right` in den Werten von `top` und `bottom` nicht gültig. Beispielsweise ist `top: anchor(bottom)` gültig, da beide Werte vertikal sind. `top: anchor(left)` ist dagegen ungültig, da `left` ein horizontaler Wert ist. Bei `top: anchor(left, 50px)` würde der Fallback-Wert verwendet; der berechnete Wert von `top` wäre also `50px`. Ist kein Fallback-Wert angegeben, verhält sich die Inset-Eigenschaft so, als wäre sie auf `auto` gesetzt.
 
-Sie können logische `<anchor-side>`-Werte sowohl in logischen als auch in physischen Inset-Eigenschaften verwenden. Logische `<anchor-side>`-Werte beziehen sich nämlich auf die jeweilige Achse der Inset-Eigenschaft, unabhängig davon, ob diese logisch oder physisch ist. Beispielsweise funktionieren `top: anchor(start)`, `top: anchor(self-end)`, `inset-block-start: anchor(end)` und `inset-inline-end: anchor(self-start)`.
+Logische `<anchor-side>`-Werte können Sie sowohl mit logischen als auch mit physischen Inset-Eigenschaften verwenden, da sie sich auf die jeweilige Achse der Inset-Eigenschaft beziehen. Beispielsweise sind `top: anchor(start)`, `top: anchor(self-end)`, `inset-block-start: anchor(end)` und `inset-inline-end: anchor(self-start)` alle gültig.
 
-Komplizierter wird es bei physischen `<anchor-side>`-Parametern in Werten logischer Inset-Eigenschaften: Die physische Seite muss zur Achse passen, auf die sich die Inset-Eigenschaft im aktuellen Schreibmodus bezieht. Zum Beispiel:
+Komplizierter wird es, wenn Sie physische `<anchor-side>`-Parameter in den Werten logischer Inset-Eigenschaften verwenden: Die physische Seite muss zur Achse passen, auf die sich die Inset-Eigenschaft im aktuellen Schreibmodus bezieht. Zum Beispiel:
 
-- In einem horizontalen Schreibmodus verläuft die Blockrichtung von oben nach unten. Daher funktioniert `inset-block-end: anchor(bottom)`, während `inset-block-end: anchor(left)` inkompatibel ist. Wird `inset-block-end: anchor(left, 50px)` festgelegt, lautet der berechnete Wert `50px`. Das positionierte Element wird dann im Abstand von `50px` zum Blockende (unten) seines nächstgelegenen positionierten Vorfahren oder des Viewports positioniert, abhängig vom festgelegten `position`-Wert.
-- In einem vertikalen Schreibmodus verläuft die Blockrichtung von rechts nach links oder von links nach rechts. Daher funktioniert `inset-block-end: anchor(left)`, während `inset-block-end: anchor(top)` inkompatibel ist. Wird `inset-block-end: anchor(top, 50px)` festgelegt, lautet der berechnete Wert `50px`. Das positionierte Element wird dann im Abstand von `50px` zum Blockende (je nach Schreibmodus links oder rechts) seines nächstgelegenen positionierten Vorfahren oder des Viewports positioniert, abhängig vom festgelegten `position`-Wert.
+- In einem horizontalen Schreibmodus verläuft die Blockrichtung von oben nach unten. Daher funktioniert `inset-block-end: anchor(bottom)`, während `inset-block-end: anchor(left)` inkompatibel ist. Bei `inset-block-end: anchor(left, 50px)` wäre der berechnete Wert `50px`. Das positionierte Element läge dann – abhängig vom festgelegten `position`-Wert – `50px` vom Blockende (unten) seines nächsten positionierten Vorgängerelements oder des Viewports entfernt.
+- In einem vertikalen Schreibmodus verläuft die Blockrichtung von rechts nach links oder von links nach rechts. Daher funktioniert `inset-block-end: anchor(left)`, während `inset-block-end: anchor(top)` inkompatibel ist. Bei `inset-block-end: anchor(top, 50px)` wäre der berechnete Wert `50px`. Das positionierte Element läge dann – abhängig vom festgelegten `position`-Wert – `50px` vom Blockende (je nach Schreibmodus links oder rechts) seines nächsten positionierten Vorgängerelements oder des Viewports entfernt.
 
-Um mögliche Verwirrung bei diesen Werten zu vermeiden, sollten Sie logische Inset-Eigenschaften mit logischen `<anchor-side>`-Werten und physische Inset-Eigenschaften mit physischen `<anchor-side>`-Werten kombinieren. Bevorzugen Sie nach Möglichkeit logische Werte, da sie die {{Glossary("Internationalization", "Internationalisierung")}} besser unterstützen.
+Um Verwechslungen bei diesen Werten zu vermeiden, sollten Sie logische Inset-Eigenschaften mit logischen `<anchor-side>`-Werten und physische Inset-Eigenschaften mit physischen `<anchor-side>`-Werten verwenden. Bevorzugen Sie nach Möglichkeit logische Werte, da sie sich besser für die {{Glossary("Internationalization", "Internationalisierung")}} eignen.
 
-Die Werte `center` und `<percentage>` sind innerhalb der Funktion `anchor()` in allen logischen und physischen Inset-Eigenschaften gültig.
+Die Werte `center` und `<percentage>` sind innerhalb der Funktion `anchor()` für alle logischen und physischen Inset-Eigenschaften gültig.
 
-Die folgende Tabelle zeigt die Inset-Eigenschaften und die mit ihnen kompatiblen `<anchor-side>`-Parameterwerte. Aufgeführt sind nur die einzelnen Inset-Eigenschaften; aus ihren Werten setzen sich die Werte der Kurzschreibweisen zusammen.
+Die folgende Tabelle zeigt die Inset-Eigenschaften und die jeweils kompatiblen `<anchor-side>`-Parameterwerte. Aufgeführt sind nur die einzelnen Inset-Eigenschaften; ihre Werte bilden die Werte der Inset-Kurzschreibweisen.
 
 | Inset-Eigenschaft                           | Kompatible `<anchor-side>`-Werte                                                                                                              |
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -133,7 +133,7 @@ Die folgende Tabelle zeigt die Inset-Eigenschaften und die mit ihnen kompatiblen
 
 ### Popovers mit `anchor()` positionieren
 
-Wenn Sie `anchor()` zum Positionieren von [Popovers](/de/docs/Web/HTML/Reference/Global_attributes/popover) verwenden, beachten Sie, dass [die Standardstile für Popovers](https://html.spec.whatwg.org/multipage/rendering.html#flow-content-3:~:text=%5Bpopover%5D%20%7B) der gewünschten Positionierung entgegenstehen können. Häufig liegt dies an den Standardstilen für `margin` und `inset`. Daher empfiehlt es sich, diese zurückzusetzen:
+Wenn Sie [Popovers](/de/docs/Web/HTML/Reference/Global_attributes/popover) mit `anchor()` positionieren, beachten Sie, dass [deren Standardstile](https://html.spec.whatwg.org/multipage/rendering.html#flow-content-3:~:text=%5Bpopover%5D%20%7B) mit der gewünschten Positionierung in Konflikt geraten können. Häufig sind die Standardwerte für `margin` und `inset` die Ursache. Es empfiehlt sich daher, sie zurückzusetzen:
 
 ```css
 .positionedPopover {
@@ -144,9 +144,9 @@ Wenn Sie `anchor()` zum Positionieren von [Popovers](/de/docs/Web/HTML/Reference
 
 ### `anchor()` innerhalb von `calc()` verwenden
 
-Wenn sich die Funktion `anchor()` auf eine Seite des Standardankers bezieht, können Sie mit {{cssxref("margin")}} nach Bedarf einen Abstand zwischen den Kanten des Ankers und des positionierten Elements schaffen. Alternativ können Sie die Funktion `anchor()` innerhalb einer {{cssxref("calc")}}-Funktion verwenden, um einen Abstand hinzuzufügen.
+Wenn sich die Funktion `anchor()` auf eine Seite des Standardankers bezieht, können Sie mit {{cssxref("margin")}} bei Bedarf Abstand zwischen den Kanten des Ankers und des positionierten Elements schaffen. Alternativ können Sie die Funktion `anchor()` innerhalb einer {{cssxref("calc")}}-Funktion verwenden, um Abstand hinzuzufügen.
 
-Dieses Beispiel positioniert die rechte Kante des positionierten Elements bündig mit der linken Kante des Ankerelements und fügt dann einen Außenabstand hinzu, um Platz zwischen den Kanten zu schaffen:
+Dieses Beispiel richtet die rechte Kante des positionierten Elements bündig an der linken Kante des Ankerelements aus und fügt dann einen Abstand zwischen den Kanten hinzu:
 
 ```css
 .positionedElement {
@@ -155,7 +155,7 @@ Dieses Beispiel positioniert die rechte Kante des positionierten Elements bündi
 }
 ```
 
-Dieses Beispiel positioniert die logische Blockendkante des positionierten Elements `10px` von der logischen Blockanfangskante des Ankerelements entfernt:
+Dieses Beispiel positioniert die Kante am logischen Blockende des positionierten Elements `10px` von der Kante am logischen Blockanfang des Ankerelements entfernt:
 
 ```css
 .positionedElement {
@@ -165,9 +165,9 @@ Dieses Beispiel positioniert die logische Blockendkante des positionierten Eleme
 
 ### Ein Element relativ zu mehreren Ankern positionieren
 
-Sie können ein Element relativ zu mehreren Ankern positionieren, indem Sie in den `anchor()`-Funktionen verschiedener Inset-Eigenschaften desselben Elements unterschiedliche `<anchor-name>`-Werte angeben (siehe unten [Element relativ zu mehreren Ankern positioniert](#element-relativ-zu-mehreren-ankern-positioniert)). Damit lassen sich beispielsweise Ziehpunkte an den Ecken eines positionierten Elements erstellen, mit denen seine Größe verändert werden kann.
+Sie können ein Element relativ zu mehreren Ankern positionieren, indem Sie in den `anchor()`-Funktionen verschiedener Inset-Eigenschaften desselben Elements unterschiedliche `<anchor-name>`-Werte angeben (siehe unten [Element relativ zu mehreren Ankern positioniert](#element_relativ_zu_mehreren_ankern_positioniert)). So lassen sich beispielsweise Ziehpunkte an den Ecken eines positionierten Elements erstellen, mit denen seine Größe geändert werden kann.
 
-Ein positioniertes Element kann zwar relativ zu mehreren Ankerelementen positioniert werden, ist aber immer nur dem einzelnen Anker zugeordnet, der über seine Eigenschaft {{cssxref("position-anchor")}} (oder das HTML-Attribut [`anchor`](/de/docs/Web/HTML/Reference/Global_attributes/anchor)) definiert ist. Mit diesem Anker bewegt sich das Element beim Scrollen der Seite mit. Über ihn lässt sich auch steuern, wann das Element [bedingt ausgeblendet](/de/docs/Web/CSS/Guides/Anchor_positioning/Try_options_hiding#conditionally_hiding_anchor-positioned_elements) wird.
+Ein positioniertes Element kann zwar relativ zu mehreren Ankerelementen positioniert werden, ist aber immer nur dem einen Anker zugeordnet, der über seine Eigenschaft {{cssxref("position-anchor")}} (oder das HTML-Attribut [`anchor`](/de/docs/Web/HTML/Reference/Global_attributes/anchor)) festgelegt wurde. Mit diesem Anker bewegt sich das Element beim Scrollen der Seite mit. Er kann auch verwendet werden, um zu steuern, wann das Element [bedingt ausgeblendet](/de/docs/Web/CSS/Guides/Anchor_positioning/Try_options_hiding#conditionally_hiding_anchor-positioned_elements) wird.
 
 ## Formale Syntax
 
@@ -175,13 +175,13 @@ Ein positioniertes Element kann zwar relativ zu mehreren Ankerelementen position
 
 ## Beispiele
 
-### Häufige Verwendung
+### Übliche Verwendung
 
-In diesem Beispiel wird mit der Funktion `anchor()` die Höhe eines ankerpositionierten Elements an die Höhe seines Ankers angepasst: Seine Ober- und Unterkante werden an den entsprechenden Kanten des Ankers ausgerichtet. Anschließend wird `anchor()` innerhalb einer `calc()`-Funktion verwendet, um das ankerpositionierte Element mit einem Abstand zum Anker zu platzieren.
+In diesem Beispiel wird mit der Funktion `anchor()` die Höhe eines relativ zum Anker positionierten Elements an die Höhe seines Ankers angepasst: Seine obere und untere Kante werden an den entsprechenden Kanten des Ankers ausgerichtet. Anschließend wird `anchor()` innerhalb einer `calc()`-Funktion verwendet, um das positionierte Element vom Anker abzurücken.
 
 #### HTML
 
-Wir fügen ein {{htmlelement("div")}}-Element ein, das als Anker dient, sowie ein {{htmlelement("p")}}-Element, das wir relativ zu diesem Anker positionieren:
+Wir fügen ein {{htmlelement("div")}}-Element ein, das als Anker dienen soll, sowie ein {{htmlelement("p")}}-Element, das wir relativ zu diesem Anker positionieren:
 
 ```html
 <div class="anchor">⚓︎</div>
@@ -191,7 +191,7 @@ Wir fügen ein {{htmlelement("div")}}-Element ein, das als Anker dient, sowie ei
 
 #### CSS
 
-Wir legen den `anchor-name`-Wert des Ankerelements als Wert der Eigenschaft `position-anchor` des positionierten Elements fest, um die Elemente einander zuzuordnen. Anschließend legen wir drei Inset-Eigenschaften für das ankerpositionierte Element fest. Die ersten beiden richten seine Oberkante bündig an der Oberkante des Ankers und seine Unterkante bündig an der Unterkante des Ankers aus. In der dritten Inset-Eigenschaft wird die Funktion `anchor()` innerhalb einer `calc()`-Funktion verwendet, um die linke Kante des Elements `10px` rechts von der rechten Kante des Ankers zu positionieren.
+Wir setzen den Wert von `anchor-name` des Ankerelements als Wert der Eigenschaft `position-anchor` des positionierten Elements, um die Elemente einander zuzuordnen. Anschließend legen wir drei Inset-Eigenschaften für das relativ zum Anker positionierte Element fest. Die ersten beiden richten seine obere Kante bündig an der oberen Kante und seine untere Kante bündig an der unteren Kante des Ankers aus. In der dritten Inset-Eigenschaft wird `anchor()` innerhalb einer `calc()`-Funktion verwendet, um die linke Kante des Elements `10px` rechts von der rechten Kante des Ankers zu positionieren.
 
 ```css
 .anchor {
@@ -220,13 +220,13 @@ Wir legen den `anchor-name`-Wert des Ankerelements als Wert der Eigenschaft `pos
 
 ### Vergleich verschiedener anchor-side-Werte
 
-Dieses Beispiel zeigt ein Element, das über seine Eigenschaften {{cssxref("top")}} und {{cssxref("left")}} relativ zu einem Anker positioniert wird. Die Eigenschaften werden mit `anchor()`-Funktionen definiert. Außerdem enthält das Beispiel zwei Dropdown-Menüs, mit denen Sie die `<anchor-side>`-Werte in diesen Funktionen ändern und ihre Auswirkungen beobachten können.
+Dieses Beispiel zeigt ein Element, das über seine mit `anchor()`-Funktionen definierten Eigenschaften {{cssxref("top")}} und {{cssxref("left")}} relativ zu einem Anker positioniert ist. Zwei Dropdown-Menüs ermöglichen es Ihnen, die `<anchor-side>`-Werte in diesen Funktionen zu ändern und ihre Wirkung zu beobachten.
 
 #### HTML
 
-Wir definieren zwei {{htmlelement("div")}}-Elemente: eines mit der Klasse `anchor` und eines mit der Klasse `infobox`. Sie dienen als Ankerelement beziehungsweise als positioniertes Element, das wir dem Anker zuordnen.
+Wir definieren zwei {{htmlelement("div")}}-Elemente: eines mit der Klasse `anchor` und eines mit der Klasse `infobox`. Sie sollen als Ankerelement beziehungsweise als das ihm zugeordnete positionierte Element dienen.
 
-Um die beiden `<div>`-Elemente herum fügen wir Fülltext ein, damit das {{htmlelement("body")}}-Element höher und scrollbar wird. Das Beispiel enthält außerdem zwei {{htmlelement("select")}}-Elemente für Dropdown-Menüs, über die sich verschiedene `<anchor-side>`-Werte zur Positionierung des Elements auswählen lassen. Der Kürze halber haben wir den Fülltext und die `<select>`-Elemente ausgeblendet.
+Außerdem fügen wir um die beiden `<div>`-Elemente Platzhaltertext ein, damit das {{htmlelement("body")}}-Element höher und scrollbar wird. Das Beispiel enthält auch zwei {{htmlelement("select")}}-Elemente für die Dropdown-Menüs, mit denen sich verschiedene `<anchor-side>`-Werte für die Positionierung auswählen lassen. Der Kürze halber sind der Platzhaltertext und die `<select>`-Elemente ausgeblendet.
 
 ```html hidden
 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
@@ -296,7 +296,7 @@ Um die beiden `<div>`-Elemente herum fügen wir Fülltext ein, damit das {{htmle
 
 #### CSS
 
-Wir deklarieren das `anchor`-`<div>` als Ankerelement, indem wir ihm über die Eigenschaft {{cssxref("anchor-name")}} einen Ankernamen zuweisen. Anschließend ordnen wir es dem positionierten Element zu, indem wir dessen Eigenschaft {{cssxref("position-anchor")}} auf denselben Wert setzen. `top: anchor(--my-anchor bottom)` richtet die Oberkante der Infobox bündig an der Unterkante ihres Ankers aus, während `left: anchor(right)` ihre linke Kante bündig an der rechten Kante des Ankers ausrichtet. So entsteht eine Ausgangsposition, die überschrieben wird, sobald Sie in den Dropdown-Menüs andere Werte auswählen.
+Wir definieren das `anchor`-`<div>` als Ankerelement, indem wir ihm über die Eigenschaft {{cssxref("anchor-name")}} einen Ankernamen geben. Anschließend ordnen wir es dem positionierten Element zu, indem wir für dessen Eigenschaft {{cssxref("position-anchor")}} denselben Wert festlegen. `top: anchor(--my-anchor bottom)` richtet die obere Kante der Infobox bündig an der unteren Kante ihres Ankers aus; `left: anchor(right)` richtet ihre linke Kante bündig an der rechten Kante des Ankers aus. So entsteht eine Ausgangsposition, die durch die Auswahl anderer Werte in den Dropdown-Menüs überschrieben wird.
 
 ```css hidden
 .anchor {
@@ -361,7 +361,7 @@ form div:last-child {
 
 #### JavaScript
 
-Wir reagieren auf das `change`-Ereignis, das bei der Auswahl eines neuen `<anchor-side>`-Werts eintritt, und setzen den ausgewählten Wert als `<anchor-side>` in der `anchor()`-Funktion der entsprechenden Inset-Eigenschaft (`top` oder `left`) der Infobox.
+Wir reagieren auf das `change`-Ereignis, das bei der Auswahl eines neuen `<anchor-side>`-Werts ausgelöst wird, und setzen den ausgewählten Wert als `<anchor-side>` in der `anchor()`-Funktion innerhalb des Werts der entsprechenden Inset-Eigenschaft (`top` oder `left`) der Infobox.
 
 ```js
 const infobox = document.querySelector(".infobox");
@@ -381,17 +381,17 @@ leftSelect.addEventListener("change", (e) => {
 
 #### Ergebnis
 
-Wählen Sie verschiedene Werte in den Dropdown-Menüs aus, um zu sehen, wie sie die Position der Infobox beeinflussen.
+Wählen Sie in den Dropdown-Menüs verschiedene Werte aus, um zu sehen, wie sie die Position der Infobox beeinflussen.
 
 {{EmbedLiveSample("Comparison of different anchor-side values", "100%", '240')}}
 
 ### Element relativ zu mehreren Ankern positioniert
 
-In diesem Beispiel wird ein Element relativ zu zwei verschiedenen Ankern positioniert. Diese bestimmen die Position der oberen linken und der unteren rechten Ecke des ankerpositionierten Elements. Die Anker lassen sich über die Tastatur oder durch Ziehen verschieben, wodurch sich die Größe des positionierten Elements ändert.
+Dieses Beispiel positioniert ein Element relativ zu zwei verschiedenen Ankern. Sie bestimmen die Position seiner oberen linken und unteren rechten Ecke. Die Anker lassen sich per Tastatur oder durch Ziehen verschieben, wodurch die Größe des positionierten Elements geändert wird.
 
 #### HTML
 
-Wir definieren insgesamt drei {{htmlelement("div")}}-Elemente. Die ersten beiden haben die Klasse `anchor` und werden als Anker definiert. Jedes besitzt eine eigene `id`, über die unterschiedliche Angaben zu seiner Positionierung bereitgestellt werden. Das letzte `<div>` hat die Klasse `infobox` und wird als positioniertes Element definiert. Mit dem Attribut [`tabindex`](/de/docs/Web/HTML/Reference/Global_attributes/tabindex) ermöglichen wir es den Elementen, den Tastaturfokus zu erhalten.
+Wir definieren insgesamt drei {{htmlelement("div")}}-Elemente. Die ersten beiden haben die Klasse `anchor` und werden als Anker definiert. Jedes hat eine eigene `id`, über die unterschiedliche Positionsangaben festgelegt werden. Das letzte `<div>` hat die Klasse `infobox` und wird als positioniertes Element definiert. Wir fügen das Attribut [`tabindex`](/de/docs/Web/HTML/Reference/Global_attributes/tabindex) hinzu, damit die Elemente den Tastaturfokus erhalten können.
 
 ```html
 <div id="anchor1" class="anchor" tabindex="0">⚓︎1</div>
@@ -435,7 +435,7 @@ body {
 }
 ```
 
-Die Anker erhalten jeweils einen anderen {{cssxref("anchor-name")}}-Wert, den {{cssxref("position")}}-Wert `absolute` sowie unterschiedliche Inset-Werte, damit sie die Eckpunkte eines Rechtecks bilden.
+Die Anker erhalten jeweils einen anderen {{cssxref("anchor-name")}}-Wert, den {{cssxref("position")}}-Wert `absolute` und unterschiedliche Inset-Werte, um sie in einer rechteckigen Anordnung zu positionieren.
 
 ```css
 .anchor {
@@ -455,7 +455,7 @@ Die Anker erhalten jeweils einen anderen {{cssxref("anchor-name")}}-Wert, den {{
 }
 ```
 
-Das ankerpositionierte Element, dessen `position` auf `fixed` gesetzt ist, wird über seine Eigenschaft {{cssxref("position-anchor")}} einem Anker zugeordnet. Es wird relativ zu zwei Ankern positioniert, indem in den `anchor()`-Funktionen seiner Inset-Eigenschaften zwei unterschiedliche `<anchor-name>`-Werte angegeben werden. In diesem Fall verwenden wir {{cssxref("percentage")}}-Werte für den Parameter `<anchor-side>`. Sie geben den Abstand vom Anfang der Achse der Inset-Eigenschaft an, für die die Funktion festgelegt ist.
+Das relativ zu den Ankern positionierte Element hat den `position`-Wert `fixed` und ist über seine Eigenschaft {{cssxref("position-anchor")}} einem Anker zugeordnet. Durch zwei unterschiedliche `<anchor-name>`-Werte in den `anchor()`-Funktionen seiner Inset-Eigenschaften wird es relativ zu zwei Ankern positioniert. In diesem Fall verwenden wir {{cssxref("percentage")}}-Werte für den Parameter `<anchor-side>`. Sie geben den Abstand vom Anfang der Achse der jeweiligen Inset-Eigenschaft an.
 
 ```css
 .infobox {
@@ -537,12 +537,12 @@ function makeDraggable(elem) {
 
 #### Ergebnis
 
-Das positionierte Element ist relativ zu beiden Ankerelementen positioniert. Ziehen Sie die Anker mit der Maus oder wählen Sie sie mit der Tabulatortaste aus und bewegen Sie sie mit den Tasten <kbd>W</kbd>, <kbd>A</kbd>, <kbd>S</kbd> und <kbd>D</kbd> nach oben, unten, links und rechts. Beobachten Sie, wie sich dadurch ihre Position und folglich die Fläche des positionierten Elements verändert. Scrollen Sie, um zu sehen, wie die Positionen aller Elemente beibehalten werden.
+Das positionierte Element wird relativ zu beiden Ankerelementen positioniert. Ziehen Sie die Anker mit der Maus oder navigieren Sie per Tabulatortaste zu ihnen und verwenden Sie die Tasten <kbd>W</kbd>, <kbd>A</kbd>, <kbd>S</kbd> und <kbd>D</kbd>, um sie nach oben, links, unten und rechts zu bewegen. Beobachten Sie, wie sich dadurch ihre Position und folglich die Fläche des positionierten Elements verändert. Scrollen Sie, um zu sehen, wie die Positionen aller Elemente erhalten bleiben.
 
 {{EmbedLiveSample("Element positioned relative to multiple anchors", "100%", '350')}}
 
 > [!NOTE]
-> Dieses Beispiel dient als Machbarkeitsnachweis und ist nicht für den Einsatz in produktivem Code gedacht. Eine seiner Einschränkungen ist, dass es nicht mehr funktioniert, wenn Sie versuchen, die Anker horizontal oder vertikal aneinander vorbeizubewegen.
+> Dieses Beispiel dient als Machbarkeitsnachweis und ist nicht für den Einsatz in Produktionscode gedacht. Unter anderem funktioniert es nicht mehr wie vorgesehen, wenn Sie versuchen, die Anker horizontal oder vertikal aneinander vorbeizubewegen.
 
 ## Spezifikationen
 
@@ -558,5 +558,5 @@ Das positionierte Element ist relativ zu beiden Ankerelementen positioniert. Zie
 - {{cssxref("position-area")}}
 - Funktion {{cssxref("anchor-size()")}}
 - Leitfaden [CSS-Ankerpositionierung verwenden](/de/docs/Web/CSS/Guides/Anchor_positioning/Using)
-- Leitfaden [Ersatzoptionen und bedingtes Ausblenden bei Überlauf](/de/docs/Web/CSS/Guides/Anchor_positioning/Try_options_hiding)
+- Leitfaden [Fallback-Optionen und bedingtes Ausblenden bei Überlauf](/de/docs/Web/CSS/Guides/Anchor_positioning/Try_options_hiding)
 - Modul [CSS-Ankerpositionierung](/de/docs/Web/CSS/Guides/Anchor_positioning)

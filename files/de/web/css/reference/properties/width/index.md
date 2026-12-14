@@ -3,10 +3,10 @@ title: "`width` CSS property"
 short-title: width
 slug: Web/CSS/Reference/Properties/width
 l10n:
-  sourceCommit: a8b7faffbd3fdeae5c0be97793d963d8a31cd1cf
+  sourceCommit: 06dfc38cc06d4d3ee2cfec09e16cf453e76e4065
 ---
 
-Die **`width`** [CSS](/de/docs/Web/CSS)-Eigenschaft legt die Breite eines Elements fest. Standardmäßig legt sie die Breite des [Inhaltsbereichs](/de/docs/Web/CSS/Guides/Box_model/Introduction#content_area) fest, aber wenn {{cssxref("box-sizing")}} auf `border-box` gesetzt ist, legt sie die Breite des [Randbereichs](/de/docs/Web/CSS/Guides/Box_model/Introduction#border_area) fest.
+Die [CSS](/de/docs/Web/CSS)-Eigenschaft **`width`** legt die Breite eines Elements fest. Standardmäßig bestimmt sie die Breite des [Inhaltsbereichs](/de/docs/Web/CSS/Guides/Box_model/Introduction#content_area). Wenn {{cssxref("box-sizing")}} jedoch auf `border-box` gesetzt ist, bestimmt sie die Breite des [Rahmenbereichs](/de/docs/Web/CSS/Guides/Box_model/Introduction#border_area).
 
 {{InteractiveExample("CSS Demo: width")}}
 
@@ -45,13 +45,13 @@ width: auto;
 }
 ```
 
-Der angegebene Wert von `width` gilt für den Inhaltsbereich, solange sein Wert innerhalb der durch {{cssxref("min-width")}} und {{cssxref("max-width")}} definierten Werte bleibt.
+Der angegebene Wert von `width` gilt für den Inhaltsbereich, solange er innerhalb der durch {{cssxref("min-width")}} und {{cssxref("max-width")}} festgelegten Grenzen liegt.
 
-- Wenn der Wert für `width` kleiner als der Wert für `min-width` ist, überschreibt `min-width` `width`.
-- Wenn der Wert für `width` größer als der Wert für `max-width` ist, überschreibt `max-width` `width`.
+- Wenn der Wert von `width` kleiner als der Wert von `min-width` ist, hat `min-width` Vorrang vor `width`.
+- Wenn der Wert von `width` größer als der Wert von `max-width` ist, hat `max-width` Vorrang vor `width`.
 
 > [!NOTE]
-> Als geometrische Eigenschaft gilt `width` auch für die {{SVGElement("svg")}}, {{SVGElement("rect")}}, {{SVGElement("image")}} und {{SVGElement("foreignObject")}} SVG-Elemente, wobei `auto` für `<svg>` auf `100%` und für andere Elemente auf `0` aufgelöst wird, und Prozentwerte relativ zur SVG-Viewport-Breite für `<rect>` sind. Der CSS-`width`-Eigenschaftswert überschreibt jeden auf das SVG-Element gesetzten SVG-{{SVGAttr("width")}}-Attributwert.
+> Als geometrische Eigenschaft gilt `width` auch für die SVG-Elemente {{SVGElement("svg")}}, {{SVGElement("rect")}}, {{SVGElement("image")}} und {{SVGElement("foreignObject")}}. Dabei entspricht `auto` für `<svg>` dem Wert `100%` und für die anderen Elemente dem Wert `0`. Prozentwerte beziehen sich bei `<rect>` auf die Breite des SVG-Viewports. Der Wert der CSS-Eigenschaft `width` hat Vorrang vor einem auf dem SVG-Element festgelegten Wert des SVG-Attributs {{SVGAttr("width")}}.
 
 ## Syntax
 
@@ -87,32 +87,32 @@ width: unset;
 ### Werte
 
 - {{cssxref("&lt;length&gt;")}}
-  - : Definiert die Breite als Distanzwert.
+  - : Definiert die Breite als Längenwert.
 - {{cssxref("&lt;percentage&gt;")}}
-  - : Definiert die Breite als Prozentsatz der Breite des [umfassenden Blocks](/de/docs/Web/CSS/Guides/Display/Containing_block).
+  - : Definiert die Breite als Prozentsatz der Breite des [Containing Blocks](/de/docs/Web/CSS/Guides/Display/Containing_block).
 - `auto`
   - : Der Browser berechnet und wählt eine Breite für das angegebene Element.
 - {{cssxref("max-content")}}
-  - : Die intrinsische bevorzugte Breite.
+  - : Die bevorzugte intrinsische Breite.
 - {{cssxref("min-content")}}
   - : Die intrinsische Mindestbreite.
 - {{cssxref("fit-content")}}
-  - : Verwendet den verfügbaren Platz, jedoch nicht mehr als [max-content](/de/docs/Web/CSS/Reference/Values/max-content), d.h. `min(max-content, max(min-content, stretch))`.
+  - : Nutzt den verfügbaren Platz, jedoch nicht mehr als [max-content](/de/docs/Web/CSS/Reference/Values/max-content), also `min(max-content, max(min-content, stretch))`.
 - {{cssxref("anchor-size()")}}
-  - : Setzt die Breite relativ zu einer Dimension eines Ankerelements. Bei der Definition der `width` eines anker-positionierten Elements wird der erste Parameter standardmäßig als die Breite des zugehörigen Ankers verwendet. Wenn es auf ein nicht-anker-positioniertes Element angewendet wird, wird die Breite auf den Ersatzwert gesetzt. Wenn kein Ersatzwert definiert ist, wird die Deklaration ignoriert.
+  - : Legt die Breite relativ zu einer Abmessung eines Ankerelements fest. Wird die `width` eines an einem Anker positionierten Elements definiert, ist der erste Parameter standardmäßig die Breite des zugehörigen Ankers. Bei Anwendung auf ein Element, das nicht an einem Anker positioniert ist, wird die Breite auf den Fallback-Wert gesetzt. Ist kein Fallback-Wert definiert, wird die Deklaration ignoriert.
 - {{cssxref("calc-size()")}}
-  - : Setzt die Breite auf eine modifizierte intrinsische Größe.
+  - : Legt die Breite auf eine modifizierte intrinsische Größe fest.
 - [`fit-content(<length-percentage>)`](/de/docs/Web/CSS/Reference/Values/fit-content_function)
-  - : Verwendet die Fit-Content-Formel mit dem verfügbaren Platz, der durch das angegebene Argument ersetzt wird, und klemmt die Breite gemäß der Formel `min(maximale Größe, max(minimale Größe, <length-percentage>))`.
+  - : Verwendet die fit-content-Formel, wobei der verfügbare Platz durch das angegebene Argument ersetzt wird. Die Breite wird gemäß der Formel `min(maximum size, max(minimum size, <length-percentage>))` begrenzt.
 - `stretch`
-  - : Setzt die Breite des [Randbox](/de/docs/Learn_web_development/Core/Styling_basics/Box_model#parts_of_a_box) des Elements auf die Breite seines [umfassenden Blocks](/de/docs/Web/CSS/Guides/Display/Containing_block#identifying_the_containing_block). Es versucht, die Randbox so auszufüllen, dass sie den verfügbaren Platz im umfassenden Block besetzt, verhält sich also ähnlich wie `100%`, wendet die resultierende Größe jedoch auf die Randbox an und nicht auf die Box, die durch [box-sizing](/de/docs/Web/CSS/Reference/Properties/box-sizing) bestimmt wird.
+  - : Setzt die Breite der [Margin Box](/de/docs/Learn_web_development/Core/Styling_basics/Box_model#parts_of_a_box) des Elements auf die Breite seines [Containing Blocks](/de/docs/Web/CSS/Guides/Display/Containing_block#identifying_the_containing_block). Der Wert versucht, mit der Margin Box den verfügbaren Platz im Containing Block auszufüllen. Damit verhält er sich ähnlich wie `100%`, wendet die resultierende Größe aber auf die Margin Box an statt auf die durch [box-sizing](/de/docs/Web/CSS/Reference/Properties/box-sizing) bestimmte Box.
 
 ## Barrierefreiheit
 
-Stellen Sie sicher, dass Elemente mit einer `width` nicht abgeschnitten sind und/oder keinen anderen Inhalt verdecken, wenn die Seite vergrößert wird, um die Textgröße zu erhöhen.
+Stellen Sie sicher, dass Elemente mit festgelegter `width` nicht abgeschnitten werden und keine anderen Inhalte verdecken, wenn die Seite zur Vergrößerung des Textes gezoomt wird.
 
-- [MDN Verständnis von WCAG, Erläuterungen zu Leitlinie 1.4](/de/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable#guideline_1.4_make_it_easier_for_users_to_see_and_hear_content_including_separating_foreground_from_background)
-- [Erläuterung des Erfolgskriteriums 1.4.4 | W3C Understanding WCAG 2.0](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-scale.html)
+- [MDN: WCAG verstehen – Erläuterungen zu Richtlinie 1.4](/de/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable#guideline_1.4_make_it_easier_for_users_to_see_and_hear_content_including_separating_foreground_from_background)
+- [Erfolgskriterium 1.4.4 verstehen | W3C Understanding WCAG 2.0](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-scale.html)
 
 ## Formale Definition
 
@@ -126,11 +126,11 @@ Stellen Sie sicher, dass Elemente mit einer `width` nicht abgeschnitten sind und
 
 ### Standardbreite
 
-Dieses Beispiel zeigt die Grundnutzung und den Standardwert `auto`.
+Dieses Beispiel zeigt die grundlegende Verwendung und den Standardwert `auto`.
 
 #### HTML
 
-Wir fügen zwei Absätze ein, einer mit einem Klassennamen.
+Wir fügen zwei Absätze ein, von denen einer einen Klassennamen hat.
 
 ```html
 <p>The MDN community writes really great documentation.</p>
@@ -139,7 +139,7 @@ Wir fügen zwei Absätze ein, einer mit einem Klassennamen.
 
 #### CSS
 
-Wir geben allen Absätzen einen goldenen Hintergrund, wobei die `width` des zweiten Absatzes explizit auf `auto` gesetzt wird.
+Wir geben allen Absätzen einen goldfarbenen Hintergrund und setzen die `width` des zweiten Absatzes ausdrücklich auf `auto`.
 
 ```css
 p {
@@ -150,19 +150,19 @@ p.has-width {
 }
 ```
 
-#### Ergebnisse
+#### Ergebnis
 
 {{EmbedLiveSample("Default width", 600, 100)}}
 
-Da `width` standardmäßig auf `auto` gesetzt ist, haben beide Absätze die gleiche Breite.
+Da `width` standardmäßig `auto` ist, sind beide Absätze gleich breit.
 
-### Verwendung von Längeneinheiten
+### Längeneinheiten verwenden
 
-Dieses Beispiel zeigt Breitenwerte in Längeneinheiten.
+Dieses Beispiel zeigt Breitenwerte mit Längeneinheiten.
 
 #### HTML
 
-Wir fügen zwei {{htmlelement("div")}}-Elemente mit etwas Text ein.
+Wir fügen zwei {{htmlelement("div")}}-Elemente mit Text ein.
 
 ```html
 <div class="px_length">Width measured in px</div>
@@ -171,7 +171,7 @@ Wir fügen zwei {{htmlelement("div")}}-Elemente mit etwas Text ein.
 
 #### CSS
 
-Das `px_length`-Element wird auf `200px` gesetzt, während das `em_length`-Element auf `20em` Breite gesetzt wird. Beide Elemente haben auch unterschiedliche {{cssxref("background-color")}}, {{cssxref("color")}} und {{cssxref("border")}} Werte, um sie bei der Darstellung zu unterscheiden.
+Für das Element `px_length` wird `200px` festgelegt, während das Element `em_length` `20em` breit sein soll. Beide Elemente erhalten außerdem unterschiedliche Werte für {{cssxref("background-color")}}, {{cssxref("color")}} und {{cssxref("border")}}, damit sie im gerenderten Ergebnis unterscheidbar sind.
 
 ```css
 .px_length {
@@ -191,19 +191,19 @@ Das `px_length`-Element wird auf `200px` gesetzt, während das `em_length`-Eleme
 }
 ```
 
-#### Ergebnisse
+#### Ergebnis
 
 {{EmbedLiveSample("Using length units", 600, 60)}}
 
-Das `px_length`-Element ist immer 200px breit. Die gerenderte Breite des `em_length`-Elements hängt von der Schriftgröße ab.
+Das Element `px_length` ist immer 200px breit. Die gerenderte Breite des Elements `em_length` hängt von der Schriftgröße ab.
 
-### Verwendung von Prozentsätzen
+### Prozentwerte verwenden
 
 Dieses Beispiel zeigt die Verwendung von Prozentwerten.
 
 #### HTML
 
-Wir fügen ein {{htmlelement("div")}}-Element mit etwas Text ein.
+Wir fügen ein {{htmlelement("div")}}-Element mit Text ein.
 
 ```html
 <div class="percent">Width in percentage</div>
@@ -222,17 +222,17 @@ Wir setzen die `width` des Elements auf `20%` der Breite seines übergeordneten 
 }
 ```
 
-#### Ergebnisse
+#### Ergebnis
 
 {{EmbedLiveSample("Using percentages", 600, 60)}}
 
-### Verwendung von intrinsischen Größen
+### Intrinsische Größen verwenden
 
 Dieses Beispiel vergleicht `max-content` und `min-content` und führt `calc-size` ein.
 
 #### HTML
 
-Wir fügen drei Absätze mit gleichem Inhalt ein; ihre Klassennamen unterscheiden sich lediglich.
+Wir fügen drei Absätze mit demselben Inhalt ein, die sich nur in ihren Klassennamen unterscheiden.
 
 ```html
 <p class="max-green">The MDN community writes really great documentation.</p>
@@ -242,7 +242,7 @@ Wir fügen drei Absätze mit gleichem Inhalt ein; ihre Klassennamen unterscheide
 
 #### CSS
 
-Wir setzen die `width` eines Absatzes auf `max-content`, des zweiten auf `min-content` und des dritten auf die doppelte Größe des `min-content` durch Nutzung der `calc-size()`-Funktion. Jeder erhält eine unterschiedliche {{cssxref("background-color")}} und {{cssxref("border-style")}}, um sie zu unterscheiden.
+Wir setzen die `width` eines Absatzes auf `max-content`, die des zweiten auf `min-content` und die des dritten mithilfe der Funktion `calc-size()` auf das Doppelte von `min-content`. Jeder Absatz erhält andere Werte für {{cssxref("background-color")}} und {{cssxref("border-style")}}, damit sie sich unterscheiden lassen.
 
 ```css
 p.max-green {
@@ -279,19 +279,19 @@ p.min-pink {
 }
 ```
 
-#### Ergebnisse
+#### Ergebnis
 
 {{EmbedLiveSample("Using intrinsic sizes", 600, 230)}}
 
-Das `max-content`-Beispiel ist so breit wie der Text. Das `min-content`-Beispiel ist so breit wie das breiteste Wort. Das `calc-size()`-Beispiel wird auf die doppelte Breite des `min-content` gesetzt.
+Das Beispiel mit `max-content` ist so breit wie der Text. Das Beispiel mit `min-content` ist so breit wie das längste Wort. Das Beispiel mit `calc-size()` ist doppelt so breit wie das mit `min-content`.
 
-### Verwendung des Schlüsselworts stretch
+### Das Schlüsselwort stretch verwenden
 
-Dieses Beispiel zeigt den `stretch`-Wert innerhalb eines [Flex](/de/docs/Web/CSS/Guides/Flexible_box_layout)-Containers.
+Dieses Beispiel zeigt den Wert `stretch` innerhalb eines [Flex](/de/docs/Web/CSS/Guides/Flexible_box_layout)-Containers.
 
 #### HTML
 
-Wir fügen einen Elterncontainer mit zwei Kindelementen ein.
+Wir fügen einen übergeordneten Container mit zwei Kindelementen ein.
 
 ```html
 <div class="parent">
@@ -302,7 +302,7 @@ Wir fügen einen Elterncontainer mit zwei Kindelementen ein.
 
 #### CSS
 
-Wir verwenden die {{cssxref("display")}}-Eigenschaft, um den Eltern als Flex-Container zu deklarieren, und setzen die `width` des zweiten Kind-Elements auf `stretch`.
+Wir verwenden die Eigenschaft {{cssxref("display")}}, um den übergeordneten Container zu einem Flex-Container zu machen, und setzen die `width` des zweiten Kindelements auf `stretch`.
 
 ```css
 .parent {
@@ -337,15 +337,15 @@ Wir verwenden die {{cssxref("display")}}-Eigenschaft, um den Eltern als Flex-Con
 
 {{EmbedLiveSample("Using the stretch keyword", "auto", 100)}}
 
-Standardmäßig sind Flex-Elemente so breit wie ihr Inhalt. Der `stretch`-Wert macht das Element so breit, wie es der verfügbare Platz erlaubt, wobei die Randbox des Elements ansonsten an die Breite seines umfassenden Blocks geklammert wird.
+Standardmäßig sind Flex-Elemente so breit wie ihr Inhalt. Mit dem Wert `stretch` wird das Element so breit, wie es der verfügbare Platz zulässt. Die Margin Box des Elements bleibt dabei auf die Breite seines Containing Blocks begrenzt.
 
-### Verwendung der anchor-size()-Funktion
+### Die Funktion anchor-size() verwenden
 
-Dieses Beispiel demonstriert die Verwendung der `anchor-size()`-Funktion zur Definition der Breite eines anker-positionierten Elements; wir haben seine Breite als ein Vielfaches der Höhe seines Ankers definiert.
+Dieses Beispiel zeigt, wie mit der Funktion `anchor-size()` die Breite eines an einem Anker positionierten Elements definiert wird. Wir legen seine Breite als Vielfaches der Höhe seines Ankers fest.
 
 #### HTML
 
-Wir spezifizieren zwei {{htmlelement("div")}}-Elemente: ein `anchor`-Element und ein `infobox`-Element, das wir relativ zum Anker positionieren.
+Wir definieren zwei {{htmlelement("div")}}-Elemente: ein `anchor`-Element und ein `infobox`-Element, das wir relativ zum Anker positionieren.
 
 ```html
 <div class="anchor">⚓︎</div>
@@ -357,7 +357,7 @@ Wir spezifizieren zwei {{htmlelement("div")}}-Elemente: ein `anchor`-Element und
 
 #### CSS
 
-Wir erklären das `anchor`-`<div>` als Ankerelement, indem wir ihm einen {{cssxref("anchor-name")}} geben. Das positionierte Element hat seine {{cssxref("position")}}-Eigenschaft auf `absolute` gesetzt und ist über seine {{cssxref("position-anchor")}}-Eigenschaft mit dem Ankerelement verbunden. Wir setzen auch absolute {{cssxref("height")}} und `width`-Dimensionen am Anker und definieren die Breite des anker-positionierten Elements, indem wir die `anchor-size()`-Funktion als Wert der `width`-Eigenschaft verwenden. Als Bonus verwenden wir die `anchor-size()`-Funktion auch zur Definition der {{cssxref("left")}}-Position der Infobox, sodass der Abstand zwischen dem Anker und der Infobox ein Viertel der Höhe des Ankers beträgt.
+Wir deklarieren das `anchor`-`<div>` als Ankerelement, indem wir ihm einen Wert für {{cssxref("anchor-name")}} zuweisen. Beim positionierten Element setzen wir die Eigenschaft {{cssxref("position")}} auf `absolute` und verknüpfen es über die Eigenschaft {{cssxref("position-anchor")}} mit dem Ankerelement. Außerdem legen wir für den Anker feste Abmessungen mit {{cssxref("height")}} und `width` fest und definieren die Breite des am Anker positionierten Elements, indem wir die Funktion `anchor-size()` als Wert der Eigenschaft `width` verwenden. Zusätzlich verwenden wir die Funktion `anchor-size()`, um die {{cssxref("left")}}-Position der Infobox festzulegen. Dadurch beträgt der Abstand zwischen Anker und Infobox ein Viertel der Höhe des Ankers.
 
 ```css hidden
 .anchor {
@@ -378,7 +378,7 @@ Wir erklären das `anchor`-`<div>` als Ankerelement, indem wir ihm einen {{cssxr
   position-area: right;
   width: anchor-size(width);
 
-  left: calc( anchor-size(height) / 4 )
+  left: calc(anchor-size(height) / 4);
 
   align-content: center;
   color: darkblue;
@@ -403,11 +403,11 @@ body {
 }
 ```
 
-#### Ergebnisse
+#### Ergebnis
 
 {{EmbedLiveSample("Using the anchor-size() function", "auto", 200)}}
 
-Beachten Sie, wie die Breite der Infobox immer mit der Breite des Ankerelements übereinstimmt.
+Beachten Sie, dass die Infobox immer genauso breit wie das Ankerelement ist.
 
 ## Spezifikationen
 
@@ -423,8 +423,8 @@ Beachten Sie, wie die Breite der Infobox immer mit der Breite des Ankerelements 
 - {{cssxref("box-sizing")}}
 - {{cssxref("min-width")}}, {{cssxref("max-width")}}
 - {{cssxref("block-size")}}, {{cssxref("inline-size")}}
-- SVG {{SVGAttr("width")}} Attribut
-- [Einführung in das CSS-Boxmodell](/de/docs/Web/CSS/Guides/Box_model/Introduction) Leitfaden
-- [CSS Boxmodell](/de/docs/Web/CSS/Guides/Box_model) Modul
-- [CSS Ankerpositionierung](/de/docs/Web/CSS/Guides/Anchor_positioning) Modul
-- [CSS Werte und Einheiten](/de/docs/Web/CSS/Guides/Values_and_units) Modul
+- SVG-Attribut {{SVGAttr("width")}}
+- Leitfaden [Einführung in das CSS-Box-Modell](/de/docs/Web/CSS/Guides/Box_model/Introduction)
+- Modul [CSS-Box-Modell](/de/docs/Web/CSS/Guides/Box_model)
+- Modul [CSS-Ankerpositionierung](/de/docs/Web/CSS/Guides/Anchor_positioning)
+- Modul [CSS-Werte und -Einheiten](/de/docs/Web/CSS/Guides/Values_and_units)

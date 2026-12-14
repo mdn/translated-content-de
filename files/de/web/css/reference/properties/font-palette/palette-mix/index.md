@@ -1,54 +1,53 @@
 ---
-title: "`palette-mix()` CSS-Funktion"
+title: CSS-Funktion `palette-mix()`
 short-title: palette-mix()
 slug: Web/CSS/Reference/Properties/font-palette/palette-mix
 l10n:
-  sourceCommit: b760560abe30bd69ca968dac38528102f423b5ea
+  sourceCommit: 06dfc38cc06d4d3ee2cfec09e16cf453e76e4065
 ---
 
 {{SeeCompatTable}}
 
-Die **`palette-mix()`** [CSS](/de/docs/Web/CSS) [Funktion](/de/docs/Web/CSS/Reference/Values/Functions) kann verwendet werden, um einen neuen {{cssxref("font-palette")}}-Wert zu erstellen, indem zwei `font-palette`-Werte durch angegebene Prozentsätze und Farbinterpolationsmethoden miteinander vermischt werden.
+Mit der [CSS](/de/docs/Web/CSS)-[Funktion](/de/docs/Web/CSS/Reference/Values/Functions) **`palette-mix()`** lässt sich ein neuer {{cssxref("font-palette")}}-Wert erzeugen, indem zwei `font-palette`-Werte mit angegebenen Prozentanteilen und Farbin­terpolationsmethoden gemischt werden.
 
 ## Syntax
 
 ```css
 /* Blending font-defined palettes */
-font-palette: palette-mix(in lch, normal, dark)
+font-palette: palette-mix(in lch, normal, dark);
 
 /* Blending author-defined palettes */
-font-palette: palette-mix(in lch, --blues, --yellows)
+font-palette: palette-mix(in lch, --blues, --yellows);
 
 /* Varying percentage of each palette mixed */
-font-palette: palette-mix(in lch, --blues 50%, --yellows 50%)
-font-palette: palette-mix(in lch, --blues 70%, --yellows 30%)
+font-palette: palette-mix(in lch, --blues 50%, --yellows 50%);
+font-palette: palette-mix(in lch, --blues 70%, --yellows 30%);
 
 /* Varying color interpolation method */
-font-palette: palette-mix(in srgb, --blues, --yellows)
-font-palette: palette-mix(in hsl, --blues, --yellows)
-font-palette: palette-mix(in hsl shorter hue, --blues, --yellows)
-
+font-palette: palette-mix(in srgb, --blues, --yellows);
+font-palette: palette-mix(in hsl, --blues, --yellows);
+font-palette: palette-mix(in hsl shorter hue, --blues, --yellows);
 ```
 
 ### Werte
 
-Funktionale Notation:
+Funktionsnotation:
 
 ```plain
 palette-mix(method, palette1 [p1], palette2 [p2])
 ```
 
 - `method`
-  - : Eine {{cssxref("&lt;color-interpolation-method&gt;")}}, die den Interpolationsfarbraum angibt.
+  - : Ein {{cssxref("&lt;color-interpolation-method&gt;")}}, der den Farbraum für die Interpolation angibt.
 - `palette1`, `palette2`
-  - : Die {{cssxref("font-palette")}}-Werte, die gemischt werden sollen. Diese können _beliebige_ `font-palette`-Werte sein, einschließlich `palette-mix()`-Funktionen, `normal`, `dark` und `light`.
+  - : Die {{cssxref("font-palette")}}-Werte, die gemischt werden sollen. Dies können _beliebige_ `font-palette`-Werte sein, einschließlich `palette-mix()`-Funktionen sowie `normal`, `dark` und `light`.
 - `p1`, `p2` {{optional_inline}}
-  - : {{cssxref("&lt;percentage&gt;")}}-Werte zwischen `0%` und `100%`, die die Menge jeder Palette angeben, die gemischt werden soll. Sie werden wie folgt normalisiert:
-    - Wenn sowohl `p1` als auch `p2` weggelassen werden, dann `p1 = p2 = 50%`.
-    - Wenn `p1` weggelassen wird, dann `p1 = 100% - p2`.
-    - Wenn `p2` weggelassen wird, dann `p2 = 100% - p1`.
+  - : {{cssxref("&lt;percentage&gt;")}}-Werte zwischen `0%` und `100%`, die den Anteil der jeweiligen Palette an der Mischung angeben. Sie werden wie folgt normalisiert:
+    - Wenn sowohl `p1` als auch `p2` weggelassen werden, gilt `p1 = p2 = 50%`.
+    - Wenn `p1` weggelassen wird, gilt `p1 = 100% - p2`.
+    - Wenn `p2` weggelassen wird, gilt `p2 = 100% - p1`.
     - Wenn `p1 = p2 = 0%`, ist die Funktion ungültig.
-    - Wenn `p1 + p2 ≠ 100%`, dann `p1' = p1 / (p1 + p2)` und `p2' = p2 / (p1 + p2)`, wobei `p1'` und `p2'` die Normalisierungsergebnisse sind.
+    - Wenn `p1 + p2 ≠ 100%`, gilt `p1' = p1 / (p1 + p2)` und `p2' = p2 / (p1 + p2)`, wobei `p1'` und `p2'` die normalisierten Werte sind.
 
 ## Formale Syntax
 
@@ -56,13 +55,13 @@ palette-mix(method, palette1 [p1], palette2 [p2])
 
 ## Beispiele
 
-### Verwenden von `palette-mix()`, um zwei Paletten zu mischen
+### Zwei Paletten mit `palette-mix()` mischen
 
-Dieses Beispiel zeigt, wie die `palette-mix()`-Funktion verwendet werden kann, um eine neue Palette zu erstellen, indem zwei andere gemischt werden.
+Dieses Beispiel zeigt, wie Sie mit der Funktion `palette-mix()` eine neue Palette erstellen, indem Sie zwei andere Paletten mischen.
 
 #### HTML
 
-Das HTML enthält drei Absätze, auf die wir unsere Schriftinformationen anwenden:
+Das HTML enthält drei Absätze, auf die die Schriftinformationen angewendet werden:
 
 ```html
 <p class="yellowPalette">Yellow palette</p>
@@ -72,7 +71,7 @@ Das HTML enthält drei Absätze, auf die wir unsere Schriftinformationen anwende
 
 #### CSS
 
-Im CSS importieren wir eine Farbschriftart von Google Fonts und definieren zwei benutzerdefinierte `font-palette`-Werte mit der {{cssxref("@font-palette-values")}}-Regel. Wir wenden dann drei verschiedene `font-palette`-Werte auf die Absätze an — `--yellow`, `--blue` und eine neue grüne Palette, erstellt mit `palette-mix()`, um die blauen und gelben Paletten zusammen zu mischen.
+Im CSS importieren wir eine Farbschrift von Google Fonts und definieren mithilfe der At-Regel {{cssxref("@font-palette-values")}} zwei benutzerdefinierte `font-palette`-Werte. Anschließend wenden wir drei verschiedene `font-palette`-Werte auf die Absätze an: `--yellow`, `--blue` und eine neue grüne Palette, die mit `palette-mix()` durch Mischen der blauen und gelben Palette erstellt wird.
 
 ```css
 @import "https://fonts.googleapis.com/css2?family=Nabla&display=swap";
@@ -109,7 +108,7 @@ p {
 
 #### Ergebnis
 
-Die Ausgabe sieht so aus:
+Die Ausgabe sieht wie folgt aus:
 
 {{EmbedLiveSample("Using `palette-mix()` to blend two palettes", "100%", 350)}}
 
@@ -126,5 +125,5 @@ Die Ausgabe sieht so aus:
 - {{cssxref("font-palette")}}
 - {{cssxref("@font-palette-values", "@font-palette-values")}}
 - {{cssxref("color_value/color-mix", "color-mix()")}}
-- [CSS-Farbwerte](/de/docs/Web/CSS/Guides/Colors/Color_values) Leitfaden
+- Leitfaden zu [CSS-Farbwerten](/de/docs/Web/CSS/Guides/Colors/Color_values)
 - {{Glossary("Color_space", "Farbraum")}}
