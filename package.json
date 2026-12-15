@@ -46,7 +46,7 @@
     "ora": "^10.0.0",
     "prettier": "3.10.2",
     "unist-util-visit": "^5.2.0",
-    "yargs": "^18.2.0"
+    "yargs": "^18.2.1"
   },
   "devDependencies": {
     "lefthook": "^2.3.1"
