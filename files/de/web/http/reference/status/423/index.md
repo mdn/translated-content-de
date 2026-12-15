@@ -2,15 +2,13 @@
 title: 423 Locked
 slug: Web/HTTP/Reference/Status/423
 l10n:
-  sourceCommit: 87ca9db1ebe56eb20c1f20b91fca43955d8f0e26
+  sourceCommit: fd83713d75ce357d3f75067180ab79f017bbc2f2
 ---
 
-Der HTTP-Statuscode **`423 Locked`** [Client-Fehlerantwort](/de/docs/Web/HTTP/Reference/Status#client_error_responses) zeigt an, dass eine Ressource _gesperrt_ ist, was bedeutet, dass sie nicht zugänglich ist.
-Der Antwortinhalt sollte Informationen im XML-Format von {{Glossary("WebDAV", "WebDAV")}} enthalten.
+Der HTTP-Statuscode **`423 Locked`** für eine [Clientfehlerantwort](/de/docs/Web/HTTP/Reference/Status#client_error_responses) gibt an, dass eine Anfrage nicht erfolgreich war, weil die Ressource, auf die sie zugreifen würde, gesperrt ist.
 
-> [!NOTE]
-> Die Fähigkeit, eine Ressource zu _sperren_, um Konflikte zu verhindern, ist spezifisch für einige {{Glossary("WebDAV", "WebDAV")}}-Server.
-> Browser, die auf Webseiten zugreifen, werden diesen Statuscode niemals antreffen; in den fehlerhaften Fällen, in denen es passiert, werden sie ihn als generischen {{HTTPStatus(400)}} Statuscode behandeln.
+Bei {{Glossary("WebDAV", "WebDAV")}}-Anfragen sollte der XML-Antworttext einen Vor- oder Nachbedingungscode enthalten, der den Sperrfehler erklärt, beispielsweise `lock-token-submitted`.
+Andere Web-APIs verwenden den Statuscode ebenfalls, um anzugeben, dass eine Ressource gesperrt ist. Ihre Antworttexte können auch andere Formate wie JSON verwenden.
 
 ## Status
 
@@ -20,7 +18,7 @@ Der Antwortinhalt sollte Informationen im XML-Format von {{Glossary("WebDAV", "W
 
 ## Beispiele
 
-### WebDAV 423 Locked Antwort
+### WebDAV-Antwort mit 423 Locked
 
 ```http
 HTTP/1.1 423 Locked
