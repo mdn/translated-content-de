@@ -2,12 +2,12 @@
 title: BigInt64Array
 slug: Web/JavaScript/Reference/Global_Objects/BigInt64Array
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
-Das **`BigInt64Array`** typisierte Array repräsentiert ein Array von 64-Bit vorzeichenbehafteten Ganzzahlen in der Byte-Reihenfolge der Plattform. Wenn Kontrolle über die Byte-Reihenfolge benötigt wird, verwenden Sie stattdessen {{jsxref("DataView")}}. Der Inhalt wird mit `0n` initialisiert, es sei denn, es werden explizit Initialisierungsdaten bereitgestellt. Einmal erstellt, können Sie auf Elemente im Array mit den Methoden des Objekts oder der standardmäßigen Array-Index-Syntax (das heißt, mit Klammernotation) zugreifen.
+Das typisierte Array **`BigInt64Array`** stellt ein Array aus vorzeichenbehafteten 64-Bit-Ganzzahlen in der Byte-Reihenfolge der Plattform dar. Wenn Sie die Byte-Reihenfolge steuern müssen, verwenden Sie stattdessen {{jsxref("DataView")}}. Die Inhalte werden mit `0n` initialisiert, sofern nicht ausdrücklich Initialisierungsdaten angegeben werden. Nach der Erstellung können Sie über die Methoden des Objekts oder mit der üblichen Array-Indexsyntax (also der Klammernotation) auf die Elemente des Arrays zugreifen.
 
-`BigInt64Array` ist eine Unterklasse der verborgenen {{jsxref("TypedArray")}} Klasse.
+`BigInt64Array` ist eine Unterklasse der verborgenen Klasse {{jsxref("TypedArray")}}.
 
 {{InteractiveExample("JavaScript Demo: BigInt64Array", "taller")}}
 
@@ -20,55 +20,55 @@ bigint64[2] = 1898875537769492n;
 
 bigint64[0] = 6118793953620967n;
 console.log(bigint64);
-// Expected Output: BigInt64Array [6118793953620967n, 1881938909131133n, 1898875537769492n]
+// Expected output: BigInt64Array [6118793953620967n, 1881938909131133n, 1898875537769492n]
 
 console.log(bigint64[2]);
-// Expected Output: 1898875537769492n
+// Expected output: 1898875537769492n
 
 console.log("Array length:", bigint64.length);
-// Expected Output: Array length: 3
+// Expected output: "Array length:" 3
 
 console.log("Array byte length:", bigint64.byteLength);
-// Expected Output: Array byte length: 24
+// Expected output: "Array byte length:" 24
 
 console.log("Array byte offset:", bigint64.byteOffset);
-// Expected Output: Array byte offset: 0
+// Expected output: "Array byte offset:" 0
 
 bigint64.set([100n, 200n], 1);
 console.log(bigint64);
-// Expected Output: BigInt64Array [6118793953620967n, 100n, 200n]
+// Expected output: BigInt64Array [6118793953620967n, 100n, 200n]
 ```
 
 ## Konstruktor
 
 - {{jsxref("BigInt64Array/BigInt64Array", "BigInt64Array()")}}
-  - : Erstellt ein neues `BigInt64Array` Objekt.
+  - : Erstellt ein neues `BigInt64Array`-Objekt.
 
 ## Statische Eigenschaften
 
-_Erbt auch statische Eigenschaften von seinem Elternteil {{jsxref("TypedArray")}}_.
+_Erbt außerdem statische Eigenschaften von der übergeordneten Klasse {{jsxref("TypedArray")}}._
 
 - {{jsxref("TypedArray/BYTES_PER_ELEMENT", "BigInt64Array.BYTES_PER_ELEMENT")}}
-  - : Gibt den Zahlenwert der Elementgröße zurück. `8` im Fall von `BigInt64Array`.
+  - : Gibt die Elementgröße als Zahl zurück. Bei `BigInt64Array` ist der Wert `8`.
 
 ## Statische Methoden
 
-_Erbt statische Methoden von seinem Elternteil {{jsxref("TypedArray")}}_.
+_Erbt statische Methoden von der übergeordneten Klasse {{jsxref("TypedArray")}}._
 
-## Instanz-Eigenschaften
+## Instanzeigenschaften
 
-_Erbt auch Instanz-Eigenschaften von seinem Elternteil {{jsxref("TypedArray")}}_.
+_Erbt außerdem Instanzeigenschaften von der übergeordneten Klasse {{jsxref("TypedArray")}}._
 
-Diese Eigenschaften sind auf `BigInt64Array.prototype` definiert und werden von allen `BigInt64Array` Instanzen geteilt.
+Diese Eigenschaften sind auf `BigInt64Array.prototype` definiert und werden von allen `BigInt64Array`-Instanzen gemeinsam genutzt.
 
 - {{jsxref("TypedArray/BYTES_PER_ELEMENT", "BigInt64Array.prototype.BYTES_PER_ELEMENT")}}
-  - : Gibt den Zahlenwert der Elementgröße zurück. `8` im Fall eines `BigInt64Array`.
+  - : Gibt die Elementgröße als Zahl zurück. Bei einem `BigInt64Array` ist der Wert `8`.
 - {{jsxref("Object/constructor", "BigInt64Array.prototype.constructor")}}
-  - : Die Konstruktorfunktion, die das Instanzobjekt erstellt hat. Für `BigInt64Array` Instanzen ist der Anfangswert der {{jsxref("BigInt64Array/BigInt64Array", "BigInt64Array")}} Konstruktor.
+  - : Die Konstruktorfunktion, die das Instanzobjekt erstellt hat. Bei `BigInt64Array`-Instanzen ist der anfängliche Wert der Konstruktor {{jsxref("BigInt64Array/BigInt64Array", "BigInt64Array")}}.
 
-## Instanz-Methoden
+## Instanzmethoden
 
-_Erbt Instanz-Methoden von seinem Elternteil {{jsxref("TypedArray")}}_.
+_Erbt Instanzmethoden von der übergeordneten Klasse {{jsxref("TypedArray")}}._
 
 ## Beispiele
 
@@ -114,7 +114,7 @@ console.log(bigint64FromIterable);
 
 ## Siehe auch
 
-- [JavaScript typisierte Arrays](/de/docs/Web/JavaScript/Guide/Typed_arrays) Leitfaden
+- Leitfaden zu [typisierten JavaScript-Arrays](/de/docs/Web/JavaScript/Guide/Typed_arrays)
 - {{jsxref("TypedArray")}}
 - {{jsxref("ArrayBuffer")}}
 - {{jsxref("DataView")}}

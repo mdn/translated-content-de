@@ -3,7 +3,7 @@ title: String.fromCodePoint()
 short-title: fromCodePoint()
 slug: Web/JavaScript/Reference/Global_Objects/String/fromCodePoint
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 Die statische Methode **`String.fromCodePoint()`** gibt einen String zurück, der aus der angegebenen Folge von Codepunkten erstellt wird.
@@ -12,7 +12,7 @@ Die statische Methode **`String.fromCodePoint()`** gibt einen String zurück, de
 
 ```js interactive-example
 console.log(String.fromCodePoint(9731, 9733, 9842, 0x2f804));
-// Expected output: "☃★♲你"
+// Expected output: "☃★♲你"
 ```
 
 ## Syntax
@@ -42,11 +42,11 @@ Ein String, der aus der angegebenen Folge von Codepunkten erstellt wird.
 
 Da `fromCodePoint()` eine statische Methode von `String` ist, verwenden Sie sie immer als `String.fromCodePoint()` und nicht als Methode eines von Ihnen erstellten `String`-Werts.
 
-Unicode-Codepunkte reichen von `0` bis `1114111` (`0x10FFFF`). In UTF-16 entspricht jeder String-Index einer Codeeinheit mit einem Wert von `0` bis `65535`. Höhere Codepunkte werden durch _ein Paar_ von 16-Bit-Surrogat-Pseudozeichen dargestellt. Daher kann `fromCodePoint()` einen String zurückgeben, dessen [`length`](/de/docs/Web/JavaScript/Reference/Global_Objects/String/length) (in UTF-16-Codeeinheiten) größer ist als die Anzahl der übergebenen Argumente. Weitere Informationen zu Unicode finden Sie unter [UTF-16-Zeichen, Unicode-Codepunkte und Graphemcluster](/de/docs/Web/JavaScript/Reference/Global_Objects/String#utf-16_characters_unicode_code_points_and_grapheme_clusters).
+Unicode-Codepunkte reichen von `0` bis `1114111` (`0x10FFFF`). In UTF-16 ist jeder String-Index eine Codeeinheit mit einem Wert von `0` bis `65535`. Höhere Codepunkte werden durch _ein Paar_ von 16-Bit-Surrogat-Pseudozeichen dargestellt. Daher kann `fromCodePoint()` einen String zurückgeben, dessen [`length`](/de/docs/Web/JavaScript/Reference/Global_Objects/String/length) (gemessen in UTF-16-Codeeinheiten) größer ist als die Anzahl der übergebenen Argumente. Weitere Informationen zu Unicode finden Sie unter [UTF-16-Zeichen, Unicode-Codepunkte und Graphemcluster](/de/docs/Web/JavaScript/Reference/Global_Objects/String#utf-16_characters_unicode_code_points_and_grapheme_clusters).
 
 ## Beispiele
 
-### Verwendung von fromCodePoint()
+### fromCodePoint() verwenden
 
 Gültige Eingabe:
 
@@ -72,14 +72,14 @@ String.fromCodePoint(NaN); // RangeError
 
 ### Vergleich mit fromCharCode()
 
-{{jsxref("String.fromCharCode()")}} kann ergänzende Zeichen (d.h. Codepunkte von `0x010000` bis `0x10FFFF`) nicht zurückgeben, wenn ihr Codepunkt angegeben wird. Stattdessen muss das UTF-16-Surrogatpaar angegeben werden, um ein ergänzendes Zeichen zurückzugeben:
+{{jsxref("String.fromCharCode()")}} kann ergänzende Zeichen (d.h. Codepunkte von `0x010000` bis `0x10FFFF`) nicht durch Angabe ihres Codepunkts zurückgeben. Stattdessen muss das UTF-16-Surrogatpaar angegeben werden, um ein ergänzendes Zeichen zurückzugeben:
 
 ```js
 String.fromCharCode(0xd83c, 0xdf03); // Code Point U+1F303 "Night with
 String.fromCharCode(55356, 57091); // Stars" === "\uD83C\uDF03"
 ```
 
-`String.fromCodePoint()` hingegen kann sowohl ergänzende 4-Byte-Zeichen als auch die gebräuchlicheren 2-Byte-BMP-Zeichen zurückgeben, indem ihr Codepunkt angegeben wird (der der UTF-32-Codeeinheit entspricht):
+`String.fromCodePoint()` hingegen kann sowohl ergänzende 4-Byte-Zeichen als auch die gebräuchlicheren 2-Byte-BMP-Zeichen durch Angabe ihres Codepunkts zurückgeben (der der UTF-32-Codeeinheit entspricht):
 
 ```js
 String.fromCodePoint(0x1f303); // or 127747 in decimal

@@ -3,10 +3,10 @@ title: String.prototype.trimEnd()
 short-title: trimEnd()
 slug: Web/JavaScript/Reference/Global_Objects/String/trimEnd
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
-Die Methode **`trimEnd()`** von {{jsxref("String")}}-Werten entfernt Leerraum am Ende dieses Strings und gibt einen neuen String zurück, ohne den ursprünglichen String zu verändern. `trimRight()` ist ein Alias für diese Methode.
+Die Methode **`trimEnd()`** von {{jsxref("String")}}-Werten entfernt Leerraum am Ende dieser Zeichenfolge und gibt eine neue Zeichenfolge zurück, ohne die ursprüngliche Zeichenfolge zu verändern. `trimRight()` ist ein Alias für diese Methode.
 
 {{InteractiveExample("JavaScript Demo: String.prototype.trimEnd()")}}
 
@@ -14,10 +14,10 @@ Die Methode **`trimEnd()`** von {{jsxref("String")}}-Werten entfernt Leerraum am
 const greeting = "   Hello world!   ";
 
 console.log(greeting);
-// Expected output: "   Hello world!   ";
+// Expected output: "   Hello world!   "
 
 console.log(greeting.trimEnd());
-// Expected output: "   Hello world!";
+// Expected output: "   Hello world!"
 ```
 
 ## Syntax
@@ -34,13 +34,13 @@ Keine.
 
 ### Rückgabewert
 
-Ein neuer String, der `str` ohne Leerraum am Ende (auf der rechten Seite) darstellt. Als Leerraum gelten [Leerraumzeichen](/de/docs/Web/JavaScript/Reference/Lexical_grammar#white_space) und [Zeilenabschlusszeichen](/de/docs/Web/JavaScript/Reference/Lexical_grammar#line_terminators).
+Eine neue Zeichenfolge, bei der der Leerraum am Ende (auf der rechten Seite) von `str` entfernt wurde. Leerraum umfasst [Leerraumzeichen](/de/docs/Web/JavaScript/Reference/Lexical_grammar#white_space) und [Zeilenabschlusszeichen](/de/docs/Web/JavaScript/Reference/Lexical_grammar#line_terminators).
 
-Wenn sich am Ende von `str` kein Leerraum befindet, wird dennoch ein neuer String zurückgegeben (im Wesentlichen eine Kopie von `str`).
+Wenn `str` am Ende keinen Leerraum enthält, wird trotzdem eine neue Zeichenfolge zurückgegeben (im Wesentlichen eine Kopie von `str`).
 
 ### Alias
 
-Nachdem {{jsxref("String/trim", "trim()")}} standardisiert worden war, implementierten Engines auch die nicht standardisierte Methode `trimRight`. Um mit {{jsxref("String/padEnd", "padEnd()")}} konsistent zu bleiben, wurde bei der Standardisierung dieser Methode jedoch der Name `trimEnd` gewählt. Aus Gründen der Webkompatibilität bleibt `trimRight` ein Alias für `trimEnd`; beide verweisen auf dasselbe Funktionsobjekt. In einigen Engines bedeutet das:
+Nachdem {{jsxref("String/trim", "trim()")}} standardisiert worden war, implementierten Engines auch die nicht standardisierte Methode `trimRight`. Um die Benennung mit {{jsxref("String/padEnd", "padEnd()")}} konsistent zu halten, wurde bei der Standardisierung der Name `trimEnd` gewählt. Aus Gründen der Webkompatibilität bleibt `trimRight` ein Alias für `trimEnd`; beide verweisen auf dasselbe Funktionsobjekt. In einigen Engines bedeutet das:
 
 ```js
 String.prototype.trimRight.name === "trimEnd";
@@ -48,9 +48,9 @@ String.prototype.trimRight.name === "trimEnd";
 
 ## Beispiele
 
-### Verwendung von trimEnd()
+### trimEnd() verwenden
 
-Das folgende Beispiel entfernt Leerraum am Ende von `str`, jedoch nicht am Anfang.
+Das folgende Beispiel entfernt Leerraum am Ende von `str`, aber nicht am Anfang.
 
 ```js
 let str = "   foo  ";

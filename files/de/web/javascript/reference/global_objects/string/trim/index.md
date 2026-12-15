@@ -3,12 +3,12 @@ title: String.prototype.trim()
 short-title: trim()
 slug: Web/JavaScript/Reference/Global_Objects/String/trim
 l10n:
-  sourceCommit: 870fe25a3e6ed1a44222c52dd8a992b731c1a383
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
-Die Methode **`trim()`** von {{jsxref("String")}}-Werten entfernt Leerraum an beiden Enden dieses Strings und gibt einen neuen String zurück, ohne den ursprünglichen String zu verändern.
+Die Methode **`trim()`** von {{jsxref("String")}}-Werten entfernt Leerraumzeichen an beiden Enden der Zeichenfolge und gibt eine neue Zeichenfolge zurück, ohne die ursprüngliche Zeichenfolge zu verändern.
 
-Um einen neuen String zurückzugeben, bei dem Leerraum nur an einem Ende entfernt wurde, verwenden Sie {{jsxref("String/trimStart", "trimStart()")}} oder {{jsxref("String/trimEnd", "trimEnd()")}}.
+Um eine neue Zeichenfolge zurückzugeben, bei der Leerraumzeichen nur an einem Ende entfernt wurden, verwenden Sie {{jsxref("String/trimStart", "trimStart()")}} oder {{jsxref("String/trimEnd", "trimEnd()")}}.
 
 {{InteractiveExample("JavaScript Demo: String.prototype.trim()")}}
 
@@ -16,10 +16,10 @@ Um einen neuen String zurückzugeben, bei dem Leerraum nur an einem Ende entfern
 const greeting = "   Hello world!   ";
 
 console.log(greeting);
-// Expected output: "   Hello world!   ";
+// Expected output: "   Hello world!   "
 
 console.log(greeting.trim());
-// Expected output: "Hello world!";
+// Expected output: "Hello world!"
 ```
 
 ## Syntax
@@ -34,15 +34,15 @@ Keine.
 
 ### Rückgabewert
 
-Ein neuer String, der `str` darstellt, nachdem Leerraum sowohl am Anfang als auch am Ende entfernt wurde. Leerraum ist definiert als [Leerzeichen](/de/docs/Web/JavaScript/Reference/Lexical_grammar#white_space)-Zeichen plus [Zeilenabschlusszeichen](/de/docs/Web/JavaScript/Reference/Lexical_grammar#line_terminators).
+Eine neue Zeichenfolge, die `str` ohne Leerraumzeichen am Anfang und Ende enthält. Zu Leerraumzeichen zählen [White-Space-Zeichen](/de/docs/Web/JavaScript/Reference/Lexical_grammar#white_space) und [Zeilenabschlusszeichen](/de/docs/Web/JavaScript/Reference/Lexical_grammar#line_terminators).
 
-Wenn weder am Anfang noch am Ende von `str` Leerraum vorhanden ist, wird dennoch ein neuer String zurückgegeben (im Wesentlichen eine Kopie von `str`).
+Auch wenn `str` weder am Anfang noch am Ende Leerraumzeichen enthält, wird eine neue Zeichenfolge zurückgegeben (im Wesentlichen eine Kopie von `str`).
 
 ## Beispiele
 
-### Verwendung von trim()
+### trim() verwenden
 
-Das folgende Beispiel entfernt Leerraum an beiden Enden von `str`.
+Das folgende Beispiel entfernt Leerraumzeichen an beiden Enden von `str`.
 
 ```js
 const str = "   foo  ";

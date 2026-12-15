@@ -3,10 +3,10 @@ title: Array.prototype.toLocaleString()
 short-title: toLocaleString()
 slug: Web/JavaScript/Reference/Global_Objects/Array/toLocaleString
 l10n:
-  sourceCommit: e7bc0ed5466f5834641d75d416fa81886cf6b37e
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
-Die **`toLocaleString()`** Methode von {{jsxref("Array")}} Instanzen gibt einen String zurück, der die Elemente des Arrays darstellt. Die Elemente werden unter Verwendung ihrer `toLocaleString` Methoden in Strings umgewandelt, und diese Strings werden durch einen lokal spezifischen String (wie ein Komma ",") getrennt.
+Die Methode **`toLocaleString()`** von {{jsxref("Array")}}-Instanzen gibt einen String zurück, der die Elemente des Arrays darstellt. Die Elemente werden mithilfe ihrer `toLocaleString`-Methoden in Strings umgewandelt. Diese Strings werden durch ein gebietsschemaspezifisches Trennzeichen (etwa ein Komma „,“) voneinander getrennt.
 
 {{InteractiveExample("JavaScript Demo: Array.prototype.toLocaleString()", "shorter")}}
 
@@ -15,7 +15,7 @@ const array = [1, "a", new Date("21 Dec 1997 14:12:00 UTC")];
 const localeString = array.toLocaleString("en", { timeZone: "UTC" });
 
 console.log(localeString);
-// Expected output: "1,a,12/21/1997, 2:12:00 PM",
+// Expected output: "1,a,12/21/1997, 2:12:00 PM"
 // This assumes "en" locale and UTC timezone - your results may vary
 ```
 
@@ -30,9 +30,9 @@ toLocaleString(locales, options)
 ### Parameter
 
 - `locales` {{optional_inline}}
-  - : Ein String mit einem {{Glossary("BCP_47_language_tag", "BCP 47 Sprach-Tag")}} oder ein Array solcher Strings. Für die allgemeine Form und Interpretation des `locales` Arguments, siehe [die Parameterbeschreibung auf der `Intl` Hauptseite](/de/docs/Web/JavaScript/Reference/Global_Objects/Intl#locales_argument).
+  - : Ein String mit einem {{Glossary("BCP_47_language_tag", "BCP-47-Sprachtag")}} oder ein Array solcher Strings. Informationen zur allgemeinen Form und Interpretation des Arguments `locales` finden Sie in der [Parameterbeschreibung auf der Hauptseite zu `Intl`](/de/docs/Web/JavaScript/Reference/Global_Objects/Intl#locales_argument).
 - `options` {{optional_inline}}
-  - : Ein Objekt mit Konfigurationseigenschaften. Was hier übergeben werden kann, hängt davon ab, welche Elemente umgewandelt werden. Zum Beispiel, für Zahlen siehe {{jsxref("Number.prototype.toLocaleString()")}}.
+  - : Ein Objekt mit Konfigurationseigenschaften. Welche Eigenschaften Sie hier angeben können, hängt von den Elementen ab, die umgewandelt werden. Für Zahlen siehe beispielsweise {{jsxref("Number.prototype.toLocaleString()")}}.
 
 ### Rückgabewert
 
@@ -40,22 +40,22 @@ Ein String, der die Elemente des Arrays darstellt.
 
 ## Beschreibung
 
-Die Methode `Array.prototype.toLocaleString` durchläuft ihren Inhalt, ruft die `toLocaleString` Methode jedes Elements mit den übergebenen `locales` und `options` Parametern auf und verkettet sie mit einem implementierungsdefinierten Separator (wie einem Komma ",").
+Die Methode `Array.prototype.toLocaleString` durchläuft die Elemente des Arrays, ruft für jedes Element dessen `toLocaleString`-Methode mit den angegebenen Parametern `locales` und `options` auf und fügt die Ergebnisse mit einem implementierungsabhängigen Trennzeichen (etwa einem Komma „,“) zusammen.
 
 > [!NOTE]
-> Die Argumente `locales` oder `options` steuern nicht den Separator, der zwischen Array-Elementen verwendet wird; sie werden einfach an die `toLocaleString()` Methode jedes Elements weitergegeben. Der tatsächliche Separator (normalerweise ein Komma) ist allein von der aktuellen Locale des Hosts abhängig. Wenn Sie eine lokalisierte Listenformatierung erwarten, ziehen Sie in Betracht, {{jsxref("Intl.ListFormat")}} zu verwenden.
+> Die Argumente `locales` und `options` bestimmen nicht das Trennzeichen zwischen den Array-Elementen; sie werden lediglich an die `toLocaleString()`-Methode jedes Elements übergeben. Das tatsächliche Trennzeichen (üblicherweise ein Komma) hängt allein vom aktuellen Gebietsschema der Host-Umgebung ab. Wenn Sie eine gebietsschemaspezifische Formatierung von Listen benötigen, verwenden Sie stattdessen {{jsxref("Intl.ListFormat")}}.
 
-Wenn ein Element `undefined` oder `null` ist, wird es in einen leeren String umgewandelt, anstatt in die Strings `"null"` oder `"undefined"`.
+Ist ein Element `undefined` oder `null`, wird es in einen leeren String umgewandelt statt in den String `"null"` oder `"undefined"`.
 
-Bei Verwendung auf [dünn besetzten Arrays](/de/docs/Web/JavaScript/Guide/Indexed_collections#sparse_arrays) iteriert die Methode `toLocaleString()` über leere Stellen, als ob sie den Wert `undefined` hätten.
+Bei [Arrays mit Lücken](/de/docs/Web/JavaScript/Guide/Indexed_collections#sparse_arrays) behandelt die Methode `toLocaleString()` leere Positionen so, als hätten sie den Wert `undefined`.
 
-Die `toLocaleString()` Methode ist [generisch](/de/docs/Web/JavaScript/Reference/Global_Objects/Array#generic_array_methods). Sie erwartet nur, dass der `this` Wert eine `length` Eigenschaft und integer-schlüsselbezogene Eigenschaften hat.
+Die Methode `toLocaleString()` ist [generisch](/de/docs/Web/JavaScript/Reference/Global_Objects/Array#generic_array_methods). Sie erwartet lediglich, dass der Wert von `this` eine `length`-Eigenschaft und Eigenschaften mit ganzzahligen Schlüsseln besitzt.
 
 ## Beispiele
 
 ### Verwendung von locales und options
 
-Die Elemente des Arrays werden unter Verwendung ihrer `toLocaleString` Methoden in Strings umgewandelt. Zum Beispiel ruft dieses Snippet implizit die {{jsxref("Number.prototype.toLocaleString()")}} Methode auf, um die Währung für die Strings und Zahlen im `prices` Array anzuzeigen:
+Die Elemente des Arrays werden mithilfe ihrer `toLocaleString`-Methoden in Strings umgewandelt. Beispielsweise ruft der folgende Code implizit die Methode {{jsxref("Number.prototype.toLocaleString()")}} auf, um für die Strings und Zahlen im Array `prices` Währungsangaben darzustellen:
 
 ```js
 const prices = ["￥7", 500, 8123, 12];
@@ -64,9 +64,9 @@ prices.toLocaleString("ja-JP", { style: "currency", currency: "JPY" });
 // "￥7,￥500,￥8,123,￥12"
 ```
 
-### Listenseparatoren
+### Listentrennzeichen
 
-Der Listenseparator wird nicht durch den `locales` Parameter beeinflusst. Um ihn zu konfigurieren, verwenden Sie stattdessen {{jsxref("Intl.ListFormat")}}.
+Der Parameter `locales` hat keinen Einfluss auf das Listentrennzeichen. Um die Listenformatierung festzulegen, verwenden Sie stattdessen {{jsxref("Intl.ListFormat")}}.
 
 ```js
 const nums = [8888, 9999];
@@ -80,17 +80,17 @@ console.log(formatter.format(nums.map((x) => x.toLocaleString("zh"))));
 // "8,888、9,999"
 ```
 
-### Verwendung von toLocaleString() auf dünn besetzten Arrays
+### Verwendung von toLocaleString() bei Arrays mit Lücken
 
-`toLocaleString()` behandelt leere Plätze genauso wie `undefined` und erzeugt einen zusätzlichen Separator:
+`toLocaleString()` behandelt leere Positionen wie `undefined` und erzeugt ein zusätzliches Trennzeichen:
 
 ```js
 console.log([1, , 3].toLocaleString()); // '1,,3'
 ```
 
-### Aufrufen von toLocaleString() auf Nicht-Array-Objekten
+### Aufruf von toLocaleString() bei Objekten, die keine Arrays sind
 
-Die `toLocaleString()` Methode liest die `length` Eigenschaft von `this` und greift dann auf jede Eigenschaft zu, deren Schlüssel eine nichtnegative ganze Zahl kleiner als `length` ist.
+Die Methode `toLocaleString()` liest die `length`-Eigenschaft von `this` und greift dann auf jede Eigenschaft zu, deren Schlüssel eine nichtnegative ganze Zahl kleiner als `length` ist.
 
 ```js
 const arrayLike = {
@@ -114,7 +114,7 @@ console.log(Array.prototype.toLocaleString.call(arrayLike));
 
 ## Siehe auch
 
-- [Indizierte Sammlungen](/de/docs/Web/JavaScript/Guide/Indexed_collections) Leitfaden
+- Leitfaden zu [indizierten Sammlungen](/de/docs/Web/JavaScript/Guide/Indexed_collections)
 - {{jsxref("Array")}}
 - {{jsxref("Array.prototype.toString()")}}
 - {{jsxref("TypedArray.prototype.toLocaleString()")}}

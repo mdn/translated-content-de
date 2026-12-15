@@ -2,7 +2,7 @@
 title: Zeichenklassen
 slug: Web/JavaScript/Guide/Regular_expressions/Character_classes
 l10n:
-  sourceCommit: d6269fe413cf1c8c16db981afb9ad2d97f64f226
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 Zeichenklassen unterscheiden verschiedene Arten von Zeichen, beispielsweise Buchstaben und Ziffern.
@@ -13,12 +13,12 @@ Zeichenklassen unterscheiden verschiedene Arten von Zeichen, beispielsweise Buch
 const chessStory = "He played the King in a8 and she moved her Queen in c2.";
 const regexpCoordinates = /\w\d/g;
 console.log(chessStory.match(regexpCoordinates));
-// Expected output: Array [ 'a8', 'c2']
+// Expected output: Array ["a8", "c2"]
 
 const moods = "happy 🙂, confused 😕, sad 😢";
 const regexpEmoticons = /[\u{1F600}-\u{1F64F}]/gu;
 console.log(moods.match(regexpEmoticons));
-// Expected output: Array ['🙂', '😕', '😢']
+// Expected output: Array ["🙂", "😕", "😢"]
 ```
 
 ## Typen
@@ -38,24 +38,25 @@ console.log(moods.match(regexpEmoticons));
       <td>
         <p>
           <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class"><strong>Zeichenklasse:</strong></a>
-          Stimmt mit einem beliebigen der eingeschlossenen Zeichen überein. Sie können
+          Entspricht einem beliebigen der eingeschlossenen Zeichen. Sie können
           mit einem Bindestrich einen Zeichenbereich angeben. Steht der Bindestrich
           jedoch als erstes oder letztes Zeichen innerhalb der eckigen Klammern,
-          wird er als gewöhnliches Zeichen in die Zeichenklasse aufgenommen.
+          wird er als wörtlicher Bindestrich und damit als normales Zeichen der
+          Zeichenklasse behandelt.
         </p>
         <p>
-          Beispielsweise ist <code>[abcd]</code> gleichbedeutend mit <code>[a-d]</code>.
-          Beide stimmen mit „b“ in „brisket“ und „c“ in „chop“ überein.
+          Beispielsweise ist <code>[abcd]</code> dasselbe wie <code>[a-d]</code>.
+          Beide finden das „b“ in „brisket“ und das „c“ in „chop“.
         </p>
         <p>
-          Beispielsweise stimmen <code>[abcd-]</code> und <code>[-abcd]</code> mit
-          „b“ in „brisket“, „c“ in „chop“ und dem Bindestrich „-“ in
-          „non-profit“ überein.
+          Beispielsweise finden <code>[abcd-]</code> und <code>[-abcd]</code> das
+          „b“ in „brisket“, das „c“ in „chop“ und den Bindestrich „-“ in
+          „non-profit“.
         </p>
         <p>
-          Beispielsweise ist <code>[\w-]</code> gleichbedeutend mit
-          <code>[A-Za-z0-9_-]</code>. Beide stimmen mit „b“ in „brisket“,
-          „c“ in „chop“ und „n“ in „non-profit“ überein.
+          Beispielsweise ist <code>[\w-]</code> dasselbe wie
+          <code>[A-Za-z0-9_-]</code>. Beide finden das „b“ in „brisket“, das
+          „c“ in „chop“ und das „n“ in „non-profit“.
         </p>
         <p>
           Wenn das <a href="/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicodeSets"><code>unicodeSets</code></a>-Flag (<code>v</code>) aktiviert ist, bietet die Zeichenklasse einige zusätzliche Funktionen. Weitere Informationen finden Sie in der Referenz zur <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class">Zeichenklasse</a>.
@@ -71,12 +72,13 @@ console.log(moods.match(regexpEmoticons));
       <td>
         <p>
           <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class"><strong>Negierte Zeichenklasse:</strong></a>
-          Stimmt mit jedem Zeichen überein, das nicht in den eckigen Klammern enthalten ist. Sie können
-          mit einem Bindestrich einen Zeichenbereich angeben. Steht der Bindestrich jedoch
-          als erstes Zeichen nach <code>^</code> oder als letztes Zeichen innerhalb der eckigen Klammern,
-          wird er als gewöhnliches Zeichen in die Zeichenklasse aufgenommen. Beispielsweise ist
-          <code>[^abc]</code> gleichbedeutend mit <code>[^a-c]</code>. Beide stimmen
-          zuerst mit „o“ in „bacon“ und „h“ in „chop“ überein.
+          Entspricht jedem Zeichen, das nicht in den eckigen Klammern enthalten ist. Sie können
+          mit einem Bindestrich einen Zeichenbereich angeben. Steht der Bindestrich
+          jedoch als erstes Zeichen nach dem <code>^</code> oder als letztes Zeichen
+          innerhalb der eckigen Klammern, wird er als wörtlicher Bindestrich und
+          damit als normales Zeichen der Zeichenklasse behandelt. Beispielsweise
+          ist <code>[^abc]</code> dasselbe wie <code>[^a-c]</code>. Beide finden
+          als erstes Zeichen das „o“ in „bacon“ und das „h“ in „chop“.
         </p>
         <div class="notecard note">
           <p>
@@ -94,12 +96,13 @@ console.log(moods.match(regexpEmoticons));
       <td>
         <p>
           <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Wildcard"><strong>Platzhalter:</strong></a>
-          Stimmt mit einem beliebigen einzelnen Zeichen überein, <em>außer</em> mit Zeilenendezeichen:
+          Entspricht einem beliebigen einzelnen Zeichen <em>außer</em> Zeilenendezeichen:
           <code>\n</code>, <code>\r</code>, <code>\u2028</code> oder
-          <code>\u2029</code>. Beispielsweise stimmt <code>/.y/</code> mit „my“ und
-          „ay“ in „yes make my day“ überein, aber nicht mit „yes“, da vor dem „y“ in „yes“ kein Zeichen steht. Ist das <a href="/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp/dotAll"><code>dotAll</code></a>-Flag (s) aktiviert, stimmt der Platzhalter auch mit Zeilenendezeichen überein.
-          Innerhalb einer Zeichenklasse verliert der Punkt seine besondere Bedeutung und
-          stimmt mit einem tatsächlichen Punkt überein.
+          <code>\u2029</code>. Beispielsweise findet <code>/.y/</code> in
+          „yes make my day“ die Zeichenfolgen „my“ und „ay“, aber nicht „yes“,
+          da vor dem „y“ in „yes“ kein Zeichen steht. Wenn das <a href="/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp/dotAll"><code>dotAll</code></a>-Flag (s) aktiviert ist, werden auch Zeilenendezeichen gefunden.
+          Innerhalb einer Zeichenklasse verliert der Punkt seine besondere Bedeutung
+          und entspricht einem wörtlichen Punkt.
         </p>
       </td>
     </tr>
@@ -107,10 +110,10 @@ console.log(moods.match(regexpEmoticons));
       <td><code>\d</code></td>
       <td>
         <p>
-          <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>Zeichenklassen-Escape für Ziffern:</strong></a>
-          Stimmt mit jeder ASCII-Ziffer überein. Gleichbedeutend mit <code>[0-9]</code>.
-          Beispielsweise stimmt <code>/\d/</code> oder <code>/[0-9]/</code> mit „2“ in
-          „B2 is the suite number“ überein.
+          <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>Escape-Sequenz für die Ziffern-Zeichenklasse:</strong></a>
+          Entspricht einer beliebigen ASCII-Ziffer. Gleichbedeutend mit <code>[0-9]</code>.
+          Beispielsweise findet <code>/\d/</code> oder <code>/[0-9]/</code> die „2“ in
+          „B2 is the suite number“.
         </p>
       </td>
     </tr>
@@ -118,10 +121,10 @@ console.log(moods.match(regexpEmoticons));
       <td><code>\D</code></td>
       <td>
         <p>
-          <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>Zeichenklassen-Escape für Nichtziffern:</strong></a>
-          Stimmt mit jedem Zeichen überein, das keine ASCII-Ziffer ist. Gleichbedeutend
-          mit <code>[^0-9]</code>. Beispielsweise stimmt <code>/\D/</code> oder
-          <code>/[^0-9]/</code> mit „B“ in „B2 is the suite number“ überein.
+          <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>Escape-Sequenz für die Nicht-Ziffern-Zeichenklasse:</strong></a>
+          Entspricht jedem Zeichen, das keine ASCII-Ziffer ist. Gleichbedeutend
+          mit <code>[^0-9]</code>. Beispielsweise findet <code>/\D/</code> oder
+          <code>/[^0-9]/</code> das „B“ in „B2 is the suite number“.
         </p>
       </td>
     </tr>
@@ -129,12 +132,14 @@ console.log(moods.match(regexpEmoticons));
       <td><code>\w</code></td>
       <td>
         <p>
-          <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>Zeichenklassen-Escape für Wortzeichen:</strong></a>
-          Stimmt mit jedem ASCII-Buchstaben, jeder Ziffer und jedem Unterstrich überein. Bei einem Abgleich
-          ohne Berücksichtigung der Groß- und Kleinschreibung im Unicode-Modus gehören dazu auch Zeichen,
-          die durch Case-Folding einem dieser Buchstaben entsprechen. Gleichbedeutend mit <code>[A-Za-z0-9_]</code>.
-          Beispielsweise stimmt <code>/\w/</code> mit „a“ in „apple“, „5“ in „$5.28“, „3“
-          in „3D“ und „m“ in „Émanuel“ überein.
+          <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>Escape-Sequenz für die Wortzeichen-Zeichenklasse:</strong></a>
+          Entspricht einem beliebigen ASCII-Buchstaben, einer Ziffer oder einem
+          Unterstrich. Beim Abgleich ohne Berücksichtigung der Groß- und Kleinschreibung
+          im Unicode-bewussten Modus umfasst dies auch Zeichen, deren
+          Groß-/Kleinschreibungszuordnung zu einem dieser Buchstaben führt.
+          Gleichbedeutend mit <code>[A-Za-z0-9_]</code>. Beispielsweise findet
+          <code>/\w/</code> das „a“ in „apple“, die „5“ in „$5.28“, die „3“
+          in „3D“ und das „m“ in „Émanuel“.
         </p>
       </td>
     </tr>
@@ -142,11 +147,11 @@ console.log(moods.match(regexpEmoticons));
       <td><code>\W</code></td>
       <td>
         <p>
-          <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>Zeichenklassen-Escape für Nicht-Wortzeichen:</strong></a>
-          Stimmt mit jedem Zeichen überein, mit dem <code>\w</code> nicht übereinstimmt.
-          Gleichbedeutend mit <code>[^A-Za-z0-9_]</code>. Beispielsweise stimmt
-          <code>/\W/</code> oder <code>/[^A-Za-z0-9_]/</code> mit „%“ in „50%“
-          und „É“ in „Émanuel“ überein.
+          <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>Escape-Sequenz für die Nicht-Wortzeichen-Zeichenklasse:</strong></a>
+          Entspricht jedem Zeichen, das <code>\w</code> nicht findet.
+          Gleichbedeutend mit <code>[^A-Za-z0-9_]</code>. Beispielsweise finden
+          <code>/\W/</code> oder <code>/[^A-Za-z0-9_]/</code> das „%“ in „50%“
+          und das „É“ in „Émanuel“.
         </p>
       </td>
     </tr>
@@ -154,10 +159,11 @@ console.log(moods.match(regexpEmoticons));
       <td><code>\s</code></td>
       <td>
         <p>
-          <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>Zeichenklassen-Escape für Leerraumzeichen:</strong></a>
-          Stimmt mit einem einzelnen Leerraumzeichen überein, darunter Leerzeichen, horizontale
-          Tabulatoren, Seitenvorschübe, Zeilenvorschübe und andere Unicode-Leerraumzeichen. Gleichbedeutend mit
-          <code>[\f\n\r\t\v\u0020\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]</code>. Beispielsweise stimmt <code>/\s\w*/</code> mit „ bar“ in „foo bar“ überein.
+          <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>Escape-Sequenz für die Whitespace-Zeichenklasse:</strong></a>
+          Entspricht einem einzelnen Whitespace-Zeichen, darunter Leerzeichen,
+          Tabulatoren, Seitenvorschübe, Zeilenvorschübe und weitere
+          Unicode-Leerzeichen. Gleichbedeutend mit
+          <code>[\f\n\r\t\v\u0020\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]</code>. Beispielsweise findet <code>/\s\w*/</code> „ bar“ in „foo bar“.
         </p>
       </td>
     </tr>
@@ -165,36 +171,37 @@ console.log(moods.match(regexpEmoticons));
       <td><code>\S</code></td>
       <td>
         <p>
-          <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>Zeichenklassen-Escape für Nicht-Leerraumzeichen:</strong></a>
-          Stimmt mit einem einzelnen Zeichen überein, das kein Leerraumzeichen ist. Gleichbedeutend mit
-          <code>[^\f\n\r\t\v\u0020\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]</code>. Beispielsweise stimmt <code>/\S\w*/</code> mit „foo“ in „foo bar“ überein.
+          <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape"><strong>Escape-Sequenz für die Nicht-Whitespace-Zeichenklasse:</strong></a>
+          Entspricht einem einzelnen Zeichen, das kein Whitespace-Zeichen ist.
+          Gleichbedeutend mit
+          <code>[^\f\n\r\t\v\u0020\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]</code>. Beispielsweise findet <code>/\S\w*/</code> „foo“ in „foo bar“.
         </p>
       </td>
     </tr>
     <tr>
       <td><code>\t</code></td>
-      <td>Stimmt mit einem horizontalen Tabulator überein.</td>
+      <td>Entspricht einem horizontalen Tabulator.</td>
     </tr>
     <tr>
       <td><code>\r</code></td>
-      <td>Stimmt mit einem Wagenrücklauf überein.</td>
+      <td>Entspricht einem Wagenrücklauf.</td>
     </tr>
     <tr>
       <td><code>\n</code></td>
-      <td>Stimmt mit einem Zeilenvorschub überein.</td>
+      <td>Entspricht einem Zeilenvorschub.</td>
     </tr>
     <tr>
       <td><code>\v</code></td>
-      <td>Stimmt mit einem vertikalen Tabulator überein.</td>
+      <td>Entspricht einem vertikalen Tabulator.</td>
     </tr>
     <tr>
       <td><code>\f</code></td>
-      <td>Stimmt mit einem Seitenvorschub überein.</td>
+      <td>Entspricht einem Seitenvorschub.</td>
     </tr>
     <tr>
       <td><code>[\b]</code></td>
       <td>
-        Stimmt mit einem Rückschrittzeichen überein. Wenn Sie nach der
+        Entspricht einem Rückschrittzeichen. Wenn Sie nach der
         Wortgrenzen-Assertion (<code>\b</code>) suchen, lesen Sie
         <a
           href="/de/docs/Web/JavaScript/Guide/Regular_expressions/Assertions"
@@ -204,7 +211,7 @@ console.log(moods.match(regexpEmoticons));
     </tr>
     <tr>
       <td><code>\0</code></td>
-      <td>Stimmt mit einem NUL-Zeichen überein. Lassen Sie darauf keine weitere Ziffer folgen.</td>
+      <td>Entspricht einem NUL-Zeichen. Darauf darf keine weitere Ziffer folgen.</td>
     </tr>
     <tr>
       <td>
@@ -212,12 +219,12 @@ console.log(moods.match(regexpEmoticons));
       </td>
       <td>
         <p>
-          Stimmt mit einem Steuerzeichen überein, das durch
+          Entspricht einem Steuerzeichen in
           <a href="https://en.wikipedia.org/wiki/Caret_notation"
             >Caret-Notation</a
-          > angegeben wird. Dabei ist „X“ ein Buchstabe von A–Z oder a–z (entsprechend den Codepunkten
-          <code>U+0001</code><em>–</em><code>U+001A</code>). Beispielsweise stimmt
-          <code>/\cM\cJ/</code> mit „\r\n“ überein.
+          >, wobei „X“ ein Buchstabe von A–Z oder a–z ist (entsprechend den
+          Codepunkten <code>U+0001</code><em>–</em><code>U+001A</code>).
+          Beispielsweise findet <code>/\cM\cJ/</code> „\r\n“.
         </p>
       </td>
     </tr>
@@ -226,9 +233,9 @@ console.log(moods.match(regexpEmoticons));
         <code>\x<em>hh</em></code>
       </td>
       <td>
-        <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape"><strong>Hex-Escape:</strong></a>
-        Stimmt mit dem Zeichen mit dem Code <code><em>hh</em></code> überein (zwei
-        Hexadezimalziffern).
+        <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape"><strong>Hex-Escape-Sequenz:</strong></a>
+        Entspricht dem Zeichen mit dem Code <code><em>hh</em></code> (zwei
+        hexadezimale Ziffern).
       </td>
     </tr>
     <tr>
@@ -236,8 +243,8 @@ console.log(moods.match(regexpEmoticons));
         <code>\u<em>HHHH</em></code>
       </td>
       <td>
-        <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape"><strong>Unicode-Escape:</strong></a>
-        Stimmt mit einer UTF-16-Codeeinheit mit dem Wert <code><em>HHHH</em></code> überein (vier Hexadezimalziffern).
+        <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape"><strong>Unicode-Escape-Sequenz:</strong></a>
+        Entspricht einer UTF-16-Codeeinheit mit dem Wert <code><em>HHHH</em></code> (vier hexadezimale Ziffern).
       </td>
     </tr>
     <tr>
@@ -245,9 +252,9 @@ console.log(moods.match(regexpEmoticons));
         <code>\u{<em>H…H</em>}</code>
       </td>
       <td>
-        <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape"><strong>Unicode-Codepunkt-Escape:</strong></a>
-        Stimmt mit dem Zeichen mit dem Unicode-Wert <code>U+<em>H…H</em></code> überein (eine oder mehrere Hexadezimalziffern mit einem Wert von höchstens <code>0x10FFFF</code>).
-        Nur im <a href="/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode-aware_mode">Unicode-Modus</a> gültig.
+        <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape"><strong>Unicode-Codepunkt-Escape-Sequenz:</strong></a>
+        Entspricht dem Zeichen mit dem Unicode-Wert <code>U+<em>H…H</em></code> (eine oder mehrere hexadezimale Ziffern mit einem Wert von höchstens <code>0x10FFFF</code>).
+        Nur im <a href="/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode-aware_mode">Unicode-bewussten Modus</a> gültig.
       </td>
     </tr>
     <tr>
@@ -257,10 +264,10 @@ console.log(moods.match(regexpEmoticons));
       </td>
       <td>
         <p>
-          <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape"><strong>Unicode-Zeichenklassen-Escape:</strong></a>
-          Stimmt mit einem Zeichen anhand seiner Unicode-Zeicheneigenschaften überein, etwa ob es ein Emoji ist oder zur Katakana-Schrift gehört.
-          Mit dem <code>v</code>-Flag kann <code>\p</code> anhand einer Unicode-Eigenschaft von Zeichenfolgen auch mit einer endlichen Folge von Zeichen übereinstimmen.
-          Nur im <a href="/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode-aware_mode">Unicode-Modus</a> gültig.
+          <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape"><strong>Unicode-Zeichenklassen-Escape-Sequenz:</strong></a>
+          Entspricht einem Zeichen anhand seiner Unicode-Zeicheneigenschaften, beispielsweise ob es ein Emoji ist oder zur Katakana-Schrift gehört.
+          Mit dem <code>v</code>-Flag kann <code>\p</code> mithilfe einer Unicode-Eigenschaft von Zeichenfolgen auch einer endlichen Zeichenfolge entsprechen.
+          Nur im <a href="/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicode#unicode-aware_mode">Unicode-bewussten Modus</a> gültig.
         </p>
       </td>
     </tr>
@@ -268,32 +275,34 @@ console.log(moods.match(regexpEmoticons));
       <td><code>\</code></td>
       <td>
         <p>
-          Gibt an, dass das folgende Zeichen speziell behandelt beziehungsweise
-          „escaped“ werden soll. Das geschieht auf eine von zwei Arten.
+          Gibt an, dass das folgende Zeichen besonders behandelt, also
+          „escaped“ werden soll. Dabei gibt es zwei Möglichkeiten.
         </p>
         <ul>
           <li>
-            Bei Zeichen, die normalerweise wörtlich interpretiert werden, gibt es an,
-            dass das nächste Zeichen eine besondere Bedeutung hat und nicht wörtlich zu interpretieren ist.
-            Beispielsweise stimmt <code>/b/</code> mit dem Zeichen „b“ überein. Wird
-            „b“ ein Backslash vorangestellt, also <code>/\b/</code> verwendet, erhält
-            die Zeichenfolge die besondere Bedeutung, mit einer Wortgrenze übereinzustimmen.
+            Bei Zeichen, die normalerweise wörtlich behandelt werden, gibt es an,
+            dass das nächste Zeichen eine besondere Bedeutung hat und nicht
+            wörtlich interpretiert werden soll. Beispielsweise findet
+            <code>/b/</code> das Zeichen „b“. Wird dem „b“ ein Backslash
+            vorangestellt, also <code>/\b/</code> verwendet, hat die Sequenz
+            die besondere Bedeutung, einer Wortgrenze zu entsprechen.
           </li>
           <li>
-            Bei Zeichen, die normalerweise eine besondere Bedeutung haben, gibt es an,
-            dass das nächste Zeichen keine besondere Bedeutung hat und wörtlich zu interpretieren ist.
-            Beispielsweise ist „*“ ein Sonderzeichen: Es bedeutet, dass mit 0 oder
-            mehr Vorkommen des vorhergehenden Zeichens übereingestimmt werden soll.
-            <code>/a*/</code> bedeutet also, mit 0 oder mehr „a“ übereinzustimmen. Um
-            mit <code>*</code> als tatsächlichem Zeichen übereinzustimmen, stellen Sie einen Backslash voran.
-            Beispielsweise stimmt <code>/a\*/</code> mit „a*“ überein.
+            Bei Zeichen, die normalerweise eine besondere Bedeutung haben, gibt es
+            an, dass das nächste Zeichen keine besondere Bedeutung hat und
+            wörtlich interpretiert werden soll. Beispielsweise ist „*“ ein
+            Sonderzeichen, das angibt, dass das vorhergehende Zeichen 0-mal oder
+            häufiger vorkommen kann; <code>/a*/</code> entspricht beispielsweise
+            0 oder mehr „a“-Zeichen. Um <code>*</code> wörtlich zu finden, stellen
+            Sie einen Backslash voran; beispielsweise findet <code>/a\*/</code>
+            die Zeichenfolge „a*“.
           </li>
         </ul>
         <div class="notecard note">
           <p>
-            <strong>Hinweis:</strong> Um mit diesem Zeichen als tatsächlichem Zeichen übereinzustimmen,
-            escapen Sie es mit sich selbst. Verwenden Sie also <code>/\\/</code>,
-            um nach <code>\</code> zu suchen.
+            <strong>Hinweis:</strong> Um dieses Zeichen wörtlich zu finden,
+            escapen Sie es mit sich selbst. Verwenden Sie also
+            <code>/\\/</code>, um nach <code>\</code> zu suchen.
           </p>
         </div>
       </td>
@@ -305,13 +314,13 @@ console.log(moods.match(regexpEmoticons));
       <td>
         <p>
           <a href="/de/docs/Web/JavaScript/Reference/Regular_expressions/Disjunction"><strong>Disjunktion:</strong></a>
-          Stimmt entweder mit „x“ oder mit „y“ überein. Jede durch einen senkrechten Strich (<code>|</code>) getrennte Komponente wird als <em>Alternative</em> bezeichnet. Beispielsweise stimmt
-          <code>/green|red/</code> mit „green“ in „green apple“ und „red“ in
-          „red apple“ überein.
+          Entspricht entweder „x“ oder „y“. Jede durch einen senkrechten Strich (<code>|</code>) getrennte Komponente wird als <em>Alternative</em> bezeichnet. Beispielsweise findet
+          <code>/green|red/</code> „green“ in „green apple“ und „red“ in
+          „red apple“.
         </p>
         <div class="notecard note">
           <p>
-            <strong>Hinweis:</strong> Eine Disjunktion ist eine weitere Möglichkeit, eine „Auswahl von Möglichkeiten“ anzugeben, aber keine Zeichenklasse. Disjunktionen sind keine Atome – Sie müssen eine <a href="/de/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences">Gruppe</a> verwenden, um sie zum Bestandteil eines größeren Musters zu machen. <code>[abc]</code> ist funktional gleichbedeutend mit <code>(?:a|b|c)</code>.
+            <strong>Hinweis:</strong> Eine Disjunktion ist eine weitere Möglichkeit, „eine Auswahl“ anzugeben, aber keine Zeichenklasse. Disjunktionen sind keine Atome – Sie müssen eine <a href="/de/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences">Gruppe</a> verwenden, um eine Disjunktion in ein größeres Muster einzubinden. <code>[abc]</code> ist funktional gleichbedeutend mit <code>(?:a|b|c)</code>.
           </p>
         </div>
       </td>
@@ -323,7 +332,7 @@ console.log(moods.match(regexpEmoticons));
 
 ### Nach einer Folge von Ziffern suchen
 
-In diesem Beispiel finden wir mit `\d{4}` eine Folge von 4 Ziffern. `\b` kennzeichnet eine [Wortgrenze](/de/docs/Web/JavaScript/Guide/Regular_expressions/Assertions) (das heißt, die Übereinstimmung darf nicht mitten in einer Ziffernfolge beginnen oder enden).
+In diesem Beispiel finden wir mit `\d{4}` eine Folge von 4 Ziffern. `\b` kennzeichnet eine [Wortgrenze](/de/docs/Web/JavaScript/Guide/Regular_expressions/Assertions) (d.h. die Übereinstimmung soll nicht mitten in einer Ziffernfolge beginnen oder enden).
 
 ```js
 const randomData = "015 354 8787 687351 3512 8735";
@@ -333,11 +342,11 @@ console.table(randomData.match(regexpFourDigits));
 // ['8787', '3512', '8735']
 ```
 
-Weitere Beispiele finden Sie in der Referenz zum [Zeichenklassen-Escape](/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape).
+Weitere Beispiele finden Sie in der Referenz zu [Zeichenklassen-Escape-Sequenzen](/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape).
 
 ### Nach einem Wort (aus dem lateinischen Alphabet) suchen, das mit A beginnt
 
-In diesem Beispiel finden wir ein Wort, das mit dem Buchstaben A beginnt. `\b` kennzeichnet eine [Wortgrenze](/de/docs/Web/JavaScript/Guide/Regular_expressions/Assertions) (das heißt, die Übereinstimmung darf nicht mitten in einem Wort beginnen). `[aA]` steht für den Buchstaben „a“ oder „A“. `\w*` stimmt mit null oder mehr Wortzeichen überein (ASCII-Buchstaben, Ziffern oder Unterstrichen). Der [Quantifizierer](/de/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers) `*` ermöglicht es dem Muster, auch mit einem einzelnen „a“ oder „A“ übereinzustimmen. Da das Muster bereits so lange übereinstimmt, bis keine weiteren Wortzeichen mehr folgen, ist ein abschließendes `\b` nicht erforderlich.
+In diesem Beispiel finden wir ein Wort, das mit dem Buchstaben A beginnt. `\b` kennzeichnet eine [Wortgrenze](/de/docs/Web/JavaScript/Guide/Regular_expressions/Assertions) (d.h. die Übereinstimmung soll nicht mitten in einem Wort beginnen). `[aA]` steht für den Buchstaben „a“ oder „A“. `\w*` entspricht null oder mehr Wortzeichen (ASCII-Buchstaben, Ziffern oder Unterstrichen). Der `*`-[Quantifizierer](/de/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers) ermöglicht es, dass das Muster auch „a“ oder „A“ allein findet. Da das Muster bereits so lange Zeichen findet, bis keine weiteren Wortzeichen mehr folgen, ist eine abschließende `\b`-Wortgrenze nicht erforderlich.
 
 ```js
 const aliceExcerpt =
@@ -348,11 +357,11 @@ console.table(aliceExcerpt.match(regexpWordStartingWithA));
 // ['Ada', 'and', 'at', 'all']
 ```
 
-Weitere Beispiele finden Sie in der Referenz zum [Zeichenklassen-Escape](/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape).
+Weitere Beispiele finden Sie in der Referenz zu [Zeichenklassen-Escape-Sequenzen](/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape).
 
 ### Nach einem Wort (aus Unicode-Zeichen) suchen
 
-Statt des lateinischen Alphabets können wir einen Bereich von Unicode-Zeichen verwenden, um ein Wort zu erkennen. So lassen sich auch Texte in anderen Sprachen wie Russisch oder Arabisch verarbeiten. Die „Basic Multilingual Plane“ von Unicode enthält die meisten weltweit verwendeten Zeichen. Mit Zeichenklassen und Zeichenbereichen können wir Wörter finden, die mit diesen Zeichen geschrieben sind.
+Statt des lateinischen Alphabets können wir einen Bereich von Unicode-Zeichen verwenden, um ein Wort zu erkennen (und so auch Text in anderen Sprachen wie Russisch oder Arabisch verarbeiten). Die „Basic Multilingual Plane“ von Unicode enthält die meisten weltweit verwendeten Zeichen. Mit Zeichenklassen und Zeichenbereichen können wir Wörter finden, die mit diesen Zeichen geschrieben sind.
 
 ```js
 const nonEnglishText = "Приключения Алисы в Стране чудес";
@@ -363,11 +372,11 @@ console.table(nonEnglishText.match(regexpBMPWord));
 // ["Приключения", "Алисы", "в", "Стране", "чудес"]
 ```
 
-Weitere Beispiele finden Sie in der Referenz zum [Unicode-Zeichenklassen-Escape](/de/docs/Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape).
+Weitere Beispiele finden Sie in der Referenz zu [Unicode-Zeichenklassen-Escape-Sequenzen](/de/docs/Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape).
 
 ### Vokale zählen
 
-In diesem Beispiel zählen wir die Vokale (A, E, I, O, U, Y) in einem Text. Das `g`-Flag sorgt dafür, dass alle Vorkommen des Musters im Text gefunden werden. Das `i`-Flag bewirkt, dass beim Abgleich die Groß- und Kleinschreibung nicht berücksichtigt wird, sodass sowohl Groß- als auch Kleinbuchstaben gefunden werden.
+In diesem Beispiel zählen wir die Vokale (A, E, I, O, U, Y) in einem Text. Das `g`-Flag wird verwendet, um alle Vorkommen des Musters im Text zu finden. Das `i`-Flag sorgt dafür, dass das Muster die Groß- und Kleinschreibung nicht berücksichtigt und somit sowohl Groß- als auch Kleinbuchstaben findet.
 
 ```js
 const aliceExcerpt =
@@ -387,8 +396,8 @@ console.log("Number of vowels:", aliceExcerpt.match(regexpVowels).length);
 - [`RegExp`](/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp)
 - Referenz zu [regulären Ausdrücken](/de/docs/Web/JavaScript/Reference/Regular_expressions)
 - [Zeichenklasse: `[...]`, `[^...]`](/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class)
-- [Zeichenklassen-Escape: `\d`, `\D`, `\w`, `\W`, `\s`, `\S`](/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape)
-- [Zeichen-Escape: `\n`, `\u{...}`](/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape)
+- [Zeichenklassen-Escape-Sequenz: `\d`, `\D`, `\w`, `\W`, `\s`, `\S`](/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_class_escape)
+- [Zeichen-Escape-Sequenz: `\n`, `\u{...}`](/de/docs/Web/JavaScript/Reference/Regular_expressions/Character_escape)
 - [Disjunktion: `|`](/de/docs/Web/JavaScript/Reference/Regular_expressions/Disjunction)
-- [Unicode-Zeichenklassen-Escape: `\p{...}`, `\P{...}`](/de/docs/Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape)
+- [Unicode-Zeichenklassen-Escape-Sequenz: `\p{...}`, `\P{...}`](/de/docs/Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape)
 - [Platzhalter: `.`](/de/docs/Web/JavaScript/Reference/Regular_expressions/Wildcard)

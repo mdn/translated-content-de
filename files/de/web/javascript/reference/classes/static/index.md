@@ -2,12 +2,12 @@
 title: static
 slug: Web/JavaScript/Reference/Classes/static
 l10n:
-  sourceCommit: 389605121ed8ea78cc1878f31bbca6759cc7417d
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
 Das Schlüsselwort **`static`** definiert eine [statische Methode oder ein statisches Feld](/de/docs/Web/JavaScript/Reference/Classes#static_methods_and_fields) für eine Klasse oder einen [statischen Initialisierungsblock](/de/docs/Web/JavaScript/Reference/Classes/Static_initialization_blocks) (weitere Informationen zu dieser Verwendung finden Sie unter dem Link). Auf statische Eigenschaften kann nicht direkt über Instanzen der Klasse zugegriffen werden. Stattdessen erfolgt der Zugriff über die Klasse selbst.
 
-Statische Methoden sind häufig Hilfsfunktionen, beispielsweise zum Erstellen oder Klonen von Objekten. Statische Eigenschaften eignen sich dagegen für Caches, feste Konfigurationen und andere Daten, die nicht für jede Instanz einzeln vorliegen müssen.
+Statische Methoden sind häufig Hilfsfunktionen, etwa zum Erstellen oder Klonen von Objekten. Statische Eigenschaften eignen sich dagegen für Caches, feste Konfigurationen und andere Daten, die nicht für jede Instanz separat vorliegen müssen.
 
 > [!NOTE]
 > Im Zusammenhang mit Klassen verwendet MDN Web Docs die Begriffe Eigenschaften und [Felder](/de/docs/Web/JavaScript/Reference/Classes/Public_class_fields) synonym.
@@ -22,6 +22,7 @@ class ClassWithStaticMethod {
   }
   static {
     console.log("Class static initialization block called");
+    // Expected output: "Class static initialization block called"
   }
 }
 
@@ -45,23 +46,23 @@ class ClassWithStatic {
 
 Es gelten einige zusätzliche Syntaxbeschränkungen:
 
-- Der Name einer statischen Eigenschaft (eines Feldes oder einer Methode) darf nicht `prototype` sein.
-- Der Name eines Klassenfeldes (statisch oder instanzbezogen) darf nicht `constructor` sein.
+- Der Name einer statischen Eigenschaft (eines Felds oder einer Methode) darf nicht `prototype` sein.
+- Der Name eines Klassenfelds (statisch oder instanzbezogen) darf nicht `constructor` sein.
 
 ## Beschreibung
 
-Diese Seite beschreibt öffentliche statische Eigenschaften von Klassen. Dazu gehören statische Methoden, statische Accessors und statische Felder.
+Diese Seite stellt öffentliche statische Eigenschaften von Klassen vor. Dazu gehören statische Methoden, statische Accessors und statische Felder.
 
-- Informationen zu privaten statischen Elementen finden Sie unter [private Elemente](/de/docs/Web/JavaScript/Reference/Classes/Private_elements).
-- Informationen zu Instanzelementen finden Sie unter [Methodendefinitionen](/de/docs/Web/JavaScript/Reference/Functions/Method_definitions), [getter](/de/docs/Web/JavaScript/Reference/Functions/get), [setter](/de/docs/Web/JavaScript/Reference/Functions/set) und [öffentliche Klassenfelder](/de/docs/Web/JavaScript/Reference/Classes/Public_class_fields).
+- Informationen zu privaten statischen Elementen finden Sie unter [Private Elemente](/de/docs/Web/JavaScript/Reference/Classes/Private_elements).
+- Informationen zu Instanzelementen finden Sie unter [Methodendefinitionen](/de/docs/Web/JavaScript/Reference/Functions/Method_definitions), [getter](/de/docs/Web/JavaScript/Reference/Functions/get), [setter](/de/docs/Web/JavaScript/Reference/Functions/set) und [Öffentliche Klassenfelder](/de/docs/Web/JavaScript/Reference/Classes/Public_class_fields).
 
-Öffentliche statische Elemente werden mit dem Schlüsselwort `static` deklariert. Bei der [Auswertung der Klasse](/de/docs/Web/JavaScript/Reference/Classes#evaluation_order) werden sie dem Klassenkonstruktor mithilfe der [`[[DefineOwnProperty]]`](/de/docs/Web/JavaScript/Reference/Global_Objects/Proxy/Proxy/defineProperty)-Semantik hinzugefügt (die im Wesentlichen {{jsxref("Object.defineProperty()")}} entspricht). Anschließend erfolgt der Zugriff auf sie über den Klassenkonstruktor.
+Öffentliche statische Elemente werden mit dem Schlüsselwort `static` deklariert. Bei der [Auswertung der Klasse](/de/docs/Web/JavaScript/Reference/Classes#evaluation_order) werden sie dem Klassenkonstruktor mit der Semantik von [`[[DefineOwnProperty]]`](/de/docs/Web/JavaScript/Reference/Global_Objects/Proxy/Proxy/defineProperty) hinzugefügt (was im Wesentlichen {{jsxref("Object.defineProperty()")}} entspricht). Der spätere Zugriff erfolgt ebenfalls über den Klassenkonstruktor.
 
-Statische Methoden sind häufig Hilfsfunktionen, beispielsweise zum Erstellen oder Klonen von Instanzen. Öffentliche statische Felder sind nützlich, wenn ein Feld nur einmal pro Klasse existieren soll und nicht auf jeder erstellten Klasseninstanz. Das eignet sich für Caches, feste Konfigurationen und andere Daten, die nicht für jede Instanz einzeln vorliegen müssen.
+Statische Methoden sind häufig Hilfsfunktionen, etwa zum Erstellen oder Klonen von Instanzen. Öffentliche statische Felder sind nützlich, wenn ein Feld nur einmal pro Klasse vorhanden sein soll und nicht auf jeder erstellten Instanz. Das eignet sich für Caches, feste Konfigurationen und andere Daten, die nicht für jede Instanz separat vorliegen müssen.
 
-Die Namen statischer Felder können [berechnet werden](/de/docs/Web/JavaScript/Reference/Operators/Object_initializer#computed_property_names). Der Wert von `this` im berechneten Ausdruck ist das `this` der Umgebung, in der die Klasse definiert wird. Ein Verweis auf den Namen der Klasse führt zu einem {{jsxref("ReferenceError")}}, da die Klasse zu diesem Zeitpunkt noch nicht initialisiert ist. {{jsxref("Operators/await", "await")}} und {{jsxref("Operators/yield", "yield")}} verhalten sich in diesem Ausdruck wie erwartet.
+Namen statischer Felder können [berechnet](/de/docs/Web/JavaScript/Reference/Operators/Object_initializer#computed_property_names) werden. Der Wert von `this` im berechneten Ausdruck ist das `this`, das die Klassendefinition umgibt. Ein Verweis auf den Namen der Klasse führt zu einem {{jsxref("ReferenceError")}}, da die Klasse zu diesem Zeitpunkt noch nicht initialisiert ist. {{jsxref("Operators/await", "await")}} und {{jsxref("Operators/yield", "yield")}} funktionieren in diesem Ausdruck wie erwartet.
 
-Statische Felder können einen Initialisierer haben. Statische Felder ohne Initialisierer werden mit `undefined` initialisiert. Öffentliche statische Felder werden in Unterklassen nicht erneut initialisiert, sind aber über die Prototypkette zugänglich.
+Statische Felder können einen Initialisierer haben. Statische Felder ohne Initialisierer werden mit `undefined` initialisiert. Öffentliche statische Felder werden für Unterklassen nicht erneut initialisiert, können aber über die Prototypkette aufgerufen werden.
 
 ```js
 class ClassWithStaticField {
@@ -80,7 +81,7 @@ console.log(SubclassWithStaticField.staticFieldWithInitializer); // "static fiel
 console.log(SubclassWithStaticField.subStaticField); // "subclass field"
 ```
 
-Im Feldinitialisierer verweist [`this`](/de/docs/Web/JavaScript/Reference/Operators/this) auf die aktuelle Klasse (auf die Sie auch über ihren Namen zugreifen können) und [`super`](/de/docs/Web/JavaScript/Reference/Operators/super) auf den Konstruktor der Basisklasse.
+Im Feldinitialisierer verweist [`this`](/de/docs/Web/JavaScript/Reference/Operators/this) auf die aktuelle Klasse (auf die Sie auch über ihren Namen zugreifen können), und [`super`](/de/docs/Web/JavaScript/Reference/Operators/super) verweist auf den Konstruktor der Basisklasse.
 
 ```js
 class ClassWithStaticField {
@@ -100,22 +101,22 @@ console.log(ClassWithStaticField.anotherBaseStaticField); // "base static field"
 console.log(SubClassWithStaticField.subStaticField); // "base static method output"
 ```
 
-Der Ausdruck wird synchron ausgewertet. Sie können {{jsxref("Operators/await", "await")}} oder {{jsxref("Operators/yield", "yield")}} nicht im Initialisierungsausdruck verwenden. (Stellen Sie sich den Initialisierungsausdruck so vor, als wäre er implizit in eine Funktion eingeschlossen.)
+Der Ausdruck wird synchron ausgewertet. Im Initialisierungsausdruck können Sie weder {{jsxref("Operators/await", "await")}} noch {{jsxref("Operators/yield", "yield")}} verwenden. (Stellen Sie sich den Initialisierungsausdruck so vor, als wäre er implizit in eine Funktion eingeschlossen.)
 
-Initialisierer statischer Felder und [statische Initialisierungsblöcke](/de/docs/Web/JavaScript/Reference/Classes/Static_initialization_blocks) werden nacheinander ausgewertet. Feldinitialisierer können auf die Werte von Feldern verweisen, die oberhalb von ihnen stehen, nicht aber auf die Werte von Feldern unterhalb von ihnen. Alle statischen Methoden werden zuvor hinzugefügt und sind zugänglich. Ihr Aufruf verhält sich jedoch möglicherweise nicht wie erwartet, wenn sie auf Felder verweisen, die unterhalb des gerade initialisierten Feldes stehen.
+Initialisierer statischer Felder und [statische Initialisierungsblöcke](/de/docs/Web/JavaScript/Reference/Classes/Static_initialization_blocks) werden nacheinander ausgewertet. Feldinitialisierer können auf die Werte darüber deklarierter Felder zugreifen, nicht jedoch auf die Werte darunter deklarierter Felder. Alle statischen Methoden werden zuvor hinzugefügt und können aufgerufen werden. Ein Aufruf verhält sich allerdings möglicherweise nicht wie erwartet, wenn die Methode auf Felder verweist, die unter dem gerade initialisierten Feld deklariert sind.
 
 > [!NOTE]
-> Dies ist bei [privaten statischen Feldern](/de/docs/Web/JavaScript/Reference/Classes/Private_elements) besonders wichtig: Der Zugriff auf ein noch nicht initialisiertes privates Feld löst einen {{jsxref("TypeError")}} aus, selbst wenn das private Feld weiter unten deklariert ist. (Ist das private Feld überhaupt nicht deklariert, tritt bereits frühzeitig ein {{jsxref("SyntaxError")}} auf.)
+> Bei [privaten statischen Feldern](/de/docs/Web/JavaScript/Reference/Classes/Private_elements) ist dies besonders wichtig: Der Zugriff auf ein noch nicht initialisiertes privates Feld löst einen {{jsxref("TypeError")}} aus, selbst wenn das private Feld weiter unten deklariert ist. (Ist das private Feld überhaupt nicht deklariert, tritt bereits frühzeitig ein {{jsxref("SyntaxError")}} auf.)
 
 ## Beispiele
 
-### Statische Mitglieder in Klassen verwenden
+### Statische Elemente in Klassen verwenden
 
 Das folgende Beispiel zeigt:
 
-1. Wie ein statisches Mitglied (eine Methode oder Eigenschaft) für eine Klasse definiert wird.
-2. Dass von einer Klasse mit einem statischen Mitglied eine Unterklasse abgeleitet werden kann.
-3. Wie ein statisches Mitglied aufgerufen werden kann und wie nicht.
+1. Wie ein statisches Element (eine Methode oder Eigenschaft) für eine Klasse definiert wird.
+2. Dass von einer Klasse mit einem statischen Element eine Unterklasse abgeleitet werden kann.
+3. Auf welche Weise ein statisches Element aufgerufen werden kann und auf welche nicht.
 
 ```js
 class Triple {
@@ -149,7 +150,7 @@ console.log(SquaredTriple.customName); // 'Tripler'
 console.log(tp.calculate()); // 'tp.calculate is not a function'
 ```
 
-### Statische Mitglieder aus einer anderen statischen Methode aufrufen
+### Statische Elemente aus einer anderen statischen Methode aufrufen
 
 Um eine statische Methode oder Eigenschaft innerhalb einer anderen statischen Methode derselben Klasse aufzurufen, können Sie das Schlüsselwort [`this`](/de/docs/Web/JavaScript/Reference/Operators/this) verwenden.
 
@@ -170,12 +171,12 @@ StaticMethodCall.anotherStaticMethod();
 // 'Static method and static property has been called from another static method'
 ```
 
-### Statische Mitglieder aus einem Klassenkonstruktor und anderen Methoden aufrufen
+### Statische Elemente aus einem Klassenkonstruktor und anderen Methoden aufrufen
 
-Aus nicht-statischen Methoden kann über das Schlüsselwort {{jsxref("this")}} nicht direkt auf statische Mitglieder zugegriffen werden. Sie müssen sie über den Klassennamen aufrufen:
+Aus nicht statischen Methoden kann mit dem Schlüsselwort {{jsxref("this")}} nicht direkt auf statische Elemente zugegriffen werden. Sie müssen sie über den Klassennamen aufrufen:
 `CLASSNAME.STATIC_METHOD_NAME()` /
-`CLASSNAME.STATIC_PROPERTY_NAME` oder indem Sie die Methode als Eigenschaft von
-`constructor` aufrufen: `this.constructor.STATIC_METHOD_NAME()` /
+`CLASSNAME.STATIC_PROPERTY_NAME` oder über `constructor`:
+`this.constructor.STATIC_METHOD_NAME()` /
 `this.constructor.STATIC_PROPERTY_NAME`
 
 ```js

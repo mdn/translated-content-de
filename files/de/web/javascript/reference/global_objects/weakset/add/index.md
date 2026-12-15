@@ -3,10 +3,10 @@ title: WeakSet.prototype.add()
 short-title: add()
 slug: Web/JavaScript/Reference/Global_Objects/WeakSet/add
 l10n:
-  sourceCommit: 7b63b90d24ad8945977bb9dc2735d75f72829bc1
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
-Die **`add()`** Methode von {{jsxref("WeakSet")}} Instanzen fügt den angegebenen Wert in diese Menge ein, falls er noch nicht vorhanden ist.
+Die Methode **`add()`** von {{jsxref("WeakSet")}}-Instanzen fügt den angegebenen Wert in dieses Set ein, sofern er noch nicht vorhanden ist.
 
 {{InteractiveExample("JavaScript Demo: WeakSet.prototype.add()", "taller")}}
 
@@ -23,8 +23,8 @@ try {
 } catch (error) {
   console.log(error);
   // Expected output (Chrome): TypeError: Invalid value used in weak set
-  // Expected output (Firefox): TypeError: WeakSet value must be an object, got 1
-  // Expected output (Safari): TypeError: Attempted to add a non-object key to a WeakSet
+  // Expected output (Firefox): TypeError: WeakSet value 1 must be an object or an unregistered symbol
+  // Expected output (Safari): TypeError: WeakSet values must be objects or non-registered symbols
 }
 ```
 
@@ -37,16 +37,16 @@ add(value)
 ### Parameter
 
 - `value`
-  - : Der Wert, der zum `WeakSet` Objekt hinzugefügt werden soll. Muss entweder ein Objekt oder ein [nicht registriertes Symbol](/de/docs/Web/JavaScript/Reference/Global_Objects/Symbol#shared_symbols_in_the_global_symbol_registry) sein. Objekte werden nach {{Glossary("Object_reference", "Referenz")}} und nicht nach Wert verglichen.
+  - : Der Wert, der dem `WeakSet`-Objekt hinzugefügt werden soll. Er muss entweder ein Objekt oder ein [nicht registriertes Symbol](/de/docs/Web/JavaScript/Reference/Global_Objects/Symbol#shared_symbols_in_the_global_symbol_registry) sein. Objekte werden anhand ihrer {{Glossary("Object_reference", "Referenz")}} verglichen, nicht anhand ihres Werts.
 
 ### Rückgabewert
 
-Das `WeakSet` Objekt.
+Das `WeakSet`-Objekt.
 
 ### Ausnahmen
 
 - {{jsxref("TypeError")}}
-  - : Wird ausgelöst, wenn `value` kein Objekt oder ein [nicht registriertes Symbol](/de/docs/Web/JavaScript/Reference/Global_Objects/Symbol#shared_symbols_in_the_global_symbol_registry) ist.
+  - : Wird ausgelöst, wenn `value` weder ein Objekt noch ein [nicht registriertes Symbol](/de/docs/Web/JavaScript/Reference/Global_Objects/Symbol#shared_symbols_in_the_global_symbol_registry) ist.
 
 ## Beispiele
 

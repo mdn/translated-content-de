@@ -3,10 +3,10 @@ title: Symbol.prototype.toString()
 short-title: toString()
 slug: Web/JavaScript/Reference/Global_Objects/Symbol/toString
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
-Die **`toString()`**-Methode von {{jsxref("Symbol")}}-Werten gibt einen String zurück, der diesen Symbolwert repräsentiert.
+Die Methode **`toString()`** von {{jsxref("Symbol")}}-Werten gibt eine Zeichenfolge zurück, die den Symbolwert darstellt.
 
 {{InteractiveExample("JavaScript Demo: Symbol.prototype.toString()")}}
 
@@ -15,13 +15,13 @@ console.log(Symbol("desc").toString());
 // Expected output: "Symbol(desc)"
 
 console.log(Symbol.iterator.toString());
-// Expected output: "Symbol(Symbol.iterator)
+// Expected output: "Symbol(Symbol.iterator)"
 
 console.log(Symbol.for("foo").toString());
 // Expected output: "Symbol(foo)"
 
-// console.log(Symbol('foo') + 'bar');
-// Expected output: Error: Can't convert symbol to string
+console.log(Symbol("foo") + "bar");
+// Expected output (Firefox): TypeError: can't convert symbol to string
 ```
 
 ## Syntax
@@ -36,15 +36,15 @@ Keine.
 
 ### Rückgabewert
 
-Ein String, der den angegebenen Symbolwert repräsentiert.
+Eine Zeichenfolge, die den angegebenen Symbolwert darstellt.
 
 ## Beschreibung
 
-Das {{jsxref("Symbol")}}-Objekt überschreibt die `toString`-Methode von {{jsxref("Object")}}; es erbt nicht von {{jsxref("Object.prototype.toString()")}}. Für `Symbol`-Werte gibt die `toString`-Methode einen beschreibenden String in der Form `"Symbol(description)"` zurück, wobei `description` die [Beschreibung](/de/docs/Web/JavaScript/Reference/Global_Objects/Symbol/description) des Symbols ist.
+Das {{jsxref("Symbol")}}-Objekt überschreibt die Methode `toString` von {{jsxref("Object")}}; es erbt {{jsxref("Object.prototype.toString()")}} nicht. Für `Symbol`-Werte gibt die Methode `toString` eine beschreibende Zeichenfolge in der Form `"Symbol(description)"` zurück, wobei `description` die [Beschreibung](/de/docs/Web/JavaScript/Reference/Global_Objects/Symbol/description) des Symbols ist.
 
-Die `toString()`-Methode erfordert, dass ihr `this`-Wert ein `Symbol`-Primitiv oder Wrapper-Objekt ist. Sie löst einen {{jsxref("TypeError")}} für andere `this`-Werte aus, ohne zu versuchen, sie in Symbolwerte umzuwandeln.
+Die Methode `toString()` erfordert, dass ihr `this`-Wert ein `Symbol`-Primitivwert oder ein `Symbol`-Wrapper-Objekt ist. Bei anderen `this`-Werten löst sie einen {{jsxref("TypeError")}} aus, ohne zu versuchen, diese in Symbolwerte umzuwandeln.
 
-Da `Symbol` eine [`[Symbol.toPrimitive]()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Symbol/Symbol.toPrimitive)-Methode hat, hat diese Methode immer Vorrang vor `toString()`, wenn ein `Symbol`-Objekt [in einen String umgewandelt](/de/docs/Web/JavaScript/Reference/Global_Objects/String#string_coercion) wird. Da jedoch `Symbol.prototype[Symbol.toPrimitive]()` ein Symbol-Primitiv zurückgibt und Symbol-Primitiven einen {{jsxref("TypeError")}} auslösen, wenn sie implizit in einen String konvertiert werden, wird die `toString()`-Methode vom Sprachmodus nie implizit aufgerufen. Um ein Symbol in einen String umzuwandeln, müssen Sie entweder explizit seine `toString()`-Methode aufrufen oder die [`String()`](/de/docs/Web/JavaScript/Reference/Global_Objects/String/String#using_string_to_stringify_a_symbol)-Funktion verwenden.
+Da `Symbol` über eine Methode [`[Symbol.toPrimitive]()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Symbol/Symbol.toPrimitive) verfügt, hat diese bei der [Umwandlung eines `Symbol`-Objekts in eine Zeichenfolge](/de/docs/Web/JavaScript/Reference/Global_Objects/String#string_coercion) immer Vorrang vor `toString()`. Da `Symbol.prototype[Symbol.toPrimitive]()` jedoch einen Symbol-Primitivwert zurückgibt und Symbol-Primitivwerte bei einer impliziten Umwandlung in eine Zeichenfolge einen {{jsxref("TypeError")}} auslösen, wird die Methode `toString()` von der Sprache niemals implizit aufgerufen. Um ein Symbol als Zeichenfolge darzustellen, müssen Sie dessen Methode `toString()` ausdrücklich aufrufen oder die Funktion [`String()`](/de/docs/Web/JavaScript/Reference/Global_Objects/String/String#using_string_to_stringify_a_symbol) verwenden.
 
 ## Beispiele
 
@@ -62,10 +62,10 @@ Symbol.for("foo").toString(); // "Symbol(foo)"
 
 ### Impliziter Aufruf von toString()
 
-Die einzige Möglichkeit, um JavaScript dazu zu bringen, `toString()` statt [`[Symbol.toPrimitive]()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Symbol/Symbol.toPrimitive) auf einem Symbol-Wrapper-Objekt implizit aufzurufen, besteht darin, die `[Symbol.toPrimitive]()`-Methode zuerst zu [löschen](/de/docs/Web/JavaScript/Reference/Operators/delete).
+Die einzige Möglichkeit, JavaScript dazu zu bringen, bei einem Symbol-Wrapper-Objekt implizit `toString()` statt [`[Symbol.toPrimitive]()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Symbol/Symbol.toPrimitive) aufzurufen, besteht darin, zuvor die Methode `[Symbol.toPrimitive]()` zu [löschen](/de/docs/Web/JavaScript/Reference/Operators/delete).
 
 > [!WARNING]
-> Sie sollten dies in der Praxis nicht tun. Verändern Sie niemals eingebaute Objekte, es sei denn, Sie wissen genau, was Sie tun.
+> Sie sollten dies in der Praxis nicht tun. Verändern Sie integrierte Objekte niemals, es sei denn, Sie wissen genau, was Sie tun.
 
 ```js
 delete Symbol.prototype[Symbol.toPrimitive];

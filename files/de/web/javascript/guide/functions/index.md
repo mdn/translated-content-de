@@ -2,26 +2,26 @@
 title: Funktionen
 slug: Web/JavaScript/Guide/Functions
 l10n:
-  sourceCommit: fad67be4431d8e6c2a89ac880735233aa76c41d4
+  sourceCommit: cacb9bf254e3f25bcc1dfc4f6c8635a8b5230dfb
 ---
 
 {{PreviousNext("Web/JavaScript/Guide/Loops_and_iteration", "Web/JavaScript/Guide/Expressions_and_operators")}}
 
-Funktionen sind einer der grundlegenden Bausteine in JavaScript. Eine Funktion in JavaScript ähnelt einem Verfahren – einer Anweisungensammlung, die eine Aufgabe ausführt oder einen Wert berechnet. Damit ein Verfahren jedoch als Funktion gilt, sollte es einige Eingaben entgegennehmen und eine Ausgabe liefern, wobei eine offensichtliche Beziehung zwischen Eingabe und Ausgabe besteht. Um eine Funktion zu nutzen, müssen Sie sie irgendwo in dem Bereich definieren, von dem aus Sie sie aufrufen möchten.
+Funktionen gehören zu den grundlegenden Bausteinen von JavaScript. Eine Funktion besteht aus einer Reihe von Anweisungen, die einen Wert berechnen und/oder eine Aufgabe ausführen. In manchen Sprachen würde man Letzteres stattdessen als „Prozedur“ bezeichnen. Eine Funktion kann keine, ein oder mehrere Argumente entgegennehmen und einen Wert an den aufrufenden Code zurückgeben.
 
-Sehen Sie auch das [umfassende Referenzkapitel über JavaScript-Funktionen](/de/docs/Web/JavaScript/Reference/Functions), um die Details kennenzulernen.
+Weitere Einzelheiten finden Sie im [ausführlichen Referenzkapitel zu JavaScript-Funktionen](/de/docs/Web/JavaScript/Reference/Functions).
 
-## Definition von Funktionen
+## Funktionen definieren
 
 ### Funktionsdeklarationen
 
-Eine **Funktionsdefinition** (auch **Funktionsdeklaration** oder **Funktionsanweisung** genannt) besteht aus dem Schlüsselwort [`function`](/de/docs/Web/JavaScript/Reference/Statements/function), gefolgt von:
+Eine **Funktionsdeklaration** besteht aus dem Schlüsselwort [`function`](/de/docs/Web/JavaScript/Reference/Statements/function), gefolgt von:
 
-- Dem Namen der Funktion.
-- Einer Liste von Parametern für die Funktion, eingeschlossen in Klammern und durch Kommas getrennt.
-- Den JavaScript-Anweisungen, die die Funktion definieren, eingeschlossen in geschweiften Klammern, `{ /* … */ }`.
+- dem Namen der Funktion;
+- einer in Klammern eingeschlossenen, durch Kommas getrennten Liste ihrer Parameter;
+- den JavaScript-Anweisungen, die die Funktion definieren, eingeschlossen in geschweifte Klammern: `{ /* … */ }`.
 
-Zum Beispiel definiert der folgende Code eine Funktion namens `square`:
+Der folgende Code definiert beispielsweise eine Funktion namens `square`:
 
 ```js
 function square(number) {
@@ -29,11 +29,11 @@ function square(number) {
 }
 ```
 
-Die Funktion `square` nimmt einen Parameter entgegen, der `number` genannt wird. Die Funktion besteht aus einer Anweisung, die besagt, dass der Parameter der Funktion (also `number`) mit sich selbst multipliziert zurückgegeben werden soll. Die [`return`](/de/docs/Web/JavaScript/Reference/Statements/return)-Anweisung spezifiziert den von der Funktion zurückgegebenen Wert, der `number * number` ist.
+Die Funktion `square` nimmt einen Parameter namens `number` entgegen. Sie besteht aus einer Anweisung, die den Parameter der Funktion – also `number` – mit sich selbst multipliziert zurückgibt. Die Anweisung [`return`](/de/docs/Web/JavaScript/Reference/Statements/return) legt den Rückgabewert der Funktion fest, hier `number * number`.
 
-Parameter werden im Wesentlichen an Funktionen **als Wert** übergeben – wenn also der Code im Funktionsrumpf einem Parameter, der an die Funktion übergeben wurde, einen völlig neuen Wert zuweist, **ändert sich dies nicht global oder im Code, der diese Funktion aufgerufen hat**.
+Parameter werden an Funktionen grundsätzlich **als Wert** übergeben. Wenn der Code im Funktionskörper einem übergebenen Parameter einen völlig neuen Wert zuweist, **wirkt sich diese Änderung weder global noch im aufrufenden Code aus**.
 
-Wenn Sie ein Objekt als Parameter übergeben, zeigt die Änderung der Eigenschaften des Objekts durch die Funktion diese Änderungen auch außerhalb der Funktion, wie im folgenden Beispiel gezeigt wird:
+Wenn Sie ein Objekt als Parameter übergeben und die Funktion dessen Eigenschaften ändert, ist diese Änderung außerhalb der Funktion sichtbar, wie das folgende Beispiel zeigt:
 
 ```js
 function myFunc(theObject) {
@@ -51,7 +51,7 @@ myFunc(myCar);
 console.log(myCar.make); // "Toyota"
 ```
 
-Wenn Sie ein Array als Parameter übergeben, zeigt die Änderung eines Arraywerts durch die Funktion diese Änderungen auch außerhalb der Funktion, wie im folgenden Beispiel dargestellt wird:
+Wenn Sie ein Array als Parameter übergeben und die Funktion einen seiner Werte ändert, ist auch diese Änderung außerhalb der Funktion sichtbar:
 
 ```js
 function myFunc(theArr) {
@@ -65,7 +65,7 @@ myFunc(arr);
 console.log(arr[0]); // 30
 ```
 
-Funktionsdeklarationen und -ausdrücke können verschachtelt werden, wodurch eine _Sichtbarkeitskette_ entsteht. Zum Beispiel:
+Funktionsdeklarationen und Funktionsausdrücke können verschachtelt werden. Dadurch entsteht eine _Scope-Kette_. Zum Beispiel:
 
 ```js
 function addSquares(a, b) {
@@ -76,13 +76,13 @@ function addSquares(a, b) {
 }
 ```
 
-Weitere Informationen finden Sie unter [Funktionsbereiche und -schlussfolgerungen](#funktions-bereiche_und_closures).
+Weitere Informationen finden Sie unter [Funktions-Scopes und Closures](#funktions-scopes_und_closures).
 
 ### Funktionsausdrücke
 
-Obwohl die oben dargestellte Funktionsdeklaration syntaktisch eine Anweisung ist, können Funktionen auch durch einen [Funktionsausdruck](/de/docs/Web/JavaScript/Reference/Operators/function) erstellt werden.
+Sie können eine Funktion auch mit einem [Funktionsausdruck](/de/docs/Web/JavaScript/Reference/Operators/function) erstellen.
 
-Eine solche Funktion kann **anonym** sein; sie muss keinen Namen haben. Zum Beispiel könnte die Funktion `square` wie folgt definiert worden sein:
+Eine solche Funktion kann **anonym** sein; sie benötigt keinen Namen. Die Funktion `square` hätte beispielsweise auch so definiert werden können:
 
 ```js
 const square = function (number) {
@@ -92,7 +92,7 @@ const square = function (number) {
 console.log(square(4)); // 16
 ```
 
-Es _kann_ jedoch ein Name in einem Funktionsausdruck angegeben werden. Die Angabe eines Namens erlaubt es der Funktion, sich selbst zu referenzieren, und erleichtert auch die Identifizierung der Funktion in den Stack-Traces eines Debuggers:
+Einem Funktionsausdruck _kann_ jedoch ein Name gegeben werden. Dadurch kann die Funktion auf sich selbst verweisen und lässt sich in Stack-Traces eines Debuggers leichter identifizieren:
 
 ```js
 const factorial = function fac(n) {
@@ -102,7 +102,7 @@ const factorial = function fac(n) {
 console.log(factorial(3)); // 6
 ```
 
-Funktionsausdrücke sind nützlich, wenn eine Funktion als Argument an eine andere Funktion übergeben wird. Das folgende Beispiel definiert eine `map` Funktion, die eine Funktion als erstes Argument und ein Array als zweites Argument erhalten sollte. Dann wird sie mit einer Funktion aufgerufen, die durch einen Funktionsausdruck definiert wird:
+Funktionsausdrücke sind praktisch, wenn eine Funktion als Argument an eine andere Funktion übergeben wird. Das folgende Beispiel definiert eine Funktion `map`, die als erstes Argument eine Funktion und als zweites Argument ein Array erhalten soll. Anschließend wird sie mit einer durch einen Funktionsausdruck definierten Funktion aufgerufen:
 
 ```js
 function map(f, a) {
@@ -120,7 +120,7 @@ const cubedNumbers = map(function (x) {
 console.log(cubedNumbers); // [0, 1, 8, 125, 1000]
 ```
 
-In JavaScript kann eine Funktion basierend auf einer Bedingung definiert werden. Zum Beispiel definiert die folgende Funktionsdefinition `myFunc` nur, wenn `num` gleich `0` ist:
+In JavaScript kann eine Funktion abhängig von einer Bedingung definiert werden. Die folgende Funktionsdefinition definiert `myFunc` beispielsweise nur dann, wenn `num` gleich `0` ist:
 
 ```js
 let myFunc;
@@ -131,27 +131,27 @@ if (num === 0) {
 }
 ```
 
-Zusätzlich zum Definieren von Funktionen, wie hier beschrieben, können Sie auch den {{jsxref("Function")}} Konstruktor verwenden, um Funktionen zur Laufzeit aus einem String zu erstellen, ähnlich wie mit {{jsxref("Global_Objects/eval", "eval()")}}.
+Neben den hier beschriebenen Möglichkeiten können Sie mit dem Konstruktor {{jsxref("Function")}} zur Laufzeit Funktionen aus einem String erstellen, ähnlich wie mit {{jsxref("Global_Objects/eval", "eval()")}}.
 
-Eine **Methode** ist eine Funktion, die eine Eigenschaft eines Objekts ist. Lesen Sie mehr über Objekte und Methoden in [Arbeiten mit Objekten](/de/docs/Web/JavaScript/Guide/Working_with_objects).
+Eine **Methode** ist eine Funktion, die eine Eigenschaft eines Objekts ist. Weitere Informationen zu Objekten und Methoden finden Sie unter [Arbeiten mit Objekten](/de/docs/Web/JavaScript/Guide/Working_with_objects).
 
-## Aufruf von Funktionen
+## Funktionen aufrufen
 
-Das _Definieren_ einer Funktion führt sie nicht _aus_. Das Definieren benennt die Funktion und spezifiziert, was zu tun ist, wenn die Funktion aufgerufen wird.
+Eine Funktion zu _definieren_ bedeutet nicht, sie _auszuführen_. Die Definition legt fest, was beim Aufruf der Funktion geschehen soll.
 
-Das **Aufrufen** der Funktion führt tatsächlich die angegebenen Aktionen mit den angegebenen Parametern aus. Zum Beispiel, wenn Sie die Funktion `square` definieren, könnten Sie sie wie folgt aufrufen:
+Erst der **Aufruf** der Funktion führt die festgelegten Aktionen mit den angegebenen Parametern aus. Wenn Sie beispielsweise die Funktion `square` definiert haben, können Sie sie so aufrufen:
 
 ```js
 square(5);
 ```
 
-Die vorangehende Anweisung ruft die Funktion mit einem Argument von `5` auf. Die Funktion führt ihre Anweisungen aus und gibt den Wert `25` zurück.
+Diese Anweisung ruft die Funktion mit dem Argument `5` auf. Die Funktion führt ihre Anweisungen aus und gibt den Wert `25` zurück.
 
-Funktionen müssen _im Sichtbarkeitsbereich_ vorhanden sein, wenn sie aufgerufen werden, aber die Funktionsdeklaration kann [gehoisted](#funktions-hoisting) werden (erscheint im Code unterhalb des Aufrufs). Der Sichtbarkeitsbereich einer Funktionsdeklaration ist die Funktion, in der sie deklariert wurde (oder das gesamte Programm, wenn sie auf oberster Ebene deklariert ist).
+Funktionen müssen beim Aufruf _im Scope_ sein. Eine Funktionsdeklaration kann jedoch durch [Hoisting](#function_hoisting) vorgezogen werden und daher im selben Scope unterhalb eines Funktionsaufrufs stehen. Funktionsdeklarationen auf oberster Ebene haben einen globalen Scope, wenn sie in einem Skript stehen, oder einen Modul-Scope, wenn sie in einem Modul stehen. Funktionen können außerdem auf andere Funktionen oder, im Strict Mode, auf Blöcke beschränkt sein.
 
-Die Argumente einer Funktion sind nicht auf Zeichenfolgen und Zahlen beschränkt. Sie können ganze Objekte an eine Funktion übergeben. Die `showProps()` Funktion (definiert in [Arbeiten mit Objekten](/de/docs/Web/JavaScript/Guide/Working_with_objects#objects_and_properties)) ist ein Beispiel für eine Funktion, die ein Objekt als Argument übernimmt.
+Die Argumente einer Funktion sind nicht auf Strings und Zahlen beschränkt. Sie können auch ganze Objekte an eine Funktion übergeben. Die Funktion `showProps()` (definiert unter [Arbeiten mit Objekten](/de/docs/Web/JavaScript/Guide/Working_with_objects#enumerating_properties)) ist ein Beispiel für eine Funktion, die ein Objekt als Argument entgegennimmt.
 
-Eine Funktion kann sich selbst aufrufen. Zum Beispiel hier ist eine Funktion, die Fakultäten rekursiv berechnet:
+Eine Funktion kann sich selbst aufrufen. Die folgende Funktion berechnet beispielsweise Fakultäten rekursiv:
 
 ```js
 function factorial(n) {
@@ -162,7 +162,7 @@ function factorial(n) {
 }
 ```
 
-Sie könnten dann die Fakultäten von `1` bis `5` wie folgt berechnen:
+Damit können Sie die Fakultäten der Zahlen `1` bis `5` wie folgt berechnen:
 
 ```js
 console.log(factorial(1)); // 1
@@ -172,13 +172,13 @@ console.log(factorial(4)); // 24
 console.log(factorial(5)); // 120
 ```
 
-Es gibt andere Möglichkeiten, Funktionen aufzurufen. Es gibt oft Fälle, in denen eine Funktion dynamisch aufgerufen werden muss, oder die Anzahl der Argumente einer Funktion variiert, oder in denen der Kontext des Funktionsaufrufs zur Laufzeit auf ein bestimmtes Objekt eingestellt werden muss.
+Es gibt weitere Möglichkeiten, Funktionen aufzurufen. Häufig muss eine Funktion dynamisch aufgerufen werden, die Anzahl ihrer Argumente variiert oder der Kontext des Funktionsaufrufs muss auf ein bestimmtes, zur Laufzeit ermitteltes Objekt gesetzt werden.
 
-Es stellt sich heraus, dass _Funktionen selbst Objekte sind_ – und wiederum haben diese Objekte Methoden. (Siehe das {{jsxref("Function")}} Objekt.) Die Methoden [`call()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Function/call) und [`apply()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Function/apply) können verwendet werden, um dieses Ziel zu erreichen.
+_Funktionen sind selbst Objekte_ – und diese Objekte haben wiederum Methoden. Siehe das Objekt {{jsxref("Function")}}. Mit den Methoden [`call()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Function/call) und [`apply()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Function/apply) lässt sich dies erreichen.
 
-### Funktions-Hoisting
+### Function Hoisting
 
-Betrachten Sie das untenstehende Beispiel:
+Betrachten Sie das folgende Beispiel:
 
 ```js
 console.log(square(5)); // 25
@@ -188,7 +188,7 @@ function square(n) {
 }
 ```
 
-Dieser Code läuft ohne Fehler, obwohl die Funktion `square()` aufgerufen wird, bevor sie deklariert ist. Dies liegt daran, dass der JavaScript-Interpreter die gesamte Funktionsdeklaration an den Anfang des aktuellen Bereichs verschiebt, sodass der obige Code äquivalent ist zu:
+Dieser Code wird ohne Fehler ausgeführt, obwohl `square()` vor seiner Deklaration aufgerufen wird. Der Grund ist, dass der JavaScript-Interpreter die gesamte Funktionsdeklaration an den Anfang des aktuellen Scopes vorzieht. Der obige Code entspricht daher:
 
 ```js
 // All function declarations are effectively at the top of the scope
@@ -199,7 +199,7 @@ function square(n) {
 console.log(square(5)); // 25
 ```
 
-Funktions-Hoisting funktioniert nur mit Funktions*deklarationen* – nicht mit Funktions*ausdrücken*. Der folgende Code wird nicht funktionieren:
+Function Hoisting funktioniert nur bei Funktions_deklarationen_, nicht bei Funktions_ausdrücken_. Der folgende Code funktioniert nicht:
 
 ```js example-bad
 console.log(square(5)); // ReferenceError: Cannot access 'square' before initialization
@@ -210,7 +210,7 @@ const square = function (n) {
 
 ### Rekursion
 
-Eine Funktion kann auf sich selbst verweisen und sich selbst aufrufen. Sie kann entweder durch den Namen des Funktionsausdrucks oder der Funktionsdeklaration oder durch jede im Gültigkeitsbereich liegende Variable, die auf das Funktionsobjekt verweist, angesprochen werden. Betrachten Sie zum Beispiel die folgende Funktionsdefinition:
+Eine Funktion kann auf sich selbst verweisen und sich selbst aufrufen. Dies kann über den Namen des Funktionsausdrucks oder der Funktionsdeklaration geschehen oder über eine beliebige Variable im Scope, die auf das Funktionsobjekt verweist. Betrachten Sie beispielsweise diese Funktionsdefinition:
 
 ```js
 const foo = function bar() {
@@ -218,11 +218,11 @@ const foo = function bar() {
 };
 ```
 
-Innerhalb des Funktionskörpers können Sie die Funktion selbst entweder als `bar` oder `foo` bezeichnen und sich mit `bar()` oder `foo()` selbst aufrufen.
+Innerhalb des Funktionskörpers können Sie sowohl mit `bar` als auch mit `foo` auf die Funktion selbst verweisen und sie mit `bar()` oder `foo()` aufrufen.
 
-Eine Funktion, die sich selbst aufruft, wird _rekursive Funktion_ genannt. In gewisser Weise ist Rekursion analog zu einer Schleife. Beide führen denselben Code mehrfach aus und beide benötigen eine Bedingung (um eine Endlosschleife oder vielmehr in diesem Fall eine unendliche Rekursion zu vermeiden).
+Eine Funktion, die sich selbst aufruft, heißt _rekursive Funktion_. Rekursion ähnelt in mancher Hinsicht einer Schleife. Beide führen denselben Code mehrfach aus und benötigen eine Bedingung, um eine Endlosschleife beziehungsweise eine unendliche Rekursion zu vermeiden.
 
-Betrachten Sie zum Beispiel die folgende Schleife:
+Betrachten Sie beispielsweise die folgende Schleife:
 
 ```js
 let x = 0;
@@ -233,7 +233,7 @@ while (x < 10) {
 }
 ```
 
-Sie kann in eine rekursive Funktionsdeklaration umgewandelt werden, gefolgt von einem Aufruf dieser Funktion:
+Sie lässt sich in eine rekursive Funktionsdeklaration mit anschließendem Funktionsaufruf umwandeln:
 
 ```js
 function loop(x) {
@@ -247,7 +247,7 @@ function loop(x) {
 loop(0);
 ```
 
-Einige Algorithmen können jedoch nicht mit einfachen iterativen Schleifen erstellt werden. Zum Beispiel das Abrufen aller Knoten einer Baumstruktur (wie dem [DOM](/de/docs/Web/API/Document_Object_Model)) ist einfacher per Rekursion:
+Manche Algorithmen lassen sich nur schwer als iterative Schleifen ausdrücken. Beispielsweise ist es einfacher, alle Knoten einer Baumstruktur wie des [DOM](/de/docs/Web/API/Document_Object_Model) rekursiv zu erfassen:
 
 ```js
 function walkTree(node) {
@@ -261,11 +261,11 @@ function walkTree(node) {
 }
 ```
 
-Im Vergleich zur Funktion `loop` macht jeder rekursive Aufruf hier selbst viele rekursive Aufrufe.
+Während `loop` pro Aufruf höchstens einen rekursiven Aufruf ausführt, führt `walkTree` so viele rekursive Aufrufe aus, wie untergeordnete Knoten vorhanden sind.
 
-Es ist möglich, jeden rekursiven Algorithmus in einen nicht-rekursiven zu konvertieren, aber die Logik ist oft viel komplexer und dazu ist die Nutzung eines Stapels erforderlich.
+Jeder rekursive Algorithmus kann in einen nicht rekursiven umgewandelt werden. Die Logik ist dann jedoch oft erheblich komplexer und kann einen expliziten Stack erfordern.
 
-Tatsächlich nutzt Rekursion selbst einen Stapel: den Funktionsstapel. Das stapelartige Verhalten kann im folgenden Beispiel gesehen werden:
+Tatsächlich verwendet die Rekursion selbst einen Stack: den Funktions-Stack. Dieses Verhalten lässt sich am folgenden Beispiel erkennen:
 
 ```js
 function foo(i) {
@@ -289,9 +289,9 @@ foo(3);
 // end: 3
 ```
 
-### Sofortige Funktionsausdrücke (IIFE)
+### Sofort aufgerufene Funktionsausdrücke (IIFE)
 
-Ein {{Glossary("IIFE", "sofortiger Funktionsausdruck (IIFE)")}} ist ein Code-Muster, das direkt eine als Ausdruck definierte Funktion aufruft. Es sieht so aus:
+Ein {{Glossary("IIFE", "sofort aufgerufener Funktionsausdruck (IIFE)")}} ist ein Codemuster, bei dem eine als Ausdruck definierte Funktion direkt aufgerufen wird. Es sieht so aus:
 
 ```js
 (function () {
@@ -304,16 +304,16 @@ const value = (function () {
 })();
 ```
 
-Anstatt die Funktion in einer Variablen zu speichern, wird die Funktion sofort aufgerufen. Dies ist fast gleichwertig zu einfach den Funktionskörper zu schreiben, hat jedoch einige einzigartige Vorteile:
+Statt die Funktion in einer Variablen zu speichern, wird sie sofort aufgerufen. Das ist fast gleichbedeutend damit, nur den Funktionskörper zu schreiben, bietet aber einige besondere Vorteile:
 
-- Es erstellt einen zusätzlichen [Gültigkeitsbereich](#funktions-bereiche_und_closures) für Variablen, was hilft, Variablen auf den Ort zu beschränken, an dem sie nützlich sind.
-- Es ist jetzt ein _Ausdruck_ anstelle einer Folge von _Anweisungen_. Dies erlaubt es Ihnen, komplexe Berechnungslogik beim Initialisieren von Variablen zu schreiben.
+- Es entsteht ein zusätzlicher [Scope](#funktions-scopes_und_closures) für Variablen. So lassen sich Variablen auf den Bereich beschränken, in dem sie benötigt werden.
+- Der Code ist nun ein _Ausdruck_ statt einer Folge von _Anweisungen_. Dadurch können Sie beim Initialisieren von Variablen komplexe Berechnungslogik verwenden.
 
-Weitere Informationen finden Sie im {{Glossary("IIFE", "IIFE")}} Glossareintrag.
+Weitere Informationen finden Sie im Glossareintrag zu {{Glossary("IIFE", "IIFE")}}.
 
-## Funktions-Bereiche und Closures
+## Funktions-Scopes und Closures
 
-Funktionen bilden einen {{Glossary("Scope", "Gültigkeitsbereich")}} für Variablen – das bedeutet, dass innerhalb einer Funktion definierte Variablen von außerhalb der Funktion nicht zugänglich sind. Der Funktionsbereich erbt von allen übergeordneten Gültigkeitsbereichen. Zum Beispiel kann eine im globalen Bereich definierte Funktion auf alle im globalen Bereich definierten Variablen zugreifen. Eine Funktion, die in einer anderen Funktion definiert ist, kann auch auf alle in ihrer Elternfunktion definierten Variablen zugreifen sowie auf jede andere Variable, auf die die Elternfunktion zugreifen kann. Andererseits hat die Elternfunktion (und jeder andere übergeordnete Bereich) _keinen_ Zugang zu den Variablen und Funktionen, die in der inneren Funktion definiert sind. Dies bietet eine Art Kapselung für die Variablen in der inneren Funktion.
+Funktionen bilden einen {{Glossary("Scope", "Scope")}} für Variablen. Das bedeutet, dass auf Variablen, die innerhalb einer Funktion definiert wurden, von außerhalb der Funktion nicht zugegriffen werden kann. Ein Funktions-Scope erbt von allen übergeordneten Scopes. Eine im globalen Scope definierte Funktion kann beispielsweise auf alle dort definierten Variablen zugreifen. Eine innerhalb einer anderen Funktion definierte Funktion kann auch auf alle Variablen ihrer übergeordneten Funktion sowie auf alle weiteren Variablen zugreifen, auf die diese übergeordnete Funktion Zugriff hat. Umgekehrt kann die übergeordnete Funktion – ebenso wie jeder andere übergeordnete Scope – _nicht_ auf Variablen und Funktionen zugreifen, die innerhalb der inneren Funktion definiert wurden. Dadurch werden die Variablen der inneren Funktion gewissermaßen gekapselt.
 
 ```js
 // The following variables are defined in the global scope
@@ -345,16 +345,16 @@ console.log(getScore()); // "Chamakh scored 5"
 
 ### Closures
 
-Wir beziehen uns auch auf den Funktionskörper als _Closure_. Ein Closure ist jedes Quellcode-Element (am häufigsten eine Funktion), das auf einige Variablen verweist, und das Closure "erinnert" sich an diese Variablen, selbst wenn der Gültigkeitsbereich, in dem diese Variablen deklariert wurden, beendet ist.
+Auch den Funktionskörper bezeichnen wir als _Closure_. Eine Closure ist ein beliebiger Teil des Quellcodes – meist eine Funktion –, der auf Variablen verweist und sich diese Variablen „merkt“, selbst nachdem der Scope, in dem sie deklariert wurden, verlassen wurde.
 
-Closures werden üblicherweise mit verschachtelten Funktionen illustriert, um zu zeigen, dass sie sich an Variablen über die Lebensdauer ihres übergeordneten Gültigkeitsbereichs hinaus erinnern; aber in der Tat sind verschachtelte Funktionen nicht notwendig. Technisch gesehen bilden in JavaScript alle Funktionen Closures – einige erfassen einfach nichts, und Closures müssen nicht einmal Funktionen sein. Die wesentlichen Bestandteile für ein _nützliches_ Closure sind die folgenden:
+Closures werden gewöhnlich anhand verschachtelter Funktionen veranschaulicht: Sie zeigen, dass Variablen über die Lebensdauer ihres übergeordneten Scopes hinaus erhalten bleiben. Tatsächlich sind verschachtelte Funktionen dafür aber nicht erforderlich. Technisch gesehen bilden alle Funktionen in JavaScript Closures – manche erfassen lediglich keine Variablen. Closures müssen nicht einmal Funktionen sein. Für eine _nützliche_ Closure sind folgende Bestandteile entscheidend:
 
-- Ein übergeordneter Gültigkeitsbereich, der einige Variablen oder Funktionen definiert. Es sollte eine klare Lebensdauer haben, was bedeutet, dass es irgendwann die Ausführung beenden sollte. Jeder Bereich, der nicht der globale Bereich ist, erfüllt dieses Kriterium; dies schließt Blöcke, Funktionen, Module und mehr ein.
-- Ein innerer Gültigkeitsbereich, der innerhalb des übergeordneten Gültigkeitsbereichs definiert ist und auf einige im übergeordneten Gültigkeitsbereich definierte Variablen oder Funktionen verweist.
-- Der innere Gültigkeitsbereich schafft es, über die Lebensdauer des übergeordneten Gültigkeitsbereichs hinaus zu überleben. Zum Beispiel wird er in einer Variablen gespeichert, die außerhalb des übergeordneten Gültigkeitsbereichs definiert ist, oder er wird vom übergeordneten Gültigkeitsbereich zurückgegeben (wenn der übergeordnete Gültigkeitsbereich eine Funktion ist).
-- Dann, wenn Sie die Funktion außerhalb des übergeordneten Gültigkeitsbereichs aufrufen, können Sie immer noch auf die Variablen oder Funktionen zugreifen, die im übergeordneten Gültigkeitsbereich definiert wurden, auch wenn der übergeordnete Gültigkeitsbereich die Ausführung beendet hat.
+- Ein übergeordneter Scope, der Variablen oder Funktionen definiert. Seine Lebensdauer sollte begrenzt sein, das heißt, seine Ausführung sollte irgendwann enden. Jeder Scope außer dem globalen Scope erfüllt diese Voraussetzung, darunter Blöcke, Funktionen und Module.
+- Ein innerhalb des übergeordneten Scopes definierter innerer Scope, der auf dort definierte Variablen oder Funktionen verweist.
+- Der innere Scope bleibt über die Lebensdauer des übergeordneten Scopes hinaus bestehen. Beispielsweise wird er in einer Variablen außerhalb des übergeordneten Scopes gespeichert oder aus diesem zurückgegeben, wenn es sich um eine Funktion handelt.
+- Wenn Sie anschließend die Funktion außerhalb des übergeordneten Scopes aufrufen, können Sie weiterhin auf die dort definierten Variablen oder Funktionen zugreifen, obwohl die Ausführung des übergeordneten Scopes bereits beendet ist.
 
-Das Folgende ist ein typisches Beispiel für ein Closure:
+Das folgende Beispiel zeigt eine typische Closure:
 
 ```js
 // The outer function defines a variable called "name"
@@ -370,7 +370,7 @@ const myPet = pet("Vivie");
 console.log(myPet()); // "Vivie"
 ```
 
-Es kann viel komplexer sein als der obige Code. Ein Objekt, das Methoden zum Manipulieren der inneren Variablen der äußeren Funktion enthält, kann zurückgegeben werden.
+Eine Closure kann wesentlich komplexer sein als der obige Code. Beispielsweise kann ein Objekt zurückgegeben werden, dessen Methoden die inneren Variablen der äußeren Funktion bearbeiten.
 
 ```js
 const createPet = function (name) {
@@ -413,7 +413,7 @@ console.log(pet.getSex()); // male
 console.log(pet.getName()); // Oliver
 ```
 
-Im obigen Code ist die Variable `name` der äußeren Funktion für die inneren Funktionen zugänglich, und es gibt keine andere Möglichkeit, auf die inneren Variablen zuzugreifen, außer durch die inneren Funktionen. Die inneren Variablen der inneren Funktionen fungieren als sichere Speicherplätze für die äußeren Argumente und Variablen. Sie halten "persistente" und "gekapselte" Daten, mit denen die inneren Funktionen arbeiten können. Die Funktionen müssen nicht einmal einer Variablen zugewiesen oder benannt werden.
+Im obigen Code können die inneren Funktionen auf die Variable `name` der äußeren Funktion zugreifen. Auf die inneren Variablen kann nur über die inneren Funktionen zugegriffen werden. Diese Variablen dienen als geschützter Speicher für die Argumente und Variablen der äußeren Funktion. Sie halten „dauerhafte“ und „gekapselte“ Daten vor, mit denen die inneren Funktionen arbeiten. Die Funktionen müssen weder einer Variablen zugewiesen werden noch einen Namen haben.
 
 ```js
 const getCode = (function () {
@@ -427,17 +427,17 @@ const getCode = (function () {
 console.log(getCode()); // "0]Eal(eh&2"
 ```
 
-Im obigen Code verwenden wir das [IIFE](#immediately_invoked_function_expressions_iife) Muster. Innerhalb dieses IIFE-Bereichs existieren zwei Werte: eine Variable `apiCode` und eine unbenannte Funktion, die zurückgegeben und der Variablen `getCode` zugewiesen wird. `apiCode` befindet sich im Bereich der zurückgegebenen unbenannten Funktion, aber nicht im Bereich von einem anderen Teil des Programms, sodass es keine Möglichkeit gibt, den Wert von `apiCode` außer über die `getCode` Funktion zu lesen.
+Im obigen Code verwenden wir das [IIFE](#immediately_invoked_function_expressions_iife)-Muster. Innerhalb dieses IIFE-Scopes gibt es zwei Werte: die Variable `apiCode` und eine unbenannte Funktion, die zurückgegeben und der Variablen `getCode` zugewiesen wird. `apiCode` liegt im Scope der zurückgegebenen unbenannten Funktion, aber in keinem anderen Teil des Programms. Daher lässt sich der Wert von `apiCode` nur über die Funktion `getCode` auslesen.
 
-### Mehrfach-verschachtelte Funktionen
+### Mehrfach verschachtelte Funktionen
 
-Funktionen können mehrfach verschachtelt sein. Zum Beispiel:
+Funktionen können mehrfach ineinander verschachtelt sein. Zum Beispiel:
 
-- Eine Funktion (`A`) enthält eine Funktion (`B`), die selbst eine Funktion (`C`) enthält.
-- Sowohl die Funktionen `B` als auch `C` bilden hier Closures. Also kann `B` auf `A` zugreifen, und `C` kann auf `B` zugreifen.
-- Zusätzlich, da `C` auf `B` zugreifen kann, was wiederum auf `A` zugreifen kann, kann `C` auch auf `A` zugreifen.
+- Eine Funktion (`A`) enthält eine Funktion (`B`), die wiederum eine Funktion (`C`) enthält.
+- Sowohl `B` als auch `C` bilden hier Closures. Daher kann `B` auf `A` zugreifen und `C` auf `B`.
+- Da `C` auf `B` zugreifen kann und `B` auf `A`, kann `C` außerdem auf `A` zugreifen.
 
-Somit können die Closures mehrere Bereich enthalten; sie enthalten rekursiv den Bereich der Funktionen, die sie enthalten. Dies wird _Scope Chaining_ genannt. Betrachten Sie das folgende Beispiel:
+Closures können somit mehrere Scopes umfassen: Sie umfassen rekursiv die Scopes der Funktionen, die sie umgeben. Dies wird als _Scope-Verkettung_ bezeichnet. Betrachten Sie das folgende Beispiel:
 
 ```js
 function A(x) {
@@ -452,17 +452,17 @@ function A(x) {
 A(1); // Logs 6 (which is 1 + 2 + 3)
 ```
 
-In diesem Beispiel greift `C` auf `B`'s `y` und `A`'s `x` zu. Dies ist möglich, weil:
+In diesem Beispiel greift `C` auf `y` aus `B` und auf `x` aus `A` zu. Das ist aus folgenden Gründen möglich:
 
-1. `B` ein Closure einschließlich `A` bildet (d.h. `B` kann auf `A`'s Argumente und Variablen zugreifen).
-2. `C` ein Closure einschließlich `B` bildet.
-3. Da `C`s Closure `B` einschließt und `B`s Closure `A` einschließt, umfasst `C`s Closure auch `A`. Das bedeutet, `C` kann _sowohl_ auf `B` _als auch_ `A`s Argumente und Variablen zugreifen. In anderen Worten, `C` _verkettet_ die Bereiche von `B` und `A` _in dieser Reihenfolge_.
+1. `B` bildet eine Closure, die `A` umfasst. Das heißt, `B` kann auf die Argumente und Variablen von `A` zugreifen.
+2. `C` bildet eine Closure, die `B` umfasst.
+3. Da die Closure von `C` `B` umfasst und die Closure von `B` wiederum `A`, umfasst die Closure von `C` auch `A`. Somit kann `C` auf die Argumente und Variablen von _sowohl_ `B` _als auch_ `A` zugreifen. Anders ausgedrückt: `C` _verkettet_ die Scopes von `B` und `A` – _in dieser Reihenfolge_.
 
-Umgekehrt ist dies jedoch nicht möglich. `A` kann nicht auf `C` zugreifen, da `A` nicht auf Argumente oder Variablen von `B` zugreifen kann, zu denen `C` gehört. Somit bleibt `C` privat nur für `B`.
+Umgekehrt gilt das nicht. `A` kann nicht auf `C` zugreifen, weil `A` keinen Zugriff auf die Argumente oder Variablen von `B` hat und `C` eine Variable von `B` ist. `C` bleibt damit ausschließlich für `B` zugänglich.
 
 ### Namenskonflikte
 
-Wenn zwei Argumente oder Variablen in den Bereichen eines Closures denselben Namen tragen, liegt ein _Namenskonflikt_ vor. Mehr verschachtelte Bereiche haben Vorrang. Der innerste Bereich hat die höchste Priorität, während der äußerste Bereich die niedrigste Priorität hat. Dies ist die Bereichskette. Der erste in der Kette ist der innerste Bereich, und der letzte ist der äußerste Bereich. Betrachten Sie das Folgende:
+Wenn zwei Argumente oder Variablen in den Scopes einer Closure denselben Namen haben, entsteht ein _Namenskonflikt_. Stärker verschachtelte Scopes haben Vorrang. Der innerste Scope hat also die höchste, der äußerste die niedrigste Priorität. Das ist die Scope-Kette: An ihrem Anfang steht der innerste Scope, an ihrem Ende der äußerste. Betrachten Sie Folgendes:
 
 ```js
 function outside() {
@@ -476,21 +476,21 @@ function outside() {
 console.log(outside()(10)); // 20 (instead of 10)
 ```
 
-Der Namenskonflikt tritt bei der Anweisung `return x * 2` auf und besteht zwischen dem Parameter `x` von `inside` und der Variablen `x` von `outside`. Die Bereichskette hier ist `inside` => `outside` => globales Objekt. Daher hat `inside`'s `x` Vorrang vor `outside`'s `x`, und es wird `20` (`inside`'s `x`) zurückgegeben, anstatt `10` (`outside`'s `x`).
+Der Namenskonflikt tritt bei der Anweisung `return x * 2` zwischen dem Parameter `x` von `inside` und der Variablen `x` von `outside` auf. Die Scope-Kette lautet hier `inside` => `outside` => globales Objekt. Daher hat `x` aus `inside` Vorrang vor `x` aus `outside`, und es wird `20` (`x` aus `inside`) statt `10` (`x` aus `outside`) zurückgegeben.
 
-## Verwendung des arguments-Objekts
+## Das arguments-Objekt verwenden
 
-Die Argumente einer Funktion werden in einem array-ähnlichen Objekt gehalten. Innerhalb einer Funktion können Sie auf die übergebenen Argumente wie folgt zugreifen:
+Innerhalb einer Funktion, die keine Arrow-Funktion ist, können Sie über das Array-ähnliche Objekt [`arguments`](/de/docs/Web/JavaScript/Reference/Functions/arguments) auf die übergebenen Argumente zugreifen:
 
 ```js
 arguments[i];
 ```
 
-wobei `i` die Ordnungsnummer des Arguments ist, beginnend bei `0`. Das erste Argument, das an eine Funktion übergeben wird, wäre also `arguments[0]`. Die Gesamtzahl der Argumente wird durch `arguments.length` angegeben.
+Dabei bezeichnet `i` die Position des Arguments, beginnend bei `0`. Das erste an eine Funktion übergebene Argument ist also `arguments[0]`. Die Gesamtzahl der Argumente steht in `arguments.length`.
 
-Mit dem `arguments`-Objekt können Sie eine Funktion mit mehr Argumenten aufrufen, als sie formal zu akzeptieren erklärt. Dies ist oft nützlich, wenn Sie im Voraus nicht wissen, wie viele Argumente der Funktion übergeben werden. Sie können `arguments.length` verwenden, um die Anzahl der tatsächlich an die Funktion übergebenen Argumente zu bestimmen und dann auf jedes Argument mit dem `arguments`-Objekt zugreifen.
+Mit dem Objekt `arguments` können Sie eine Funktion definieren, die sich mit mehr Argumenten aufrufen lässt, als in ihrer Deklaration vorgesehen sind. Das ist häufig nützlich, wenn Sie vorab nicht wissen, wie viele Argumente übergeben werden. Mit `arguments.length` können Sie die Anzahl der tatsächlich übergebenen Argumente ermitteln und anschließend über das Objekt `arguments` auf jedes einzelne zugreifen.
 
-Zum Beispiel nehmen wir eine Funktion, die mehrere Zeichenfolgen verkettet. Das einzige formale Argument für die Funktion ist eine Zeichenfolge, die die Trennzeichen spezifiziert, die die zu verkettenden Elemente trennen. Die Funktion wird wie folgt definiert:
+Betrachten Sie beispielsweise eine Funktion, die mehrere Strings verkettet. Ihr einziger formaler Parameter ist ein String, der die Zeichen festlegt, mit denen die zu verkettenden Elemente voneinander getrennt werden. Die Funktion ist wie folgt definiert:
 
 ```js
 function myConcat(separator) {
@@ -503,7 +503,7 @@ function myConcat(separator) {
 }
 ```
 
-Sie können dieser Funktion jede Anzahl von Argumenten übergeben, und sie verkettet jedes Argument zu einer Zeichenfolgenliste:
+Sie können dieser Funktion beliebig viele Argumente übergeben. Sie verkettet die Argumente zu einer String-„Liste“:
 
 ```js
 console.log(myConcat(", ", "red", "orange", "blue"));
@@ -517,21 +517,21 @@ console.log(myConcat(". ", "sage", "basil", "oregano", "pepper", "parsley"));
 ```
 
 > [!NOTE]
-> Die `arguments`-Variable ist „array-like“, aber kein Array. Sie ist array-like in dem Sinne, dass sie einen nummerierten Index und eine `length`-Eigenschaft hat. Sie besitzt jedoch _nicht_ alle Array-Manipulationsmethoden.
+> Die Variable `arguments` ist „Array-ähnlich“, aber kein Array. Sie ist Array-ähnlich, weil sie nummerierte Indizes und eine Eigenschaft `length` besitzt. Allerdings verfügt sie _nicht_ über alle Methoden zur Bearbeitung von Arrays.
 
-Weitere Informationen finden Sie im {{jsxref("Function")}} Objekt in der JavaScript-Referenz.
+Weitere Informationen finden Sie beim Objekt {{jsxref("Function")}} in der JavaScript-Referenz.
 
 ## Funktionsparameter
 
-Es gibt zwei besondere Arten der Parametersyntax: _Standardparameter_ und _Restparameter_.
+Es gibt zwei besondere Arten der Parametersyntax: _Default-Parameter_ und _Rest-Parameter_.
 
-### Standardparameter
+### Default-Parameter
 
-In JavaScript sind Parameter von Funktionen standardmäßig `undefined`. In einigen Situationen kann es jedoch nützlich sein, einen anderen Standardwert festzulegen. Genau das tun Standardparameter.
+In JavaScript haben Funktionsparameter standardmäßig den Wert `undefined`. In manchen Situationen ist jedoch ein anderer Standardwert sinnvoll. Genau dafür gibt es Default-Parameter.
 
-In der Vergangenheit bestand die allgemeine Strategie zur Festlegung von Standardwerten darin, die Parameterwerte im Funktionskörper zu testen und einen Wert zuzuweisen, wenn sie `undefined` sind.
+Früher wurden Standardwerte üblicherweise festgelegt, indem man die Parameterwerte im Funktionskörper prüfte und ihnen einen Wert zuwies, falls sie `undefined` waren.
 
-Im folgenden Beispiel, wenn kein Wert für `b` bereitgestellt wird, wäre sein Wert beim Berechnen von `a*b` `undefined` und ein Aufruf von `multiply` hätte normalerweise `NaN` zurückgegeben. Dies wird jedoch durch die zweite Zeile in diesem Beispiel verhindert:
+Wenn im folgenden Beispiel für `b` kein Wert angegeben wird, hat `b` bei der Auswertung von `a*b` den Wert `undefined`. Ein Aufruf von `multiply` würde normalerweise `NaN` zurückgeben. Die zweite Zeile des Beispiels verhindert das jedoch:
 
 ```js
 function multiply(a, b) {
@@ -542,7 +542,7 @@ function multiply(a, b) {
 console.log(multiply(5)); // 5
 ```
 
-Mit _Standardparametern_ ist ein manueller Check im Funktionskörper nicht mehr notwendig. Sie können `1` als Standardwert für `b` im Funktionskopf angeben:
+Mit _Default-Parametern_ ist eine manuelle Prüfung im Funktionskörper nicht mehr nötig. Sie können `1` direkt in der Funktionsdeklaration als Standardwert für `b` festlegen:
 
 ```js
 function multiply(a, b = 1) {
@@ -552,13 +552,13 @@ function multiply(a, b = 1) {
 console.log(multiply(5)); // 5
 ```
 
-Für mehr Details siehe [Standardparameter](/de/docs/Web/JavaScript/Reference/Functions/Default_parameters) in der Referenz.
+Weitere Einzelheiten finden Sie unter [Default-Parameter](/de/docs/Web/JavaScript/Reference/Functions/Default_parameters) in der Referenz.
 
-### Restparameter
+### Rest-Parameter
 
-Die [Restparameter](/de/docs/Web/JavaScript/Reference/Functions/rest_parameters)-Syntax ermöglicht es uns, eine unbestimmte Anzahl von Argumenten als Array darzustellen.
+Mit der Syntax für [Rest-Parameter](/de/docs/Web/JavaScript/Reference/Functions/rest_parameters) lässt sich eine unbestimmte Anzahl von Argumenten als Array darstellen.
 
-Im folgenden Beispiel verwendet die Funktion `multiply` _Restparameter_, um Argumente ab dem zweiten zu sammeln. Die Funktion multipliziert diese dann mit dem ersten Argument.
+Im folgenden Beispiel verwendet die Funktion `multiply` _Rest-Parameter_, um alle Argumente ab dem zweiten zu erfassen. Anschließend multipliziert sie diese mit dem ersten Argument.
 
 ```js
 function multiply(multiplier, ...theArgs) {
@@ -569,15 +569,15 @@ const arr = multiply(2, 1, 2, 3);
 console.log(arr); // [2, 4, 6]
 ```
 
-## Pfeilfunktionen
+## Arrow-Funktionen
 
-Ein [Arrow-Funktionsausdruck](/de/docs/Web/JavaScript/Reference/Functions/Arrow_functions) (auch _fat arrow_ genannt, um ihn von einer hypothetischen sich in zukünftigen JavaScript-Syntax entwickelnden `->`-Syntax zu unterscheiden) hat eine kürzere Syntax im Vergleich zu Funktionsausdrücken und besitzt kein eigenes [`this`](/de/docs/Web/JavaScript/Reference/Operators/this), [`arguments`](/de/docs/Web/JavaScript/Reference/Functions/arguments), [`super`](/de/docs/Web/JavaScript/Reference/Operators/super) oder [`new.target`](/de/docs/Web/JavaScript/Reference/Operators/new.target). Arrow-Funktionen sind immer anonym.
+Ein [Arrow-Funktionsausdruck](/de/docs/Web/JavaScript/Reference/Functions/Arrow_functions) – zur Unterscheidung von einer hypothetischen künftigen JavaScript-Syntax `->` auch _Fat Arrow_ genannt – hat eine kürzere Syntax als ein Funktionsausdruck und besitzt kein eigenes [`this`](/de/docs/Web/JavaScript/Reference/Operators/this), [`arguments`](/de/docs/Web/JavaScript/Reference/Functions/arguments), [`super`](/de/docs/Web/JavaScript/Reference/Operators/super) oder [`new.target`](/de/docs/Web/JavaScript/Reference/Operators/new.target). Arrow-Funktionen sind immer anonym.
 
-Zwei Faktoren beeinflussten die Einführung von Arrow-Funktionen: _kürzere Funktionen_ und _kein eigenes `this`_.
+Zwei Faktoren waren ausschlaggebend für die Einführung von Arrow-Funktionen: _kürzere Funktionen_ und die _fehlende eigene Bindung_ von `this`.
 
 ### Kürzere Funktionen
 
-In einigen funktionalen Mustern sind kürzere Funktionen willkommen. Vergleichen Sie:
+Bei manchen funktionalen Mustern sind kürzere Funktionen von Vorteil. Vergleichen Sie:
 
 ```js
 const a = ["Hydrogen", "Helium", "Lithium", "Beryllium"];
@@ -593,9 +593,9 @@ const a3 = a.map((s) => s.length);
 console.log(a3); // [8, 6, 7, 9]
 ```
 
-### Kein separates this
+### Kein eigenes this
 
-Bis zu den Arrow-Funktionen definierte jede neue Funktion ihr eigenes [`this`](/de/docs/Web/JavaScript/Reference/Operators/this)-Wert (ein neues Objekt im Fall eines Konstruktors, undefined bei [strict mode](/de/docs/Web/JavaScript/Reference/Strict_mode)-Funktionsaufrufen, das Basisobjekt, wenn die Funktion als "Objektmethode" aufgerufen wird, usw.). Dies erwies sich als weniger ideal im objektorientierten Programmierstil.
+Vor der Einführung von Arrow-Funktionen legte jede neue Funktion ihren eigenen Wert für [`this`](/de/docs/Web/JavaScript/Reference/Operators/this) fest: ein neues Objekt bei einem Konstruktor, `undefined` bei Funktionsaufrufen im [Strict Mode](/de/docs/Web/JavaScript/Reference/Strict_mode), das Basisobjekt beim Aufruf als „Objektmethode“ und so weiter. Bei einem objektorientierten Programmierstil erwies sich das als wenig geeignet.
 
 ```js
 function Person() {
@@ -613,7 +613,7 @@ function Person() {
 const p = new Person();
 ```
 
-In ECMAScript 3/5 wurde dieses Problem behoben, indem der Wert in `this` einer Variablen zugewiesen wurde, die abgeschlossen werden konnte.
+In ECMAScript 3/5 ließ sich dieses Problem beheben, indem der Wert von `this` einer Variablen zugewiesen wurde, die von einer Closure erfasst werden konnte.
 
 ```js
 function Person() {
@@ -630,9 +630,9 @@ function Person() {
 }
 ```
 
-Alternativ könnte eine [gebundene Funktion](/de/docs/Web/JavaScript/Reference/Global_Objects/Function/bind) erstellt werden, sodass der korrekte `this`-Wert an die `growUp()` Funktion übergeben würde.
+Alternativ konnte eine [gebundene Funktion](/de/docs/Web/JavaScript/Reference/Global_Objects/Function/bind) erstellt werden, damit die Funktion `growUp()` den richtigen `this`-Wert erhielt.
 
-Ein Arrow-Funktion hat kein eigenes `this`; der `this`-Wert des umgebenden Ausführungskontexts wird verwendet. Daher hat der `this` im folgenden Code, der innerhalb der Funktion liegt, die an `setInterval` übergeben wird, denselben Wert wie `this` in der umgebenden Funktion:
+Eine Arrow-Funktion hat kein eigenes `this`; sie verwendet den `this`-Wert des umschließenden Ausführungskontexts. Im folgenden Code hat `this` innerhalb der an `setInterval` übergebenen Funktion daher denselben Wert wie `this` in der umschließenden Funktion:
 
 ```js
 function Person() {

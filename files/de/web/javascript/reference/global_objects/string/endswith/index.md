@@ -3,10 +3,10 @@ title: String.prototype.endsWith()
 short-title: endsWith()
 slug: Web/JavaScript/Reference/Global_Objects/String/endsWith
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: 199cd27836629da8adca0fc32d10aefc2ec3ccab
 ---
 
-Die Methode **`endsWith()`** von {{jsxref("String")}}-Werten ermittelt, ob eine Zeichenfolge mit den angegebenen Zeichen endet, und gibt entsprechend `true` oder `false` zurück.
+Die Methode **`endsWith()`** von {{jsxref("String")}}-Werten prüft, ob dieser String mit den Zeichen eines angegebenen Strings endet, und gibt entsprechend `true` oder `false` zurück.
 
 {{InteractiveExample("JavaScript Demo: String.prototype.endsWith()")}}
 
@@ -35,13 +35,13 @@ endsWith(searchString, endPosition)
 ### Parameter
 
 - `searchString`
-  - : Die Zeichen, nach denen am Ende von `str` gesucht wird. Darf [kein regulärer Ausdruck sein](/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp#special_handling_for_regexes). Alle Werte, die keine regulären Ausdrücke sind, werden [in Zeichenfolgen umgewandelt](/de/docs/Web/JavaScript/Reference/Global_Objects/String#string_coercion). Wenn Sie den Parameter weglassen oder `undefined` übergeben, sucht `endsWith()` daher nach der Zeichenfolge `"undefined"`, was selten beabsichtigt ist.
+  - : Die Zeichen, nach denen am Ende dieses Strings gesucht wird. Der Wert darf [kein regulärer Ausdruck sein](/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp#special_handling_for_regexes). Alle Werte, die keine regulären Ausdrücke sind, werden [in Strings umgewandelt](/de/docs/Web/JavaScript/Reference/Global_Objects/String#string_coercion). Wenn Sie den Parameter weglassen oder `undefined` übergeben, sucht `endsWith()` daher nach dem String `"undefined"`, was selten beabsichtigt ist.
 - `endPosition` {{optional_inline}}
-  - : Die Endposition, an der `searchString` erwartet wird (der Index des letzten Zeichens von `searchString` plus 1). Der Standardwert ist `str.length`.
+  - : Die Endposition, an der `searchString` gefunden werden soll (der Index des letzten Zeichens von `searchString` plus 1). Der Standardwert ist `str.length`.
 
 ### Rückgabewert
 
-**`true`**, wenn die angegebenen Zeichen am Ende der Zeichenfolge gefunden werden – auch wenn `searchString` eine leere Zeichenfolge ist. Andernfalls **`false`**.
+**`true`**, wenn die angegebenen Zeichen am Ende des Strings gefunden werden, auch wenn `searchString` ein leerer String ist; andernfalls **`false`**.
 
 ### Ausnahmen
 
@@ -50,7 +50,7 @@ endsWith(searchString, endPosition)
 
 ## Beschreibung
 
-Mit dieser Methode können Sie feststellen, ob eine Zeichenfolge mit einer anderen Zeichenfolge endet. Die Methode unterscheidet zwischen Groß- und Kleinschreibung.
+Mit dieser Methode können Sie feststellen, ob ein String mit einem anderen String endet. Die Methode unterscheidet zwischen Groß- und Kleinschreibung.
 
 ## Beispiele
 

@@ -3,10 +3,10 @@ title: Segments.prototype.containing()
 short-title: containing()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/Segmenter/segment/Segments/containing
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
-Die **`containing()`**-Methode von [`Segments`](/de/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter/segment/Segments)-Instanzen liefert ein Objekt, das das Segment in der Zeichenkette beschreibt, das die Code-Einheit am angegebenen Index enthält.
+Die Methode **`containing()`** von [`Segments`](/de/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter/segment/Segments)-Instanzen gibt ein Objekt zurück, das das Segment der Zeichenfolge beschreibt, welches die Codeeinheit am angegebenen Index enthält.
 
 {{InteractiveExample("JavaScript Demo: Segments.prototype.containing()")}}
 
@@ -18,7 +18,7 @@ const segments = segmenterFr.segment(string);
 
 console.log(segments.containing(5));
 // Expected output:
-// Object {segment: 'ma', index: 4, input: 'Que ma joie demeure', isWordLike: true}
+// Object { segment: "ma", index: 4, input: "Que ma joie demeure", isWordLike: true }
 ```
 
 ## Syntax
@@ -30,20 +30,20 @@ containing(codeUnitIndex)
 ### Parameter
 
 - `codeUnitIndex` {{optional_inline}}
-  - : Eine Zahl, die den Index der Code-Einheit in der ursprünglichen Eingabezeichenfolge angibt. Wenn der Wert weggelassen wird, wird `0` als Standardwert verwendet.
+  - : Eine Zahl, die den Index der Codeeinheit in der ursprünglichen Eingabezeichenfolge angibt. Wird der Wert weggelassen, ist der Standardwert `0`.
 
 ### Rückgabewert
 
-Ein Objekt, das das Segment der ursprünglichen Zeichenkette mit den folgenden Eigenschaften beschreibt, oder `undefined`, wenn der angegebene Indexwert außerhalb des gültigen Bereichs liegt.
+Ein Objekt, das das Segment der ursprünglichen Zeichenfolge mit den folgenden Eigenschaften beschreibt, oder `undefined`, wenn der angegebene Index außerhalb des gültigen Bereichs liegt.
 
 - `segment`
   - : Eine Zeichenfolge, die das aus der ursprünglichen Eingabezeichenfolge extrahierte Segment enthält.
 - `index`
-  - : Der Code-Einheiten-Index in der ursprünglichen Eingabezeichenfolge, an dem das Segment beginnt.
+  - : Der Codeeinheitenindex in der ursprünglichen Eingabezeichenfolge, an dem das Segment beginnt.
 - `input`
   - : Die vollständige Eingabezeichenfolge, die segmentiert wurde.
 - `isWordLike`
-  - : Ein `boolean`-Wert nur, wenn `granularity` `"word"` ist; ansonsten `undefined`. Wenn `granularity` `"word"` ist, dann ist `isWordLike` `true`, wenn das Segment wortähnlich ist (d.h. aus Buchstaben/Zahlen/Ideogrammen/etc. besteht); andernfalls `false`.
+  - : Ein boolescher Wert nur dann, wenn `granularity` den Wert `"word"` hat; andernfalls `undefined`. Wenn `granularity` den Wert `"word"` hat, ist `isWordLike` `true`, wenn das Segment einem Wort ähnelt (d.h. aus Buchstaben, Zahlen, Ideogrammen usw. besteht); andernfalls `false`.
 
 ## Beispiele
 

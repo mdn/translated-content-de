@@ -3,39 +3,48 @@ title: Intl.Locale.prototype.language
 short-title: language
 slug: Web/JavaScript/Reference/Global_Objects/Intl/Locale/language
 l10n:
-  sourceCommit: a4fcf79b60471db6f148fa4ba36f2cdeafbbeb70
+  sourceCommit: cd2ae2c77d77edf7ff31c9b331ad45a428c59043
 ---
 
-Die **`language`** Zugriffseigenschaft von {{jsxref("Intl.Locale")}} Instanzen gibt die Sprache zurück, die mit diesem Gebietsschema verknüpft ist.
+Die **`language`**-Zugriffseigenschaft von {{jsxref("Intl.Locale")}}-Instanzen gibt die Sprache zurück, die dieser Locale zugeordnet ist.
 
 ## Beschreibung
 
-Die Sprache ist eines der Kerneigenschaften eines Gebietsschemas. Die Unicode-Spezifikation behandelt den Sprachidentifikator eines Gebietsschemas als Sprache und Region zusammen (um eine Unterscheidung zwischen Dialekten und Varianten zu treffen, z.B. Britisches Englisch vs. Amerikanisches Englisch). Die `language` Eigenschaft eines {{jsxref("Intl.Locale")}} gibt strikt den Sprachuntertag des Gebietsschemas zurück.
+Die Sprache ist eines der zentralen Merkmale einer Locale. Die Unicode-Spezifikation betrachtet den Sprachbezeichner einer Locale als Kombination aus Sprache und Region (um beispielsweise zwischen britischem und amerikanischem Englisch zu unterscheiden). Die `language`-Eigenschaft einer {{jsxref("Intl.Locale")}} gibt dagegen ausschließlich den Sprach-Subtag der Locale zurück.
 
-Der Wert der `language` Eigenschaft wird zur Erstellungszeit festgelegt, entweder durch den ersten Teil des Gebietsschema-Identifikators oder durch die `language` Option des {{jsxref("Intl/Locale/Locale", "Intl.Locale()")}} Konstruktors. Letztere hat Vorrang, wenn beide vorhanden sind.
+Der Wert der `language`-Eigenschaft wird bei der Erstellung festgelegt: entweder durch den ersten Teil des Locale-Bezeichners oder durch die `language`-Option des {{jsxref("Intl/Locale/Locale", "Intl.Locale()")}}-Konstruktors. Sind beide vorhanden, hat die Option Vorrang.
 
-Der Set-Zugriffsgeber von `language` ist `undefined`. Sie können diese Eigenschaft nicht direkt ändern.
+Der Set-Accessor von `language` ist `undefined`. Sie können diese Eigenschaft nicht direkt ändern.
 
 ## Beispiele
 
-Wie andere Gebietsschema-Subtags kann die Sprache dem {{jsxref("Intl.Locale")}} Objekt über den Gebietsschema-String oder ein Konfigurationsobjekt-Argument des Konstruktors hinzugefügt werden.
+Wie andere Locale-Subtags kann auch die Sprache dem {{jsxref("Intl.Locale")}}-Objekt über den Locale-String oder über ein Konfigurationsobjekt als Argument des Konstruktors hinzugefügt werden.
 
-### Festlegen der Sprache über den Gebietsschema-String
+### Sprache über den Locale-String festlegen
 
-Um ein gültiger Unicode-Gebietsschema-Identifikator zu sein, muss ein String mit dem Sprachuntertag beginnen. Das Hauptargument des {{jsxref("Intl/Locale/Locale", "Intl.Locale()")}} Konstruktors muss ein gültiger Unicode-Gebietsschema-Identifikator sein, daher muss bei der Verwendung des Konstruktors ein Identifikator mit einem Sprachuntertag übergeben werden.
+Damit ein String ein gültiger Unicode-Locale-Bezeichner ist, muss er mit dem Sprach-Subtag beginnen. Das Hauptargument des {{jsxref("Intl/Locale/Locale", "Intl.Locale()")}}-Konstruktors muss ein gültiger Unicode-Locale-Bezeichner sein. Daher muss dem Konstruktor bei jeder Verwendung ein Bezeichner mit einem Sprach-Subtag übergeben werden.
 
 ```js
 const locale = new Intl.Locale("en-Latn-US");
 console.log(locale.language); // "en"
 ```
 
-### Überschreiben der Sprache über das Konfigurationsobjekt-Argument
+### Sprache über das Konfigurationsobjekt überschreiben
 
-Obwohl der Sprachuntertag angegeben werden muss, verfügt der {{jsxref("Intl/Locale/Locale", "Intl.Locale()")}} Konstruktor über ein optionales Konfigurationsobjekt-Argument, das den Sprachuntertag überschreiben kann.
+Obwohl der Sprach-Subtag angegeben werden muss, akzeptiert der {{jsxref("Intl/Locale/Locale", "Intl.Locale()")}}-Konstruktor optional ein Konfigurationsobjekt, mit dem der Sprach-Subtag überschrieben werden kann.
 
 ```js
 const locale = new Intl.Locale("en-Latn-US", { language: "es" });
 console.log(locale.language); // "es"
+```
+
+### Änderung der Sprache durch Kanonisierung
+
+Der Sprach-Tag `swc` für Kongo-Swahili wird zu `sw-CD` kanonisiert.
+
+```js
+const locale = new Intl.Locale("swc");
+console.log(locale.language); // "sw"
 ```
 
 ## Spezifikationen
@@ -49,4 +58,4 @@ console.log(locale.language); // "es"
 ## Siehe auch
 
 - {{jsxref("Intl.Locale")}}
-- [Unicode language subtag](https://www.unicode.org/reports/tr35/#unicode_language_subtag_validity) in der Spezifikation zur Unicode-Gebietsschemadaten-Markup-Sprache
+- [Unicode-Sprach-Subtag](https://www.unicode.org/reports/tr35/#unicode_language_subtag_validity) in der Spezifikation der Unicode Locale Data Markup Language

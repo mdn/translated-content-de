@@ -2,12 +2,12 @@
 title: async function
 slug: Web/JavaScript/Reference/Statements/async_function
 l10n:
-  sourceCommit: 439a8c053d3b2d4f3af60c06f567418eb8fc2f9a
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
-Die Deklaration **`async function`** erstellt eine {{Glossary("binding", "Bindung")}} zwischen einem angegebenen Namen und einer neuen asynchronen Funktion. Das Schlüsselwort `await` darf im Funktionskörper verwendet werden. Dadurch lässt sich asynchrones, Promise-basiertes Verhalten übersichtlicher schreiben, ohne Promise-Ketten ausdrücklich konfigurieren zu müssen.
+Die Deklaration **`async function`** erstellt eine {{Glossary("binding", "Bindung")}} einer neuen asynchronen Funktion an einen bestimmten Namen. Das Schlüsselwort `await` darf im Funktionskörper verwendet werden. Dadurch lässt sich asynchrones, Promise-basiertes Verhalten übersichtlicher schreiben, ohne Promise-Ketten ausdrücklich konfigurieren zu müssen.
 
-Sie können asynchrone Funktionen auch mit einem [`async function`-Ausdruck](/de/docs/Web/JavaScript/Reference/Operators/async_function) definieren.
+Sie können asynchrone Funktionen auch mit dem [`async function`-Ausdruck](/de/docs/Web/JavaScript/Reference/Operators/async_function) definieren.
 
 {{InteractiveExample("JavaScript Demo: async function declaration", "taller")}}
 
@@ -22,6 +22,7 @@ function resolveAfter2Seconds() {
 
 async function asyncCall() {
   console.log("calling");
+  // Expected output: "calling"
   const result = await resolveAfter2Seconds();
   console.log(result);
   // Expected output: "resolved"
@@ -58,19 +59,19 @@ async function name(param0, param1, /* …, */ paramN) {
 
 ## Beschreibung
 
-Eine `async function`-Deklaration erstellt ein {{jsxref("AsyncFunction")}}-Objekt. Bei jedem Aufruf einer asynchronen Funktion gibt sie ein neues {{jsxref("Promise")}} zurück. Dieses wird mit dem Rückgabewert der asynchronen Funktion erfüllt oder wegen einer innerhalb der Funktion nicht abgefangenen Ausnahme zurückgewiesen.
+Eine `async function`-Deklaration erstellt ein {{jsxref("AsyncFunction")}}-Objekt. Bei jedem Aufruf einer asynchronen Funktion gibt sie ein neues {{jsxref("Promise")}} zurück. Dieses wird mit dem von der asynchronen Funktion zurückgegebenen Wert erfüllt oder wegen einer innerhalb der Funktion nicht abgefangenen Ausnahme zurückgewiesen.
 
-Asynchrone Funktionen können beliebig viele {{jsxref("Operators/await", "await")}}-Ausdrücke enthalten, auch keinen. `await`-Ausdrücke lassen Funktionen, die Promises zurückgeben, wie synchrone Funktionen wirken: Sie setzen die Ausführung aus, bis das zurückgegebene Promise erfüllt oder zurückgewiesen wird. Der Erfüllungswert des Promises wird zum Wert des `await`-Ausdrucks. Mit `async` und `await` lassen sich gewöhnliche `try`- und `catch`-Blöcke für asynchronen Code verwenden.
+Asynchrone Funktionen können beliebig viele {{jsxref("Operators/await", "await")}}-Ausdrücke enthalten. Await-Ausdrücke lassen Funktionen, die Promises zurückgeben, wie synchrone Funktionen erscheinen: Sie unterbrechen die Ausführung, bis das zurückgegebene Promise erfüllt oder zurückgewiesen wird. Der Wert, mit dem das Promise erfüllt wurde, wird als Rückgabewert des Await-Ausdrucks behandelt. Mit `async` und `await` können Sie gewöhnliche `try`- und `catch`-Blöcke für asynchronen Code verwenden.
 
 > [!NOTE]
-> Das Schlüsselwort `await` ist in regulärem JavaScript-Code nur innerhalb asynchroner Funktionen gültig. Wenn Sie es außerhalb des Funktionskörpers einer asynchronen Funktion verwenden, erhalten Sie einen {{jsxref("SyntaxError")}}.
+> Das Schlüsselwort `await` ist in regulärem JavaScript-Code nur innerhalb asynchroner Funktionen zulässig. Wenn Sie es außerhalb des Körpers einer asynchronen Funktion verwenden, erhalten Sie einen {{jsxref("SyntaxError")}}.
 >
 > In [JavaScript-Modulen](/de/docs/Web/JavaScript/Guide/Modules) kann `await` auch eigenständig verwendet werden.
 
 > [!NOTE]
-> `async`/`await` soll die Syntax vereinfachen, die für die Verwendung Promise-basierter APIs erforderlich ist. Das Verhalten von `async`/`await` ähnelt einer Kombination aus [Generatoren](/de/docs/Web/JavaScript/Guide/Iterators_and_generators) und Promises.
+> `async`/`await` soll die Syntax für die Verwendung Promise-basierter APIs vereinfachen. Das Verhalten von `async`/`await` ähnelt einer Kombination aus [Generatoren](/de/docs/Web/JavaScript/Guide/Iterators_and_generators) und Promises.
 
-Asynchrone Funktionen geben immer ein Promise zurück. Wenn der Rückgabewert einer asynchronen Funktion nicht ausdrücklich ein Promise ist, wird er implizit in ein Promise verpackt.
+Asynchrone Funktionen geben immer ein Promise zurück. Ist der Rückgabewert einer asynchronen Funktion nicht ausdrücklich ein Promise, wird er implizit in eines verpackt.
 
 Betrachten Sie beispielsweise den folgenden Code:
 
@@ -88,7 +89,7 @@ function foo() {
 }
 ```
 
-Obwohl sich der Rückgabewert einer asynchronen Funktion so verhält, als wäre er mit `Promise.resolve` verpackt worden, sind die beiden Vorgehensweisen nicht gleichwertig. Eine asynchrone Funktion gibt eine andere _Referenz_ zurück, während `Promise.resolve` dieselbe Referenz zurückgibt, wenn der übergebene Wert ein Promise ist. Das kann problematisch sein, wenn Sie prüfen möchten, ob ein Promise und der Rückgabewert einer asynchronen Funktion identisch sind.
+Beachten Sie: Obwohl sich der Rückgabewert einer asynchronen Funktion so verhält, als würde er mit `Promise.resolve` verpackt, sind die beiden Fälle nicht gleichwertig. Eine asynchrone Funktion gibt eine andere _Referenz_ zurück, während `Promise.resolve` dieselbe Referenz zurückgibt, wenn der übergebene Wert ein Promise ist. Das kann problematisch sein, wenn Sie ein Promise mit dem Rückgabewert einer asynchronen Funktion auf Gleichheit prüfen möchten.
 
 ```js
 const p = new Promise((res, rej) => {
@@ -107,7 +108,7 @@ console.log(p === basicReturn()); // true
 console.log(p === asyncReturn()); // false
 ```
 
-Sie können sich den Körper einer asynchronen Funktion so vorstellen, als würde er durch beliebig viele `await`-Ausdrücke in Abschnitte unterteilt. Der Code vor und einschließlich des ersten `await`-Ausdrucks wird synchron ausgeführt. Eine asynchrone Funktion ohne `await`-Ausdruck wird daher synchron ausgeführt. Enthält der Funktionskörper hingegen einen `await`-Ausdruck, wird die asynchrone Funktion immer asynchron abgeschlossen.
+Der Körper einer asynchronen Funktion lässt sich gedanklich durch beliebig viele Await-Ausdrücke in Abschnitte unterteilen. Der Code auf der obersten Ebene bis einschließlich des ersten Await-Ausdrucks (sofern vorhanden) wird synchron ausgeführt. Eine asynchrone Funktion ohne Await-Ausdruck wird daher synchron ausgeführt. Enthält der Funktionskörper jedoch einen Await-Ausdruck, wird die asynchrone Funktion immer asynchron abgeschlossen.
 
 Zum Beispiel:
 
@@ -117,7 +118,7 @@ async function foo() {
 }
 ```
 
-Dies ist auch gleichbedeutend mit:
+Dies ist auch gleichwertig mit:
 
 ```js
 function foo() {
@@ -125,13 +126,13 @@ function foo() {
 }
 ```
 
-Den Code nach jedem `await`-Ausdruck können Sie sich als Teil eines `.then`-Callbacks vorstellen. So wird bei jedem Wiedereintritt in die Funktion schrittweise eine Promise-Kette aufgebaut. Der Rückgabewert bildet das letzte Glied dieser Kette.
+Der Code nach jedem Await-Ausdruck lässt sich als Teil eines `.then`-Callbacks betrachten. So wird mit jedem erneuten Eintritt in die Funktion schrittweise eine Promise-Kette aufgebaut. Der Rückgabewert bildet das letzte Glied dieser Kette.
 
-Im folgenden Beispiel warten wir nacheinander auf zwei Promises. Die Ausführung der Funktion `foo` verläuft in drei Phasen:
+Im folgenden Beispiel warten wir nacheinander auf zwei Promises. Die Ausführung von `foo` erfolgt in drei Phasen:
 
-1. Die erste Zeile des Funktionskörpers von `foo` wird synchron ausgeführt. Dabei wird der `await`-Ausdruck mit dem noch ausstehenden Promise eingerichtet. Anschließend wird die Ausführung von `foo` ausgesetzt und die Steuerung an die Funktion zurückgegeben, die `foo` aufgerufen hat.
-2. Sobald das erste Promise erfüllt oder zurückgewiesen wurde, kehrt die Steuerung zu `foo` zurück. Der Erfüllungswert des ersten Promises wird, sofern es nicht zurückgewiesen wurde, zum Wert des `await`-Ausdrucks. Hier wird `result1` der Wert `1` zugewiesen. Die Ausführung wird fortgesetzt und der zweite `await`-Ausdruck ausgewertet. Daraufhin wird die Ausführung von `foo` erneut ausgesetzt und die Steuerung zurückgegeben.
-3. Sobald das zweite Promise erfüllt oder zurückgewiesen wurde, kehrt die Steuerung erneut zu `foo` zurück. Der Wert, mit dem das zweite Promise erfüllt wurde, wird zum Wert des zweiten `await`-Ausdrucks. Hier wird `result2` der Wert `2` zugewiesen. Danach wird, falls vorhanden, der Rückgabeausdruck ausgewertet. Andernfalls wird der standardmäßige Rückgabewert `undefined` als Erfüllungswert des aktuellen Promises zurückgegeben.
+1. Die erste Zeile des Funktionskörpers von `foo` wird synchron ausgeführt. Dabei wird der Await-Ausdruck für das noch ausstehende Promise eingerichtet. Anschließend wird die Ausführung von `foo` unterbrochen und die Kontrolle an die Funktion zurückgegeben, die `foo` aufgerufen hat.
+2. Sobald das erste Promise erfüllt oder zurückgewiesen wurde, wird die Ausführung von `foo` fortgesetzt. Der Wert, mit dem das erste Promise erfüllt wurde (sofern es nicht zurückgewiesen wurde), wird vom Await-Ausdruck zurückgegeben. Hier wird `1` der Variablen `result1` zugewiesen. Die Ausführung wird fortgesetzt und der zweite Await-Ausdruck ausgewertet. Danach wird `foo` erneut unterbrochen und die Kontrolle abgegeben.
+3. Sobald das zweite Promise erfüllt oder zurückgewiesen wurde, wird die Ausführung von `foo` erneut fortgesetzt. Der Wert, mit dem das zweite Promise erfüllt wurde, wird vom zweiten Await-Ausdruck zurückgegeben. Hier wird `2` der Variablen `result2` zugewiesen. Anschließend wird der Rückgabeausdruck ausgewertet, sofern einer vorhanden ist. Der standardmäßige Rückgabewert `undefined` wird als Wert zurückgegeben, mit dem das aktuelle Promise erfüllt wird.
 
 ```js
 async function foo() {
@@ -145,9 +146,9 @@ async function foo() {
 foo();
 ```
 
-Beachten Sie, dass die Promise-Kette nicht auf einmal aufgebaut wird. Sie entsteht schrittweise, während die Steuerung wiederholt von der asynchronen Funktion abgegeben wird und zu ihr zurückkehrt. Bei gleichzeitig ablaufenden asynchronen Operationen müssen Sie deshalb besonders auf die Fehlerbehandlung achten.
+Beachten Sie, dass die Promise-Kette nicht auf einmal aufgebaut wird. Stattdessen entsteht sie schrittweise, während die asynchrone Funktion wiederholt die Kontrolle abgibt und zurückerhält. Bei nebenläufigen asynchronen Vorgängen müssen Sie daher besonders auf die Fehlerbehandlung achten.
 
-Im folgenden Code tritt beispielsweise ein Fehler wegen einer unbehandelten Promise-Zurückweisung auf, selbst wenn weiter hinten in der Promise-Kette ein `.catch`-Handler eingerichtet wurde. Der Grund ist, dass `p2` erst dann in die Promise-Kette eingebunden wird, wenn die Steuerung von `p1` zurückkehrt.
+Im folgenden Code tritt beispielsweise ein Fehler wegen einer nicht behandelten Promise-Zurückweisung auf, obwohl weiter hinten in der Promise-Kette ein `.catch`-Handler eingerichtet ist. Der Grund dafür ist, dass `p2` erst dann in die Promise-Kette eingebunden wird, wenn die Ausführung nach `p1` fortgesetzt wird.
 
 ```js
 async function foo() {
@@ -160,7 +161,7 @@ async function foo() {
 foo().catch(() => {}); // Attempt to swallow all errors...
 ```
 
-`async function`-Deklarationen verhalten sich ähnlich wie {{jsxref("Statements/function", "function")}}-Deklarationen: Sie werden an den Anfang ihres Gültigkeitsbereichs {{Glossary("Hoisting", "gehoben")}} und können überall innerhalb dieses Bereichs aufgerufen werden. Eine erneute Deklaration ist nur in bestimmten Kontexten möglich.
+`async function`-Deklarationen verhalten sich ähnlich wie {{jsxref("Statements/function", "function")}}-Deklarationen: Sie werden an den Anfang ihres Gültigkeitsbereichs {{Glossary("Hoisting", "verschoben")}} und können überall innerhalb dieses Bereichs aufgerufen werden. Eine erneute Deklaration ist nur in bestimmten Kontexten möglich.
 
 ## Beispiele
 
@@ -256,22 +257,22 @@ setTimeout(concurrent2, 10000); // after 1 second, logs "fast", then after 1 mor
 
 #### await und Nebenläufigkeit
 
-In `sequentialStart` wird die Ausführung beim ersten `await` für zwei Sekunden und beim zweiten `await` für eine weitere Sekunde ausgesetzt. Der zweite Timer wird erst erstellt, nachdem der erste ausgelöst wurde. Daher ist der Code nach drei Sekunden abgeschlossen.
+In `sequentialStart` wird die Ausführung beim ersten `await` für 2 Sekunden und beim zweiten `await` für eine weitere Sekunde unterbrochen. Der zweite Timer wird erst erstellt, nachdem der erste ausgelöst wurde. Daher ist der Code nach 3 Sekunden abgeschlossen.
 
-In `sequentialWait` werden beide Timer erstellt, bevor auf sie mit `await` gewartet wird. Die Timer laufen gleichzeitig, sodass der Code nach zwei statt nach drei Sekunden abgeschlossen ist – sobald der langsamere Timer ausgelöst wurde. Die `await`-Aufrufe werden jedoch weiterhin nacheinander ausgeführt: Der zweite `await`-Aufruf wartet, bis der erste abgeschlossen ist. In diesem Fall wird das Ergebnis des schnelleren Timers erst nach dem des langsameren verarbeitet.
+In `sequentialWait` werden beide Timer erstellt, bevor mit `await` auf sie gewartet wird. Die Timer laufen nebenläufig, sodass der Code nach 2 statt 3 Sekunden abgeschlossen ist – also nach Ablauf des langsameren Timers. Die `await`-Aufrufe werden jedoch weiterhin nacheinander ausgeführt. Das zweite `await` wartet daher, bis das erste abgeschlossen ist. In diesem Fall wird das Ergebnis des schnelleren Timers erst nach dem des langsameren verarbeitet.
 
-Wenn Sie nach dem Abschluss von zwei oder mehr gleichzeitig ablaufenden Aufgaben sicher weitere Aufgaben ausführen möchten, müssen Sie zuvor einen Aufruf von {{jsxref("Promise.all()")}} oder {{jsxref("Promise.allSettled()")}} mit `await` abwarten.
+Wenn Sie nach Abschluss von zwei oder mehr nebenläufig ausgeführten Vorgängen sicher weitere Aufgaben ausführen möchten, müssen Sie zuvor auf einen Aufruf von {{jsxref("Promise.all()")}} oder {{jsxref("Promise.allSettled()")}} warten.
 
 > [!WARNING]
 > Die Funktionen `sequentialWait` und `concurrent1` sind funktional nicht gleichwertig.
 >
-> Wenn in `sequentialWait` das Promise `fast` zurückgewiesen wird, bevor das Promise `slow` erfüllt ist, tritt ein Fehler wegen einer unbehandelten Promise-Zurückweisung auf – unabhängig davon, ob die aufrufende Funktion eine `catch`-Klausel eingerichtet hat.
+> Wenn in `sequentialWait` das Promise `fast` zurückgewiesen wird, bevor `slow` erfüllt ist, tritt ein Fehler wegen einer nicht behandelten Promise-Zurückweisung auf – unabhängig davon, ob der aufrufende Code eine catch-Klausel eingerichtet hat.
 >
-> In `concurrent1` verknüpft `Promise.all` die Promise-Kette auf einmal. Dadurch schlägt die Operation unabhängig von der Reihenfolge der Zurückweisungen sofort fehl. Der Fehler tritt immer innerhalb der eingerichteten Promise-Kette auf und kann daher auf die übliche Weise abgefangen werden.
+> In `concurrent1` baut `Promise.all` die Promise-Kette auf einmal auf. Dadurch schlägt der Vorgang unabhängig von der Reihenfolge der Promise-Zurückweisungen sofort fehl. Der Fehler tritt stets innerhalb der eingerichteten Promise-Kette auf und kann auf übliche Weise abgefangen werden.
 
 ### Eine Promise-Kette mit einer asynchronen Funktion umschreiben
 
-Eine API, die ein {{jsxref("Promise")}} zurückgibt, führt zu einer Promise-Kette und teilt die Funktion in viele Teile auf. Betrachten Sie den folgenden Code:
+Eine API, die ein {{jsxref("Promise")}} zurückgibt, führt zu einer Promise-Kette und teilt die Funktion in viele Abschnitte auf. Betrachten Sie den folgenden Code:
 
 ```js
 function getProcessedData(url) {
@@ -281,7 +282,7 @@ function getProcessedData(url) {
 }
 ```
 
-Er lässt sich wie folgt als einzelne asynchrone Funktion schreiben:
+Er lässt sich wie folgt mit einer einzigen asynchronen Funktion umschreiben:
 
 ```js
 async function getProcessedData(url) {
@@ -304,7 +305,7 @@ async function getProcessedData(url) {
 }
 ```
 
-Beachten Sie, dass in den beiden umgeschriebenen Versionen nach dem Schlüsselwort `return` kein `await` steht, obwohl dies ebenfalls gültig wäre: Der Rückgabewert einer asynchronen Funktion wird implizit mit {{jsxref("Promise.resolve")}} in ein Promise verpackt, falls er nicht bereits selbst ein Promise ist – wie in diesen Beispielen.
+Beachten Sie, dass in beiden umgeschriebenen Versionen nach dem Schlüsselwort `return` kein `await` steht, obwohl dies ebenfalls zulässig wäre: Der Rückgabewert einer asynchronen Funktion wird implizit mit {{jsxref("Promise.resolve")}} verpackt, sofern er nicht bereits selbst ein Promise ist (wie in den Beispielen).
 
 ## Spezifikationen
 
@@ -316,8 +317,8 @@ Beachten Sie, dass in den beiden umgeschriebenen Versionen nach dem Schlüsselwo
 
 ## Siehe auch
 
-- Leitfaden zu [Funktionen](/de/docs/Web/JavaScript/Guide/Functions)
-- Leitfaden zur [Verwendung von Promises](/de/docs/Web/JavaScript/Guide/Using_promises)
+- [Leitfaden zu Funktionen](/de/docs/Web/JavaScript/Guide/Functions)
+- [Leitfaden zur Verwendung von Promises](/de/docs/Web/JavaScript/Guide/Using_promises)
 - [Funktionen](/de/docs/Web/JavaScript/Reference/Functions)
 - {{jsxref("AsyncFunction")}}
 - [`async function`-Ausdruck](/de/docs/Web/JavaScript/Reference/Operators/async_function)
@@ -326,4 +327,4 @@ Beachten Sie, dass in den beiden umgeschriebenen Versionen nach dem Schlüsselwo
 - {{jsxref("Statements/async_function*", "async function*")}}
 - {{jsxref("Operators/await", "await")}}
 - {{jsxref("Promise")}}
-- [Asynchrone JavaScript-Funktionen mit Dekoratoren versehen](https://innolitics.com/10x/javascript-decorators-for-promise-returning-functions/) auf innolitics.com (2016)
+- [Asynchrone JavaScript-Funktionen dekorieren](https://innolitics.com/10x/javascript-decorators-for-promise-returning-functions/) auf innolitics.com (2016)

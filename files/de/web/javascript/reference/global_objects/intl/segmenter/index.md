@@ -2,10 +2,10 @@
 title: Intl.Segmenter
 slug: Web/JavaScript/Reference/Global_Objects/Intl/Segmenter
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
-Das **`Intl.Segmenter`**-Objekt ermöglicht eine lokalisierungssensitive Textsegmentierung, mit der Sie bedeutungsvolle Elemente (Grapheme, Wörter oder Sätze) aus einer Zeichenkette erhalten können.
+Das **`Intl.Segmenter`**-Objekt ermöglicht die sprachabhängige Segmentierung von Text, sodass Sie aus einer Zeichenfolge sinnvolle Einheiten (Grapheme, Wörter oder Sätze) erhalten können.
 
 {{InteractiveExample("JavaScript Demo: Intl.Segmenter")}}
 
@@ -16,10 +16,10 @@ const string = "Que ma joie demeure";
 const iterator = segmenterFr.segment(string)[Symbol.iterator]();
 
 console.log(iterator.next().value.segment);
-// Expected output: 'Que'
+// Expected output: "Que"
 
 console.log(iterator.next().value.segment);
-// Expected output: ' '
+// Expected output: " "
 ```
 
 ## Konstruktor
@@ -30,29 +30,29 @@ console.log(iterator.next().value.segment);
 ## Statische Methoden
 
 - {{jsxref("Intl/Segmenter/supportedLocalesOf", "Intl.Segmenter.supportedLocalesOf()")}}
-  - : Gibt ein Array zurück, das diejenigen der angegebenen Sprachstandorte enthält, die unterstützt werden, ohne auf die Standard-Spracheinstellung der Laufzeitumgebung zurückzugreifen.
+  - : Gibt ein Array mit den übergebenen Locales zurück, die unterstützt werden, ohne auf die Standard-Locale der Laufzeitumgebung zurückgreifen zu müssen.
 
 ## Instanzeigenschaften
 
-Diese Eigenschaften sind auf `Intl.Segmenter.prototype` definiert und werden von allen `Intl.Segmenter`-Instanzen geteilt.
+Diese Eigenschaften sind auf `Intl.Segmenter.prototype` definiert und werden von allen `Intl.Segmenter`-Instanzen gemeinsam genutzt.
 
 - {{jsxref("Object/constructor", "Intl.Segmenter.prototype.constructor")}}
   - : Die Konstruktorfunktion, die das Instanzobjekt erstellt hat. Für `Intl.Segmenter`-Instanzen ist der Anfangswert der {{jsxref("Intl/Segmenter/Segmenter", "Intl.Segmenter")}}-Konstruktor.
 - `Intl.Segmenter.prototype[Symbol.toStringTag]`
-  - : Der Anfangswert der [`[Symbol.toStringTag]`](/de/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toStringTag)-Eigenschaft ist die Zeichenfolge `"Intl.Segmenter"`. Diese Eigenschaft wird in {{jsxref("Object.prototype.toString()")}} verwendet.
+  - : Der Anfangswert der Eigenschaft [`[Symbol.toStringTag]`](/de/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toStringTag) ist die Zeichenfolge `"Intl.Segmenter"`. Diese Eigenschaft wird in {{jsxref("Object.prototype.toString()")}} verwendet.
 
 ## Instanzmethoden
 
 - {{jsxref("Intl/Segmenter/resolvedOptions", "Intl.Segmenter.prototype.resolvedOptions()")}}
-  - : Gibt ein neues Objekt mit Eigenschaften zurück, die die Sprach- und Granularitätsoptionen widerspiegeln, die während der Initialisierung dieses `Intl.Segmenter`-Objekts berechnet wurden.
+  - : Gibt ein neues Objekt mit Eigenschaften zurück, die die bei der Initialisierung dieses `Intl.Segmenter`-Objekts ermittelten Optionen für Locale und Granularität widerspiegeln.
 - {{jsxref("Intl/Segmenter/segment", "Intl.Segmenter.prototype.segment()")}}
-  - : Gibt eine neue iterierbare [`Segments`](/de/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter/segment/Segments)-Instanz zurück, die die Segmente einer Zeichenkette gemäß der Spracheinstellung und Granularität dieser `Intl.Segmenter`-Instanz darstellt.
+  - : Gibt eine neue iterierbare [`Segments`](/de/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter/segment/Segments)-Instanz zurück, die die Segmente einer Zeichenfolge entsprechend der Locale und Granularität dieser `Intl.Segmenter`-Instanz repräsentiert.
 
 ## Beispiele
 
 ### Grundlegende Verwendung und Unterschied zu String.prototype.split()
 
-Wenn wir [`String.prototype.split(" ")`](/de/docs/Web/JavaScript/Reference/Global_Objects/String/split) verwenden würden, um einen Text in Wörter zu segmentieren, würden wir kein korrektes Ergebnis erhalten, wenn der Sprachraum des Textes keine Leerzeichen zwischen Wörtern verwendet (was für Japanisch, Chinesisch, Thailändisch, Laotisch, Khmer, Myanmar usw. der Fall ist).
+Wenn Sie [`String.prototype.split(" ")`](/de/docs/Web/JavaScript/Reference/Global_Objects/String/split) verwenden, um einen Text in Wörter zu zerlegen, erhalten Sie kein korrektes Ergebnis, wenn die Sprache des Textes keine Leerzeichen zwischen Wörtern verwendet (wie etwa Japanisch, Chinesisch, Thai, Laotisch, Khmer, Birmanisch usw.).
 
 ```js example-bad
 const str = "吾輩は猫である。名前はたぬき。";
@@ -82,5 +82,5 @@ console.table(Array.from(segments));
 
 ## Siehe auch
 
-- [Polyfill von `Intl.Segmenter` in FormatJS](https://formatjs.github.io/docs/polyfills/intl-segmenter/)
+- [Polyfill für `Intl.Segmenter` in FormatJS](https://formatjs.github.io/docs/polyfills/intl-segmenter/)
 - {{jsxref("Intl")}}

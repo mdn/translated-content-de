@@ -3,12 +3,12 @@ title: Date.prototype.toLocaleDateString()
 short-title: toLocaleDateString()
 slug: Web/JavaScript/Reference/Global_Objects/Date/toLocaleDateString
 l10n:
-  sourceCommit: 98972b1f827b7374e28aee591a73044ffd8fb758
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
-Die Methode **`toLocaleDateString()`** von {{jsxref("Date")}}-Instanzen gibt eine Zeichenfolge zurück, die den Datumsteil dieses Datums gemäß den sprachspezifischen Konventionen in der lokalen Zeitzone darstellt. In Implementierungen, die die [`Intl.DateTimeFormat`-API](/de/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat) unterstützen, delegiert diese Methode an `Intl.DateTimeFormat`.
+Die Methode **`toLocaleDateString()`** von {{jsxref("Date")}}-Instanzen gibt einen String zurück, der den Datumsteil dieses Datums gemäß den sprachspezifischen Konventionen in der lokalen Zeitzone darstellt. In Implementierungen, die die [`Intl.DateTimeFormat`-API](/de/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat) unterstützen, delegiert diese Methode an `Intl.DateTimeFormat`.
 
-Bei jedem Aufruf von `toLocaleDateString` muss eine große Datenbank mit Lokalisierungszeichenfolgen durchsucht werden, was potenziell ineffizient ist. Wenn die Methode häufig mit denselben Argumenten aufgerufen wird, ist es besser, ein {{jsxref("Intl.DateTimeFormat")}}-Objekt zu erstellen und dessen Methode {{jsxref("Intl/DateTimeFormat/format", "format()")}} zu verwenden. Ein `DateTimeFormat`-Objekt merkt sich die übergebenen Argumente und kann einen Teil der Datenbank zwischenspeichern, sodass spätere `format`-Aufrufe in einem stärker eingegrenzten Bereich nach Lokalisierungszeichenfolgen suchen können.
+Bei jedem Aufruf von `toLocaleDateString` muss eine große Datenbank mit Lokalisierungsstrings durchsucht werden, was potenziell ineffizient ist. Wenn die Methode häufig mit denselben Argumenten aufgerufen wird, ist es besser, ein {{jsxref("Intl.DateTimeFormat")}}-Objekt zu erstellen und dessen Methode {{jsxref("Intl/DateTimeFormat/format", "format()")}} zu verwenden. Ein `DateTimeFormat`-Objekt merkt sich die übergebenen Argumente und kann einen Teil der Datenbank zwischenspeichern, sodass spätere `format`-Aufrufe die Lokalisierungsstrings in einem enger begrenzten Bereich suchen können.
 
 {{InteractiveExample("JavaScript Demo: Date.prototype.toLocaleDateString()", "taller")}}
 
@@ -22,13 +22,13 @@ const options = {
 };
 
 console.log(event.toLocaleDateString("de-DE", options));
-// Expected output (varies according to local timezone): Donnerstag, 20. Dezember 2012
+// Expected output (varies according to local timezone): "Donnerstag, 20. Dezember 2012"
 
 console.log(event.toLocaleDateString("ar-EG", options));
-// Expected output (varies according to local timezone): الخميس، ٢٠ ديسمبر، ٢٠١٢
+// Expected output (varies according to local timezone): "الخميس، ٢٠ ديسمبر ٢٠١٢"
 
 console.log(event.toLocaleDateString(undefined, options));
-// Expected output (varies according to local timezone and default locale): Thursday, December 20, 2012
+// Expected output (varies according to local timezone and default locale): "Thursday, December 20, 2012"
 ```
 
 ## Syntax
@@ -43,34 +43,34 @@ toLocaleDateString(locales, options)
 
 Mit den Parametern `locales` und `options` lässt sich das Verhalten der Funktion anpassen. Anwendungen können damit festlegen, welche sprachspezifischen Formatierungskonventionen verwendet werden sollen.
 
-In Implementierungen, die die [`Intl.DateTimeFormat`-API](/de/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat) unterstützen, entsprechen diese Parameter genau den Parametern des Konstruktors [`Intl.DateTimeFormat()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat). Implementierungen ohne Unterstützung für `Intl.DateTimeFormat` sollen beide Parameter ignorieren. Welche Locale verwendet wird und welche Form die zurückgegebene Zeichenfolge hat, hängt dann vollständig von der Implementierung ab.
+In Implementierungen, die die [`Intl.DateTimeFormat`-API](/de/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat) unterstützen, entsprechen diese Parameter genau den Parametern des [`Intl.DateTimeFormat()`-Konstruktors](/de/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat). Implementierungen ohne Unterstützung für `Intl.DateTimeFormat` sollen beide Parameter ignorieren. Welche Locale verwendet wird und welche Form der zurückgegebene String hat, hängt dann vollständig von der Implementierung ab.
 
 - `locales` {{optional_inline}}
-  - : Eine Zeichenfolge mit einem {{Glossary("BCP_47_language_tag", "BCP-47-Sprach-Tag")}} oder ein Array solcher Zeichenfolgen. Entspricht dem Parameter [`locales`](/de/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#locales) des Konstruktors `Intl.DateTimeFormat()`.
+  - : Ein String mit einem {{Glossary("BCP_47_language_tag", "BCP-47-Sprachtag")}} oder ein Array solcher Strings. Entspricht dem Parameter [`locales`](/de/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#locales) des `Intl.DateTimeFormat()`-Konstruktors.
 
     In Implementierungen ohne Unterstützung für `Intl.DateTimeFormat` wird dieser Parameter ignoriert. Üblicherweise wird dann die Locale des Hostsystems verwendet.
 
 - `options` {{optional_inline}}
-  - : Ein Objekt zur Anpassung des Ausgabeformats. Entspricht dem Parameter [`options`](/de/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#options) des Konstruktors `Intl.DateTimeFormat()`. Die Option `timeStyle` muss undefined sein, andernfalls wird ein {{jsxref("TypeError")}} ausgelöst. Wenn `weekday`, `year`, `month`, `day` und `dateStyle` alle undefined sind, werden `year`, `month` und `day` auf `"numeric"` gesetzt.
+  - : Ein Objekt zum Anpassen des Ausgabeformats. Entspricht dem Parameter [`options`](/de/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#options) des `Intl.DateTimeFormat()`-Konstruktors. Die Option `timeStyle` muss undefined sein, andernfalls wird ein {{jsxref("TypeError")}} ausgelöst. Wenn `weekday`, `year`, `month`, `day` und `dateStyle` alle undefined sind, werden `year`, `month` und `day` auf `"numeric"` gesetzt.
 
     In Implementierungen ohne Unterstützung für `Intl.DateTimeFormat` wird dieser Parameter ignoriert.
 
-Weitere Einzelheiten zu diesen Parametern und ihrer Verwendung finden Sie unter [Konstruktor `Intl.DateTimeFormat()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat).
+Weitere Einzelheiten zu diesen Parametern und ihrer Verwendung finden Sie unter [`Intl.DateTimeFormat()`-Konstruktor](/de/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat).
 
 ### Rückgabewert
 
-Eine Zeichenfolge, die den Datumsteil des angegebenen Datums gemäß den sprachspezifischen Konventionen darstellt.
+Ein String, der den Datumsteil des angegebenen Datums gemäß sprachspezifischen Konventionen darstellt.
 
 In Implementierungen mit `Intl.DateTimeFormat` entspricht dies `new Intl.DateTimeFormat(locales, options).format(date)`, wobei `options` wie oben beschrieben normalisiert wurde.
 
 > [!NOTE]
-> Meist ist die von `toLocaleDateString()` zurückgegebene Formatierung einheitlich. Die Ausgabe kann jedoch zwischen Implementierungen variieren, selbst bei derselben Locale. Solche Unterschiede sind beabsichtigt und laut Spezifikation zulässig. Die Ausgabe entspricht möglicherweise auch nicht Ihren Erwartungen. Beispielsweise kann die Zeichenfolge geschützte Leerzeichen enthalten oder von bidirektionalen Steuerzeichen umgeben sein. Vergleichen Sie die Ergebnisse von `toLocaleDateString()` daher nicht mit fest codierten Konstanten.
+> Die von `toLocaleDateString()` zurückgegebene Formatierung ist meist konsistent. Die Ausgabe kann sich jedoch zwischen Implementierungen unterscheiden, selbst innerhalb derselben Locale. Solche Unterschiede sind vorgesehen und laut Spezifikation zulässig. Die Ausgabe entspricht möglicherweise auch nicht Ihren Erwartungen. Beispielsweise kann der String geschützte Leerzeichen enthalten oder von bidirektionalen Steuerzeichen umgeben sein. Vergleichen Sie die Ergebnisse von `toLocaleDateString()` daher nicht mit fest codierten Konstanten.
 
 ## Beispiele
 
-### Verwendung von toLocaleDateString()
+### toLocaleDateString() verwenden
 
-Die Verwendung dieser Methode ohne Angabe einer `locale` gibt eine formatierte Zeichenfolge in der Standard-Locale und mit den Standardoptionen zurück.
+Wenn Sie diese Methode ohne Angabe von `locale` verwenden, gibt sie einen formatierten String in der Standard-Locale und mit den Standardoptionen zurück.
 
 ```js
 const date = new Date(Date.UTC(2012, 11, 12, 3, 0, 0));
@@ -83,7 +83,7 @@ console.log(date.toLocaleDateString());
 
 ### Unterstützung für die Parameter locales und options prüfen
 
-Die Parameter `locales` und `options` werden möglicherweise nicht von allen Implementierungen unterstützt, da die Unterstützung der Internationalisierungs-API optional ist und einigen Systemen die erforderlichen Daten fehlen. In Implementierungen ohne Internationalisierungsunterstützung verwendet `toLocaleDateString()` immer die Locale des Systems, die möglicherweise nicht Ihren Anforderungen entspricht. Da jede Implementierung, die die Parameter `locales` und `options` unterstützt, auch die {{jsxref("Intl")}}-API unterstützen muss, können Sie deren Vorhandensein prüfen:
+Die Parameter `locales` und `options` werden möglicherweise nicht von allen Implementierungen unterstützt, da die Unterstützung der Internationalisierungs-API optional ist und manchen Systemen die erforderlichen Daten fehlen können. In Implementierungen ohne Internationalisierungsunterstützung verwendet `toLocaleDateString()` immer die Locale des Systems. Das ist möglicherweise nicht erwünscht. Da jede Implementierung, die die Parameter `locales` und `options` unterstützt, auch die {{jsxref("Intl")}}-API unterstützen muss, können Sie die Unterstützung prüfen, indem Sie feststellen, ob diese API vorhanden ist:
 
 ```js
 function toLocaleDateStringSupportsLocales() {
@@ -95,9 +95,9 @@ function toLocaleDateStringSupportsLocales() {
 }
 ```
 
-### Verwendung von locales
+### locales verwenden
 
-Dieses Beispiel zeigt einige Unterschiede zwischen lokalisierten Datumsformaten. Um das Format der Sprache zu erhalten, die in der Benutzeroberfläche Ihrer Anwendung verwendet wird, geben Sie diese Sprache (und gegebenenfalls einige Ersatzsprachen) über das Argument `locales` an:
+Dieses Beispiel zeigt einige Unterschiede zwischen lokalisierten Datumsformaten. Um das Format der Sprache zu erhalten, die in der Benutzeroberfläche Ihrer Anwendung verwendet wird, geben Sie diese Sprache (und gegebenenfalls einige Ausweichsprachen) über das Argument `locales` an:
 
 ```js
 const date = new Date(Date.UTC(2012, 11, 20, 3, 0, 0));
@@ -136,9 +136,9 @@ console.log(date.toLocaleDateString(["ban", "id"]));
 // "20/12/2012"
 ```
 
-### Verwendung von options
+### options verwenden
 
-Die von `toLocaleDateString()` gelieferten Ergebnisse lassen sich mit dem Parameter `options` anpassen:
+Die von `toLocaleDateString()` gelieferten Ergebnisse können mit dem Parameter `options` angepasst werden:
 
 ```js
 const date = new Date(Date.UTC(2012, 11, 20, 3, 0, 0));

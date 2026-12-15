@@ -3,38 +3,47 @@ title: Intl.Locale.prototype.script
 short-title: script
 slug: Web/JavaScript/Reference/Global_Objects/Intl/Locale/script
 l10n:
-  sourceCommit: ce52c645165d849cbe3bee97c35ee1ad6877ed8e
+  sourceCommit: cd2ae2c77d77edf7ff31c9b331ad45a428c59043
 ---
 
-Die Accessor-Eigenschaft **`script`** von {{jsxref("Intl.Locale")}}-Instanzen gibt die Schrift zurück, mit der die Sprache dieser Locale geschrieben wird.
+Die **`script`**-Zugriffseigenschaft von {{jsxref("Intl.Locale")}}-Instanzen gibt das Schriftsystem zurück, mit dem die Sprache dieser Locale geschrieben wird.
 
 ## Beschreibung
 
-Die Schrift, auch Schriftsystem genannt, ist eines der zentralen Merkmale einer Locale. Sie bezeichnet die Menge von Zeichen oder Glyphen, die zum Schreiben einer bestimmten Sprache verwendet werden. Die mit Englisch verbundene Schrift ist beispielsweise Lateinisch, während Koreanisch üblicherweise mit Hangul geschrieben wird. In vielen Fällen ist die Angabe einer Schrift nicht unbedingt erforderlich, da die Sprache (deren Angabe erforderlich ist) nur in einer einzigen Schrift geschrieben wird. Es gibt jedoch Ausnahmen von dieser Regel. Wenn für eine Sprache mehrere Schriften infrage kommen, ist die Angabe der Schrift wichtig.
+Das Schriftsystem, auch Schrift genannt, ist eines der grundlegenden Merkmale einer Locale. Es bezeichnet die Menge von Zeichen oder Glyphen, mit denen eine bestimmte Sprache geschrieben wird. Beispielsweise wird Englisch in lateinischer Schrift geschrieben, während Koreanisch üblicherweise in Hangul geschrieben wird. In vielen Fällen muss das Schriftsystem nicht ausdrücklich angegeben werden, da die Sprache (die angegeben werden muss) nur in einem einzigen Schriftsystem geschrieben wird. Es gibt jedoch Ausnahmen. Wenn mehrere Schriftsysteme infrage kommen, ist die Angabe wichtig.
 
-Der Wert der Eigenschaft `script` wird beim Erstellen der Instanz festgelegt: entweder durch den Teil des Locale-Identifikators nach `language` oder durch die Option `script` des Konstruktors {{jsxref("Intl/Locale/Locale", "Intl.Locale()")}}. Wenn beides angegeben ist, hat die Option Vorrang. Wenn keines von beiden angegeben ist, hat die Eigenschaft den Wert `undefined`.
+Der Wert der Eigenschaft `script` wird beim Erstellen festgelegt: entweder durch den Teil des Locale-Bezeichners nach `language` oder durch die Option `script` des Konstruktors {{jsxref("Intl/Locale/Locale", "Intl.Locale()")}}. Sind beide vorhanden, hat die Option Vorrang. Ist keiner vorhanden, hat die Eigenschaft den Wert `undefined` (abgesehen von bestimmten Kanonisierungen).
 
 Der Set-Accessor von `script` ist `undefined`. Sie können diese Eigenschaft nicht direkt ändern.
 
 ## Beispiele
 
-Wie andere Locale-Subtags kann die Schrift dem {{jsxref("Intl.Locale")}}-Objekt über den Locale-String oder über ein Konfigurationsobjekt als Argument des Konstruktors hinzugefügt werden.
+Wie andere Locale-Subtags kann das Schriftsystem dem {{jsxref("Intl.Locale")}}-Objekt über den Locale-String oder über ein Konfigurationsobjekt als Argument für den Konstruktor hinzugefügt werden.
 
-### Eine Schrift über den Locale-String hinzufügen
+### Schriftsystem über den Locale-String hinzufügen
 
-Falls eine Schrift angegeben ist, steht sie an zweiter Stelle in einem gültigen Unicode-Sprachidentifikator. Sie kann dem Locale-Identifikator hinzugefügt werden, der an den Konstruktor {{jsxref("Intl/Locale/Locale", "Intl.Locale()")}} übergeben wird. Beachten Sie, dass die Schrift kein erforderlicher Bestandteil eines Locale-Identifikators ist.
+Falls vorhanden, ist das Schriftsystem der zweite Teil eines gültigen Unicode-Sprachbezeichners. Es kann dem anfänglichen Locale-Bezeichner hinzugefügt werden, der an den Konstruktor {{jsxref("Intl/Locale/Locale", "Intl.Locale()")}} übergeben wird. Beachten Sie, dass das Schriftsystem kein erforderlicher Bestandteil eines Locale-Bezeichners ist.
 
 ```js
 const locale = new Intl.Locale("en-Latn-US");
 console.log(locale.script); // "Latn"
 ```
 
-### Eine Schrift über das Konfigurationsobjekt hinzufügen
+### Schriftsystem über das Konfigurationsobjekt hinzufügen
 
-Der Konstruktor {{jsxref("Intl/Locale/Locale", "Intl.Locale()")}} akzeptiert optional ein Konfigurationsobjekt als Argument. Legen Sie dessen Eigenschaft `script` auf die gewünschte Schrift fest und übergeben Sie es anschließend an den Konstruktor.
+Der Konstruktor {{jsxref("Intl/Locale/Locale", "Intl.Locale()")}} akzeptiert optional ein Konfigurationsobjekt als Argument. Setzen Sie dessen Eigenschaft `script` auf das gewünschte Schriftsystem und übergeben Sie das Objekt anschließend an den Konstruktor.
 
 ```js
 const locale = new Intl.Locale("fr-FR", { script: "Latn" });
+console.log(locale.script); // "Latn"
+```
+
+### Schriftsystem durch Kanonisierung hinzufügen
+
+Der ältere Sprach-Tag `sh` für Serbokroatisch wird zu `sr-Latn` kanonisiert (Serbisch in lateinischer Schrift).
+
+```js
+const locale = new Intl.Locale("sh");
 console.log(locale.script); // "Latn"
 ```
 
@@ -49,4 +58,4 @@ console.log(locale.script); // "Latn"
 ## Siehe auch
 
 - {{jsxref("Intl.Locale")}}
-- [Unicode-Subtag für Schriften](https://www.unicode.org/reports/tr35/#unicode_script_subtag_validity) in der Spezifikation der Unicode Locale Data Markup Language
+- [Unicode-Schriftsystem-Subtag](https://www.unicode.org/reports/tr35/#unicode_script_subtag_validity) in der Spezifikation der Unicode Locale Data Markup Language

@@ -3,10 +3,10 @@ title: Object.prototype.toLocaleString()
 short-title: toLocaleString()
 slug: Web/JavaScript/Reference/Global_Objects/Object/toLocaleString
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
-Die **`toLocaleString()`** Methode von {{jsxref("Object")}} Instanzen gibt einen String zurück, der dieses Objekt repräsentiert. Diese Methode soll von abgeleiteten Objekten für lokal-spezifische Zwecke überschrieben werden.
+Die Methode **`toLocaleString()`** von {{jsxref("Object")}}-Instanzen gibt einen String zurück, der dieses Objekt repräsentiert. Abgeleitete Objekte sollen diese Methode überschreiben, um eine gebietsschemaspezifische Darstellung bereitzustellen.
 
 {{InteractiveExample("JavaScript Demo: Object.prototype.toLocaleString()")}}
 
@@ -14,7 +14,7 @@ Die **`toLocaleString()`** Methode von {{jsxref("Object")}} Instanzen gibt einen
 const date = new Date(Date.UTC(2012, 11, 20, 3, 0, 0));
 
 console.log(date.toLocaleString("ar-EG"));
-// Expected output: "٢٠‏/١٢‏/٢٠١٢ ٤:٠٠:٠٠ ص"
+// Expected output (in UTC): "٢٠‏/١٢‏/٢٠١٢، ٣:٠٠:٠٠ ص"
 
 const number = 123456.789;
 
@@ -30,7 +30,7 @@ toLocaleString()
 
 ### Parameter
 
-Keine. Es wird jedoch erwartet, dass alle Objekte, die diese Methode überschreiben, maximal zwei Parameter akzeptieren, die `locales` und `options` entsprechen, wie z.B. {{jsxref("Number.prototype.toLocaleString")}}. Die Parameterpositionen sollten nicht für andere Zwecke verwendet werden.
+Keine. Von allen Objekten, die diese Methode überschreiben, wird jedoch erwartet, dass sie höchstens zwei Parameter akzeptieren, die `locales` und `options` entsprechen, wie etwa bei {{jsxref("Number.prototype.toLocaleString")}}. Die Parameterpositionen sollten nicht für andere Zwecke verwendet werden.
 
 ### Rückgabewert
 
@@ -38,9 +38,9 @@ Der Rückgabewert des Aufrufs von `this.toString()`.
 
 ## Beschreibung
 
-Alle Objekte, die von `Object.prototype` erben (das heißt alle außer [`null`-Prototyp Objekten](/de/docs/Web/JavaScript/Reference/Global_Objects/Object#null-prototype_objects)) erben die `toLocaleString()` Methode. {{jsxref("Object")}}'s `toLocaleString` gibt das Ergebnis des Aufrufs von {{jsxref("Object/toString", "this.toString()")}} zurück.
+Alle Objekte, die von `Object.prototype` erben (also alle außer [Objekten mit `null` als Prototyp](/de/docs/Web/JavaScript/Reference/Global_Objects/Object#null-prototype_objects)), erben die Methode `toLocaleString()`. Die Methode `toLocaleString` von {{jsxref("Object")}} gibt das Ergebnis des Aufrufs von {{jsxref("Object/toString", "this.toString()")}} zurück.
 
-Diese Funktion wird bereitgestellt, um Objekten eine generische `toLocaleString` Methode zu geben, obwohl nicht alle sie nutzen mögen. In der Kernsprache überschreiben diese eingebauten Objekte `toLocaleString`, um lokal-spezifische Formatierungen bereitzustellen:
+Diese Funktion stellt Objekten eine allgemeine Methode `toLocaleString` zur Verfügung, auch wenn nicht alle sie verwenden. In der Kernsprache überschreiben die folgenden integrierten Objekte `toLocaleString`, um eine gebietsschemaspezifische Formatierung bereitzustellen:
 
 - {{jsxref("Array")}}: {{jsxref("Array.prototype.toLocaleString()")}}
 - {{jsxref("Number")}}: {{jsxref("Number.prototype.toLocaleString()")}}
@@ -50,9 +50,9 @@ Diese Funktion wird bereitgestellt, um Objekten eine generische `toLocaleString`
 
 ## Beispiele
 
-### Verwendung der Basis toLocaleString() Methode
+### Verwendung der grundlegenden Methode toLocaleString()
 
-Die Basis `toLocaleString()` Methode ruft einfach `toString()` auf.
+Die grundlegende Methode `toLocaleString()` ruft lediglich `toString()` auf.
 
 ```js
 const obj = {
@@ -63,9 +63,9 @@ const obj = {
 console.log(obj.toLocaleString()); // "My Object"
 ```
 
-### Überschreibung von Array toLocaleString()
+### Überschreibung von toLocaleString() bei Array
 
-{{jsxref("Array.prototype.toLocaleString()")}} wird verwendet, um Array-Werte als String auszugeben, indem die `toLocaleString()` Methode jedes Elements aufgerufen wird und die Ergebnisse mit einem lokal-spezifischen Trennzeichen verbunden werden. Zum Beispiel:
+{{jsxref("Array.prototype.toLocaleString()")}} wird verwendet, um die Werte eines Arrays als String auszugeben. Dazu wird für jedes Element dessen Methode `toLocaleString()` aufgerufen und die Ergebnisse werden mit einem gebietsschemaspezifischen Trennzeichen verbunden. Zum Beispiel:
 
 ```js
 const testArray = [4, 7, 10];
@@ -77,9 +77,9 @@ const euroPrices = testArray.toLocaleString("fr", {
 // "4,00 €,7,00 €,10,00 €"
 ```
 
-### Überschreibung von Date toLocaleString()
+### Überschreibung von toLocaleString() bei Date
 
-{{jsxref("Date.prototype.toLocaleString()")}} wird verwendet, um Datumsanzeigen auszugeben, die für spezifische Lokale besser geeignet sind. Zum Beispiel:
+{{jsxref("Date.prototype.toLocaleString()")}} wird verwendet, um Datumsangaben in einer für bestimmte Gebietsschemas geeigneteren Form auszugeben. Zum Beispiel:
 
 ```js
 const testDate = new Date();
@@ -92,9 +92,9 @@ const frDate = testDate.toLocaleString("fr");
 // "29/05/2020, 18:04:24"
 ```
 
-### Überschreibung von Number toLocaleString()
+### Überschreibung von toLocaleString() bei Number
 
-{{jsxref("Number.prototype.toLocaleString()")}} wird verwendet, um Zahldarstellungen auszugeben, die für spezifische Lokale besser geeignet sind, z.B. mit den richtigen Trennzeichen. Zum Beispiel:
+{{jsxref("Number.prototype.toLocaleString()")}} wird verwendet, um Zahlen in einer für bestimmte Gebietsschemas geeigneteren Form auszugeben, beispielsweise mit den richtigen Trennzeichen. Zum Beispiel:
 
 ```js
 const testNumber = 2901234564;

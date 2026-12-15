@@ -3,10 +3,10 @@ title: Symbol.unscopables
 short-title: unscopables
 slug: Web/JavaScript/Reference/Global_Objects/Symbol/unscopables
 l10n:
-  sourceCommit: a4fcf79b60471db6f148fa4ba36f2cdeafbbeb70
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
-Die statische Dateneigenschaft **`Symbol.unscopables`** repräsentiert das [wohlbekannte Symbol](/de/docs/Web/JavaScript/Reference/Global_Objects/Symbol#well-known_symbols) `Symbol.unscopables`. Die {{jsxref("Statements/with", "with")}}-Anweisung sucht dieses Symbol im Scope-Objekt für eine Eigenschaft auf, die eine Sammlung von Eigenschaften enthält, die nicht innerhalb der `with`-Umgebung zu Bindungen werden sollen.
+Die statische Dateneigenschaft **`Symbol.unscopables`** repräsentiert das [bekannte Symbol](/de/docs/Web/JavaScript/Reference/Global_Objects/Symbol#well-known_symbols) `Symbol.unscopables`. Die {{jsxref("Statements/with", "with")}}-Anweisung sucht auf dem Scope-Objekt nach diesem Symbol. Die zugehörige Eigenschaft enthält eine Sammlung von Eigenschaften, die innerhalb der `with`-Umgebung nicht zu Bindungen werden sollen.
 
 {{InteractiveExample("JavaScript Demo: Symbol.unscopables")}}
 
@@ -21,31 +21,31 @@ object[Symbol.unscopables] = {
 
 with (object) {
   console.log(foo);
-  // Expected output: Error: foo is not defined
+  // Expected output: ReferenceError: foo is not defined
 }
 ```
 
 ## Wert
 
-Das wohlbekannte Symbol `Symbol.unscopables`.
+Das bekannte Symbol `Symbol.unscopables`.
 
 {{js_property_attributes(0, 0, 0)}}
 
 ## Beschreibung
 
-Das `[Symbol.unscopables]`-Symbol (zugänglich über `Symbol.unscopables`) kann auf jedem Objekt definiert werden, um Eigenschaftsnamen davon auszuschließen, als lexikalische Variablen in [`with`](/de/docs/Web/JavaScript/Reference/Statements/with)-Umgebungsbindungen exponiert zu werden. Beachten Sie, dass bei Verwendung des [Strict Mode](/de/docs/Web/JavaScript/Reference/Strict_mode) `with`-Anweisungen nicht verfügbar sind und dieses Symbol wahrscheinlich nicht benötigt wird.
+Das Symbol `[Symbol.unscopables]` (zugänglich über `Symbol.unscopables`) kann auf jedem Objekt definiert werden, um zu verhindern, dass Eigenschaftsnamen als lexikalische Variablen in Bindungen einer [`with`](/de/docs/Web/JavaScript/Reference/Statements/with)-Umgebung verfügbar werden. Beachten Sie, dass `with`-Anweisungen im [Strict Mode](/de/docs/Web/JavaScript/Reference/Strict_mode) nicht verfügbar sind und dieses Symbol dort wahrscheinlich nicht benötigt wird.
 
-Wenn eine Eigenschaft des `[Symbol.unscopables]`-Objekts auf `true` (oder jeden {{Glossary("Truthy", "truthy")}} Wert) gesetzt wird, wird die entsprechende Eigenschaft des `with`-Scope-Objekts _unscopable_ und wird daher nicht in den `with`-Body-Scope eingeführt. Wenn eine Eigenschaft auf `false` (oder jeden {{Glossary("Falsy", "falsy")}} Wert) gesetzt wird, wird sie _scopable_ und erscheint somit als Variable im lexikalischen Scope.
+Wenn Sie eine Eigenschaft des `[Symbol.unscopables]`-Objekts auf `true` (oder einen anderen {{Glossary("Truthy", "Truthy-Wert")}}) setzen, wird die entsprechende Eigenschaft des `with`-Scope-Objekts vom Scope ausgeschlossen und somit nicht in den Scope des `with`-Anweisungsblocks aufgenommen. Wenn Sie eine Eigenschaft auf `false` (oder einen anderen {{Glossary("Falsy", "Falsy-Wert")}}) setzen, bleibt sie im Scope verfügbar und erscheint als lexikalische Variable.
 
-Wenn entschieden wird, ob `x` unscopable ist, wird die gesamte Prototypkette der `[Symbol.unscopables]`-Eigenschaft nach einer Eigenschaft namens `x` durchsucht. Das bedeutet, wenn Sie `[Symbol.unscopables]` als einfaches Objekt deklariert haben, würden `Object.prototype`-Eigenschaften wie [`toString`](/de/docs/Web/JavaScript/Reference/Global_Objects/Object/toString) ebenfalls unscopable werden, was bei Legacy-Code, der davon ausgeht, dass diese Eigenschaften normalerweise gescopet sind, zu Rückwärtskompatibilitätsproblemen führen könnte (siehe [ein Beispiel unten](#avoid_using_a_non-null-prototype_object_as_symbol.unscopables)). Es wird empfohlen, die benutzerdefinierte `[Symbol.unscopables]`-Eigenschaft so zu gestalten, dass sie `null` als Prototyp hat, wie es bei [`Array.prototype[Symbol.unscopables]`](/de/docs/Web/JavaScript/Reference/Global_Objects/Array/Symbol.unscopables) der Fall ist.
+Bei der Entscheidung, ob `x` vom Scope ausgeschlossen ist, wird die gesamte Prototypkette der Eigenschaft `[Symbol.unscopables]` nach einer Eigenschaft namens `x` durchsucht. Wenn Sie `[Symbol.unscopables]` als einfaches Objekt deklarieren, würden daher auch Eigenschaften von `Object.prototype` wie [`toString`](/de/docs/Web/JavaScript/Reference/Global_Objects/Object/toString) vom Scope ausgeschlossen. Das kann zu Abwärtsinkompatibilität mit älterem Code führen, der davon ausgeht, dass diese Eigenschaften normalerweise im Scope verfügbar sind (siehe [das folgende Beispiel](#avoid_using_a_non-null-prototype_object_as_symbol.unscopables)). Es empfiehlt sich, für Ihre eigene `[Symbol.unscopables]`-Eigenschaft `null` als Prototyp zu verwenden, wie es bei [`Array.prototype[Symbol.unscopables]`](/de/docs/Web/JavaScript/Reference/Global_Objects/Array/Symbol.unscopables) der Fall ist.
 
-Dieses Protokoll wird auch von DOM-APIs genutzt, wie z.B. [`Element.prototype.append()`](/de/docs/Web/API/Element/append).
+Dieses Protokoll wird auch von DOM-APIs wie [`Element.prototype.append()`](/de/docs/Web/API/Element/append) verwendet.
 
 ## Beispiele
 
-### Scoping in with-Anweisungen
+### Scope in `with`-Anweisungen
 
-Der folgende Code funktioniert in ES5 und darunter einwandfrei. In ECMAScript 2015 wurde jedoch die Methode {{jsxref("Array.prototype.values()")}} eingeführt. Das bedeutet, dass innerhalb einer `with`-Umgebung "values" nun die Methode `Array.prototype.values()` wäre und nicht die Variable außerhalb der `with`-Anweisung.
+Der folgende Code funktioniert in ES5 und älteren Versionen problemlos. In ECMAScript 2015 wurde jedoch die Methode {{jsxref("Array.prototype.values()")}} eingeführt. Dadurch würde „values“ innerhalb einer `with`-Umgebung nun auf die Methode `Array.prototype.values()` verweisen und nicht mehr auf die Variable außerhalb der `with`-Anweisung.
 
 ```js
 var values = [];
@@ -58,11 +58,11 @@ with (values) {
 }
 ```
 
-Der Code, der `with (values)` enthält, führte dazu, dass einige Websites in Firefox nicht mehr funktionierten, als `Array.prototype.values()` hinzugefügt wurde ([Firefox Bug 883914](https://bugzil.la/883914)). Darüber hinaus impliziert dies, dass jede zukünftige Hinzufügung einer Array-Methode möglicherweise zu einer Unterbrechung führt, wenn dies implizit den `with`-Scope ändert. Daher wurde das `[Symbol.unscopables]`-Symbol eingeführt und in `Array` als [`Array.prototype[Symbol.unscopables]`](/de/docs/Web/JavaScript/Reference/Global_Objects/Array/Symbol.unscopables) implementiert, um zu verhindern, dass einige der Array-Methoden in die `with`-Anweisung gescopet werden.
+Als `Array.prototype.values()` hinzugefügt wurde, führte Code mit `with (values)` auf einigen Websites in Firefox zu Fehlfunktionen ([Firefox-Bug 883914](https://bugzil.la/883914)). Daraus folgt außerdem, dass jede künftig hinzugefügte Array-Methode bestehenden Code beeinträchtigen könnte, wenn sie den `with`-Scope implizit verändert. Deshalb wurde das Symbol `[Symbol.unscopables]` eingeführt und auf `Array` als [`Array.prototype[Symbol.unscopables]`](/de/docs/Web/JavaScript/Reference/Global_Objects/Array/Symbol.unscopables) implementiert. Es verhindert, dass bestimmte Array-Methoden in den Scope der `with`-Anweisung aufgenommen werden.
 
-### Unscopables in Objekten
+### Vom Scope ausgeschlossene Eigenschaften in Objekten
 
-Sie können auch `[Symbol.unscopables]` für Ihre eigenen Objekte festlegen.
+Sie können `[Symbol.unscopables]` auch für Ihre eigenen Objekte festlegen.
 
 ```js
 const obj = {
@@ -89,9 +89,9 @@ with (obj) {
 }
 ```
 
-### Verwenden eines Nicht-Null-Prototyp-Objekts als `[Symbol.unscopables]` vermeiden
+### Vermeiden Sie Objekte mit einem Prototyp ungleich `null` als `[Symbol.unscopables]`
 
-Deklarieren von `[Symbol.unscopables]` als einfaches Objekt ohne Eliminierung seines Prototyps kann subtile Fehler verursachen. Betrachten Sie den folgenden Code, der vor `[Symbol.unscopables]` funktioniert:
+Wenn Sie `[Symbol.unscopables]` als einfaches Objekt deklarieren, ohne dessen Prototyp zu entfernen, kann dies zu schwer erkennbaren Fehlern führen. Betrachten Sie den folgenden Code, der vor der Einführung von `[Symbol.unscopables]` funktionierte:
 
 ```js
 const character = {
@@ -106,7 +106,7 @@ with (character) {
 }
 ```
 
-Um die Rückwärtskompatibilität zu bewahren, haben Sie sich entschieden, eine `[Symbol.unscopables]`-Eigenschaft hinzuzufügen, wenn Sie weitere Eigenschaften zu `character` hinzufügen. Sie tun dies vielleicht naiv so:
+Um die Abwärtskompatibilität zu erhalten, fügen Sie beim Hinzufügen weiterer Eigenschaften zu `character` eine `[Symbol.unscopables]`-Eigenschaft hinzu. Naheliegend wäre folgende Vorgehensweise:
 
 ```js example-bad
 const character = {
@@ -122,7 +122,7 @@ const character = {
 };
 ```
 
-Der obige Code funktioniert nun jedoch nicht mehr:
+Dadurch funktioniert der obige Code jedoch nicht mehr:
 
 ```js
 with (character) {
@@ -130,9 +130,9 @@ with (character) {
 }
 ```
 
-Dies liegt daran, dass bei der Suche nach `character[Symbol.unscopables].toString` [`Object.prototype.toString()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Object/toString) zurückgegeben wird, was ein truthy Wert ist, und damit stellt der `toString()`-Aufruf in der `with()`-Anweisung auf `globalThis.toString()` um — und weil es ohne ein [`this`](/de/docs/Web/JavaScript/Reference/Operators/this) aufgerufen wird, ist `this` `undefined`, was `[object Undefined]` zurückgibt.
+Der Grund: Die Suche nach `character[Symbol.unscopables].toString` liefert [`Object.prototype.toString()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Object/toString) zurück. Dies ist ein Truthy-Wert, sodass der Aufruf von `toString()` in der `with()`-Anweisung stattdessen auf `globalThis.toString()` verweist. Da der Aufruf ohne ein [`this`](/de/docs/Web/JavaScript/Reference/Operators/this) erfolgt, ist `this` gleich `undefined`, und der Aufruf gibt `[object Undefined]` zurück.
 
-Selbst wenn die Methode nicht von `character` überschrieben wird, wird durch Unscopable-Machen der Wert von `this` geändert.
+Selbst wenn `character` die Methode nicht überschreibt, ändert ihr Ausschluss aus dem Scope den Wert von `this`.
 
 ```js
 const proto = {};
@@ -150,7 +150,7 @@ with (proto) {
 }
 ```
 
-Um dies zu beheben, stellen Sie immer sicher, dass `[Symbol.unscopables]` nur die Eigenschaften enthält, die Sie unscopable haben möchten, ohne `Object.prototype`-Eigenschaften.
+Stellen Sie daher stets sicher, dass `[Symbol.unscopables]` nur die Eigenschaften enthält, die Sie vom Scope ausschließen möchten, und keine Eigenschaften von `Object.prototype`.
 
 ```js example-good
 const character = {

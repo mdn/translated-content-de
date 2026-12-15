@@ -1,25 +1,25 @@
 ---
-title: Boolean() Konstruktor
+title: Boolean()-Konstruktor
 short-title: Boolean()
 slug: Web/JavaScript/Reference/Global_Objects/Boolean/Boolean
 l10n:
-  sourceCommit: 544b843570cb08d1474cfc5ec03ffb9f4edc0166
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
-Der **`Boolean()`**-Konstruktor erzeugt {{jsxref("Boolean")}}-Objekte. Wenn er als Funktion aufgerufen wird, gibt er primitive Werte des Typs Boolean zurück.
+Der **`Boolean()`**-Konstruktor erstellt {{jsxref("Boolean")}}-Objekte. Wird er als Funktion aufgerufen, gibt er primitive Werte des Typs Boolean zurück.
 
 {{InteractiveExample("JavaScript Demo: Boolean() constructor")}}
 
 ```js interactive-example
 const flag = new Boolean();
 console.log(typeof flag);
-// Expected output: object
+// Expected output: "object"
 console.log(flag === false);
 // Expected output: false
 
 const flag2 = Boolean();
 console.log(typeof flag2);
-// Expected output: boolean
+// Expected output: "boolean"
 console.log(flag2 === false);
 // Expected output: true
 ```
@@ -32,7 +32,7 @@ Boolean(value)
 ```
 
 > [!NOTE]
-> `Boolean()` kann mit oder ohne [`new`](/de/docs/Web/JavaScript/Reference/Operators/new) aufgerufen werden, jedoch mit unterschiedlichen Effekten. Siehe [Rückgabewert](#rückgabewert).
+> `Boolean()` kann mit oder ohne [`new`](/de/docs/Web/JavaScript/Reference/Operators/new) aufgerufen werden, allerdings mit unterschiedlicher Wirkung. Siehe [Rückgabewert](#rückgabewert).
 
 ### Parameter
 
@@ -41,23 +41,23 @@ Boolean(value)
 
 ### Rückgabewert
 
-Wenn `Boolean()` als Funktion aufgerufen wird (ohne [`new`](/de/docs/Web/JavaScript/Reference/Operators/new)), wird `value` [in einen booleschen primitiven Wert umgewandelt](/de/docs/Web/JavaScript/Reference/Global_Objects/Boolean#boolean_coercion).
+Wird `Boolean()` als Funktion aufgerufen (ohne [`new`](/de/docs/Web/JavaScript/Reference/Operators/new)), gibt sie `value` [in einen primitiven booleschen Wert umgewandelt](/de/docs/Web/JavaScript/Reference/Global_Objects/Boolean#boolean_coercion) zurück.
 
-Wenn `Boolean()` als Konstruktor (mit `new`) aufgerufen wird, wird `value` in einen booleschen primitiven Wert umgewandelt und gibt ein umgebendes {{jsxref("Boolean")}}-Objekt zurück, welches **kein** primitiver Wert ist.
+Wird `Boolean()` als Konstruktor aufgerufen (mit `new`), wandelt er `value` in einen primitiven booleschen Wert um und gibt ein umhüllendes {{jsxref("Boolean")}}-Objekt zurück, das **kein** primitiver Wert ist.
 
 > [!WARNING]
-> Sie sollten `Boolean` als Konstruktor selten verwenden.
+> Sie sollten `Boolean` nur selten als Konstruktor verwenden.
 
 ## Beschreibung
 
-Der Wert, der als erster Parameter übergeben wird, wird [in einen booleschen Wert konvertiert](/de/docs/Web/JavaScript/Reference/Global_Objects/Boolean#boolean_coercion). Wenn der Wert weggelassen wird oder `0`, `-0`, `0n`, [`null`](/de/docs/Web/JavaScript/Reference/Operators/null), `false`, {{jsxref("NaN")}}, {{jsxref("undefined")}} oder der leere String (`""`) ist, dann hat das Objekt einen Anfangswert von `false`. Alle anderen Werte, einschließlich jedes Objekts, ein leeres Array (`[]`) oder der String `"false"`, erzeugen ein Objekt mit einem Anfangswert von `true`.
+Der als erster Parameter übergebene Wert wird [in einen booleschen Wert umgewandelt](/de/docs/Web/JavaScript/Reference/Global_Objects/Boolean#boolean_coercion). Wenn der Wert fehlt oder `0`, `-0`, `0n`, [`null`](/de/docs/Web/JavaScript/Reference/Operators/null), `false`, {{jsxref("NaN")}}, {{jsxref("undefined")}} oder die leere Zeichenfolge (`""`) ist, hat das Objekt den Anfangswert `false`. Alle anderen Werte, darunter jedes Objekt, ein leeres Array (`[]`) oder die Zeichenfolge `"false"`, erzeugen ein Objekt mit dem Anfangswert `true`.
 
 > [!NOTE]
-> Wenn die nicht standardmäßige Eigenschaft [`document.all`](/de/docs/Web/API/Document/all) als Argument für diesen Konstruktor verwendet wird, ist das Ergebnis ein `Boolean`-Objekt mit dem Wert `false`. Diese Eigenschaft ist veraltet und nicht standardisiert und sollte nicht verwendet werden.
+> Wenn die nicht standardisierte Eigenschaft [`document.all`](/de/docs/Web/API/Document/all) als Argument für diesen Konstruktor verwendet wird, ist das Ergebnis ein `Boolean`-Objekt mit dem Wert `false`. Diese Eigenschaft ist veraltet und nicht standardisiert und sollte nicht verwendet werden.
 
 ## Beispiele
 
-### Erstellen von Boolean-Objekten mit einem Anfangswert von false
+### `Boolean`-Objekte mit dem Anfangswert `false` erstellen
 
 ```js
 const bZero = new Boolean(0);
@@ -69,9 +69,9 @@ typeof bfalse; // "object"
 Boolean(bfalse); // true
 ```
 
-Beachten Sie, dass die Umwandlung eines `Boolean`-Objekts in einen primitiven Wert mit `Boolean()` immer `true` ergibt, selbst wenn das Objekt einen Wert von `false` enthält. Daher wird stets empfohlen, die Erstellung von `Boolean`-Wrapper-Objekten zu vermeiden.
+Beachten Sie, dass die Umwandlung eines `Boolean`-Objekts in einen primitiven Wert mit `Boolean()` immer `true` ergibt, selbst wenn das Objekt den Wert `false` enthält. Daher sollten Sie die Erstellung von `Boolean`-Wrapper-Objekten stets vermeiden.
 
-Wenn Sie den primitiven Wert aus dem Wrapper-Objekt extrahieren müssen, verwenden Sie stattdessen die [`valueOf()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Boolean/valueOf)-Methode des Objekts und nicht die `Boolean()`-Funktion.
+Wenn Sie den primitiven Wert aus dem Wrapper-Objekt entnehmen müssen, verwenden Sie statt der Funktion `Boolean()` die Methode [`valueOf()`](/de/docs/Web/JavaScript/Reference/Global_Objects/Boolean/valueOf) des Objekts.
 
 ```js
 const bfalse = new Boolean(false);
@@ -79,7 +79,7 @@ const bfalse = new Boolean(false);
 bfalse.valueOf(); // false
 ```
 
-### Erstellen von `Boolean`-Objekten mit einem Anfangswert von `true`
+### `Boolean`-Objekte mit dem Anfangswert `true` erstellen
 
 ```js
 const btrue = new Boolean(true);
@@ -100,4 +100,4 @@ const bObjProto = new Boolean({});
 
 ## Siehe auch
 
-- {{Glossary("Boolean", "Boolean")}}
+- {{Glossary("Boolean", "Boolescher Wert")}}

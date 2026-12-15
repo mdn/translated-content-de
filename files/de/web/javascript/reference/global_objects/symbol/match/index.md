@@ -3,10 +3,10 @@ title: Symbol.match
 short-title: match
 slug: Web/JavaScript/Reference/Global_Objects/Symbol/match
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
-Die statische Dateneigenschaft **`Symbol.match`** repräsentiert das [bekannte Symbol](/de/docs/Web/JavaScript/Reference/Global_Objects/Symbol#well-known_symbols) `Symbol.match`. Die Methode {{jsxref("String.prototype.match()")}} sucht in ihrem ersten Argument nach diesem Symbol, um die Methode zu finden, mit der eine Eingabezeichenfolge mit dem aktuellen Objekt abgeglichen wird. Dieses Symbol wird auch verwendet, um zu bestimmen, ob ein Objekt [als regulärer Ausdruck behandelt werden soll](/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp#special_handling_for_regexes).
+Die statische Dateneigenschaft **`Symbol.match`** repräsentiert das [bekannte Symbol](/de/docs/Web/JavaScript/Reference/Global_Objects/Symbol#well-known_symbols) `Symbol.match`. Die Methode {{jsxref("String.prototype.match()")}} sucht auf ihrem ersten Argument nach diesem Symbol, um die Methode zu finden, mit der eine Eingabezeichenfolge mit dem aktuellen Objekt abgeglichen wird. Dieses Symbol wird auch verwendet, um zu bestimmen, ob ein Objekt [als regulärer Ausdruck behandelt werden soll](/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp#special_handling_for_regexes).
 
 Weitere Informationen finden Sie unter [`RegExp.prototype[Symbol.match]()`](/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.match) und {{jsxref("String.prototype.match()")}}.
 
@@ -15,9 +15,9 @@ Weitere Informationen finden Sie unter [`RegExp.prototype[Symbol.match]()`](/de/
 ```js interactive-example
 const regexp = /foo/;
 // console.log('/foo/'.startsWith(regexp));
-// Expected output (Chrome): Error: First argument to String.prototype.startsWith must not be a regular expression
-// Expected output (Firefox): Error: Invalid type: first can't be a Regular Expression
-// Expected output (Safari): Error: Argument to String.prototype.startsWith cannot be a RegExp
+// Expected output (Chrome): TypeError: First argument to String.prototype.startsWith must not be a regular expression
+// Expected output (Firefox): TypeError: Invalid type: first can't be a Regular Expression
+// Expected output (Safari): TypeError: Argument to String.prototype.startsWith cannot be a RegExp
 
 regexp[Symbol.match] = false;
 
@@ -36,7 +36,7 @@ Das bekannte Symbol `Symbol.match`.
 
 ## Beschreibung
 
-Diese Funktion wird auch verwendet, um [Objekte mit dem Verhalten regulärer Ausdrücke zu erkennen](/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp#special_handling_for_regexes). Beispielsweise prüfen die Methoden {{jsxref("String.prototype.startsWith()")}}, {{jsxref("String.prototype.endsWith()")}} und {{jsxref("String.prototype.includes()")}}, ob ihr erstes Argument ein regulärer Ausdruck ist, und lösen in diesem Fall einen {{jsxref("TypeError")}} aus. Wenn das Symbol `match` auf `false` (oder einen {{Glossary("Falsy", "Falsy-Wert")}} außer `undefined`) gesetzt ist, zeigt dies an, dass das Objekt nicht als regulärer Ausdruck verwendet werden soll.
+Diese Funktion wird auch verwendet, um festzustellen, [ob sich Objekte wie reguläre Ausdrücke verhalten](/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp#special_handling_for_regexes). Beispielsweise prüfen die Methoden {{jsxref("String.prototype.startsWith()")}}, {{jsxref("String.prototype.endsWith()")}} und {{jsxref("String.prototype.includes()")}}, ob ihr erstes Argument ein regulärer Ausdruck ist, und lösen in diesem Fall einen {{jsxref("TypeError")}} aus. Wenn das Symbol `match` hingegen auf `false` (oder einen anderen {{Glossary("Falsy", "Falsy-Wert")}} außer `undefined`) gesetzt ist, zeigt dies an, dass das Objekt nicht als regulärer Ausdruck verwendet werden soll.
 
 ## Beispiele
 
@@ -51,7 +51,7 @@ Der folgende Code löst einen {{jsxref("TypeError")}} aus:
 // and Symbol.match is not modified.
 ```
 
-Wenn Sie jedoch `Symbol.match` auf `false` setzen, wird das Objekt [nicht als regulärer Ausdruck betrachtet](/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp#special_handling_for_regexes). Die Methoden `startsWith` und `endsWith` lösen deshalb keinen `TypeError` aus.
+Wenn Sie jedoch `Symbol.match` auf `false` setzen, wird das Objekt [nicht als regulärer Ausdruck betrachtet](/de/docs/Web/JavaScript/Reference/Global_Objects/RegExp#special_handling_for_regexes). Daher lösen die Methoden `startsWith` und `endsWith` keinen `TypeError` aus.
 
 ```js
 const re = /foo/;

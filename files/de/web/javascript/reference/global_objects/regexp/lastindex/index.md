@@ -3,10 +3,10 @@ title: "RegExp: lastIndex"
 short-title: lastIndex
 slug: Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex
 l10n:
-  sourceCommit: cd22b9f18cf2450c0cc488379b8b780f0f343397
+  sourceCommit: e410d71bf40d25c290f03434cc9eb656a3451348
 ---
 
-Die **`lastIndex`** Dateneigenschaft einer {{jsxref("RegExp")}}-Instanz gibt den Index an, an dem die nächste Übereinstimmung beginnen soll.
+Die Dateneigenschaft **`lastIndex`** einer {{jsxref("RegExp")}}-Instanz gibt den Index an, an dem die Suche nach der nächsten Übereinstimmung beginnt.
 
 {{InteractiveExample("JavaScript Demo: RegExp: lastIndex")}}
 
@@ -27,52 +27,52 @@ console.log(regex.lastIndex);
 
 ## Wert
 
-Eine nicht-negative Ganzzahl.
+Eine nicht negative Ganzzahl.
 
 {{js_property_attributes(1, 0, 0)}}
 
 ## Beschreibung
 
-Diese Eigenschaft wird nur gesetzt, wenn die RegExp-Instanz das `g`-Flag für eine globale Suche oder das `y`-Flag für eine klebrige Suche verwendet hat. Folgende Regeln gelten, wenn {{jsxref("RegExp/exec", "exec()")}} auf einer bestimmten Eingabe aufgerufen wird:
+Diese Eigenschaft wird nur gesetzt, wenn die Instanz des regulären Ausdrucks das `g`-Flag für eine globale Suche oder das `y`-Flag für eine Sticky-Suche verwendet. Wenn {{jsxref("RegExp/exec", "exec()")}} für eine bestimmte Eingabe aufgerufen wird, gelten die folgenden Regeln:
 
-- Wenn `lastIndex` größer als die Länge der Eingabe ist, wird `exec()` keine Übereinstimmung finden, und `lastIndex` wird auf 0 gesetzt.
-- Wenn `lastIndex` gleich oder kleiner als die Länge der Eingabe ist, wird `exec()` versuchen, die Eingabe ab `lastIndex` zu matchen.
-  - Wenn `exec()` eine Übereinstimmung findet, wird `lastIndex` auf die Position des Endes des übereinstimmenden Strings in der Eingabe gesetzt.
+- Wenn `lastIndex` größer als die Länge der Eingabe ist, findet `exec()` keine Übereinstimmung und `lastIndex` wird auf 0 gesetzt.
+- Wenn `lastIndex` kleiner oder gleich der Länge der Eingabe ist, versucht `exec()`, ab `lastIndex` eine Übereinstimmung in der Eingabe zu finden.
+  - Wenn `exec()` eine Übereinstimmung findet, wird `lastIndex` auf die Position nach dem Ende der übereinstimmenden Zeichenfolge in der Eingabe gesetzt.
   - Wenn `exec()` keine Übereinstimmung findet, wird `lastIndex` auf 0 gesetzt.
 
-Andere regex-bezogene Methoden wie {{jsxref("RegExp.prototype.test()")}}, {{jsxref("String.prototype.match()")}}, {{jsxref("String.prototype.replace()")}} usw. rufen `exec()` im Hintergrund auf und haben daher unterschiedliche Auswirkungen auf `lastIndex`. Siehe die entsprechenden Seiten für Details.
+Andere Methoden für reguläre Ausdrücke, etwa {{jsxref("RegExp.prototype.test()")}}, {{jsxref("String.prototype.match()")}} und {{jsxref("String.prototype.replace()")}}, rufen intern `exec()` auf und haben daher unterschiedliche Auswirkungen auf `lastIndex`. Einzelheiten finden Sie auf den jeweiligen Seiten.
 
 ## Beispiele
 
-### Verwendung von lastIndex
+### lastIndex verwenden
 
-Betrachten Sie die folgende Befehlsequenz:
+Betrachten Sie die folgende Abfolge von Anweisungen:
 
 ```js
 const re = /(hi)?/g;
 ```
 
-Übereinstimmungen mit dem leeren String.
+Findet eine Übereinstimmung mit der leeren Zeichenfolge.
 
 ```js
 console.log(re.exec("hi"));
 console.log(re.lastIndex);
 ```
 
-Gibt `["hi", "hi"]` zurück, mit `lastIndex` gleich 2.
+Gibt `["hi", "hi"]` zurück, wobei `lastIndex` gleich 2 ist.
 
 ```js
 console.log(re.exec("hi"));
 console.log(re.lastIndex);
 ```
 
-Gibt `["", undefined]` zurück, ein leeres Array, dessen nulltes Element der übereinstimmende String ist. In diesem Fall der leere String, da `lastIndex` 2 war (und immer noch 2 ist) und `hi` eine Länge von 2 hat.
+Gibt `["", undefined]` zurück, wobei die Übereinstimmung an Index 0 die leere Zeichenfolge ist. Das liegt daran, dass `lastIndex` gleich 2 war (und weiterhin 2 ist) und `hi` die Länge 2 hat.
 
-### Verwendung von lastIndex mit sticky Regexen
+### lastIndex mit Sticky-RegExps verwenden
 
-Die `lastIndex` Eigenschaft ist beschreibbar. Sie können sie setzen, damit der Regex die nächste Suche an einem bestimmten Index beginnt.
+Die Eigenschaft `lastIndex` ist schreibbar. Sie können sie setzen, damit der reguläre Ausdruck seine nächste Suche an einem bestimmten Index beginnt.
 
-Das `y`-Flag erfordert fast immer das Setzen von `lastIndex`. Es matcht immer genau bei `lastIndex` und versucht keine späteren Positionen. Dies ist normalerweise nützlich für das Schreiben von Parsern, wenn Sie Token nur an der aktuellen Position matchen möchten.
+Beim `y`-Flag muss `lastIndex` fast immer gesetzt werden. Eine Übereinstimmung wird ausschließlich an `lastIndex` gesucht, nicht an späteren Positionen. Dies ist in der Regel beim Schreiben von Parsern nützlich, wenn Tokens nur an der aktuellen Position erkannt werden sollen.
 
 ```js
 const stringPattern = /"[^"]*"/y;
@@ -85,9 +85,9 @@ stringPattern.lastIndex = 16;
 console.log(stringPattern.exec(input)); // ['"Hello world"']
 ```
 
-### Zurücksetzen von lastIndex
+### lastIndex zurücksetzen
 
-Das `g`-Flag profitiert ebenfalls vom Setzen von `lastIndex`. Ein häufiger Anwendungsfall ist, wenn der String während einer globalen Suche in der Mitte modifiziert wird. In diesem Fall könnten wir ein bestimmtes Match verpassen, wenn der String verkürzt wird. Wir können dies vermeiden, indem wir `lastIndex` zurückspulen.
+Auch beim `g`-Flag ist es nützlich, `lastIndex` zu setzen. Ein häufiger Anwendungsfall ist die Änderung der Zeichenfolge während einer globalen Suche. Wird die Zeichenfolge dabei verkürzt, kann eine bestimmte Übereinstimmung übersehen werden. Das lässt sich vermeiden, indem `lastIndex` zurückgesetzt wird.
 
 ```js
 const mdLinkPattern = /\[[^[\]]+\]\((?<link>[^()\s]+)\)/dg;
@@ -120,14 +120,14 @@ console.log(
 ); // [`ServiceWorker`](/en-us/web/api/serviceworker) and [`SharedWorker`](/en-us/web/api/sharedworker)
 ```
 
-Versuchen Sie, die Zeile `mdLinkPattern.lastIndex += resolvedLink.length - originalLink.length` zu löschen und das zweite Beispiel auszuführen. Sie werden feststellen, dass der zweite Link nicht korrekt ersetzt wird, da `lastIndex` nach der Verkürzung des Strings bereits über den Index des Links hinausgeht.
+Versuchen Sie, die Zeile `mdLinkPattern.lastIndex += resolvedLink.length - originalLink.length` zu löschen und das zweite Beispiel auszuführen. Sie werden feststellen, dass der zweite Link nicht korrekt ersetzt wird: Nach dem Kürzen der Zeichenfolge liegt `lastIndex` bereits hinter dem Index des Links.
 
 > [!WARNING]
-> Dieses Beispiel dient nur zur Veranschaulichung. Um mit Markdown umzugehen, sollten Sie wahrscheinlich eine Parsing-Bibliothek anstelle von Regex verwenden.
+> Dieses Beispiel dient nur zur Veranschaulichung. Um Markdown zu verarbeiten, sollten Sie statt eines regulären Ausdrucks nach Möglichkeit eine Parsing-Bibliothek verwenden.
 
-### Suche optimieren
+### Die Suche optimieren
 
-Sie können die Suche optimieren, indem Sie `lastIndex` an einen Punkt setzen, an dem frühere mögliche Vorkommen ignoriert werden können. Zum Beispiel, anstatt dies zu tun:
+Sie können die Suche optimieren, indem Sie `lastIndex` auf eine Position setzen, vor der mögliche Übereinstimmungen ignoriert werden können. Statt beispielsweise Folgendes zu verwenden:
 
 ```js
 const stringPattern = /"[^"]*"/g;
@@ -137,24 +137,24 @@ const input = `const message = "Hello " + "world";`;
 let offset = 26;
 const remainingInput = input.slice(offset);
 const nextString = stringPattern.exec(remainingInput);
-console.log(nextString[0]); // "world"
-offset += nextString.index + nextString.length;
+console.log(nextString[0]); // '"world"'
+offset += nextString.index + nextString[0].length;
 ```
 
-Betrachten Sie dies:
+können Sie Folgendes verwenden:
 
 ```js
 stringPattern.lastIndex = offset;
-const nextString = stringPattern.exec(remainingInput);
-console.log(nextString[0]); // "world"
+const nextString = stringPattern.exec(input);
+console.log(nextString[0]); // '"world"'
 offset = stringPattern.lastIndex;
 ```
 
-Dies ist potenziell leistungsfähiger, da wir das Zerteilen des Strings vermeiden.
+Dies ist potenziell performanter, da kein Teilstück der Zeichenfolge erstellt werden muss.
 
-### Nebeneffekte vermeiden
+### Seiteneffekte vermeiden
 
-Die Nebeneffekte, die durch `exec()` verursacht werden, können verwirrend sein, besonders wenn die Eingabe für jedes `exec()` unterschiedlich ist.
+Die von `exec()` verursachten Seiteneffekte können verwirrend sein, insbesondere wenn bei jedem Aufruf von `exec()` eine andere Eingabe verwendet wird.
 
 ```js
 const re = /foo/g;
@@ -162,7 +162,7 @@ console.log(re.test("foo bar")); // true
 console.log(re.test("foo baz")); // false, because lastIndex is non-zero
 ```
 
-Dies ist noch verwirrender, wenn Sie `lastIndex` von Hand modifizieren. Um die Nebeneffekte einzudämmen, denken Sie daran, `lastIndex` nach jeder vollständig verarbeiteten Eingabe zurückzusetzen.
+Noch verwirrender wird es, wenn Sie `lastIndex` manuell ändern. Um die Seiteneffekte zu begrenzen, sollten Sie `lastIndex` zurücksetzen, nachdem eine Eingabe vollständig verarbeitet wurde.
 
 ```js
 const re = /foo/g;
@@ -171,7 +171,7 @@ re.lastIndex = 0;
 console.log(re.test("foo baz")); // true
 ```
 
-Mit etwas Abstraktion können Sie erfordern, dass `lastIndex` vor jedem `exec()`-Aufruf auf einen bestimmten Wert gesetzt wird.
+Mit einer geeigneten Abstraktion können Sie sicherstellen, dass `lastIndex` vor jedem Aufruf von `exec()` auf einen bestimmten Wert gesetzt wird.
 
 ```js
 function createMatcher(pattern) {

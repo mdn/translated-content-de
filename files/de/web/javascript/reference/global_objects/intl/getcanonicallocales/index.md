@@ -3,12 +3,10 @@ title: Intl.getCanonicalLocales()
 short-title: getCanonicalLocales()
 slug: Web/JavaScript/Reference/Global_Objects/Intl/getCanonicalLocales
 l10n:
-  sourceCommit: 6356aa3911fe6cf953e0b04c3b285fe95e4b5355
+  sourceCommit: 3a061800baabae929905300241d10654e2375443
 ---
 
-Die **`Intl.getCanonicalLocales()`** statische Methode gibt ein Array zurück,
-das die kanonischen Locale-Namen enthält. Duplikate werden ausgelassen und Elemente werden
-als strukturell gültige Sprach-Tags validiert.
+Die statische Methode **`Intl.getCanonicalLocales()`** gibt ein Array mit den kanonischen Gebietsschemanamen zurück. Duplikate werden weggelassen, und es wird geprüft, ob die Elemente strukturell gültige Sprach-Tags sind.
 
 {{InteractiveExample("JavaScript Demo: Intl.getCanonicalLocales()")}}
 
@@ -23,7 +21,7 @@ try {
   Intl.getCanonicalLocales("EN_US");
 } catch (err) {
   console.log(err.toString());
-  // Expected output: RangeError: invalid language tag: "EN_US"
+  // Expected output (Firefox): 'RangeError: invalid language tag: "EN_US"'
 }
 ```
 
@@ -36,15 +34,15 @@ Intl.getCanonicalLocales(locales)
 ### Parameter
 
 - `locales`
-  - : Eine Liste von {{jsxref("String")}}-Werten, für die die kanonischen Locale-Namen abgerufen werden sollen.
+  - : Eine Liste von {{jsxref("String")}}-Werten, für die die kanonischen Gebietsschemanamen ermittelt werden sollen.
 
 ### Rückgabewert
 
-Ein Array, das die kanonischen Locale-Namen enthält.
+Ein Array mit den kanonischen Gebietsschemanamen.
 
 ## Beispiele
 
-### Verwendung von getCanonicalLocales
+### getCanonicalLocales verwenden
 
 ```js
 Intl.getCanonicalLocales("EN-US"); // ["en-US"]
@@ -64,7 +62,7 @@ Intl.getCanonicalLocales("EN_US");
 
 ## Siehe auch
 
-- [Polyfill von `Intl.getCanonicalLocales` in FormatJS](https://formatjs.github.io/docs/polyfills/intl-getcanonicallocales/)
+- [Polyfill für `Intl.getCanonicalLocales` in FormatJS](https://formatjs.github.io/docs/polyfills/intl-getcanonicallocales/)
 - {{jsxref("Intl/NumberFormat/supportedLocalesOf", "Intl.NumberFormat.supportedLocalesOf()")}}
 - {{jsxref("Intl/DateTimeFormat/supportedLocalesOf", "Intl.DateTimeFormat.supportedLocalesOf()")}}
 - {{jsxref("Intl/Collator/supportedLocalesOf", "Intl.Collator.supportedLocalesOf()")}}
