@@ -1,43 +1,43 @@
 ---
-title: Hinzufügen von Untertiteln und Kaptionen zu HTML-Videos
+title: Untertitel und Captions zu HTML-Videos hinzufügen
 slug: Web/Media/Guides/Audio_and_video_delivery/Adding_captions_and_subtitles_to_HTML5_video
 l10n:
-  sourceCommit: 6030ef1aadf967b80e2c79c3d3463cccc8ea0c95
+  sourceCommit: c44d376888d316adba45f7129f824ce25d39cbd9
 ---
 
-In anderen Artikeln haben wir uns angesehen, wie man einen [plattformübergreifenden Video-Player baut](/de/docs/Web/Media/Guides/Audio_and_video_delivery/cross_browser_video_player) unter Verwendung der [`HTMLMediaElement`](/de/docs/Web/API/HTMLMediaElement) und [`Window.fullScreen`](/de/docs/Web/API/Window/fullScreen) APIs, sowie wie man den [Player gestaltet](/de/docs/Web/Media/Guides/Audio_and_video_delivery/Video_player_styling_basics). Dieser Artikel übernimmt denselben Player und zeigt, wie man ihm Untertitel und Kaptionen hinzufügt, unter Verwendung des [WebVTT-Formats](/de/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format) und des {{ htmlelement("track") }} Elements.
+In anderen Artikeln haben wir uns angesehen, wie Sie mit den APIs [`HTMLMediaElement`](/de/docs/Web/API/HTMLMediaElement) und [`Window.fullScreen`](/de/docs/Web/API/Window/fullScreen) einen [browserübergreifenden Videoplayer erstellen](/de/docs/Web/Media/Guides/Audio_and_video_delivery/cross_browser_video_player) und [den Player gestalten](/de/docs/Web/Media/Guides/Audio_and_video_delivery/Video_player_styling_basics) können. In diesem Artikel verwenden wir denselben Player und zeigen, wie Sie ihm mithilfe des [WebVTT-Formats](/de/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format) und des Elements {{ htmlelement("track") }} Captions und Untertitel hinzufügen.
 
-In diesem Artikel nutzt unser Beispiel einen Auszug aus dem [Sintel-Open-Movie](https://durian.blender.org/), erstellt von der [Blender Foundation](https://www.blender.org/about/foundation/).
+Unser Beispiel verwendet einen Ausschnitt aus dem offenen Film [Sintel](https://durian.blender.org/), der von der [Blender Foundation](https://www.blender.org/about/foundation/) erstellt wurde.
 
 ## HTML und Videountertitel
 
-Bevor wir darauf eingehen, wie Untertitel zum Video-Player hinzugefügt werden, gibt es ein paar Dinge, die wir zuerst erwähnen sollten und die Sie wissen sollten, bevor wir starten.
+Bevor wir uns damit befassen, wie Sie dem Videoplayer Untertitel hinzufügen, sollten Sie einige Dinge wissen.
 
-### Kaptionen versus Untertitel
+### Captions und Untertitel
 
-[Kaptionen und Untertitel sind nicht dasselbe](https://screenfont.ca/learn/): Sie haben erheblich unterschiedliche Zielgruppen und vermitteln verschiedene Informationen. Es wird empfohlen, sich über die Unterschiede zu informieren, wenn Sie sich nicht sicher sind, was sie bedeuten. Sie werden jedoch technisch auf gleiche Weise implementiert, weshalb der Inhalt dieses Artikels auf beide zutrifft.
+[Captions und Untertitel sind nicht dasselbe](https://screenfont.ca/learn/): Sie richten sich an deutlich unterschiedliche Zielgruppen und vermitteln unterschiedliche Informationen. Wenn Ihnen der Unterschied nicht klar ist, empfiehlt es sich, mehr darüber zu lesen. Technisch werden sie jedoch auf die gleiche Weise implementiert, sodass die Informationen in diesem Artikel für beide gelten.
 
-Für diesen Artikel werden wir uns auf die als Untertitel angezeigten Textspuren beziehen, da ihr Inhalt für hörende Personen gedacht ist, die Schwierigkeiten haben, die Sprache des Films zu verstehen, anstatt für gehörlose oder schwerhörige Personen.
+In diesem Artikel bezeichnen wir die angezeigten Text-Tracks als Untertitel. Ihr Inhalt richtet sich an hörende Menschen, die Schwierigkeiten haben, die Sprache des Films zu verstehen, und nicht an gehörlose oder schwerhörige Menschen.
 
-### Das `<track>` Element
+### Das Element `<track>`
 
-HTML ermöglicht es uns, Untertitel für ein Video mit dem {{ htmlelement("track") }} Element anzugeben. Die verschiedenen Attribute dieses Elements erlauben es uns, Dinge wie die Art des Inhalts, den wir hinzufügen, die Sprache und natürlich einen Verweis auf die Textdatei, die die eigentlichen Untertiteldaten enthält, zu spezifizieren.
+Mit dem Element {{ htmlelement("track") }} können wir Untertitel für ein Video angeben. Über seine verschiedenen Attribute legen wir unter anderem fest, welche Art von Inhalt wir hinzufügen, in welcher Sprache er vorliegt und welche Textdatei die eigentlichen Untertitelinformationen enthält.
 
 ### WebVTT
 
-Die Dateien, die die eigentlichen Untertiteldaten enthalten, sind Textdateien, die einem vorgegebenen Format folgen, in diesem Fall dem [Web Video Text Tracks](/de/docs/Web/API/WebVTT_API) (WebVTT) Format.
+Die Dateien mit den eigentlichen Untertiteldaten sind Textdateien in einem festgelegten Format, hier dem Format [Web Video Text Tracks](/de/docs/Web/API/WebVTT_API) (WebVTT).
 
-Videoproduzenten (wie die [Blender Foundation](https://www.blender.org/about/foundation/)) stellen Kaptionen und Untertitel in einem Textformat mit ihren Videos zur Verfügung, aber sie liegen normalerweise im SubRip Text (SRT) Format vor. Diese können leicht mit einem Online-Converter in WebVTT umgewandelt werden.
+Videoanbieter wie die [Blender Foundation](https://www.blender.org/about/foundation/) stellen Captions und Untertitel für ihre Videos als Textdateien bereit. Diese liegen allerdings meist im Format SubRip Text (SRT) vor. Mit einem Online-Konverter lassen sie sich leicht in WebVTT umwandeln.
 
 ## Änderungen an HTML und CSS
 
-Dieser Abschnitt fasst die Änderungen zusammen, die am Code des vorherigen Artikels vorgenommen wurden, um das Hinzufügen von Untertiteln zum Video zu erleichtern. Wenn Sie daran nicht interessiert sind und direkt zum JavaScript und relevanterem CSS springen möchten, überspringen Sie zum Abschnitt [Untertitelimplementierung](#untertitelimplementierung).
+Dieser Abschnitt fasst die Änderungen am Code des vorherigen Artikels zusammen, die das Hinzufügen von Untertiteln zum Video ermöglichen. Wenn Sie sich dafür nicht interessieren und direkt zu JavaScript und dem relevanteren CSS übergehen möchten, springen Sie zum Abschnitt [Untertitel implementieren](#untertitel_implementieren).
 
-In diesem Beispiel verwenden wir ein anderes Video, [Sintel](https://durian.blender.org/), da es tatsächlich Sprachpassagen enthält und daher besser geeignet ist, um zu veranschaulichen, wie Untertitel funktionieren!
+In diesem Beispiel verwenden wir ein anderes Video, [Sintel](https://durian.blender.org/). Darin wird gesprochen, weshalb es sich besser eignet, um die Funktionsweise von Untertiteln zu veranschaulichen.
 
 ### HTML-Markup
 
-Wie oben erwähnt, müssen wir das neue HTML `<track>` Element verwenden, um unsere Untertiteldateien dem HTML-Video hinzuzufügen. Tatsächlich haben wir unsere Untertitel in drei verschiedenen Sprachen — Englisch, Deutsch und Spanisch — daher werden wir alle drei entsprechenden VTT-Dateien referenzieren, indem wir `<track>` Elemente innerhalb unseres HTML `<video>` Elements hinzufügen:
+Wie bereits erwähnt, benötigen wir das HTML-Element `<track>`, um unsere Untertiteldateien zum HTML-Video hinzuzufügen. Unsere Untertitel liegen in drei Sprachen vor – Englisch, Deutsch und Spanisch. Daher verweisen wir auf alle drei VTT-Dateien, indem wir innerhalb unseres HTML-Elements `<video>` entsprechende `<track>`-Elemente hinzufügen:
 
 ```html-nolint hidden live-sample___video-player-with-captions
 <figure id="videoContainer">
@@ -66,15 +66,15 @@ Wie oben erwähnt, müssen wir das neue HTML `<track>` Element verwenden, um uns
 </video>
 ```
 
-Wie Sie sehen können, hat jedes `<track>` Element die folgenden Attribute gesetzt:
+Wie Sie sehen, sind für jedes `<track>`-Element die folgenden Attribute festgelegt:
 
-- `kind` hat den Wert `subtitles`, was die Art des Inhalts angibt, den die Dateien enthalten.
-- `label` hat einen Wert, der angibt, für welche Sprache dieses Untertitelset ist — zum Beispiel `English` oder `Deutsch` — diese Labels erscheinen in der Benutzeroberfläche, sodass der Benutzer leicht auswählen kann, welche Untertitelsprache er sehen möchte.
-- `src` wird eine gültige URL zugewiesen, die auf die relevante WebVTT-Untertiteldatei in jedem Fall verweist.
-- `srclang` gibt an, in welcher Sprache der Inhalt jeder Untertiteldatei ist.
-- Das `default` Attribut ist am englischen `<track>` Element gesetzt, was dem Browser anzeigt, dass dies die Standard-Untertiteldateidefinition ist, die verwendet werden soll, wenn Untertitel eingeschaltet sind und der Benutzer keine spezifische Auswahl getroffen hat.
+- `kind` hat den Wert `subtitles` und gibt damit die Art des Dateiinhalts an.
+- `label` enthält eine Bezeichnung für die Sprache des jeweiligen Untertitelsatzes, beispielsweise `English` oder `Deutsch`. Diese Bezeichnungen erscheinen in der Benutzeroberfläche, damit Benutzer die gewünschte Untertitelsprache auswählen können.
+- `src` enthält jeweils eine gültige URL zur entsprechenden WebVTT-Untertiteldatei.
+- `srclang` gibt die Sprache an, in der die jeweilige Untertiteldatei verfasst ist.
+- Das Attribut `default` ist für das englische `<track>`-Element gesetzt. Es signalisiert dem Browser, dass er diese Untertiteldatei standardmäßig verwenden soll, wenn Untertitel eingeschaltet sind und der Benutzer keine bestimmte Auswahl getroffen hat.
 
-Zusätzlich zu den `<track>` Elementen haben wir auch eine neue Schaltfläche hinzugefügt, um das Untertitelmenü zu steuern, das wir erstellen werden. Infolgedessen sehen die Videosteuerungen jetzt wie folgt aus:
+Zusätzlich zu den `<track>`-Elementen haben wir eine neue Schaltfläche hinzugefügt, über die sich das Untertitelmenü steuern lässt, das wir erstellen werden. Die Videosteuerelemente sehen nun wie folgt aus:
 
 ```html live-sample___video-player-with-captions
 <div id="video-controls" class="controls" data-state="hidden">
@@ -169,31 +169,31 @@ video {
   opacity: 0.5;
 }
 .controls button[data-state="play"] {
-  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDpFNDZDNDg2MEEzMjFFMjExOTBEQkQ4OEMzRUMyQjhERCIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDpCNkU0NTY5NkE0MDcxMUUyQjgwQkYzQzhCMDZBRTU1NCIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDpCNkU0NTY5NUE0MDcxMUUyQjgwQkYzQzhCMDZBRTU1NCIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M2IChXaW5kb3dzKSI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOjQzQ0QwNDBBMDJBNEUyMTFCOTZEQzYyRDgyRUVBOUZDIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOkU0NkM0ODYwQTMyMUUyMTE5MERCRDg4QzNFQzJCOEREIi8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+kBUJ9AAAAXFJREFUeNrsmLtOAkEUhneQyiAdDTExGlYMBaW9oq/ge8jlUbwkthTY2EGBLehbKK0UxsQgVK7/SWbMZo3j3mbmxPAnXyi2+fIzZ3dmRBAEHucUPO6hBhUyNXAH3umxJRZgCBo/nCKCe+DVoliUN5LUCd46lFOMwk4iPCRCiDl+Ko5X3RJOm99OEcGAyVyIrFO8lEPE9jXTBNvgRq4ba6+ZuAs5nFMwy3NQdFOcRpBSBtfgk6ugykkebZoUpGyBqyxtmhZUaYFnzoKqzcukbdoUVDkGT5wFKSVwEadNV4IqR3+16VrQkxuSVRxBVzvqKija+tQl/fafyx00u7/YBxOOU0yttcEHx9fMPphy/JJQa50krdkUrIMHjruZDdBN25ppwYOsrZkSpNZ68hDFast/Bg7Bo4nDu+7g/m/Oxc6u3+YMnBY6wTEDwXvdbmYXvDi82aKrP183xZQd0LcsSktrIC9PvV+neH1HvRZ0kC8BBgADq2RhyZa7BQAAAABJRU5ErkJggg==");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath fill-rule='evenodd' d='M6 2H34Q37 2 37 5V33Q37 36 34 36H6Q3 36 3 33V5Q3 2 6 2ZM13 8V30L32 19Z'/%3E%3C/svg%3E");
 }
 .controls button[data-state="pause"] {
-  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDpFNDZDNDg2MEEzMjFFMjExOTBEQkQ4OEMzRUMyQjhERCIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDpCNzE0QzJGQUE0MDcxMUUyQjgwQkYzQzhCMDZBRTU1NCIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDpCNzAxODM5QUE0MDcxMUUyQjgwQkYzQzhCMDZBRTU1NCIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M2IChXaW5kb3dzKSI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOjQzQ0QwNDBBMDJBNEUyMTFCOTZEQzYyRDgyRUVBOUZDIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOkU0NkM0ODYwQTMyMUUyMTE5MERCRDg4QzNFQzJCOEREIi8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+r7sqzQAAANdJREFUeNrs2MEKwjAMBuDGswd9C/UdPHvy6Ft6UTyKr6RDcceawDpKHZsE2kb4Az87GOiHNLCFvPfOcs2c9ZJ/MKSrDefCaeXnQmm7M9dfpgQoDY+CsDRy9moMeKqICznGJoqHhIie/JhXvnUNmxa9KQF6I3NBfzPFANYC7uTKRtkqeyZLOyQ0dLcVPRgSAAEEEEAAAQQQwJ9ftzQ92YAHzjLKXtmT7YUVX3UA5gK+DJiaMeDNAPCaToyl9dvdTazfpMIC810QJmed3cACk7CjBrByfQQYAHwMIXlfZRgfAAAAAElFTkSuQmCC");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath fill-rule='evenodd' d='M6 2H34Q37 2 37 5V33Q37 36 34 36H6Q3 36 3 33V5Q3 2 6 2ZM13 10H18V28H13ZM22 10H27V28H22Z'/%3E%3C/svg%3E");
 }
 .controls button[data-state="stop"] {
-  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDpFNDZDNDg2MEEzMjFFMjExOTBEQkQ4OEMzRUMyQjhERCIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDpCNzAxODM5M0E0MDcxMUUyQjgwQkYzQzhCMDZBRTU1NCIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDpCNzAxODM5MkE0MDcxMUUyQjgwQkYzQzhCMDZBRTU1NCIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M2IChXaW5kb3dzKSI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOjQzQ0QwNDBBMDJBNEUyMTFCOTZEQzYyRDgyRUVBOUZDIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOkU0NkM0ODYwQTMyMUUyMTE5MERCRDg4QzNFQzJCOEREIi8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+KkF/7gAAAOFJREFUeNrsmMsKwjAQRTNdu/ELpAUR/AVdC/6nu66kK/0hFXyBj22cQCohQqDUJFO4A4cusphDmFvaIa21klyFkl7mBltszZgt8zTHiXgzDTP/cfIEp8wtoZjP3UiGBOuMci2N60RuSIjoyo9x5ql7sdPo6+QJaiG5oMGkGIKpBddmVHuy7NKwa0gK+yronYNYIdGYQQhCEIIQhCAEIThoQZIuuPpDz0XMD1b81SHFsQUvApweIcGdAMG9nxh3u1UyJ5Vvs3VmqtD6zdSE2TCHhGJH27P0L42wo4Zg5voIMAB0bCBXvSa7VQAAAABJRU5ErkJggg==");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath fill-rule='evenodd' d='M6 2H34Q37 2 37 5V33Q37 36 34 36H6Q3 36 3 33V5Q3 2 6 2ZM11 10H29V28H11Z'/%3E%3C/svg%3E");
 }
 .controls button[data-state="mute"] {
-  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDpFNDZDNDg2MEEzMjFFMjExOTBEQkQ4OEMzRUMyQjhERCIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDpBMzYxQThBMUE0MDcxMUUyQjgwQkYzQzhCMDZBRTU1NCIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDpBMzYxQThBMEE0MDcxMUUyQjgwQkYzQzhCMDZBRTU1NCIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M2IChXaW5kb3dzKSI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOjQzQ0QwNDBBMDJBNEUyMTFCOTZEQzYyRDgyRUVBOUZDIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOkU0NkM0ODYwQTMyMUUyMTE5MERCRDg4QzNFQzJCOEREIi8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+ohJkMQAAAjNJREFUeNrsmM8rRFEUx8ePxo8YokmJpMiGkIWU8mNJIZRkKcWGnfwDNgoh2ZB/gWzsKXakiSaUskP5LaMxz/fWmTqd3rx5Y96dod6pT3r33td83HPfvee9DMMwPH85MlxBV9AVjBNKkJNEzInrcpCbtI9DguMgIn8LfINrsA16QXY6BPtAmISkoETJjqmllSrBbvDJBHjcgFAM0X3g1y3YDJ7ED8tQKW0DC+BBjL0E1boEa8Cdyczw6AJV7LoYrNBa5ZKlTgtW0Foy4ghG287BLMij9hHwwfp3nRQsAmcx5OI9JFegkfr6xUwOOyGYD44s5OTNB+BZ9Ks120D9K2KWM+0KroGvOCJ2BFV4wQR4YWMuQA5l45G1d9oVDP9Szmr6VWpf2bhpal9mbet2BQ0Ngipm2LhTautkbSfpFixgm3qEUuxj976bCWamsC55o/XnoaOunNbmG3sI8+RNqRR0rNzSleJCkWLfX0vxOG0vHtrsVXpbWH/Q7CYzwYgGuSYwz6436e8Aazuym+KNJPZCGWrGJsUeGN2oi8VG3eHEUXecgOChOEEMEqqn/lXWHkjkqLMKfxLFgpq5OpZaXiwMOl1u3SYgGKBTxMsqGV5u7egoWGttFKzqGKsUJ8mSScFaoqvkb7VR8quHoR0sgnsxNij+AW0vTaEYgncWa3VPlvo6XzuHEnjtVCkdTceL+1QMwTBJbYEekJWuLwtmnz7K2NH269rA/brlCrqC/13wR4ABACa7olAORNxuAAAAAElFTkSuQmCC");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M5 15H11L20 6V34L11 25H5Z'/%3E%3Cpath d='M23 13A7 7 0 0 1 23 27M23 9A11 11 0 0 1 23 31' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E");
 }
 .controls button[data-state="unmute"] {
-  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDpFNDZDNDg2MEEzMjFFMjExOTBEQkQ4OEMzRUMyQjhERCIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDpBMzk2MTA2OUE0MDcxMUUyQjgwQkYzQzhCMDZBRTU1NCIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDpBMzk2MTA2OEE0MDcxMUUyQjgwQkYzQzhCMDZBRTU1NCIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M2IChXaW5kb3dzKSI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOjQzQ0QwNDBBMDJBNEUyMTFCOTZEQzYyRDgyRUVBOUZDIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOkU0NkM0ODYwQTMyMUUyMTE5MERCRDg4QzNFQzJCOEREIi8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+LD0czAAAARZJREFUeNrsly8LAkEQxW/lksUgGMxWs8VgEdRgEMwmv4Lfw2TwawgaxGI2WQ0Gm0WDBv+db3SFK4K3nnMjzIMfF/exzHs7Z4Ig8CQr5QmXGlSDf2fQGONKz8kh1UwUHNUBt6hnPc5jMNgEl+ddyDNYAQcy52rQRD2U5ulDFcEcZELjZKSkuACmYXOSaiYPxiAnsQfpxib2BsUVdRqM7Owl+pL0wemVzBCU1nLc8+KS4jM+vuOjwJJi32OUbjNqUA3+wOBVusGB3e9YFOe6RU/dDJSSLup3OoIaWEoOyQ40wFpyijegCraSa2YF6mAvuQcXoGVXM7FFTaluf9WdTD/uXdcfd67dbgiyLEWty4IaVIPCdBdgAJkkaR2v57S0AAAAAElFTkSuQmCC");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M13 15H19L28 6V34L19 25H13Z'/%3E%3C/svg%3E");
 }
 .controls button[data-state="vol-up"] {
-  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDpFNDZDNDg2MEEzMjFFMjExOTBEQkQ4OEMzRUMyQjhERCIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDpCNzU1OEJFREE0MDcxMUUyQjgwQkYzQzhCMDZBRTU1NCIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDpCNzU1OEJFQ0E0MDcxMUUyQjgwQkYzQzhCMDZBRTU1NCIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M2IChXaW5kb3dzKSI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOjQzQ0QwNDBBMDJBNEUyMTFCOTZEQzYyRDgyRUVBOUZDIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOkU0NkM0ODYwQTMyMUUyMTE5MERCRDg4QzNFQzJCOEREIi8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+1Pk2GwAAAQ9JREFUeNrsmL0KwjAQgHMOiogIPoLSQR9CcdDRxclXLIrg2mdSsYK41HjBVEJsM6XNld7BR6GF9mu4y8+BlFJQjo6gHmoEc3REyAG5qcc1cUViZPrnZAnOahazuSATl+A5oFxObDqBWSQA8MRLP3DWpeg0+jlZgpJIXUBjqrg1gmuVIRY7Hy/2lYNQ8vMZ5Rx8cw6yYNsENwVTCZRUsFndOQNkrNlXMc2A54HJKC91Peo52PUt+KBeJENk4fG7SwprsdA7ZN4PsiALVrny+BJcFdzbUtry87GzMYIvAk6pSzAhIJjYCWl2t+YibPtN9QkjV/tNheoRnvRQ1yV2R47i2zwVpe03rmIWDBAfAQYAByYx7rBsQ/AAAAAASUVORK5CYII=");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath fill-rule='evenodd' d='M6 2H34Q37 2 37 5V33Q37 36 34 36H6Q3 36 3 33V5Q3 2 6 2ZM17 9H23V16H30V22H23V29H17V22H10V16H17Z'/%3E%3C/svg%3E");
 }
 .controls button[data-state="vol-down"] {
-  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDpFNDZDNDg2MEEzMjFFMjExOTBEQkQ4OEMzRUMyQjhERCIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDpCNzU1OEJGMUE0MDcxMUUyQjgwQkYzQzhCMDZBRTU1NCIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDpCNzU1OEJGMEE0MDcxMUUyQjgwQkYzQzhCMDZBRTU1NCIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M2IChXaW5kb3dzKSI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOjQzQ0QwNDBBMDJBNEUyMTFCOTZEQzYyRDgyRUVBOUZDIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOkU0NkM0ODYwQTMyMUUyMTE5MERCRDg4QzNFQzJCOEREIi8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+B37OGAAAANpJREFUeNrs2MEKwjAMBuDGk0efwSGCr6FXfU/FHeZV30hQ50U8dSmsMiLUCV0b5Q/87DDYPspCRshaazTXyGgvd4I+bc05e87V3U6UC2fLKd5MArhIDJM5c6Yh4CEjzmfXNVG3SYjowZdx5q+uZtPkZRJAq6Qv6Ge6GEAAAQQQwP61csMmUpZ9X/rNqKPYEw2j7p+BNARwHek7dM/YDNEk+B9EkwAIIIAAfgY+FZjuIeBJAfAo555cv91Mvs2W2xMWofWbR1btUaeC1ZySM5OHRthRA5i5GgEGAJmoHqaNWADvAAAAAElFTkSuQmCC");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath fill-rule='evenodd' d='M6 2H34Q37 2 37 5V33Q37 36 34 36H6Q3 36 3 33V5Q3 2 6 2ZM10 16H30V22H10Z'/%3E%3C/svg%3E");
 }
 .controls button[data-state="go-fullscreen"] {
-  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDpFNDZDNDg2MEEzMjFFMjExOTBEQkQ4OEMzRUMyQjhERCIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDpCM0M2OUNCREE0MDcxMUUyQjgwQkYzQzhCMDZBRTU1NCIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDpCM0M2OUNCQ0E0MDcxMUUyQjgwQkYzQzhCMDZBRTU1NCIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M2IChXaW5kb3dzKSI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOjQzQ0QwNDBBMDJBNEUyMTFCOTZEQzYyRDgyRUVBOUZDIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOkU0NkM0ODYwQTMyMUUyMTE5MERCRDg4QzNFQzJCOEREIi8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+cU+iTAAAAZBJREFUeNrs2D9OwzAUBvC6iMMgBgYGpLIxIqYS0cPQKkOIuBErZ2DiDnQoHVBpaQnPEpUs13+e/T5LHfKkb6mr+BfHbh2rrusGx1yqB0pLA83ojyKpBd09xa5/4EkE1oAxaUoBa+CDa7jAIfOCv5R3IPCVskXPQX3BBwDuhvKFesRrMNKF2+UC9Zy7onw6kBMQTg/ArTknuUBzQSCQXpzRb8MFularBBkaObvvhgP0VQ4yiHMtUgkwFRnFlQCGkFUqrhTQhZxTLoz2e8omhisJNJE2zkZ6cRzgwXZLKZWK/Ka8edo1ckV5CQGT9oOJQMh2L1TDwZGXFDimXAbazykj9I6aW9X/Ilh4kBr3QVlSrnMXSS6wsn5GbOQet2/3IksAbZwLMGZ8pwhQ4344HTNvBAr04UaS0c4BtiAcC2n1/cjdsLYgXBRp9DtN3fK3IBxnJKe5L007EC6EXKFe3JfifwU/UgzcgHAmcos8WTil3AGBZ5STEqdbzwDcrOTplhQ5Sz1+609Ye2APjNSfAAMAv4p3Pa/O/tsAAAAASUVORK5CYII=");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M4 3H13L10 6L18 14L15 17L7 9L4 12ZM36 3H27L30 6L22 14L25 17L33 9L36 12ZM4 35H13L10 32L18 24L15 21L7 29L4 26ZM36 35H27L30 32L22 24L25 21L33 29L36 26Z'/%3E%3C/svg%3E");
 }
 .controls button[data-state="cancel-fullscreen"] {
-  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDpFNDZDNDg2MEEzMjFFMjExOTBEQkQ4OEMzRUMyQjhERCIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDpCM0M2OUNCOUE0MDcxMUUyQjgwQkYzQzhCMDZBRTU1NCIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDpCMzlFNDkzMUE0MDcxMUUyQjgwQkYzQzhCMDZBRTU1NCIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M2IChXaW5kb3dzKSI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOjQzQ0QwNDBBMDJBNEUyMTFCOTZEQzYyRDgyRUVBOUZDIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOkU0NkM0ODYwQTMyMUUyMTE5MERCRDg4QzNFQzJCOEREIi8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+1VELOwAAAadJREFUeNrs2EtOwzAQBuAEOAEIKsQluAAbGqSGHRIrEKveoQEWNOF0SFyGZ6GkwowlWwpm7IwdT8kiI/2LWk39yY4faiqESPpcG0nPq/fARE5xM0btrIGw7fQ4gJeQJ8gRI24MeYac+wIvICv5fcgrE1Li3lUftUZSgAeQhXpQMCGbOJ03yC51BM8gSyYkhpN95b7voA+yQtpukLbMgjsNWSRUZKXa/2wQBjJzjVwosA1ZNdowoMwtFRcKtCHNzzagsDybk/ZlItCGpAJJuK5AjVx1ANYuHAb0PYsPIZsdtpgt9RvRzuIEWa1dp1hYtqBOU3zf0qEvUK/uVmBqotI0/ffb1XBhHYBIlQyL5Dr2NlNGBBZcJ0kZAVhwniQP6qgLrS/II9dJMoF8RhhBee06jj3FGK72ANYIchwLiOFkByeQOQFYqCv9koL0BeYOnK65AzgzfgtDZqFACk7XHdI2Q9pakVTgxAPnW7lruinAfcgHE86FfIHsUUdwCvlmwmFIubde+b6DU/V3BAeuiVxoXMgqHq3hwjLyulEP98EBOAB/148AAwA7RI/R8UopbwAAAABJRU5ErkJggg==");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M18 17H9L12 14L5 7L8 4L15 11L18 8ZM22 17H31L28 14L35 7L32 4L25 11L22 8ZM18 21H9L12 24L5 31L8 34L15 27L18 30ZM22 21H31L28 24L35 31L32 34L25 27L22 30Z'/%3E%3C/svg%3E");
 }
 .controls .progress {
   flex-grow: 1;
@@ -262,9 +262,9 @@ figure:fullscreen .controls {
 }
 ```
 
-Es gibt fast keine Änderung im CSS von der vorherigen Version, außer einer Stelle, an der wir `width: calc(100% / 6)` mit `width: calc(100% / 7)` ersetzen, um die neue Schaltfläche zu berücksichtigen. Wir setzen auch `position: relative` auf die Figur, sodass das Untertitelmenü-Aufklappfenster relativ dazu positioniert werden kann.
+Das CSS hat sich gegenüber der vorherigen Version kaum geändert. An einer Stelle ersetzen wir `width: calc(100% / 6)` durch `width: calc(100% / 7)`, um die neue Schaltfläche zu berücksichtigen. Außerdem setzen wir für die Figure `position: relative`, damit das Untertitelmenü relativ zu ihr positioniert werden kann.
 
-Für die Untertitel-Schaltfläche wird kein Bild verwendet, daher wird sie folgendermaßen gestaltet:
+Für die Captions-Schaltfläche wird kein Bild verwendet. Sie wird daher wie folgt gestaltet:
 
 ```css live-sample___video-player-with-captions
 .controls button[data-state="subtitles"] {
@@ -285,13 +285,13 @@ Für die Untertitel-Schaltfläche wird kein Bild verwendet, daher wird sie folge
 }
 ```
 
-Es gibt auch andere CSS-Änderungen, die spezifisch für einige zusätzliche JavaScript-Implementierungen sind, aber diese werden unten an der entsprechenden Stelle erwähnt.
+Es gibt weitere CSS-Änderungen, die mit zusätzlichen JavaScript-Funktionen zusammenhängen. Auf diese gehen wir weiter unten an den entsprechenden Stellen ein.
 
-## Untertitelimplementierung
+## Untertitel implementieren
 
-Vieles von dem, was wir tun, um auf die Videountertitel zuzugreifen, dreht sich um JavaScript. Ähnlich wie bei den Videosteuerungen, wenn ein Browser HTML-Videountertitel unterstützt, wird ein Button innerhalb des nativen Steuerungssatzes bereitgestellt, um auf sie zuzugreifen. Da wir jedoch unsere eigenen Videosteuerungen definiert haben, ist dieser Button verborgen, und wir müssen unseren eigenen definieren.
+Für den Zugriff auf die Videountertitel verwenden wir hauptsächlich JavaScript. Wenn ein Browser Untertitel für HTML-Videos unterstützt, bietet er – ähnlich wie bei den Videosteuerelementen – normalerweise eine Schaltfläche dafür in seinen nativen Steuerelementen an. Da wir eigene Videosteuerelemente definiert haben, ist diese Schaltfläche jedoch ausgeblendet, und wir müssen eine eigene bereitstellen.
 
-Browser unterscheiden sich darin, was sie unterstützen, daher werden wir versuchen, jedem Browser, wo möglich, eine einheitlichere Benutzeroberfläche zu bieten. Mehr zu Browserkompatibilitätsproblemen kommt später.
+Browser unterscheiden sich hinsichtlich ihrer Unterstützung. Daher versuchen wir, wo möglich, eine einheitlichere Benutzeroberfläche bereitzustellen. Auf Fragen der Browser-Kompatibilität gehen wir später noch ein.
 
 ```js hidden live-sample___video-player-with-captions
 const videoContainer = document.getElementById("videoContainer");
@@ -416,13 +416,13 @@ fullscreen.addEventListener("click", (e) => {
 
 ### Erste Einrichtung
 
-Wie bei allen anderen Schaltflächen müssen wir eine Referenz auf die Untertitel-Schaltfläche speichern:
+Wie bei den anderen Schaltflächen speichern wir zunächst eine Referenz auf die Untertitel-Schaltfläche:
 
 ```js live-sample___video-player-with-captions
 const subtitles = document.getElementById("subtitles");
 ```
 
-Wir schalten auch zunächst alle Untertitel aus, falls der Browser einige von ihnen standardmäßig einschaltet:
+Außerdem schalten wir anfangs alle Untertitel aus, falls der Browser standardmäßig welche aktiviert hat:
 
 ```js live-sample___video-player-with-captions
 for (const track of video.textTracks) {
@@ -430,17 +430,17 @@ for (const track of video.textTracks) {
 }
 ```
 
-Die `video.textTracks` Eigenschaft enthält ein Array aller Textspuren, die dem Video angehängt sind. Wir durchlaufen jede einzelne und setzen ihren `mode` auf `hidden`.
+Die Eigenschaft `video.textTracks` enthält ein Array aller Text-Tracks, die dem Video zugeordnet sind. Wir durchlaufen sie und setzen ihren jeweiligen `mode` auf `hidden`.
 
-Anmerkung: Die [WebVTT API](/de/docs/Web/API/WebVTT_API) gibt uns Zugriff auf alle Textspuren, die für ein HTML-Video unter Verwendung des `<track>` Elements definiert sind.
+Hinweis: Die [WebVTT API](/de/docs/Web/API/WebVTT_API) ermöglicht uns den Zugriff auf alle Text-Tracks, die mit dem Element `<track>` für ein HTML-Video definiert wurden.
 
-### Erstellen eines Kapitonenmenüs
+### Ein Untertitelmenü erstellen
 
-Unser Ziel ist es, die hinzugefügte `subtitles`-Schaltfläche zu verwenden, um ein Menü anzuzeigen, das es den Benutzern erlaubt, auszuwählen, in welcher Sprache sie die Untertitel angezeigt bekommen möchten, oder sie vollständig auszuschalten.
+Über die zuvor hinzugefügte Schaltfläche `subtitles` möchten wir ein Menü anzeigen, in dem Benutzer die Sprache der Untertitel auswählen oder sie vollständig ausschalten können.
 
-Wir haben die Schaltfläche hinzugefügt, aber bevor wir sie etwas tun lassen, müssen wir das Menü erstellen, das dazu gehört. Dieses Menü wird dynamisch erstellt, sodass Sprachen später hinzugefügt oder entfernt werden können, indem die `<track>` Elemente im Markup des Videos bearbeitet werden.
+Die Schaltfläche ist bereits vorhanden. Bevor wir ihr eine Funktion geben, müssen wir jedoch das zugehörige Menü erstellen. Dieses Menü wird dynamisch aufgebaut, sodass sich Sprachen später durch Bearbeiten der `<track>`-Elemente im Markup des Videos hinzufügen oder entfernen lassen.
 
-Alles, was wir tun müssen, ist, die `textTracks` des Videos durchzugehen, deren Eigenschaften auszulesen und das Menü daraus aufzubauen:
+Dazu durchlaufen wir die `textTracks` des Videos, lesen ihre Eigenschaften aus und erstellen daraus das Menü:
 
 ```js live-sample___video-player-with-captions
 const subtitleMenuButtons = [];
@@ -463,9 +463,9 @@ if (video.textTracks) {
 }
 ```
 
-Dieser Code erstellt ein [`documentFragment`](/de/docs/Web/API/DocumentFragment), das verwendet wird, um eine ungeordnete Liste zu halten, die unser Untertitelmenü enthält. Zuerst wird eine Option hinzugefügt, die es dem Benutzer ermöglicht, alle Untertitel auszuschalten, und dann werden Schaltflächen für jede Textspur hinzugefügt, wobei die Sprache und das Label von jeder gelesen werden.
+Dieser Code erstellt ein [`documentFragment`](/de/docs/Web/API/DocumentFragment), das eine ungeordnete Liste mit unserem Untertitelmenü aufnimmt. Zunächst wird eine Option zum Ausschalten aller Untertitel hinzugefügt. Anschließend werden für jeden Text-Track Schaltflächen erstellt, wobei jeweils die Sprache und die Bezeichnung ausgelesen werden.
 
-Das Erstellen jedes Listenpunkts und jeder Schaltfläche erfolgt durch die `createMenuItem()` Funktion, die wie folgt definiert ist:
+Die Funktion `createMenuItem()` erstellt die einzelnen Listeneinträge und Schaltflächen. Sie ist wie folgt definiert:
 
 ```js live-sample___video-player-with-captions
 function createMenuItem(id, lang, label) {
@@ -501,11 +501,11 @@ function createMenuItem(id, lang, label) {
 }
 ```
 
-Diese Funktion erstellt die erforderlichen {{ htmlelement("li") }} und {{ htmlelement("button") }} Elemente und gibt sie zurück, sodass sie zur Liste des Untertitelmenüs hinzugefügt werden können. Sie richtet auch die erforderlichen Ereignis-Listener auf der Schaltfläche ein, um das betreffende Untertitelset ein- oder auszuschalten. Dies wird erreicht, indem das `mode` Attribut des erforderlichen Untertitels auf `showing` gesetzt und das der anderen auf `hidden` gesetzt wird.
+Diese Funktion erstellt die benötigten Elemente {{ htmlelement("li") }} und {{ htmlelement("button") }} und gibt sie zurück, damit sie der Liste im Untertitelmenü hinzugefügt werden können. Außerdem richtet sie die erforderlichen Event-Listener für die Schaltfläche ein, um den jeweiligen Untertitelsatz ein- oder auszuschalten. Dazu setzt sie das Attribut `mode` des gewünschten Untertitelsatzes auf `showing` und das der anderen auf `hidden`.
 
-Sobald das Menü erstellt ist, wird es am unteren Rand des videoContainer in den DOM eingefügt.
+Sobald das Menü erstellt ist, wird es am Ende von `videoContainer` in das DOM eingefügt.
 
-Initial ist das Menü standardmäßig ausgeblendet, daher muss ein Ereignis-Listener zu unserer Untertitel-Schaltfläche hinzugefügt werden, um es umzuschalten:
+Das Menü ist anfangs standardmäßig ausgeblendet. Deshalb fügen wir unserer Untertitel-Schaltfläche einen Event-Listener hinzu, mit dem es ein- und ausgeblendet werden kann:
 
 ```js live-sample___video-player-with-captions
 subtitles.addEventListener("click", (e) => {
@@ -518,7 +518,7 @@ subtitles.addEventListener("click", (e) => {
 
 ### CSS für das Untertitelmenü
 
-Wir haben auch einige grundlegende Stile für das neu erstellte Untertitelmenü hinzugefügt:
+Für das neu erstellte Untertitelmenü haben wir außerdem eine einfache Gestaltung hinzugefügt:
 
 ```css live-sample___video-player-with-captions
 .subtitles-menu {
@@ -549,23 +549,23 @@ Wir haben auch einige grundlegende Stile für das neu erstellte Untertitelmenü 
 }
 ```
 
-## Gestaltung der angezeigten Untertitel
+## Angezeigte Untertitel gestalten
 
-Eine der weniger bekannten und unterstützten Funktionen von WebVTT ist die Fähigkeit, die individuellen Untertitel (sogenannte Textmarkierungen) [über CSS](/de/docs/Web/API/WebVTT_API#styling_webvtt_in_html_or_a_stylesheet) zu gestalten.
+Eine weniger bekannte und nicht überall unterstützte Funktion von WebVTT ist die Möglichkeit, einzelne Untertiteleinblendungen – sogenannte Text-Cues – [mit CSS zu gestalten](/de/docs/Web/API/WebVTT_API#styling_webvtt_in_html_or_a_stylesheet).
 
-Das `::cue` Pseudoelement ist der Schlüssel, um individuelle Textspur-Cues zu gestalten, da es zu jedem definierten Cue passt. Es gibt nur eine Handvoll von CSS-Eigenschaften, die auf einen Text-Cue angewendet werden können:
+Das Pseudoelement `::cue` ermöglicht es, einzelne Cues eines Text-Tracks für die Gestaltung anzusprechen, da es auf jeden definierten Cue zutrifft. Nur wenige CSS-Eigenschaften lassen sich auf einen Text-Cue anwenden:
 
 - {{ cssxref("color") }}
 - {{ cssxref("opacity") }}
 - {{ cssxref("visibility") }}
 - {{ cssxref("text-decoration") }}
 - {{ cssxref("text-shadow") }}
-- {{ cssxref("background") }} Kurzform-Eigenschaften
-- {{ cssxref("outline") }} Kurzform-Eigenschaften
-- {{ cssxref("font") }} Kurzform-Eigenschaften, einschließlich {{ cssxref("line-height") }}
+- {{ cssxref("background") }}-Kurzschreibeigenschaften
+- {{ cssxref("outline") }}-Kurzschreibeigenschaften
+- {{ cssxref("font") }}-Kurzschreibeigenschaften, einschließlich {{ cssxref("line-height") }}
 - {{ cssxref("white-space") }}
 
-Um zum Beispiel die Textfarbe der Textspur-Cues zu ändern, können Sie schreiben:
+Um beispielsweise die Textfarbe der Cues eines Text-Tracks zu ändern, können Sie Folgendes schreiben:
 
 ```css live-sample___video-player-with-captions
 ::cue {
@@ -573,7 +573,7 @@ Um zum Beispiel die Textfarbe der Textspur-Cues zu ändern, können Sie schreibe
 }
 ```
 
-Wenn die WebVTT-Datei [Sprachabschnitte](/de/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format#voice_tag_vv) verwendet, die es ermöglichen, Cues als eine bestimmte "Stimme" zu definieren:
+Wenn die WebVTT-Datei [Voice-Spans](/de/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format#voice_tag_vv) verwendet, mit denen sich Cues einer bestimmten „Stimme“ zuordnen lassen:
 
 ```plain
 0
@@ -581,7 +581,7 @@ Wenn die WebVTT-Datei [Sprachabschnitte](/de/docs/Web/API/WebVTT_API/Web_Video_T
 <v Test>[Test]</v>
 ```
 
-Dann wird diese spezifische 'Stimme' folgendermaßen stilisierbar sein:
+Dann können Sie diese bestimmte „Stimme“ wie folgt gestalten:
 
 ```css live-sample___video-player-with-captions
 ::cue(v[voice="Test"]) {

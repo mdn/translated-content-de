@@ -3,13 +3,13 @@ title: "CanvasRenderingContext2D: Methode arcTo()"
 short-title: arcTo()
 slug: Web/API/CanvasRenderingContext2D/arcTo
 l10n:
-  sourceCommit: 8cabac65af6de8faa8ef7af3389d4b6b601a4cb4
+  sourceCommit: c44d376888d316adba45f7129f824ce25d39cbd9
 ---
 
 {{APIRef("Canvas API")}}
 
-Die Methode **`CanvasRenderingContext2D.arcTo()`** der Canvas-2D-API fügt dem aktuellen Teilpfad einen Kreisbogen hinzu. Dazu verwendet sie die angegebenen Kontrollpunkte und den Radius.
-Falls erforderlich, wird der Bogen automatisch durch eine gerade Linie mit dem letzten Punkt des Pfads verbunden, beispielsweise wenn der Startpunkt und die Kontrollpunkte auf einer Linie liegen.
+Die Methode **`CanvasRenderingContext2D.arcTo()`** der Canvas 2D API fügt dem aktuellen Teilpfad einen Kreisbogen hinzu. Dazu verwendet sie die angegebenen Kontrollpunkte und den Radius.
+Falls erforderlich, wird der Bogen automatisch durch eine gerade Linie mit dem letzten Punkt des Pfads verbunden, beispielsweise wenn der Startpunkt und die Kontrollpunkte auf einer Geraden liegen.
 
 Diese Methode wird häufig verwendet, um abgerundete Ecken zu erzeugen.
 
@@ -33,17 +33,17 @@ arcTo(x1, y1, x2, y2, radius)
 - `y2`
   - : Die y-Koordinate des zweiten Kontrollpunkts.
 - `radius`
-  - : Der Radius des Bogens. Er darf nicht negativ sein.
+  - : Der Radius des Bogens. Muss nicht negativ sein.
 
 #### Hinweise zur Verwendung
 
-Angenommen, <em>P<sub>0</sub></em> ist der Punkt auf dem Pfad zum Zeitpunkt des Aufrufs von `arcTo()`, <em>P<sub>1</sub></em> = (`x1`, `y1`) und <em>P<sub>2</sub></em> = (`x2`, `y2`) sind der erste bzw. zweite Kontrollpunkt und _r_ ist der beim Aufruf angegebene `radius`:
+Angenommen, <em>P<sub>0</sub></em> ist der Punkt auf dem Pfad, an dem `arcTo()` aufgerufen wird, <em>P<sub>1</sub></em> = (`x1`, `y1`) und <em>P<sub>2</sub></em> = (`x2`, `y2`) sind der erste beziehungsweise zweite Kontrollpunkt, und _r_ ist der beim Aufruf angegebene `radius`:
 
-- Ist _r_ negativ, wird eine [Ausnahme](#ausnahmen) vom Typ `IndexSizeError` ausgelöst.
-- Ist _r_ gleich 0, verhält sich `arcTo()` so, als lägen <em>P<sub>0</sub></em>, <em>P<sub>1</sub></em> und <em>P<sub>2</sub></em> auf einer Linie.
-- Liegen alle Punkte auf einer Linie, wird eine Linie von <em>P<sub>0</sub></em> nach <em>P<sub>1</sub></em> gezeichnet. Fallen <em>P<sub>0</sub></em> und <em>P<sub>1</sub></em> zusammen (haben sie dieselben Koordinaten), wird nichts gezeichnet.
+- Wenn _r_ negativ ist, wird eine [Ausnahme](#ausnahmen) vom Typ `IndexSizeError` ausgelöst.
+- Wenn _r_ 0 ist, verhält sich `arcTo()` so, als lägen <em>P<sub>0</sub></em>, <em>P<sub>1</sub></em> und <em>P<sub>2</sub></em> auf einer Geraden.
+- Wenn alle Punkte auf einer Geraden liegen, wird eine Linie von <em>P<sub>0</sub></em> nach <em>P<sub>1</sub></em> gezeichnet. Fallen <em>P<sub>0</sub></em> und <em>P<sub>1</sub></em> jedoch zusammen (haben sie also dieselben Koordinaten), wird nichts gezeichnet.
 
-Diese Bedingungen können Sie im nachstehenden Beispiel [Einen arcTo()-Pfad konstruieren](#constructing_an_arcto_path) herstellen, um die Ergebnisse zu sehen.
+Diese Bedingungen können Sie im folgenden Beispiel [Einen arcTo()-Pfad konstruieren](#constructing_an_arcto_path) herstellen und die Ergebnisse beobachten.
 
 ### Rückgabewert
 
@@ -56,9 +56,9 @@ Keiner ({{jsxref("undefined")}}).
 
 ## Beispiele
 
-### Funktionsweise von `arcTo()`
+### Wie `arcTo()` funktioniert
 
-Eine Möglichkeit, sich `arcTo()` vorzustellen, besteht darin, an zwei gerade Liniensegmente zu denken: eines vom Startpunkt zum ersten Kontrollpunkt und ein weiteres von dort zum zweiten Kontrollpunkt. Ohne `arcTo()` würden diese beiden Segmente eine scharfe Ecke bilden. `arcTo()` erzeugt an dieser Ecke einen Kreisbogen und rundet sie dadurch ab. Anders ausgedrückt: Der Bogen verläuft tangential zu beiden Segmenten.
+Eine Möglichkeit, sich `arcTo()` vorzustellen, sind zwei gerade Liniensegmente: eines vom Startpunkt zum ersten Kontrollpunkt und ein weiteres von dort zum zweiten Kontrollpunkt. Ohne `arcTo()` würden diese Segmente eine scharfe Ecke bilden. `arcTo()` erzeugt an dieser Ecke einen Kreisbogen und rundet sie dadurch ab. Anders ausgedrückt: Der Bogen verläuft tangential zu beiden Segmenten.
 
 #### HTML
 
@@ -108,9 +108,9 @@ In diesem Beispiel ist der von `arcTo()` erzeugte Pfad **dick und schwarz**. Die
 
 {{ EmbedLiveSample('How_arcTo_works', 315, 170) }}
 
-### Eine abgerundete Ecke erzeugen
+### Eine abgerundete Ecke erstellen
 
-Dieses Beispiel erzeugt mit `arcTo()` eine abgerundete Ecke. Dies ist eine der häufigsten Anwendungen der Methode.
+Dieses Beispiel erstellt mit `arcTo()` eine abgerundete Ecke. Das ist eine der häufigsten Verwendungen der Methode.
 
 #### HTML
 
@@ -120,7 +120,7 @@ Dieses Beispiel erzeugt mit `arcTo()` eine abgerundete Ecke. Dies ist eine der h
 
 #### JavaScript
 
-Der Bogen beginnt an dem durch `moveTo()` angegebenen Punkt (230, 20). Er ist so geformt, dass er zu den Kontrollpunkten (90, 130) und (20, 20) passt, und hat einen Radius von 50. Die Methode `lineTo()` verbindet den Bogen durch eine gerade Linie mit (20, 20). Beachten Sie, dass der zweite Kontrollpunkt des Bogens und der durch `lineTo()` angegebene Punkt identisch sind. Dadurch entsteht ein vollkommen glatter Übergang.
+Der Bogen beginnt an dem durch `moveTo()` angegebenen Punkt (230, 20). Sein Verlauf wird durch die Kontrollpunkte (90, 130) und (20, 20) bestimmt; sein Radius beträgt 50. Die Methode `lineTo()` verbindet den Bogen durch eine gerade Linie mit (20, 20). Beachten Sie, dass der zweite Kontrollpunkt des Bogens und der durch `lineTo()` angegebene Punkt identisch sind. Dadurch entsteht ein vollkommen glatter Übergang.
 
 ```js
 const canvas = document.getElementById("canvas");
@@ -154,7 +154,7 @@ ctx.stroke();
 
 ### Ergebnis bei einem großen Radius
 
-Wenn Sie einen relativ großen Radius verwenden, kann der Bogen an einer unerwarteten Stelle erscheinen. In diesem Beispiel verläuft die Verbindungslinie des Bogens oberhalb statt unterhalb der durch `moveTo()` angegebenen Koordinate. Das liegt daran, dass der Radius zu groß ist, als dass der Bogen vollständig unterhalb des Startpunkts verlaufen könnte.
+Wenn Sie einen relativ großen Radius verwenden, kann der Bogen an einer unerwarteten Stelle erscheinen. In diesem Beispiel verläuft die Verbindungslinie des Bogens oberhalb statt unterhalb der durch `moveTo()` angegebenen Koordinate. Das liegt daran, dass der Radius zu groß ist, als dass der Bogen vollständig unterhalb des Startpunkts Platz hätte.
 
 #### HTML
 
@@ -181,11 +181,11 @@ ctx.stroke();
 
 ### Einen arcTo()-Pfad konstruieren
 
-Die Demo zeigt die halbunendlichen Geraden und den Kreis mit dem Mittelpunkt _C_, der die Geraden bei <em>T<sub>1</sub></em> und <em>T<sub>2</sub></em> berührt. Sie werden verwendet, um den von `arcTo()` gezeichneten Pfad zu bestimmen.
+Die Demo zeigt die Halbgeraden und den Kreis mit dem Mittelpunkt _C_, der die Geraden an <em>T<sub>1</sub></em> und <em>T<sub>2</sub></em> berührt. Damit wird der von `arcTo()` gezeichnete Pfad bestimmt.
 
-Beachten Sie, dass `arcTo` eine gerade Linie von <em>P<sub>0</sub></em> nach <em>P<sub>1</sub></em> erzeugt, wenn alle Punkte auf einer Linie liegen. Außerdem zeichnet `arcTo` nichts, wenn <em>P<sub>0</sub></em> und <em>P<sub>1</sub></em> dieselben Koordinaten haben.
+Beachten Sie, dass `arcTo` eine gerade Linie von <em>P<sub>0</sub></em> nach <em>P<sub>1</sub></em> erzeugt, wenn alle Punkte auf einer Geraden liegen. Haben <em>P<sub>0</sub></em> und <em>P<sub>1</sub></em> dieselben Koordinaten, zeichnet `arcTo` hingegen nichts.
 
-Sie können nicht nur den Bogenradius mit dem Schieberegler einstellen, sondern auch den Startpunkt <em>P<sub>0</sub></em> und die Kontrollpunkte <em>P<sub>1</sub></em> und <em>P<sub>2</sub></em> verschieben, indem Sie sie bei gedrückter linker Maustaste ziehen. Die Zahlenwerte können ebenfalls bearbeitet werden. Außerdem können Sie mit den Pfeiltasten ein fokussiertes, unterstrichenes Element verändern.
+Sie können den Radius des Bogens mit dem Schieberegler einstellen. Den Startpunkt <em>P<sub>0</sub></em> und die Kontrollpunkte <em>P<sub>1</sub></em> und <em>P<sub>2</sub></em> können Sie verschieben, indem Sie sie bei gedrückter linker Maustaste ziehen. Die Zahlenwerte können Sie ebenfalls bearbeiten. Mit den Pfeiltasten können Sie ein fokussiertes, unterstrichenes Element ändern.
 
 ```html hidden
 <div>
@@ -240,725 +240,221 @@ label {
 ```
 
 ```js hidden
-/* arcTo() demo
- * Note: there are browser issues at least in Chrome regarding cursor
- * updates. See
- * https://stackoverflow.com/questions/37462132/update-mouse-cursor-without-moving-mouse-with-changed-css-cursor-property
- *
- * Cursor problems were also seen when text was selected before entering
- * the canvas. Additional tests which may appear to be redundant in the
- * code minimized these issues.
- */
-
-/* Parameters for demo */
-const param = {
-  canvasWidth: 300, // canvas size
-  canvasHeight: 300,
-  hitDistance: 5, // mouse distance to be considered a hit
-  errorTolCenter: 1e-4, // limit on circle center differences
-  radiusMax: 250, // largest allowed radius
-  P0x: 50, // initial point
-  P0y: 50,
-  P1x: 275, // First control point
-  P1y: 150,
-  P2x: 50, // Second control point
-  P2y: 275,
-  radius: 75, // radius of arc
-};
-
-/* Some math for 2-D vectors */
-class Math2D {
-  /* Create new point */
-  static point(x = 0, y = 0) {
-    return { x, y };
-  }
-
-  /* Create new vector */
-  static vector(x = 0, y = 0) {
-    return this.point(x, y);
-  }
-
-  /* Subtraction: difference = minuend - subtrahend */
-  static subtract(difference, minuend, subtrahend) {
-    difference.x = minuend.x - subtrahend.x;
-    difference.y = minuend.y - subtrahend.y;
-  }
-
-  /* Find L2 norm */
-  static L2(a) {
-    return Math.hypot(a.x, a.y);
-  }
-
-  /* Dot product */
-  static dot(a, b) {
-    return a.x * b.x + a.y * b.y;
-  }
-
-  /* Find point on line defined parametrically by
-   * L = P0 + t * direction */
-  static linePointAt(P0, t, dir) {
-    return this.point(P0.x + t * dir.x, P0.y + t * dir.y);
-  }
-} /* end of class Math2D */
-
-/* Find the geometry that arcTo() uses to draw the path */
-function findConstruction([P0, P1, P2], r, canvasSize, errorTolCenter) {
-  /* Find the center of a circle of radius r having a point T with a
-   * tangent in the direction d and the center on the same side of
-   * the tangent as dirTan. */
-  function findCenter(T, d, r, dirTan) {
-    /* Find direction of line normal to tangent line
-     * Taking larger value to avoid division by 0.
-     * a . n = 0. Set smaller component to 1 */
-    const dn =
-      Math.abs(d.x) < Math.abs(d.y)
-        ? Math2D.point(1, -d.x / d.y)
-        : Math2D.point(-d.y / d.x, 1);
-
-    /* The normal may be pointing towards center or away.
-     * Make towards center if not */
-    if (Math2D.dot(dn, dirTan) < 0) {
-      dn.x = -dn.x;
-      dn.y = -dn.y;
-    }
-
-    /* Move a distance of the radius along line Tx + t * dn
-     * to get to the center of the circle */
-    return Math2D.linePointAt(T, r / Math2D.L2(dn), dn);
-  }
-
-  /* Test for coincidence. Note that points will have small integer
-   * coordinates, so there is no issue with checking for exact
-   * equality */
-  const dir1 = Math2D.vector(P0.x - P1.x, P0.y - P1.y); // dir line 1
-  if (dir1.x === 0 && dir1.y === 0) {
-    // P0 and P1 coincident
-    return [false];
-  }
-
-  const dir2 = Math2D.vector(P2.x - P1.x, P2.y - P1.y); // dir of line 2
-  if (dir2.x === 0 && dir2.y === 0) {
-    // P2 and P1 coincident
-    return [false];
-  }
-
-  /* Magnitudes of direction vectors defining lines */
-  const dir1Mag = Math2D.L2(dir1);
-  const dir2Mag = Math2D.L2(dir2);
-
-  /* Make direction vectors unit length */
-  const dir1Unit = Math2D.vector(dir1.x / dir1Mag, dir1.y / dir1Mag);
-  const dir2Unit = Math2D.vector(dir2.x / dir2Mag, dir2.y / dir2Mag);
-
-  /* Angle between lines -- cos angle = a.b/(|a||b|)
-   * Using unit vectors, so |a| = |b| = 1 */
-  const dp = Math2D.dot(dir1Unit, dir2Unit);
-  /* Test for collinearity */
-  if (Math.abs(dp) > 0.999999) {
-    /* Angle 0 or 180 degrees, or nearly so */
-    return [false];
-  }
-  const angle = Math.acos(Math2D.dot(dir1Unit, dir2Unit));
-
-  /* Distance to tangent points from P1 --
-   * (T1, P1, C) form a right triangle (T2, P1, C) same triangle.
-   * An angle of each triangle is half of the angle between the lines
-   * tan(angle/2) = r / length(P1,T1) */
-  const distToTangent = r / Math.tan(0.5 * angle);
-
-  /* Locate tangent points */
-  const T1 = Math2D.linePointAt(P1, distToTangent, dir1Unit);
-  const T2 = Math2D.linePointAt(P1, distToTangent, dir2Unit);
-
-  /* Center is along normal to tangent at tangent point at
-   * a distance equal to the radius of the circle.
-   * Locate center two ways. Should be equal */
-  const dirT2T1 = Math2D.vector(T2.x - T1.x, T2.y - T1.y);
-  const dirT1T2 = Math2D.vector(-dirT2T1.x, -dirT2T1.y);
-  const C1 = findCenter(T1, dir1Unit, r, dirT2T1);
-  const C2 = findCenter(T2, dir2Unit, r, dirT1T2);
-
-  /* Error in center calculations */
-  const deltaC = Math2D.vector(C2.x - C1.x, C2.y - C1.y);
-  if (deltaC.x * deltaC.x + deltaC.y * deltaC.y > errorTolCenter) {
-    console.error(
-      `Programming or numerical error, ` +
-        `P0(${P0.x},${P0.y}); ` +
-        `P1(${P1.x},${P1.y}); ` +
-        `P2(${P2.x},${P2.y}); ` +
-        `r=${r};`,
-    );
-  }
-
-  /* Average the center values */
-  const C = Math2D.point(C1.x + 0.5 * deltaC.x, C1.y + 0.5 * deltaC.y);
-
-  /* Find the "infinite values" of the two semi-infinite lines.
-   * As a practical consideration, anything off the canvas is
-   * infinite. A distance equal to the height + width of the canvas
-   * is assured to be sufficiently far away and has the advantage of
-   * being easily found. */
-  const distToInf = canvasSize.x + canvasSize.y;
-  const L1inf = Math2D.linePointAt(P1, distToInf, dir1Unit);
-  const L2inf = Math2D.linePointAt(P1, distToInf, dir2Unit);
-
-  return [true, L1inf, L2inf, T1, T2, C];
-} /* end of function findConstruction */
-
-/* Given configuration parameters, initialize the state */
-function initDemoState({
-  canvasWidth = 300,
-  canvasHeight = 300,
-  hitDistance = 5,
-  errorTolCenter = 1e-4,
-  radiusMax = 250,
-  P0x = 0,
-  P0y = 0,
-  P1x = 0,
-  P1y = 0,
-  P2x = 0,
-  P2y = 0,
-  radius = 0,
-} = {}) {
-  const s = {};
-  s.controlPoints = [
-    Math2D.point(P0x, P0y),
-    Math2D.point(P1x, P1y),
-    Math2D.point(P2x, P2y),
-  ];
-  s.hitDistance = hitDistance;
-  s.errorTolCenter = errorTolCenter;
-  s.canvasSize = Math2D.point(canvasWidth, canvasHeight);
-
-  if (radius > radiusMax) {
-    /* limit param to allowed values */
-    radius = radiusMax;
-  }
-  s.radius = radius;
-  s.radiusMax = radiusMax;
-
-  [s.haveCircle, s.P0Inf, s.P2Inf, s.T1, s.T2, s.C] = findConstruction(
-    s.controlPoints,
-    s.radius,
-    s.canvasSize,
-    s.errorTolCenter,
-  );
-  s.pointActiveIndex = -1; // No point currently active
-  s.pointActiveMoving = false; // Active point hovering (false) or
-  // moving (true)
-  // offset of mouse pointer
-  // from point center
-  s.mouseDelta = Math2D.point();
-  return s;
-}
-
-/* Set initial state based on parameters */
-const state = initDemoState(param);
-
-/* Canvas setup */
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
-canvas.width = state.canvasSize.x;
-canvas.height = state.canvasSize.y;
+canvas.width = canvas.height = 300;
 
-class ConstructionPoints {
-  static #vT1 = document.getElementById("value-T1");
-  static #vT2 = document.getElementById("value-T2");
-  static #vC = document.getElementById("value-C");
-  static print(T1, T2, C) {
-    function prettyPoint(P) {
-      return `(${P.x}, ${P.y})`;
-    }
-    if (state.haveCircle) {
-      this.#vT1.textContent = prettyPoint(T1);
-      this.#vT2.textContent = prettyPoint(T2);
-      this.#vC.textContent = prettyPoint(C);
-    } else {
-      this.#vT1.textContent = "undefined";
-      this.#vT2.textContent = "undefined";
-      this.#vC.textContent = "undefined";
-    }
-  }
+const points = [
+  [50, 50],
+  [275, 150],
+  [50, 275],
+];
+const state = { radius: 75 };
+const slider = document.getElementById("radius-slider");
+slider.max = 250;
+
+const clamp = (value, max) => Math.max(0, Math.min(value, max));
+const subtract = (a, b) => a.map((value, i) => value - b[i]);
+const along = (point, distance, direction) =>
+  point.map((value, i) => value + distance * direction[i]);
+
+function findConstruction() {
+  const directions = [points[0], points[2]].map((p) => subtract(p, points[1]));
+  const lengths = directions.map((d) => Math.hypot(...d));
+  if (lengths.includes(0)) return null; // Coincident points
+
+  const [u, v] = directions.map((d, i) => d.map((value) => value / lengths[i]));
+  const cosine = u[0] * v[0] + u[1] * v[1];
+  if (Math.abs(cosine) > 0.999999) return null; // Collinear, or nearly so
+
+  // Each tangent point and the center form a right triangle with P1.
+  const distance = state.radius / Math.tan(Math.acos(cosine) / 2);
+  const T1 = along(points[1], distance, u);
+  const T2 = along(points[1], distance, v);
+  const side = Math.sign(u[0] * v[1] - u[1] * v[0]);
+  const C = along(T1, side * state.radius, [-u[1], u[0]]);
+  const ends = [u, v].map((d) =>
+    along(points[1], canvas.width + canvas.height, d),
+  );
+  return { T1, T2, C, ends };
 }
 
-function updateConstruction() {
-  [state.haveCircle, state.P0Inf, state.P2Inf, state.T1, state.T2, state.C] =
-    findConstruction(
-      state.controlPoints,
-      state.radius,
-      state.canvasSize,
-      state.errorTolCenter,
-    );
+function circle(point, radius) {
+  ctx.beginPath();
+  ctx.arc(...point, radius, 0, 2 * Math.PI);
 }
 
-function drawCanvas() {
-  const rPoint = 4;
-  const colorConstruction = "green";
-  const colorDraggable = "blue";
-  const [P0, P1, P2] = state.controlPoints;
+function line(points) {
+  ctx.beginPath();
+  ctx.moveTo(...points[0]);
+  points.slice(1).forEach((point) => ctx.lineTo(...point));
+  ctx.stroke();
+}
 
-  ctx.font = "italic 14pt sans-serif";
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.lineWidth = 1;
-
-  /* Draw construction information if present */
-  if (state.haveCircle) {
-    ctx.strokeStyle = colorConstruction;
-    ctx.fillStyle = colorConstruction;
-    ctx.setLineDash([4, 6]);
-
-    /* Draw the construction points */
-    const specialPoints = [state.C, state.T1, state.T2];
-    specialPoints.forEach((value) => {
-      ctx.beginPath();
-      ctx.arc(value.x, value.y, rPoint, 0, 2 * Math.PI);
-      ctx.fill();
-    });
-
-    /* Draw the semi-infinite lines, a radius, and the circle */
-    ctx.beginPath();
-    ctx.moveTo(state.P0Inf.x, state.P0Inf.y);
-    ctx.lineTo(P1.x, P1.y);
-    ctx.lineTo(state.P2Inf.x, state.P2Inf.y);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(state.C.x, state.C.y);
-    ctx.lineTo(state.T1.x, state.T1.y);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(state.C.x, state.C.y, state.radius, 0, 2 * Math.PI);
-    ctx.stroke();
-
-    ctx.fillStyle = "black";
-    ctx.fillText("C", state.C.x, state.C.y - 15);
-    ctx.fillText("T\u2081", state.T1.x, state.T1.y - 15);
-    ctx.fillText("T\u2082", state.T2.x, state.T2.y - 15);
-    ctx.fillText(
-      " r",
-      0.5 * (state.T1.x + state.C.x),
-      0.5 * (state.T1.y + state.C.y),
-    );
-  } else {
-    // no circle
-    ctx.beginPath();
-    ctx.moveTo(P0.x, P0.y);
-    ctx.setLineDash([2, 6]);
-    ctx.lineTo(P1.x, P1.y);
-    ctx.lineTo(P2.x, P2.y);
-    ctx.strokeStyle = colorConstruction;
-    ctx.stroke();
-  }
-
-  /* Draw initial point and control points */
-  state.controlPoints.forEach((value) => {
-    ctx.beginPath();
-    ctx.arc(value.x, value.y, rPoint, 0, 2 * Math.PI);
-    ctx.fillStyle = colorDraggable;
+function dots(points, color) {
+  ctx.fillStyle = color;
+  points.forEach((point) => {
+    circle(point, 4);
     ctx.fill();
   });
+}
+
+function labels(points, names) {
   ctx.fillStyle = "black";
-  ctx.fillText("P\u2080", P0.x, P0.y - 15);
-  ctx.fillText("P\u2081", P1.x, P1.y - 15);
-  ctx.fillText("P\u2082", P2.x, P2.y - 15);
+  points.forEach(([x, y], i) => ctx.fillText(names[i], x, y - 15));
+}
 
-  /* Draw the arcTo() result */
-  ctx.lineWidth = 3;
+function draw(construction) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.font = "italic 14pt sans-serif";
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = "green";
+  ctx.setLineDash(construction ? [4, 6] : [2, 6]);
+
+  if (construction) {
+    const { T1, T2, C, ends } = construction;
+    dots([C, T1, T2], "green");
+    line([ends[0], points[1], ends[1]]);
+    line([C, T1]);
+    circle(C, state.radius);
+    ctx.stroke();
+    labels([C, T1, T2], ["C", "T₁", "T₂"]);
+    ctx.fillText(" r", (T1[0] + C[0]) / 2, (T1[1] + C[1]) / 2);
+  } else {
+    line(points);
+  }
+
+  dots(points, "blue");
+  labels(points, ["P₀", "P₁", "P₂"]);
+
+  // Draw the actual arcTo() path over the construction.
   ctx.beginPath();
-  ctx.moveTo(P0.x, P0.y);
-  ctx.setLineDash([]);
-  ctx.arcTo(P1.x, P1.y, P2.x, P2.y, state.radius);
+  ctx.moveTo(...points[0]);
+  ctx.arcTo(...points[1], ...points[2], state.radius);
+  ctx.lineWidth = 3;
   ctx.strokeStyle = "black";
+  ctx.setLineDash([]);
   ctx.stroke();
-} /* end of function drawCanvas */
-
-function updateResults() {
-  updateConstruction();
-  drawCanvas();
-  ConstructionPoints.print(state.T1, state.T2, state.C);
 }
 
-/* Text values allowing alternate inputs */
-class TextInput {
-  #valueMax;
-  #callbackKeydown;
-  #callbackFocus;
-
-  /* Mutation observer to watch the focused text input */
-  static mo = new MutationObserver(TextInput.processInput);
-  static moOptions = {
-    subtree: true, // character data in internal node
-    characterData: true,
-  };
-
-  /* Symbol to add index information to mutation observer */
-  static symbolTextInput = Symbol("textInput");
-
-  /* Handler for mutations of focused text input */
-  static processInput(mrs, mo) {
-    /* Access textInput object associated with the mutations */
-    const textInput = mo[TextInput.symbolTextInput];
-
-    /* Find the character data mutation and update based on the input */
-    for (let i = 0, n = mrs.length; i < n; i++) {
-      const mr = mrs[i];
-      if (mr.type === "characterData") {
-        const target = mr.target;
-        if (target.nodeType !== 3) {
-          console.error(
-            `Mutation record type CharacterData but node type = ${target.nodeType}`,
-          );
-          return;
-        }
-        /* Handle non-digits entered by parsing */
-        let value = parseInt(target.textContent, 10);
-        value = isNaN(value) ? 0 : value;
-        textInput.updateFull(value);
-        break;
-      }
-    }
-  }
-
-  constructor(
-    idText, // id of element in document
-    idControl, // id of control in element, if any (radius only)
-    valueMax, // allowed values from 0 to maxValue, inclusive
-    getStateValue, // function to get value from state object
-    setStateValue,
-  ) {
-    // function to set value on state object
-    this.#valueMax = valueMax;
-    this.elementText = document.getElementById(idText);
-    this.elementControl =
-      idControl === null ? null : document.getElementById(idControl);
-    this.getStateValue = getStateValue;
-    this.setStateValue = setStateValue;
-    this.#callbackKeydown = (evt) => {
-      let valueInput;
-      switch (evt.code) {
-        case "Enter": // Do not allow since adds <br> nodes
-          evt.preventDefault();
-          return;
-        case "ArrowUp":
-          valueInput = Number(this.elementText.textContent) + 1;
-          evt.preventDefault();
-          break;
-        case "ArrowDown":
-          valueInput = Number(this.elementText.textContent) - 1;
-          evt.preventDefault();
-          break;
-        default: // ignore all others
-          return;
-      }
-      TextInput.mo.disconnect(); // suspend while changing value
-      this.updateFull(valueInput); // do update
-      const options = { subtree: true, characterData: true };
-      TextInput.mo.observe(this.elementText, TextInput.moOptions);
-      // observe again
-    };
-    this.#callbackFocus = (evt) => {
-      /* Link mutation observer to the associated text input object */
-      TextInput.mo[TextInput.symbolTextInput] = this;
-
-      /* Look for changes in the input.
-       * subtree: true needed since text is in internal node(s)
-       * childList: true needed since <enter> becomes a <br> node */
-      TextInput.mo.observe(this.elementText, TextInput.moOptions);
-
-      /* Check for up and down arrows to increment/decrement values */
-      this.elementText.addEventListener("keydown", this.#callbackKeydown);
-
-      /* When focus is lost, stop watching this input */
-      this.elementText.addEventListener("blur", () => {
-        this.elementText.removeEventListener("keydown", this.#callbackKeydown);
-        TextInput.mo.disconnect();
-      });
-    };
-
-    this.elementText.addEventListener("focus", this.#callbackFocus);
-  } // end of class TextInput
-
-  /* Function to update based on input received from text input source */
-  updateFull(value) {
-    /* Clamp value in range */
-    if (value > this.#valueMax) {
-      value = this.#valueMax;
-    } else if (value < 0) {
-      value = 0;
-    }
-
-    /* Make consistent and update */
-    const valueTextPrev = this.elementText.textContent;
-    const valueString = String(value);
-    if (valueTextPrev !== valueString) {
-      this.elementText.textContent = valueString;
-    }
-
-    if (this.elementControl) {
-      const valueControlPrev = this.elementControl.value;
-      if (valueControlPrev !== valueString) {
-        this.elementControl.value = valueString;
-      }
-    }
-
-    const valueStatePrev = this.getStateValue();
-    if (valueStatePrev !== value) {
-      // input caused state change
-      this.setStateValue(value);
-      updateResults();
-    }
-  }
-} /* end of class TextInput */
-
-/* Create text inputs to set point locations and arc radius */
-const textInputs = [
-  new TextInput(
-    "value-r",
-    "radius-slider",
-    state.radiusMax,
-    () => state.radius,
-    (value) => (state.radius = value),
-  ),
-  new TextInput(
-    "value-P0x",
-    null,
-    state.canvasSize.x,
-    () => state.controlPoints[0].x,
-    (value) => (state.controlPoints[0].x = value),
-  ),
-  new TextInput(
-    "value-P0y",
-    null,
-    state.canvasSize.y,
-    () => state.controlPoints[0].y,
-    (value) => (state.controlPoints[0].y = value),
-  ),
-  new TextInput(
-    "value-P1x",
-    null,
-    state.canvasSize.x,
-    () => state.controlPoints[1].x,
-    (value) => (state.controlPoints[1].x = value),
-  ),
-  new TextInput(
-    "value-P1y",
-    null,
-    state.canvasSize.y,
-    () => state.controlPoints[1].y,
-    (value) => (state.controlPoints[1].y = value),
-  ),
-  new TextInput(
-    "value-P2x",
-    null,
-    state.canvasSize.x,
-    () => state.controlPoints[2].x,
-    (value) => (state.controlPoints[2].x = value),
-  ),
-  new TextInput(
-    "value-P2y",
-    null,
-    state.canvasSize.y,
-    () => state.controlPoints[2].y,
-    (value) => (state.controlPoints[2].y = value),
-  ),
-];
-
-/* Finds index and distance delta of first point in an array that is
- * closest to the specified point or returns index of -1 if none */
-function hitTestPoints(pointAt, points, hitDistance) {
-  const n = points.length;
-  const delta = Math2D.vector();
-  for (let i = 0; i < n; i++) {
-    Math2D.subtract(delta, pointAt, points[i]);
-    if (Math2D.L2(delta) <= hitDistance) {
-      return [i, delta];
-    }
-  }
-  return [-1]; // no hit
-}
-
-/* Move the active point, which must exist when called, to
- * its new point based on the cursor location and the offset of
- * the cursor to the center of the point */
-function moveActivePointAndUpdate(pointCursor) {
-  let pointAdjusted = Math2D.point();
-  Math2D.subtract(pointAdjusted, pointCursor, state.mouseDelta);
-
-  /* Adjust location to keep point on canvas */
-  if (pointAdjusted.x < 0) {
-    pointAdjusted.x = 0;
-  } else if (pointAdjusted.x >= state.canvasSize.x) {
-    pointAdjusted.x = state.canvasSize.x;
-  }
-  if (pointAdjusted.y < 0) {
-    pointAdjusted.y = 0;
-  } else if (pointAdjusted.y >= state.canvasSize.y) {
-    pointAdjusted.y = state.canvasSize.y;
-  }
-
-  /* Set point */
-  const index = state.pointActiveIndex;
-  const pt = state.controlPoints[index];
-  let isPointChanged = false;
-  let indexTextInput = 1 + 2 * index;
-  if (pt.x !== pointAdjusted.x) {
-    isPointChanged = true;
-    pt.x = pointAdjusted.x;
-    textInputs[indexTextInput].elementText.textContent = pointAdjusted.x;
-  }
-  if (pt.y !== pointAdjusted.y) {
-    isPointChanged = true;
-    pt.y = pointAdjusted.y;
-    textInputs[indexTextInput + 1].elementText.textContent = pointAdjusted.y;
-  }
-
-  if (isPointChanged) {
-    // Update results if x or y changed
-    updateResults();
-  }
-}
-
-/* Handle a mouse move for either a mousemove event or mouseenter */
-function doMouseMove(pointCursor, rBtnDown) {
-  /* Test for active move. If so, move accordingly based on the
-   * cursor position. The right button down flag handles the case
-   * where the cursor leaves the canvas with the right button down
-   * and enters with it up (not moving) or down (moving). It
-   * also helps to handle unreliable delivery of mouse events. */
-  if (state.pointActiveIndex >= 0 && state.pointActiveMoving && rBtnDown) {
-    /* A point was moving and is moving more */
-    moveActivePointAndUpdate(pointCursor);
-    return;
-  }
-
-  /* If there is not an active move with the right button down,
-   * update active state based on hit testing. Mouse events have
-   * been found to not be reliably delivered sometimes, particularly
-   * with Chrome, so the programming must handle this issue */
-  state.pointActiveMoving = false; // not moving
-
-  const [pointHitIndex, testDelta] = hitTestPoints(
-    pointCursor,
-    state.controlPoints,
-    state.hitDistance,
-  );
-  state.pointActiveIndex = pointHitIndex;
-  canvas.style.cursor = pointHitIndex < 0 ? "auto" : "pointer";
-}
-
-/* Allow arrow key presses on the point labels to move the point in
- * x and y directions */
-function addPointArrowMove(indexPoint) {
-  const elem = document.getElementById(`value-P${indexPoint}`);
-  let indexTextInput = 2 * indexPoint + 1;
-  elem.addEventListener("keydown", (evt) => {
-    let valueNew;
-    let indexActive = indexTextInput;
-    switch (evt.code) {
-      case "ArrowLeft": // left arrow -- dec x by 1
-        valueNew = textInputs[indexActive].getStateValue() - 1;
-        evt.preventDefault();
-        break;
-      case "ArrowUp": // up arrow -- dec y by 1
-        valueNew = textInputs[++indexActive].getStateValue() - 1;
-        evt.preventDefault();
-        break;
-      case "ArrowRight": // right arrow -- inc x by 1
-        valueNew = textInputs[indexActive].getStateValue() + 1;
-        evt.preventDefault();
-        break;
-      case "ArrowDown": // down arrow -- inc y by 1
-        valueNew = textInputs[++indexActive].getStateValue() + 1;
-        evt.preventDefault();
-        break;
-      default: // ignore all others
-        return;
-    }
-
-    textInputs[indexActive].updateFull(valueNew); // do update
+function update() {
+  inputs.forEach(({ element, object, key }) => {
+    const text = String(object[key]);
+    // Avoid replacing unchanged text, which would move the editing caret.
+    if (element.textContent !== text) element.textContent = text;
   });
+  slider.value = state.radius;
+  const construction = findConstruction();
+  for (const name of ["T1", "T2", "C"]) {
+    document.getElementById(`value-${name}`).textContent = construction
+      ? `(${construction[name].join(", ")})`
+      : "undefined";
+  }
+  draw(construction);
 }
 
-function addPointArrowMoves() {
-  [0, 1, 2].forEach((value) => addPointArrowMove(value));
+function bindInput(id, object, key, max) {
+  const element = document.getElementById(id);
+  const set = (value) => {
+    object[key] = clamp(value, max);
+    update();
+  };
+  element.addEventListener("input", () => {
+    set(parseInt(element.textContent, 10) || 0);
+  });
+  element.addEventListener("keydown", (event) => {
+    if (event.code === "Enter") {
+      event.preventDefault(); // Keep the editable value on one line.
+    } else if (["ArrowUp", "ArrowDown"].includes(event.code)) {
+      event.preventDefault();
+      set(Number(element.textContent) + (event.code === "ArrowUp" ? 1 : -1));
+    }
+  });
+  return { element, object, key, set };
 }
 
-/* Radius slider update */
-const controlR = document.getElementById("radius-slider");
-controlR.value = state.radius; // match initial value with state
-controlR.max = state.radiusMax;
-controlR.addEventListener("input", (evt) => {
-  textInputs[0].elementText.textContent = controlR.value;
-  state.radius = controlR.value;
-  updateResults();
-});
-
-/* Allow arrow keystrokes to alter point location */
-addPointArrowMoves();
-
-/* Initialize the text inputs from the associated state values */
-textInputs.forEach((ti) => (ti.elementText.textContent = ti.getStateValue()));
-
-/* Mouse may move a moving point, move over and hover an unhovered
- * point, move across a hovered point, or move on other parts of
- * the canvas */
-canvas.addEventListener("mousemove", (evt) =>
-  doMouseMove(Math2D.point(evt.offsetX, evt.offsetY), (evt.buttons & 1) === 1),
+const radiusInput = bindInput("value-r", state, "radius", Number(slider.max));
+const pointInputs = points.map((point, i) =>
+  ["x", "y"].map((axis, key) =>
+    bindInput(
+      `value-P${i}${axis}`,
+      point,
+      key,
+      key === 0 ? canvas.width : canvas.height,
+    ),
+  ),
 );
+const inputs = [radiusInput, ...pointInputs.flat()];
+slider.addEventListener("input", () => radiusInput.set(slider.valueAsNumber));
 
-/* Left mouse press on hovered point transitions to a moving point */
-canvas.addEventListener("mousedown", (evt) => {
-  if (evt.button !== 0) {
-    // ignore all but left clicks
-    return;
-  }
-
-  const [pointHitIndex, testDelta] = hitTestPoints(
-    Math2D.point(evt.offsetX, evt.offsetY),
-    state.controlPoints,
-    state.hitDistance,
-  );
-  if (pointHitIndex < 0) {
-    // cursor over no point
-    return; // nothing to do
-  }
-
-  /* Cursor over (hovered) point */
-  state.pointActiveMoving = true; // point now moving
-  canvas.style.cursor = "move"; // Set to moving cursor
-  state.mouseDelta = testDelta; // dist of cursor from point center
+// Arrow keys on a point label move that point in either direction.
+const arrows = {
+  ArrowLeft: [0, -1],
+  ArrowRight: [0, 1],
+  ArrowUp: [1, -1],
+  ArrowDown: [1, 1],
+};
+points.forEach((point, i) => {
+  document
+    .getElementById(`value-P${i}`)
+    .addEventListener("keydown", (event) => {
+      const arrow = arrows[event.code];
+      if (!arrow) return;
+      event.preventDefault();
+      const [axis, step] = arrow;
+      pointInputs[i][axis].set(point[axis] + step);
+    });
 });
 
-/* Left mouse release if moving point transitions to a hovering point */
-canvas.addEventListener("mouseup", (evt) => {
-  if (evt.button !== 0) {
-    // ignore all but left clicks
-    return;
-  }
+const mousePoint = (event) => [event.offsetX, event.offsetY];
+const hitTest = (position) =>
+  points.findIndex((point) => Math.hypot(...subtract(position, point)) <= 5);
+let dragging = -1;
+let mouseDelta;
 
-  /* If there was a moving point, it transitions to a hovering
-   * point */
-  if (state.pointActiveMoving) {
-    state.pointActiveMoving = false; // point now hovering
+function mouseMove(event) {
+  const position = mousePoint(event);
+  if (dragging >= 0 && event.buttons & 1) {
+    // Preserve the grab offset and keep the point within the canvas.
+    subtract(position, mouseDelta).forEach((value, axis) => {
+      points[dragging][axis] = clamp(
+        value,
+        axis === 0 ? canvas.width : canvas.height,
+      );
+    });
+    update();
+  } else {
+    dragging = -1;
+    canvas.style.cursor = hitTest(position) < 0 ? "auto" : "pointer";
+  }
+}
+
+canvas.addEventListener("mousedown", (event) => {
+  if (event.button !== 0) return;
+  const position = mousePoint(event);
+  dragging = hitTest(position);
+  if (dragging < 0) return;
+  mouseDelta = subtract(position, points[dragging]);
+  canvas.style.cursor = "move";
+});
+canvas.addEventListener("mouseup", (event) => {
+  if (event.button === 0 && dragging >= 0) {
+    dragging = -1;
     canvas.style.cursor = "pointer";
   }
 });
+canvas.addEventListener("mousemove", mouseMove);
+// Resume dragging on reentry only if the left button is still down.
+canvas.addEventListener("mouseenter", mouseMove);
 
-/* Handle case that mouse reenters canvas with point moving.
- * If left button down on entry, continue move; otherwise stop
- * move. May also need to adjust hovering state */
-canvas.addEventListener("mouseenter", (evt) =>
-  doMouseMove(Math2D.point(evt.offsetX, evt.offsetY), (evt.buttons & 1) === 1),
-);
-
-drawCanvas(); // Draw initial canvas
-ConstructionPoints.print(state.T1, state.T2, state.C); // output pts
+update();
 ```
 
 {{ EmbedLiveSample("constructing_an_arcto_path", 350, 450) }}
 
 ### Das Zeichnen mit `arcTo()` animieren
 
-In diesem Beispiel können Sie mit dem Bogenradius experimentieren und beobachten, wie sich der Pfad verändert. Der Pfad wird vom Startpunkt _p0_ aus mit `arcTo()` gezeichnet. Dabei werden die Kontrollpunkte _p1_ und _p2_ sowie ein Radius verwendet, der zwischen 0 und dem mit dem Schieberegler gewählten Maximalradius variiert. Anschließend vervollständigt ein Aufruf von `lineTo()` den Pfad bis _p2_.
+In diesem Beispiel können Sie den Radius des Bogens verändern und beobachten, wie sich der Pfad ändert. Der Pfad wird vom Startpunkt _p0_ aus mit `arcTo()` gezeichnet. Dabei werden die Kontrollpunkte _p1_ und _p2_ sowie ein Radius verwendet, der von 0 bis zu dem mit dem Schieberegler gewählten Höchstwert variiert. Anschließend vervollständigt ein Aufruf von `lineTo()` den Pfad bis _p2_.
 
 #### HTML
 
