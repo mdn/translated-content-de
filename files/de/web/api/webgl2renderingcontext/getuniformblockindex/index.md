@@ -3,13 +3,12 @@ title: "WebGL2RenderingContext: Methode getUniformBlockIndex()"
 short-title: getUniformBlockIndex()
 slug: Web/API/WebGL2RenderingContext/getUniformBlockIndex
 l10n:
-  sourceCommit: 2b942f0d8f84641c233d701cb5d1f4e6c23120ff
+  sourceCommit: ff0e04fa1189a516b026ef4856d0e636868543d2
 ---
 
 {{APIRef("WebGL")}}{{AvailableInWorkers}}
 
-Die **`WebGL2RenderingContext.getUniformBlockIndex()`**-Methode
-der [WebGL 2 API](/de/docs/Web/API/WebGL_API) ruft den Index eines Uniform-Blocks innerhalb eines [`WebGLProgram`](/de/docs/Web/API/WebGLProgram) ab.
+Die Methode **`WebGL2RenderingContext.getUniformBlockIndex()`** der [WebGL 2 API](/de/docs/Web/API/WebGL_API) ruft den Index eines Uniform Blocks innerhalb eines [`WebGLProgram`](/de/docs/Web/API/WebGLProgram) ab.
 
 ## Syntax
 
@@ -20,13 +19,13 @@ getUniformBlockIndex(program, uniformBlockName)
 ### Parameter
 
 - `program`
-  - : Ein [`WebGLProgram`](/de/docs/Web/API/WebGLProgram), das den Uniform-Block enthält.
-- `uniformName`
-  - : Ein String, der den Namen des Uniform-Blocks angibt, dessen Index abgerufen werden soll.
+  - : Ein [`WebGLProgram`](/de/docs/Web/API/WebGLProgram), das den Uniform Block enthält.
+- `uniformBlockName`
+  - : Eine Zeichenfolge, die den Namen des Uniform Blocks angibt, dessen Index abgerufen werden soll.
 
 ### Rückgabewert
 
-Ein [`GLuint`](/de/docs/Web/API/WebGL_API/Types), der den Index des Uniform-Blocks angibt.
+Ein [`GLuint`](/de/docs/Web/API/WebGL_API/Types), der den Index des Uniform Blocks angibt.
 
 ## Beispiele
 

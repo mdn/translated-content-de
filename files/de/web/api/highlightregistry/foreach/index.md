@@ -1,16 +1,16 @@
 ---
-title: "HighlightRegistry: forEach() Methode"
+title: "HighlightRegistry: forEach()-Methode"
 short-title: forEach()
 slug: Web/API/HighlightRegistry/forEach
 l10n:
-  sourceCommit: b2c48c8b7c097aeab4bc15a388c913f466f40e25
+  sourceCommit: ff0e04fa1189a516b026ef4856d0e636868543d2
 ---
 
 {{APIRef("CSS Custom Highlight API")}}
 
-Die **`forEach()`**-Methode der [`HighlightRegistry`](/de/docs/Web/API/HighlightRegistry)-Schnittstelle führt eine bereitgestellte Funktion einmal für jedes [`Highlight`](/de/docs/Web/API/Highlight)-Objekt im Register in der Einfügereihenfolge aus.
+Die Methode **`forEach()`** der Schnittstelle [`HighlightRegistry`](/de/docs/Web/API/HighlightRegistry) führt für jedes [`Highlight`](/de/docs/Web/API/Highlight)-Objekt im Registry-Objekt eine bereitgestellte Funktion aus, und zwar in der Reihenfolge, in der die Objekte eingefügt wurden.
 
-`HighlightRegistry` ist ein {{jsxref("Map")}}-ähnliches Objekt, daher ist dies ähnlich wie die Verwendung von {{jsxref("Map.forEach()")}}.
+`HighlightRegistry` ist ein {{jsxref("Map")}}-ähnliches Objekt. Die Verwendung der Methode entspricht daher der von {{jsxref("Map.forEach()")}}.
 
 ## Syntax
 
@@ -21,17 +21,17 @@ forEach(callbackFn, thisArg)
 
 ### Parameter
 
-- `callback`
-  - : Funktion, die für jedes `Highlight`-Objekt ausgeführt wird und drei Argumente erhält:
+- `callbackFn`
+  - : Eine Funktion, die für jedes `Highlight`-Objekt ausgeführt wird und drei Argumente erhält:
     - `highlight`
       - : Das aktuelle Highlight.
     - `name`
       - : Der Name des Highlights.
     - `registry`
-      - : Das Registerobjekt, auf dem `forEach()` aufgerufen wurde.
+      - : Das Registry-Objekt, für das `forEach()` aufgerufen wurde.
 
 - `thisArg`
-  - : Wert, der als `this` bei der Ausführung von `callbackFn` verwendet wird.
+  - : Der Wert, der bei der Ausführung von `callbackFn` als `this` verwendet wird.
 
 ### Rückgabewert
 
@@ -39,7 +39,7 @@ Keiner ({{jsxref("undefined")}}).
 
 ## Beispiele
 
-Der folgende Codeausschnitt zeigt, wie ein neues Highlight mit zwei Bereichen erstellt wird und anschließend die Bereiche mithilfe der `forEach()`-Methode protokolliert werden:
+Der folgende Codeausschnitt zeigt, wie Sie ein neues Highlight mit zwei Ranges erstellen und anschließend die Ranges mithilfe der Methode `forEach()` protokollieren:
 
 ```js
 function logAllHighlights(highlight, name) {
@@ -68,4 +68,4 @@ CSS.highlights.forEach(logAllHighlights);
 ## Siehe auch
 
 - [Die CSS Custom Highlight API](/de/docs/Web/API/CSS_Custom_Highlight_API)
-- [CSS Custom Highlight API: The Future of Highlighting Text Ranges on the Web](https://css-tricks.com/css-custom-highlight-api-early-look/)
+- [CSS Custom Highlight API: Die Zukunft der Hervorhebung von Textbereichen im Web](https://css-tricks.com/css-custom-highlight-api-early-look/)

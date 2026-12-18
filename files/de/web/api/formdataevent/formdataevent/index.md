@@ -1,14 +1,14 @@
 ---
-title: "FormDataEvent: FormDataEvent()-Konstruktor"
+title: "FormDataEvent: Konstruktor FormDataEvent()"
 short-title: FormDataEvent()
 slug: Web/API/FormDataEvent/FormDataEvent
 l10n:
-  sourceCommit: 339595951b78774e951b1a9d215a6db6b856f6b2
+  sourceCommit: ff0e04fa1189a516b026ef4856d0e636868543d2
 ---
 
 {{APIRef("DOM")}}
 
-Der **`FormDataEvent()`**-Konstruktor erstellt ein neues [`FormDataEvent`](/de/docs/Web/API/FormDataEvent)-Objekt.
+Der Konstruktor **`FormDataEvent()`** erstellt ein neues [`FormDataEvent`](/de/docs/Web/API/FormDataEvent)-Objekt.
 
 ## Syntax
 
@@ -20,12 +20,12 @@ new FormDataEvent(type, formEventInit)
 
 - `type`
   - : Ein String mit dem Namen des Ereignisses.
-    Er ist groß- und kleinschreibungssensitiv und Browser setzen ihn immer auf `formdata`.
-- `options`
+    Die Groß- und Kleinschreibung ist relevant, und Browser setzen den Wert immer auf `formdata`.
+- `formEventInit`
   - : Ein Objekt, das _zusätzlich zu den in [`Event()`](/de/docs/Web/API/Event/Event) definierten Eigenschaften_ die folgenden Eigenschaften haben kann:
     - `formData`
-      - : Ein [`FormData`](/de/docs/Web/API/FormData)-Objekt, um das [`FormDataEvent`](/de/docs/Web/API/FormDataEvent) vorab zu füllen.
-        Dies würde dann über die [`FormDataEvent.formData`](/de/docs/Web/API/FormDataEvent/formData)-Eigenschaft abgerufen.
+      - : Ein [`FormData`](/de/docs/Web/API/FormData)-Objekt, mit dem das [`FormDataEvent`](/de/docs/Web/API/FormDataEvent) vorab befüllt wird.
+        Auf dieses Objekt kann anschließend über die Eigenschaft [`FormDataEvent.formData`](/de/docs/Web/API/FormDataEvent/formData) zugegriffen werden.
 
 ### Rückgabewert
 

@@ -1,17 +1,17 @@
 ---
-title: "Content-Security-Policy: Directive report-to"
+title: "Content-Security-Policy: report-to-Direktive"
 short-title: report-to
 slug: Web/HTTP/Reference/Headers/Content-Security-Policy/report-to
 l10n:
-  sourceCommit: 6720d579bd658f02c56363805e97e69f93dc79f1
+  sourceCommit: 4e0d95b83d6cb560aeabb5b8d3b5d457deb26748
 ---
 
-Die **`report-to`**-Direktive von `Content-Security-Policy` gibt den Namen des Endpunkts an, den der Browser für das Melden von CSP-Verstößen verwenden soll.
+Die **`report-to`**-Direktive von `Content-Security-Policy` gibt den Namen des Endpunkts an, den der Browser zum Melden von CSP-Verstößen verwenden soll.
 
-Wenn ein CSP-Verstoß auftritt, wird ein Bericht erzeugt, der eine serialisierte [`CSPViolationReport`](/de/docs/Web/API/CSPViolationReport)-Objektinstanz enthält.
-Dieser Bericht wird an die URL gesendet, die dem Endpunktnamen entspricht, wobei die allgemeinen Mechanismen der [Reporting API](/de/docs/Web/API/Reporting_API) verwendet werden.
+Wenn ein CSP-Verstoß auftritt, wird ein Bericht erstellt, der eine serialisierte Instanz des [`CSPViolationReport`](/de/docs/Web/API/CSPViolationReport)-Objekts enthält.
+Dieser Bericht wird über die allgemeinen Mechanismen der [Reporting API](/de/docs/Web/API/Reporting_API) an die URL gesendet, die dem Endpunktnamen entspricht.
 
-Der Server muss die Zuordnung zwischen Endpunktnamen und ihren entsprechenden URLs separat im {{HTTPHeader("Reporting-Endpoints")}} HTTP-Response-Header bereitstellen.
+Der Server muss die Zuordnung zwischen Endpunktnamen und den zugehörigen URLs separat im HTTP-Antwortheader {{HTTPHeader("Reporting-Endpoints")}} bereitstellen.
 
 <table class="properties">
   <tbody>
@@ -20,12 +20,12 @@ Der Server muss die Zuordnung zwischen Endpunktnamen und ihren entsprechenden UR
       <td>3</td>
     </tr>
     <tr>
-      <th scope="row">Directive Typ</th>
-      <td>{{Glossary("Reporting_directive", "Meldedirektive")}}</td>
+      <th scope="row">Direktivtyp</th>
+      <td>{{Glossary("Reporting_directive", "Berichtsdirektive")}}</td>
     </tr>
     <tr>
       <th colspan="2" scope="row">
-        Diese Direktive wird im {{HTMLElement("meta")}}-Element nicht unterstützt.
+        Diese Direktive wird im Element {{HTMLElement("meta")}} nicht unterstützt.
       </th>
     </tr>
   </tbody>
@@ -37,13 +37,13 @@ Der Server muss die Zuordnung zwischen Endpunktnamen und ihren entsprechenden UR
 Content-Security-Policy: …; report-to <endpoint_name>
 ```
 
-`<endpoint_name>` ist der Name eines Endpunkts, der durch den {{HTTPHeader("Reporting-Endpoints")}} HTTP-Response-Header bereitgestellt wird.
-Es kann auch der Name einer Gruppe sein, die vom Server im {{HTTPHeader("Report-To")}} {{deprecated_inline}} HTTP-Response-Header bereitgestellt wird.
+`<endpoint_name>` ist der Name eines Endpunkts, der durch den HTTP-Antwortheader {{HTTPHeader("Reporting-Endpoints")}} bereitgestellt wird.
+Es kann auch der Name einer Gruppe sein, die der Server im HTTP-Antwortheader {{HTTPHeader("Report-To")}} {{deprecated_inline}} bereitstellt.
 
-### Syntax des Verstoßberichts
+### Syntax von Verstoßberichten
 
-Ein CSP-Verstoßbericht ist ein JSON-serialisiertes [`CSPViolationReport`](/de/docs/Web/API/CSPViolationReport)-Objekt, mit einer `type`-Eigenschaft, die den Wert `"csp-violation"` hat.
-Berichte werden über eine {{httpmethod("POST")}}-Operation mit einem {{HTTPHeader("Content-Type")}} von `application/reports+json` an die Zielendpunkte gesendet.
+Ein CSP-Verstoßbericht ist ein JSON-serialisiertes [`CSPViolationReport`](/de/docs/Web/API/CSPViolationReport)-Objekt mit einer `type`-Eigenschaft, deren Wert `"csp-violation"` ist.
+Berichte werden mit einer {{httpmethod("POST")}}-Anfrage und dem {{HTTPHeader("Content-Type")}} `application/reports+json` an die Zielendpunkte gesendet.
 
 Das JSON für einen einzelnen Bericht könnte so aussehen:
 
@@ -69,29 +69,30 @@ Das JSON für einen einzelnen Bericht könnte so aussehen:
 }
 ```
 
-## Verwendungshinweise
+## Hinweise zur Verwendung
 
-Die `report-to`-Direktive soll `report-uri` ersetzen, und Browser, die `report-to` unterstützen, ignorieren die `report-uri`-Direktive.
-Bis `report-to` jedoch breit unterstützt wird, können Sie beide Direktiven angeben, wie gezeigt:
+Die `report-to`-Direktive soll `report-uri` ersetzen.
+Wenn eine Richtlinie beide Direktiven enthält, ignorieren Browser, die `report-to` unterstützen, die `report-uri`-Direktive.
+Sie können beide Direktiven wie folgt angeben:
 
 ```http
 Content-Security-Policy: …; report-uri https://endpoint.example.com; report-to endpoint_name
 ```
 
-Beachten Sie, dass andere Beispiele in diesem Thema `report-uri` nicht zeigen.
+Beachten Sie, dass `report-uri` in den anderen Beispielen dieses Artikels nicht angegeben wird.
 
 ## Beispiele
 
-### Festlegen eines CSP-Verstoßberichts-Endpunkts
+### Einen Endpunkt für CSP-Verstoßberichte festlegen
 
-Ein Server kann die Zuordnung zwischen Endpunktnamen und URLs unter Verwendung des {{HTTPHeader("Reporting-Endpoints")}} Headers im HTTP-Response definieren.
-Jeder Name kann verwendet werden: hier haben wir `name-of-endpoint` gewählt.
+Ein Server kann die Zuordnung zwischen Endpunktnamen und URLs über den Header {{HTTPHeader("Reporting-Endpoints")}} in der HTTP-Antwort definieren.
+Dafür kann ein beliebiger Name verwendet werden; hier wurde `name-of-endpoint` gewählt.
 
 ```http
 Reporting-Endpoints: name-of-endpoint="https://example.com/csp-reports"
 ```
 
-Der Server kann diesen Endpunktnamen als Ziel für das Senden von CSP-Verstoßberichten mit der `report-to`-Direktive festlegen:
+Der Server kann diesen Endpunktnamen mit der `report-to`-Direktive als Ziel für CSP-Verstoßberichte festlegen:
 
 ```http
 Content-Security-Policy: default-src 'self'; report-to name-of-endpoint

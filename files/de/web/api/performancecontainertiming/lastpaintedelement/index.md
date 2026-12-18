@@ -1,40 +1,40 @@
 ---
-title: "PerformanceContainerTiming: Eigenschaft lastPaintedElement"
+title: "PerformanceContainerTiming: lastPaintedElement-Eigenschaft"
 short-title: lastPaintedElement
 slug: Web/API/PerformanceContainerTiming/lastPaintedElement
 l10n:
-  sourceCommit: 076ee5b53d5e933e7fc2fd5eff68304f9691148e
+  sourceCommit: 54134480731aef3ceae9145dc52010ec6007704e
 ---
 
-{{APIRef("Performance API")}}{{SeeCompatTable}}
+{{APIRef("Performance API")}}{{non-standard_header}}
 
-Die schreibgeschützte Eigenschaft **`lastPaintedElement`** der Schnittstelle [`PerformanceContainerTiming`](/de/docs/Web/API/PerformanceContainerTiming) gibt das Element zurück, das in dem Frame, der diesen Eintrag erzeugt hat, die größte neu gezeichnete Fläche beigetragen hat.
+Die schreibgeschützte Eigenschaft **`lastPaintedElement`** des Interfaces [`PerformanceContainerTiming`](/de/docs/Web/API/PerformanceContainerTiming) gibt das Element zurück, das in dem Frame, der diesen Eintrag erzeugt hat, die größte neu gezeichnete Fläche beigetragen hat.
 
 ## Wert
 
-Ein [`HTMLElement`](/de/docs/Web/API/HTMLElement) oder `null`, wenn kein solches Element vorhanden ist.
+Ein [`HTMLElement`](/de/docs/Web/API/HTMLElement) oder `null`, wenn keines vorhanden ist.
 
 ## Beschreibung
 
 Das `lastPaintedElement` wird für jeden Eintrag separat aus den Elementen ausgewählt, die in dem Rendering-Frame gezeichnet wurden, der den Eintrag erzeugt hat.
-Für jedes dieser Elemente ermittelt der Browser, wie viel _neue_ Fläche sein Zeichenvorgang zur [bereits gezeichneten Fläche](/de/docs/Web/API/PerformanceContainerTiming#when_are_entries_generated) des Containers hinzufügt – also den Teil der gezeichneten Fläche, der noch nicht darin enthalten ist.
+Für jedes dieser Elemente ermittelt der Browser, wie viel _neue_ Fläche durch das Zeichnen zur [akkumulierten gezeichneten Fläche](/de/docs/Web/API/PerformanceContainerTiming#when_are_entries_generated) des Containers hinzukommt: also den Teil der gezeichneten Fläche, der noch nicht darin enthalten ist.
 Das Element, das die größte neue Fläche hinzufügt, ist das `lastPaintedElement`.
 
-Die Eigenschaft bezeichnet daher nicht unbedingt das Element, das zuletzt gezeichnet wurde, oder das größte Element, das in diesem Frame gezeichnet wurde.
+Die Eigenschaft gibt daher nicht unbedingt das zuletzt gezeichnete Element oder das größte im Frame gezeichnete Element an.
 
-Wenn Container-Wurzelelemente verschachtelt sind, tragen Zeichenvorgänge innerhalb des inneren Container-Wurzelelements auch zum äußeren bei. Das `lastPaintedElement` eines Eintrags für den äußeren Container kann daher innerhalb eines inneren Container-Wurzelelements liegen.
+Wenn Container-Wurzelelemente ineinander verschachtelt sind, tragen Zeichenvorgänge innerhalb des inneren Container-Wurzelelements auch zum äußeren bei. Daher kann sich das `lastPaintedElement` eines Eintrags für den äußeren Container innerhalb eines inneren Container-Wurzelelements befinden.
 
-Die Eigenschaft kann bei der Fehlersuche helfen, den konkreten Inhalt zu identifizieren, der dazu führt, dass für einen großen oder komplexen Container weiterhin Einträge erzeugt werden.
+Die Eigenschaft kann beim Debuggen verwendet werden, um festzustellen, welcher konkrete Inhalt dazu führt, dass ein großer oder komplexer Container weiterhin Einträge erzeugt.
 
 ## Beispiele
 
 ### Das zuletzt gezeichnete Element eines Containers protokollieren
 
-Dieses Beispiel zeigt, wie `lastPaintedElement` in jedem Frame das Element mit der größten neu gezeichneten Fläche identifiziert.
+Dieses Beispiel zeigt, wie `lastPaintedElement` in jedem Frame das Element identifiziert, das für die größte neu gezeichnete Fläche verantwortlich ist.
 
 #### HTML
 
-Zunächst definieren wir ein {{htmlelement("section")}}-Element, das durch sein `containertiming`-Attribut als Container-Wurzelelement mit der Kennung `"hero"` markiert ist. Außerdem fügen wir einen Button hinzu, mit dem sich das Beispiel zurücksetzen lässt.
+Zunächst definieren wir ein {{htmlelement("section")}}-Element, das durch sein `containertiming`-Attribut als Container-Wurzelelement mit der Kennung `"hero"` markiert ist, sowie eine Schaltfläche zum Zurücksetzen des Beispiels.
 
 ```html
 <button id="reset">Reset</button>
@@ -43,8 +43,8 @@ Zunächst definieren wir ein {{htmlelement("section")}}-Element, das durch sein 
 </section>
 ```
 
-Beachten Sie, dass auch verborgenes HTML (und Code) zur Anzeige von Protokollinformationen vorhanden ist.
-Neue Protokolleinträge werden oben im Protokoll eingefügt.
+Beachten Sie, dass es außerdem verborgenes HTML (und Code) zur Anzeige von Protokollinformationen gibt.
+Neue Protokolleinträge werden am Anfang des Protokolls hinzugefügt.
 
 ```html hidden
 <pre id="log"></pre>
@@ -88,9 +88,9 @@ if (PerformanceObserver.supportedEntryTypes.includes("container")) {
 }
 ```
 
-Danach verwenden wir [`setInterval()`](/de/docs/Web/API/Window/setInterval), um dem Container jede Sekunde einen neuen Absatz hinzuzufügen. Nach fünf Absätzen wird dies beendet.
+Danach fügen wir mit [`setInterval()`](/de/docs/Web/API/Window/setInterval) jede Sekunde einen neuen Absatz zum Container hinzu und stoppen nach fünf Absätzen.
 Jeder Absatz löst einen neuen Zeichenvorgang und einen neuen Timing-Eintrag aus.
-Beachten Sie, dass wir Inhalte zeitgesteuert hinzufügen und nicht erst, wenn Benutzer auf einen Button klicken, da nach einer Interaktion mit der Seite keine Einträge mehr gemeldet werden (siehe [Die Meldung endet nach dem Scrollen oder nach einer Benutzereingabe](/de/docs/Web/API/PerformanceContainerTiming#reporting_stops_after_scrolling_or_user_input)).
+Beachten Sie, dass wir den Inhalt zeitgesteuert hinzufügen und nicht erst, wenn jemand auf eine Schaltfläche klickt, da nach einer Interaktion mit der Seite keine Einträge mehr gemeldet werden (siehe [Meldung endet nach dem Scrollen oder einer Benutzereingabe](/de/docs/Web/API/PerformanceContainerTiming#reporting_stops_after_scrolling_or_user_input)).
 
 ```js
 const maxParagraphs = 5;
@@ -118,8 +118,8 @@ document.querySelector("#reset").addEventListener("click", () => {
 #### Ergebnis
 
 Jede Sekunde wird ein neuer Absatz hinzugefügt.
-Jeder Absatz sollte einen neuen Protokolleintrag auslösen, der zeigt, dass der neu hinzugefügte Absatz das `lastPaintedElement` dieses Eintrags ist.
-Klicken Sie auf den Button **Reset**, um das Beispiel neu zu starten.
+Jeder Absatz sollte einen neuen Protokolleintrag auslösen, der zeigt, dass der neu hinzugefügte Absatz das `lastPaintedElement` für diesen Eintrag ist.
+Klicken Sie auf die Schaltfläche **Zurücksetzen**, um das Beispiel neu zu starten.
 
 {{EmbedLiveSample("Logging the last painted element of a container", "100%", 550)}}
 

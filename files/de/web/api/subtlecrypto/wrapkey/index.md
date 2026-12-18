@@ -3,20 +3,20 @@ title: "SubtleCrypto: Methode wrapKey()"
 short-title: wrapKey()
 slug: Web/API/SubtleCrypto/wrapKey
 l10n:
-  sourceCommit: 6e52a630cb324d0d74e5968661b7e270ac7df93e
+  sourceCommit: ff0e04fa1189a516b026ef4856d0e636868543d2
 ---
 
 {{APIRef("Web Crypto API")}}{{SecureContext_header}}{{AvailableInWorkers}}
 
 Die Methode **`wrapKey()`** der Schnittstelle [`SubtleCrypto`](/de/docs/Web/API/SubtleCrypto) „verpackt“ einen Schlüssel.
-Das bedeutet, dass sie den Schlüssel zunächst in ein externes, portables Format exportiert und den exportierten Schlüssel anschließend verschlüsselt.
+Dazu exportiert sie den Schlüssel in ein externes, portables Format und verschlüsselt anschließend den exportierten Schlüssel.
 Das Verpacken eines Schlüssels hilft, ihn in nicht vertrauenswürdigen Umgebungen zu schützen, etwa in einem ansonsten ungeschützten Datenspeicher oder bei der Übertragung über ein ungeschütztes Netzwerk.
 
-Wie bei [`SubtleCrypto.exportKey()`](/de/docs/Web/API/SubtleCrypto/exportKey) geben Sie für den Schlüssel ein [Exportformat](/de/docs/Web/API/SubtleCrypto/importKey#supported_formats) an.
+Wie bei [`SubtleCrypto.exportKey()`](/de/docs/Web/API/SubtleCrypto/exportKey) geben Sie ein [Exportformat](/de/docs/Web/API/SubtleCrypto/importKey#supported_formats) für den Schlüssel an.
 Damit ein Schlüssel exportiert werden kann, muss [`CryptoKey.extractable`](/de/docs/Web/API/CryptoKey/extractable) auf `true` gesetzt sein.
 
 Da `wrapKey()` den zu exportierenden Schlüssel auch verschlüsselt, müssen Sie außerdem den Schlüssel übergeben, mit dem er verschlüsselt werden soll.
-Dieser wird manchmal als „Wrapping Key“ bezeichnet.
+Dieser wird manchmal als „Wrapping-Schlüssel“ bezeichnet.
 
 Die Umkehrung von `wrapKey()` ist [`SubtleCrypto.unwrapKey()`](/de/docs/Web/API/SubtleCrypto/unwrapKey): Während `wrapKey` aus Exportieren und Verschlüsseln besteht, besteht `unwrapKey` aus Importieren und Entschlüsseln.
 
@@ -29,7 +29,7 @@ wrapKey(format, key, wrappingKey, wrapAlgo)
 ### Parameter
 
 - `format`
-  - : Eine Zeichenfolge, die das Datenformat beschreibt, in das der Schlüssel vor der Verschlüsselung exportiert wird. Sie kann einen der folgenden Werte haben:
+  - : Eine Zeichenfolge, die das Datenformat beschreibt, in dem der Schlüssel vor der Verschlüsselung exportiert wird. Möglich sind:
     - `raw`
       - : [Raw-Format](/de/docs/Web/API/SubtleCrypto/importKey#raw).
     - `pkcs8`
@@ -40,42 +40,42 @@ wrapKey(format, key, wrappingKey, wrapAlgo)
       - : [JSON-Web-Key-Format](/de/docs/Web/API/SubtleCrypto/importKey#json_web_key).
 - `key`
   - : Der zu verpackende [`CryptoKey`](/de/docs/Web/API/CryptoKey).
-- `wrappingkey`
+- `wrappingKey`
   - : Der [`CryptoKey`](/de/docs/Web/API/CryptoKey), mit dem der exportierte Schlüssel verschlüsselt wird. Für diesen Schlüssel muss die Verwendung `wrapKey` festgelegt sein.
 - `wrapAlgo`
-  - : Ein Objekt, das den [Algorithmus](/de/docs/Web/API/SubtleCrypto/encrypt#supported_algorithms) zum Verschlüsseln des exportierten Schlüssels sowie alle erforderlichen zusätzlichen Parameter angibt:
-    - Um [RSA-OAEP](/de/docs/Web/API/SubtleCrypto/encrypt#rsa-oaep) zu verwenden, übergeben Sie ein [`RsaOaepParams`](/de/docs/Web/API/RsaOaepParams)-Objekt.
-    - Um [AES-CTR](/de/docs/Web/API/SubtleCrypto/encrypt#aes-ctr) zu verwenden, übergeben Sie ein [`AesCtrParams`](/de/docs/Web/API/AesCtrParams)-Objekt.
-    - Um [AES-CBC](/de/docs/Web/API/SubtleCrypto/encrypt#aes-cbc) zu verwenden, übergeben Sie ein [`AesCbcParams`](/de/docs/Web/API/AesCbcParams)-Objekt.
-    - Um [AES-GCM](/de/docs/Web/API/SubtleCrypto/encrypt#aes-gcm) zu verwenden, übergeben Sie ein [`AesGcmParams`](/de/docs/Web/API/AesGcmParams)-Objekt.
-    - Um [AES-KW](#aes-kw) zu verwenden, übergeben Sie die Zeichenfolge `"AES-KW"` oder ein Objekt der Form `{ name: "AES-KW" }`.
+  - : Ein Objekt, das den [Algorithmus](/de/docs/Web/API/SubtleCrypto/encrypt#supported_algorithms) zum Verschlüsseln des exportierten Schlüssels sowie gegebenenfalls erforderliche zusätzliche Parameter angibt:
+    - Für [RSA-OAEP](/de/docs/Web/API/SubtleCrypto/encrypt#rsa-oaep) übergeben Sie ein [`RsaOaepParams`](/de/docs/Web/API/RsaOaepParams)-Objekt.
+    - Für [AES-CTR](/de/docs/Web/API/SubtleCrypto/encrypt#aes-ctr) übergeben Sie ein [`AesCtrParams`](/de/docs/Web/API/AesCtrParams)-Objekt.
+    - Für [AES-CBC](/de/docs/Web/API/SubtleCrypto/encrypt#aes-cbc) übergeben Sie ein [`AesCbcParams`](/de/docs/Web/API/AesCbcParams)-Objekt.
+    - Für [AES-GCM](/de/docs/Web/API/SubtleCrypto/encrypt#aes-gcm) übergeben Sie ein [`AesGcmParams`](/de/docs/Web/API/AesGcmParams)-Objekt.
+    - Für [AES-KW](#aes-kw) übergeben Sie die Zeichenfolge `"AES-KW"` oder ein Objekt der Form `{ name: "AES-KW" }`.
 
 ### Rückgabewert
 
-Eine [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise), die mit einem [`ArrayBuffer`](/de/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) erfüllt wird, der den verschlüsselten exportierten Schlüssel enthält.
+Ein [`Promise`](/de/docs/Web/JavaScript/Reference/Global_Objects/Promise), das mit einem [`ArrayBuffer`](/de/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) erfüllt wird, der den verschlüsselten, exportierten Schlüssel enthält.
 
 ### Ausnahmen
 
-Die Promise wird zurückgewiesen, wenn eine der folgenden Ausnahmen auftritt:
+Das Promise wird zurückgewiesen, wenn eine der folgenden Ausnahmen auftritt:
 
 - `InvalidAccessError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Wird ausgelöst, wenn der Wrapping Key kein Schlüssel für den angeforderten Verpackungsalgorithmus ist.
+  - : Wird ausgelöst, wenn der Wrapping-Schlüssel nicht für den angeforderten Wrapping-Algorithmus geeignet ist.
 - `NotSupportedError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Wird ausgelöst, wenn versucht wird, einen unbekannten Algorithmus oder einen Algorithmus zu verwenden, der sich nicht zum Verschlüsseln oder Verpacken eignet.
+  - : Wird ausgelöst, wenn ein unbekannter Algorithmus verwendet werden soll oder der Algorithmus nicht zum Verschlüsseln oder Verpacken geeignet ist.
 - {{jsxref("TypeError")}}
-  - : Wird ausgelöst, wenn versucht wird, ein ungültiges Format zu verwenden.
+  - : Wird ausgelöst, wenn ein ungültiges Format verwendet werden soll.
 
 ## Unterstützte Algorithmen
 
-Alle [Algorithmen, die zum Verschlüsseln verwendet werden können](/de/docs/Web/API/SubtleCrypto/encrypt#supported_algorithms), können auch zum Verpacken von Schlüsseln verwendet werden, sofern für den Schlüssel die Verwendung „wrapKey“ festgelegt ist.
-Zum Verpacken von Schlüsseln steht zusätzlich [AES-KW](#aes-kw) zur Verfügung.
+Alle [Algorithmen, die für die Verschlüsselung verwendet werden können](/de/docs/Web/API/SubtleCrypto/encrypt#supported_algorithms), können auch zum Verpacken von Schlüsseln verwendet werden, sofern für den Schlüssel die Verwendung „wrapKey“ festgelegt ist.
+Zusätzlich steht zum Verpacken von Schlüsseln [AES-KW](#aes-kw) zur Verfügung.
 
 ### AES-KW
 
-AES-KW ist eine Möglichkeit, die AES-Chiffre zum Verpacken von Schlüsseln zu verwenden.
+AES-KW ermöglicht es, die AES-Chiffre zum Verpacken von Schlüsseln zu verwenden.
 
-Ein Vorteil von AES-KW gegenüber einem anderen AES-Modus wie AES-GCM ist, dass AES-KW keinen Initialisierungsvektor benötigt.
-Für die Verwendung von AES-KW muss die Eingabe ein Vielfaches von 64 Bit lang sein.
+Ein Vorteil von AES-KW gegenüber anderen AES-Modi wie AES-GCM ist, dass AES-KW keinen Initialisierungsvektor benötigt.
+Für AES-KW muss die Eingabe ein Vielfaches von 64 Bit lang sein.
 
 AES-KW ist in [RFC 3394](https://datatracker.ietf.org/doc/html/rfc3394) spezifiziert.
 
@@ -87,7 +87,7 @@ AES-KW ist in [RFC 3394](https://datatracker.ietf.org/doc/html/rfc3394) spezifiz
 ### Verpacken im Raw-Format
 
 Dieses Beispiel verpackt einen AES-Schlüssel.
-Es verwendet „raw“ als Exportformat und AES-KW mit einem aus einem Passwort abgeleiteten Schlüssel, um ihn zu verschlüsseln. [Den vollständigen Code finden Sie auf GitHub.](https://github.com/mdn/dom-examples/blob/main/web-crypto/wrap-key/raw.js)
+Es verwendet „raw“ als Exportformat und AES-KW mit einem aus einem Passwort abgeleiteten Schlüssel, um ihn zu verschlüsseln. [Sehen Sie sich den vollständigen Code auf GitHub an.](https://github.com/mdn/dom-examples/blob/main/web-crypto/wrap-key/raw.js)
 
 ```js
 let salt;
@@ -159,7 +159,7 @@ window.crypto.subtle
 ### Verpacken im PKCS-#8-Format
 
 Dieses Beispiel verpackt einen privaten RSA-Signaturschlüssel. Es verwendet „pkcs8“ als Exportformat und AES-GCM mit einem aus einem Passwort abgeleiteten Schlüssel, um ihn zu verschlüsseln.
-[Den vollständigen Code finden Sie auf GitHub.](https://github.com/mdn/dom-examples/blob/main/web-crypto/wrap-key/pkcs8.js)
+[Sehen Sie sich den vollständigen Code auf GitHub an.](https://github.com/mdn/dom-examples/blob/main/web-crypto/wrap-key/pkcs8.js)
 
 ```js
 let salt;
@@ -241,7 +241,7 @@ window.crypto.subtle
 ### Verpacken im SubjectPublicKeyInfo-Format
 
 Dieses Beispiel verpackt einen öffentlichen RSA-Verschlüsselungsschlüssel. Es verwendet „spki“ als Exportformat und AES-CBC mit einem aus einem Passwort abgeleiteten Schlüssel, um ihn zu verschlüsseln.
-[Den vollständigen Code finden Sie auf GitHub.](https://github.com/mdn/dom-examples/blob/main/web-crypto/wrap-key/spki.js)
+[Sehen Sie sich den vollständigen Code auf GitHub an.](https://github.com/mdn/dom-examples/blob/main/web-crypto/wrap-key/spki.js)
 
 ```js
 let salt;
@@ -321,7 +321,7 @@ window.crypto.subtle
 ### Verpacken im JSON-Web-Key-Format
 
 Dieses Beispiel verpackt einen privaten ECDSA-Signaturschlüssel. Es verwendet „jwk“ als Exportformat und AES-GCM mit einem aus einem Passwort abgeleiteten Schlüssel, um ihn zu verschlüsseln.
-[Den vollständigen Code finden Sie auf GitHub.](https://github.com/mdn/dom-examples/blob/main/web-crypto/wrap-key/jwk.js)
+[Sehen Sie sich den vollständigen Code auf GitHub an.](https://github.com/mdn/dom-examples/blob/main/web-crypto/wrap-key/jwk.js)
 
 ```js
 let salt;

@@ -3,12 +3,12 @@ title: "StorageEvent: Methode initStorageEvent()"
 short-title: initStorageEvent()
 slug: Web/API/StorageEvent/initStorageEvent
 l10n:
-  sourceCommit: ca6052779ddca9f6d99665f12c39aa2d85d85733
+  sourceCommit: ff0e04fa1189a516b026ef4856d0e636868543d2
 ---
 
 {{ApiRef("Web Storage API")}}
 
-Die **`StorageEvent.initStorageEvent()`**-Methode wird verwendet, um den Wert eines [`StorageEvent`](/de/docs/Web/API/StorageEvent) zu initialisieren.
+Die Methode **`StorageEvent.initStorageEvent()`** wird verwendet, um den Wert eines [`StorageEvent`](/de/docs/Web/API/StorageEvent) zu initialisieren.
 
 ## Syntax
 
@@ -25,22 +25,22 @@ initStorageEvent(type, canBubble, cancelable, key, oldValue, newValue, url, stor
 
 ### Parameter
 
-- `typeArg`
-  - : Der Name des Events.
+- `type`
+  - : Der Name des Ereignisses.
 - `canBubble` {{optional_inline}}
-  - : Ein boolescher Wert, der angibt, ob das Ereignis durch das DOM nach oben propagiert oder nicht.
+  - : Ein boolescher Wert, der angibt, ob sich das Ereignis im DOM nach oben ausbreitet.
 - `cancelable` {{optional_inline}}
   - : Ein boolescher Wert, der angibt, ob das Ereignis abgebrochen werden kann.
 - `key` {{optional_inline}}
-  - : Der Schlüssel, dessen Wert sich infolge dieses Ereignisses ändert.
+  - : Der Schlüssel, dessen Wert sich durch dieses Ereignis ändert.
 - `oldValue` {{optional_inline}}
-  - : Der alte Wert des Schlüssels.
+  - : Der bisherige Wert des Schlüssels.
 - `newValue` {{optional_inline}}
   - : Der neue Wert des Schlüssels.
 - `url` {{optional_inline}}
-  - : Die URL des Dokuments, das die Änderung initiiert.
+  - : Die URL des Dokuments, das die Änderung auslöst.
 - `storageArea` {{optional_inline}}
-  - : Das [`Storage`](/de/docs/Web/API/Storage)-Objekt, das den Speicherbereich repräsentiert, auf dem dieses Ereignis auftrat.
+  - : Das [`Storage`](/de/docs/Web/API/Storage)-Objekt, das den Speicherbereich repräsentiert, in dem dieses Ereignis aufgetreten ist.
 
 ### Rückgabewert
 
@@ -57,4 +57,4 @@ Keiner ({{jsxref("undefined")}}).
 ## Siehe auch
 
 - [Web Storage API](/de/docs/Web/API/Web_Storage_API)
-- Der Konstruktor, den Sie anstelle dieser veralteten Methode verwenden sollten: [`StorageEvent()`](/de/docs/Web/API/StorageEvent/StorageEvent).
+- Der Konstruktor, der anstelle dieser veralteten Methode verwendet werden sollte: [`StorageEvent()`](/de/docs/Web/API/StorageEvent/StorageEvent).

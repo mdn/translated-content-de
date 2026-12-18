@@ -1,16 +1,14 @@
 ---
-title: "WebGL2RenderingContext: clearBuffer[fiuv]() Methode"
+title: "WebGL2RenderingContext: clearBuffer[fiuv]()-Methode"
 short-title: clearBuffer[fiuv]()
 slug: Web/API/WebGL2RenderingContext/clearBuffer
 l10n:
-  sourceCommit: 3e543cdfe8dddfb4774a64bf3decdcbab42a4111
+  sourceCommit: ff0e04fa1189a516b026ef4856d0e636868543d2
 ---
 
 {{APIRef("WebGL")}}{{AvailableInWorkers}}
 
-Die **`WebGL2RenderingContext.clearBuffer[fiuv]()`** Methoden der
-[WebGL 2 API](/de/docs/Web/API/WebGL_API) löschen Puffer vom
-aktuell gebundenen Framebuffer.
+Die Methoden **`WebGL2RenderingContext.clearBuffer[fiuv]()`** der [WebGL-2-API](/de/docs/Web/API/WebGL_API) löschen Buffer im aktuell gebundenen Framebuffer.
 
 ## Syntax
 
@@ -30,24 +28,20 @@ clearBufferfi(buffer, drawbuffer, depth, stencil)
 ### Parameter
 
 - `buffer`
-  - : Ein [`GLenum`](/de/docs/Web/API/WebGL_API/Types), der den zu löschenden Puffer angibt. Mögliche Werte sind:
-    - `gl.COLOR`: Farb-Puffer.
-    - `gl.DEPTH`: Tiefen-Puffer.
-    - `gl.STENCIL`: Schablonen-Puffer.
-    - `gl.DEPTH_STENCIL`: löscht Tiefen- und Schablonen-Puffer (wird mit
-      `clearBufferfi` verwendet).
+  - : Ein [`GLenum`](/de/docs/Web/API/WebGL_API/Types), das den zu löschenden Buffer angibt. Mögliche Werte sind:
+    - `gl.COLOR`: Farbbuffer.
+    - `gl.DEPTH`: Tiefenbuffer.
+    - `gl.STENCIL`: Stencil-Buffer.
+    - `gl.DEPTH_STENCIL`: Löscht den Tiefen- und den Stencil-Buffer (wird mit `clearBufferfi` verwendet).
 
-- `drawBuffer`
-  - : Ein [`GLint`](/de/docs/Web/API/WebGL_API/Types), der den zu löschenden Zeichnungspuffer angibt.
+- `drawbuffer`
+  - : Ein [`GLint`](/de/docs/Web/API/WebGL_API/Types), das den zu löschenden Draw-Buffer angibt.
 - `values`
-  - : Ein {{jsxref("Array")}} von [`GLint`](/de/docs/Web/API/WebGL_API/Types), [`GLuint`](/de/docs/Web/API/WebGL_API/Types)
-    oder [`GLfloat`](/de/docs/Web/API/WebGL_API/Types) Werten oder
-    ein {{jsxref("Int32Array")}}, {{jsxref("Uint32Array")}} oder {{jsxref("Float32Array")}},
-    die die Werte angeben, auf die gelöscht werden soll.
+  - : Ein {{jsxref("Array")}} mit Werten vom Typ [`GLint`](/de/docs/Web/API/WebGL_API/Types), [`GLuint`](/de/docs/Web/API/WebGL_API/Types) oder [`GLfloat`](/de/docs/Web/API/WebGL_API/Types) oder ein {{jsxref("Int32Array")}}, {{jsxref("Uint32Array")}} oder {{jsxref("Float32Array")}}, das die Werte angibt, auf die der Buffer gesetzt werden soll.
 - `depth`
-  - : Ein [`GLfloat`](/de/docs/Web/API/WebGL_API/Types), der den Wert angibt, auf den ein Tiefen-Renderpuffer gelöscht werden soll.
+  - : Ein [`GLfloat`](/de/docs/Web/API/WebGL_API/Types), das den Wert angibt, auf den ein Tiefen-Renderbuffer gesetzt werden soll.
 - `stencil`
-  - : Ein [`GLint`](/de/docs/Web/API/WebGL_API/Types), der den Wert angibt, auf den der Schablonen-Renderpuffer gelöscht werden soll.
+  - : Ein [`GLint`](/de/docs/Web/API/WebGL_API/Types), das den Wert angibt, auf den der Stencil-Renderbuffer gesetzt werden soll.
 
 ### Rückgabewert
 

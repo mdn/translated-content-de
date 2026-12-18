@@ -2,77 +2,105 @@
 title: CSS Custom Highlight API
 slug: Web/API/CSS_Custom_Highlight_API
 l10n:
-  sourceCommit: 7484d45816002fbf082a59c5d95c38a1eb2b2e4b
+  sourceCommit: aeb8b2d5bd7da28b36bb337d8fcf87ad6a0466e2
 ---
 
 {{DefaultAPISidebar("CSS Custom Highlight API")}}
 
-Die CSS Custom Highlight API bietet einen Mechanismus, um beliebige Textbereiche in einem Dokument zu gestalten: Mit JavaScript werden die Bereiche erstellt und mit CSS gestaltet.
+Die CSS Custom Highlight API bietet einen Mechanismus, um beliebige Textbereiche in einem Dokument zu gestalten: JavaScript erstellt die Bereiche, CSS gestaltet sie.
 
 ## Konzepte und Verwendung
 
-Die Gestaltung von Textbereichen auf einer Webseite kann sehr nützlich sein. Beispielsweise heben Webanwendungen zur Textbearbeitung Rechtschreib- oder Grammatikfehler hervor, während Code-Editoren Syntaxfehler hervorheben.
+Die Gestaltung von Textbereichen auf einer Webseite kann sehr nützlich sein. Webanwendungen zur Textbearbeitung heben beispielsweise Rechtschreib- oder Grammatikfehler hervor, während Code-Editoren Syntaxfehler hervorheben.
 
-Die CSS Custom Highlight API erweitert das Konzept anderer Highlight-Pseudoelemente wie {{cssxref('::selection')}}, {{cssxref('::spelling-error')}}, {{cssxref('::grammar-error')}} und {{cssxref('::target-text')}}. Sie ermöglicht es, beliebige [`Range`](/de/docs/Web/API/Range)-Objekte zu erstellen und zu gestalten, statt auf vom Browser definierte Bereiche beschränkt zu sein.
+Die CSS Custom Highlight API erweitert das Konzept anderer Hervorhebungs-Pseudoelemente wie {{cssxref("::selection")}}, {{cssxref("::spelling-error")}}, {{cssxref("::grammar-error")}} und {{cssxref("::target-text")}}. Sie ermöglicht es, beliebige [`StaticRange`](/de/docs/Web/API/StaticRange)- oder [`Range`](/de/docs/Web/API/Range)-Objekte zu erstellen und zu gestalten, statt auf vom Browser festgelegte Bereiche beschränkt zu sein.
 
 Mit der CSS Custom Highlight API können Sie Textbereiche programmgesteuert erstellen und hervorheben, ohne die DOM-Struktur der Seite zu verändern.
 
-Um Textbereiche auf einer Webseite mit der CSS Custom Highlight API zu gestalten, sind vier Schritte erforderlich:
+Die Gestaltung von Textbereichen auf einer Webseite mit der CSS Custom Highlight API umfasst vier Schritte:
 
-1. [`Range`](/de/docs/Web/API/Range)-Objekte erstellen.
+1. [`StaticRange`](/de/docs/Web/API/StaticRange)- oder [`Range`](/de/docs/Web/API/Range)-Objekte erstellen.
 2. [`Highlight`](/de/docs/Web/API/Highlight)-Objekte für diese Bereiche erstellen.
-3. Die Highlights mithilfe der [`HighlightRegistry`](/de/docs/Web/API/HighlightRegistry) registrieren.
-4. Die Highlights mithilfe des Pseudoelements {{cssxref("::highlight", "::highlight()")}} gestalten.
+3. Die Hervorhebungen mit der [`HighlightRegistry`](/de/docs/Web/API/HighlightRegistry) registrieren.
+4. Die Hervorhebungen mit dem Pseudoelement {{cssxref("::highlight", "::highlight()")}} gestalten.
 
 ### Bereiche erstellen
 
-Definieren Sie zunächst die Textbereiche, die Sie gestalten möchten, indem Sie in JavaScript [`Range`](/de/docs/Web/API/Range)-Objekte erstellen. Zum Beispiel:
+Erstellen Sie zunächst [`StaticRange`](/de/docs/Web/API/StaticRange)- oder [`Range`](/de/docs/Web/API/Range)-Objekte für die Textbereiche, die Sie gestalten möchten.
+
+Verwenden Sie `StaticRange`-Objekte, wenn sich das DOM während der Anzeige der Hervorhebung nicht ändert oder wenn Ihr Code DOM-Änderungen überwacht und die Bereiche nach jeder Änderung neu erstellt. Ein `StaticRange` wird bei DOM-Änderungen nicht aktualisiert. Nach einer Änderung kann er den falschen Text umfassen oder nicht mehr [gültig](/de/docs/Web/API/StaticRange#description) sein. Ungültige Bereiche werden bei der Hervorhebung ignoriert.
+
+Verwenden Sie `Range`-Objekte, wenn der Browser die Bereiche bei DOM-Änderungen an den Inhalt anpassen soll. Das ist praktisch, aber die Aktualisierung der Bereiche bei jeder DOM-Änderung verursacht erhebliche Leistungskosten.
+
+Um `StaticRange`-Objekte zu erstellen, übergeben Sie dem Konstruktor [`StaticRange()`](/de/docs/Web/API/StaticRange/StaticRange) ein Objekt mit den Eigenschaften `startContainer`, `startOffset`, `endContainer` und `endOffset`. Dieses und das nächste Beispiel erstellen zwei Bereiche im Text eines Elements mit der ID `foo`. Der Text des Elements muss mindestens 60 Zeichen lang sein:
 
 ```js
-const parentNode = document.getElementById("foo");
+const textNode = document.getElementById("foo").firstChild;
 
-const range1 = new Range();
-range1.setStart(parentNode, 10);
-range1.setEnd(parentNode, 20);
+const range1 = new StaticRange({
+  startContainer: textNode,
+  startOffset: 10,
+  endContainer: textNode,
+  endOffset: 20,
+});
 
-const range2 = new Range();
-range2.setStart(parentNode, 40);
-range2.setEnd(parentNode, 60);
+const range2 = new StaticRange({
+  startContainer: textNode,
+  startOffset: 40,
+  endContainer: textNode,
+  endOffset: 60,
+});
 ```
 
-### Highlights erstellen
+Wenn sich das DOM während der Anzeige der Hervorhebung ändern könnte, überwachen Sie die Änderungen, beispielsweise mit einem [`MutationObserver`](/de/docs/Web/API/MutationObserver). Entfernen Sie nach jeder Änderung die veralteten statischen Bereiche aus der Hervorhebung und fügen Sie neue Bereiche hinzu, die zum aktualisierten Inhalt passen.
 
-Erstellen Sie anschließend [`Highlight`](/de/docs/Web/API/Highlight)-Objekte für Ihre Textbereiche.
+So erstellen Sie stattdessen [`Range`](/de/docs/Web/API/Range)-Objekte:
 
-Einem Highlight können mehrere Bereiche zugeordnet werden. Wenn Sie mehrere Textstellen auf dieselbe Weise hervorheben möchten, erstellen Sie ein einzelnes Highlight und initialisieren es mit den entsprechenden Bereichen.
+```js
+const textNode = document.getElementById("foo").firstChild;
+
+const range1 = new Range();
+range1.setStart(textNode, 10);
+range1.setEnd(textNode, 20);
+
+const range2 = new Range();
+range2.setStart(textNode, 40);
+range2.setEnd(textNode, 60);
+```
+
+### Hervorhebungen erstellen
+
+Erstellen Sie im zweiten Schritt [`Highlight`](/de/docs/Web/API/Highlight)-Objekte für Ihre Textbereiche.
+
+Einer Hervorhebung können mehrere Bereiche zugeordnet werden. Wenn Sie mehrere Textstellen auf dieselbe Weise hervorheben möchten, erstellen Sie eine einzelne Hervorhebung und initialisieren sie mit den entsprechenden Bereichen.
 
 ```js
 const highlight = new Highlight(range1, range2);
 ```
 
-Sie können aber auch so viele Highlights erstellen, wie Sie benötigen. Wenn Sie beispielsweise einen kollaborativen Texteditor entwickeln, in dem jede Person eine andere Textfarbe erhält, können Sie für jede Person ein eigenes Highlight erstellen, wie der folgende Codeausschnitt zeigt:
+Sie können aber auch beliebig viele Hervorhebungen erstellen. Wenn Sie beispielsweise einen kollaborativen Texteditor entwickeln, in dem jede Person eine andere Textfarbe erhält, können Sie für jede Person eine Hervorhebung erstellen, wie im folgenden Codeausschnitt gezeigt:
 
 ```js
 const user1Highlight = new Highlight(user1Range1, user1Range2);
 const user2Highlight = new Highlight(user2Range1, user2Range2, user2Range3);
 ```
 
-Jedes Highlight kann anders gestaltet werden.
+Jede Hervorhebung kann unterschiedlich gestaltet werden.
 
-### Highlights registrieren
+### Hervorhebungen registrieren
 
-Nachdem Sie die Highlights erstellt haben, registrieren Sie sie über die [`HighlightRegistry`](/de/docs/Web/API/HighlightRegistry), die als [`CSS.highlights`](/de/docs/Web/API/CSS/highlights_static) verfügbar ist.
+Nachdem Sie die Hervorhebungen erstellt haben, registrieren Sie sie mit der [`HighlightRegistry`](/de/docs/Web/API/HighlightRegistry), die über [`CSS.highlights`](/de/docs/Web/API/CSS/highlights_static) verfügbar ist.
 
-Die Registry ist ein {{jsxref("Map")}}-ähnliches Objekt, mit dem Highlights unter Namen registriert werden, wie hier gezeigt:
+Die Registry ist ein {{jsxref("Map")}}-ähnliches Objekt, mit dem Hervorhebungen unter Namen registriert werden, wie hier gezeigt:
 
 ```js
 CSS.highlights.set("user-1-highlight", user1Highlight);
 CSS.highlights.set("user-2-highlight", user2Highlight);
 ```
 
-Im obigen Codeausschnitt sind die Zeichenfolgen `user-1-highlight` und `user-2-highlight` benutzerdefinierte Bezeichner. Mit ihnen können Sie in CSS Stile auf die registrierten Highlights anwenden.
+Im obigen Codeausschnitt sind die Zeichenfolgen `user-1-highlight` und `user-2-highlight` benutzerdefinierte Bezeichner, mit denen Sie die registrierten Hervorhebungen in CSS gestalten können.
 
-Sie können beliebig viele Highlights in der Registry registrieren, einzelne Highlights entfernen oder die gesamte Registry leeren.
+Sie können beliebig viele Hervorhebungen in der Registry registrieren, einzelne Hervorhebungen entfernen und die gesamte Registry leeren.
 
 ```js
 // Remove a single highlight from the registry.
@@ -82,9 +110,9 @@ CSS.highlights.delete("user-1-highlight");
 CSS.highlights.clear();
 ```
 
-### Highlights gestalten
+### Hervorhebungen gestalten
 
-Zum Schluss gestalten Sie die registrierten Highlights mit dem Pseudoelement {{cssxref("::highlight", "::highlight()")}}. So gestalten Sie beispielsweise das im vorherigen Schritt registrierte Highlight `user-1-highlight`:
+Gestalten Sie abschließend die registrierten Hervorhebungen mit dem Pseudoelement {{cssxref("::highlight", "::highlight()")}}. So gestalten Sie beispielsweise die im vorherigen Schritt registrierte Hervorhebung `user-1-highlight`:
 
 ```css
 ::highlight(user-1-highlight) {
@@ -95,16 +123,25 @@ Zum Schluss gestalten Sie die registrierten Highlights mit dem Pseudoelement {{c
 
 ### Barrierefreiheit
 
-Benutzerdefinierte Highlights verleihen der Dokumentstruktur nicht von sich aus eine semantische Bedeutung. Das Attribut [`type`](/de/docs/Web/API/Highlight/type) macht Semantik, etwa Rechtschreib- oder Grammatikfehler, für unterstützende Technologien zugänglich. Die Unterstützung kann jedoch je nach Plattform und verwendetem Typ variieren.
+Benutzerdefinierte Hervorhebungen vermitteln in der Dokumentstruktur nicht von sich aus eine semantische Bedeutung. Das Attribut [`type`](/de/docs/Web/API/Highlight/type) macht semantische Informationen, etwa zu Rechtschreib- oder Grammatikfehlern, für assistive Technologien zugänglich. Die Unterstützung kann jedoch je nach Plattform und verwendetem Typ variieren.
 
-Wenn die Kompatibilität mit unterstützenden Technologien wichtig ist, sollten Sie semantische HTML-Elemente wie {{HTMLElement("mark")}} verwenden oder zusätzliche barrierefreie Hinweise für Highlights bereitstellen, die wichtige Informationen vermitteln.
+Wenn die Kompatibilität mit assistiven Technologien wichtig ist, sollten Sie semantische HTML-Elemente wie {{HTMLElement("mark")}} verwenden oder zusätzliche barrierefreie Hinweise für Hervorhebungen bereitstellen, die wichtige Informationen vermitteln.
 
 ## Schnittstellen
 
 - [`Highlight`](/de/docs/Web/API/Highlight)
-  - : Diese Schnittstelle repräsentiert eine Sammlung von Bereichen, die in einem Dokument gestaltet werden sollen.
+  - : Diese Schnittstelle stellt eine Sammlung von Bereichen dar, die in einem Dokument gestaltet werden sollen.
 - [`HighlightRegistry`](/de/docs/Web/API/HighlightRegistry)
-  - : Dieses über [`CSS.highlights`](/de/docs/Web/API/CSS/highlights_static) zugängliche, {{jsxref("Map")}}-ähnliche Objekt dient dazu, Highlights mit benutzerdefinierten Bezeichnern zu registrieren.
+  - : Dieses über [`CSS.highlights`](/de/docs/Web/API/CSS/highlights_static) zugängliche, {{jsxref("Map")}}-ähnliche Objekt dient dazu, Hervorhebungen mit benutzerdefinierten Bezeichnern zu registrieren.
+
+### Zugehörige Schnittstellen
+
+- [`AbstractRange`](/de/docs/Web/API/AbstractRange)
+  - : Die Basisschnittstelle für verschiedene Arten von Bereichen. Ein [`Highlight`](/de/docs/Web/API/Highlight) kann Bereiche beliebiger Art enthalten.
+- [`StaticRange`](/de/docs/Web/API/StaticRange)
+  - : Ein fester Bereich, dessen Anfang und Ende auch bei DOM-Änderungen gleich bleiben. Verwenden Sie ihn für Hervorhebungen, wenn sich das DOM nicht ändert oder Ihr Code die Bereiche nach jeder Änderung ersetzt.
+- [`Range`](/de/docs/Web/API/Range)
+  - : Ein Bereich, den der Browser bei DOM-Änderungen aktualisiert, damit er weiterhin zum Inhalt passt. Verwenden Sie ihn für Hervorhebungen, die Änderungen am Inhalt folgen müssen.
 
 ## Beispiele
 
@@ -142,7 +179,7 @@ Der folgende HTML-Codeausschnitt definiert ein Suchfeld und einen Artikel mit ei
 
 #### CSS
 
-Das Pseudoelement `::highlight()` wird in CSS verwendet, um die durch das nachfolgende JavaScript registrierten Highlights zu gestalten:
+Das Pseudoelement `::highlight()` wird in CSS verwendet, um die vom folgenden JavaScript registrierten Hervorhebungen zu gestalten:
 
 ```css
 ::highlight(search-results) {
@@ -153,7 +190,7 @@ Das Pseudoelement `::highlight()` wird in CSS verwendet, um die durch das nachfo
 
 #### JavaScript
 
-JavaScript überwacht das `input`-Ereignis des Suchfelds. Wenn das Ereignis ausgelöst wird, sucht der Code im Artikeltext nach Übereinstimmungen mit dem eingegebenen Text. Anschließend erstellt er Bereiche für die Übereinstimmungen und verwendet die CSS Custom Highlight API, um ein Highlight-Objekt namens `search-results` zu erstellen und zu registrieren:
+JavaScript überwacht das `input`-Ereignis des Suchfelds. Wenn das Ereignis ausgelöst wird, sucht der Code im Artikeltext nach Übereinstimmungen mit dem eingegebenen Text, erstellt Bereiche für die Treffer und verwendet die CSS Custom Highlight API, um ein `search-results`-Hervorhebungsobjekt zu erstellen und zu registrieren. Der Code verwendet `StaticRange`-Objekte, da sich der Artikel während der Anzeige der Hervorhebungen nicht ändert und die Bereiche bei jedem `input`-Ereignis neu erstellt werden:
 
 ```js
 const query = document.getElementById("query");
@@ -202,14 +239,17 @@ query.addEventListener("input", () => {
         startPos = index + str.length;
       }
 
-      // Create a range object for each instance of
+      // Create a StaticRange object for each instance of
       // str we found in the text node.
-      return indices.map((index) => {
-        const range = new Range();
-        range.setStart(el, index);
-        range.setEnd(el, index + str.length);
-        return range;
-      });
+      return indices.map(
+        (index) =>
+          new StaticRange({
+            startContainer: el,
+            startOffset: index,
+            endContainer: el,
+            endOffset: index + str.length,
+          }),
+      );
     });
 
   // Create a Highlight object for the ranges.
@@ -222,7 +262,7 @@ query.addEventListener("input", () => {
 
 #### Ergebnis
 
-Das Ergebnis sehen Sie unten. Geben Sie Text in das Suchfeld ein, um Übereinstimmungen im Artikel hervorzuheben:
+Das Ergebnis wird unten angezeigt. Geben Sie Text in das Suchfeld ein, um Übereinstimmungen im Artikel hervorzuheben:
 
 {{ EmbedLiveSample('Highlighting search results', 700, 300) }}
 
@@ -239,4 +279,4 @@ Das Ergebnis sehen Sie unten. Geben Sie Text in das Suchfeld ein, um Übereinsti
 - HTML-Attribut [`contentEditable`](/de/docs/Web/HTML/Reference/Global_attributes/contenteditable)
 - CSS-{{cssxref("pseudo-elements")}}
 - Modul [CSS custom highlight API](/de/docs/Web/CSS/Guides/Custom_highlight_API)
-- [CSS Custom Highlight API: The Future of Highlighting Text Ranges on the Web](https://css-tricks.com/css-custom-highlight-api-early-look/) auf CSS-Tricks (2022)
+- [CSS Custom Highlight API: Die Zukunft der Hervorhebung von Textbereichen im Web](https://css-tricks.com/css-custom-highlight-api-early-look/) auf CSS-Tricks (2022)

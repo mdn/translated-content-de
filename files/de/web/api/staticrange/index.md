@@ -2,31 +2,43 @@
 title: StaticRange
 slug: Web/API/StaticRange
 l10n:
-  sourceCommit: f314991b236fce81b712a6df59e4643de0f98449
+  sourceCommit: aeb8b2d5bd7da28b36bb337d8fcf87ad6a0466e2
 ---
 
 {{APIRef("DOM")}}
 
-Die [DOM](/de/docs/Web/API/Document_Object_Model) **`StaticRange`**-Schnittstelle erweitert [`AbstractRange`](/de/docs/Web/API/AbstractRange), um eine Methode bereitzustellen, die einen Inhaltsbereich im DOM angibt, dessen Inhalt sich nicht aktualisiert, um Änderungen im DOM-Baum widerzuspiegeln.
+Die **`StaticRange`**-Schnittstelle des [DOM](/de/docs/Web/API/Document_Object_Model) stellt einen festen Inhaltsbereich in einem Dokument dar: Sein Anfang und sein Ende bleiben unverändert, auch wenn sich das Dokument ändert.
 
-Diese Schnittstelle bietet denselben Satz von Eigenschaften und Methoden wie `AbstractRange`.
-
-`AbstractRange` und `StaticRange` sind nicht in [Web Workern](/de/docs/Web/API/Web_Workers_API) verfügbar.
+`AbstractRange` und `StaticRange` sind in [Web-Workern](/de/docs/Web/API/Web_Workers_API) nicht verfügbar.
 
 {{InheritanceDiagram}}
 
 ## Konstruktor
 
 - [`StaticRange()`](/de/docs/Web/API/StaticRange/StaticRange)
-  - : Erstellt ein neues `StaticRange`-Objekt, basierend auf Optionen, die die Standardwerte für seine Eigenschaften angeben.
+  - : Erstellt ein neues `StaticRange`-Objekt anhand von Optionen, die die Standardwerte seiner Eigenschaften festlegen.
 
-## Instanz-Eigenschaften
+## Instanzeigenschaften
 
 _Erbt Eigenschaften von der übergeordneten Schnittstelle [`AbstractRange`](/de/docs/Web/API/AbstractRange)._
 
-## Nutzungshinweise
+## Beschreibung
 
-Ein DOM-Bereich spezifiziert einen Spannweite von Inhalten in einem Dokument, die möglicherweise in einem Knoten (oder Element) beginnen und in einem anderen enden. Im Gegensatz zu einem [`Range`](/de/docs/Web/API/Range) stellt ein `StaticRange` einen Bereich dar, der in der Zeit fest ist; er ändert sich nicht, um zu versuchen, denselben Inhalt innerhalb des Bereichs zu halten, während sich das Dokument ändert. Wenn Änderungen am DOM vorgenommen werden, kann sich die tatsächliche Menge an Daten, die durch den von einem `StaticRange` angegebenen Bereich erfasst werden, ändern. Dadurch kann der {{Glossary("user_agent", "User Agent")}} viel unnötige Arbeit vermeiden, wenn die Web-App oder -Seite keinen live-aktualisierenden Bereich benötigt.
+Da sich Anfang und Ende eines statischen Bereichs nicht verschieben, kann er nach einer Änderung des DOM andere Inhalte als zuvor umfassen (etwa wenn weiter vorne im selben Textknoten Text eingefügt wird) oder nicht mehr gültig sein.
+
+Ein statischer Bereich ist nur gültig, wenn alle folgenden Bedingungen erfüllt sind:
+
+- Sein Anfang und sein Ende befinden sich im selben Knotenbaum.
+- Keiner der Offsets ist größer als die Länge des zugehörigen Knotens. Bei Text- und Kommentarknoten entspricht die Länge der Anzahl der Zeichen ihres Textes; bei anderen Knoten, etwa Elementen, entspricht sie der Anzahl der Kindknoten.
+- Sein Anfang liegt nicht hinter seinem Ende.
+
+Der Konstruktor [`StaticRange()`](/de/docs/Web/API/StaticRange/StaticRange) prüft dies nicht. Sie können daher einen ungültigen statischen Bereich erstellen, ohne dass ein Fehler ausgegeben wird.
+
+Wenn sich das DOM ändern kann, während Sie statische Bereiche verwenden, überwachen Sie Änderungen (beispielsweise mit einem [`MutationObserver`](/de/docs/Web/API/MutationObserver)) und ersetzen Sie die Bereiche nach jeder Änderung.
+
+Die Verwendung statischer Bereiche anstelle von [`Range`](/de/docs/Web/API/Range)-Objekten kann Änderungen am DOM beschleunigen, da der Browser statische Bereiche bei DOM-Änderungen nicht aktualisieren muss.
+
+Statische Bereiche werden von [`InputEvent.getTargetRanges()`](/de/docs/Web/API/InputEvent/getTargetRanges) und [`Selection.getComposedRanges()`](/de/docs/Web/API/Selection/getComposedRanges) zurückgegeben. Sie können sie auch zu [`Highlight`](/de/docs/Web/API/Highlight)-Objekten in der [CSS Custom Highlight API](/de/docs/Web/API/CSS_Custom_Highlight_API) hinzufügen. Ein `Highlight` ignoriert ungültige statische Bereiche.
 
 ## Spezifikationen
 
@@ -38,5 +50,6 @@ Ein DOM-Bereich spezifiziert einen Spannweite von Inhalten in einem Dokument, di
 
 ## Siehe auch
 
-- Live-aktualisierender Inhaltsbereich innerhalb des DOM: [`Range`](/de/docs/Web/API/Range)
+- Dynamisch aktualisierter Inhaltsbereich innerhalb des DOM: [`Range`](/de/docs/Web/API/Range)
 - [`AbstractRange`](/de/docs/Web/API/AbstractRange), die abstrakte Schnittstelle, von der alle Bereiche abgeleitet sind
+- [CSS Custom Highlight API](/de/docs/Web/API/CSS_Custom_Highlight_API)

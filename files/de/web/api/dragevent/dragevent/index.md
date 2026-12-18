@@ -1,18 +1,18 @@
 ---
-title: "DragEvent: DragEvent() Konstruktor"
+title: "DragEvent: DragEvent()-Konstruktor"
 short-title: DragEvent()
 slug: Web/API/DragEvent/DragEvent
 l10n:
-  sourceCommit: 3e543cdfe8dddfb4774a64bf3decdcbab42a4111
+  sourceCommit: ff0e04fa1189a516b026ef4856d0e636868543d2
 ---
 
 {{APIRef("HTML Drag and Drop API")}}
 
-Dieser Konstruktor wird verwendet, um ein synthetisches [`DragEvent`](/de/docs/Web/API/DragEvent)-Objekt zu erstellen.
+Mit diesem Konstruktor wird ein synthetisches [`DragEvent`](/de/docs/Web/API/DragEvent)-Objekt erstellt.
 
-Obwohl dieses Interface einen Konstruktor hat, ist es nicht möglich, ein nützliches [`DataTransfer`](/de/docs/Web/API/DataTransfer)-Objekt aus einem Skript zu erstellen, da [`DataTransfer`](/de/docs/Web/API/DataTransfer)-Objekte über ein Verarbeitungs- und Sicherheitsmodell verfügen, das vom Browser während von Drag-and-Drop-Vorgängen koordiniert wird.
+Obwohl diese Schnittstelle über einen Konstruktor verfügt, lässt sich per Skript kein brauchbares [`DataTransfer`](/de/docs/Web/API/DataTransfer)-Objekt erstellen. [`DataTransfer`](/de/docs/Web/API/DataTransfer)-Objekte unterliegen einem Verarbeitungs- und Sicherheitsmodell, das der Browser während Drag-and-Drop-Vorgängen koordiniert.
 
-Dieses Interface erbt Eigenschaften von [`MouseEvent`](/de/docs/Web/API/MouseEvent) und [`Event`](/de/docs/Web/API/Event).
+Diese Schnittstelle erbt Eigenschaften von [`MouseEvent`](/de/docs/Web/API/MouseEvent) und [`Event`](/de/docs/Web/API/Event).
 
 ## Syntax
 
@@ -24,12 +24,12 @@ new DragEvent(type, dragEventInit)
 ### Parameter
 
 - `type`
-  - : Ein String, der den Namen des Ereignisses darstellt (siehe [DragEvent-Ereignistypen](/de/docs/Web/API/DragEvent#event_types)).
+  - : Ein String, der den Namen des Events angibt (siehe [DragEvent-Event-Typen](/de/docs/Web/API/DragEvent#event_types)).
 
-- `eventInitDict` {{optional_inline}}
-  - : Ein Objekt, das die folgenden Eigenschaften enthält:
+- `dragEventInit` {{optional_inline}}
+  - : Ein Objekt mit den folgenden Eigenschaften:
     - `dataTransfer` {{optional_inline}}
-      - : Ein [`DataTransfer`](/de/docs/Web/API/DataTransfer). Standardwert ist `null`.
+      - : Ein [`DataTransfer`](/de/docs/Web/API/DataTransfer). Der Standardwert ist `null`.
 
 ## Spezifikationen
 
