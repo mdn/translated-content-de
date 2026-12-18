@@ -2,12 +2,12 @@
 title: AudioWorklet
 slug: Web/API/AudioWorklet
 l10n:
-  sourceCommit: dbd34c7e56c48d4b23dc1fe27a3afe1182942881
+  sourceCommit: 0b2661ac2d31bc9b55943989c2e4937423c63aef
 ---
 
 {{APIRef("Web Audio API")}}{{securecontext_header}}
 
-Das **`AudioWorklet`**-Interface der [Web Audio API](/de/docs/Web/API/Web_Audio_API) wird verwendet, um benutzerdefinierte Skripte zur Audioverarbeitung bereitzustellen. Diese werden in einem separaten Thread ausgeführt und ermöglichen so eine Audioverarbeitung mit sehr geringer Latenz.
+Die **`AudioWorklet`**-Schnittstelle der [Web Audio API](/de/docs/Web/API/Web_Audio_API) dient dazu, benutzerdefinierte Skripte zur Audioverarbeitung bereitzustellen. Diese werden in einem separaten Thread ausgeführt und ermöglichen so eine Audioverarbeitung mit sehr geringer Latenz.
 
 Der Code des Worklets wird im globalen Ausführungskontext [`AudioWorkletGlobalScope`](/de/docs/Web/API/AudioWorkletGlobalScope) ausgeführt. Dafür wird ein separater Web-Audio-Thread verwendet, den sich das Worklet mit anderen Audioknoten teilt.
 
@@ -17,15 +17,15 @@ Auf die `AudioWorklet`-Instanz eines Audiokontexts greifen Sie über die Eigensc
 
 ## Instanzeigenschaften
 
-_Dieses Interface erbt auch Eigenschaften von seinem übergeordneten Interface [`Worklet`](/de/docs/Web/API/Worklet)._
+_Diese Schnittstelle erbt außerdem Eigenschaften von ihrer übergeordneten Schnittstelle [`Worklet`](/de/docs/Web/API/Worklet)._
 
 - [`port`](/de/docs/Web/API/AudioWorklet/port) {{ReadOnlyInline}}
-  - : Gibt einen [`MessagePort`](/de/docs/Web/API/MessagePort) für die benutzerdefinierte, asynchrone Kommunikation zwischen Code im Haupt-Thread und dem globalen Gültigkeitsbereich eines Audio-Worklets zurück.
-    Damit können benutzerdefinierte Nachrichten ausgetauscht werden, etwa um Steuerdaten oder globale Einstellungen zu senden und zu empfangen.
+  - : Gibt einen [`MessagePort`](/de/docs/Web/API/MessagePort) für die benutzerdefinierte, asynchrone Kommunikation zwischen Code im Hauptthread und dem globalen Gültigkeitsbereich eines Audio-Worklets zurück.
+    Damit können benutzerdefinierte Nachrichten gesendet werden, beispielsweise um Steuerdaten oder globale Einstellungen zu senden und zu empfangen.
 
 ## Instanzmethoden
 
-_Dieses Interface erbt Methoden von [`Worklet`](/de/docs/Web/API/Worklet). Das `AudioWorklet`-Interface definiert keine eigenen Methoden._
+_Diese Schnittstelle erbt Methoden von [`Worklet`](/de/docs/Web/API/Worklet). Die `AudioWorklet`-Schnittstelle definiert keine eigenen Methoden._
 
 ## Ereignisse
 
@@ -45,7 +45,7 @@ Vollständige Beispiele für die Erstellung benutzerdefinierter Audioknoten find
 
 ## Siehe auch
 
-- [`AudioWorkletGlobalScope`](/de/docs/Web/API/AudioWorkletGlobalScope) – der globale Ausführungskontext eines `AudioWorklet`
+- [`AudioWorkletGlobalScope`](/de/docs/Web/API/AudioWorkletGlobalScope) — der globale Ausführungskontext eines `AudioWorklet`
 - [Web Audio API](/de/docs/Web/API/Web_Audio_API)
 - [Verwendung der Web Audio API](/de/docs/Web/API/Web_Audio_API/Using_Web_Audio_API)
-- [Verwendung von AudioWorklet](/de/docs/Web/API/Web_Audio_API/Using_AudioWorklet)
+- [Audioverarbeitung im Hintergrund mit AudioWorklet](/de/docs/Web/API/Web_Audio_API/Using_AudioWorklet)

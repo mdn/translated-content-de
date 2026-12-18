@@ -1,14 +1,14 @@
 ---
-title: "Performance: now() Methode"
+title: "Performance: now()-Methode"
 short-title: now()
 slug: Web/API/Performance/now
 l10n:
-  sourceCommit: 566d11b080d288dcd50809250f26ff79b53908a0
+  sourceCommit: 0b2661ac2d31bc9b55943989c2e4937423c63aef
 ---
 
 {{APIRef("Performance API")}}{{AvailableInWorkers}}
 
-Die **`performance.now()`** Methode gibt einen hochauflösenden Zeitstempel in Millisekunden zurück. Er repräsentiert die verstrichene Zeit seit [`Performance.timeOrigin`](/de/docs/Web/API/Performance/timeOrigin) (die Zeit, zu der die Navigation in Fenster-Kontexten begonnen hat, oder die Zeit, zu der der Worker im [`Worker`](/de/docs/Web/API/Worker) und [`ServiceWorker`](/de/docs/Web/API/ServiceWorker) Kontext ausgeführt wird).
+Die Methode **`performance.now()`** gibt einen hochauflösenden Zeitstempel in Millisekunden zurück. Er gibt die seit [`Performance.timeOrigin`](/de/docs/Web/API/Performance/timeOrigin) vergangene Zeit an (dem Zeitpunkt, zu dem in Window-Kontexten die Navigation beginnt oder in [`Worker`](/de/docs/Web/API/Worker)- und [`ServiceWorker`](/de/docs/Web/API/ServiceWorker)-Kontexten der Worker ausgeführt wird).
 
 ## Syntax
 
@@ -22,26 +22,27 @@ Keine.
 
 ### Rückgabewert
 
-Gibt einen [`DOMHighResTimeStamp`](/de/docs/Web/API/DOMHighResTimeStamp) zurück, gemessen in Millisekunden.
+Gibt einen in Millisekunden gemessenen [`DOMHighResTimeStamp`](/de/docs/Web/API/DOMHighResTimeStamp) zurück.
 
 ## Beschreibung
 
-### `Performance.now` vs. `Date.now`
+### `Performance.now` im Vergleich zu `Date.now`
 
-Im Gegensatz zu [`Date.now`](/de/docs/Web/JavaScript/Reference/Global_Objects/Date/now) sind die von `performance.now()` zurückgegebenen Zeitstempel nicht auf eine Auflösung von einer Millisekunde beschränkt. Stattdessen stellen sie Zeiten als Gleitkommazahlen mit einer Präzision bis zu Mikrosekunden dar.
+Anders als bei [`Date.now`](/de/docs/Web/JavaScript/Reference/Global_Objects/Date/now) ist die Auflösung der von `performance.now()` zurückgegebenen Zeitstempel nicht auf eine Millisekunde begrenzt. Stattdessen stellen sie Zeiten als Gleitkommazahlen mit einer Genauigkeit von bis zu einer Mikrosekunde dar.
 
-Außerdem kann `Date.now()` durch Anpassungen der System- und Benutzeruhr, Uhrzeitversatz usw. beeinflusst werden, da es sich auf die Unix-Epoche (1970-01-01T00:00:00Z) bezieht und von der Systemuhr abhängt. Die `performance.now()` Methode hingegen bezieht sich auf die `timeOrigin` Eigenschaft, die eine [monotone Uhr](https://w3c.github.io/hr-time/#dfn-monotonic-clock) ist: Ihre aktuelle Zeit nimmt niemals ab und ist nicht Gegenstand von Anpassungen.
+Außerdem kann `Date.now()` durch Anpassungen der System- oder Benutzeruhr, Uhrabweichungen und Ähnliches beeinflusst werden, da es sich auf die Unix-Epoche (1970-01-01T00:00:00Z) bezieht und von der Systemuhr abhängt.
+Die Methode `performance.now()` bezieht sich dagegen auf die Eigenschaft `timeOrigin`, die eine [monotone Uhr](https://w3c.github.io/hr-time/#dfn-monotonic-clock) verwendet: Ihr aktueller Zeitwert nimmt nie ab und unterliegt keinen Anpassungen.
 
-### `performance.now` Spezifikationsänderungen
+### Änderungen an der Spezifikation von `performance.now`
 
-Die Semantik der `performance.now()` Methode änderte sich zwischen High Resolution Time Level 1 und Level 2.
+Die Semantik der Methode `performance.now()` wurde zwischen High Resolution Time Level 1 und Level 2 geändert.
 
-| Änderungen         | Level 1                                                                                    | Level 2                                                                                                                                                                                       |
-| ------------------ | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Relativ zu         | [`performance.timing.navigationStart`](/de/docs/Web/API/PerformanceTiming/navigationStart) | [`Performance.timeOrigin`](/de/docs/Web/API/Performance/timeOrigin)                                                                                                                           |
-| Auslösebedingungen | Dokumentabruf oder Entladen der Eingabeaufforderung (falls vorhanden).                     | Erstellung des Browsing-Kontexts (falls kein vorheriges Dokument), Entladeaufforderung (falls vorhanden) oder Beginn der Navigation (wie in HTML definiert, ein paar Schritte vor dem Abruf). |
+| Änderungen            | Level 1                                                                                    | Level 2                                                                                                                                                                                                              |
+| --------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bezugszeitpunkt       | [`performance.timing.navigationStart`](/de/docs/Web/API/PerformanceTiming/navigationStart) | [`Performance.timeOrigin`](/de/docs/Web/API/Performance/timeOrigin)                                                                                                                                                  |
+| Auslösende Ereignisse | Abruf des Dokuments oder Aufforderung beim Verlassen der Seite (falls vorhanden).          | Erstellung des Browsing-Kontexts (wenn noch kein Dokument vorhanden ist), Aufforderung beim Verlassen der Seite (falls vorhanden) oder Beginn der Navigation (wie in HTML definiert, einige Schritte vor dem Abruf). |
 
-Die `performance.now()` Methode bezog sich früher auf die [`performance.timing.navigationStart`](/de/docs/Web/API/PerformanceTiming/navigationStart) Eigenschaft aus der Navigation Timing-Spezifikation. Dies änderte sich, und `performance.now()` bezieht sich jetzt auf [`Performance.timeOrigin`](/de/docs/Web/API/Performance/timeOrigin), was Risiken von Uhrzeitänderungen beim Vergleichen von Zeitstempeln über Webseiten hinweg vermeidet.
+Die Methode `performance.now()` bezog sich früher auf die Eigenschaft [`performance.timing.navigationStart`](/de/docs/Web/API/PerformanceTiming/navigationStart) aus der Navigation-Timing-Spezifikation. Das hat sich geändert: `performance.now()` bezieht sich jetzt auf [`Performance.timeOrigin`](/de/docs/Web/API/Performance/timeOrigin). Dadurch werden Risiken durch Änderungen der Systemuhr beim Vergleich von Zeitstempeln verschiedener Webseiten vermieden.
 
 ```js
 // Level 1 (clock change risks)
@@ -51,26 +52,26 @@ currentTime = performance.timing.navigationStart + performance.now();
 currentTime = performance.timeOrigin + performance.now();
 ```
 
-### Takt während des Schlafs
+### Weiterlaufen während des Ruhezustands
 
-Die Spezifikation (Level 2) erfordert, dass `performance.now()` auch dann weitertickt, wenn das Betriebssystem schläft oder der Browserprozess auf andere Weise einfriert. Es scheint, dass nur Browser auf Windows während des Schlafs weiterticken. Relevante Browserfehler für andere Betriebssysteme:
+Die Spezifikation (Level 2) verlangt, dass die Zeit für `performance.now()` weiterläuft, wenn sich das Betriebssystem im Ruhezustand befindet oder der Browserprozess auf andere Weise angehalten wird. Offenbar läuft sie nur bei Browsern unter Windows während des Ruhezustands weiter. Relevante Browser-Bugs für andere Betriebssysteme:
 
-- Chrome/Chromium ([Fehler](https://crbug.com/1206450))
-- Firefox ([Fehler](https://bugzil.la/1709767))
-- Safari/WebKit ([Fehler](https://webkit.org/b/225610))
+- Chrome/Chromium ([Bug](https://crbug.com/1206450))
+- Firefox ([Bug](https://bugzil.la/1709767))
+- Safari/WebKit ([Bug](https://webkit.org/b/225610))
 
-Abhängig von Ihrem Anwendungsfall kann diese Abweichung von Bedeutung sein oder nicht. Wenn Sie beispielsweise kurze Operationen wie das Laden eines Bildes zeitlich erfassen, bei denen das System wahrscheinlich nicht schläft, kann dies keine Probleme verursachen. Bei der zeitlichen Erfassung einer langen Operation kann sich herausstellen, dass {{jsxref("Date.now()")}} nützlicher ist, um diese Einschränkungen zu vermeiden, da die hohe Präzision von `performance.now()` möglicherweise ohnehin nicht so entscheidend ist.
+Je nach Anwendungsfall kann diese Abweichung bedeutsam sein oder nicht. Wenn Sie beispielsweise die Dauer kurzer Vorgänge wie das Laden eines Bildes messen, während derer das System wahrscheinlich nicht in den Ruhezustand wechselt, verursacht sie möglicherweise keine Probleme. Wenn Sie die Dauer eines langen Vorgangs messen, ist {{jsxref("Date.now()")}} möglicherweise besser geeignet, um diese Einschränkungen zu vermeiden, da die hohe Genauigkeit von `performance.now()` dabei ohnehin weniger wichtig sein dürfte.
 
-Weitere Details finden Sie auch im Spezifikationsproblem [hr-time#115](https://github.com/w3c/hr-time/issues/115#issuecomment-1172985601).
+Weitere Einzelheiten finden Sie auch im Spezifikations-Issue [hr-time#115](https://github.com/w3c/hr-time/issues/115#issuecomment-1172985601).
 
 ## Sicherheitsanforderungen
 
-Um Schutz gegen Timing-Angriffe und {{Glossary("Fingerprinting", "Fingerprinting")}} zu bieten, wird `performance.now()` basierend darauf, ob das Dokument [cross-origin isoliert](/de/docs/Web/API/Window/crossOriginIsolated) ist oder nicht, grob angepasst.
+Zum Schutz vor Timing-Angriffen und {{Glossary("Fingerprinting", "Fingerprinting")}} wird die Auflösung von `performance.now()` abhängig davon verringert, ob das Dokument [cross-origin-isoliert](/de/docs/Web/API/Window/crossOriginIsolated) ist.
 
 - Auflösung in isolierten Kontexten: 5 Mikrosekunden
-- Auflösung in nicht-isolierten Kontexten: 100 Mikrosekunden
+- Auflösung in nicht isolierten Kontexten: 100 Mikrosekunden
 
-Sie können die Eigenschaften [`Window.crossOriginIsolated`](/de/docs/Web/API/Window/crossOriginIsolated) und [`WorkerGlobalScope.crossOriginIsolated`](/de/docs/Web/API/WorkerGlobalScope/crossOriginIsolated) verwenden, um zu überprüfen, ob das Dokument cross-origin isoliert ist:
+Mit den Eigenschaften [`Window.crossOriginIsolated`](/de/docs/Web/API/Window/crossOriginIsolated) und [`WorkerGlobalScope.crossOriginIsolated`](/de/docs/Web/API/WorkerGlobalScope/crossOriginIsolated) können Sie prüfen, ob das Dokument cross-origin-isoliert ist:
 
 ```js
 if (crossOriginIsolated) {
@@ -80,9 +81,9 @@ if (crossOriginIsolated) {
 
 ## Beispiele
 
-### Verwendung von `performance.now()`
+### `performance.now()` verwenden
 
-Um zu bestimmen, wie viel Zeit seit einem bestimmten Punkt in Ihrem Code vergangen ist, können Sie Folgendes tun:
+Um zu bestimmen, wie viel Zeit seit einer bestimmten Stelle in Ihrem Code vergangen ist, können Sie beispielsweise Folgendes tun:
 
 ```js
 const t0 = performance.now();
@@ -102,3 +103,4 @@ console.log(`Call to doSomething took ${t1 - t0} milliseconds.`);
 ## Siehe auch
 
 - [`Performance.timeOrigin`](/de/docs/Web/API/Performance/timeOrigin)
+- [`WorkletPerformance.now()`](/de/docs/Web/API/WorkletPerformance/now)

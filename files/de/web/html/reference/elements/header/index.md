@@ -1,12 +1,12 @@
 ---
-title: "`<header>`: HTML-Header-Element"
+title: HTML-Element `<header>`
 short-title: <header>
 slug: Web/HTML/Reference/Elements/header
 l10n:
-  sourceCommit: 4b8ea679f2d55adbc1234f44583ca23a9729fbdc
+  sourceCommit: ea44523accc72919fbe4abf0b36d8ed32b7bd9c8
 ---
 
-Das **`<header>`**-Element von [HTML](/de/docs/Web/HTML) repräsentiert einleitende Inhalte, üblicherweise eine Gruppe einleitender oder der Navigation dienender Elemente. Es kann Überschriftenelemente, aber auch ein Logo, ein Suchformular, einen Autorennamen und andere Elemente enthalten.
+Das **`<header>`**-Element von [HTML](/de/docs/Web/HTML) steht für einleitende Inhalte, typischerweise eine Gruppe einleitender Elemente oder Navigationshilfen. Es kann Überschriftenelemente, aber auch ein Logo, ein Suchformular, einen Autorennamen und andere Elemente enthalten.
 
 {{InteractiveExample("HTML Demo: &lt;header&gt;", "tabbed-standard")}}
 
@@ -57,19 +57,21 @@ Dieses Element unterstützt nur die [globalen Attribute](/de/docs/Web/HTML/Refer
 
 ## Verwendungshinweise
 
-Wenn das `<header>`-Element nicht innerhalb von [gliederndem Inhalt](/de/docs/Web/HTML/Guides/Content_categories#sectioning_content), {{htmlelement("main")}} oder einem Element mit derselben ARIA-Rolle wie der impliziten ARIA-Rolle dieser Elemente verschachtelt ist, hat es dieselbe Bedeutung wie die seitenweite Landmark-Rolle [`banner`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role). Es definiert einen globalen Seitenkopf, der üblicherweise ein Logo, einen Unternehmensnamen und eine Suchfunktion sowie möglicherweise die globale Navigation oder einen Slogan enthält. In der Regel befindet es sich am Anfang der Seite.
+Wenn das `<header>`-Element weder in [gliedernden Inhalten](/de/docs/Web/HTML/Guides/Content_categories#sectioning_content) noch in {{htmlelement("main")}} oder einem Element mit derselben ARIA-Rolle wie der impliziten ARIA-Rolle dieser Elemente verschachtelt ist, entspricht seine Bedeutung der seitenweiten Landmark-Rolle [`banner`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role). Es definiert einen globalen Seitenkopf, der üblicherweise ein Logo, einen Unternehmensnamen, eine Suchfunktion und möglicherweise die globale Navigation oder einen Slogan enthält. Er befindet sich in der Regel am Anfang der Seite.
 
-Ist das `<header>`-Element dagegen innerhalb eines der genannten Elemente verschachtelt, verliert es seinen Landmark-Status und repräsentiert eine Gruppe einleitender oder der Navigation dienender Elemente für den umgebenden Abschnitt. Üblicherweise enthält es die Überschrift des umgebenden Abschnitts (ein Element von `h1` bis `h6`) und gegebenenfalls eine Unterüberschrift; dies ist jedoch **nicht** erforderlich.
+Ist das `<header>`-Element dagegen in einem der genannten Elemente verschachtelt, verliert es seinen Landmark-Status und steht für eine Gruppe einleitender Elemente oder Navigationshilfen für den umgebenden Abschnitt. Es enthält üblicherweise die Überschrift des umgebenden Abschnitts (ein Element von `h1` bis `h6`) und optional eine Unterüberschrift; dies ist jedoch **nicht** erforderlich.
 
 ### Historische Verwendung
 
-Das `<header>`-Element existierte bereits zu Beginn von HTML für Überschriften. Es ist auf der [allerersten Website](https://info.cern.ch/) zu sehen. Später wurden für Überschriften die Elemente [`<h1>` bis `<h6>`](/de/docs/Web/HTML/Reference/Elements/Heading_Elements) eingeführt, sodass `<header>` eine andere Funktion übernehmen konnte.
+Das `<header>`-Element existierte bereits ganz am Anfang von HTML für Überschriften. Es ist auf [der allerersten Website](https://info.cern.ch/) zu sehen. Später wurden Überschriften durch [`<h1>` bis `<h6>`](/de/docs/Web/HTML/Reference/Elements/Heading_Elements) dargestellt, sodass `<header>` eine andere Rolle übernehmen konnte.
 
 ## Barrierefreiheit
 
-Das `<header>`-Element definiert eine Landmark der Rolle [`banner`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role), wenn es sich im Kontext des {{HTMLElement('body')}}-Elements befindet.
+Das `<header>`-Element definiert eine Landmark mit der Rolle [`banner`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role), wenn sein Kontext das Element {{HTMLElement('body')}} ist.
 
-Befindet sich das `<header>`-Element innerhalb eines {{HTMLElement('article')}}, {{HTMLElement('main')}}, {{HTMLElement('section')}}, {{HTMLElement('nav')}}, {{HTMLElement('aside')}} oder eines Elements mit derselben ARIA-Rolle wie der impliziten ARIA-Rolle dieser Elemente, hat es stattdessen die Rolle [`generic`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/generic_role) und gilt nicht mehr als Landmark. In diesem Fall kann es nicht mit [`aria-label`](/de/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) oder [`aria-labelledby`](/de/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) beschriftet werden.
+Wenn es innerhalb des Elements {{HTMLElement('main')}}, eines gliedernden Elements wie {{HTMLElement('article')}}, {{HTMLElement('section')}}, {{HTMLElement('nav')}} oder {{HTMLElement('aside')}} oder eines Elements mit derselben ARIA-Rolle wie der impliziten ARIA-Rolle dieser Elemente platziert wird, hat das `<header>`-Element stattdessen die Rolle [`sectionheader`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/sectionheader_role) und gilt nicht mehr als Landmark. In diesem Fall kann es mit [`aria-label`](/de/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label) oder [`aria-labelledby`](/de/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) beschriftet werden.
+
+Browser und Hilfstechnologien stellen die Rolle `sectionheader` eines `<header>` möglicherweise nicht bereit, wenn es keinen zugänglichen Namen hat, nicht fokussierbar ist und keine anderen globalen ARIA-Attribute besitzt.
 
 ## Beispiele
 
@@ -120,7 +122,7 @@ Befindet sich das `<header>`-Element innerhalb eines {{HTMLElement('article')}},
       </th>
       <td>
         <a href="/de/docs/Web/HTML/Guides/Content_categories#flow_content"
-          >Fließender Inhalt</a
+          >Flussinhalt</a
         >,
         <a href="/de/docs/Web/HTML/Guides/Content_categories#palpable_content"
           >wahrnehmbarer Inhalt</a
@@ -131,7 +133,7 @@ Befindet sich das `<header>`-Element innerhalb eines {{HTMLElement('article')}},
       <th scope="row">Zulässiger Inhalt</th>
       <td>
         <a href="/de/docs/Web/HTML/Guides/Content_categories#flow_content"
-          >Fließender Inhalt</a
+          >Flussinhalt</a
         >, jedoch ohne <code>&#x3C;header></code> oder
         {{HTMLElement("footer")}} als Nachfahren.
       </td>
@@ -145,11 +147,11 @@ Befindet sich das `<header>`-Element innerhalb eines {{HTMLElement('article')}},
       <td>
         Jedes Element, das
         <a href="/de/docs/Web/HTML/Guides/Content_categories#flow_content"
-          >fließenden Inhalt</a
+          >Flussinhalt</a
         > akzeptiert. Beachten Sie, dass ein <code>&#x3C;header></code>-Element
-        kein Nachfahre eines {{HTMLElement("address")}}-, eines
-        {{HTMLElement("footer")}}- oder eines anderen
-        <code>&lt;header&gt;</code>-Elements sein darf.
+        kein Nachfahre von {{HTMLElement("address")}},
+        {{HTMLElement("footer")}} oder einem anderen
+        <code>&lt;header&gt;</code>-Element sein darf.
       </td>
     </tr>
     <tr>
@@ -157,16 +159,16 @@ Befindet sich das `<header>`-Element innerhalb eines {{HTMLElement('article')}},
       <td>
         <a href="/de/docs/Web/Accessibility/ARIA/Reference/Roles/banner_role">banner</a
         > oder
-        <a href="/de/docs/Web/Accessibility/ARIA/Reference/Roles/generic_role"
-          >generic</a
-        >, wenn das Element ein Nachfahre eines
+        <a href="/de/docs/Web/Accessibility/ARIA/Reference/Roles/sectionheader_role"
+          >sectionheader</a
+        >,
+        wenn das Element ein Nachfahre eines
         <code><a href="/de/docs/Web/HTML/Reference/Elements/article">article</a></code
         >-, <code><a href="/de/docs/Web/HTML/Reference/Elements/aside">aside</a></code
         >-, <code><a href="/de/docs/Web/HTML/Reference/Elements/main">main</a></code
-        >-, <code><a href="/de/docs/Web/HTML/Reference/Elements/nav">nav</a></code
-        >- oder
-        <code><a href="/de/docs/Web/HTML/Reference/Elements/section">section</a></code
-        >-Elements ist oder eines Elements mit der Rolle
+        >-, <code><a href="/de/docs/Web/HTML/Reference/Elements/nav">nav</a></code>- oder
+        <code><a href="/de/docs/Web/HTML/Reference/Elements/section">section</a></code>-Elements
+        oder eines Elements mit der Rolle
         <code
           ><a href="/de/docs/Web/Accessibility/ARIA/Reference/Roles/article_role"
             >article</a
@@ -192,7 +194,7 @@ Befindet sich das `<header>`-Element innerhalb eines {{HTMLElement('article')}},
           ><a href="/de/docs/Web/Accessibility/ARIA/Reference/Roles/region_role"
             >region</a
           ></code
-        >
+        > ist.
       </td>
     </tr>
     <tr>
@@ -219,4 +221,4 @@ Befindet sich das `<header>`-Element innerhalb eines {{HTMLElement('article')}},
 
 ## Siehe auch
 
-- Weitere Elemente zur Gliederung: {{HTMLElement("body")}}, {{HTMLElement("nav")}}, {{HTMLElement("article")}}, {{HTMLElement("aside")}}, {{HTMLElement("Heading_Elements", "h1")}}, {{HTMLElement("Heading_Elements", "h2")}}, {{HTMLElement("Heading_Elements", "h3")}}, {{HTMLElement("Heading_Elements", "h4")}}, {{HTMLElement("Heading_Elements", "h5")}}, {{HTMLElement("Heading_Elements", "h6")}}, {{HTMLElement("footer")}}, {{HTMLElement("section")}}, {{HTMLElement("address")}}.
+- Weitere Elemente zur Gliederung von Inhalten: {{HTMLElement("body")}}, {{HTMLElement("nav")}}, {{HTMLElement("article")}}, {{HTMLElement("aside")}}, {{HTMLElement("Heading_Elements", "h1")}}, {{HTMLElement("Heading_Elements", "h2")}}, {{HTMLElement("Heading_Elements", "h3")}}, {{HTMLElement("Heading_Elements", "h4")}}, {{HTMLElement("Heading_Elements", "h5")}}, {{HTMLElement("Heading_Elements", "h6")}}, {{HTMLElement("footer")}}, {{HTMLElement("section")}}, {{HTMLElement("address")}}.

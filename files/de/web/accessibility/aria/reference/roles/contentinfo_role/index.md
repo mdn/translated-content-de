@@ -3,10 +3,10 @@ title: "ARIA: contentinfo-Rolle"
 short-title: contentinfo
 slug: Web/Accessibility/ARIA/Reference/Roles/contentinfo_role
 l10n:
-  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
+  sourceCommit: ea44523accc72919fbe4abf0b36d8ed32b7bd9c8
 ---
 
-Die Rolle `contentinfo` kennzeichnet einen Footer mit identifizierenden Informationen wie Copyright-Hinweisen, Navigationslinks und Datenschutzhinweisen, der auf jeder Seite einer Website zu finden ist. Dieser Bereich wird üblicherweise Footer genannt.
+Die Rolle `contentinfo` kennzeichnet einen Footer mit Informationen wie Urheberrechtsangaben, Navigationslinks und Datenschutzhinweisen, der auf jeder Seite einer Website zu finden ist. Dieser Abschnitt wird üblicherweise als Footer bezeichnet.
 
 ```html
 <div role="contentinfo">
@@ -15,7 +15,7 @@ Die Rolle `contentinfo` kennzeichnet einen Footer mit identifizierenden Informat
 </div>
 ```
 
-Dies ist ein Website-Footer. Es wird empfohlen, stattdessen das Element {{HTMLElement('footer')}} zu verwenden:
+Dies ist der Footer einer Website. Es wird empfohlen, stattdessen das Element {{HTMLElement('footer')}} zu verwenden:
 
 ```html
 <footer>
@@ -26,40 +26,42 @@ Dies ist ein Website-Footer. Es wird empfohlen, stattdessen das Element {{HTMLEl
 
 ## Beschreibung
 
-Die Rolle `contentinfo` ist [eine Landmarke](/de/docs/Web/Accessibility/ARIA/Reference/Roles#3._landmark_roles), die den Footer einer Seite kennzeichnet. Mithilfe von Landmarken können assistive Technologien größere Bereiche eines Dokuments schnell erkennen und ansteuern. Jede Seite sollte auf oberster Ebene nur eine Landmarke mit der Rolle `contentinfo` enthalten.
+Die Rolle `contentinfo` ist [eine Landmarke](/de/docs/Web/Accessibility/ARIA/Reference/Roles#3._landmark_roles), die den Footer einer Seite kennzeichnet. Mithilfe von Landmarken können assistive Technologien größere Abschnitte eines Dokuments schnell erkennen und ansteuern. Jede Seite sollte auf der obersten Ebene nur eine `contentinfo`-Landmarke enthalten.
 
-Jede Seite sollte nur eine `contentinfo`-Landmarke enthalten, die entweder durch das Element {{HTMLElement('footer')}} oder durch die Angabe `role="contentinfo"` erstellt wird. `contentinfo`-Landmarken in Inhalten, die über {{HTMLElement('iframe')}} eingebettet sind, zählen nicht zu dieser Begrenzung.
+Jede Seite sollte nur eine `contentinfo`-Landmarke enthalten, die entweder durch das Element {{HTMLElement('footer')}} oder durch die Angabe `role="contentinfo"` erstellt wird. `contentinfo`-Landmarken in Inhalten, die über ein {{HTMLElement('iframe')}} eingebettet sind, zählen bei dieser Beschränkung nicht mit.
 
 > [!NOTE]
-> Das Element {{HTMLElement('footer')}} vermittelt automatisch, dass ein Bereich die Rolle `contentinfo` hat. Entwickler sollten stets das passende semantische HTML-Element gegenüber ARIA bevorzugen und dabei {{HTMLElement('footer#accessibility', 'auf bekannte Probleme testen')}} in VoiceOver.
+> Das Element {{HTMLElement('footer')}} vermittelt automatisch, dass ein Abschnitt die Rolle `contentinfo` hat. Entwickler sollten stets das passende semantische HTML-Element der Verwendung von ARIA vorziehen und dabei {{HTMLElement('footer#accessibility', 'auf bekannte Probleme in VoiceOver testen')}}.
 
-## Barrierefreiheit
+## Hinweise zur Barrierefreiheit
 
 ### Sparsam verwenden
 
-[Landmark-Rollen](/de/docs/Web/Accessibility/ARIA/Reference/Roles#3._landmark_roles) sollen größere übergeordnete Bereiche eines Dokuments kennzeichnen. Zu viele Landmark-Rollen können in Screenreadern zu „Rauschen“ führen und es erschweren, den Gesamtaufbau der Seite zu verstehen.
+[Landmark-Rollen](/de/docs/Web/Accessibility/ARIA/Reference/Roles#3._landmark_roles) dienen dazu, größere übergeordnete Abschnitte eines Dokuments zu kennzeichnen. Zu viele Landmark-Rollen können in Screenreadern zu einer unübersichtlichen Ausgabe führen und es erschweren, den Gesamtaufbau der Seite zu verstehen.
 
 ### Eine `contentinfo`-Landmarke pro Seite
 
 #### Das Element `<body>`
 
-Pro Dokument sollte es nur eine `contentinfo`-Landmarke geben, und sie sollte ein direktes Kindelement des Elements {{HTMLElement('body')}} sein.
+Pro Dokument sollte es nur eine `contentinfo`-Landmarke geben. Sie sollte ein unmittelbares Kindelement des Elements {{HTMLElement('body')}} sein.
 
 #### Umfangreiche Footer
 
-Verschachteln Sie keine weiteren {{HTMLElement('footer')}}-Elemente oder `contentinfo`-Landmarken innerhalb des Footers des Dokuments. Verwenden Sie stattdessen andere [Elemente zur Gliederung von Inhalten](/de/docs/Web/HTML/Reference/Elements#content_sectioning).
+Verschachteln Sie keine weiteren {{HTMLElement('footer')}}-Elemente oder `contentinfo`-Landmarken im Footer des Dokuments. Verwenden Sie stattdessen andere [Elemente zur Inhaltsgliederung](/de/docs/Web/HTML/Reference/Elements#content_sectioning).
 
-## Bewährte Verfahren
+## Bewährte Vorgehensweisen
 
 ### HTML bevorzugen
 
-Wenn das Element {{HTMLElement('footer')}} ein direktes Kindelement von {{HTMLElement('body')}} ist, vermittelt es automatisch, dass der Bereich die Rolle `contentinfo` hat (abgesehen von {{HTMLElement('footer#accessibility', 'einem bekannten Problem')}} in VoiceOver). Verwenden Sie nach Möglichkeit `<footer>`. Beachten Sie, dass ein `footer`-Element innerhalb eines `article`-, `aside`-, `main`-, `nav`- oder `section`-Elements nicht als `contentinfo` gilt.
+Ist das Element {{HTMLElement('footer')}} ein unmittelbares Kindelement von {{HTMLElement('body')}}, vermittelt es automatisch, dass der Abschnitt die Rolle `contentinfo` hat (abgesehen von {{HTMLElement('footer#accessibility', 'einem bekannten Problem')}} in VoiceOver). Verwenden Sie nach Möglichkeit `<footer>`.
+
+Beachten Sie, dass ein `footer`-Element innerhalb eines `article`-, `aside`-, `main`-, `nav`- oder `section`-Elements nicht als `contentinfo` gilt. Es hat stattdessen die Rolle [`sectionfooter`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/sectionfooter_role).
 
 ### Landmarken beschriften
 
 #### Mehrere Landmarken
 
-Wenn ein Dokument mehr als eine Landmarke mit der Rolle `contentinfo` oder mehr als ein {{HTMLElement('footer')}}-Element enthält, versehen Sie jede Landmarke mit einer Beschriftung über das Attribut [`aria-label`](/de/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label). So können Nutzer assistiver Technologien den Zweck jeder Landmarke schnell erkennen.
+Wenn ein Dokument mehr als eine `contentinfo`-Landmarke oder mehr als ein {{HTMLElement('footer')}}-Element enthält, versehen Sie jede Landmarke mit einer Beschriftung über das Attribut [`aria-label`](/de/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label). So können Nutzer assistiver Technologien den Zweck jeder Landmarke schnell erkennen.
 
 ```html
 <body>
@@ -86,11 +88,11 @@ Wenn ein Dokument mehr als eine Landmarke mit der Rolle `contentinfo` oder mehr 
 
 #### Redundante Beschreibungen
 
-Screenreader geben den Rollentyp einer Landmarke aus. Daher muss die Beschriftung nicht beschreiben, um welche Art von Landmarke es sich handelt. Beispielsweise kann `role="contentinfo"` zusammen mit `aria-label="Footer"` redundant als „contentinfo footer“ ausgegeben werden.
+Screenreader geben den Rollentyp einer Landmarke aus. Daher müssen Sie in der Beschriftung nicht beschreiben, um welche Art von Landmarke es sich handelt. Beispielsweise könnte `role="contentinfo"` mit `aria-label="Footer"` redundant als „contentinfo footer“ ausgegeben werden.
 
 ### Weitere Vorteile
 
-Bestimmte Technologien, etwa Browser-Erweiterungen, können Listen aller auf einer Seite vorhandenen Landmark-Rollen erstellen. Dadurch können auch Nutzer ohne Screenreader größere Bereiche eines Dokuments schnell erkennen und ansteuern.
+Bestimmte Technologien, etwa Browser-Erweiterungen, können Listen aller Landmark-Rollen auf einer Seite erstellen. So können auch Nutzer ohne Screenreader größere Abschnitte eines Dokuments schnell erkennen und ansteuern.
 
 - [Browser-Erweiterung Landmarks](https://matatk.agrip.org.uk/landmarks/)
 

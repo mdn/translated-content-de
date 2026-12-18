@@ -3,22 +3,22 @@ title: "AudioWorkletGlobalScope: port"
 short-title: port
 slug: Web/API/AudioWorkletGlobalScope/port
 l10n:
-  sourceCommit: a61be259435257328a25c462cb0f42bc91981a6f
+  sourceCommit: 0b2661ac2d31bc9b55943989c2e4937423c63aef
 ---
 
 {{APIRef("Web Audio API")}}{{SeeCompatTable}}
 
-Die **`port`** schreibgeschützte Eigenschaft des [`AudioWorkletGlobalScope`](/de/docs/Web/API/AudioWorkletGlobalScope)-Interfaces gibt ein [`MessagePort`](/de/docs/Web/API/MessagePort)-Objekt zurück, das verwendet werden kann, um Nachrichten zwischen dem Hauptthread und dem zugehörigen [`AudioWorklet`](/de/docs/Web/API/AudioWorklet) zu senden und zu empfangen.
+Die schreibgeschützte Eigenschaft **`port`** des Interfaces [`AudioWorkletGlobalScope`](/de/docs/Web/API/AudioWorkletGlobalScope) gibt ein [`MessagePort`](/de/docs/Web/API/MessagePort)-Objekt zurück, mit dem Nachrichten zwischen dem Hauptthread und dem zugehörigen [`AudioWorklet`](/de/docs/Web/API/AudioWorklet) gesendet und empfangen werden können.
 
-Dies ermöglicht eine benutzerdefinierte, asynchrone Kommunikation zwischen Code im Hauptthread und dem globalen Scope eines Audio-Worklets, wie das Senden von Steuerdaten oder globalen Einstellungen.
+Dies ermöglicht eine benutzerdefinierte, asynchrone Kommunikation zwischen dem Code im Hauptthread und dem globalen Gültigkeitsbereich eines Audio-Worklets, beispielsweise zum Senden von Steuerdaten oder globalen Einstellungen.
 
 ## Wert
 
-Das [`MessagePort`](/de/docs/Web/API/MessagePort)-Objekt, das den `AudioWorklet` und seinen zugehörigen `AudioWorkletGlobalScope` verbindet.
+Das [`MessagePort`](/de/docs/Web/API/MessagePort)-Objekt, das das `AudioWorklet` mit dem zugehörigen `AudioWorkletGlobalScope` verbindet.
 
 ## Beispiele
 
-Siehe [`AudioWorkletNode.port`](/de/docs/Web/API/AudioWorkletNode/port#examples) für Beispiele.
+Beispiele finden Sie unter [`AudioWorkletNode.port`](/de/docs/Web/API/AudioWorkletNode/port#examples).
 
 ## Spezifikationen
 
@@ -32,4 +32,4 @@ Siehe [`AudioWorkletNode.port`](/de/docs/Web/API/AudioWorkletNode/port#examples)
 
 - [Web Audio API](/de/docs/Web/API/Web_Audio_API)
 - [Verwendung der Web Audio API](/de/docs/Web/API/Web_Audio_API/Using_Web_Audio_API)
-- [Verwendung von AudioWorklet](/de/docs/Web/API/Web_Audio_API/Using_AudioWorklet)
+- [Audioverarbeitung im Hintergrund mit AudioWorklet](/de/docs/Web/API/Web_Audio_API/Using_AudioWorklet)

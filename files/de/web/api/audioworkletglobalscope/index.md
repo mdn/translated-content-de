@@ -2,45 +2,47 @@
 title: AudioWorkletGlobalScope
 slug: Web/API/AudioWorkletGlobalScope
 l10n:
-  sourceCommit: a61be259435257328a25c462cb0f42bc91981a6f
+  sourceCommit: 0b2661ac2d31bc9b55943989c2e4937423c63aef
 ---
 
 {{APIRef("Web Audio API")}}
 
-Das **`AudioWorkletGlobalScope`** Interface der [Web Audio API](/de/docs/Web/API/Web_Audio_API) repräsentiert einen globalen Ausführungskontext für benutzerdefinierten Code, der benutzerdefinierte Klassen definiert, die von [`AudioWorkletProcessor`](/de/docs/Web/API/AudioWorkletProcessor) abgeleitet sind.
+Die Schnittstelle **`AudioWorkletGlobalScope`** der [Web Audio API](/de/docs/Web/API/Web_Audio_API) stellt einen globalen Ausführungskontext für vom Benutzer bereitgestellten Code dar, in dem benutzerdefinierte Klassen definiert werden, die von [`AudioWorkletProcessor`](/de/docs/Web/API/AudioWorkletProcessor) abgeleitet sind.
 
-Jeder [`BaseAudioContext`](/de/docs/Web/API/BaseAudioContext) hat eine einzelne [`AudioWorklet`](/de/docs/Web/API/AudioWorklet), die unter der Eigenschaft [`audioWorklet`](/de/docs/Web/API/BaseAudioContext/audioWorklet) verfügbar ist und deren Code in einem einzigen `AudioWorkletGlobalScope` ausgeführt wird.
+Für jeden [`BaseAudioContext`](/de/docs/Web/API/BaseAudioContext) steht über die Eigenschaft [`audioWorklet`](/de/docs/Web/API/BaseAudioContext/audioWorklet) ein einzelnes [`AudioWorklet`](/de/docs/Web/API/AudioWorklet) zur Verfügung. Dessen Code wird in einem einzigen `AudioWorkletGlobalScope` ausgeführt.
 
-Da der globale Ausführungskontext über den aktuellen `BaseAudioContext` geteilt wird, ist es möglich, andere Variablen zu definieren und alle in Worklets erlaubten Aktionen auszuführen – abgesehen von der Definition von `AudioWorkletProcessor` abgeleiteten Klassen.
+Da der globale Ausführungskontext innerhalb des jeweiligen `BaseAudioContext` gemeinsam genutzt wird, können Sie neben der Definition von Klassen, die von `AudioWorkletProcessor` abgeleitet sind, auch andere Variablen definieren und alle in Worklets zulässigen Aktionen ausführen.
 
 {{InheritanceDiagram}}
 
-## Instanz-Eigenschaften
+## Instanzeigenschaften
 
-_Dieses Interface erbt auch Eigenschaften, die auf seinem Eltern-Interface [`WorkletGlobalScope`](/de/docs/Web/API/WorkletGlobalScope) definiert sind._
+_Diese Schnittstelle erbt außerdem die Eigenschaften ihrer übergeordneten Schnittstelle [`WorkletGlobalScope`](/de/docs/Web/API/WorkletGlobalScope)._
 
 - [`currentFrame`](/de/docs/Web/API/AudioWorkletGlobalScope/currentFrame) {{ReadOnlyInline}}
-  - : Gibt einen ganzzahligen Wert zurück, der den ständig ansteigenden aktuellen Sample-Frame des verarbeiteten Audioblocks darstellt. Er wird nach der Verarbeitung jedes Audioblocks um 128 erhöht (die Größe eines Renderquanten).
+  - : Gibt eine Ganzzahl zurück, die den fortlaufend steigenden aktuellen Sample-Frame des verarbeiteten Audioblocks angibt. Nach der Verarbeitung jedes Audioblocks wird der Wert um 128 erhöht (die Größe eines Render-Quantums).
 - [`currentTime`](/de/docs/Web/API/AudioWorkletGlobalScope/currentTime) {{ReadOnlyInline}}
-  - : Gibt eine Kommazahl zurück, die die ständig ansteigende Kontextzeit des verarbeiteten Audioblocks darstellt. Sie ist gleich der [`currentTime`](/de/docs/Web/API/BaseAudioContext/currentTime) Eigenschaft des [`BaseAudioContext`](/de/docs/Web/API/BaseAudioContext), zu dem das Worklet gehört.
+  - : Gibt eine Gleitkommazahl zurück, die die fortlaufend steigende Kontextzeit des verarbeiteten Audioblocks angibt. Sie entspricht der Eigenschaft [`currentTime`](/de/docs/Web/API/BaseAudioContext/currentTime) des [`BaseAudioContext`](/de/docs/Web/API/BaseAudioContext), zu dem das Worklet gehört.
 - [`sampleRate`](/de/docs/Web/API/AudioWorkletGlobalScope/sampleRate) {{ReadOnlyInline}}
-  - : Gibt einen Float-Wert zurück, der die Abtastrate des zugehörigen [`BaseAudioContext`](/de/docs/Web/API/BaseAudioContext) darstellt.
+  - : Gibt eine Gleitkommazahl zurück, die die Abtastrate des zugehörigen [`BaseAudioContext`](/de/docs/Web/API/BaseAudioContext) angibt.
+- [`performance`](/de/docs/Web/API/AudioWorkletGlobalScope/performance) {{ReadOnlyInline}} {{experimental_inline}}
+  - : Gibt ein [`WorkletPerformance`](/de/docs/Web/API/WorkletPerformance)-Objekt zurück, das über seine Methode [`now()`](/de/docs/Web/API/WorkletPerformance/now) hochauflösende Zeitstempel bereitstellt.
 - [`port`](/de/docs/Web/API/AudioWorkletGlobalScope/port) {{ReadOnlyInline}} {{experimental_inline}}
-  - : Gibt einen [`MessagePort`](/de/docs/Web/API/MessagePort) für benutzerdefinierte asynchrone Kommunikation zwischen Code im Haupt-Thread und dem globalen Scope eines Audio-Worklets zurück.
-    Dies ermöglicht benutzerdefinierte Nachrichten, wie das Senden und Empfangen von Steuerdaten oder globalen Einstellungen.
+  - : Gibt einen [`MessagePort`](/de/docs/Web/API/MessagePort) für die benutzerdefinierte, asynchrone Kommunikation zwischen Code im Hauptthread und dem globalen Gültigkeitsbereich eines Audio-Worklets zurück.
+    So können benutzerdefinierte Nachrichten gesendet und empfangen werden, etwa Steuerdaten oder globale Einstellungen.
 
-## Instanz-Methoden
+## Instanzmethoden
 
-_Dieses Interface erbt auch Methoden, die auf seinem Eltern-Interface [`WorkletGlobalScope`](/de/docs/Web/API/WorkletGlobalScope) definiert sind._
+_Diese Schnittstelle erbt außerdem die Methoden ihrer übergeordneten Schnittstelle [`WorkletGlobalScope`](/de/docs/Web/API/WorkletGlobalScope)._
 
 - [`registerProcessor()`](/de/docs/Web/API/AudioWorkletGlobalScope/registerProcessor)
-  - : Registriert eine von der [`AudioWorkletProcessor`](/de/docs/Web/API/AudioWorkletProcessor) Schnittstelle abgeleitete Klasse. Die Klasse kann dann verwendet werden, indem ein [`AudioWorkletNode`](/de/docs/Web/API/AudioWorkletNode) erstellt wird, dem ihr registrierter Name übergeben wird.
+  - : Registriert eine von der Schnittstelle [`AudioWorkletProcessor`](/de/docs/Web/API/AudioWorkletProcessor) abgeleitete Klasse. Anschließend kann die Klasse verwendet werden, indem ein [`AudioWorkletNode`](/de/docs/Web/API/AudioWorkletNode) mit ihrem registrierten Namen erstellt wird.
 
 ## Beispiele
 
-In diesem Beispiel geben wir alle globalen Eigenschaften im Konstruktor eines benutzerdefinierten [`AudioWorkletProcessor`](/de/docs/Web/API/AudioWorkletProcessor) in der Konsole aus.
+In diesem Beispiel geben wir im Konstruktor eines benutzerdefinierten [`AudioWorkletProcessor`](/de/docs/Web/API/AudioWorkletProcessor) alle globalen Eigenschaften in der Konsole aus.
 
-Zuerst müssen wir den Prozessor definieren und registrieren. Beachten Sie, dass dies in einer separaten Datei geschehen sollte.
+Zunächst müssen wir den Prozessor definieren und registrieren. Beachten Sie, dass dies in einer separaten Datei erfolgen sollte.
 
 ```js
 // AudioWorkletProcessor defined in : test-processor.js
@@ -74,7 +76,7 @@ console.log(usefulVariable);
 registerProcessor("test-processor", TestProcessor);
 ```
 
-Als nächstes werden wir in unserer Hauptskriptdatei den Prozessor laden, eine Instanz von [`AudioWorkletNode`](/de/docs/Web/API/AudioWorkletNode) erstellen – indem wir ihm den Namen des Prozessors übergeben – und den Knoten mit einem Audiografen verbinden. Wir sollten die Ausgabe der [`console.log()`](/de/docs/Web/API/console/log_static) Aufrufe in der Konsole sehen:
+Anschließend laden wir den Prozessor in unserer Hauptskriptdatei, erstellen eine Instanz von [`AudioWorkletNode`](/de/docs/Web/API/AudioWorkletNode) – wobei wir ihr den Namen des Prozessors übergeben – und verbinden den Node mit einem Audiographen. Die Ausgaben der Aufrufe von [`console.log()`](/de/docs/Web/API/console/log_static) sollten in der Konsole erscheinen:
 
 ```js
 const audioContext = new AudioContext();
@@ -95,4 +97,4 @@ testNode.connect(audioContext.destination);
 
 - [Web Audio API](/de/docs/Web/API/Web_Audio_API)
 - [Verwendung der Web Audio API](/de/docs/Web/API/Web_Audio_API/Using_Web_Audio_API)
-- [Verwendung von AudioWorklet](/de/docs/Web/API/Web_Audio_API/Using_AudioWorklet)
+- [Hintergrundverarbeitung von Audio mit AudioWorklet](/de/docs/Web/API/Web_Audio_API/Using_AudioWorklet)

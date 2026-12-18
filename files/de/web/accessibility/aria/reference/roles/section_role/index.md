@@ -1,20 +1,19 @@
 ---
-title: "ARIA: section Rolle"
+title: "ARIA: Rolle section"
 short-title: section
 slug: Web/Accessibility/ARIA/Reference/Roles/section_role
 l10n:
-  sourceCommit: a8b25483994fa47cf949b432ddf34a6bce2ddb2e
+  sourceCommit: ea44523accc72919fbe4abf0b36d8ed32b7bd9c8
 ---
 
-Die **`section` Rolle**, eine abstrakte Rolle, ist eine Superklassenrolle für darstellbare strukturelle Containment-Komponenten.
+Die **Rolle `section`** ist eine abstrakte Rolle und eine übergeordnete Rolle für darstellbare strukturelle Containerkomponenten.
 
 > [!WARNING]
-> Die `section` Rolle ist eine [abstrakte Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles#6._abstract_roles). Sie ist hier der Vollständigkeit der Dokumentation halber enthalten. Sie sollte nicht von Web-Autoren verwendet werden.
+> Die Rolle `section` ist eine [abstrakte Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles#6._abstract_roles). Sie wird hier der Vollständigkeit der Dokumentation halber aufgeführt. Webentwickler sollten sie nicht verwenden.
 
 ## Beschreibung
 
-Die strukturelle `section` Rolle ist eine abstrakte Rolle zum Kategorisieren aller Abschnitts-Unterklassenrollen. Die Rolle darf nicht verwendet werden. Einige Unterklassen, wie [`alert`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/alert_role),
-[`note`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/note_role) und [`tooltip`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/tooltip_role) sind nützlich und können verwendet werden, um Semantik hinzuzufügen, wenn keine semantischen HTML-Elemente genau dem Zweck einer Komponente entsprechen. Andere, wie [`code`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles), [`figure`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/figure_role) und [`subscript`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles) sind nicht notwendig, da es HTML-Element-Äquivalente gibt. In diesem Fall {{HTMLElement('code')}} {{HTMLElement('figure')}} und {{HTMLElement('sub')}}, jeweils.
+Die strukturelle Rolle `section` ist eine abstrakte Rolle zur Kategorisierung aller von ihr abgeleiteten Rollen. Sie darf nicht verwendet werden. Einige abgeleitete Rollen, etwa [`alert`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/alert_role), [`note`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/note_role) und [`tooltip`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/tooltip_role), sind nützlich und können Semantik hinzufügen, wenn kein semantisches HTML-Element genau zum Zweck einer Komponente passt. Andere, etwa [`code`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles), [`figure`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/figure_role) und [`subscript`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles), sind nicht erforderlich, da es entsprechende HTML-Elemente gibt: {{HTMLElement('code')}}, {{HTMLElement('figure')}} beziehungsweise {{HTMLElement('sub')}}.
 
 ## Spezifikationen
 
@@ -22,38 +21,40 @@ Die strukturelle `section` Rolle ist eine abstrakte Rolle zum Kategorisieren all
 
 ## Siehe auch
 
-- [ARIA: `structure` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structure_role)
-- [ARIA: `alert` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/alert_role)
-- [ARIA: `associationlist` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
-- [ARIA: `associationlistitemkey` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
-- [ARIA: `associationlistitemvalue` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
-- [ARIA: `blockquote` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
-- [ARIA: `caption` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
-- [ARIA: `cell` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/cell_role)
-- [ARIA: `code` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
-- [ARIA: `definition` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/definition_role)
-- [ARIA: `deletion` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
-- [ARIA: `emphasis` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
-- [ARIA: `figure` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/figure_role)
-- [ARIA: `group` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/group_role)
-- [ARIA: `img` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/img_role)
-- [ARIA: `insertion` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
-- [ARIA: `landmark` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/landmark_role)
-- [ARIA: `list` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/list_role)
-- [ARIA: `listitem` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/listitem_role)
-- [ARIA: `log` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/log_role)
-- [ARIA: `mark` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/mark_role)
-- [ARIA: `marquee` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/marquee_role)
-- [ARIA: `math` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/math_role)
-- [ARIA: `note` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/note_role)
-- [ARIA: `paragraph` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
-- [ARIA: `status` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/status_role)
-- [ARIA: `strong` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
-- [ARIA: `subscript` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
-- [ARIA: `suggestion` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/suggestion_role)
-- [ARIA: `superscript` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
-- [ARIA: `table` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/table_role)
-- [ARIA: `tabpanel` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/tabpanel_role)
-- [ARIA: `term` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/term_role)
-- [ARIA: `time` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
-- [ARIA: `tooltip` Rolle](/de/docs/Web/Accessibility/ARIA/Reference/Roles/tooltip_role)
+- [ARIA: Rolle `structure`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structure_role)
+- [ARIA: Rolle `alert`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/alert_role)
+- [ARIA: Rolle `associationlist`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
+- [ARIA: Rolle `associationlistitemkey`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
+- [ARIA: Rolle `associationlistitemvalue`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
+- [ARIA: Rolle `blockquote`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
+- [ARIA: Rolle `caption`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
+- [ARIA: Rolle `cell`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/cell_role)
+- [ARIA: Rolle `code`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
+- [ARIA: Rolle `definition`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/definition_role)
+- [ARIA: Rolle `deletion`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
+- [ARIA: Rolle `emphasis`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
+- [ARIA: Rolle `figure`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/figure_role)
+- [ARIA: Rolle `group`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/group_role)
+- [ARIA: Rolle `img`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/img_role)
+- [ARIA: Rolle `insertion`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
+- [ARIA: Rolle `landmark`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/landmark_role)
+- [ARIA: Rolle `list`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/list_role)
+- [ARIA: Rolle `listitem`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/listitem_role)
+- [ARIA: Rolle `log`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/log_role)
+- [ARIA: Rolle `mark`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/mark_role)
+- [ARIA: Rolle `marquee`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/marquee_role)
+- [ARIA: Rolle `math`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/math_role)
+- [ARIA: Rolle `note`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/note_role)
+- [ARIA: Rolle `paragraph`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
+- [ARIA: Rolle `sectionfooter`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/sectionfooter_role)
+- [ARIA: Rolle `sectionheader`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/sectionheader_role)
+- [ARIA: Rolle `status`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/status_role)
+- [ARIA: Rolle `strong`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
+- [ARIA: Rolle `subscript`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
+- [ARIA: Rolle `suggestion`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/suggestion_role)
+- [ARIA: Rolle `superscript`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
+- [ARIA: Rolle `table`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/table_role)
+- [ARIA: Rolle `tabpanel`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/tabpanel_role)
+- [ARIA: Rolle `term`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/term_role)
+- [ARIA: Rolle `time`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/structural_roles)
+- [ARIA: Rolle `tooltip`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/tooltip_role)

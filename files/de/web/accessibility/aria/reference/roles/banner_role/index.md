@@ -3,24 +3,24 @@ title: "ARIA: banner-Rolle"
 short-title: banner
 slug: Web/Accessibility/ARIA/Reference/Roles/banner_role
 l10n:
-  sourceCommit: 5af4f6e12c119ea0d809b35b3fa3266a0fbe4ef4
+  sourceCommit: ea44523accc72919fbe4abf0b36d8ed32b7bd9c8
 ---
 
-Die Rolle `banner` kennzeichnet einen globalen Website-Header. Dieser enthält üblicherweise ein Logo, den Unternehmensnamen, eine Suchfunktion und möglicherweise die globale Navigation oder einen Slogan. Er befindet sich in der Regel am oberen Rand der Seite.
+Die `banner`-Rolle kennzeichnet einen globalen Website-Header. Dieser enthält üblicherweise ein Logo, den Unternehmensnamen, eine Suchfunktion und möglicherweise die globale Navigation oder einen Slogan. Er befindet sich in der Regel am oberen Rand der Seite.
 
-Standardmäßig hat das HTML-Element {{htmlelement("header")}} dieselbe Bedeutung wie der `banner`-Landmark. Ist es jedoch ein Nachfahre von {{htmlelement("aside")}}, {{htmlelement("article")}}, {{htmlelement("main")}}, {{htmlelement("nav")}} oder {{htmlelement("section")}}, stellt {{htmlelement("header")}} stattdessen die Rolle [`generic`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/generic_role) dar und entspricht nicht mehr dem websiteweiten Banner.
+Standardmäßig hat das HTML-Element {{htmlelement("header")}} dieselbe Bedeutung wie der `banner`-Landmark, es sei denn, es ist ein Nachfahre von {{htmlelement("aside")}}, {{htmlelement("article")}}, {{htmlelement("main")}}, {{htmlelement("nav")}} oder {{htmlelement("section")}}. In diesem Fall stellt {{htmlelement("header")}} eine [`sectionheader`](/de/docs/Web/Accessibility/ARIA/Reference/Roles/sectionheader_role)-Rolle bereit und entspricht nicht dem websiteweiten Banner.
 
 ## Beschreibung
 
-Die Landmark-Rolle `banner` überschreibt die implizite ARIA-Rolle des Elements, dem sie zugewiesen wird. Sie sollte websiteweiten Inhalten vorbehalten sein, die auf jeder Seite wiederkehren und sich in der Regel am oberen Seitenrand befinden.
+Eine `banner`-Landmark-Rolle überschreibt die implizite ARIA-Rolle des Elements, auf das sie angewendet wird. Sie sollte Inhalten vorbehalten bleiben, die websiteweit auf jeder Seite wiederkehren und sich in der Regel am oberen Rand befinden.
 
-Das Banner enthält typischerweise ein Logo oder die visuelle Unternehmensidentität und möglicherweise eine websitespezifische Suchfunktion. Es entspricht im Allgemeinen dem, was ein Marketingteam als „Header“ oder „oberes Banner“ der Website bezeichnen würde. Wenn für dieses Banner nicht das [`header`-Element](/de/docs/Web/HTML/Reference/Elements/header) verwendet wird, sollte `role="banner"` deklariert werden, um das Banner für unterstützende Technologien als Landmark zu kennzeichnen.
+Das Banner enthält typischerweise ein Logo oder die Unternehmensidentität und möglicherweise eine websitespezifische Suchfunktion. Es ist im Allgemeinen das, was ein Marketingteam als „Header“ oder „oberes Banner“ der Website bezeichnen würde. Wenn für dieses Banner kein [`header`-Element](/de/docs/Web/HTML/Reference/Elements/header) verwendet wird, sollte `role="banner"` gesetzt werden, um das Banner für assistive Technologien als Landmark zu kennzeichnen.
 
-Unterstützende Technologien können das `header`-Element einer Seite als `banner` identifizieren, wenn es ein Nachfahre des [`body`-Elements](/de/docs/Web/HTML/Reference/Elements/body) ist und nicht innerhalb eines Unterbereichs vom Typ `article`, `aside`, `main`, `nav` oder `section` verschachtelt ist.
+Assistive Technologien können das `header`-Element einer Seite als `banner` erkennen, wenn es ein Nachfahre des [`body`-Elements](/de/docs/Web/HTML/Reference/Elements/body) ist und sich nicht innerhalb eines `article`-, `aside`-, `main`-, `nav`- oder `section`-Unterabschnitts befindet.
 
-Jede Seite kann einen `banner`-Landmark haben, sollte aber im Allgemeinen nur ein Element mit der Rolle `banner` enthalten. Wenn eine Seite verschachtelte `document`- und/oder `application`-Rollen enthält, kann jede dieser Rollen ebenfalls einen `banner`-Landmark haben. Enthält eine Seite mehr als einen `banner`-Landmark, sollte jeder einen eindeutigen zugänglichen Namen haben.
+Jede Seite kann eine `banner`-Landmark haben, sollte aber im Allgemeinen nur ein einziges Element mit dieser Rolle enthalten. Bei einer Seite mit verschachtelten `document`- und/oder `application`-Rollen kann jede verschachtelte `document`- oder `application`-Rolle ebenfalls eine `banner`-Landmark haben. Wenn eine Seite mehr als eine `banner`-Landmark enthält, sollte jede einen eindeutigen zugänglichen Namen haben.
 
-### Zugehörige ARIA-Rollen, -Zustände und -Eigenschaften
+### Zugehörige ARIA-Rollen, Zustände und Eigenschaften
 
 Keine.
 
@@ -32,15 +32,15 @@ Keine.
 
 Keine.
 
-## Bewährte Verfahren
+## Bewährte Vorgehensweisen
 
-Das Element {{HTMLElement('header')}} vermittelt automatisch, dass es die Rolle `banner` hat. Verwenden Sie nach Möglichkeit das semantische Element `<header>` statt der Rolle `banner`.
+Bei Verwendung des Elements {{HTMLElement('header')}} wird automatisch vermittelt, dass das Element die Rolle `banner` hat. Verwenden Sie nach Möglichkeit das semantische `<header>`-Element anstelle der `banner`-Rolle.
 
-Am besten verwenden Sie das Element `header` und stellen sicher, dass es kein Nachfahre eines Unterbereichs der Seite ist. Manchmal haben Sie jedoch keinen Zugriff auf das zugrunde liegende HTML. In diesem Fall können Sie dem Element, das als `banner` dargestellt werden soll, die Rolle `banner` mit JavaScript zuweisen. Eine solche Kennzeichnung des Seitenbanners trägt dazu bei, die Barrierefreiheit der Website zu verbessern.
+Am besten verwenden Sie das `header`-Element und stellen sicher, dass es kein Nachfahre eines Unterabschnitts der Seite ist. Manchmal haben Sie jedoch keinen Zugriff auf das zugrunde liegende HTML. In diesem Fall können Sie dem Element, das als `banner` bereitgestellt werden soll, die Rolle `banner` mit JavaScript zuweisen. Eine solche Kennzeichnung des Seitenbanners trägt dazu bei, die Barrierefreiheit der Website zu verbessern.
 
 ## Beispiele
 
-Hier sehen Sie ein Beispielbanner mit einem Link zum Überspringen zur Navigation, einem Logo, einem Titel und einem Untertitel. Da es sich um den Haupt-Header der Website handelt, haben wir dem umschließenden Element die Landmark-Rolle `banner` zugewiesen.
+Hier ist ein Beispielbanner mit einem Link zum Überspringen zur Navigation, einem Logo, einem Titel und einem Untertitel. Da es sich um den Haupt-Header der Website handelt, haben wir dem umschließenden Element die `banner`-Landmark-Rolle zugewiesen.
 
 ```html
 <div role="banner">
@@ -71,4 +71,4 @@ Wir hätten das obige Beispiel auch mit dem HTML-Element `header` schreiben kön
 ## Siehe auch
 
 - [HTML-Element `header`](/de/docs/Web/HTML/Reference/Elements/header)
-- [W3C-Beispiel für Landmarks](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/banner.html)
+- [WC3-Beispiel für Landmarks](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/banner.html)
