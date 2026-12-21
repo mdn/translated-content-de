@@ -1,23 +1,25 @@
 ---
-title: "Window: fetch() Methode"
+title: "Window: Methode fetch()"
 short-title: fetch()
 slug: Web/API/Window/fetch
 l10n:
-  sourceCommit: f6e66d18205c93fcaeb2ea9ad51541b5b4d7d2b1
+  sourceCommit: 95a197a1ae461ae1413824c702c99812ed2e42a6
 ---
 
 {{APIRef("Fetch API")}}
 
-Die **`fetch()`**-Methode des [`Window`](/de/docs/Web/API/Window)-Interfaces startet den Prozess des Abrufens einer Ressource aus dem Netzwerk und gibt ein Promise zurück, das erfüllt wird, sobald die Antwort verfügbar ist.
+Die Methode **`fetch()`** der Schnittstelle [`Window`](/de/docs/Web/API/Window) beginnt, eine Ressource aus dem Netzwerk abzurufen, und gibt ein Promise zurück, das erfüllt wird, sobald die Antwort verfügbar ist.
 
-Das Promise wird mit dem [`Response`](/de/docs/Web/API/Response)-Objekt, das die Antwort auf Ihre Anfrage darstellt, aufgelöst.
+Das Promise wird mit dem [`Response`](/de/docs/Web/API/Response)-Objekt erfüllt, das die Antwort auf Ihre Anfrage darstellt.
 
-Ein `fetch()`-Promise wird nur abgelehnt, wenn die Anfrage fehlschlägt, zum Beispiel aufgrund einer fehlerhaft formulierten Anforderungs-URL oder eines Netzwerkfehlers. Ein `fetch()`-Promise wird _nicht_ abgelehnt, wenn der Server mit HTTP-Statuscodes antwortet, die Fehler anzeigen (`404`, `504` usw.). Stattdessen muss ein `then()`-Handler die Eigenschaften [`Response.ok`](/de/docs/Web/API/Response/ok) und/oder [`Response.status`](/de/docs/Web/API/Response/status) überprüfen.
+Ein `fetch()`-Promise wird nur zurückgewiesen, wenn die Anfrage fehlschlägt, beispielsweise aufgrund einer fehlerhaft formatierten Anfrage-URL oder eines Netzwerkfehlers.
+Ein `fetch()`-Promise wird _nicht_ zurückgewiesen, wenn der Server mit HTTP-Statuscodes antwortet, die auf Fehler hinweisen (`404`, `504` usw.).
+Stattdessen muss ein `then()`-Handler die Eigenschaften [`Response.ok`](/de/docs/Web/API/Response/ok) und/oder [`Response.status`](/de/docs/Web/API/Response/status) prüfen.
 
-Die `fetch()`-Methode wird durch die `connect-src`-Direktive der [Content Security Policy](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy) gesteuert, anstatt durch die Direktive der Ressourcen, die sie abruft.
+Die Methode `fetch()` wird durch die Direktive `connect-src` der [Content Security Policy](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy) gesteuert, nicht durch die Direktive der Ressourcen, die sie abruft.
 
 > [!NOTE]
-> Die Parameter der `fetch()`-Methode sind identisch mit denen des [`Request()`](/de/docs/Web/API/Request/Request)-Konstruktors.
+> Die Parameter der Methode `fetch()` sind mit denen des Konstruktors [`Request()`](/de/docs/Web/API/Request/Request) identisch.
 
 ## Syntax
 
@@ -29,43 +31,47 @@ fetch(resource, options)
 ### Parameter
 
 - `resource`
-  - : Definiert die Ressource, die Sie abrufen möchten. Dies kann entweder sein:
-    - Ein String oder jedes andere Objekt mit einem {{Glossary("stringifier", "Stringifier")}} — einschließlich eines [`URL`](/de/docs/Web/API/URL)-Objekts — der die URL der Ressource bereitstellt, die Sie abrufen möchten. Die URL kann relativ zur Basis-URL sein, die im Window-Kontext der [`baseURI`](/de/docs/Web/API/Node/baseURI) des Dokuments oder im Worker-Kontext die [`WorkerGlobalScope.location`](/de/docs/Web/API/WorkerGlobalScope/location) ist.
+  - : Definiert die Ressource, die Sie abrufen möchten. Dies kann Folgendes sein:
+    - Ein String oder ein anderes Objekt mit einem {{Glossary("stringifier", "Stringifier")}} – einschließlich eines [`URL`](/de/docs/Web/API/URL)-Objekts –, das die URL der abzurufenden Ressource bereitstellt. Die URL kann relativ zur Basis-URL sein. Im Window-Kontext ist dies die [`baseURI`](/de/docs/Web/API/Node/baseURI) des Dokuments, im Worker-Kontext [`WorkerGlobalScope.location`](/de/docs/Web/API/WorkerGlobalScope/location).
     - Ein [`Request`](/de/docs/Web/API/Request)-Objekt.
 
 - `options` {{optional_inline}}
-  - : Ein [`RequestInit`](/de/docs/Web/API/RequestInit)-Objekt, das alle benutzerdefinierten Einstellungen enthält, die Sie auf die Anfrage anwenden möchten.
+  - : Ein [`RequestInit`](/de/docs/Web/API/RequestInit)-Objekt mit benutzerdefinierten Einstellungen, die Sie auf die Anfrage anwenden möchten.
 
 ### Rückgabewert
 
-Ein {{jsxref("Promise")}}, das zu einem [`Response`](/de/docs/Web/API/Response)-Objekt führt.
+Ein {{jsxref("Promise")}}, das mit einem [`Response`](/de/docs/Web/API/Response)-Objekt erfüllt wird.
 
 ### Ausnahmen
 
 - `AbortError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Die Anfrage wurde aufgrund eines Aufrufs der [`AbortController`](/de/docs/Web/API/AbortController)
-    [`abort()`](/de/docs/Web/API/AbortController/abort)-Methode abgebrochen.
+  - : Die Anfrage wurde durch einen Aufruf der Methode [`abort()`](/de/docs/Web/API/AbortController/abort) eines [`AbortController`](/de/docs/Web/API/AbortController) abgebrochen.
 - `NotAllowedError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Wird ausgelöst, wenn:
-    - Die Nutzung der [Topics API](/de/docs/Web/API/Topics_API) durch eine spezielle {{httpheader('Permissions-Policy/browsing-topics','browsing-topics')}} [Permissions Policy](/de/docs/Web/HTTP/Guides/Permissions_Policy) explizit verboten ist und `browsingTopics` auf `true` gesetzt ist.
-    - Die Nutzung von [Private State Token API](/de/docs/Web/API/Private_State_Token_API)-Operationen durch eine spezielle {{httpheader('Permissions-Policy/private-state-token-issuance','private-state-token-issuance')}} oder {{httpheader('Permissions-Policy/private-state-token-redemption','private-state-token-redemption')}} [Permissions Policy](/de/docs/Web/HTTP/Guides/Permissions_Policy) explizit verboten ist und die `privateToken`-Option spezifiziert ist, einschließlich eines verbotenen `privateToken.operation`-Typs.
+  - : Die Verwendung der Operationen der [Private State Token API](/de/docs/Web/API/Private_State_Token_API) wird durch eine {{httpheader('Permissions-Policy/private-state-token-issuance','private-state-token-issuance')}}- oder {{httpheader('Permissions-Policy/private-state-token-redemption','private-state-token-redemption')}}-[Permissions Policy](/de/docs/Web/HTTP/Guides/Permissions_Policy) ausdrücklich untersagt, und die Option `privateToken` ist angegeben, einschließlich eines unzulässigen Typs für `privateToken.operation`.
+- `TimeoutError` [`DOMException`](/de/docs/Web/API/DOMException)
+  - : Die Anfrage wurde abgebrochen, weil die Zeitüberschreitung eines mit [`AbortSignal.timeout()`](/de/docs/Web/API/AbortSignal/timeout_static) erzeugten Signals eingetreten ist.
 - {{jsxref("TypeError")}}
   - : Kann aus folgenden Gründen auftreten:
     - Die angeforderte URL ist ungültig.
     - Die angeforderte URL enthält Anmeldedaten (Benutzername und Passwort).
-    - Das [`RequestInit`](/de/docs/Web/API/RequestInit)-Objekt, das als Wert von `options` übergeben wurde, enthielt Eigenschaften mit ungültigen Werten.
-    - Die Anfrage wird durch eine Berechtigungspolicy blockiert.
-    - Es liegt ein Netzwerkfehler vor (zum Beispiel, weil das Gerät keine Verbindung hat).
-    - Die `privateToken`-Init-Option ist spezifiziert, einschließlich eines `privateToken.operation`-Typs von `send-redemption-record`, und das `privateToken.issues`-Array war leer oder nicht gesetzt, oder einer oder mehrere der angegebenen `issuers` sind keine vertrauenswürdigen HTTPS-URLs.
+    - Das als Wert von `options` übergebene [`RequestInit`](/de/docs/Web/API/RequestInit)-Objekt enthält Eigenschaften mit ungültigen Werten.
+    - Die Anfrage wird blockiert, beispielsweise durch eine [Content Security Policy](/de/docs/Web/HTTP/Guides/CSP) oder weil es sich um [gemischte Inhalte](/de/docs/Web/Security/Defenses/Mixed_content) handelt.
+    - Es liegt ein Netzwerkfehler vor (beispielsweise weil das Gerät keine Netzwerkverbindung hat).
+    - Die Methode ist `GET` oder `HEAD`, und die Anfrage hat einen Body (entweder ist die Option `body` auf einen anderen Wert als `null` gesetzt, oder `resource` ist ein `Request` mit einem `body`).
+    - Die Option `body` ist ein [`ReadableStream`](/de/docs/Web/API/ReadableStream), und mindestens eine der folgenden Bedingungen trifft zu:
+      - Die Option `duplex` ist nicht gesetzt.
+      - Die Option `mode` ist `no-cors`.
+      - Die Option `keepalive` ist `true`.
+      - Der Stream ist [gesperrt oder bereits verwendet](/de/docs/Web/API/Fetch_API/Using_Fetch#locked_and_disturbed_streams).
+      - Die Verbindung zum Server verwendet HTTP/1.x.
+      - Der Server antwortet mit einer anderen Weiterleitung als {{httpstatus("303")}}, und die Option [`redirect`](/de/docs/Web/API/RequestInit#redirect) ist `follow` (der Standardwert).
+      - Der Stream erzeugt einen Chunk, der kein {{jsxref("Uint8Array")}} ist.
+      - Während die Anfrage gesendet wird, tritt im Stream ein Fehler auf.
+    - Die Option `privateToken` ist mit dem Typ `send-redemption-record` für `privateToken.operation` angegeben, und das Array `privateToken.issuers` ist leer oder nicht gesetzt, oder mindestens eine der angegebenen `issuers` ist keine vertrauenswürdige HTTPS-URL.
 
 ## Beispiele
 
-In unserem [Fetch Request Beispiel](https://github.com/mdn/dom-examples/tree/main/fetch/fetch-request) (siehe [Fetch Request live](https://mdn.github.io/dom-examples/fetch/fetch-request/)) erstellen wir
-ein neues [`Request`](/de/docs/Web/API/Request)-Objekt unter Verwendung des entsprechenden Konstruktors und rufen es dann
-unter Verwendung eines `fetch()`-Aufrufs ab. Da wir ein Bild abrufen, führen wir
-[`Response.blob()`](/de/docs/Web/API/Response/blob) auf der Antwort aus, um ihr den richtigen MIME-Typ zu geben, damit es
-ordnungsgemäß gehandhabt wird, erstellen dann eine Object-URL davon und zeigen sie in einem
-{{htmlelement("img")}}-Element an.
+In unserem [Beispiel für eine Fetch-Anfrage](https://github.com/mdn/dom-examples/tree/main/fetch/fetch-request) (siehe [Live-Beispiel der Fetch-Anfrage](https://mdn.github.io/dom-examples/fetch/fetch-request/)) erstellen wir mit dem entsprechenden Konstruktor ein neues [`Request`](/de/docs/Web/API/Request)-Objekt und rufen die Ressource anschließend mit `fetch()` ab. Da wir ein Bild abrufen, wenden wir [`Response.blob()`](/de/docs/Web/API/Response/blob) auf die Antwort an, damit es den richtigen MIME-Typ erhält und korrekt verarbeitet wird. Anschließend erstellen wir daraus eine Objekt-URL und zeigen das Bild in einem {{htmlelement("img")}}-Element an.
 
 ```js
 const myImage = document.querySelector("img");
@@ -86,8 +92,8 @@ window
   });
 ```
 
-In unserem [Fetch Request with init Beispiel](https://github.com/mdn/dom-examples/tree/main/fetch/fetch-request-with-init) (siehe [Fetch Request init live](https://mdn.github.io/dom-examples/fetch/fetch-request-with-init/)) tun wir dasselbe, außer dass wir ein _options_-Objekt übergeben, wenn wir `fetch()` aufrufen.
-In diesem Fall können wir einen {{HTTPHeader("Cache-Control")}}-Wert festlegen, um anzugeben, welche Art von zwischengespeicherten Antworten wir akzeptieren:
+In unserem [Beispiel für eine Fetch-Anfrage mit init](https://github.com/mdn/dom-examples/tree/main/fetch/fetch-request-with-init) (siehe [Live-Beispiel der Fetch-Anfrage mit init](https://mdn.github.io/dom-examples/fetch/fetch-request-with-init/)) machen wir dasselbe, übergeben beim Aufruf von `fetch()` jedoch zusätzlich ein _options_-Objekt.
+In diesem Fall können wir einen Wert für {{HTTPHeader("Cache-Control")}} festlegen, um anzugeben, welche Arten zwischengespeicherter Antworten wir akzeptieren:
 
 ```js
 const myImage = document.querySelector("img");
@@ -108,13 +114,13 @@ fetch(req).then((response) => {
 });
 ```
 
-Sie könnten das `init`-Objekt auch zusammen mit dem `Request`-Konstruktor übergeben, um denselben Effekt zu erzielen:
+Sie können das `init`-Objekt auch an den `Request`-Konstruktor übergeben, um dasselbe Ergebnis zu erzielen:
 
 ```js
 const req = new Request("flowers.jpg", options);
 ```
 
-Sie können auch ein Objektliterale als `headers` in `init` nutzen:
+Sie können in `init` auch ein Objektliteral als `headers` verwenden:
 
 ```js
 const options = {
@@ -126,7 +132,7 @@ const options = {
 const req = new Request("flowers.jpg", options);
 ```
 
-Der Artikel [Using fetch](/de/docs/Web/API/Fetch_API/Using_Fetch) bietet weitere Beispiele für die Verwendung von `fetch()`.
+Der Artikel [Fetch verwenden](/de/docs/Web/API/Fetch_API/Using_Fetch) enthält weitere Beispiele für die Verwendung von `fetch()`.
 
 ## Spezifikationen
 
@@ -141,5 +147,5 @@ Der Artikel [Using fetch](/de/docs/Web/API/Fetch_API/Using_Fetch) bietet weitere
 - [`WorkerGlobalScope.fetch()`](/de/docs/Web/API/WorkerGlobalScope/fetch)
 - [Fetch API](/de/docs/Web/API/Fetch_API)
 - [ServiceWorker API](/de/docs/Web/API/Service_Worker_API)
-- [HTTP Zugriffskontrolle (CORS)](/de/docs/Web/HTTP/Guides/CORS)
+- [HTTP-Zugriffskontrolle (CORS)](/de/docs/Web/HTTP/Guides/CORS)
 - [HTTP](/de/docs/Web/HTTP)

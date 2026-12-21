@@ -3,14 +3,14 @@ title: "HTMLElement: dragenter-Ereignis"
 short-title: dragenter
 slug: Web/API/HTMLElement/dragenter_event
 l10n:
-  sourceCommit: 2f34ca590baf2d5447d42fc79002a70b9cb65e73
+  sourceCommit: 943964ddea10c63c5980097007dc505bcba7e276
 ---
 
 {{APIRef("HTML Drag and Drop API")}}
 
-Das `dragenter`-Ereignis wird ausgelöst, wenn ein gezogenes Element oder eine gezogene Textauswahl in ein gültiges Ablageziel eintritt. Das Zielobjekt ist die _unmittelbare Benutzerauswahl_ (das Element, das der Benutzer direkt als Ablageziel angibt) oder das {{HTMLElement("body")}}-Element.
+Das `dragenter`-Ereignis der [`HTMLElement`](/de/docs/Web/API/HTMLElement)-Schnittstelle wird ausgelöst, wenn ein gezogenes Element oder eine Textauswahl ein gültiges Ablageziel erreicht. Das Zielobjekt ist die _unmittelbare Benutzerauswahl_ (das Element, das der Benutzer direkt als Ablageziel angegeben hat) oder das {{HTMLElement("body")}}-Element.
 
-Dieses Ereignis kann abgebrochen werden und sich bis zu den Objekten [`Document`](/de/docs/Web/API/Document) und [`Window`](/de/docs/Web/API/Window) ausbreiten.
+Dieses Ereignis kann abgebrochen werden und bis zu den Objekten [`Document`](/de/docs/Web/API/Document) und [`Window`](/de/docs/Web/API/Window) aufsteigen.
 
 ## Syntax
 
@@ -20,7 +20,7 @@ Verwenden Sie den Ereignisnamen in [`addEventListener()`](/de/docs/Web/API/Event
 addEventListener("dragenter", (event) => { })
 ```
 
-Alternativ können Sie ihn der [Ereignisbehandlungseigenschaft](/de/docs/Web/API/Document_Object_Model/Events#using_onevent_properties) der Schnittstelle zuweisen:
+Alternativ können Sie ihn der [Ereignisbehandlereigenschaft](/de/docs/Web/API/Document_Object_Model/Events#using_onevent_properties) der Schnittstelle zuweisen:
 
 ```js-nolint
 ondragenter = (event) => { }
@@ -28,7 +28,7 @@ ondragenter = (event) => { }
 
 ## Ereignistyp
 
-Ein [`DragEvent`](/de/docs/Web/API/DragEvent). Erbt von [`Event`](/de/docs/Web/API/Event).
+Ein [`DragEvent`](/de/docs/Web/API/DragEvent). Es erbt von [`MouseEvent`](/de/docs/Web/API/MouseEvent), [`UIEvent`](/de/docs/Web/API/UIEvent) und [`Event`](/de/docs/Web/API/Event).
 
 {{InheritanceDiagram("DragEvent")}}
 
@@ -36,11 +36,11 @@ Ein [`DragEvent`](/de/docs/Web/API/DragEvent). Erbt von [`Event`](/de/docs/Web/A
 
 ### Ablagezonen bei dragenter gestalten
 
-In diesem Beispiel befindet sich ein ziehbares Element innerhalb eines Containers. Versuchen Sie, das Element zu greifen, es über den anderen Container zu ziehen und dort loszulassen.
+In diesem Beispiel befindet sich ein ziehbares Element in einem Container. Versuchen Sie, das Element zu greifen, es über den anderen Container zu ziehen und dort loszulassen.
 
-Wir reagieren auf das `dragenter`-Ereignis, um dem anderen Container einen violetten Hintergrund zu geben, solange sich das ziehbare Element darüber befindet. So wird signalisiert, dass das Element auf dem Container abgelegt werden könnte.
+Wir überwachen das `dragenter`-Ereignis, um dem anderen Container einen violetten Hintergrund zu geben, solange sich das ziehbare Element über ihm befindet. So wird angezeigt, dass das Element auf dem Container abgelegt werden könnte.
 
-In diesem unvollständigen Beispiel ist das Ablegen jedoch nicht implementiert. Ein vollständiges Drag-and-Drop-Beispiel finden Sie auf der Seite zum [`drag`](/de/docs/Web/API/HTMLElement/drag_event)-Ereignis.
+In diesem unvollständigen Beispiel haben wir das Ablegen jedoch nicht implementiert. Ein vollständiges Drag-and-Drop-Beispiel finden Sie auf der Seite zum [`drag`](/de/docs/Web/API/HTMLElement/drag_event)-Ereignis.
 
 #### HTML
 

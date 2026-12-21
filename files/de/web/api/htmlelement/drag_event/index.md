@@ -3,16 +3,14 @@ title: "HTMLElement: drag-Ereignis"
 short-title: drag
 slug: Web/API/HTMLElement/drag_event
 l10n:
-  sourceCommit: 2f34ca590baf2d5447d42fc79002a70b9cb65e73
+  sourceCommit: 943964ddea10c63c5980097007dc505bcba7e276
 ---
 
 {{APIRef("HTML Drag and Drop API")}}
 
-Das `drag`-Ereignis wird wiederholt ausgelöst, während ein Element oder eine Textauswahl von einer Person gezogen wird. Die Häufigkeit hängt vom Browser, vom Betriebssystem und von der Zeigerbewegung ab; verlassen Sie sich nicht auf ein festes Intervall.
+Das `drag`-Ereignis der Schnittstelle [`HTMLElement`](/de/docs/Web/API/HTMLElement) wird wiederholt ausgelöst, während ein Benutzer ein Element oder eine Textauswahl zieht. Es wird für das gezogene Element ausgelöst oder, bei einer Textauswahl, für den Textknoten, an dem der Ziehvorgang begonnen hat.
 
-Die Häufigkeit hängt vom Browser, vom Betriebssystem und von der Zeigerbewegung ab. Das `drag`-Ereignis kann weiterhin ausgelöst werden, während der Zeiger stillsteht, und häufiger ausgelöst werden, während er sich bewegt. Verlassen Sie sich nicht auf ein festes Intervall und erwarten Sie nicht für jede Zeigerbewegung ein Ereignis. Die [HTML-Spezifikation](https://html.spec.whatwg.org/multipage/dnd.html#drag-and-drop-processing-model) geht von einer Auslösung ungefähr alle 350 ms (±200 ms) aus. In der Praxis verwenden Browser native Drag-Aktualisierungen und plattformspezifische Timer, um diese Ereignisse auszulösen. Dieses Intervall beschreibt daher nicht das Verhalten aller Browser.
-
-Dieses Ereignis kann abgebrochen werden und bis zu den Objekten [`Document`](/de/docs/Web/API/Document) und [`Window`](/de/docs/Web/API/Window) aufsteigen.
+Dieses Ereignis kann abgebrochen werden und durch Event-Bubbling bis zu den Objekten [`Document`](/de/docs/Web/API/Document) und [`Window`](/de/docs/Web/API/Window) weitergegeben werden.
 
 ## Syntax
 
@@ -22,7 +20,7 @@ Verwenden Sie den Ereignisnamen in [`addEventListener()`](/de/docs/Web/API/Event
 addEventListener("drag", (event) => { })
 ```
 
-Alternativ können Sie ihn der [Event-Handler-Eigenschaft](/de/docs/Web/API/Document_Object_Model/Events#using_onevent_properties) der Schnittstelle zuweisen:
+Alternativ können Sie die [Event-Handler-Eigenschaft](/de/docs/Web/API/Document_Object_Model/Events#using_onevent_properties) der Schnittstelle zuweisen:
 
 ```js-nolint
 ondrag = (event) => { }
@@ -30,13 +28,21 @@ ondrag = (event) => { }
 
 ## Ereignistyp
 
-Ein [`DragEvent`](/de/docs/Web/API/DragEvent). Erbt von [`Event`](/de/docs/Web/API/Event).
+Ein [`DragEvent`](/de/docs/Web/API/DragEvent). Es erbt von [`MouseEvent`](/de/docs/Web/API/MouseEvent), [`UIEvent`](/de/docs/Web/API/UIEvent) und [`Event`](/de/docs/Web/API/Event).
 
 {{InheritanceDiagram("DragEvent")}}
 
+## Beschreibung
+
+Ein `drag`-Ereignis gibt über die Koordinateneigenschaften, die [`DragEvent`](/de/docs/Web/API/DragEvent) von [`MouseEvent`](/de/docs/Web/API/MouseEvent) erbt, die Position des Zeigers während des Ziehens an. Dazu gehören [`clientX`](/de/docs/Web/API/MouseEvent/clientX), [`clientY`](/de/docs/Web/API/MouseEvent/clientY), [`pageX`](/de/docs/Web/API/MouseEvent/pageX) und [`screenX`](/de/docs/Web/API/MouseEvent/screenX).
+
+Wie häufig das `drag`-Ereignis ausgelöst wird, hängt vom Browser, vom Betriebssystem und von der Zeigerbewegung ab. Das Ereignis kann weiterhin ausgelöst werden, während der Zeiger stillsteht, und häufiger auftreten, während er sich bewegt. Verlassen Sie sich nicht auf ein festes Intervall und erwarten Sie nicht für jede Zeigerbewegung ein Ereignis. Laut der [HTML-Spezifikation](https://html.spec.whatwg.org/multipage/dnd.html#drag-and-drop-processing-model) wird das Ereignis alle 350 ms (±200 ms) ausgelöst. In der Praxis lösen Browser es jedoch anhand der betriebssystemeigenen Drag-and-Drop-Aktualisierungen und Timer aus. Dieses Intervall beschreibt daher nicht das Verhalten aller Browser.
+
 ## Beispiele
 
-### Drag-and-Drop-Beispiel
+### Ein Element in eine Ablagezone ziehen
+
+Dieses Beispiel zeigt, wie Sie ein Element in eine Ablagezone ziehen. Während Sie das Element ziehen, wird es halbtransparent dargestellt. Die Ablagezone wird hervorgehoben, wenn sich das Element über ihr befindet. Wenn Sie das Element ablegen, wird es in die Ablagezone verschoben. Der `drag`-Event-Handler protokolliert außerdem die Zeigerkoordinaten des letzten `drag`-Ereignisses.
 
 #### HTML
 
@@ -45,13 +51,15 @@ Ein [`DragEvent`](/de/docs/Web/API/DragEvent). Erbt von [`Event`](/de/docs/Web/A
   <div id="draggable" draggable="true">This div is draggable</div>
 </div>
 <div class="dropzone" id="drop-target"></div>
+<button id="reset" type="button">Reset</button>
+<pre id="log"></pre>
 ```
 
 #### CSS
 
 ```css
 body {
-  /* Prevent the user selecting text in the example */
+  /* Prevent the user from selecting text in the example */
   user-select: none;
 }
 
@@ -82,59 +90,80 @@ body {
 ```js
 let dragged;
 
-/* events fired on the draggable target */
+const logElement = document.getElementById("log");
+function log(text) {
+  logElement.innerText = text;
+}
+
+// Events fired on the dragged element
 const source = document.getElementById("draggable");
 source.addEventListener("drag", (event) => {
-  console.log("dragging");
+  // Show the pointer coordinates of the latest drag event
+  log(
+    [
+      `clientX: ${event.clientX}, clientY: ${event.clientY}`,
+      `pageX: ${event.pageX}, pageY: ${event.pageY}`,
+      `screenX: ${event.screenX}, screenY: ${event.screenY}`,
+    ].join("\n"),
+  );
 });
 
 source.addEventListener("dragstart", (event) => {
-  // store a ref. on the dragged elem
+  // Store a reference to the dragged element
   dragged = event.target;
-  // make it half transparent
+  // Make it half transparent
   event.target.classList.add("dragging");
 });
 
 source.addEventListener("dragend", (event) => {
-  // reset the transparency
+  // Reset the transparency
   event.target.classList.remove("dragging");
+  // Clear the reference, so a later drop from outside the page is ignored
+  dragged = null;
 });
 
-/* events fired on the drop targets */
+// Events fired on the drop target
 const target = document.getElementById("drop-target");
 target.addEventListener("dragover", (event) => {
-  // prevent default to allow drop
+  // Prevent default to allow drop
   event.preventDefault();
 });
 
 target.addEventListener("dragenter", (event) => {
-  // highlight potential drop target when the draggable element enters it
+  // Highlight potential drop target when the draggable element enters it
   if (event.target.classList.contains("dropzone")) {
     event.target.classList.add("dragover");
   }
 });
 
 target.addEventListener("dragleave", (event) => {
-  // reset background of potential drop target when the draggable element leaves it
+  // Reset background of potential drop target when the draggable element leaves it
   if (event.target.classList.contains("dropzone")) {
     event.target.classList.remove("dragover");
   }
 });
 
 target.addEventListener("drop", (event) => {
-  // prevent default action (open as link for some elements)
+  // Prevent default action (open as link for some elements)
   event.preventDefault();
-  // move dragged element to the selected drop target
-  if (event.target.classList.contains("dropzone")) {
+  // Move the dragged element to the drop target, if it was dragged from this page
+  if (dragged && event.target.classList.contains("dropzone")) {
     event.target.classList.remove("dragover");
     event.target.appendChild(dragged);
   }
+});
+
+const reset = document.getElementById("reset");
+reset.addEventListener("click", () => {
+  window.location.reload();
 });
 ```
 
 #### Ergebnis
 
-{{EmbedLiveSample('Drag and drop example')}}
+Ziehen Sie das Element in die zweite Ablagezone. Während Sie es ziehen, zeigt das Protokoll die Zeigerkoordinaten des letzten `drag`-Ereignisses an. Setzen Sie das Beispiel mit der Schaltfläche „Reset“ zurück.
+
+{{EmbedLiveSample('Dragging an element into a drop zone', '100%', '230')}}
 
 ## Spezifikationen
 
@@ -146,9 +175,11 @@ target.addEventListener("drop", (event) => {
 
 ## Siehe auch
 
-- [`dragstart`](/de/docs/Web/API/HTMLElement/dragstart_event)
-- [`dragend`](/de/docs/Web/API/HTMLElement/dragend_event)
-- [`dragover`](/de/docs/Web/API/HTMLElement/dragover_event)
-- [`dragenter`](/de/docs/Web/API/HTMLElement/dragenter_event)
-- [`dragleave`](/de/docs/Web/API/HTMLElement/dragleave_event)
-- [`drop`](/de/docs/Web/API/HTMLElement/drop_event)
+- Weitere Drag-and-Drop-Ereignisse:
+  - [`dragstart`](/de/docs/Web/API/HTMLElement/dragstart_event)
+  - [`dragend`](/de/docs/Web/API/HTMLElement/dragend_event)
+  - [`dragover`](/de/docs/Web/API/HTMLElement/dragover_event)
+  - [`dragenter`](/de/docs/Web/API/HTMLElement/dragenter_event)
+  - [`dragleave`](/de/docs/Web/API/HTMLElement/dragleave_event)
+  - [`drop`](/de/docs/Web/API/HTMLElement/drop_event)
+- [HTML Drag and Drop API](/de/docs/Web/API/HTML_Drag_and_Drop_API)

@@ -3,25 +3,25 @@ title: "Request: duplex-Eigenschaft"
 short-title: duplex
 slug: Web/API/Request/duplex
 l10n:
-  sourceCommit: 25abd448c8a088e9f333360dea0adbe8143e6b86
+  sourceCommit: 95a197a1ae461ae1413824c702c99812ed2e42a6
 ---
 
-{{APIRef("Fetch API")}}
+{{APIRef("Fetch API")}}{{AvailableInWorkers}}
 
-Die schreibgeschützte Eigenschaft **`duplex`** der Schnittstelle [`Request`](/de/docs/Web/API/Request) gibt den Duplex-Modus der Anfrage zurück. Dieser bestimmt, ob der Browser die gesamte Anfrage senden muss, bevor er die Antwort verarbeitet.
+Die schreibgeschützte Eigenschaft **`duplex`** der Schnittstelle [`Request`](/de/docs/Web/API/Request) gibt den Duplexmodus der Anfrage zurück.
 
-Obwohl `duplex` beim Erstellen eines `Request` als Option übergeben werden kann, ist die Eigenschaft derzeit nicht in allen Browsern als lesbare Eigenschaft des resultierenden `Request`-Objekts verfügbar.
+Die Spezifikation erlaubt nur Halbduplex-Anfragen. Das bedeutet, dass der Browser die gesamte Anfrage senden muss, bevor er die Antwort verarbeitet.
 
 ## Wert
 
-Ein String mit folgendem möglichen Wert:
+Ein String mit dem folgenden möglichen Wert:
 
 - `"half"`
   - : Der Browser muss die gesamte Anfrage senden, bevor er die Antwort verarbeitet.
 
 ## Beispiele
 
-### Duplex-Modus einer Anfrage prüfen
+### Den Duplexmodus einer Anfrage prüfen
 
 ```js
 const stream = new ReadableStream({/* ... */});
@@ -45,6 +45,6 @@ console.log(request.duplex); // "half"
 ## Siehe auch
 
 - [Fetch API](/de/docs/Web/API/Fetch_API)
-- [`Request()`](/de/docs/Web/API/Request/Request)-Konstruktor
+- [`Request()`-Konstruktor](/de/docs/Web/API/Request/Request)
 - [`RequestInit.duplex`](/de/docs/Web/API/RequestInit#duplex) in den Anfrageoptionen
-- [Einen Fetch als Stream verarbeiten](/de/docs/Web/API/Streams_API/Using_readable_streams#consuming_a_fetch_as_a_stream)
+- [Streaming des Anfragekörpers](/de/docs/Web/API/Fetch_API/Using_Fetch#streaming_the_request_body)

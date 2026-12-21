@@ -1,25 +1,25 @@
 ---
-title: "WorkerGlobalScope: fetch() Methode"
+title: "WorkerGlobalScope: fetch()-Methode"
 short-title: fetch()
 slug: Web/API/WorkerGlobalScope/fetch
 l10n:
-  sourceCommit: 3e543cdfe8dddfb4774a64bf3decdcbab42a4111
+  sourceCommit: 95a197a1ae461ae1413824c702c99812ed2e42a6
 ---
 
 {{APIRef("Fetch API")}}{{AvailableInWorkers("worker")}}
 
-Die **`fetch()`**-Methode des [`WorkerGlobalScope`](/de/docs/Web/API/WorkerGlobalScope)-Interfaces startet den Prozess des Abrufens einer Ressource aus dem Netzwerk und gibt ein Promise zurück, das erfüllt wird, sobald die Antwort verfügbar ist.
+Die Methode **`fetch()`** der Schnittstelle [`WorkerGlobalScope`](/de/docs/Web/API/WorkerGlobalScope) beginnt damit, eine Ressource aus dem Netzwerk abzurufen. Sie gibt ein Promise zurück, das erfüllt wird, sobald die Antwort verfügbar ist.
 
-Das Promise löst sich zu dem [`Response`](/de/docs/Web/API/Response)-Objekt auf, das die Antwort auf Ihre Anfrage darstellt.
+Das Promise wird mit dem [`Response`](/de/docs/Web/API/Response)-Objekt erfüllt, das die Antwort auf Ihre Anfrage repräsentiert.
 
-Ein `fetch()`-Promise wird nur abgelehnt, wenn die Anfrage fehlschlägt, beispielsweise aufgrund einer fehlerhaft formatierten URL oder eines Netzwerkfehlers.
-Ein `fetch()`-Promise wird _nicht_ abgelehnt, wenn der Server mit HTTP-Statuscodes antwortet, die Fehler anzeigen (`404`, `504`, etc.).
-Stattdessen muss ein `then()`-Handler die Eigenschaften [`Response.ok`](/de/docs/Web/API/Response/ok) und/oder [`Response.status`](/de/docs/Web/API/Response/status) überprüfen.
+Ein `fetch()`-Promise wird nur zurückgewiesen, wenn die Anfrage fehlschlägt, beispielsweise aufgrund einer fehlerhaften Anfrage-URL oder eines Netzwerkfehlers.
+Ein `fetch()`-Promise wird _nicht_ zurückgewiesen, wenn der Server mit HTTP-Statuscodes antwortet, die auf Fehler hinweisen (`404`, `504` usw.).
+Stattdessen muss ein `then()`-Handler die Eigenschaften [`Response.ok`](/de/docs/Web/API/Response/ok) und/oder [`Response.status`](/de/docs/Web/API/Response/status) prüfen.
 
-Die `fetch()`-Methode wird durch die `connect-src`-Directive der [Content Security Policy](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy) kontrolliert, anstatt durch die Direktive der Ressourcen, die sie abruft.
+Die Methode `fetch()` wird durch die `connect-src`-Direktive der [Content Security Policy](/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy) gesteuert, nicht durch die Direktive der abgerufenen Ressourcen.
 
 > [!NOTE]
-> Die Parameter der `fetch()`-Methode sind identisch mit denen des [`Request()`](/de/docs/Web/API/Request/Request)-Konstruktors.
+> Die Parameter der Methode `fetch()` sind mit denen des Konstruktors [`Request()`](/de/docs/Web/API/Request/Request) identisch.
 
 ## Syntax
 
@@ -31,30 +31,32 @@ fetch(resource, options)
 ### Parameter
 
 - `resource`
-  - : Dies definiert die Ressource, die Sie abrufen möchten. Dies kann entweder sein:
-    - Ein String oder ein anderes Objekt mit einem {{Glossary("stringifier", "Stringifier")}} — einschließlich eines [`URL`](/de/docs/Web/API/URL)-Objekts — das die URL der Ressource bereitstellt, die Sie abrufen möchten. Die URL kann relativ zur Basis-URL sein, die im Fensterkontext die [`baseURI`](/de/docs/Web/API/Node/baseURI) des Dokuments oder im Worker-Kontext [`WorkerGlobalScope.location`](/de/docs/Web/API/WorkerGlobalScope/location) ist.
+  - : Definiert die Ressource, die Sie abrufen möchten. Dies kann Folgendes sein:
+    - Eine Zeichenfolge oder ein anderes Objekt mit einem {{Glossary("stringifier", "Stringifier")}} – einschließlich eines [`URL`](/de/docs/Web/API/URL)-Objekts –, das die URL der abzurufenden Ressource bereitstellt. Die URL kann relativ zur Basis-URL sein. Diese ist in einem Window-Kontext die [`baseURI`](/de/docs/Web/API/Node/baseURI) des Dokuments und in einem Worker-Kontext [`WorkerGlobalScope.location`](/de/docs/Web/API/WorkerGlobalScope/location).
     - Ein [`Request`](/de/docs/Web/API/Request)-Objekt.
 
 - `options` {{optional_inline}}
-  - : Ein [`RequestInit`](/de/docs/Web/API/RequestInit)-Objekt, das benutzerdefinierte Einstellungen enthält, die Sie auf die Anfrage anwenden möchten.
+  - : Ein [`RequestInit`](/de/docs/Web/API/RequestInit)-Objekt mit benutzerdefinierten Einstellungen, die Sie auf die Anfrage anwenden möchten.
 
 ### Rückgabewert
 
-Ein {{jsxref("Promise")}}, das sich zu einem [`Response`](/de/docs/Web/API/Response)-Objekt auflöst.
+Ein {{jsxref("Promise")}}, das mit einem [`Response`](/de/docs/Web/API/Response)-Objekt erfüllt wird.
 
 ### Ausnahmen
 
 - `AbortError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Die Anfrage wurde abgebrochen aufgrund eines Aufrufs der [`AbortController`](/de/docs/Web/API/AbortController)-Methode [`abort()`](/de/docs/Web/API/AbortController/abort).
+  - : Die Anfrage wurde durch einen Aufruf der Methode [`abort()`](/de/docs/Web/API/AbortController/abort) von [`AbortController`](/de/docs/Web/API/AbortController) abgebrochen.
 - `NotAllowedError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Ausgelöst, wenn die Nutzung der [Topics API](/de/docs/Web/API/Topics_API) ausdrücklich durch eine {{httpheader('Permissions-Policy/browsing-topics','browsing-topics')}} [Permissions Policy](/de/docs/Web/HTTP/Guides/Permissions_Policy) untersagt ist, und eine `fetch()`-Anfrage mit `browsingTopics: true` gestellt wurde.
+  - : Die Verwendung der Operationen der [Private State Token API](/de/docs/Web/API/Private_State_Token_API) ist durch eine {{httpheader('Permissions-Policy/private-state-token-issuance','private-state-token-issuance')}}- oder {{httpheader('Permissions-Policy/private-state-token-redemption','private-state-token-redemption')}}-[Permissions Policy](/de/docs/Web/HTTP/Guides/Permissions_Policy) ausdrücklich untersagt, und die Option `privateToken` ist angegeben, einschließlich eines unzulässigen Typs für `privateToken.operation`.
+- `TimeoutError` [`DOMException`](/de/docs/Web/API/DOMException)
+  - : Die Anfrage wurde abgebrochen, weil die Zeitüberschreitung eines mit [`AbortSignal.timeout()`](/de/docs/Web/API/AbortSignal/timeout_static) erstellten Signals eingetreten ist.
 - {{jsxref("TypeError")}}
-  - : Ein Fehler, wenn die Fetch-Operation nicht ausgeführt werden konnte.
-    Siehe [`Window.fetch()`](/de/docs/Web/API/Window/fetch) für eine Liste der Gründe, warum dieser Fehler auftreten kann.
+  - : Ein Fehler, der auftritt, wenn der Abruf nicht ausgeführt werden konnte.
+    Eine Liste möglicher Ursachen finden Sie unter den Ausnahmen von [`Window.fetch()`](/de/docs/Web/API/Window/fetch).
 
 ## Beispiele
 
-Siehe [`fetch()`](/de/docs/Web/API/Window/fetch) für Beispiele.
+Beispiele finden Sie unter [`fetch()`](/de/docs/Web/API/Window/fetch).
 
 ## Spezifikationen
 

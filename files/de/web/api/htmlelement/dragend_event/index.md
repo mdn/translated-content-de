@@ -3,14 +3,14 @@ title: "HTMLElement: dragend-Ereignis"
 short-title: dragend
 slug: Web/API/HTMLElement/dragend_event
 l10n:
-  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
+  sourceCommit: 943964ddea10c63c5980097007dc505bcba7e276
 ---
 
 {{APIRef("HTML Drag and Drop API")}}
 
-Das `dragend`-Ereignis wird ausgelöst, wenn ein Ziehvorgang endet (durch Loslassen einer Maustaste oder Drücken der Escape-Taste).
+Das `dragend`-Ereignis der [`HTMLElement`](/de/docs/Web/API/HTMLElement)-Schnittstelle wird ausgelöst, wenn ein Ziehvorgang endet (durch Loslassen einer Maustaste oder Drücken der Escape-Taste). Es wird auf dem gezogenen Element ausgelöst oder, bei einer Textauswahl, auf dem Textknoten, an dem der Ziehvorgang begonnen hat.
 
-Dieses Ereignis kann abgebrochen werden und sich bis zu den Objekten [`Document`](/de/docs/Web/API/Document) und [`Window`](/de/docs/Web/API/Window) ausbreiten.
+Dieses Ereignis kann nicht abgebrochen werden und kann bis zu den Objekten [`Document`](/de/docs/Web/API/Document) und [`Window`](/de/docs/Web/API/Window) aufsteigen.
 
 ## Syntax
 
@@ -28,7 +28,7 @@ ondragend = (event) => { }
 
 ## Ereignistyp
 
-Ein [`DragEvent`](/de/docs/Web/API/DragEvent). Erbt von [`Event`](/de/docs/Web/API/Event).
+Ein [`DragEvent`](/de/docs/Web/API/DragEvent). Erbt von [`MouseEvent`](/de/docs/Web/API/MouseEvent), [`UIEvent`](/de/docs/Web/API/UIEvent) und [`Event`](/de/docs/Web/API/Event).
 
 {{InheritanceDiagram("DragEvent")}}
 
@@ -36,9 +36,9 @@ Ein [`DragEvent`](/de/docs/Web/API/DragEvent). Erbt von [`Event`](/de/docs/Web/A
 
 ### Deckkraft nach dragend zurücksetzen
 
-In diesem Beispiel befindet sich ein ziehbares Element innerhalb eines Containers. Versuchen Sie, das Element anzuklicken, zu ziehen und anschließend loszulassen.
+In diesem Beispiel befindet sich ein ziehbares Element in einem Container. Versuchen Sie, das Element zu greifen, zu ziehen und anschließend loszulassen.
 
-Während des Ziehens machen wir das Element halbtransparent. Wir überwachen das `dragend`-Ereignis, um die Deckkraft des Elements zurückzusetzen, sobald es losgelassen wird.
+Während das Element gezogen wird, machen wir es halbtransparent. Wir lauschen auf das `dragend`-Ereignis, um die Deckkraft des Elements beim Loslassen zurückzusetzen.
 
 Ein vollständiges Drag-and-Drop-Beispiel finden Sie auf der Seite zum [`drag`](/de/docs/Web/API/HTMLElement/drag_event)-Ereignis.
 

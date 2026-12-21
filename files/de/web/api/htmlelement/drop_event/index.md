@@ -3,14 +3,14 @@ title: "HTMLElement: drop-Ereignis"
 short-title: drop
 slug: Web/API/HTMLElement/drop_event
 l10n:
-  sourceCommit: 7cabe7010a0ccfcf587ddac1571963eba102090d
+  sourceCommit: 943964ddea10c63c5980097007dc505bcba7e276
 ---
 
 {{APIRef("HTML Drag and Drop API")}}
 
-Das **`drop`**-Ereignis wird ausgelöst, wenn ein Element oder eine Textauswahl auf einem gültigen Ablageziel abgelegt wird. Damit das `drop`-Ereignis zuverlässig ausgelöst wird, sollten Sie in dem Teil Ihres Codes, der das [`dragover`](/de/docs/Web/API/HTMLElement/dragover_event)-Ereignis behandelt, immer [`preventDefault()`](/de/docs/Web/API/Event/preventDefault) aufrufen.
+Das **`drop`**-Ereignis der [`HTMLElement`](/de/docs/Web/API/HTMLElement)-Schnittstelle wird ausgelöst, wenn ein Element oder eine Textauswahl auf einem gültigen Ablageziel abgelegt wird. Es wird am Ablageziel ausgelöst. Damit das `drop`-Ereignis zuverlässig ausgelöst wird, sollten Sie in dem Teil Ihres Codes, der das [`dragover`](/de/docs/Web/API/HTMLElement/dragover_event)-Ereignis verarbeitet, immer [`preventDefault()`](/de/docs/Web/API/Event/preventDefault) aufrufen.
 
-Dieses Ereignis kann abgebrochen werden und zu den Objekten [`Document`](/de/docs/Web/API/Document) und [`Window`](/de/docs/Web/API/Window) aufsteigen.
+Dieses Ereignis kann abgebrochen werden und bis zu den Objekten [`Document`](/de/docs/Web/API/Document) und [`Window`](/de/docs/Web/API/Window) aufsteigen.
 
 ## Syntax
 
@@ -28,21 +28,21 @@ ondrop = (event) => { }
 
 ## Ereignistyp
 
-Ein [`DragEvent`](/de/docs/Web/API/DragEvent). Erbt von [`Event`](/de/docs/Web/API/Event).
+Ein [`DragEvent`](/de/docs/Web/API/DragEvent). Erbt von [`MouseEvent`](/de/docs/Web/API/MouseEvent), [`UIEvent`](/de/docs/Web/API/UIEvent) und [`Event`](/de/docs/Web/API/Event).
 
 {{InheritanceDiagram("DragEvent")}}
 
 ## Beispiele
 
-### Ein minimales Drag-and-Drop-Beispiel
+### Ein einfaches Drag-and-Drop-Beispiel
 
-In diesem Beispiel befindet sich ein ziehbares Element in einem Container. Versuchen Sie, das Element zu greifen, über den anderen Container zu ziehen und dort loszulassen.
+In diesem Beispiel befindet sich ein ziehbares Element in einem Container. Versuchen Sie, das Element aufzunehmen, es über den anderen Container zu ziehen und dort loszulassen.
 
 Hier verwenden wir drei Event-Handler:
 
-- Im `dragstart`-Event-Handler erhalten wir eine Referenz auf das Element, das der Benutzer gezogen hat.
-- Im `dragover`-Event-Handler des Zielcontainers rufen wir `event.preventDefault()` auf, damit der Container `drop`-Ereignisse empfangen kann.
-- Im `drop`-Event-Handler der Ablagezone verschieben wir das ziehbare Element aus dem ursprünglichen Container in die Ablagezone.
+- Im Event-Handler für `dragstart` erhalten wir eine Referenz auf das Element, das der Benutzer gezogen hat.
+- Im Event-Handler für `dragover` des Zielcontainers rufen wir `event.preventDefault()` auf. Dadurch kann der Container `drop`-Ereignisse empfangen.
+- Im Event-Handler für `drop` der Ablagezone verschieben wir das ziehbare Element aus dem ursprünglichen Container in die Ablagezone.
 
 Ein ausführlicheres Drag-and-Drop-Beispiel finden Sie auf der Seite zum [`drag`](/de/docs/Web/API/HTMLElement/drag_event)-Ereignis.
 
@@ -98,7 +98,7 @@ target.addEventListener("drop", (event) => {
   // prevent default action (open as a link for some elements)
   event.preventDefault();
   // move dragged element to the selected drop target
-  if (event.target.className === "dropzone") {
+  if (dragged && event.target.className === "dropzone") {
     dragged.parentNode.removeChild(dragged);
     event.target.appendChild(dragged);
   }

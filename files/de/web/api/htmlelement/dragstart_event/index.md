@@ -3,12 +3,12 @@ title: "HTMLElement: dragstart-Ereignis"
 short-title: dragstart
 slug: Web/API/HTMLElement/dragstart_event
 l10n:
-  sourceCommit: 2f34ca590baf2d5447d42fc79002a70b9cb65e73
+  sourceCommit: 943964ddea10c63c5980097007dc505bcba7e276
 ---
 
 {{APIRef("HTML Drag and Drop API")}}
 
-Das `dragstart`-Ereignis wird ausgelöst, wenn ein Benutzer beginnt, ein Element oder eine Textauswahl zu ziehen.
+Das `dragstart`-Ereignis der [`HTMLElement`](/de/docs/Web/API/HTMLElement)-Schnittstelle wird ausgelöst, wenn ein Benutzer beginnt, ein Element oder eine Textauswahl zu ziehen. Es wird bei dem Element ausgelöst, das gezogen wird, oder bei einer Textauswahl bei dem Textknoten, an dem das Ziehen begonnen hat.
 
 Dieses Ereignis kann abgebrochen werden und bis zu den Objekten [`Document`](/de/docs/Web/API/Document) und [`Window`](/de/docs/Web/API/Window) aufsteigen.
 
@@ -20,7 +20,7 @@ Verwenden Sie den Ereignisnamen in [`addEventListener()`](/de/docs/Web/API/Event
 addEventListener("dragstart", (event) => { })
 ```
 
-Alternativ können Sie die [Event-Handler-Eigenschaft](/de/docs/Web/API/Document_Object_Model/Events#using_onevent_properties) der Schnittstelle zuweisen:
+Alternativ können Sie ihn der [Ereignishandler-Eigenschaft](/de/docs/Web/API/Document_Object_Model/Events#using_onevent_properties) der Schnittstelle zuweisen:
 
 ```js-nolint
 ondragstart = (event) => { }
@@ -28,7 +28,7 @@ ondragstart = (event) => { }
 
 ## Ereignistyp
 
-Ein [`DragEvent`](/de/docs/Web/API/DragEvent). Erbt von [`Event`](/de/docs/Web/API/Event).
+Ein [`DragEvent`](/de/docs/Web/API/DragEvent). Es erbt von [`MouseEvent`](/de/docs/Web/API/MouseEvent), [`UIEvent`](/de/docs/Web/API/UIEvent) und [`Event`](/de/docs/Web/API/Event).
 
 {{InheritanceDiagram("DragEvent")}}
 
@@ -36,9 +36,9 @@ Ein [`DragEvent`](/de/docs/Web/API/DragEvent). Erbt von [`Event`](/de/docs/Web/A
 
 ### Deckkraft beim Beginn des Ziehens festlegen
 
-In diesem Beispiel befindet sich ein ziehbares Element innerhalb eines Containers. Versuchen Sie, das Element anzufassen, zu ziehen und anschließend loszulassen.
+In diesem Beispiel befindet sich ein ziehbares Element in einem Container. Versuchen Sie, das Element zu greifen, zu ziehen und anschließend loszulassen.
 
-Wir überwachen das `dragstart`-Ereignis, um das Element während des Ziehens halbtransparent darzustellen.
+Wir lauschen auf das `dragstart`-Ereignis, um das Element während des Ziehens halbtransparent darzustellen.
 
 Ein vollständiges Drag-and-Drop-Beispiel finden Sie auf der Seite zum [`drag`](/de/docs/Web/API/HTMLElement/drag_event)-Ereignis.
 

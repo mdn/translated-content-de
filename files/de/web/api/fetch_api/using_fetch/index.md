@@ -1,21 +1,21 @@
 ---
-title: Verwenden der Fetch API
+title: Die Fetch API verwenden
 slug: Web/API/Fetch_API/Using_Fetch
 l10n:
-  sourceCommit: fe1d7fb9b67ce826c4a748ce00e7b35ac4a54c7f
+  sourceCommit: 95a197a1ae461ae1413824c702c99812ed2e42a6
 ---
 
 {{DefaultAPISidebar("Fetch API")}}
 
-Die [Fetch API](/de/docs/Web/API/Fetch_API) bietet eine JavaScript-Schnittstelle zum Erstellen von HTTP-Anfragen und Verarbeiten der Antworten.
+Die [Fetch API](/de/docs/Web/API/Fetch_API) bietet eine JavaScript-Schnittstelle zum Senden von HTTP-Anfragen und zum Verarbeiten der Antworten.
 
-Fetch ist der moderne Ersatz für [`XMLHttpRequest`](/de/docs/Web/API/XMLHttpRequest): Im Gegensatz zu `XMLHttpRequest`, das Callbacks verwendet, ist Fetch versprechenbasiert und in moderne Web-Features wie [Service Worker](/de/docs/Web/API/Service_Worker_API) und [Cross-Origin Resource Sharing (CORS)](/de/docs/Web/HTTP/Guides/CORS) integriert.
+Fetch ist der moderne Ersatz für [`XMLHttpRequest`](/de/docs/Web/API/XMLHttpRequest): Anders als `XMLHttpRequest`, das Callbacks verwendet, basiert Fetch auf Promises und ist mit Funktionen des modernen Webs wie [Service Workers](/de/docs/Web/API/Service_Worker_API) und [Cross-Origin Resource Sharing (CORS)](/de/docs/Web/HTTP/Guides/CORS) integriert.
 
-Mit der Fetch API können Sie eine Anfrage durch einen Aufruf von [`fetch()`](/de/docs/Web/API/Window/fetch) stellen, der sowohl im [`window`](/de/docs/Web/API/Window) als auch im [`worker`](/de/docs/Web/API/WorkerGlobalScope) Kontext global verfügbar ist. Sie übergeben ein [`Request`](/de/docs/Web/API/Request) Objekt oder einen String mit der URL, die abgerufen werden soll, sowie ein optionales Argument zur Konfiguration der Anfrage.
+Mit der Fetch API senden Sie eine Anfrage, indem Sie [`fetch()`](/de/docs/Web/API/Window/fetch) aufrufen. Diese Funktion ist sowohl im [`window`](/de/docs/Web/API/Window)- als auch im [`worker`](/de/docs/Web/API/WorkerGlobalScope)-Kontext global verfügbar. Sie übergeben ihr ein [`Request`](/de/docs/Web/API/Request)-Objekt oder einen String mit der abzurufenden URL sowie optional ein Argument zur Konfiguration der Anfrage.
 
-Die Funktion `fetch()` gibt ein {{jsxref("Promise")}} zurück, das mit einem [`Response`](/de/docs/Web/API/Response) Objekt erfüllt wird, das die Antwort des Servers darstellt. Sie können dann den Anfragestatus überprüfen und den Körper der Antwort in verschiedenen Formaten extrahieren, darunter Text und JSON, indem Sie die entsprechende Methode auf der Antwort aufrufen.
+Die Funktion `fetch()` gibt eine {{jsxref("Promise")}} zurück, die mit einem [`Response`](/de/docs/Web/API/Response)-Objekt erfüllt wird, das die Antwort des Servers repräsentiert. Anschließend können Sie den Status der Anfrage prüfen und den Inhalt des Antwortkörpers in verschiedenen Formaten, darunter Text und JSON, extrahieren, indem Sie die entsprechende Methode der Antwort aufrufen.
 
-Hier ist eine minimalistische Funktion, die `fetch()` verwendet, um einige JSON-Daten von einem Server abzurufen:
+Hier ist eine einfache Funktion, die mit `fetch()` JSON-Daten von einem Server abruft:
 
 ```js
 async function getData() {
@@ -34,29 +34,29 @@ async function getData() {
 }
 ```
 
-Wir deklarieren einen String, der die URL enthält, und rufen dann `fetch()` auf, indem wir die URL ohne zusätzliche Optionen übergeben.
+Wir deklarieren einen String mit der URL und rufen dann `fetch()` auf, wobei wir die URL ohne weitere Optionen übergeben.
 
-Die Funktion `fetch()` lehnt das Versprechen bei einigen Fehlern ab, aber nicht, wenn der Server mit einem Fehlerstatus wie {{httpstatus("404")}} antwortet: Daher überprüfen wir auch den Antwortstatus und werfen einen Fehler, wenn er nicht OK ist.
+Die Funktion `fetch()` weist die Promise bei bestimmten Fehlern zurück, jedoch nicht, wenn der Server mit einem Fehlerstatus wie {{httpstatus("404")}} antwortet. Deshalb prüfen wir auch den Antwortstatus und lösen eine Ausnahme aus, wenn er nicht OK ist.
 
-Andernfalls rufen wir den Inhalt des Antwortkörpers als {{Glossary("JSON", "JSON")}} ab, indem wir die [`json()`](/de/docs/Web/API/Response/json) Methode von `Response` aufrufen und einen ihrer Werte protokollieren. Beachten Sie, dass `json()`, genau wie `fetch()` selbst, asynchron ist, ebenso wie alle anderen Methoden zum Zugriff auf den Antwortinhalt.
+Andernfalls rufen wir den Inhalt des Antwortkörpers als {{Glossary("JSON", "JSON")}} ab, indem wir die Methode [`json()`](/de/docs/Web/API/Response/json) von `Response` aufrufen, und geben einen seiner Werte in der Konsole aus. Beachten Sie, dass `json()` ebenso wie `fetch()` selbst asynchron ist. Das gilt auch für alle anderen Methoden zum Zugriff auf den Inhalt des Antwortkörpers.
 
-Im Rest dieser Seite werden wir die verschiedenen Phasen dieses Prozesses genauer betrachten.
+Im weiteren Verlauf dieser Seite betrachten wir die einzelnen Schritte dieses Vorgangs genauer.
 
-## Eine Anfrage erstellen
+## Eine Anfrage senden
 
-Um eine Anfrage zu erstellen, rufen Sie `fetch()` auf und übergeben:
+Um eine Anfrage zu senden, rufen Sie `fetch()` auf und übergeben Folgendes:
 
-1. eine Definition der abzurufenden Ressource. Dies kann einer der folgenden Punkte sein:
-   - ein String, der die URL enthält
-   - ein Objekt, wie ein Beispiel von [`URL`](/de/docs/Web/API/URL), das einen {{Glossary("stringifier", "Stringifier")}} besitzt, der einen String mit der URL produziert
-   - eine Instanz von [`Request`](/de/docs/Web/API/Request)
-2. optional ein Objekt mit Optionen zur Konfiguration der Anfrage.
+1. Eine Definition der abzurufenden Ressource. Das kann Folgendes sein:
+   - ein String mit der URL
+   - ein Objekt, beispielsweise eine Instanz von [`URL`](/de/docs/Web/API/URL), mit einem {{Glossary("stringifier", "Stringifier")}}, der einen String mit der URL erzeugt
+   - eine [`Request`](/de/docs/Web/API/Request)-Instanz
+2. Optional ein Objekt mit Optionen zur Konfiguration der Anfrage.
 
-In diesem Abschnitt werden wir einige der am häufigsten verwendeten Optionen betrachten. Um über alle Optionen, die angegeben werden können, zu lesen, sehen Sie sich die Referenzseite von [`fetch()`](/de/docs/Web/API/Window/fetch) an.
+In diesem Abschnitt betrachten wir einige der am häufigsten verwendeten Optionen. Eine vollständige Beschreibung aller verfügbaren Optionen finden Sie auf der Referenzseite zu [`fetch()`](/de/docs/Web/API/Window/fetch).
 
 ### Die Methode festlegen
 
-Standardmäßig führt `fetch()` eine {{httpmethod("GET")}} Anfrage aus, aber Sie können die `method` Option verwenden, um eine andere [Anfragemethode](/de/docs/Web/HTTP/Reference/Methods) zu verwenden:
+Standardmäßig sendet `fetch()` eine {{httpmethod("GET")}}-Anfrage. Mit der Option `method` können Sie jedoch eine andere [Anfragemethode](/de/docs/Web/HTTP/Reference/Methods) verwenden:
 
 ```js
 const response = await fetch("https://example.org/post", {
@@ -65,23 +65,26 @@ const response = await fetch("https://example.org/post", {
 });
 ```
 
-Wenn die `mode` Option auf `no-cors` gesetzt ist, muss `method` einer der Werte `GET`, `POST` oder `HEAD` sein.
+Wenn die Option `mode` auf `no-cors` gesetzt ist, muss `method` den Wert `GET`, `POST` oder `HEAD` haben.
 
 ### Einen Body festlegen
 
-Der Anfragkörper ist die Nutzlast der Anfrage: Es ist das, was der Client an den Server sendet. Sie können keinen Body mit `GET`-Anfragen einfügen, aber es ist nützlich für Anfragen, die Inhalte an den Server senden, wie {{httpmethod("POST")}} oder {{httpmethod("PUT")}} Anfragen. Wenn Sie beispielsweise eine Datei auf den Server hochladen möchten, könnten Sie eine `POST`-Anfrage stellen und die Datei als Anfragkörper einfügen.
+Der Body einer Anfrage ist ihre Nutzlast: die Daten, die der Client an den Server sendet. `GET`- und `HEAD`-Anfragen können keinen Body enthalten. Bei Anfragen, die Inhalte an den Server senden, etwa {{httpmethod("POST")}}- oder {{httpmethod("PUT")}}-Anfragen, ist er jedoch nützlich. Wenn Sie beispielsweise eine Datei auf den Server hochladen möchten, können Sie eine `POST`-Anfrage senden und die Datei als Body der Anfrage einfügen.
 
-Um einen Anfragkörper festzulegen, übergeben Sie diesen als `body` Option:
+Um den Body einer Anfrage festzulegen, übergeben Sie ihn über die Option `body`:
 
 ```js
 const response = await fetch("https://example.org/post", {
   method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
   body: JSON.stringify({ username: "example" }),
   // …
 });
 ```
 
-Sie können den Body als Instanz eines der folgenden Typen bereitstellen:
+Sie können den Body als Instanz eines der folgenden Typen angeben:
 
 - ein String
 - {{jsxref("ArrayBuffer")}}
@@ -91,23 +94,31 @@ Sie können den Body als Instanz eines der folgenden Typen bereitstellen:
 - [`File`](/de/docs/Web/API/File)
 - [`URLSearchParams`](/de/docs/Web/API/URLSearchParams)
 - [`FormData`](/de/docs/Web/API/FormData)
-- [`ReadableStream`](/de/docs/Web/API/ReadableStream)
+- [`ReadableStream`](/de/docs/Web/API/ReadableStream) (siehe [Den Body der Anfrage streamen](#den_body_der_anfrage_streamen))
 
-Andere Objekte werden durch ihre `toString()` Methode in Strings konvertiert. Beispielsweise können Sie ein [`URLSearchParams`](/de/docs/Web/API/URLSearchParams) Objekt verwenden, um Formulardaten zu kodieren (siehe [Header einstellen](#header_einstellen) für weitere Informationen):
+Andere Objekte werden mithilfe ihrer Methode `toString()` in Strings umgewandelt.
+
+Wenn Sie keinen {{httpheader("Content-Type")}}-Header festlegen, legt der Browser für einige Body-Typen selbst einen fest:
+
+- ein String: `text/plain;charset=UTF-8`
+- [`URLSearchParams`](/de/docs/Web/API/URLSearchParams): `application/x-www-form-urlencoded;charset=UTF-8`
+- [`FormData`](/de/docs/Web/API/FormData): `multipart/form-data`, mit einem Boundary-String, der die einzelnen Teile voneinander trennt
+- [`Blob`](/de/docs/Web/API/Blob) oder [`File`](/de/docs/Web/API/File): der Wert von [`type`](/de/docs/Web/API/Blob/type) des Objekts, falls vorhanden
+
+Bei anderen Body-Typen, etwa einem `ArrayBuffer` oder einem `ReadableStream`, enthält die Anfrage keinen `Content-Type`-Header, sofern Sie ihn nicht [selbst festlegen](#header_festlegen). Sie sollten ihn auch festlegen, wenn der Standardwert Ihre Daten nicht korrekt beschreibt: Ein JSON-String wird beispielsweise als `text/plain` gesendet, sofern Sie den Header nicht auf `application/json` setzen.
+
+Sie können beispielsweise ein [`URLSearchParams`](/de/docs/Web/API/URLSearchParams)-Objekt verwenden, um Formulardaten zu senden. Der Browser legt dann den `Content-Type`-Header für Sie fest:
 
 ```js
 const response = await fetch("https://example.org/post", {
   method: "POST",
-  headers: {
-    "Content-Type": "application/x-www-form-urlencoded",
-  },
   // Automatically converted to "username=example&password=password"
   body: new URLSearchParams({ username: "example", password: "password" }),
   // …
 });
 ```
 
-Beachten Sie, dass genau wie Antwortkörper Anfragkörper Ströme sind und dass das Erstellen der Anfrage den Stream liest, sodass Sie eine Anfrage nicht zweimal stellen können, wenn sie einen Körper enthält:
+Beachten Sie, dass der Body einer Anfrage ebenso wie der einer Antwort ein Stream ist. Beim Senden der Anfrage wird der Stream gelesen. Wenn eine Anfrage einen Body enthält, können Sie dieselbe Anfrage daher nicht zweimal senden:
 
 ```js example-bad
 const request = new Request("https://example.org/post", {
@@ -123,7 +134,7 @@ const response2 = await fetch(request);
 console.log(response2.status);
 ```
 
-Stattdessen müssten Sie [einen Klon erstellen](/de/docs/Web/API/Request/clone) der Anfrage, bevor Sie sie senden:
+Stattdessen müssen Sie vor dem Senden [einen Klon der Anfrage erstellen](/de/docs/Web/API/Request/clone):
 
 ```js
 const request1 = new Request("https://example.org/post", {
@@ -140,15 +151,48 @@ const response2 = await fetch(request2);
 console.log(response2.status);
 ```
 
-Weitere Informationen finden Sie unter [Verriegelte und gestörte Streams](#verriegelte_und_gestörte_streams).
+Weitere Informationen finden Sie unter [Gesperrte und bereits gelesene Streams](#gesperrte_und_bereits_gelesene_streams).
 
-### Header einstellen
+### Den Body der Anfrage streamen
 
-Anfrageheader geben dem Server Informationen über die Anfrage: Zum Beispiel teilt der {{httpheader("Content-Type")}} Header bei einer `POST`-Anfrage dem Server das Format des Anfragetextes mit.
+Bei den meisten Body-Typen, beispielsweise einem String oder einem [`Blob`](/de/docs/Web/API/Blob), liegen sämtliche Daten bereits vor, bevor die Anfrage beginnt. Wenn Sie stattdessen einen [`ReadableStream`](/de/docs/Web/API/ReadableStream) als Body übergeben, kann Ihr Code die Daten während des Sendens der Anfrage Stück für Stück bereitstellen. So können Sie mit dem Senden beginnen, bevor alle Daten vorliegen, und müssen nicht den gesamten Body im Arbeitsspeicher halten.
 
-Um Anfrageheader einzustellen, weisen Sie sie der `headers` Option zu.
+Um den Body einer Anfrage zu streamen, müssen Sie die Option [`duplex`](/de/docs/Web/API/RequestInit#duplex) auf `"half"` setzen. Half-Duplex bedeutet, dass der Browser die gesamte Anfrage sendet, bevor er mit der Verarbeitung der Antwort beginnt. Wenn Sie `duplex` nicht festlegen, weist `fetch()` mit einem {{jsxref("TypeError")}} zurück.
 
-Sie können hier ein Objekt-Literal übergeben, das `header-name: header-value` Eigenschaften enthält:
+Jeder vom Stream erzeugte Chunk muss ein {{jsxref("Uint8Array")}} sein. Erzeugt der Stream etwas anderes, beendet der Browser das Senden der Anfrage und `fetch()` weist mit einem `TypeError` zurück. Um Text zu senden, können Sie den Stream zunächst durch einen [`TextEncoderStream`](/de/docs/Web/API/TextEncoderStream) leiten, der Strings in `Uint8Array`-Chunks umwandelt.
+
+Im folgenden Beispiel komprimiert die Funktion `uploadCompressed()` eine [`File`](/de/docs/Web/API/File) während des Hochladens. Die Methode [`stream()`](/de/docs/Web/API/Blob/stream) der Datei gibt einen Stream ihres Inhalts zurück, und [`ReadableStream.pipeThrough()`](/de/docs/Web/API/ReadableStream/pipeThrough) leitet diesen Stream durch einen [`CompressionStream`](/de/docs/Web/API/CompressionStream). Jeder Chunk wird komprimiert und gesendet, während der Rest der Datei noch gelesen wird. Die komprimierte Datei muss daher zu keinem Zeitpunkt vollständig im Arbeitsspeicher liegen.
+
+```js
+async function uploadCompressed(file) {
+  const response = await fetch("https://example.org/upload", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/gzip",
+    },
+    body: file.stream().pipeThrough(new CompressionStream("gzip")),
+    duplex: "half",
+  });
+  if (!response.ok) {
+    throw new Error(`Response status: ${response.status}`);
+  }
+}
+```
+
+Für gestreamte Anfrage-Bodys gelten einige Einschränkungen:
+
+- Die Anfrage muss über {{Glossary("HTTP_2", "HTTP/2")}} oder {{Glossary("HTTP_3", "HTTP/3")}} gesendet werden. Wenn der Server nur HTTP/1.x unterstützt, weist `fetch()` mit einem `TypeError` zurück. Browser verwenden HTTP/2 und HTTP/3 nur für HTTPS-URLs; über unverschlüsseltes HTTP funktioniert Streaming daher nicht.
+- Ein Stream kann nur einmal gelesen werden. Der Browser kann einen gestreamten Body deshalb nicht erneut senden. Wenn der Server mit einer Weiterleitung antwortet und die Option [`redirect`](/de/docs/Web/API/RequestInit#redirect) den Wert `follow` hat (die Standardeinstellung), weist `fetch()` daher mit einem `TypeError` zurück. Die einzige Ausnahme ist eine {{httpstatus("303", "303 See Other")}}-Weiterleitung: Ihr folgt der Browser mit einer `GET`-Anfrage ohne Body.
+- Die Option [`mode`](/de/docs/Web/API/RequestInit#mode) darf nicht `no-cors` sein. Bei einer Cross-Origin-Anfrage mit einem gestreamten Body wird immer eine {{Glossary("preflight_request", "CORS-Preflight-Anfrage")}} gesendet. Der Server muss die Preflight-Anfrage daher akzeptieren, bevor der Browser den Body sendet.
+- Die Option [`keepalive`](/de/docs/Web/API/RequestInit#keepalive) darf nicht `true` sein.
+
+### Header festlegen
+
+Anfrage-Header liefern dem Server Informationen über die Anfrage. Bei einer `POST`-Anfrage teilt der {{httpheader("Content-Type")}}-Header dem Server beispielsweise das Format des Anfrage-Bodys mit.
+
+Um Anfrage-Header festzulegen, weisen Sie sie der Option `headers` zu.
+
+Sie können hier ein Objektliteral mit Eigenschaften der Form `header-name: header-value` übergeben:
 
 ```js
 const response = await fetch("https://example.org/post", {
@@ -161,7 +205,7 @@ const response = await fetch("https://example.org/post", {
 });
 ```
 
-Alternativ können Sie ein [`Headers`](/de/docs/Web/API/Headers) Objekt konstruieren, Header zu diesem Objekt mithilfe von [`Headers.append()`](/de/docs/Web/API/Headers/append) hinzufügen und dann das `Headers` Objekt der `headers` Option zuweisen:
+Alternativ können Sie ein [`Headers`](/de/docs/Web/API/Headers)-Objekt erstellen, ihm mithilfe von [`Headers.append()`](/de/docs/Web/API/Headers/append) Header hinzufügen und anschließend das `Headers`-Objekt der Option `headers` zuweisen:
 
 ```js
 const myHeaders = new Headers();
@@ -175,11 +219,11 @@ const response = await fetch("https://example.org/post", {
 });
 ```
 
-Verglichen mit der Verwendung einfacher Objekte bietet das `Headers` Objekt eine zusätzliche Eingabesäuberung. Beispielsweise normalisiert es Header-Namen auf Kleinbuchstaben, entfernt führende und nachfolgende Leerzeichen von Head-Werten und verhindert, dass bestimmte Header gesetzt werden. Viele Header werden automatisch vom Browser gesetzt und können nicht von einem Skript gesetzt werden: Diese werden {{Glossary("Forbidden_request_header", "Verbotene Anfrageheader")}} genannt. Wenn die [`mode`](/de/docs/Web/API/Request/mode) Option auf `no-cors` gesetzt wird, ist der Satz erlaubter Header weiter eingeschränkt.
+Im Vergleich zu einfachen Objekten bietet das `Headers`-Objekt eine zusätzliche Bereinigung der Eingaben. Beispielsweise wandelt es Header-Namen in Kleinbuchstaben um, entfernt Leerzeichen am Anfang und Ende von Header-Werten und verhindert das Setzen bestimmter Header. Viele Header werden vom Browser automatisch gesetzt und können nicht durch ein Skript festgelegt werden. Diese heißen {{Glossary("Forbidden_request_header", "verbotene Anfrage-Header")}}. Wenn die Option [`mode`](/de/docs/Web/API/Request/mode) auf `no-cors` gesetzt ist, ist die Menge zulässiger Header zusätzlich eingeschränkt.
 
 ### Daten in einer GET-Anfrage senden
 
-`GET`-Anfragen haben keinen Körper, aber Sie können dennoch Daten an den Server senden, indem Sie sie als Abfrage-String an die URL anhängen. Dies ist eine gebräuchliche Methode, um Formulardaten an den Server zu senden. Sie können dies tun, indem Sie [`URLSearchParams`](/de/docs/Web/API/URLSearchParams) verwenden, um die Daten zu kodieren und sie dann an die URL anzuhängen:
+`GET`-Anfragen haben keinen Body. Sie können dennoch Daten an den Server senden, indem Sie sie als Query-String an die URL anhängen. Das ist eine gängige Methode, um Formulardaten an den Server zu senden. Dazu können Sie die Daten mit [`URLSearchParams`](/de/docs/Web/API/URLSearchParams) kodieren und anschließend an die URL anhängen:
 
 ```js
 const params = new URLSearchParams();
@@ -189,49 +233,49 @@ params.append("username", "example");
 const response = await fetch(`https://example.org/login?${params}`);
 ```
 
-### Übergreifende Anfragen machen
+### Cross-Origin-Anfragen senden
 
-Ob eine Anfrage übergreifend ausgeführt werden kann oder nicht, wird durch den Wert der [`RequestInit.mode`](/de/docs/Web/API/RequestInit#mode) Option bestimmt. Dieser kann einen von drei Werten annehmen: `cors`, `same-origin` oder `no-cors`.
+Ob eine Cross-Origin-Anfrage gesendet werden kann, hängt vom Wert der Option [`RequestInit.mode`](/de/docs/Web/API/RequestInit#mode) ab. Sie kann einen von drei Werten annehmen: `cors`, `same-origin` oder `no-cors`.
 
-- Für Fetch-Anfragen ist der Standardwert von `mode` `cors`, was bedeutet, dass bei einer übergreifenden Anfrage der [Cross-Origin Resource Sharing (CORS)](/de/docs/Web/HTTP/Guides/CORS) Mechanismus verwendet wird. Das bedeutet:
-  - Wenn die Anfrage eine [einfache Anfrage](/de/docs/Web/HTTP/Guides/CORS#simple_requests) ist, wird die Anfrage immer gesendet, aber der Server muss mit dem korrekten {{httpheader("Access-Control-Allow-Origin")}} Header antworten, sonst teilt der Browser die Antwort nicht mit dem Anrufer.
-  - Wenn die Anfrage keine einfache Anfrage ist, sendet der Browser eine [Preflight-Anfrage](/de/docs/Web/HTTP/Guides/CORS#preflighted_requests), um zu überprüfen, ob der Server CORS versteht und die Anfrage erlaubt, und die eigentliche Anfrage wird nicht gesendet, es sei denn, der Server antwortet auf die Preflight-Anfrage mit den entsprechenden CORS-Headern.
+- Bei Fetch-Anfragen ist der Standardwert von `mode` `cors`. Das bedeutet, dass eine Cross-Origin-Anfrage den Mechanismus [Cross-Origin Resource Sharing (CORS)](/de/docs/Web/HTTP/Guides/CORS) verwendet. Dabei gilt:
+  - Wenn es sich um eine [einfache Anfrage](/de/docs/Web/HTTP/Guides/CORS#simple_requests) handelt, wird sie immer gesendet. Der Server muss jedoch mit dem richtigen {{httpheader("Access-Control-Allow-Origin")}}-Header antworten, andernfalls stellt der Browser die Antwort dem aufrufenden Code nicht zur Verfügung.
+  - Wenn es sich nicht um eine einfache Anfrage handelt, sendet der Browser eine [Preflight-Anfrage](/de/docs/Web/HTTP/Guides/CORS#preflighted_requests), um zu prüfen, ob der Server CORS unterstützt und die Anfrage zulässt. Die eigentliche Anfrage wird nur gesendet, wenn der Server auf die Preflight-Anfrage mit den entsprechenden CORS-Headern antwortet.
 
-- Wenn `mode` auf `same-origin` gesetzt ist, sind übergreifende Anfragen vollständig untersagt.
+- Wenn `mode` auf `same-origin` gesetzt ist, sind Cross-Origin-Anfragen vollständig ausgeschlossen.
 
-- Wenn `mode` auf `no-cors` gesetzt ist, wird CORS für übergreifende Anfragen deaktiviert. Dies schränkt die Setzung der Header ein und beschränkt die Methoden auf GET, HEAD und POST. Die Antwort ist _undurchsichtig_, was bedeutet, dass deren Header und Körper nicht für JavaScript verfügbar sind. Meistens sollte eine Website `no-cors` nicht verwenden: Die Hauptanwendung dafür liegt in bestimmten Anwendungsfällen bei Service Workern.
+- Wenn `mode` auf `no-cors` gesetzt ist, wird CORS für Cross-Origin-Anfragen deaktiviert. Dadurch sind die Header, die gesetzt werden dürfen, sowie die Methoden auf GET, HEAD und POST beschränkt. Die Antwort ist _opak_: Ihre Header und ihr Body sind für JavaScript nicht zugänglich. In den meisten Fällen sollte eine Website `no-cors` nicht verwenden. Es wird hauptsächlich für bestimmte Anwendungsfälle mit Service Workers benötigt.
 
-Weitere Details finden Sie in der Referenzdokumentation für [`RequestInit.mode`](/de/docs/Web/API/RequestInit#mode).
+Weitere Informationen finden Sie in der Referenzdokumentation zu [`RequestInit.mode`](/de/docs/Web/API/RequestInit#mode).
 
-### Anmeldeinformationen einbeziehen
+### Anmeldedaten einbeziehen
 
-Im Kontext der Fetch API ist ein Anmeldeinformation ein zusätzliches Datenelement, das zusammen mit der Anfrage gesendet wird und das Der Server verwenden kann, um den Benutzer zu authentifizieren. Alle folgenden Elemente werden als Anmeldeinformationen betrachtet:
+Im Kontext der Fetch API sind Anmeldedaten zusätzliche Daten, die mit der Anfrage gesendet werden und die der Server zur Authentifizierung des Benutzers verwenden kann. Folgendes gilt als Anmeldedaten:
 
 - HTTP-Cookies
-- {{Glossary("TLS", "TLS")}} Client-Zertifikate
-- Die {{httpheader("Authorization")}} und {{httpheader("Proxy-Authorization")}} Header.
+- {{Glossary("TLS", "TLS")}}-Clientzertifikate
+- Die Header {{httpheader("Authorization")}} und {{httpheader("Proxy-Authorization")}}.
 
-Standardmäßig sind Anmeldeinformationen nur in Same-Origin Anfragen enthalten. Um dieses Verhalten anzupassen und auch zu steuern, ob der Browser Antwort-Header des Typs **`Set-Cookie`** respektiert, setzen Sie die [`credentials`](/de/docs/Web/API/RequestInit#credentials) Option, die einen der folgenden drei Werte annehmen kann:
+Standardmäßig werden Anmeldedaten nur bei Same-Origin-Anfragen einbezogen. Um dieses Verhalten anzupassen und außerdem zu steuern, ob der Browser **`Set-Cookie`**-Antwort-Header berücksichtigt, setzen Sie die Option [`credentials`](/de/docs/Web/API/RequestInit#credentials). Sie kann einen der folgenden drei Werte annehmen:
 
-- `omit`: Anmeldeinformationen niemals in der Anfrage senden oder in der Antwort einbeziehen.
-- `same-origin` (der Standard): Anmeldeinformationen nur für Same-Origin Anfragen senden und einbeziehen.
-- `include`: Anmeldeinformationen immer einbeziehen, auch übergreifend.
+- `omit`: Anmeldedaten weder in der Anfrage senden noch in der Antwort berücksichtigen.
+- `same-origin` (Standardeinstellung): Anmeldedaten nur bei Same-Origin-Anfragen senden und berücksichtigen.
+- `include`: Anmeldedaten immer einbeziehen, auch bei Cross-Origin-Anfragen.
 
-Beachten Sie, dass, wenn das [`SameSite`](/de/docs/Web/HTTP/Reference/Headers/Set-Cookie#samesitesamesite-value) Attribut eines Cookies auf `Strict` oder `Lax` gesetzt ist, das Cookie nicht sitzübergreifend gesendet wird, selbst wenn `credentials` auf `include` gesetzt ist.
+Beachten Sie, dass ein Cookie nicht websiteübergreifend gesendet wird, wenn sein Attribut [`SameSite`](/de/docs/Web/HTTP/Reference/Headers/Set-Cookie#samesitesamesite-value) auf `Strict` oder `Lax` gesetzt ist – selbst wenn `credentials` den Wert `include` hat.
 
-Das Einbeziehen von Anmeldeinformationen in übergreifenden Anfragen kann eine Website anfällig für {{Glossary("CSRF", "CSRF")}} Angriffe machen, daher muss der Server auch ihrer Einbeziehung durch den Einschluss des {{httpheader("Access-Control-Allow-Credentials")}} Headers in seiner Antwort zustimmen, selbst wenn `credentials` auf `include` gesetzt ist. Zusätzlich muss der Server in dieser Situation explizit den Ursprung des Clients im {{httpheader("Access-Control-Allow-Origin")}} Antwort-Header angeben (d.h. `*` ist nicht erlaubt).
+Das Einbeziehen von Anmeldedaten in Cross-Origin-Anfragen kann eine Website anfällig für {{Glossary("CSRF", "CSRF")}}-Angriffe machen. Deshalb muss der Server ihre Einbeziehung zusätzlich durch den Header {{httpheader("Access-Control-Allow-Credentials")}} in seiner Antwort erlauben, selbst wenn `credentials` auf `include` gesetzt ist. Außerdem muss der Server in diesem Fall im Antwort-Header {{httpheader("Access-Control-Allow-Origin")}} den Origin des Clients ausdrücklich angeben (`*` ist also nicht zulässig).
 
-Das bedeutet, dass wenn `credentials` auf `include` gesetzt ist und die Anfrage übergreifend ist:
+Wenn `credentials` auf `include` gesetzt ist und es sich um eine Cross-Origin-Anfrage handelt, bedeutet das:
 
-- Wenn die Anfrage eine [einfache Anfrage](/de/docs/Web/HTTP/Guides/CORS#simple_requests) ist, wird die Anfrage mit Anmeldeinformationen gesendet, aber der Server muss die {{httpheader("Access-Control-Allow-Credentials")}} und {{httpheader("Access-Control-Allow-Origin")}} Antwort-Header setzen, oder der Browser gibt einen Netzwerkfehler an den Anrufer zurück. Wenn der Server die korrekten Header setzt, wird die Antwort, einschließlich Anmeldeinformationen, an den Anrufer geliefert.
+- Bei einer [einfachen Anfrage](/de/docs/Web/HTTP/Guides/CORS#simple_requests) wird die Anfrage mit Anmeldedaten gesendet. Der Server muss jedoch die Antwort-Header {{httpheader("Access-Control-Allow-Credentials")}} und {{httpheader("Access-Control-Allow-Origin")}} setzen. Andernfalls meldet der Browser dem aufrufenden Code einen Netzwerkfehler. Setzt der Server die richtigen Header, wird die Antwort einschließlich der Anmeldedaten an den aufrufenden Code übermittelt.
 
-- Wenn die Anfrage keine einfache Anfrage ist, wird der Browser eine [Preflight-Anfrage](/de/docs/Web/HTTP/Guides/CORS#preflighted_requests) ohne Anmeldeinformationen senden, und der Server muss die {{httpheader("Access-Control-Allow-Credentials")}} und {{httpheader("Access-Control-Allow-Origin")}} Antwort-Header setzen, oder der Browser gibt einen Netzwerkfehler an den Anrufer zurück. Wenn der Server die korrekten Header setzt, wird der Browser mit der echten Anfrage fortfahren, einschließlich Anmeldeinformationen, und wird die echte Antwort, einschließlich Anmeldeinformationen, an den Anrufer liefern.
+- Wenn es sich nicht um eine einfache Anfrage handelt, sendet der Browser eine [Preflight-Anfrage](/de/docs/Web/HTTP/Guides/CORS#preflighted_requests) ohne Anmeldedaten. Der Server muss die Antwort-Header {{httpheader("Access-Control-Allow-Credentials")}} und {{httpheader("Access-Control-Allow-Origin")}} setzen. Andernfalls meldet der Browser dem aufrufenden Code einen Netzwerkfehler. Setzt der Server die richtigen Header, sendet der Browser anschließend die eigentliche Anfrage einschließlich der Anmeldedaten und übermittelt die eigentliche Antwort einschließlich der Anmeldedaten an den aufrufenden Code.
 
-### Erstellen eines `Request` Objekts
+### Ein `Request`-Objekt erstellen
 
-Der [`Request()`](/de/docs/Web/API/Request/Request) Konstruktor nimmt die gleichen Argumente wie `fetch()` selbst. Das bedeutet, dass anstelle der Übergabe von Optionen an `fetch()`, Sie dieselben Optionen an den `Request()` Konstruktor übergeben können und dann dieses Objekt an `fetch()` übergeben können.
+Der Konstruktor [`Request()`](/de/docs/Web/API/Request/Request) akzeptiert dieselben Argumente wie `fetch()` selbst. Statt Optionen an `fetch()` zu übergeben, können Sie sie daher an den Konstruktor `Request()` übergeben und anschließend das erstellte Objekt an `fetch()` übergeben.
 
-Zum Beispiel können wir eine POST-Anfrage durch übergabe von Optionen an `fetch()` mit Code wie diesem machen:
+Beispielsweise können wir eine POST-Anfrage senden, indem wir Optionen wie folgt an `fetch()` übergeben:
 
 ```js
 const myHeaders = new Headers();
@@ -244,7 +288,7 @@ const response = await fetch("https://example.org/post", {
 });
 ```
 
-Wir könnten dies jedoch so umschreiben, dass wir die gleichen Argumente an den `Request()` Konstruktor übergeben:
+Wir könnten den Code aber auch so umschreiben, dass dieselben Argumente an den Konstruktor `Request()` übergeben werden:
 
 ```js
 const myHeaders = new Headers();
@@ -259,7 +303,7 @@ const myRequest = new Request("https://example.org/post", {
 const response = await fetch(myRequest);
 ```
 
-Dies bedeutet auch, dass Sie eine Anfrage aus einer anderen Anfrage erstellen können, und einige ihrer Eigenschaften mit dem zweiten Argument ändern können:
+Das bedeutet auch, dass Sie eine Anfrage auf Grundlage einer anderen Anfrage erstellen und dabei mithilfe des zweiten Arguments einige ihrer Eigenschaften ändern können:
 
 ```js
 async function post(request) {
@@ -290,9 +334,9 @@ post(request2);
 
 ## Eine Anfrage abbrechen
 
-Um eine abbrechbare Anfrage zu erstellen, erstellen Sie einen [`AbortController`](/de/docs/Web/API/AbortController) und weisen Sie dessen [`AbortSignal`](/de/docs/Web/API/AbortSignal) der `signal` Eigenschaft der Anfrage zu.
+Um eine Anfrage abbrechbar zu machen, erstellen Sie einen [`AbortController`](/de/docs/Web/API/AbortController) und weisen dessen [`AbortSignal`](/de/docs/Web/API/AbortSignal) der Eigenschaft `signal` der Anfrage zu.
 
-Um die Anfrage abzubrechen, rufen Sie die [`abort()`](/de/docs/Web/API/AbortController/abort) Methode des Controllers auf. Der `fetch()`-Aufruf wird das Versprechen mit einer `AbortError` Ausnahme ablehnen.
+Um die Anfrage abzubrechen, rufen Sie die Methode [`abort()`](/de/docs/Web/API/AbortController/abort) des Controllers auf. Der Aufruf von `fetch()` weist die Promise dann mit einer `AbortError`-Ausnahme zurück.
 
 ```js
 const controller = new AbortController();
@@ -317,7 +361,7 @@ cancelButton.addEventListener("click", () => {
 });
 ```
 
-Wenn die Anfrage nach der Erfüllung des `fetch()`-Aufrufs, aber bevor der Antwortkörper gelesen wurde, abgebrochen wird, führt der Versuch, den Antwortkörper zu lesen, zu einer `AbortError` Ausnahme.
+Wird die Anfrage abgebrochen, nachdem die Promise des `fetch()`-Aufrufs erfüllt wurde, aber bevor der Antwort-Body gelesen wurde, wird der Versuch, den Antwort-Body zu lesen, mit einer `AbortError`-Ausnahme zurückgewiesen.
 
 ```js
 async function get() {
@@ -336,15 +380,15 @@ async function get() {
 
 ## Die Antwort verarbeiten
 
-Sobald der Browser den Antwortstatus und die Header vom Server erhalten hat (und potenziell bevor der Antwortkörper selbst empfangen wurde), wird das von `fetch()` zurückgegebene Versprechen mit einem [`Response`](/de/docs/Web/API/Response) Objekt erfüllt.
+Sobald der Browser den Antwortstatus und die Header vom Server empfangen hat – möglicherweise noch bevor der Antwort-Body selbst eingetroffen ist –, wird die von `fetch()` zurückgegebene Promise mit einem [`Response`](/de/docs/Web/API/Response)-Objekt erfüllt.
 
-### Antwortstatus prüfen
+### Den Antwortstatus prüfen
 
-Das von `fetch()` zurückgegebene Versprechen wird bei einigen Fehlern wie einem Netzwerkfehler oder einem falschen Schema abgelehnt. Wenn der Server jedoch mit einem Fehler wie {{httpstatus("404")}} antwortet, wird `fetch()` mit einer `Response` erfüllt, sodass wir den Status prüfen müssen, bevor wir den Antwortkörper lesen können.
+Die von `fetch()` zurückgegebene Promise wird bei bestimmten Fehlern zurückgewiesen, etwa bei einem Netzwerkfehler oder einem ungültigen URL-Schema. Antwortet der Server jedoch mit einem Fehler wie {{httpstatus("404")}}, wird `fetch()` mit einer `Response` erfüllt. Wir müssen daher den Status prüfen, bevor wir den Antwort-Body lesen.
 
-Die [`Response.status`](/de/docs/Web/API/Response/status) Eigenschaft gibt uns den numerischen Statuscode, und die [`Response.ok`](/de/docs/Web/API/Response/ok) Eigenschaft gibt `true` zurück, wenn der Status im [200 Bereich](/de/docs/Web/HTTP/Reference/Status#successful_responses) liegt.
+Die Eigenschaft [`Response.status`](/de/docs/Web/API/Response/status) gibt den numerischen Statuscode an. Die Eigenschaft [`Response.ok`](/de/docs/Web/API/Response/ok) gibt `true` zurück, wenn der Status im [200er-Bereich](/de/docs/Web/HTTP/Reference/Status#successful_responses) liegt.
 
-Ein häufiges Muster ist es, den Wert von `ok` zu prüfen und eine Ausnahme zu werfen, wenn er `false` ist:
+Ein gängiges Vorgehen ist, den Wert von `ok` zu prüfen und eine Ausnahme auszulösen, wenn er `false` ist:
 
 ```js
 async function getData() {
@@ -361,28 +405,28 @@ async function getData() {
 }
 ```
 
-### Antworttyp prüfen
+### Den Antworttyp prüfen
 
-Antworten haben eine [`type`](/de/docs/Web/API/Response/type) Eigenschaft, die einen der folgenden Werte darstellen kann:
+Antworten haben eine Eigenschaft [`type`](/de/docs/Web/API/Response/type), die einen der folgenden Werte annehmen kann:
 
-- `basic`: Die Anfrage war eine Same-Origin Anfrage.
-- `cors`: Die Anfrage war eine übergreifende CORS-Anfrage.
-- `opaque`: Die Anfrage war eine übergreifende einfache Anfrage, die mit dem `no-cors` Modus gemacht wurde.
-- `opaqueredirect`: Die Anfrage hat die `redirect` Option auf `manual` gesetzt, und der Server hat einen [Weiterleitungsstatus](/de/docs/Web/HTTP/Reference/Status#redirection_messages) zurückgegeben.
+- `basic`: Die Anfrage war eine Same-Origin-Anfrage.
+- `cors`: Die Anfrage war eine Cross-Origin-CORS-Anfrage.
+- `opaque`: Die Anfrage war eine einfache Cross-Origin-Anfrage im Modus `no-cors`.
+- `opaqueredirect`: Für die Anfrage wurde die Option `redirect` auf `manual` gesetzt und der Server gab einen [Weiterleitungsstatus](/de/docs/Web/HTTP/Reference/Status#redirection_messages) zurück.
 
-Der Typ bestimmt den möglichen Inhalt der Antwort, wie folgt:
+Der Typ bestimmt, welche Inhalte die Antwort enthalten kann:
 
-- Basisantworten schließen Antwort-Header aus der Liste der {{Glossary("Forbidden_response_header_name", "Verbotenen Antwort-Headernamen")}} aus.
+- Bei Basic-Antworten sind Antwort-Header ausgeschlossen, die auf der Liste der {{Glossary("Forbidden_response_header_name", "verbotenen Antwort-Header-Namen")}} stehen.
 
-- CORS-Antworten beinhalten nur Antwort-Header aus der Liste der {{Glossary("CORS-safelisted_response_header", "CORS-safelisted Antwort-Header")}}.
+- CORS-Antworten enthalten nur Antwort-Header aus der Liste der {{Glossary("CORS-safelisted_response_header", "CORS-safelisted response headers")}}.
 
-- Undurchsichtige Antworten und undurchsichtige Weiterleitungsantworten haben einen `status` von `0`, eine leere Header-Liste und einen `null`-Körper.
+- Opake Antworten und opake Weiterleitungsantworten haben einen `status` von `0`, eine leere Header-Liste und einen `null`-Body.
 
 ### Header prüfen
 
-Genau wie die Anfrage hat die Antwort eine [`headers`](/de/docs/Web/API/Response/headers) Eigenschaft, die ein [`Headers`](/de/docs/Web/API/Headers) Objekt ist, und dieses enthält alle Antwort-Header, die für Skripte freigegeben sind, vorbehaltlich der Ausschlüsse, die basierend auf dem Antworttyp vorgenommen werden.
+Wie die Anfrage hat auch die Antwort eine Eigenschaft [`headers`](/de/docs/Web/API/Response/headers). Sie enthält ein [`Headers`](/de/docs/Web/API/Headers)-Objekt mit den Antwort-Headern, die für Skripte zugänglich sind, abzüglich der Header, die aufgrund des Antworttyps ausgeschlossen werden.
 
-Ein häufiger Anwendungsfall dafür ist es, den Inhaltstyp zu überprüfen, bevor der Körper gelesen wird:
+Ein häufiger Anwendungsfall ist die Prüfung des Inhaltstyps, bevor versucht wird, den Body zu lesen:
 
 ```js
 async function fetchJSON(request) {
@@ -399,9 +443,9 @@ async function fetchJSON(request) {
 }
 ```
 
-### Den Antwortkörper lesen
+### Den Antwort-Body lesen
 
-Das `Response`-Interface bietet eine Reihe von Methoden, um den gesamten Inhalt des Körpers in verschiedenen Formaten abzurufen:
+Die Schnittstelle `Response` bietet mehrere Methoden, mit denen sich der gesamte Body in unterschiedlichen Formaten abrufen lässt:
 
 - [`Response.arrayBuffer()`](/de/docs/Web/API/Response/arrayBuffer)
 - [`Response.blob()`](/de/docs/Web/API/Response/blob)
@@ -409,9 +453,9 @@ Das `Response`-Interface bietet eine Reihe von Methoden, um den gesamten Inhalt 
 - [`Response.json()`](/de/docs/Web/API/Response/json)
 - [`Response.text()`](/de/docs/Web/API/Response/text)
 
-Diese sind alle asynchrone Methoden, die ein {{jsxref("Promise")}} zurückgeben, das mit dem Körperinhalt erfüllt wird.
+All diese Methoden sind asynchron und geben eine {{jsxref("Promise")}} zurück, die mit dem Inhalt des Bodys erfüllt wird.
 
-In diesem Beispiel rufen wir ein Bild ab und lesen es als [`Blob`](/de/docs/Web/API/Blob), das wir dann verwenden können, um eine Objekt-URL zu erstellen:
+In diesem Beispiel rufen wir ein Bild ab und lesen es als [`Blob`](/de/docs/Web/API/Blob), mit dem wir anschließend eine Objekt-URL erstellen können:
 
 ```js
 const image = document.querySelector("img");
@@ -433,15 +477,15 @@ async function setImage() {
 }
 ```
 
-Die Methode wird eine Ausnahme auslösen, wenn der Antwortkörper nicht im entsprechenden Format ist: Wenn Sie zum Beispiel `json()` auf einer Antwort aufrufen, die nicht als JSON geparst werden kann.
+Die Methode löst eine Ausnahme aus, wenn der Antwort-Body nicht im passenden Format vorliegt – beispielsweise, wenn Sie `json()` für eine Antwort aufrufen, die nicht als JSON geparst werden kann.
 
-### Den Antwortkörper streamen
+### Den Antwort-Body streamen
 
-Anfrage- und Antwortkörper sind tatsächlich [`ReadableStream`](/de/docs/Web/API/ReadableStream) Objekte, und wann immer Sie sie lesen, streamen Sie den Inhalt. Dies ist gut für die Arbeitsspeichereffizienz, da der Browser nicht den gesamten Antwortinhalt im Arbeitsspeicher puffern muss, bevor der Anrufer ihn mit einer Methode wie `json()` abruft.
+Anfrage- und Antwort-Bodys sind [`ReadableStream`](/de/docs/Web/API/ReadableStream)-Objekte. Wenn Sie sie lesen, streamen Sie also ihren Inhalt. Das ist speichereffizient, weil der Browser nicht die gesamte Antwort im Arbeitsspeicher zwischenspeichern muss, bevor der aufrufende Code sie mit einer Methode wie `json()` abruft.
 
-Dies bedeutet auch, dass der Anrufer den Inhalt inkrementell verarbeiten kann, während er empfangen wird.
+Das bedeutet auch, dass der aufrufende Code den Inhalt nach und nach verarbeiten kann, während er empfangen wird.
 
-Betrachten Sie zum Beispiel eine `GET`-Anfrage, die eine große Textdatei abruft und auf eine gewisse Weise verarbeitet oder dem Benutzer anzeigt:
+Betrachten wir beispielsweise eine `GET`-Anfrage, die eine große Textdatei abruft und verarbeitet oder dem Benutzer anzeigt:
 
 ```js
 const url = "https://www.example.org/a-large-file.txt";
@@ -461,9 +505,9 @@ async function fetchText(url) {
 }
 ```
 
-Wenn wir [`Response.text()`](/de/docs/Web/API/Response/text) verwenden, wie oben, müssen wir warten, bis die gesamte Datei empfangen wurde, bevor wir etwas davon verarbeiten können.
+Wenn wir wie oben [`Response.text()`](/de/docs/Web/API/Response/text) verwenden, müssen wir warten, bis die gesamte Datei empfangen wurde, bevor wir einen Teil davon verarbeiten können.
 
-Wenn wir stattdessen die Antwort streamen, können wir Teile des Körpers verarbeiten, während sie vom Netzwerk empfangen werden:
+Wenn wir stattdessen die Antwort streamen, können wir die Chunks des Bodys verarbeiten, sobald sie über das Netzwerk eintreffen:
 
 ```js
 const url = "https://www.example.org/a-large-file.txt";
@@ -485,13 +529,13 @@ async function fetchTextAsStream(url) {
 }
 ```
 
-In diesem Beispiel {{jsxref("Statements/for-await...of", "iterieren wir asynchron", "", "nocode")}} über den Stream und verarbeiten jedes Stück, sobald es ankommt.
+In diesem Beispiel {{jsxref("Statements/for-await...of", "iterieren wir asynchron", "", "nocode")}} über den Stream und verarbeiten jeden Chunk bei seinem Eintreffen.
 
-Beachten Sie, dass wenn Sie direkt auf den Körper zugreifen, wie in diesem Fall, erhalten Sie die rohen Bytes der Antwort und müssen sie selbst transformieren. In diesem Fall verwenden wir [`ReadableStream.pipeThrough()`](/de/docs/Web/API/ReadableStream/pipeThrough), um die Antwort durch einen [`TextDecoderStream`](/de/docs/Web/API/TextDecoderStream) zu leiten, der die UTF-8-codierten Körperdaten als Text decodiert.
+Beachten Sie, dass Sie beim direkten Zugriff auf den Body die Rohbytes der Antwort erhalten und selbst umwandeln müssen. In diesem Fall rufen wir [`ReadableStream.pipeThrough()`](/de/docs/Web/API/ReadableStream/pipeThrough) auf, um die Antwort durch einen [`TextDecoderStream`](/de/docs/Web/API/TextDecoderStream) zu leiten, der die UTF-8-kodierten Body-Daten als Text dekodiert.
 
-### Eine Textdatei zeilenweise verarbeiten
+### Eine Textdatei Zeile für Zeile verarbeiten
 
-Im folgenden Beispiel beziehen wir eine Textressource und verarbeiten sie zeilenweise, indem wir einen regulären Ausdruck verwenden, um nach Zeilenenden zu suchen. Zur Vereinfachung gehen wir davon aus, dass der Text UTF-8 ist, und behandeln keine Fetch-Fehler:
+Im folgenden Beispiel rufen wir eine Textressource ab und verarbeiten sie Zeile für Zeile. Dabei suchen wir mithilfe eines regulären Ausdrucks nach Zeilenenden. Der Einfachheit halber gehen wir davon aus, dass der Text UTF-8-kodiert ist, und behandeln keine Fehler beim Abrufen:
 
 ```js
 async function* makeTextFileLineIterator(fileURL) {
@@ -536,14 +580,14 @@ function processLine(line) {
 run("https://www.example.org/a-large-file.txt");
 ```
 
-### Verriegelte und gestörte Streams
+### Gesperrte und bereits gelesene Streams
 
-Die Konsequenzen von Anfrage- und Antwortkörpern als Streams sind, dass:
+Dass Anfrage- und Antwort-Bodys Streams sind, hat folgende Auswirkungen:
 
-- Wenn ein Leser einem Stream mit `ReadableStream.getReader()` angehängt wurde, dann ist der Stream _verriegelt_, und nichts anderes kann den Stream lesen.
-- Wenn irgendein Inhalt vom Stream gelesen wurde, ist der Stream _gestört_, und nichts anderes kann vom Stream lesen.
+- Wenn einem Stream mithilfe von `ReadableStream.getReader()` ein Reader zugeordnet wurde, ist der Stream _gesperrt_. Andere können ihn nicht lesen.
+- Wenn bereits Inhalt aus dem Stream gelesen wurde, gilt der Stream als _bereits gelesen_. Andere können dann nicht mehr daraus lesen.
 
-Das bedeutet, dass es nicht möglich ist, denselben Antwort- (oder Anfrage-) Körper mehr als einmal zu lesen:
+Das bedeutet, dass derselbe Antwort-Body (oder Anfrage-Body) nicht mehr als einmal gelesen werden kann:
 
 ```js example-bad
 async function getData() {
@@ -562,7 +606,7 @@ async function getData() {
 }
 ```
 
-Wenn Sie den Körper mehr als einmal lesen müssen, müssen Sie [`Response.clone()`](/de/docs/Web/API/Response/clone) aufrufen, bevor Sie den Körper lesen:
+Wenn Sie den Body mehr als einmal lesen müssen, rufen Sie vor dem Lesen [`Response.clone()`](/de/docs/Web/API/Response/clone) auf:
 
 ```js
 async function getData() {
@@ -583,7 +627,7 @@ async function getData() {
 }
 ```
 
-Dies ist ein häufiges Muster beim [Implementieren eines Offline-Cache mit Service Workern](/de/docs/Web/Progressive_web_apps/Guides/Caching). Der Service Worker möchte die Antwort an die App zurückgeben, sie aber auch zwischenspeichern. Daher klont er die Antwort, gibt das Original zurück und speichert den Klon:
+Dies ist ein gängiges Vorgehen beim [Implementieren eines Offline-Caches mit Service Workers](/de/docs/Web/Progressive_web_apps/Guides/Caching). Der Service Worker möchte die Antwort an die Anwendung zurückgeben, sie aber auch im Cache speichern. Deshalb klont er die Antwort, gibt das Original zurück und speichert den Klon im Cache:
 
 ```js
 async function cacheFirst(request) {

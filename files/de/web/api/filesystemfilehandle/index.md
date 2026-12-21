@@ -2,41 +2,37 @@
 title: FileSystemFileHandle
 slug: Web/API/FileSystemFileHandle
 l10n:
-  sourceCommit: d8f04d843dd81ab8cea1cfc0577ae3c5c9b77d5c
+  sourceCommit: 20b0dee5f959d875c900d4508d93fd6e62b8be37
 ---
 
 {{securecontext_header}}{{APIRef("File System API")}}{{AvailableInWorkers}}
 
-Die **`FileSystemFileHandle`**-Schnittstelle der [File System API](/de/docs/Web/API/File_System_API) repräsentiert einen Verweis auf einen Dateisystemeintrag. Auf die Schnittstelle wird über die Methode [`window.showOpenFilePicker()`](/de/docs/Web/API/Window/showOpenFilePicker) zugegriffen.
+Die **`FileSystemFileHandle`**-Schnittstelle der [File System API](/de/docs/Web/API/File_System_API) repräsentiert ein Handle für einen Dateisystemeintrag. Der Zugriff auf die Schnittstelle erfolgt über die Methode [`window.showOpenFilePicker()`](/de/docs/Web/API/Window/showOpenFilePicker).
 
-Beachten Sie, dass Lese- und Schreiboperationen von Dateizugriffsberechtigungen abhängen, die nach einem Neuladen der Seite nicht mehr bestehen, wenn keine anderen Tabs für diesen Ursprung geöffnet bleiben. Die [`queryPermission`](/de/docs/Web/API/FileSystemHandle/queryPermission)-Methode der [`FileSystemHandle`](/de/docs/Web/API/FileSystemHandle)-Schnittstelle kann verwendet werden, um den Berechtigungsstatus zu überprüfen, bevor auf eine Datei zugegriffen wird.
+Beachten Sie, dass Lese- und Schreibvorgänge von Dateizugriffsberechtigungen abhängen. Diese bleiben nach dem Neuladen einer Seite nicht erhalten, wenn keine weiteren Tabs für denselben Ursprung geöffnet sind. Mit der Methode [`queryPermission`](/de/docs/Web/API/FileSystemHandle/queryPermission) der Schnittstelle [`FileSystemHandle`](/de/docs/Web/API/FileSystemHandle) können Sie den Berechtigungsstatus prüfen, bevor Sie auf eine Datei zugreifen.
 
 {{InheritanceDiagram}}
 
-## Instanz-Eigenschaften
+## Instanzeigenschaften
 
-_Erbt Eigenschaften von ihrem Elternteil, [`FileSystemHandle`](/de/docs/Web/API/FileSystemHandle)._
+_Erbt Eigenschaften von der übergeordneten Schnittstelle [`FileSystemHandle`](/de/docs/Web/API/FileSystemHandle)._
 
-## Instanz-Methoden
+## Instanzmethoden
 
-_Erbt Methoden von ihrem Elternteil, [`FileSystemHandle`](/de/docs/Web/API/FileSystemHandle)._
+_Erbt Methoden von der übergeordneten Schnittstelle [`FileSystemHandle`](/de/docs/Web/API/FileSystemHandle)._
 
 - [`getFile()`](/de/docs/Web/API/FileSystemFileHandle/getFile)
-  - : Gibt ein {{jsxref('Promise')}} zurück, das sich zu einem [`File`](/de/docs/Web/API/File) Objekt auflöst,
-    welches den Zustand auf der Festplatte des durch den Handle dargestellten Eintrags darstellt.
+  - : Gibt ein {{jsxref('Promise')}} zurück, das zu einem [`File`](/de/docs/Web/API/File)-Objekt aufgelöst wird, welches den Zustand des durch das Handle repräsentierten Eintrags auf dem Datenträger abbildet.
 - [`createSyncAccessHandle()`](/de/docs/Web/API/FileSystemFileHandle/createSyncAccessHandle)
-  - : Gibt ein {{jsxref('Promise')}} zurück, das sich zu einem [`FileSystemSyncAccessHandle`](/de/docs/Web/API/FileSystemSyncAccessHandle) Objekt auflöst,
-    welches verwendet werden kann, um synchron von einer Datei zu lesen und in eine Datei zu schreiben. Die synchrone Natur dieser Methode bietet Leistungsvorteile,
-    ist jedoch nur innerhalb dedizierter [Web Workers](/de/docs/Web/API/Web_Workers_API) nutzbar.
+  - : Gibt ein {{jsxref('Promise')}} zurück, das zu einem [`FileSystemSyncAccessHandle`](/de/docs/Web/API/FileSystemSyncAccessHandle)-Objekt aufgelöst wird, mit dem eine Datei synchron gelesen und beschrieben werden kann. Die synchrone Ausführung bietet Leistungsvorteile, die Methode kann jedoch nur innerhalb dedizierter [Web Worker](/de/docs/Web/API/Web_Workers_API) verwendet werden.
 - [`createWritable()`](/de/docs/Web/API/FileSystemFileHandle/createWritable)
-  - : Gibt ein {{jsxref('Promise')}} zurück, das sich zu einem neu erstellten [`FileSystemWritableFileStream`](/de/docs/Web/API/FileSystemWritableFileStream)
-    Objekt auflöst, welches verwendet werden kann, um in eine Datei zu schreiben.
+  - : Gibt ein {{jsxref('Promise')}} zurück, das zu einem neu erstellten [`FileSystemWritableFileStream`](/de/docs/Web/API/FileSystemWritableFileStream)-Objekt aufgelöst wird, mit dem eine Datei beschrieben werden kann.
 
 ## Beispiele
 
 ### Eine Datei lesen
 
-Die folgende asynchrone Funktion präsentiert einen Dateiauswähler und sobald eine Datei ausgewählt wurde, wird die `getFile()` Methode verwendet, um den Inhalt abzurufen.
+Die folgende asynchrone Funktion zeigt einen Dateiauswahldialog an. Nachdem eine Datei ausgewählt wurde, ruft sie mit der Methode `getFile()` das [`File`](/de/docs/Web/API/File)-Objekt ab.
 
 ```js
 async function getTheFile() {
@@ -55,15 +51,17 @@ async function getTheFile() {
 
   // open file picker
   const [fileHandle] = await window.showOpenFilePicker(pickerOpts);
-  // get file contents
-  const fileData = await fileHandle.getFile();
-  return fileData;
+  // get the File object
+  const file = await fileHandle.getFile();
+  return file;
 }
 ```
 
+Anschließend können Sie den Dateiinhalt mit Methoden von [`File`](/de/docs/Web/API/File) wie [`arrayBuffer()`](/de/docs/Web/API/Blob/arrayBuffer), [`text()`](/de/docs/Web/API/Blob/text) oder [`stream()`](/de/docs/Web/API/Blob/stream) lesen.
+
 ### Eine Datei schreiben
 
-Die folgende asynchrone Funktion schreibt die gegebenen Inhalte auf den Datei-Handle und damit auf die Festplatte.
+Die folgende asynchrone Funktion schreibt den übergebenen Inhalt über das Datei-Handle in die Datei und damit auf den Datenträger.
 
 ```js
 async function writeFile(fileHandle, contents) {
@@ -78,15 +76,15 @@ async function writeFile(fileHandle, contents) {
 }
 ```
 
-### Synchrones Lesen und Schreiben einer Datei
+### Eine Datei synchron lesen und schreiben
 
-Die folgende asynchrone Ereignis-Handler-Funktion ist in einem Web Worker enthalten. Beim Empfang einer Nachricht vom Hauptthread:
+Die folgende asynchrone Event-Handler-Funktion befindet sich in einem Web Worker. Wenn sie eine Nachricht vom Hauptthread empfängt, führt sie folgende Schritte aus:
 
-- Erstellt einen synchronen Datei-Zugriffs-Handle.
-- Ermittelt die Größe der Datei und erstellt ein {{jsxref("ArrayBuffer")}}, um diese zu enthalten.
-- Liest den Dateiinhalte in den Puffer.
-- Kodiert die Nachricht und schreibt sie ans Ende der Datei.
-- Speichert die Änderungen auf der Festplatte und schließt den Zugriffs-Handle.
+- Sie erstellt ein Handle für den synchronen Dateizugriff.
+- Sie ermittelt die Dateigröße und erstellt einen {{jsxref("ArrayBuffer")}}, der den Dateiinhalt aufnehmen kann.
+- Sie liest den Dateiinhalt in den Puffer.
+- Sie kodiert die Nachricht und schreibt sie an das Ende der Datei.
+- Sie speichert die Änderungen auf dem Datenträger und schließt das Zugriffs-Handle.
 
 ```js
 onmessage = async (e) => {
@@ -119,7 +117,7 @@ onmessage = async (e) => {
 ```
 
 > [!NOTE]
-> In früheren Versionen der Spezifikation wurden [`close()`](/de/docs/Web/API/FileSystemSyncAccessHandle/close), [`flush()`](/de/docs/Web/API/FileSystemSyncAccessHandle/flush), [`getSize()`](/de/docs/Web/API/FileSystemSyncAccessHandle/getSize) und [`truncate()`](/de/docs/Web/API/FileSystemSyncAccessHandle/truncate) fälschlicherweise als asynchrone Methoden spezifiziert, und ältere Versionen einiger Browser implementieren sie auf diese Weise. Allerdings implementieren alle aktuellen Browser, die diese Methoden unterstützen, sie als synchrone Methoden.
+> In früheren Versionen der Spezifikation waren [`close()`](/de/docs/Web/API/FileSystemSyncAccessHandle/close), [`flush()`](/de/docs/Web/API/FileSystemSyncAccessHandle/flush), [`getSize()`](/de/docs/Web/API/FileSystemSyncAccessHandle/getSize) und [`truncate()`](/de/docs/Web/API/FileSystemSyncAccessHandle/truncate) fälschlicherweise als asynchrone Methoden definiert. Ältere Versionen einiger Browser implementieren sie entsprechend. Alle aktuellen Browser, die diese Methoden unterstützen, implementieren sie jedoch als synchrone Methoden.
 
 ## Spezifikationen
 
@@ -132,4 +130,4 @@ onmessage = async (e) => {
 ## Siehe auch
 
 - [File System API](/de/docs/Web/API/File_System_API)
-- [The File System Access API: simplifying access to local files](https://developer.chrome.com/docs/capabilities/web-apis/file-system-access)
+- [Die File System Access API: vereinfachter Zugriff auf lokale Dateien](https://developer.chrome.com/docs/capabilities/web-apis/file-system-access)
