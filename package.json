@@ -49,7 +49,7 @@
     "yargs": "^18.2.1"
   },
   "devDependencies": {
-    "lefthook": "^2.3.2"
+    "lefthook": "^2.3.3"
   },
   "allowScripts": {
     "lefthook": true
