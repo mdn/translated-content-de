@@ -3,14 +3,14 @@ title: "Element: compositionend-Ereignis"
 short-title: compositionend
 slug: Web/API/Element/compositionend_event
 l10n:
-  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
+  sourceCommit: aa4d6053d745c3a81d5063da5bf0af388a9fa91c
 ---
 
 {{APIRef("UI Events")}}
 
-Das **`compositionend`**-Ereignis wird ausgelöst, wenn ein System zur Texteingabe, beispielsweise ein {{Glossary("input_method_editor", "Eingabemethoden-Editor")}}, die aktuelle Kompositionssitzung abschließt oder abbricht.
+Das **`compositionend`**-Ereignis wird ausgelöst, wenn ein Texteingabesystem wie ein {{Glossary("input_method_editor", "Eingabemethoden-Editor")}} die aktuelle Texteingabesitzung abschließt oder abbricht.
 
-Dieses Ereignis kann beispielsweise ausgelöst werden, nachdem eine Person die Eingabe eines chinesischen Schriftzeichens mit einem [Pinyin](https://en.wikipedia.org/wiki/Pinyin)-{{Glossary("Input_method_editor", "Eingabemethoden-Editor")}} abgeschlossen hat.
+Dieses Ereignis kann beispielsweise ausgelöst werden, nachdem eine Person die Eingabe eines chinesischen Zeichens mithilfe eines [Pinyin](https://en.wikipedia.org/wiki/Pinyin)-{{Glossary("Input_method_editor", "Eingabemethoden-Editors")}} abgeschlossen hat.
 
 ## Syntax
 
@@ -20,11 +20,8 @@ Verwenden Sie den Ereignisnamen in [`addEventListener()`](/de/docs/Web/API/Event
 addEventListener("compositionend", (event) => { })
 ```
 
-Alternativ können Sie ihn der [Event-Handler-Eigenschaft](/de/docs/Web/API/Document_Object_Model/Events#using_onevent_properties) der Schnittstelle zuweisen:
-
-```js-nolint
-oncompositionend = (event) => { }
-```
+> [!NOTE]
+> Für dieses Ereignis gibt es keine `oncompositionend`-Event-Handler-Eigenschaft.
 
 ## Ereignistyp
 

@@ -1,16 +1,16 @@
 ---
-title: "XRSystem: requestSession() Methode"
+title: "XRSystem: Methode requestSession()"
 short-title: requestSession()
 slug: Web/API/XRSystem/requestSession
 l10n:
-  sourceCommit: 75165f9f9bde9bce3093a0d9d908a239c519a9ce
+  sourceCommit: 278a25ce377afe73bfce1d83bfa03e48aacd3536
 ---
 
 {{APIRef("WebXR Device API")}}{{SeeCompatTable}}{{SecureContext_Header}}
 
-Die Methode **`requestSession()`** des **[`XRSystem`](/de/docs/Web/API/XRSystem)**-Interfaces gibt ein {{jsxref("Promise")}} zurück, das ein [`XRSession`](/de/docs/Web/API/XRSession)-Objekt liefert, mit dem Sie den angeforderten Typ einer WebXR-Sitzung verwalten können.
+Die Methode **`requestSession()`** der Schnittstelle **[`XRSystem`](/de/docs/Web/API/XRSystem)** gibt eine {{jsxref("Promise")}} zurück, die mit einem [`XRSession`](/de/docs/Web/API/XRSession)-Objekt erfüllt wird. Über dieses Objekt können Sie die angeforderte Art der WebXR-Sitzung verwalten.
 
-Während nur eine immersive VR-Sitzung gleichzeitig aktiv sein kann, können mehrere Inline-Sitzungen gleichzeitig laufen.
+Während jeweils nur eine immersive VR-Sitzung aktiv sein kann, können mehrere Inline-Sitzungen gleichzeitig laufen.
 
 ## Syntax
 
@@ -22,100 +22,86 @@ requestSession(mode, options)
 ### Parameter
 
 - `mode`
-  - : Ein {{jsxref("String")}}, der den XR-Sitzungsmodus definiert. Die unterstützten Modi sind:
-    - {{Experimental_Inline}} `immersive-ar`: Die Ausgabe der Sitzung hat exklusiven Zugriff auf das immersive Gerät,
-      aber der gerenderte Inhalt wird mit der realen Umgebung vermischt.
-      Der [`environmentBlendMode`](/de/docs/Web/API/XRSession/environmentBlendMode) der Sitzung zeigt die Methode an,
-      um den Inhalt miteinander zu verschmelzen.
-    - `immersive-vr`: Zeigt an, dass die gerenderte Sitzung mit einem immersiven XR-Gerät im VR-Modus angezeigt wird;
-      sie soll nicht überlagert oder in die Umgebung integriert werden.
-      Der [`environmentBlendMode`](/de/docs/Web/API/XRSession/environmentBlendMode) sollte, wenn möglich, `opaque` sein, kann aber `additive` sein, wenn die Hardware dies erfordert.
-    - `inline`: Die Ausgabe wird inline im Kontext eines Elements in einem Standard-HTML-Dokument präsentiert,
-      anstatt den gesamten visuellen Raum einzunehmen. Inline-Sitzungen können entweder im Mono- oder Stereo-Modus präsentiert werden
-      und verfügen möglicherweise oder möglicherweise nicht über ein Betrachter-Tracking. Inline-Sitzungen erfordern keine spezielle Hardware und sollten auf jedem {{Glossary("user_agent", "Benutzeragenten")}} verfügbar sein, der WebXR-API-Unterstützung bietet.
+  - : Ein {{jsxref("String")}}, der den Modus der XR-Sitzung festlegt. Folgende Modi werden unterstützt:
+    - {{Experimental_Inline}} `immersive-ar`: Die Ausgabe der Sitzung erhält exklusiven Zugriff auf das immersive Gerät, aber die gerenderten Inhalte werden mit der realen Umgebung überlagert. Die Eigenschaft [`environmentBlendMode`](/de/docs/Web/API/XRSession/environmentBlendMode) der Sitzung gibt an, wie die Inhalte miteinander kombiniert werden.
+    - `immersive-vr`: Gibt an, dass die gerenderte Sitzung auf einem immersiven XR-Gerät im VR-Modus angezeigt wird. Sie ist nicht dafür vorgesehen, die Umgebung zu überlagern oder in sie integriert zu werden. [`environmentBlendMode`](/de/docs/Web/API/XRSession/environmentBlendMode) sollte nach Möglichkeit `opaque` sein, kann aber `additive` sein, wenn die Hardware dies erfordert.
+    - `inline`: Die Ausgabe wird innerhalb eines Elements in einem gewöhnlichen HTML-Dokument angezeigt, statt den gesamten sichtbaren Bereich einzunehmen. Inline-Sitzungen können im Mono- oder Stereomodus dargestellt werden; eine Nachverfolgung der Betrachterposition kann verfügbar sein oder fehlen. Inline-Sitzungen erfordern keine spezielle Hardware und sollten in jedem {{Glossary("user_agent", "User-Agent")}} verfügbar sein, der die WebXR API unterstützt.
 
 - `options` {{Optional_Inline}}
-  - : Ein Objekt zur Konfiguration der [`XRSession`](/de/docs/Web/API/XRSession). Wenn keine Optionen angegeben sind, verwendet das Gerät eine Standardfunktionskonfiguration für alle Optionen.
-    - `requiredFeatures` {{Optional_Inline}}: Ein Array von Werten, die die zurückgegebene [`XRSession`](/de/docs/Web/API/XRSession) _unterstützen muss_. Siehe [Sitzungsmerkmale](#sitzungsmerkmale) unten.
-    - `optionalFeatures` {{Optional_Inline}}: Ein Array von Werten, die Merkmale identifizieren, die die zurückgegebene [`XRSession`](/de/docs/Web/API/XRSession) optional unterstützen kann. Siehe [Sitzungsmerkmale](#sitzungsmerkmale) unten.
-    - `domOverlay` {{Optional_Inline}}: Ein Objekt mit einer erforderlichen `root`-Eigenschaft, die das Overlay-Element spezifiziert, das dem Benutzer als Inhalt des DOM-Overlays angezeigt wird. Siehe das [Beispiel unten](#anfordern_einer_sitzung_mit_einem_dom-overlay).
-    - `depthSensing` {{Optional_Inline}}: Ein Objekt mit zwei erforderlichen Eigenschaften [`usagePreference`](/de/docs/Web/API/XRSession/depthUsage) und [`dataFormatPreference`](/de/docs/Web/API/XRSession/depthDataFormat), um zu konfigurieren, wie die Tiefenerfassung durchgeführt wird. Siehe das [Beispiel unten](#anfordern_einer_tiefenerfassungssitzung).
+  - : Ein Objekt zur Konfiguration der [`XRSession`](/de/docs/Web/API/XRSession). Wenn keine Optionen angegeben werden, verwendet das Gerät für alle Optionen eine Standardkonfiguration der Funktionen.
+    - `requiredFeatures` {{Optional_Inline}}: Ein Array mit Werten, die die zurückgegebene [`XRSession`](/de/docs/Web/API/XRSession) unterstützen _muss_. Siehe [Sitzungsfunktionen](#sitzungsfunktionen) weiter unten.
+    - `optionalFeatures` {{Optional_Inline}}: Ein Array mit Werten, die Funktionen bezeichnen, welche die zurückgegebene [`XRSession`](/de/docs/Web/API/XRSession) optional unterstützen kann. Siehe [Sitzungsfunktionen](#sitzungsfunktionen) weiter unten.
+    - `domOverlay` {{Optional_Inline}}: Ein Objekt mit der erforderlichen Eigenschaft `root`, die das Overlay-Element angibt, das Benutzern als Inhalt des DOM-Overlays angezeigt wird. Siehe das [Beispiel weiter unten](#eine_sitzung_mit_einem_dom-overlay_anfordern).
+    - `depthSensing` {{Optional_Inline}}: Ein Objekt mit den beiden erforderlichen Eigenschaften [`usagePreference`](/de/docs/Web/API/XRSession/depthUsage) und [`dataFormatPreference`](/de/docs/Web/API/XRSession/depthDataFormat), mit denen die Tiefenerfassung konfiguriert wird. Siehe das [Beispiel weiter unten](#eine_sitzung_mit_tiefenerfassung_anfordern).
 
 ### Rückgabewert
 
-Ein {{jsxref("Promise")}}, der mit einem [`XRSession`](/de/docs/Web/API/XRSession)-Objekt aufgelöst wird, wenn das Gerät und der Benutzeragent den angeforderten Modus und die Funktionen unterstützen.
+Eine {{jsxref("Promise")}}, die mit einem [`XRSession`](/de/docs/Web/API/XRSession)-Objekt erfüllt wird, wenn das Gerät und der User-Agent den angeforderten Modus und die angeforderten Funktionen unterstützen.
 
 ### Ausnahmen
 
-Diese Methode wirft keine echten Ausnahmen; stattdessen lehnt sie das zurückgegebene Promise ab,
-indem sie ein [`DOMException`](/de/docs/Web/API/DOMException) übergibt, dessen `name` eines der folgenden ist:
+Diese Methode löst keine Ausnahmen im eigentlichen Sinne aus. Stattdessen wird die zurückgegebene Promise mit einer [`DOMException`](/de/docs/Web/API/DOMException) zurückgewiesen, deren `name` einer der folgenden Werte ist:
 
 - `InvalidStateError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Zurückgegeben, wenn der angeforderte Sitzungsmodus `immersive-vr` ist, es jedoch bereits eine
-    immersive VR-Sitzung entweder gerade aktiv ist oder im Prozess des Einrichtens. Es
-    kann jeweils nur eine immersive VR-Sitzung geben.
+  - : Wird zurückgegeben, wenn als Sitzungsmodus `immersive-vr` angefordert wird, aber bereits eine immersive VR-Sitzung aktiv ist oder gerade eingerichtet wird. Es kann jeweils nur eine immersive VR-Sitzung geben.
 - `NotSupportedError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Zurückgegeben, wenn kein WebXR-kompatibles Gerät verfügbar ist oder das Gerät den
-    angegebenen `sessionMode` nicht unterstützt; dies kann auch ausgelöst werden, wenn eine der
-    _erforderlichen_ Optionen nicht unterstützt wird.
+  - : Wird zurückgegeben, wenn kein WebXR-kompatibles Gerät verfügbar ist oder das Gerät den angegebenen `sessionMode` nicht unterstützt. Dies kann auch geschehen, wenn eine der _erforderlichen_ Optionen nicht unterstützt wird.
 - `SecurityError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Zurückgegeben, wenn die Berechtigung zum Betreten des angegebenen XR-Modus verweigert wird. Dies kann aus mehreren Gründen passieren, welche detaillierter in [Berechtigungen und Sicherheit](/de/docs/Web/API/WebXR_Device_API/Permissions_and_security) erklärt werden.
+  - : Wird zurückgegeben, wenn die Berechtigung zum Aufrufen des angegebenen XR-Modus verweigert wird. Dafür kann es mehrere Gründe geben, die unter [Berechtigungen und Sicherheit](/de/docs/Web/API/WebXR_Device_API/Permissions_and_security) ausführlicher beschrieben werden.
 
-## Sitzungsmerkmale
+## Sitzungsfunktionen
 
-Die folgenden Sitzungsmerkmale und Referenzräume können angefordert werden, entweder als `optionalFeatures` oder `requiredFeatures`.
+Die folgenden Sitzungsfunktionen und Referenzräume können entweder als `optionalFeatures` oder als `requiredFeatures` angefordert werden. Die Arten von Referenzräumen werden im Abschnitt [Arten von Referenzräumen](/de/docs/Web/API/XRReferenceSpace#reference_space_types) auf der Seite zu [`XRReferenceSpace`](/de/docs/Web/API/XRReferenceSpace) ausführlicher beschrieben.
 
 - `anchors`
-  - : Aktiviert die Verwendung von [`XRAnchor`](/de/docs/Web/API/XRAnchor)-Objekten.
+  - : Ermöglicht die Verwendung von [`XRAnchor`](/de/docs/Web/API/XRAnchor)-Objekten.
 - `bounded-floor`
-  - : Ähnlich wie der Typ `local`, außer dass der Benutzer nicht erwartet wird, sich außerhalb eines vorgegebenen Bereichs zu bewegen, der durch den [`boundsGeometry`](/de/docs/Web/API/XRBoundedReferenceSpace/boundsGeometry) im zurückgegebenen Objekt gegeben ist.
+  - : Ermöglicht einen Referenzraum für raumfüllende Erlebnisse, bei denen sich Benutzer innerhalb eines festgelegten Bereichs bewegen können. Sein Ursprung liegt auf dem Boden.
 - `depth-sensing`
-  - : Ermöglichen die Fähigkeit, Tiefeninformationen mithilfe von [`XRDepthInformation`](/de/docs/Web/API/XRDepthInformation)-Objekten zu erhalten.
+  - : Ermöglicht das Abrufen von Tiefeninformationen mithilfe von [`XRDepthInformation`](/de/docs/Web/API/XRDepthInformation)-Objekten.
 - `dom-overlay`
-  - : Ermöglicht die Spezifikation eines DOM-Overlay-Elements, das dem Benutzer angezeigt wird.
+  - : Ermöglicht die Angabe eines DOM-Overlay-Elements, das Benutzern angezeigt wird.
 - `hand-tracking`
-  - : Ermöglicht Informationen über artikulierte Handposen von handbasierten Eingabegeräten (siehe [`XRHand`](/de/docs/Web/API/XRHand) und [`XRInputSource.hand`](/de/docs/Web/API/XRInputSource/hand)).
+  - : Ermöglicht Informationen zur Haltung einzelner Handgelenke von handbasierten Eingabecontrollern (siehe [`XRHand`](/de/docs/Web/API/XRHand) und [`XRInputSource.hand`](/de/docs/Web/API/XRInputSource/hand)).
 - `hit-test`
-  - : Aktiviert Treffertestfunktionen für das Ausführen von Treffertests gegen reale Geometrien.
+  - : Ermöglicht Hit-Tests gegenüber der Geometrie der realen Umgebung.
 - `layers`
-  - : Ermöglicht die Erstellung verschiedener Schichttypen (außer [`XRProjectionLayer`](/de/docs/Web/API/XRProjectionLayer)).
+  - : Ermöglicht das Erstellen verschiedener Ebenentypen neben [`XRProjectionLayer`](/de/docs/Web/API/XRProjectionLayer).
 - `light-estimation`
-  - : Ermöglicht die Schätzung der Umgebungslichtbedingungen mithilfe von [`XRLightEstimate`](/de/docs/Web/API/XRLightEstimate)-Objekten.
+  - : Ermöglicht das Schätzen der Lichtverhältnisse in der Umgebung mithilfe von [`XRLightEstimate`](/de/docs/Web/API/XRLightEstimate)-Objekten.
 - `local`
-  - : Aktiviert einen Trackingraum, dessen native Herkunft sich in der Nähe der Position des Betrachters befindet, zu dem die Sitzung erstellt wurde. Die genaue Position hängt von der zugrunde liegenden Plattform und Implementierung ab. Vom Benutzer wird nicht erwartet, dass er sich übermäßig weit von seinem Ausgangsstandort bewegt, und das Tracking ist für diesen Anwendungsfall optimiert.
+  - : Ermöglicht einen Referenzraum für Erlebnisse im Sitzen, bei denen Benutzer an einem Ort bleiben müssen. Diese Funktion ist für immersive Sitzungen immer aktiviert.
 - `local-floor`
-  - : Ähnlich wie der Typ `local`, außer dass die Startposition an einem sicheren Ort für den Betrachter platziert wird, wo der Wert der y-Achse am Boden null ist. Wenn diese Bodenhöhe nicht bekannt ist, schätzt der {{Glossary("user_agent", "Benutzeragent")}} die Bodenhöhe. Wenn die geschätzte Bodenhöhe nicht null ist, wird der Browser sie so runden, dass eine {{Glossary("Fingerprinting", "Fingerabdruckspeicherung")}} vermieden wird (wahrscheinlich auf den nächsten Zentimeter).
+  - : Ermöglicht einen Referenzraum für Erlebnisse im Stehen, bei denen Benutzer an einem Ort bleiben müssen. Sein Ursprung liegt auf dem Boden.
 - `secondary-views`
-  - : Ermöglicht [`XRView`](/de/docs/Web/API/XRView)-Objekte als sekundäre Ansichten. Dies kann für Erstbeobachter-Ansichten verwendet werden, die für die Videoaufnahme verwendet werden, oder "Quad-Ansichten", bei denen es zwei Ansichten pro Auge gibt, mit unterschiedlicher Auflösung und Sichtfeld.
+  - : Ermöglicht die Verwendung von [`XRView`](/de/docs/Web/API/XRView)-Objekten als sekundäre Ansichten. Dazu gehören etwa Beobachteransichten aus der Ich-Perspektive für Videoaufnahmen oder „Quad Views“ mit zwei Ansichten pro Auge, die unterschiedliche Auflösungen und Sichtfelder haben.
 - `unbounded`
-  - : Ermöglicht einen Trackingraum, der dem Benutzer die völlige Bewegungsfreiheit ermöglicht, möglicherweise über extrem große Entfernungen von seinem Ursprungspunkt. Der Betrachter wird überhaupt nicht verfolgt; das Tracking ist für Stabilität rings um die aktuelle Position des Benutzers optimiert, sodass die native Herkunft bei Bedarf driftet, um diesen Bedarf zu decken.
+  - : Ermöglicht einen Referenzraum für Erlebnisse, bei denen sich Benutzer frei in ihrer Umgebung bewegen können.
 - `viewer`
-  - : Ermöglicht einen Trackingraum, dessen native Herkunft die Position und Orientierung des Betrachters verfolgt.
+  - : Ermöglicht einen Referenzraum, dessen Ursprung der Position und Ausrichtung des Betrachters folgt. Diese Funktion ist immer aktiviert.
 
 ## Sicherheit
 
-Mehrere Sitzungsmerkmale und die verschiedenen Referenzräume haben Mindestanforderungen an Sicherheit und Privatsphäre, wie das Einholen der Benutzerzustimmung und/oder die Anforderung, dass die {{HTTPHeader("Permissions-Policy")}}: [`xr-spatial-tracking`](/de/docs/Web/HTTP/Reference/Headers/Permissions-Policy/xr-spatial-tracking) Direktive gesetzt wird. Siehe auch [Berechtigungen und Sicherheit](/de/docs/Web/API/WebXR_Device_API/Permissions_and_security) für weitere Details.
+Für mehrere Sitzungsfunktionen und die verschiedenen Referenzräume gelten Mindestanforderungen an Sicherheit und Datenschutz. Dazu gehören beispielsweise die Einwilligung der Benutzer und/oder die Festlegung der Direktive [`xr-spatial-tracking`](/de/docs/Web/HTTP/Reference/Headers/Permissions-Policy/xr-spatial-tracking) im {{HTTPHeader("Permissions-Policy")}}-Header. Weitere Informationen finden Sie unter [Berechtigungen und Sicherheit](/de/docs/Web/API/WebXR_Device_API/Permissions_and_security).
 
-| Sitzungsmerkmal | Anforderung der Benutzerzustimmung      | Erforderliche Berechtigungspolitik |
-| --------------- | --------------------------------------- | ---------------------------------- |
-| `bounded-floor` | Immer erforderlich                      | `xr-spatial-tracking`              |
-| `depth-sensing` | —                                       | `xr-spatial-tracking`              |
-| `hand-tracking` | Immer erforderlich                      | —                                  |
-| `hit-test`      | —                                       | `xr-spatial-tracking`              |
-| `local`         | Immer erforderlich bei Inline-Sitzungen | `xr-spatial-tracking`              |
-| `local-floor`   | Immer erforderlich                      | `xr-spatial-tracking`              |
-| `unbounded`     | Immer erforderlich                      | `xr-spatial-tracking`              |
-| `viewer`        | Immer erforderlich                      | —                                  |
+| Sitzungsfunktion | Erforderliche Einwilligung der Benutzer | Anforderung an die Berechtigungsrichtlinie |
+| ---------------- | --------------------------------------- | ------------------------------------------ |
+| `bounded-floor`  | Immer erforderlich                      | `xr-spatial-tracking`                      |
+| `depth-sensing`  | —                                       | `xr-spatial-tracking`                      |
+| `hand-tracking`  | Immer erforderlich                      | —                                          |
+| `hit-test`       | —                                       | `xr-spatial-tracking`                      |
+| `local`          | Für Inline-Sitzungen immer erforderlich | `xr-spatial-tracking`                      |
+| `local-floor`    | Immer erforderlich                      | `xr-spatial-tracking`                      |
+| `unbounded`      | Immer erforderlich                      | `xr-spatial-tracking`                      |
+| `viewer`         | Immer erforderlich                      | —                                          |
 
 Siehe auch [vorübergehende Benutzeraktivierung](/de/docs/Web/Security/Defenses/User_activation).
 
 ## Beispiele
 
-### Erstellen einer immersiven VR-Sitzung
+### Eine immersive VR-Sitzung erstellen
 
-Das folgende Beispiel ruft `requestSession()` auf und fordert eine
-`"immersive-vr"` Sitzung an. Wenn das {{jsxref("Promise")}} aufgelöst wird, wird eine
-Sitzung eingerichtet und die Animationsschleife gestartet.
+Im folgenden Beispiel wird `requestSession()` aufgerufen, um eine `"immersive-vr"`-Sitzung anzufordern. Wenn die {{jsxref("Promise")}} erfüllt wird, richtet der Code eine Sitzung ein und startet die Animationsschleife.
 
 ```js
 navigator.xr
@@ -134,10 +120,9 @@ navigator.xr
   });
 ```
 
-### Überprüfen der WebXR-Unterstützung und Verwenden eines Knopfes, um den VR-Modus zu starten
+### WebXR-Unterstützung prüfen und den VR-Modus über eine Schaltfläche starten
 
-Das folgende Beispiel zeigt, wie sowohl `isSessionSupported()` als auch
-`requestSession()` verwendet werden. Zuerst wird überprüft, ob WebXR verfügbar ist, indem die Existenz von [`navigator.xr`](/de/docs/Web/API/Navigator/xr) überprüft wird. Danach wird `isSessionSupported()` aufgerufen, wobei die gewünschte Sitzungsoption übergeben wird, bevor Steuerelemente zum Betreten von XR aktiviert werden. Das Hinzufügen von Steuerelementen ist ein notwendiger Schritt, da das Betreten von XR eine Benutzeraktion erfordert. Schließlich ruft die Methode `onButtonClicked()` `requestSession()` auf und verwendet dabei dieselbe Sitzungsoption, die an `isSessionSupported()` übergeben wurde.
+Das folgende Beispiel zeigt die Verwendung von `isSessionSupported()` und `requestSession()`. Zunächst wird geprüft, ob WebXR verfügbar ist, indem das Vorhandensein von [`navigator.xr`](/de/docs/Web/API/Navigator/xr) überprüft wird. Anschließend wird `isSessionSupported()` mit der gewünschten Sitzungsoption aufgerufen, bevor Bedienelemente zum Starten von XR aktiviert werden. Diese Bedienelemente sind erforderlich, da zum Starten von XR eine Benutzeraktion nötig ist. Schließlich ruft die Methode `onButtonClicked()` `requestSession()` mit derselben Sitzungsoption auf, die an `isSessionSupported()` übergeben wurde.
 
 ```js
 if (navigator.xr) {
@@ -168,9 +153,9 @@ function onButtonClicked() {
 }
 ```
 
-### Anfordern einer Sitzung mit erforderlichen Merkmalen
+### Eine Sitzung mit erforderlichen Funktionen anfordern
 
-Fordern Sie eine ungebundene Erfahrung an, bei der der Benutzer sich frei in seiner physischen Umgebung bewegen kann:
+Fordern Sie ein Erlebnis ohne räumliche Begrenzung an, bei dem sich Benutzer frei in ihrer physischen Umgebung bewegen können:
 
 ```js
 navigator.xr.requestSession("immersive-vr", {
@@ -178,7 +163,7 @@ navigator.xr.requestSession("immersive-vr", {
 });
 ```
 
-### Anfordern einer Sitzung mit einem DOM-Overlay
+### Eine Sitzung mit einem DOM-Overlay anfordern
 
 ```js
 navigator.xr.requestSession("immersive-ar", {
@@ -189,9 +174,9 @@ navigator.xr.requestSession("immersive-ar", {
 });
 ```
 
-### Anfordern einer Tiefenerfassungssitzung
+### Eine Sitzung mit Tiefenerfassung anfordern
 
-Hier kann der Aufrufer sowohl CPU- als auch GPU-optimierte Nutzung sowie sowohl "luminance-alpha"- als auch "float32"-Formate verarbeiten. Die Reihenfolge zeigt eine Präferenz für CPU und "luminance-alpha" an:
+Hier kann der aufrufende Code sowohl CPU- als auch GPU-optimierte Nutzung sowie die Formate „luminance-alpha“ und „float32“ verarbeiten. Die Reihenfolge gibt eine Präferenz für die CPU und „luminance-alpha“ an:
 
 ```js
 navigator.xr.requestSession("immersive-ar", {

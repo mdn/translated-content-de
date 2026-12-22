@@ -2,53 +2,57 @@
 title: XRReferenceSpace
 slug: Web/API/XRReferenceSpace
 l10n:
-  sourceCommit: 3e543cdfe8dddfb4774a64bf3decdcbab42a4111
+  sourceCommit: 278a25ce377afe73bfce1d83bfa03e48aacd3536
 ---
 
 {{APIRef("WebXR Device API")}}{{secureContext_header}}
 
-Das **`XRReferenceSpace`**-Interface der WebXR Device API beschreibt das Koordinatensystem für eine spezifische verfolgte Entität oder ein Objekt innerhalb der virtuellen Welt unter Verwendung eines bestimmten Verfolgungsverhaltens. Das Verfolgungsverhalten wird durch den ausgewählten [Referenzraumtyp](#referenzraumtypen) definiert. Es erweitert die Basisklasse [`XRSpace`](/de/docs/Web/API/XRSpace), indem es Unterstützung für mehrere verschiedene Verfolgungsverhalten hinzufügt sowie um einen neuen Referenzraum anzufordern, der die Versatztransformation zwischen dem verfolgten Objekt und einem anderen Ort in der Welt beschreibt.
-
-Alle Referenzräume - mit der alleinigen Ausnahme von begrenzten Referenzräumen - werden mithilfe des Typs `XRReferenceSpace` beschrieben. Begrenzte Räume werden als [`XRBoundedReferenceSpace`](/de/docs/Web/API/XRBoundedReferenceSpace)-Objekte implementiert. Diese sind spezielle Räume, die Ihnen erlauben, einen Bereich festzulegen, innerhalb dessen es "sicher" ist, sich zu bewegen. Für XR-Systeme, die es dem Nutzer erlauben, sich physisch zu bewegen, wie etwa solche, die Bewegungen mit einer realen Kamera verfolgen, definiert diese Grenze die Ränder des Bereichs, in dem sich der Nutzer bewegen kann, sei es aufgrund physischer Hindernisse oder aufgrund von Einschränkungen der XR-Hardware. Weitere Informationen zur Nutzung von Grenzen, um den Nutzer vor Kollisionen mit physischen und virtuellen Hindernissen zu schützen, finden Sie im Artikel [Verwendung von begrenzten Referenzräumen, um den Betrachter zu schützen](/de/docs/Web/API/WebXR_Device_API/Bounded_reference_spaces).
+Die Schnittstelle **`XRReferenceSpace`** der WebXR Device API beschreibt das Koordinatensystem einer bestimmten verfolgten Entität oder eines Objekts innerhalb der virtuellen Welt mit einem festgelegten Tracking-Verhalten. Das Tracking-Verhalten wird durch den [Referenzraumtyp](#referenzraumtypen) festgelegt, der beim Erstellen des Referenzraums an [`XRSession.requestReferenceSpace()`](/de/docs/Web/API/XRSession/requestReferenceSpace) übergeben wird.
 
 {{InheritanceDiagram}}
 
-## Instanz-Eigenschaften
+## Instanzeigenschaften
 
 _`XRReferenceSpace` erbt die Eigenschaften von [`EventTarget`](/de/docs/Web/API/EventTarget), definiert aber keine zusätzlichen Eigenschaften._
 
-## Instanz-Methoden
+## Instanzmethoden
 
-_`XRReferenceSpace` erbt auch Methoden von [`EventTarget`](/de/docs/Web/API/EventTarget) zusätzlich zu den folgenden Methoden._
+_`XRReferenceSpace` erbt außerdem Methoden von [`EventTarget`](/de/docs/Web/API/EventTarget) und definiert zusätzlich die folgende Methode._
 
 - [`getOffsetReferenceSpace()`](/de/docs/Web/API/XRReferenceSpace/getOffsetReferenceSpace)
-  - : Erstellt und gibt ein neues Referenzraumobjekt des gleichen Typs zurück, auf dem Sie die Methode aufrufen (also entweder `XRReferenceSpace` oder [`XRBoundedReferenceSpace`](/de/docs/Web/API/XRBoundedReferenceSpace)). Der neue Referenzraum kann verwendet werden, um ein Koordinatensystem von dem Referenzraum des Objekts, auf dem die Methode aufgerufen wird, in ein anderes Koordinatensystem zu transformieren. Dies ist nützlich zum Positionieren von Objekten beim Rendern und zum Ausführen der benötigten Transformationen, wenn die Position und/oder Ausrichtung des Betrachters im 3D-Raum geändert werden.
+  - : Erstellt einen neuen Referenzraum desselben Typs wie das Objekt, auf dem Sie die Methode aufrufen, und gibt ihn zurück (also entweder `XRReferenceSpace` oder [`XRBoundedReferenceSpace`](/de/docs/Web/API/XRBoundedReferenceSpace)). Mit dem neuen Referenzraum können Sie eine Koordinate aus dem Referenzraum des Objekts, auf dem die Methode aufgerufen wurde, in einen anderen Koordinatenraum transformieren. Das ist nützlich, um Objekte beim Rendern zu positionieren und die nötigen Transformationen vorzunehmen, wenn sich die Position und/oder Ausrichtung des Betrachters im 3D-Raum ändert.
 
 ## Ereignisse
 
 - [`reset`](/de/docs/Web/API/XRReferenceSpace/reset_event)
-  - : Das `reset`-Ereignis wird an ein `XRReferenceSpace`-Objekt gesendet, wenn der Browser eine Diskontinuität zwischen dem Ursprung des verfolgten Objekts und der Umgebung oder dem Standort des Nutzers erkennt. Dies kann zum Beispiel passieren, nachdem der Nutzer sein XR-Gerät neu kalibriert hat oder wenn das Gerät seinen Ursprung automatisch anpasst, nachdem das Tracking verloren und wiederhergestellt wurde.
+  - : Das Ereignis `reset` wird an ein `XRReferenceSpace`-Objekt gesendet, wenn der Browser einen sprunghaften Unterschied zwischen dem Ursprung des verfolgten Objekts und der Umgebung oder Position des Benutzers erkennt. Das kann beispielsweise passieren, nachdem der Benutzer sein XR-Gerät neu kalibriert hat oder das Gerät seinen Ursprung automatisch anpasst, nachdem es das Tracking verloren und wiederhergestellt hat.
 
-## Referenzraumtypen
+## Beschreibung
 
-Die Arten von Referenzräumen sind in der Tabelle unten aufgelistet, mit kurzen Informationen zu ihren Anwendungsfällen und welche Schnittstelle verwendet wird, um sie zu implementieren.
+`XRReferenceSpace` erweitert [`XRSpace`](/de/docs/Web/API/XRSpace) um Unterstützung für verschiedene Tracking-Verhaltensweisen und um die Methode [`getOffsetReferenceSpace()`](/de/docs/Web/API/XRReferenceSpace/getOffsetReferenceSpace), die einen neuen Referenzraum erstellt, dessen Ursprung relativ zu diesem Referenzraum verschoben oder gedreht ist.
+
+Begrenzte Referenzräume (Typ `bounded-floor`) werden durch [`XRBoundedReferenceSpace`](/de/docs/Web/API/XRBoundedReferenceSpace) dargestellt. Diese Schnittstelle erbt von `XRReferenceSpace` und ergänzt die Begrenzung des Bereichs, in dem sich der Benutzer bewegen kann. Weitere Informationen finden Sie unter [Begrenzte Referenzräume verwenden](/de/docs/Web/API/WebXR_Device_API/Bounded_reference_spaces).
+
+Der Ursprung jedes `XRReferenceSpace` ist immer so konfiguriert, dass +X nach rechts, +Y nach oben und +Z nach hinten zum Benutzer zeigt.
+
+### Referenzraumtypen
+
+Die folgende Liste beschreibt die einzelnen Referenzraumtypen, ihre Anwendungsfälle und die Schnittstelle, die sie implementiert.
 
 - `bounded-floor`
-  - : Ein [`XRBoundedReferenceSpace`](/de/docs/Web/API/XRBoundedReferenceSpace), der dem `local`-Typ ähnlich ist, außer dass der Nutzer nicht erwartet wird, sich außerhalb eines vorgegebenen Bereichs zu bewegen, der durch die [`boundsGeometry`](/de/docs/Web/API/XRBoundedReferenceSpace/boundsGeometry) im zurückgegebenen Objekt angegeben wird.
+  - : Ein [`XRBoundedReferenceSpace`](/de/docs/Web/API/XRBoundedReferenceSpace) für Erlebnisse im Raummaßstab, etwa eine Mal-App oder ein Tanzspiel, bei denen sich der Benutzer innerhalb eines festgelegten Bereichs bewegen kann. Der Ursprung liegt auf dem Boden, üblicherweise nahe der Mitte des Bereichs, und die y-Koordinate beträgt auf Bodenhöhe 0. Die Eigenschaft [`boundsGeometry`](/de/docs/Web/API/XRBoundedReferenceSpace/boundsGeometry) beschreibt die Begrenzung des Bereichs. So können Sie Inhalte, die der Benutzer erreichen muss, innerhalb dieser Begrenzung halten.
 - `local`
-  - : Ein `XRReferenceSpace`-Verfolgungsraum, dessen nativer Ursprung sich nahe der Position des Nutzers befindet zu dem Zeitpunkt, zu dem die Sitzung erstellt wurde. Die genaue Position hängt von der zugrunde liegenden Plattform und Implementierung ab. Der Nutzer wird nicht erwartet, sich wesentlich über seine Ausgangsposition hinaus zu bewegen, und das Tracking ist für diesen Anwendungsfall optimiert. Für Geräte mit sechs Freiheitsgraden (6DoF) Tracking versucht der `local`-Referenzraum, den Ursprung stabil in Bezug auf die Umgebung zu halten.
+  - : Ein `XRReferenceSpace` für Erlebnisse im Sitzen, etwa einen immersiven Videoplayer oder einen Rennsimulator, bei denen der Benutzer an einer Stelle bleiben muss, sich aber drehen oder zur Seite lehnen kann. Der Ursprung liegt bei der Erstellung des Referenzraums nahe der Position des Betrachters; seine genaue Position und Ausrichtung hängen vom Gerät und der Plattform ab. Sie können nicht davon ausgehen, dass y = 0 einer bestimmten Höhe entspricht, der Ursprung liegt aber normalerweise etwa auf Augenhöhe des Betrachters. Wenn der Benutzer seine Ansicht neu zentriert, verschiebt sich der Ursprung üblicherweise an die aktuelle Position des Betrachters, einschließlich ihrer Höhe (wenn der Benutzer also in die Hocke geht und dann neu zentriert, bewegen sich virtuelle Inhalte mit ihm nach unten). Dabei wird ein [`reset`](/de/docs/Web/API/XRReferenceSpace/reset_event)-Ereignis ausgelöst.
 - `local-floor`
-  - : Ein `XRReferenceSpace`, der dem `local`-Typ ähnelt, außer dass die Ausgangsposition an einem sicheren Ort für den Nutzer platziert wird, wobei der Wert der y-Achse bei 0 auf Bodenebene liegt. Wenn diese Bodenebene nicht bekannt ist, wird der {{Glossary("user_agent", "Benutzeragent")}} die Bodenebene schätzen. Wenn die geschätzte Bodenebene ungleich null ist, wird erwartet, dass der Browser sie in einer Weise aufrundet, die {{Glossary("Fingerprinting", "Fingerprinting")}} vermeidet (wahrscheinlich auf den nächsten Zentimeter).
+  - : Ein `XRReferenceSpace` für Erlebnisse im Stehen, etwa ein Actionspiel, bei dem der Benutzer an einer Stelle bleiben muss, sich aber drehen, zur Seite lehnen, ducken oder ausweichen kann. Der Ursprung liegt an einem Punkt auf dem Boden, an dem der Benutzer stehen kann, beispielsweise direkt unter der Ausgangsposition des Betrachters. Die y-Koordinate beträgt auf Bodenhöhe 0. Wenn der Benutzer seine Ansicht neu zentriert, kann sich der Ursprung zu einem anderen Punkt auf dem Boden verschieben und in eine andere Richtung weisen. Er bleibt jedoch auf Bodenhöhe (sodass virtuelle Inhalte in derselben Höhe über dem tatsächlichen Boden bleiben). Dabei wird ein [`reset`](/de/docs/Web/API/XRReferenceSpace/reset_event)-Ereignis ausgelöst. Wenn die Bodenhöhe unbekannt ist, schätzt der {{Glossary("user_agent", "User Agent")}} sie. Ist die Schätzung kein fester Standardwert, wird sie gerundet, um {{Glossary("Fingerprinting", "Fingerprinting")}} zu erschweren.
 - `unbounded`
-  - : Ein `XRReferenceSpace`-Verfolgungsraum, der dem Nutzer völlige Bewegungsfreiheit erlaubt, möglicherweise über extrem lange Distanzen von ihrem Ursprungspunkt. Der Betrachter wird überhaupt nicht verfolgt; das Tracking wird für Stabilität um die aktuelle Position des Nutzers optimiert, daher kann der native Ursprung nach Bedarf driften, um diesem Bedarf gerecht zu werden.
+  - : Ein `XRReferenceSpace` für Erlebnisse wie einen Rundgang über ein Campusgelände oder die Vorschau einer Hausrenovierung, bei denen sich der Benutzer frei in seiner Umgebung bewegen kann. Der Ursprung liegt bei der Erstellung des Referenzraums nahe der Position des Betrachters. Es gibt keine Bodenhöhe, da der Benutzer Treppen oder Hügel hinauf- oder hinuntergehen kann. Das Tracking ist auf Stabilität in der Nähe der aktuellen Position des Benutzers optimiert. Deshalb kann der Ursprung im Laufe der Zeit von seinem Ausgangspunkt in der realen Welt abdriften. Inhalte, die in diesem Raum positioniert sind, können sich dadurch relativ zur realen Welt leicht verschieben. Dabei wird kein [`reset`](/de/docs/Web/API/XRReferenceSpace/reset_event)-Ereignis ausgelöst. Um Inhalte an einer Position in der realen Welt zu fixieren, verknüpfen Sie sie mit einem [`XRAnchor`](/de/docs/Web/API/XRAnchor).
 - `viewer`
-  - : Ein `XRReferenceSpace`-Verfolgungsraum, dessen nativer Ursprung die Position und Ausrichtung des Betrachters verfolgt. Dies wird für Umgebungen verwendet, in denen sich der Nutzer physisch bewegen kann und wird von allen Instanzen von [`XRSession`](/de/docs/Web/API/XRSession) unterstützt, sowohl immersiv als auch inline, obwohl es für Inline-Sitzungen am nützlichsten ist. Es ist besonders nützlich, um die Entfernung zwischen dem Betrachter und einer Eingabe zu bestimmen oder beim Arbeiten mit Versatzräumen. Andernfalls wird typischerweise einer der anderen Referenzraumtypen häufiger verwendet.
+  - : Ein `XRReferenceSpace`, dessen nativer Ursprung der Position und Ausrichtung des Betrachters folgt. Dieser Typ wird für Umgebungen verwendet, in denen sich der Benutzer physisch bewegen kann. Er wird von allen [`XRSession`](/de/docs/Web/API/XRSession)-Instanzen unterstützt, sowohl von immersiven als auch von Inline-Sessions, ist aber besonders für Inline-Sessions nützlich. Er eignet sich insbesondere dazu, den Abstand zwischen dem Betrachter und einer Eingabequelle zu bestimmen oder mit versetzten Referenzräumen zu arbeiten. Ansonsten wird üblicherweise häufiger einer der anderen Referenzraumtypen verwendet.
 
-## Nutzungshinweise
+### Einen XRReferenceSpace erstellen
 
-### Erstellen eines XRReferenceSpace
-
-Es gibt zwei Situationen, in denen Sie ein `XRReferenceSpace` erhalten müssen. Die erste ist, wenn Sie Ihre Szene einrichten und einen Referenzraum benötigen, um für die Dauer der [`XRSession`](/de/docs/Web/API/XRSession) den Standpunkt des Benutzers auf die Welt darzustellen. Um dies zu tun, rufen Sie die Methode [`requestReferenceSpace()`](/de/docs/Web/API/XRSession/requestReferenceSpace) der [`XRSession`](/de/docs/Web/API/XRSession) auf und geben Sie den Referenzraumtyp an, den Sie erhalten möchten.
+Es gibt zwei Situationen, in denen Sie einen `XRReferenceSpace` benötigen. Die erste tritt beim Einrichten Ihrer Szene auf: Sie benötigen einen Referenzraum, der für die Dauer der [`XRSession`](/de/docs/Web/API/XRSession) die Sicht des Benutzers auf die Welt repräsentiert. Rufen Sie dazu die Methode [`requestReferenceSpace()`](/de/docs/Web/API/XRSession/requestReferenceSpace) von [`XRSession`](/de/docs/Web/API/XRSession) auf und geben Sie den gewünschten Referenzraumtyp an.
 
 ```js
 xrSession.requestReferenceSpace("local").then((refSpace) => {
@@ -57,9 +61,11 @@ xrSession.requestReferenceSpace("local").then((refSpace) => {
 });
 ```
 
-Die andere Situation, in der Sie möglicherweise einen neuen Referenzraum benötigen, ist, wenn Sie den Ursprung an eine neue Position verschieben müssen; dies wird häufig getan, zum Beispiel, wenn Ihr Projekt dem Nutzer erlaubt, sich mit Eingabegeräten wie Tastatur, Maus, Touchpad oder Spielsteuerungen, die nicht über das XR-Gerät verbunden sind, durch die Umgebung zu bewegen. Da der Ursprung typischerweise der Standort des Nutzers im Raum ist, müssen Sie den Ursprung ändern, um deren Bewegungen und Orientierungsänderungen widerzuspiegeln.
+Der Typ muss für die Session aktiviert sein. Andernfalls lehnt `requestReferenceSpace()` den Aufruf mit einem `NotSupportedError` ab. Der Typ `viewer` ist immer aktiviert; `local` ist für immersive Sessions aktiviert. Wenn Sie einen anderen Typ oder `local` in einer Inline-Session verwenden möchten, führen Sie ihn beim Erstellen der Session mit [`XRSystem.requestSession()`](/de/docs/Web/API/XRSystem/requestSession) in den Optionen `requiredFeatures` oder `optionalFeatures` auf. Das Gerät muss den Typ ebenfalls unterstützen. `bounded-floor` und `unbounded` sind nur in immersiven Sessions verfügbar.
 
-Um die Ansicht des Nutzers auf die Welt zu bewegen oder zu drehen, müssen Sie das `XRReferenceSpace`, das diesen Blickwinkel darstellt, ändern. `XRReferenceSpace` ist jedoch unveränderlich, daher müssen Sie stattdessen einen neuen Referenzraum erstellen, der den geänderten Blickwinkel darstellt. Dies ist leicht mit der Methode [`getOffsetReferenceSpace()`](/de/docs/Web/API/XRReferenceSpace/getOffsetReferenceSpace) zu erreichen.
+Die zweite Situation, in der Sie möglicherweise einen neuen Referenzraum benötigen, ist das Verschieben des Ursprungs an eine neue Position. Das ist beispielsweise häufig erforderlich, wenn Benutzer sich in Ihrem Projekt mithilfe von Eingabegeräten wie Tastatur, Maus, Touchpad oder Gamecontroller durch die Umgebung bewegen können, die nicht über das XR-Gerät verbunden sind. Bewegungen, die mit diesen Eingabegeräten ausgeführt werden, werden vom XR-Gerät nicht verfolgt. Daher müssen Sie den Ursprung selbst entsprechend verschieben und auch etwaige Änderungen der Ausrichtung berücksichtigen.
+
+Um die Sicht des Benutzers auf die Welt zu verschieben oder zu drehen, müssen Sie den `XRReferenceSpace` ändern, der diese Sicht repräsentiert. `XRReferenceSpace` ist jedoch unveränderlich. Deshalb müssen Sie stattdessen einen neuen Referenzraum erstellen, der die geänderte Sicht repräsentiert. Das geht einfach mit der Methode [`getOffsetReferenceSpace()`](/de/docs/Web/API/XRReferenceSpace/getOffsetReferenceSpace).
 
 ```js
 let offsetTransform = new XRRigidTransform(
@@ -69,11 +75,7 @@ let offsetTransform = new XRRigidTransform(
 xrReferenceSpace = xrReferenceSpace.getOffsetReferenceSpace(offsetTransform);
 ```
 
-Dies ersetzt das `XRReferenceSpace` durch ein neues, dessen Ursprung und Ausrichtung angepasst sind, um den neuen Ursprung bei (2, 0, 1) relativ zum aktuellen Ursprung zu platzieren und rotiert mit einem Einheit-{{Glossary("quaternion", "Quaternion")}}, das den Raum so orientiert, dass der Betrachter relativ zur vorherigen Weltorientierung nach oben schaut.
-
-### Geometrie
-
-Der native Ursprung eines `XRReferenceSpace` wird immer so konfiguriert, dass +X als rechts, +Y als aufwärts und +Z als "rückwärts" oder in Richtung des Nutzers betrachtet wird.
+Dadurch wird der `XRReferenceSpace` durch einen neuen ersetzt, dessen Ursprung relativ zum bisherigen Ursprung bei (2, 0, 1) liegt. Die Ausrichtung wird durch ein Einheits-{{Glossary("quaternion", "Quaternion")}} angegeben. `{ x: 0, y: 0, z: 0, w: 1 }` bedeutet keine Drehung; der neue Referenzraum weist also in dieselbe Richtung wie der alte.
 
 ## Spezifikationen
 
@@ -87,7 +89,7 @@ Der native Ursprung eines `XRReferenceSpace` wird immer so konfiguriert, dass +X
 
 - [Grundlagen von WebXR](/de/docs/Web/API/WebXR_Device_API/Fundamentals)
 - [Geometrie und Referenzräume in WebXR](/de/docs/Web/API/WebXR_Device_API/Geometry)
-- [Ansichtspunkte und Betrachter: Kameras in WebXR simulieren](/de/docs/Web/API/WebXR_Device_API/Cameras)
-- [Mathematik mit Matrizen für das Web](/de/docs/Web/API/WebGL_API/Matrix_math_for_the_web)
-- [Bewegung, Orientierung und Bewegungsabläufe](/de/docs/Web/API/WebXR_Device_API/Movement_and_motion)
-- [Verwendung von begrenzten Referenzräumen, um den Nutzer zu schützen](/de/docs/Web/API/WebXR_Device_API/Bounded_reference_spaces)
+- [Blickpunkte und Betrachter: Kameras in WebXR simulieren](/de/docs/Web/API/WebXR_Device_API/Cameras)
+- [Matrixberechnungen für das Web](/de/docs/Web/API/WebGL_API/Matrix_math_for_the_web)
+- [Bewegung, Ausrichtung und Bewegungsabläufe](/de/docs/Web/API/WebXR_Device_API/Movement_and_motion)
+- [Begrenzte Referenzräume verwenden](/de/docs/Web/API/WebXR_Device_API/Bounded_reference_spaces)

@@ -3,14 +3,14 @@ title: "Element: compositionstart-Ereignis"
 short-title: compositionstart
 slug: Web/API/Element/compositionstart_event
 l10n:
-  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
+  sourceCommit: aa4d6053d745c3a81d5063da5bf0af388a9fa91c
 ---
 
 {{APIRef("UI Events")}}
 
 Das **`compositionstart`**-Ereignis wird ausgelöst, wenn ein Texteingabesystem wie ein {{Glossary("input_method_editor", "Eingabemethoden-Editor")}} eine neue Kompositionssitzung beginnt.
 
-Dieses Ereignis kann beispielsweise ausgelöst werden, wenn eine Person beginnt, ein chinesisches Schriftzeichen mithilfe eines [Pinyin](https://en.wikipedia.org/wiki/Pinyin)-{{Glossary("Input_method_editor", "Eingabemethoden-Editors")}} einzugeben.
+Dieses Ereignis kann beispielsweise ausgelöst werden, wenn ein Benutzer beginnt, mithilfe eines [Pinyin](https://en.wikipedia.org/wiki/Pinyin)-{{Glossary("Input_method_editor", "Eingabemethoden-Editors")}} ein chinesisches Zeichen einzugeben.
 
 ## Syntax
 
@@ -20,11 +20,8 @@ Verwenden Sie den Ereignisnamen in [`addEventListener()`](/de/docs/Web/API/Event
 addEventListener("compositionstart", (event) => { })
 ```
 
-Alternativ können Sie ihn der [Event-Handler-Eigenschaft](/de/docs/Web/API/Document_Object_Model/Events#using_onevent_properties) der Schnittstelle zuweisen:
-
-```js-nolint
-oncompositionstart = (event) => { }
-```
+> [!NOTE]
+> Für dieses Ereignis gibt es keine `oncompositionstart`-Event-Handler-Eigenschaft.
 
 ## Ereignistyp
 

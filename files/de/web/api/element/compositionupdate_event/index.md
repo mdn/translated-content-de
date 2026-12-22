@@ -3,14 +3,14 @@ title: "Element: compositionupdate-Ereignis"
 short-title: compositionupdate
 slug: Web/API/Element/compositionupdate_event
 l10n:
-  sourceCommit: 195b87dbb0e63aab27700b606fc96c4cd7982f64
+  sourceCommit: aa4d6053d745c3a81d5063da5bf0af388a9fa91c
 ---
 
 {{APIRef("UI Events")}}
 
-Das **`compositionupdate`**-Ereignis wird ausgelöst, wenn im Rahmen einer Texteingabesitzung ein neues Zeichen empfangen wird. Die Sitzung wird von einem Texteingabesystem wie einem {{Glossary("input_method_editor", "Input Method Editor")}} gesteuert.
+Das Ereignis **`compositionupdate`** wird ausgelöst, wenn im Rahmen einer Texteingabesitzung, die von einem Texteingabesystem wie einem {{Glossary("input_method_editor", "Input Method Editor")}} gesteuert wird, ein neues Zeichen eingegeben wird.
 
-Dieses Ereignis kann beispielsweise ausgelöst werden, während eine Person mithilfe eines [Pinyin](https://en.wikipedia.org/wiki/Pinyin)-{{Glossary("Input_method_editor", "Input Method Editors")}} ein chinesisches Zeichen eingibt.
+Dieses Ereignis kann beispielsweise ausgelöst werden, während eine Person mithilfe eines [Pinyin](https://en.wikipedia.org/wiki/Pinyin)-{{Glossary("Input_method_editor", "Input Method Editors")}} ein chinesisches Schriftzeichen eingibt.
 
 ## Syntax
 
@@ -20,11 +20,8 @@ Verwenden Sie den Ereignisnamen in [`addEventListener()`](/de/docs/Web/API/Event
 addEventListener("compositionupdate", (event) => { })
 ```
 
-Alternativ können Sie ihn der [Event-Handler-Eigenschaft](/de/docs/Web/API/Document_Object_Model/Events#using_onevent_properties) der Schnittstelle zuweisen:
-
-```js-nolint
-oncompositionupdate = (event) => { }
-```
+> [!NOTE]
+> Für dieses Ereignis gibt es keine Event-Handler-Eigenschaft `oncompositionupdate`.
 
 ## Ereignistyp
 
@@ -138,4 +135,4 @@ inputElement.addEventListener("compositionend", handleEvent);
 
 ## Siehe auch
 
-- Verwandte Ereignisse: [`compositionstart`](/de/docs/Web/API/Element/compositionstart_event), [`compositionend`](/de/docs/Web/API/Element/compositionend_event).
+- Zugehörige Ereignisse: [`compositionstart`](/de/docs/Web/API/Element/compositionstart_event), [`compositionend`](/de/docs/Web/API/Element/compositionend_event).
