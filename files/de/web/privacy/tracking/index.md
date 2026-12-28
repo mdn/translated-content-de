@@ -2,251 +2,251 @@
 title: Tracking
 slug: Web/Privacy/Tracking
 l10n:
-  sourceCommit: 3e7da1d2a751f3295e23ba1f394eea58da14a189
+  sourceCommit: db8bd6d72258b5879def624f7198c23ba5a3d9b2
 ---
 
-**Tracking** bezeichnet das Sammeln und Verknüpfen von Informationen über die Aktivitäten einer Person auf mehreren Websites. Dadurch kann ein Tracker ein Profil erstellen, das zahlreiche persönliche Informationen enthalten oder Rückschlüsse darauf ermöglichen kann.
+**Tracking** bezeichnet das Sammeln und Verknüpfen von Informationen über die Aktivitäten einer Person auf mehreren Websites. Dadurch kann ein Tracker ein Profil dieser Person erstellen, das zahlreiche personenbezogene Informationen enthalten oder Rückschlüsse darauf ermöglichen kann.
 
-Ein Grund für Tracking ist, dass der Browserverlauf einer Person insbesondere für die Werbebranche wertvoll ist: Er ermöglicht es, Werbung gezielt auf ihre Interessen auszurichten. Das kann die Privatsphäre erheblich verletzen, denn der Browserverlauf kann sensible Einzelheiten über Aktivitäten, Überzeugungen und Beziehungen offenlegen. Solche Informationen werden häufig ohne Wissen oder Einwilligung der betroffenen Person gesammelt und an Dritte weitergegeben. Deshalb versuchen Browser und Browser-Erweiterungen, Websites daran zu hindern, Nutzer zu verfolgen.
+Ein Grund für Tracking ist, dass der Browserverlauf einer Person wertvoll ist, insbesondere für die Werbebranche: Er ermöglicht es, Werbung gezielt auf die Interessen dieser Person abzustimmen. Das kann die Privatsphäre erheblich beeinträchtigen. Browserverläufe können sensible Einzelheiten über Aktivitäten, Überzeugungen und Beziehungen offenlegen. Solche Informationen werden häufig ohne Wissen oder Einwilligung der betroffenen Person gesammelt und an Dritte weitergegeben. Deshalb versuchen Browser und Browser-Erweiterungen, das Tracking von Nutzern durch Websites zu verhindern.
 
 In der ersten Hälfte dieses Leitfadens betrachten wir die wichtigsten Methoden von Trackern:
 
-- [Zustandsbehaftetes Tracking](#zustandsbehaftetes_tracking): Die clientseitige Komponente des Trackers speichert eine Kennung für die Person und sendet sie an den Server des Trackers, wenn die Person eine erfasste Seite besucht.
+- [Zustandsbehaftetes Tracking](#zustandsbehaftetes_tracking): Der clientseitige Teil des Trackers speichert eine Kennung für die Person und sendet sie an den Server des Trackers, wenn die Person eine erfasste Seite besucht.
 
-- [Fingerprinting](#fingerprinting): Ähnlich wie beim zustandsbehafteten Tracking wird eine Kennung verwendet. Statt sie zu speichern, leitet der Tracker sie jedoch aus charakteristischen Merkmalen der Umgebung der Person ab.
+- [Fingerprinting](#fingerprinting): Ähnlich wie beim zustandsbehafteten Tracking wird eine Kennung verwendet. Statt sie zu speichern, leitet der Tracker sie jedoch aus unterscheidbaren Merkmalen der Umgebung der Person ab.
 
-- [Navigationsbasiertes Tracking](#navigationsbasiertes_tracking): Bei einer Navigation wird eine Nutzerkennung von der verlinkenden Website an die Zielwebsite übertragen, beispielsweise über einen URL-Parameter.
+- [Navigationsbasiertes Tracking](#navigationsbasiertes_tracking): Eine Navigation wird genutzt, um eine Nutzerkennung von der verlinkenden Website an das Ziel zu übertragen, beispielsweise über einen URL-Parameter.
 
-- [Bounce-Tracking](#bounce-tracking): Eine Variante des navigationsbasierten Trackings, bei der eine Navigation zunächst zu einem Drittanbieter-Tracker führt, bevor sie zum beabsichtigten Ziel weitergeleitet wird.
+- [Bounce-Tracking](#bounce-tracking): Eine Variante des navigationsbasierten Trackings, bei der die Navigation zunächst zu einem Tracker eines Drittanbieters führt und erst danach zum beabsichtigten Ziel weitergeleitet wird.
 
-In der zweiten Hälfte betrachten wir die [Schutzmaßnahmen](#anti-tracking), die Browser gegen Tracker implementiert haben.
+In der zweiten Hälfte betrachten wir die [Schutzmaßnahmen](#schutz_vor_tracking), die Browser zum Schutz vor Trackern implementiert haben.
 
 ## Zustandsbehaftetes Tracking
 
-Beim _zustandsbehafteten Tracking_ besteht der Tracker aus einem Server, der Informationen über verfolgte Personen verwaltet, und einer Clientkomponente. Diese ist in zahlreiche Webseiten eingebettet, die eine Person besuchen könnte.
+Beim _zustandsbehafteten Tracking_ besteht der Tracker aus einem Server, der Informationen über erfasste Personen verwaltet, und einer Client-Komponente. Diese ist in zahlreiche Webseiten eingebettet, die eine Person möglicherweise besucht.
 
-Für den Tracker gibt es meist einen guten Grund, andere Websites zum Einbetten seiner Clientkomponente zu bewegen. Beispielsweise könnte er eine Social-Media-Website betreiben und kleine clientseitige Komponenten bereitstellen, mit denen andere Websites das Teilen ihrer Seiten auf einem Social-Media-Profil ermöglichen.
+Der Tracker hat in der Regel einen guten Grund, andere Websites zum Einbetten seines Clients zu bewegen. Beispielsweise könnte er eine Social-Media-Website betreiben und kleine clientseitige Komponenten bereitstellen, mit denen andere Websites ihren Besuchern ermöglichen, die einbettende Seite in ihrem Social-Media-Profil zu teilen.
 
-Die eingebettete Clientkomponente speichert eine Kennung für die Person im clientseitigen Speicher des Browsers. Immer wenn die Person eine Seite lädt, in die die Komponente eingebettet ist, sendet diese die Kennung an den Server. Der Server fügt die Seite daraufhin der Liste der Seiten hinzu, die mit dieser Person verknüpft sind.
+Der eingebettete Client speichert im clientseitigen Speicher des Browsers eine Kennung für die Person. Jedes Mal, wenn diese eine Seite lädt, in die der Client eingebettet ist, sendet der Client die Kennung an den Server. Dieser fügt die Seite der Liste der mit dieser Person verknüpften Seiten hinzu.
 
-![Zwei Seiten, cat-videos.example und yak-videos.example, betten jeweils eine Tracker-Clientkomponente ein. Beide Komponenten lesen die Nutzerkennung 123456 aus dem Tracker-Speicher des Browsers und melden den Besuch an den Tracker-Server, der beide Seiten unter dieser Kennung erfasst.](stateful-tracking.svg)
+![Zwei Seiten, cat-videos.example und yak-videos.example, betten jeweils einen Tracker-Client ein. Jeder Client liest die Nutzerkennung 123456 aus dem Tracker-Speicher des Browsers und meldet den Besuch an den Tracker-Server, der beide Seiten dieser Kennung zuordnet.](stateful-tracking.svg)
 
-In dieser Architektur ist die eingebettete Clientkomponente eine _Drittanbieterressource_. Im nächsten Abschnitt betrachten wir den Unterschied zwischen Erst- und Drittanbietern genauer.
+In dieser Architektur ist die eingebettete Client-Komponente eine _Drittanbieterressource_. Im nächsten Abschnitt betrachten wir den Unterschied zwischen Erst- und Drittanbietern genauer.
 
 ### Erst- und Drittanbieter
 
-Wenn eine Person eine Website besucht, zeigt die Adressleiste des Browsers den Namen der {{Glossary("site", "Website")}} an. Auch der Inhalt der Website macht deutlich, mit wem die Person interagiert. Alle von dieser Website bereitgestellten Ressourcen – darunter Dokumente, Skripte, Stylesheets und Bilder – sind _Erstanbieterressourcen_. Ressourcen, die von einer anderen Website bereitgestellt werden, sind _Drittanbieterressourcen_.
+Wenn eine Person eine Website besucht, zeigt die Adressleiste des Browsers den Namen der {{Glossary("site", "Site")}} an. Auch der Inhalt der Site macht deutlich, mit wem die Person interagiert. Alle von dieser Site bereitgestellten Ressourcen – darunter Dokumente, Skripte, Stylesheets und Bilder – sind _Erstanbieterressourcen_. Ressourcen, die von einer anderen Site bereitgestellt werden, sind _Drittanbieterressourcen_.
 
 Häufige Beispiele für Drittanbieterressourcen sind:
 
-- Unterressourcen wie Skripte oder Bilder, die beispielsweise mithilfe von {{htmlelement("script")}}- oder {{htmlelement("img")}}-Tags in das Dokument des Erstanbieters geladen, aber von einer anderen Website bereitgestellt werden.
+- Unterressourcen wie Skripte oder Bilder, die beispielsweise über {{htmlelement("script")}}- oder {{htmlelement("img")}}-Tags in das Dokument des Erstanbieters geladen, aber von einer anderen Site bereitgestellt werden.
 
-- Ein separates Dokument mit eigenen Unterressourcen, das von einer anderen Website bereitgestellt und innerhalb eines {{htmlelement("iframe")}} in das Dokument des Erstanbieters eingebettet wird. In diesem Fall wird das Drittanbieterdokument in einem eigenen Kontext geladen, der gemäß den Regeln der [Same-Origin-Policy](/de/docs/Web/Security/Defenses/Same-origin_policy) vom Erstanbieter isoliert ist.
+- Ein separates Dokument mit eigenen Unterressourcen, das von einer anderen Site bereitgestellt und über ein {{htmlelement("iframe")}} in das Dokument des Erstanbieters eingebettet wird. In diesem Fall wird das Drittanbieterdokument in einem eigenen Kontext geladen, der gemäß der [Same-Origin-Policy](/de/docs/Web/Security/Defenses/Same-origin_policy) vom Erstanbieter isoliert ist.
 
-![Eine Seite auf cat-videos.example lädt Erstanbieterressourcen (script.js und img.png) von ihrer eigenen Website und Drittanbieterressourcen (einen iframe, ein Skript und ein Bild) von tracker.example.](first-and-third-party.svg)
+![Eine Seite auf cat-videos.example lädt Erstanbieterressourcen (script.js und img.png) von der eigenen Site sowie Drittanbieterressourcen (ein iframe, ein Skript und ein Bild) von tracker.example.](first-and-third-party.svg)
 
-Im obigen Beispiel beabsichtigen Nutzer möglicherweise nicht, mit der Website `third-party.example` zu interagieren, oder wissen nicht einmal, dass sie existiert. Das macht Tracking aus Sicht des Datenschutzes besonders problematisch: Es verletzt das Prinzip der [_Transparenz_](/de/docs/Web/Privacy/Privacy_primer#requesting_personal_data), nach dem Nutzer wissen sollten, wie und mit wem ihre personenbezogenen Daten geteilt werden. Da sie direkt mit dem Erstanbieter interagieren, ist die Annahme nicht unvernünftig, dass sie Daten, die sie diesem Anbieter mitteilen, mit ihm teilen möchten. Die Beteiligung eines Drittanbieters ist ihnen dagegen in der Regel nicht ersichtlich – und damit auch nicht, dass dieser möglicherweise Daten über sie sammelt.
+Im obigen Beispiel haben die Nutzer möglicherweise nicht vor, mit der Site `third-party.example` zu interagieren, und wissen unter Umständen nicht einmal, dass sie existiert. Das macht Tracking für die Privatsphäre besonders problematisch: Es verletzt den Grundsatz der [_Transparenz_](/de/docs/Web/Privacy/Privacy_primer#requesting_personal_data), nach dem Nutzer wissen sollten, wie und mit wem ihre personenbezogenen Daten geteilt werden. Da Nutzer direkt mit dem Erstanbieter interagieren, ist die Annahme nicht abwegig, dass sie die dort angegebenen Daten mit ihm teilen möchten. Die Beteiligung eines Drittanbieters ist für sie dagegen normalerweise nicht erkennbar – und damit auch nicht, dass er möglicherweise Daten über sie sammelt.
 
 ### Zustandsbehaftetes Tracking mit Drittanbieter-Cookies
 
-Tracker können Kennungen mit verschiedenen clientseitigen Speicher-APIs ablegen, etwa mit [local storage](/de/docs/Web/API/Web_Storage_API) oder [IndexedDB](/de/docs/Web/API/IndexedDB_API). Meist verwenden sie jedoch [Cookies](/de/docs/Web/HTTP/Guides/Cookies).
+Tracker können Kennungen mit verschiedenen clientseitigen Speicher-APIs speichern, etwa mit [local storage](/de/docs/Web/API/Web_Storage_API) oder [IndexedDB](/de/docs/Web/API/IndexedDB_API). Meist verwenden sie jedoch [Cookies](/de/docs/Web/HTTP/Guides/Cookies).
 
 Ein wesentlicher Vorteil von Cookies für Tracker ist, dass der Server die Kennung in seiner Antwort auf eine HTTP-Anfrage setzen kann. Der Browser sendet sie bei späteren Anfragen an diesen Server automatisch mit, sofern das Cookie mit `SameSite=None` und `Secure` gesetzt wurde.
-Dadurch lässt sich die Clientseite eines Trackers ausschließlich mit HTML-Elementen implementieren; aktives Skripting ist nicht erforderlich.
+Dadurch kann die Clientseite eines Trackers ausschließlich mit HTML-Elementen und ohne aktive Skripte implementiert werden.
 
-Um Cookies zu verwenden, setzt ein Tracker beispielsweise den folgenden Ablauf um:
+Für die Verwendung von Cookies setzt ein Tracker beispielsweise folgenden Ablauf um:
 
-1. Die Zielseiten betten eine vom Tracker bereitgestellte Drittanbieterressource ein. Das könnte etwa ein Bild oder ein {{htmlelement("iframe")}} mit einer Werbeanzeige sein.
-2. Wenn eine Person eine der Zielseiten lädt, fordert der Browser die Drittanbieterressource vom Server des Trackers an. Enthält die Anfrage noch keine Cookies, erzeugt der Server eine Kennung für die Person und setzt sie in der Antwort als Cookie.
-3. Wenn dieselbe Person später eine weitere Zielseite lädt, fordert der Browser die Drittanbieterressource erneut an. Die Anfrage enthält nun das zuvor gesetzte Cookie. So weiß der Server, dass dieselbe Person – oder zumindest dasselbe Browserprofil – beide Seiten besucht hat.
+1. Die Zielseiten betten eine Drittanbieterressource ein, die der Tracker bereitstellt. Das kann etwa ein Bild oder ein {{htmlelement("iframe")}} mit einer Anzeige sein.
+2. Wenn eine Person eine der Zielseiten lädt, fordert der Browser die Drittanbieterressource beim Server des Trackers an. Enthält die Anfrage noch keine Cookies, erzeugt der Server eine Kennung für die Person und setzt sie in der Antwort als Cookie.
+3. Wenn dieselbe Person das nächste Mal eine der Zielseiten lädt, fordert der Browser die Drittanbieterressource erneut beim Server des Trackers an. Die Anfrage enthält nun das zuvor gesetzte Cookie. Der Server weiß damit, dass dieselbe Person – oder zumindest dasselbe Browserprofil – beide Seiten besucht hat.
 
 ![Diagramm zur Verwendung von Drittanbieter-Cookies durch einen Tracker.](tracking-cookies.svg)
 
-Die in diesem Fall ausgetauschten Cookies gehören zu einer anderen Website als der Hauptseite. Die Hauptseite, deren URL in der Adressleiste steht, ist die Website, die die Person besuchen möchte; die Cookies gehören dagegen zur Website des Trackers. Solche Cookies heißen _Drittanbieter-Cookies_. Ein großer Teil der Bemühungen von Browsern, Tracking zu verhindern, besteht darin, ihre Verwendung zu blockieren oder einzuschränken.
+In diesem Fall gehören die ausgetauschten Cookies zu einer anderen Site als der Hauptseite. Die Hauptseite, deren URL in der Adressleiste erscheint, ist die Site, die die Person besuchen möchte. Die Cookies gehören dagegen zur Site des Trackers. Solche Cookies heißen _Drittanbieter-Cookies_. Ein großer Teil der Maßnahmen, mit denen Browser Tracking verhindern, besteht darin, ihre Verwendung zu blockieren oder einzuschränken.
 
 > [!NOTE]
-> Drittanbieter-Cookies werden auch als _websiteübergreifende Cookies_ bezeichnet.
+> Drittanbieter-Cookies werden manchmal auch _Cross-Site-Cookies_ genannt.
 
 ### Verdecktes zustandsbehaftetes Tracking
 
-Verdecktes zustandsbehaftetes Tracking ist eine Variante des zustandsbehafteten Trackings. Dabei speichern Tracker Kennungen nicht über clientseitige Speicher-APIs, sondern in Bereichen der Webplattform, die nicht als allgemeiner Speicher vorgesehen sind.
+Verdecktes zustandsbehaftetes Tracking ist eine Variante des zustandsbehafteten Trackings. Dabei speichern Tracker Kennungen nicht über clientseitige Speicher-APIs, sondern in Teilen der Webplattform, die nicht als allgemeiner Speicher vorgesehen sind.
 
-Ein Beispiel ist {{Glossary("HSTS", "HTTP Strict Transport Security (HSTS)")}}: Eine Website teilt dem Browser mit, dass er für Verbindungen immer [HTTPS](/de/docs/Web/Security/Defenses/Transport_Layer_Security) verwenden soll, selbst wenn die URL HTTP als Schema angibt. Dadurch kann eine einzelne Domain ein Bit Information speichern. Registriert ein Tracker mehrere Domains und veranlasst den Browser, Ressourcen von ihnen zu laden, kann er eine vollständige Kennung codieren. Weitere Einzelheiten zu dieser Technik finden Sie unter [Schutz vor HSTS-Missbrauch](https://webkit.org/blog/8146/protecting-against-hsts-abuse/).
+Ein Beispiel ist {{Glossary("HSTS", "HTTP Strict Transport Security (HSTS)")}}. Damit teilt eine Website dem Browser mit, dass er für Verbindungen immer [HTTPS](/de/docs/Web/Security/Defenses/Transport_Layer_Security) verwenden soll, selbst wenn die URL das Schema HTTP enthält. So kann eine einzelne Domain ein Bit Information speichern. Indem ein Tracker mehrere Domains registriert und den Browser dazu bringt, Ressourcen von ihnen zu laden, kann er eine vollständige Kennung codieren. Weitere Einzelheiten zu dieser Technik finden Sie unter [Schutz vor HSTS-Missbrauch](https://webkit.org/blog/8146/protecting-against-hsts-abuse/).
 
-Solche gespeicherten Kennungen werden mitunter „Supercookies“ genannt, weil sie beim Löschen von Cookies im Browser erhalten bleiben. Genau das macht sie für Tracker attraktiv.
+Solche gespeicherten Kennungen werden manchmal „Supercookies“ genannt, weil sie beim Löschen der Browser-Cookies nicht entfernt werden. Genau das macht sie für Tracker attraktiv.
 
-Jede Form von Web-Tracking schadet in der Regel der Privatsphäre. Bei Tracking über Speicher-APIs haben Nutzer, Browser und Browser-Erweiterungen jedoch mehr Möglichkeiten zur Kontrolle als bei verdeckten Methoden.
+Web-Tracking beeinträchtigt in der Regel die Privatsphäre. Nutzer, Browser und Browser-Erweiterungen können Tracking über Speicher-APIs jedoch leichter kontrollieren als Tracking mit verdeckteren Methoden.
 
 Beispielsweise:
 
-- Die Entwicklertools des Browsers können gespeicherte Cookies anzeigen.
+- Die Entwicklerwerkzeuge des Browsers können Nutzern die gespeicherten Cookies anzeigen.
 - Nutzer können Cookies löschen.
 - Browser und Browser-Erweiterungen können Cookies entsprechend den Einstellungen der Nutzer automatisch löschen.
 
-Selbst wenn Nutzer diese Werkzeuge nicht verwenden, können Datenschutzforschende und -organisationen damit Tracking erkennen und darauf aufmerksam machen. Das unterstützt die Entwicklung von Werkzeugen und Vorschriften zum Schutz der Privatsphäre aller Nutzer.
+Selbst wenn Nutzer diese Möglichkeiten nicht selbst verwenden, können Forschende und Organisationen im Bereich Datenschutz damit Tracking erkennen und darauf aufmerksam machen. Das unterstützt die Entwicklung von Werkzeugen und Regeln zum Schutz der Privatsphäre aller Nutzer.
 
 Verdecktes Tracking ist schädlicher, weil es versucht, sich dieser Sichtbarkeit und Kontrolle zu entziehen.
 
-Weitere Einzelheiten finden Sie in [Unsanctioned Web Tracking](https://www.w3.org/2001/tag/doc/unsanctioned-tracking/) des W3C.
+Weitere Einzelheiten finden Sie im W3C-Dokument [Nicht genehmigtes Web-Tracking](https://www.w3.org/2001/tag/doc/unsanctioned-tracking/).
 
 ## Fingerprinting
 
-Fingerprinting ähnelt dem verdeckten zustandsbehafteten Tracking. Die Kennung – der Fingerabdruck – wird jedoch nicht vom Tracker gespeichert, sondern aus charakteristischen Merkmalen der Umgebung einer Person abgeleitet.
+Fingerprinting ähnelt dem verdeckten zustandsbehafteten Tracking. Die Kennung – der Fingerprint – wird jedoch nicht vom Tracker gespeichert, sondern aus unterscheidbaren Merkmalen der Umgebung einer Person abgeleitet.
 
-Der Tracker kann diese Merkmale zu einem Fingerabdruck kombinieren, der häufig ausreicht, um einen einzelnen Browser eindeutig zu identifizieren.
+Der Tracker kann diese Merkmale zu einem Fingerprint kombinieren, der oft ausreicht, um einen einzelnen Browser eindeutig zu identifizieren.
 
-Es gibt zwei Hauptarten: _passives_ und _aktives_ Fingerprinting.
+Es gibt zwei Hauptarten von Fingerprinting: _passives_ und _aktives_ Fingerprinting.
 
-Passives Fingerprinting nutzt Merkmale, die sich beobachten lassen, ohne dass die Website Code auf dem Gerät der Person ausführen muss. Dazu gehören:
+Passives Fingerprinting nutzt Merkmale, die sich beobachten lassen, ohne dass die Site Code auf dem Gerät der Person ausführen muss. Dazu gehören:
 
-- die IP-Adresse des Geräts
+- Die IP-Adresse des Geräts
 - HTTP-Anfrage-Header, insbesondere der {{httpheader("User-Agent")}}-Header
 - Einzelheiten der TLS-Verbindung, beispielsweise die verfügbaren Cipher Suites
 
-Beim aktiven Fingerprinting führt die Website Code auf dem Gerät aus, um zusätzliche Merkmale zu ermitteln, beispielsweise:
+Beim aktiven Fingerprinting führt die Website Code auf dem Gerät aus, um weitere Merkmale zu ermitteln, beispielsweise:
 
-- die auf dem System verfügbaren Video- oder Audio-Codecs
-- die auf dem System installierten Schriftarten
-- die Größe und Auflösung des Bildschirms
+- Die auf dem System verfügbaren Video- oder Audio-Codecs
+- Die auf dem System installierten Schriftarten
+- Die Größe und Auflösung des Bildschirms
 
-Aktives Fingerprinting kann Trackern einen wesentlich genaueren Fingerabdruck liefern, der eher ausreicht, um eine Person zu identifizieren. Für Browser ist es allerdings leichter zu erkennen und daher leichter zu bekämpfen.
+Aktives Fingerprinting kann Trackern einen wesentlich detaillierteren Fingerprint liefern, der eine Person eher eindeutig identifiziert. Für Browser ist es allerdings leichter zu erkennen und damit zu bekämpfen.
 
 Da Fingerprinting die Sichtbarkeit und Kontrolle durch Nutzer umgeht, gilt es ebenso wie [verdecktes zustandsbehaftetes Tracking](#verdecktes_zustandsbehaftetes_tracking) als verdeckte Methode.
 
 ## Navigationsbasiertes Tracking
 
-Beim navigationsbasierten Tracking wird eine Navigation genutzt, um eine Nutzerkennung von der verlinkenden Website an das Ziel zu übertragen. Meist wird die Kennung dem Link hinzugefügt – eine Technik, die als _Link Decoration_ bezeichnet wird:
+Beim navigationsbasierten Tracking wird eine Navigation genutzt, um eine Kennung für eine Person von der verlinkenden Site an das Ziel zu übertragen. In der Regel wird die Kennung dem Link hinzugefügt. Diese Technik wird _Link Decoration_ genannt:
 
 ```html
 <a href="https://cat-videos.example/resource?userId=123456">More cats!</a>
 ```
 
-Navigationsbasiertes Tracking unterscheidet sich etwas von den bisher betrachteten Methoden: Es verwendet nicht zwangsläufig eine eingebettete Drittanbieterressource. Außerdem werden die Daten nicht immer an einen für die Person unsichtbaren Drittanbieter weitergegeben; sie können auch von einer Erstanbieter-Website an eine andere übertragen werden.
+Navigationsbasiertes Tracking unterscheidet sich etwas von den anderen betrachteten Methoden: Es verwendet nicht unbedingt eine eingebettete Drittanbieterressource, und die Daten werden nicht immer an einen für die Person unsichtbaren Drittanbieter weitergegeben. Sie können auch von einer Erstanbieter-Site an eine andere übertragen werden.
 
 ## Bounce-Tracking
 
-Bounce-Tracking, auch Redirect-Tracking genannt, ist eine Variante des navigationsbasierten Trackings. Der Link führt dabei zunächst zum Tracker statt zum erwarteten Ziel. Der Tracker kann Cookies setzen und empfangen, bevor er den Browser sofort an das erwartete Ziel weiterleitet. Das kann so schnell geschehen, dass die Person es nicht bemerkt.
+Bounce-Tracking, auch Redirect-Tracking genannt, ist eine Variante des navigationsbasierten Trackings. Der Link führt dabei zum Tracker statt zum erwarteten Ziel. Der Tracker kann seine Cookies setzen und empfangen, bevor er den Browser sofort zum erwarteten Ziel weiterleitet. Das kann so schnell geschehen, dass es der Person nicht auffällt.
 
-![Ein Link auf cat-videos.example führt zu tracker.example und enthält more-cat-videos.example als Weiterleitungsparameter. Der Browser navigiert zu tracker.example. Dort werden Erstanbieter-Cookies gesetzt und gelesen, bevor der Browser zu more-cat-videos.example weitergeleitet wird.](redirect-tracking.svg)
+![Ein Link auf cat-videos.example verweist auf tracker.example und enthält more-cat-videos.example als Weiterleitungsparameter. Der Browser navigiert zu tracker.example. Dort werden Erstanbieter-Cookies gesetzt und gelesen, bevor der Browser zu more-cat-videos.example weitergeleitet wird.](redirect-tracking.svg)
 
-Für Tracker hat Bounce-Tracking den Vorteil, dass es auch funktioniert, wenn der Browser Drittanbieter-Cookies blockiert oder einschränkt. Da der Browser zum Tracker navigiert ist, gilt dieser vorübergehend als Erstanbieter und darf daher Cookies setzen und empfangen.
+Für Tracker hat Bounce-Tracking den Vorteil, dass es auch dann funktioniert, wenn der Browser Drittanbieter-Cookies blockiert oder einschränkt. Da der Browser zum Tracker navigiert ist, gilt dieser vorübergehend als Erstanbieter und darf Cookies setzen und empfangen – selbst wenn Drittanbieter-Cookies blockiert sind.
 
-## Anti-Tracking
+## Schutz vor Tracking
 
-Weil Tracking die Privatsphäre erheblich verletzen kann, haben Browser und Browser-Erweiterungen verschiedene Techniken entwickelt und implementiert, um Websites am Verfolgen von Nutzern zu hindern. Dieser Abschnitt gibt einen Überblick über die Techniken der Browser.
+Da Tracking die Privatsphäre erheblich beeinträchtigen kann, haben Browser und Browser-Erweiterungen verschiedene Techniken entwickelt und implementiert, um das Tracking von Nutzern durch Websites zu verhindern. In diesem Abschnitt skizzieren wir die Maßnahmen von Browsern gegen Tracking.
 
-Zunächst betrachten wir jedoch einige Gründe, weshalb Browser die von Trackern verwendeten Techniken nicht einfach vollständig deaktivieren können.
+Zunächst betrachten wir jedoch einige Gründe, warum Browser die von Trackern verwendeten Techniken nicht einfach deaktivieren können.
 
 > [!NOTE]
-> In diesem Abschnitt sprechen wir von Anti-Tracking-Maßnahmen der _Browser_. Browser-Erweiterungen sind jedoch ebenfalls ein wichtiger Bestandteil des Schutzes vor Tracking und verwenden viele der hier beschriebenen Techniken.
+> In diesem Abschnitt geht es um Schutzmaßnahmen von _Browsern_. Browser-Erweiterungen sind jedoch ebenfalls ein wichtiger Bestandteil des Schutzes vor Tracking und verwenden viele der hier beschriebenen Techniken.
 >
-> Insbesondere in weit verbreiteten Browsern können Erweiterungen Tracker sogar wirksamer blockieren, weil sie konsequenter entscheiden können, welche Ressourcen blockiert werden.
+> Insbesondere bei weitverbreiteten Browsern können Erweiterungen Tracker sogar wirksamer blockieren, weil sie bei der Entscheidung, was blockiert werden soll, konsequenter vorgehen können.
 
-### Herausforderungen beim Anti-Tracking
+### Herausforderungen beim Schutz vor Tracking
 
-Zwei Aspekte machen es für Browser unpraktikabel, die von Trackern verwendeten Techniken einfach zu deaktivieren: Erstens gibt es legitime Anwendungen für diese Techniken. Zweitens kann das Unterbinden von Tracking die Funktion von Websites beeinträchtigen.
+Zwei Aspekte machen es für Browser unpraktikabel, die von Trackern verwendeten Techniken einfach zu deaktivieren: Erstens gibt es legitime Verwendungszwecke für diese Techniken. Zweitens kann das Deaktivieren von Tracking die Funktion von Websites beeinträchtigen.
 
-#### Legitime Anwendungen von Tracking-Techniken
+#### Legitime Verwendungszwecke von Tracking-Techniken
 
-Die für Tracking verwendeten Techniken haben auch legitime Anwendungen. Für einen Browser kann es schwierig sein, zwischen legitimer und unerwünschter Verwendung zu unterscheiden.
+Die beim Tracking eingesetzten Techniken haben auch legitime Verwendungszwecke. Für den Browser kann es schwierig sein festzustellen, ob eine bestimmte Verwendung legitim ist.
 
-Wenn wir beispielsweise über websiteübergreifendes Tracking sprechen, verwenden wir eine {{glossary("site", "specific definition of \"site\"")}}. Es gibt jedoch Situationen, in denen Nutzer zwei Server als Teil derselben Organisation ansehen, obwohl sie technisch unterschiedliche Websites sind. Das kann etwa der Fall sein, wenn eine Organisation Websites in verschiedenen Ländern betreibt, beispielsweise `example.co.uk` und `example.ca`. Nutzer könnten erwarten, dass ihr Anmeldestatus oder ihre Einstellungen auf beiden Websites erhalten bleiben. Dafür müssen die Websites etwas implementieren, das technisch unter unsere Definition von Tracking fällt.
+Wenn wir beispielsweise über Cross-Site-Tracking sprechen, verwenden wir eine {{glossary("site", "specific definition of \"site\"")}}. Es gibt jedoch Situationen, in denen Nutzer zwei Server als dieselbe Einheit ansehen, obwohl sie technisch gesehen zu unterschiedlichen Sites gehören. Das kann etwa der Fall sein, wenn eine Organisation verschiedene Sites in verschiedenen Ländern betreibt, beispielsweise `example.co.uk` und `example.ca`. Nutzer erwarten dann möglicherweise, dass ihr Anmeldestatus oder ihre Einstellungen auf beiden Sites erhalten bleiben. Dafür müssen die Sites jedoch etwas implementieren, das technisch unter unsere Definition von Tracking fällt.
 
-Auch bei der [föderierten Anmeldung](/de/docs/Web/Security/Authentication/Federated_identity) müssen Websites Zustandsinformationen austauschen: Die Website, bei der sich die Person anmelden möchte, muss sich mit dem {{Glossary("identity_provider", "Identitätsanbieter")}} abstimmen. [Manche Implementierungen sind dabei auf Drittanbieter-Cookies angewiesen](/de/docs/Web/Security/Authentication/Federated_identity#third-party_cookies).
+Eine weitere Situation, in der Sites Zustandsinformationen austauschen müssen, ist die [föderierte Anmeldung](/de/docs/Web/Security/Authentication/Federated_identity). Dabei muss sich die Website, auf der sich eine Person anmelden möchte, mit dem {{Glossary("identity_provider", "Identitätsanbieter")}} abstimmen. [Manche Implementierungen stützen sich dabei auf Drittanbieter-Cookies](/de/docs/Web/Security/Authentication/Federated_identity#third-party_cookies).
 
-#### Anti-Tracking und die Zuverlässigkeit von Websites
+#### Schutz vor Tracking und Zuverlässigkeit von Websites
 
-Eine Website, die Nutzer verfolgt, funktioniert möglicherweise nicht mehr richtig, wenn ihr Tracker blockiert wird. Beispielsweise könnte ihr Code voraussetzen, dass der Tracker vorhanden ist, und andernfalls fehlschlagen.
+Eine Website, die Nutzer trackt, funktioniert möglicherweise nicht richtig, wenn ihr Tracker blockiert wird. Beispielsweise könnte der Code der Website voraussetzen, dass der Tracker vorhanden ist, und andernfalls fehlschlagen.
 
-In solchen Fällen müssen Browser manchmal abwägen, ob der Schaden durch das Zulassen des Trackers größer ist als der Nutzen der Website. Unter anderem deshalb bieten Browser konfigurierbare Anti-Tracking-Stufen an: Nutzer können selbst entscheiden, welcher Ausgleich ihren Prioritäten entspricht.
+In solchen Fällen müssen Browser mitunter abwägen, ob der Schaden durch das Zulassen des Trackers größer ist als der Nutzen der Website. Das ist ein Grund dafür, dass Browser konfigurierbare Schutzstufen anbieten: Nutzer können selbst entscheiden, welche Abwägung ihren Vorstellungen entspricht.
 
-### Anti-Tracking-Techniken
+### Techniken zum Schutz vor Tracking
 
-Dieser Abschnitt gibt einen Überblick über die wichtigsten Schutzmaßnahmen, die Browser gegen Tracking einsetzen. In der Regel kombinieren sie mehrere Techniken und wenden je nach Situation und Konfiguration unterschiedliche Maßnahmen an – beispielsweise, wenn privates Surfen aktiviert ist.
+Dieser Abschnitt gibt einen Überblick über die wichtigsten Maßnahmen, die Browser gegen Tracking einsetzen. Üblicherweise kombinieren Browser mehrere dieser Techniken und wenden je nach Situation und Konfiguration unterschiedliche Maßnahmen an – etwa dann, wenn privates Surfen aktiviert ist.
 
 #### Tracker erkennen
 
-Manche Anti-Tracking-Techniken richten sich gegen jede Ressource, die eine bestimmte Funktion nutzt. Ein Browser könnte beispielsweise alle Drittanbieter-Cookies einschränken. Für ein gezielteres Vorgehen versuchen Browser jedoch mitunter, Ressourcen zu erkennen, bei denen es sich wahrscheinlich um Tracker handelt.
+Manche Schutzmaßnahmen richten sich gegen alle Ressourcen, die ein bestimmtes Merkmal verwenden. Beispielsweise könnte ein Browser sämtliche Drittanbieter-Cookies einschränken. Für ein gezielteres Vorgehen versuchen Browser jedoch manchmal, Ressourcen zu erkennen, bei denen es sich wahrscheinlich um Tracker handelt.
 
-So kann ein Browser zwischen Trackern und Websites unterscheiden, die dieselben Techniken für legitime Zwecke einsetzen. Gegen Tracker kann er dadurch strengere Maßnahmen ergreifen.
+So kann ein Browser zwischen Trackern und Websites unterscheiden, die Tracking-Techniken für legitime Zwecke verwenden. Dadurch kann er gegen Tracker strengere Maßnahmen ergreifen.
 
-Browser verwenden hauptsächlich zwei Methoden, um Tracker zu erkennen:
+Browser nutzen vor allem zwei Methoden, um Tracker zu erkennen:
 
-- **Listen bekannter Tracker**: Browser erkennen Tracker mitunter anhand einer Liste von Domains, die bekanntermaßen Tracker bereitstellen. Die Einträge können nach Zweck oder Technik des Trackings klassifiziert sein. Bei der Verarbeitung von Ressourcenanfragen prüft der Browser die Liste und entscheidet, ob er das Laden vollständig blockiert oder die Möglichkeiten der Ressource einschränkt. Der größte Nachteil solcher Listen ist, dass sie laufend gepflegt werden müssen.
+- **Listen bekannter Tracker**: Browser erkennen Tracker mitunter anhand einer Liste von Domains, die bekanntermaßen Tracker bereitstellen. Tracker können nach dem Zweck des Trackings und/oder den verwendeten Techniken eingeteilt werden. Beim Verarbeiten von Ressourcenanfragen prüfen Browser die Liste und entscheiden, ob sie das Laden der Ressource vollständig blockieren oder ihre Möglichkeiten einschränken. Der größte Nachteil solcher Listen ist, dass sie ständig gepflegt werden müssen.
 
 - **Verhaltensanalyse**: Browser erkennen wahrscheinliche Tracker mitunter anhand ihres Verhaltens – beispielsweise daran, wie häufig eine Domain als Drittanbieter oder in iframes erscheint oder Weiterleitungen auslöst.
 
 #### Bekannte Tracker blockieren
 
-Hat ein Browser eine Ressource als Tracker erkannt, kann er ihr Laden vollständig blockieren. Aus Datenschutzsicht ist das die sicherste Option. Zugleich steigt das Risiko, dass die einbettende Website nicht mehr funktioniert – entweder weil der Inhalt des Trackers ein wichtiger Bestandteil der Website ist oder weil der Code der Website seine Anwesenheit voraussetzt.
+Sobald ein Browser eine Ressource als Tracker erkannt hat, kann er entscheiden, sie gar nicht erst zu laden. Aus Sicht der Privatsphäre ist das die sicherste Möglichkeit. Allerdings steigt dadurch das Risiko, dass die einbettende Website nicht mehr richtig funktioniert: Der Inhalt des Trackers könnte ein wichtiger Teil der Website sein, oder der Code der Website könnte voraussetzen, dass der Tracker vorhanden ist.
 
-Deshalb ist das vollständige Blockieren von Trackern oft nicht die Standardeinstellung, kann aber von Nutzern aktiviert werden.
+Deshalb ist das vollständige Blockieren von Trackern oft nicht die Standardeinstellung, sondern eine Option, die Nutzer konfigurieren können.
 
 #### Speicher-APIs blockieren
 
-Als weniger einschneidende Maßnahme können Browser das Laden einer Ressource zulassen, ihr aber das Lesen und Schreiben von Daten im Gerätespeicher verwehren. Das betrifft Cookies, local storage, IndexedDB und Caches. Diese Maßnahme sollte gegen Tracking wirksam sein, das auf dem [Speichern von Kennungen über Web-Speicher-APIs](#zustandsbehaftetes_tracking) beruht.
+Als weniger drastische Maßnahme können Browser zulassen, dass die Ressource geladen wird, ihr aber das Lesen und Schreiben von Daten im Gerätespeicher verweigern. Das betrifft Cookies, local storage, IndexedDB und Caches. Diese Maßnahme sollte gegen Tracking wirksam sein, das vom [Speichern von Kennungen über Webspeicher-APIs](#zustandsbehaftetes_tracking) abhängt.
 
 #### Partitionierter Speicher
 
 Eine weniger strenge Alternative zum Blockieren des Zugriffs auf Speicher-APIs ist _partitionierter Speicher_.
 
-Ein eingebetteter Drittanbieter-Tracker kann eine Nutzerkennung auf verschiedenen Websites speichern und wieder abrufen, weil der Zugriff auf seinen Speicherbereich normalerweise nur von seiner eigenen {{Glossary("origin", "Origin")}} abhängt. Ein Tracker von `tracker.com` kann also auf denselben Speicher zugreifen, unabhängig davon, ob er in `example.co.uk` oder `example.ca` eingebettet ist.
+Ein eingebetteter Drittanbieter-Tracker kann die Kennung einer Person speichern und wieder abrufen, wenn er in verschiedene Websites eingebettet ist. Das liegt daran, dass der Zugriff auf seinen Speicherbereich allein von seinem eigenen {{Glossary("origin", "Origin")}} abhängt. Ein Tracker von `tracker.com` kann also auf denselben Speicher zugreifen, unabhängig davon, ob er in `example.co.uk` oder `example.ca` eingebettet ist.
 
-![Diagramm, das zeigt, wie ein Tracker mit nicht partitioniertem Speicher Daten websiteübergreifend verknüpfen kann.](unpartitioned-storage.svg)
+![Diagramm, das zeigt, wie ein Tracker mithilfe von nicht partitioniertem Speicher Daten über mehrere Sites hinweg verknüpfen kann.](unpartitioned-storage.svg)
 
-Bei partitioniertem Speicher hängt der Zugriff auf einen Speicherbereich nicht nur von der Origin der eingebetteten Ressource ab, sondern auch von der Website des Top-Level-Dokuments. Ein Tracker von `tracker.com` greift somit je nach einbettender Seite auf einen anderen Speicherbereich zu. Dadurch kann er diese beiden Einbettungen nicht miteinander verknüpfen.
+Bei partitioniertem Speicher hängt der Zugriff auf einen bestimmten Speicherbereich nicht nur vom Origin der eingebetteten Ressource ab, sondern auch von der Site des Top-Level-Dokuments. Ein Tracker von `tracker.com` greift somit je nach der Seite, in die er eingebettet ist, auf einen anderen Speicherbereich zu. Dadurch kann er die beiden Instanzen nicht miteinander verknüpfen.
 
-![Diagramm, das zeigt, wie ein Tracker Daten bei Verwendung von partitioniertem Speicher nicht websiteübergreifend verknüpfen kann.](partitioned-storage.svg)
+![Diagramm, das zeigt, dass ein Tracker bei Verwendung von partitioniertem Speicher Daten nicht über mehrere Sites hinweg verknüpfen kann.](partitioned-storage.svg)
 
-Dies wird auch _Double-Keying_ genannt: Der Speicher für eingebettete Inhalte wird über die Kombination aus der Origin des eingebetteten Inhalts und der Website des Top-Level-Dokuments zugeordnet und abgerufen.
+Dies wird auch als _Double-Keying_ bezeichnet: Der Speicher für eingebettete Inhalte wird anhand der Kombination aus dem Origin des eingebetteten Inhalts und der Site des Top-Level-Dokuments zugeordnet und abgerufen.
 
-Partitionierung lässt sich nicht nur auf [Speicher-APIs der Webplattform](#tracking_using_client-side_storage_apis) wie Cookies, [`local storage`](/de/docs/Web/API/Window/localStorage) und [IndexedDB](/de/docs/Web/API/IndexedDB_API) anwenden, sondern auch auf andere Möglichkeiten, mit denen ein Tracker Zustandsinformationen erhalten kann. Dazu gehören Methoden des [verdeckten zustandsbehafteten Trackings](#verdecktes_zustandsbehaftetes_tracking), etwa der HTTP-Cache. Ein in eine Seite eingebetteter Tracker würde dann beispielsweise nicht dieselben zwischengespeicherten HTTP-Ressourcen sehen wie derselbe Tracker auf einer anderen Seite.
+Die Partitionierung lässt sich nicht nur auf [Speicher-APIs der Webplattform](#tracking_using_client-side_storage_apis) wie Cookies, [`local storage`](/de/docs/Web/API/Window/localStorage) und [IndexedDB](/de/docs/Web/API/IndexedDB_API) anwenden. Sie kann auch andere Methoden erfassen, mit denen Tracker einen Zustand dauerhaft speichern – darunter Methoden des [verdeckten zustandsbehafteten Trackings](#verdecktes_zustandsbehaftetes_tracking), etwa den HTTP-Cache. Ein Tracker, der in eine Seite eingebettet ist, würde dann beispielsweise nicht dieselben zwischengespeicherten HTTP-Ressourcen sehen wie derselbe Tracker auf einer anderen Seite.
 
-Weitere Einzelheiten, einschließlich einer Liste aller bekannten Browser-Zustandsinformationen, die von der Partitionierung betroffen sein könnten, finden Sie unter [Partitionierung clientseitigen Speichers](https://privacycg.github.io/storage-partitioning/).
+Weitere Einzelheiten, einschließlich einer Liste aller bekannten Arten von Browserzustand, die von der Speicherpartitionierung betroffen sein könnten, finden Sie unter [Partitionierung clientseitigen Speichers](https://privacycg.github.io/storage-partitioning/).
 
 #### Schutz vor Link Decoration
 
-Um Link Decoration entgegenzuwirken, können Browser Linkparameter entfernen, die offenbar für Tracking verwendet werden.
+Um Link Decoration entgegenzuwirken, können Browser Link-Parameter entfernen, die offenbar für Tracking verwendet werden.
 
 #### Schutz vor Bounce-Tracking
 
-Wie beschrieben ermöglicht [Bounce-Tracking](#bounce-tracking), auch Redirect-Tracking genannt, einem Tracker beim Schreiben in oder Lesen aus dem Speicher als Erstanbieter aufzutreten. So kann er Beschränkungen für eingebettete Inhalte umgehen.
+Wie beschrieben, kann ein Tracker beim [Bounce-Tracking](#bounce-tracking) beziehungsweise Redirect-Tracking beim Schreiben oder Lesen von Daten im Speicher als Erstanbieter auftreten. Auf diese Weise kann er Einschränkungen für eingebettete Inhalte umgehen.
 
-Die Spezifikation [Navigational Tracking Mitigations](https://privacycg.github.io/nav-tracking-mitigations/) beschreibt eine Schutzmaßnahme gegen Bounce-Tracking. Dabei:
+Die Spezifikation [Maßnahmen gegen navigationsbasiertes Tracking](https://privacycg.github.io/nav-tracking-mitigations/) beschreibt eine Schutzmaßnahme gegen Bounce-Tracking. Dabei geht der Browser folgendermaßen vor:
 
-- markiert der Browser Websites, über die eine Navigation weitergeleitet wurde;
-- prüft er regelmäßig, ob die Person innerhalb eines bestimmten Zeitraums direkt mit einer markierten Website interagiert hat. Der Zeitraum ist konfigurierbar; die Spezifikation schlägt 45 Tage vor. Als Interaktion gelten beispielsweise das Anklicken von Schaltflächen oder Eingaben;
-- löscht der Browser den Speicher einer markierten Website, wenn die Person im festgelegten Zeitraum nicht mit ihr interagiert hat.
+- Er markiert Sites, über die eine Navigation weitergeleitet wurde.
+- Er prüft regelmäßig, ob die Person innerhalb eines bestimmten Zeitraums direkt mit den markierten Sites interagiert hat. Der Zeitraum ist konfigurierbar; die Spezifikation schlägt 45 Tage vor. Als Interaktion gilt beispielsweise das Anklicken von Schaltflächen oder das Eingeben von Daten.
+- Hat die Person innerhalb des festgelegten Zeitraums nicht mit einer markierten Site interagiert, löscht der Browser deren gespeicherte Daten.
 
-Diese Schutzmaßnahme wird im Allgemeinen nur angewendet, wenn Drittanbieter-Cookies blockiert oder Drittanbieter-Speicher partitioniert werden. Der Grund dafür ist, dass Bounce-Tracking gerade dazu dient, Beschränkungen für Drittanbieter-Speicher zu umgehen. Ohne solche Beschränkungen haben Tracker keinen Anlass, diese Technik einzusetzen.
+Diese Schutzmaßnahme wird im Allgemeinen nur angewendet, wenn Drittanbieter-Cookies blockiert sind oder Drittanbieterspeicher partitioniert ist. Der Grund dafür ist, dass Bounce-Tracking speziell dazu dient, Einschränkungen für Drittanbieterspeicher zu umgehen. Ohne solche Einschränkungen haben Tracker keinen Anlass, diese Technik einzusetzen.
 
 #### Schutz vor Fingerprinting
 
-Zum Schutz vor Fingerprinting versuchen Browser, Websites möglichst wenige unterscheidungskräftige Informationen bereitzustellen. Die Menge solcher Informationen wird mitunter als _Fingerprinting-Oberfläche_ bezeichnet.
+Zum Schutz vor Fingerprinting versuchen Browser, Websites möglichst wenige unterscheidbare Informationen bereitzustellen. Die Gesamtheit solcher Informationen wird manchmal als _Fingerprinting-Oberfläche_ bezeichnet.
 
-Um diese Oberfläche zu verkleinern, werden Browser-APIs, die für Fingerprinting genutzt werden können, bewusst so implementiert, dass sie weniger genaue Informationen zurückgeben. Beispielsweise liefert die Eigenschaft [`navigator.hardwareConcurrency`](/de/docs/Web/API/Navigator/hardwareConcurrency) die Anzahl der logischen Prozessoren, die dem Browser zur Verfügung stehen. Statt die tatsächliche Anzahl zu melden, können Browser stets denselben Wert oder einen von zwei möglichen Werten zurückgeben.
+Um diese Oberfläche zu verkleinern, werden Browser-APIs, die sich für Fingerprinting eignen, bewusst so implementiert, dass sie weniger genaue Informationen zurückgeben. Beispielsweise gibt die Eigenschaft [`navigator.hardwareConcurrency`](/de/docs/Web/API/Navigator/hardwareConcurrency) die Anzahl der logischen Prozessoren an, die dem Browser zur Verfügung stehen. Statt die tatsächliche Anzahl zu melden, können Browser immer denselben Wert oder stets einen von zwei möglichen Werten zurückgeben.
 
-Solche ungenaueren Ergebnisse machen die APIs weniger nützlich. Der Schutz vor Fingerprinting erfordert daher oft einen Kompromiss zwischen Nutzen und Privatsphäre. Auch deshalb bieten Browser häufig verschiedene Schutzstufen an. In einer stärker auf Datenschutz ausgerichteten Konfiguration könnte ein Browser beispielsweise für die aktuelle Zeitzone oder das Gebietsschema immer denselben Wert zurückgeben. Solche Änderungen können die Zuverlässigkeit von Websites erheblich beeinträchtigen.
+Durch diese Vergröberung werden die APIs weniger nützlich. Die Bekämpfung von Fingerprinting erfordert daher häufig eine Abwägung zwischen Nutzbarkeit und Privatsphäre. Auch deshalb bieten Browser oft unterschiedliche Schutzstufen an, sodass Nutzer diese Abwägung selbst treffen können. In einer stärker auf Privatsphäre ausgerichteten Konfiguration könnte ein Browser beispielsweise für die aktuelle Zeitzone oder Locale immer denselben Wert zurückgeben. Solche Änderungen können die Zuverlässigkeit von Websites erheblich beeinträchtigen.
 
-Browser können Fingerprinting auch erschweren, indem sie APIs, die unterscheidungskräftige Informationen preisgeben, gar nicht erst implementieren, sofern das Risiko größer erscheint als ihr Nutzen.
+Browser können Fingerprinting auch erschweren, indem sie APIs, die unterscheidbare Informationen liefern würden, nicht implementieren – sofern das Risiko höher eingeschätzt wird als der Nutzen der API.
 
-Der Schutz vor Fingerprinting wird sowohl von einzelnen Browserherstellern als auch im Prozess der Webstandardisierung entwickelt. Von Personen, die Standards entwickeln, wird erwartet, dass sie die Datenschutzfolgen neuer Web-APIs berücksichtigen und Schutzmaßnahmen in deren Entwurf einbeziehen. Ausführliche Informationen dazu finden Sie unter [Fingerprinting in Webspezifikationen eindämmen](https://www.w3.org/TR/fingerprinting-guidance/).
+Schutzmaßnahmen gegen Fingerprinting entstehen sowohl bei den einzelnen Browseranbietern als auch im Prozess der Entwicklung von Webstandards. Von den Entwicklern der Standards wird erwartet, dass sie die Auswirkungen neuer Web-APIs auf die Privatsphäre berücksichtigen und Schutzmaßnahmen in deren Gestaltung einbeziehen. Ausführlichere Informationen finden Sie unter [Maßnahmen gegen Browser-Fingerprinting in Webspezifikationen](https://www.w3.org/TR/fingerprinting-guidance/).
 
-### Beschränkungen lockern
+### Einschränkungen lockern
 
-Im Abschnitt [Herausforderungen beim Anti-Tracking](#herausforderungen_beim_anti-tracking) haben wir gesehen, dass zu strenge Beschränkungen legitime Anwendungen von Tracking-Techniken verhindern und die Zuverlässigkeit von Websites beeinträchtigen können.
+Im Abschnitt [Herausforderungen beim Schutz vor Tracking](#herausforderungen_beim_schutz_vor_tracking) haben wir gesehen, dass zu strenge Einschränkungen von Tracking-Techniken legitime Anwendungsfälle verhindern und die Zuverlässigkeit von Websites beeinträchtigen können.
 
-Zum Abschluss betrachten wir zwei Methoden, mit denen Browser ihre Beschränkungen für Websites _lockern_ können, um solche Probleme zu vermeiden.
+Zum Abschluss betrachten wir zwei Methoden, mit denen Browser die für Websites geltenden Einschränkungen _lockern_ können, um solche Probleme zu vermeiden.
 
 #### Heuristische Ansätze
 
-Bei diesen Ansätzen erkennen Browser Muster, bei denen Nutzer aktiv an einer Interaktion mit einem Drittanbieter beteiligt sind. Besonders relevant sind Muster, die auf eine der [legitimen Anwendungen von Tracking-Techniken](#legitime_anwendungen_von_tracking-techniken) hindeuten, etwa eine föderierte Anmeldung. Erkennt ein Browser ein solches Muster, kann er die Speicherbeschränkungen lockern, die er normalerweise für Drittanbieterinhalte durchsetzt.
+Bei diesen Ansätzen erkennen Browser Muster, bei denen die Person aktiv an einer Interaktion mit einem Drittanbieter beteiligt ist. Besonders relevant sind Muster, die auf einen der [legitimen Verwendungszwecke von Tracking-Techniken](#legitime_verwendungszwecke_von_tracking-techniken) hindeuten, etwa eine föderierte Anmeldung. Erkennt der Browser ein solches Muster, kann er die Speicherbeschränkungen lockern, die er andernfalls für Drittanbieterinhalte anwenden würde.
 
 #### Storage Access API
 
-Die [Storage Access API](/de/docs/Web/API/Storage_Access_API) ermöglicht es einem Skript, durch Aufrufen der API [`Document.requestStorageAccess()`](/de/docs/Web/API/Document/requestStorageAccess) Zugriff auf [nicht partitionierten](#partitionierter_speicher) Speicher anzufordern.
+Die [Storage Access API](/de/docs/Web/API/Storage_Access_API) ermöglicht es einem Skript, durch Aufrufen von [`Document.requestStorageAccess()`](/de/docs/Web/API/Document/requestStorageAccess) Zugriff auf [nicht partitionierten](#partitionierter_speicher) Speicher anzufordern.
 
-Bei einer solchen Anfrage kann der Browser die Person fragen, ob er den Zugriff gewähren soll. Er kann aber auch eigene Regeln anwenden. Dazu können Hinweise gehören, dass der Drittanbieter an einer föderierten Anmeldung beteiligt ist, sowie benutzerdefinierte Regeln, die den Zugriff auf nicht partitionierten Speicher erlauben oder verweigern.
+Wenn ein Skript den Zugriff anfordert, kann der Browser die Person fragen, ob er ihn gewähren soll. Er kann aber auch eigene Regeln anwenden. Dazu gehören Hinweise darauf, dass der Drittanbieter an einer föderierten Anmeldung beteiligt ist, sowie benutzerdefinierte Regeln, die den Zugriff auf nicht partitionierten Speicher erlauben oder verweigern.
 
 ## Siehe auch
 
@@ -254,8 +254,8 @@ Bei einer solchen Anfrage kann der Browser die Person fragen, ob er den Zugriff 
 - [Maßnahmen gegen navigationsbasiertes Tracking](https://privacycg.github.io/nav-tracking-mitigations/) (Privacy Community Group)
 - [Die Storage Access API](https://privacycg.github.io/storage-access/) (Privacy Community Group)
 - [Nicht genehmigtes Web-Tracking](https://www.w3.org/2001/tag/doc/unsanctioned-tracking/) (W3C Technical Architecture Group)
-- [Fingerprinting in Webspezifikationen eindämmen](https://www.w3.org/TR/fingerprinting-guidance/) (W3C)
+- [Maßnahmen gegen Browser-Fingerprinting in Webspezifikationen](https://www.w3.org/TR/fingerprinting-guidance/) (W3C)
 - [Tracking-Schutz in WebKit](https://webkit.org/tracking-prevention/) (webkit.org)
 - [Mozillas Anti-Tracking-Richtlinie](https://wiki.mozilla.org/Security/Anti_tracking_policy) (mozilla.org)
 - [Fingerprinting in der Praxis](https://fingerprinting.study/) (fingerprinting.study)
-- [Schützen Sie Ihre Spuren](https://coveryourtracks.eff.org/) (eff.org)
+- [Verwischen Sie Ihre Spuren](https://coveryourtracks.eff.org/) (eff.org)
