@@ -1,12 +1,12 @@
 ---
-title: "`<area>` HTML-Bildkartenelement"
+title: HTML-Element `<area>` für Bereiche in Imagemaps
 short-title: <area>
 slug: Web/HTML/Reference/Elements/area
 l10n:
-  sourceCommit: 599ae8b7ad414e91df473d91983f4ffc5cafabb3
+  sourceCommit: 4c49a3a8522efd16ed41d9e1852ca932e15c6a87
 ---
 
-Das **`<area>`** [HTML](/de/docs/Web/HTML)-Element definiert einen Bereich innerhalb einer Bildkarte, der vordefinierte anklickbare Bereiche enthält. Eine _Bildkarte_ ermöglicht es, geometrische Bereiche eines Bildes mit {{Glossary("Hyperlink", "Hypertext-Links")}} zu verknüpfen.
+Das **`<area>`**-Element von [HTML](/de/docs/Web/HTML) definiert einen Bereich innerhalb einer Imagemap mit vordefinierten anklickbaren Bereichen. Eine _Imagemap_ ermöglicht es, geometrische Bereiche eines Bildes mit {{Glossary("Hyperlink", "Hyperlinks")}} zu verknüpfen.
 
 Dieses Element wird nur innerhalb eines {{HTMLElement("map")}}-Elements verwendet.
 
@@ -57,70 +57,79 @@ img {
 
 ## Attribute
 
-Die Attribute dieses Elements schließen die [globalen Attribute](/de/docs/Web/HTML/Reference/Global_attributes) ein.
+Zu den Attributen dieses Elements gehören die [globalen Attribute](/de/docs/Web/HTML/Reference/Global_attributes).
 
 - `alt`
-  - : Eine alternative Textzeichenkette, die in Browsern angezeigt wird, die keine Bilder anzeigen.
-    Der Text sollte so formuliert sein, dass er dem Benutzer die gleiche Art von Wahlmöglichkeiten bietet wie das Bild, das ohne den alternativen Text angezeigt würde.
-    Dieses Attribut ist nur erforderlich, wenn das [`href`](#href)-Attribut verwendet wird.
+  - : Ein alternativer Text, der in Browsern angezeigt wird, die keine Bilder darstellen.
+    Der Text sollte so formuliert sein, dass er Nutzern dieselbe Auswahl bietet wie das Bild, wenn es ohne den alternativen Text angezeigt wird.
+    Dieses Attribut ist nur erforderlich, wenn das Attribut [`href`](#href) verwendet wird.
 - `coords`
-  - : Das `coords`-Attribut beschreibt die Koordinaten des [`shape`](#shape)-Attributs in Größe, Form und Platzierung eines `<area>`.
+  - : Das Attribut `coords` legt die Koordinaten für Größe, Form und Position eines `<area>` anhand des Attributs [`shape`](#shape) fest.
     Dieses Attribut darf nicht verwendet werden, wenn `shape` auf `default` gesetzt ist.
-    - `rect`: der Wert ist `x1,y1,x2,y2`.
-      Der Wert gibt die Koordinaten der linken oberen und rechten unteren Ecke des Rechtecks an.
-      Zum Beispiel, in `<area shape="rect" coords="0,0,253,27" href="#" target="_blank" alt="Mozilla">` sind die Koordinaten `0,0` und `253,27`, die jeweils die obere linke und rechte untere Ecke des Rechtecks darstellen.
-    - `circle`: der Wert ist `x,y,radius`. Der Wert gibt die Koordinaten des Kreismittelpunkts und den Radius an.
-      Zum Beispiel: `<area shape="circle" coords="130,136,60" href="#" target="_blank" alt="MDN">`
-    - `poly`: der Wert ist `x1,y1,x2,y2,..,xn,yn`. Der Wert gibt die Koordinaten der Kanten des Polygons an.
-      Wenn die ersten und letzten Koordinatenpaare nicht gleich sind, fügt der Browser das letzte Koordinatenpaar hinzu, um das Polygon zu schließen.
+    - `rect`: Der Wert lautet `x1,y1,x2,y2`.
+      Er gibt die Koordinaten der linken oberen und der rechten unteren Ecke des Rechtecks an.
+      Beispielsweise sind in `<area shape="rect" coords="0,0,253,27" href="#" target="_blank" alt="Mozilla">` die Koordinaten `0,0` und `253,27` angegeben. Sie bezeichnen die linke obere beziehungsweise die rechte untere Ecke des Rechtecks.
+    - `circle`: Der Wert lautet `x,y,radius`. Er gibt die Koordinaten des Kreismittelpunkts und den Radius an.
+      Beispiel: `<area shape="circle" coords="130,136,60" href="#" target="_blank" alt="MDN">`
+    - `poly`: Der Wert lautet `x1,y1,x2,y2,..,xn,yn`. Er gibt die Koordinaten der Eckpunkte des Polygons an.
+      Wenn das erste und das letzte Koordinatenpaar nicht übereinstimmen, ergänzt der Browser das letzte Koordinatenpaar, um das Polygon zu schließen.
 
-    Die Werte sind Zahlen von CSS-Pixeln. Unser [Formengenerator](/de/docs/Web/CSS/Guides/Shapes/Shape_generator) kann Ihnen helfen, die `coords`-Syntax zu generieren, indem Sie Punkte auf einem Bild auswählen, das Sie hochladen.
+    Die Werte sind Zahlen in CSS-Pixeln. Unser [Formgenerator](/de/docs/Web/CSS/Guides/Shapes/Shape_generator) kann Ihnen helfen, die `coords`-Syntax zu erzeugen, indem Sie Punkte auf einem von Ihnen hochgeladenen Bild auswählen.
 
 - `download`
-  - : Dieses Attribut gibt, sofern vorhanden, an, dass die verlinkte Ressource heruntergeladen werden soll, anstatt im Browser angezeigt zu werden.
-    Weitere Informationen finden Sie bei {{HTMLElement("a")}} in der vollständigen Beschreibung des [`download`](/de/docs/Web/HTML/Reference/Elements/a#download)-Attributs.
+  - : Falls dieses Attribut vorhanden ist, gibt es an, dass die verknüpfte Ressource heruntergeladen und nicht im Browser angezeigt werden soll.
+    Eine vollständige Beschreibung des Attributs [`download`](/de/docs/Web/HTML/Reference/Elements/a#download) finden Sie unter {{HTMLElement("a")}}.
 - `href`
-  - : Das Hyperlink-Ziel für den Bereich.
+  - : Das Ziel des Hyperlinks für den Bereich.
     Sein Wert ist eine gültige URL.
-    Dieses Attribut kann weggelassen werden; in diesem Fall stellt das `<area>`-Element keinen Hyperlink dar.
+    Dieses Attribut kann weggelassen werden. In diesem Fall stellt das `<area>`-Element keinen Hyperlink dar.
+- `hreflang` {{experimental_inline}}
+  - : Die Sprache der verknüpften Ressource als {{Glossary("BCP_47_language_tag", "BCP-47-Sprachtag")}}.
+    Browser berücksichtigen es nicht, aber Skripte und andere Werkzeuge können es auslesen, um Lesern die Sprache der verknüpften Ressource mitzuteilen.
+    Setzen Sie dieses Attribut nur, wenn auch das Attribut [`href`](#href) vorhanden ist.
 - `interestfor` {{experimental_inline}} {{non-standard_inline}}
-  - : Definiert das `<area>`-Element als einen **Interessensauslöser**. Sein Wert ist die `id` des Zielelements, das auf irgendeine Weise beeinflusst wird (normalerweise ein-/ausgeblendet), wenn Interesse am Auslöser-Element gezeigt oder verloren wird (zum Beispiel durch Hover/Unhover oder Fokussieren/Entfokussieren). Weitere Details und Beispiele finden Sie unter [Verwendung von Interessensauslösern](/de/docs/Web/API/Popover_API/Using_interest_invokers).
+  - : Definiert das `<area>`-Element als **Interest Invoker**. Sein Wert ist die `id` des Zielelements, das auf irgendeine Weise beeinflusst wird – normalerweise indem es ein- oder ausgeblendet wird –, wenn Interesse am Invoker-Element entsteht oder verloren geht (beispielsweise wenn der Mauszeiger darüberbewegt oder davon entfernt wird oder das Element den Fokus erhält oder verliert). Weitere Einzelheiten und Beispiele finden Sie unter [Interest Invokers verwenden](/de/docs/Web/API/Popover_API/Using_interest_invokers).
 - `ping`
-  - : Beinhaltet eine durch Leerzeichen getrennte Liste von URLs, zu denen, wenn der Hyperlink gefolgt wird, {{HTTPMethod("POST")}}-Anfragen mit dem Body `PING` vom Browser (im Hintergrund) gesendet werden.
-    Wird typischerweise für Tracking verwendet.
+  - : Enthält eine durch Leerzeichen getrennte Liste von URLs, an die der Browser im Hintergrund {{HTTPMethod("POST")}}-Anfragen mit dem Inhalt `PING` sendet, wenn dem Hyperlink gefolgt wird.
+    Wird üblicherweise für Tracking verwendet.
 - `referrerpolicy`
-  - : Ein String, der angibt, welcher Referrer beim Abrufen der Ressource verwendet werden soll:
-    - `no-referrer`: Der {{HTTPHeader("Referer")}}-Header wird nicht gesendet.
-    - `no-referrer-when-downgrade`: Der {{HTTPHeader("Referer")}}-Header wird nicht an {{Glossary("origin", "Ursprünge")}} ohne {{Glossary("TLS", "TLS")}} ({{Glossary("HTTPS", "HTTPS")}}) gesendet.
-    - `origin`: Der gesendete Referrer wird auf den Ursprung der verweisenden Seite beschränkt: sein [Schema](/de/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL), {{Glossary("host", "Host")}} und {{Glossary("port", "Port")}}.
-    - `origin-when-cross-origin`: Der an andere Ursprünge gesendete Referrer wird auf das Schema, den Host und den Port beschränkt. Navigationen auf dem gleichen Ursprung beinhalten weiterhin den Pfad.
-    - `same-origin`: Ein Referrer wird für {{Glossary("Same-origin_policy", "den gleichen Ursprung")}} gesendet, aber Anfragen über den Ursprung hinaus werden keine Referrer-Informationen enthalten.
-    - `strict-origin`: Senden Sie nur den Ursprung des Dokuments als Referrer, wenn das Sicherheitsniveau des Protokolls gleich bleibt (HTTPS→HTTPS), aber senden Sie es nicht zu einem weniger sicheren Ziel (HTTPS→HTTP).
-    - `strict-origin-when-cross-origin` (Standard): Senden Sie eine vollständige URL, wenn eine gleiche Ursprungsanfrage durchgeführt wird, senden Sie nur den Ursprung, wenn das Sicherheitsniveau des Protokolls gleich bleibt (HTTPS→HTTPS), und senden Sie keinen Header an ein weniger sicheres Ziel (HTTPS→HTTP).
-    - `unsafe-url`: Der Referrer enthält den Ursprung _und_ den Pfad (aber nicht das [Fragment](/de/docs/Web/API/HTMLAnchorElement/hash), [Passwort](/de/docs/Web/API/HTMLAnchorElement/password) oder [Benutzername](/de/docs/Web/API/HTMLAnchorElement/username)).
-      **Dieser Wert ist unsicher**, da er Ursprünge und Pfade von TLS-geschützten Ressourcen an unsichere Ursprünge leakt.
+  - : Eine Zeichenfolge, die angibt, welcher Referrer beim Abrufen der Ressource verwendet wird:
+    - `no-referrer`: Der Header {{HTTPHeader("Referer")}} wird nicht gesendet.
+    - `no-referrer-when-downgrade`: Der Header {{HTTPHeader("Referer")}} wird nicht an {{Glossary("origin", "Origins")}} ohne {{Glossary("TLS", "TLS")}} ({{Glossary("HTTPS", "HTTPS")}}) gesendet.
+    - `origin`: Der gesendete Referrer wird auf die Origin der verweisenden Seite beschränkt: ihr [Schema](/de/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL), ihren {{Glossary("host", "Host")}} und ihren {{Glossary("port", "Port")}}.
+    - `origin-when-cross-origin`: Der an andere Origins gesendete Referrer wird auf Schema, Host und Port beschränkt. Bei Navigationen innerhalb derselben Origin wird weiterhin der Pfad übermittelt.
+    - `same-origin`: Bei Anfragen innerhalb {{Glossary("Same-origin_policy", "derselben Origin")}} wird ein Referrer gesendet; Cross-Origin-Anfragen enthalten dagegen keine Referrer-Informationen.
+    - `strict-origin`: Die Origin des Dokuments wird nur dann als Referrer gesendet, wenn das Sicherheitsniveau des Protokolls gleich bleibt (HTTPS→HTTPS), nicht jedoch an ein weniger sicheres Ziel (HTTPS→HTTP).
+    - `strict-origin-when-cross-origin` (Standard): Bei einer Anfrage innerhalb derselben Origin wird eine vollständige URL gesendet. Wenn das Sicherheitsniveau des Protokolls gleich bleibt (HTTPS→HTTPS), wird nur die Origin gesendet. An ein weniger sicheres Ziel (HTTPS→HTTP) wird kein Header gesendet.
+    - `unsafe-url`: Der Referrer enthält die Origin _und_ den Pfad (aber nicht das [Fragment](/de/docs/Web/API/HTMLAnchorElement/hash), das [Passwort](/de/docs/Web/API/HTMLAnchorElement/password) oder den [Benutzernamen](/de/docs/Web/API/HTMLAnchorElement/username)).
+      **Dieser Wert ist unsicher**, da er Origins und Pfade TLS-geschützter Ressourcen an unsichere Origins weitergibt.
 
 - [`rel`](/de/docs/Web/HTML/Reference/Attributes/rel)
-  - : Für Anker, die das [`href`](#href)-Attribut enthalten, gibt dieses Attribut die Beziehung des Zielobjekts zum Linkobjekt an.
+  - : Bei Ankern mit dem Attribut [`href`](#href) gibt dieses Attribut die Beziehung zwischen dem Linkziel und dem Link an.
     Der Wert ist eine durch Leerzeichen getrennte Liste von Linktypen.
-    Die Werte und ihre Semantik werden von einer Behörde registriert, die für den Dokumentautor Bedeutung haben könnte.
-    Die standardmäßige Beziehung, falls keine andere gegeben ist, ist leer. Verwenden Sie dieses Attribut nur, wenn das [`href`](#href)-Attribut vorhanden ist.
+    Die Werte und ihre Semantik werden von einer zuständigen Stelle registriert und können für den Autor des Dokuments von Bedeutung sein.
+    Wenn keine andere Beziehung angegeben ist, ist die Standardbeziehung leer. Verwenden Sie dieses Attribut nur, wenn das Attribut [`href`](#href) vorhanden ist.
 - `shape`
-  - : Die Form des zugehörigen Hotspots. Die HTML-Spezifikationen definieren die Werte `rect`, die einen rechteckigen Bereich definieren; `circle`, die einen kreisförmigen Bereich definieren; `poly`, die ein Polygon definieren; und `default`, die den gesamten Bereich über alle definierten Formen hinaus anzeigen.
+  - : Die Form des zugehörigen anklickbaren Bereichs. Die HTML-Spezifikationen definieren die Werte `rect` für einen rechteckigen Bereich, `circle` für einen kreisförmigen Bereich, `poly` für ein Polygon und `default` für den gesamten Bereich außerhalb der definierten Formen.
 - `target`
-  - : Ein Schlüsselwort oder vom Autor definierter Name des {{Glossary("browsing_context", "Browsing-Kontextes")}}, um die verlinkte Ressource anzuzeigen.
-    Die folgenden Schlüsselwörter haben spezielle Bedeutungen:
-    - `_self` (Standard): Zeigen Sie die Ressource im aktuellen Browsing-Kontext.
-    - `_blank`: Zeigen Sie die Ressource in einem neuen, unbenannten Browsing-Kontext.
-    - `_parent`: Zeigen Sie die Ressource im übergeordneten Browsing-Kontext des aktuellen an, wenn die aktuelle Seite innerhalb eines Rahmens ist.
-      Wenn kein übergeordneter vorhanden ist, wirkt es wie `_self`.
-    - `_top`: Zeigen Sie die Ressource im obersten Browsing-Kontext an (dem Browsing-Kontext, der ein Vorfahr des aktuellen ist und kein übergeordnetes Element hat).
-      Wenn kein übergeordneter vorhanden ist, wirkt es wie `_self`.
+  - : Ein Schlüsselwort oder ein vom Autor festgelegter Name des {{Glossary("browsing_context", "Browsing Contexts")}}, in dem die verknüpfte Ressource angezeigt wird.
+    Die folgenden Schlüsselwörter haben eine besondere Bedeutung:
+    - `_self` (Standard): Zeigt die Ressource im aktuellen Browsing Context an.
+    - `_blank`: Zeigt die Ressource in einem neuen, unbenannten Browsing Context an.
+    - `_parent`: Zeigt die Ressource im übergeordneten Browsing Context des aktuellen Contexts an, wenn sich die aktuelle Seite in einem Frame befindet.
+      Gibt es keinen übergeordneten Context, verhält sich der Wert wie `_self`.
+    - `_top`: Zeigt die Ressource im obersten Browsing Context an (dem Vorfahren des aktuellen Browsing Contexts, der keinen übergeordneten Context hat).
+      Gibt es keinen übergeordneten Context, verhält sich der Wert wie `_self`.
 
-    Verwenden Sie dieses Attribut nur, wenn das [`href`](#href)-Attribut vorhanden ist.
+    Verwenden Sie dieses Attribut nur, wenn das Attribut [`href`](#href) vorhanden ist.
 
     > [!NOTE]
-    > Das Setzen von `target="_blank"` auf `<area>`-Elementen bietet implizit das gleiche `rel`-Verhalten wie das Setzen von [`rel="noopener"`](/de/docs/Web/HTML/Reference/Attributes/rel/noopener), das `window.opener` nicht setzt. Siehe [Browser-Kompatibilität](#browser-kompatibilität) für den Unterstützungsstatus.
+    > Wenn Sie `target="_blank"` für `<area>`-Elemente setzen, ergibt sich implizit dasselbe `rel`-Verhalten wie bei [`rel="noopener"`](/de/docs/Web/HTML/Reference/Attributes/rel/noopener): `window.opener` wird nicht gesetzt. Informationen zur Unterstützung finden Sie unter [Browser-Kompatibilität](#browser-kompatibilität).
+
+- `type` {{experimental_inline}}
+  - : Gibt mit einem {{Glossary("MIME_type", "MIME-Typ")}}, beispielsweise `application/pdf`, einen Hinweis auf das Format der verknüpften URL.
+    Browser berücksichtigen es nicht, aber Skripte und andere Werkzeuge können es auslesen, um Lesern mitzuteilen, welche Art von Datei der Link öffnet.
+    Setzen Sie dieses Attribut nur, wenn auch das Attribut [`href`](#href) vorhanden ist.
 
 ## Beispiele
 
@@ -156,34 +165,34 @@ Die Attribute dieses Elements schließen die [globalen Attribute](/de/docs/Web/H
         <a href="/de/docs/Web/HTML/Guides/Content_categories">Inhaltskategorien</a>
       </th>
       <td>
-        <a href="/de/docs/Web/HTML/Guides/Content_categories#flow_content">Flussinhalt</a>,
-        <a href="/de/docs/Web/HTML/Guides/Content_categories#phrasing_content">Formulierung</a>.
+        <a href="/de/docs/Web/HTML/Guides/Content_categories#flow_content">Flow content</a>,
+        <a href="/de/docs/Web/HTML/Guides/Content_categories#phrasing_content">phrasing content</a>.
       </td>
     </tr>
     <tr>
-      <th scope="row">Zulässiger Inhalt</th>
+      <th scope="row">Erlaubter Inhalt</th>
       <td>Keiner; es ist ein {{Glossary("void_element", "leeres Element")}}.</td>
     </tr>
     <tr>
-      <th scope="row">Tag-Auslassung</th>
-      <td>Muss ein Start-Tag haben und darf keinen End-Tag haben.</td>
+      <th scope="row">Weglassen von Tags</th>
+      <td>Ein Start-Tag ist erforderlich; ein End-Tag darf nicht vorhanden sein.</td>
     </tr>
     <tr>
-      <th scope="row">Erlaubte Eltern</th>
+      <th scope="row">Erlaubte Elternelemente</th>
       <td>
-        Jedes Element, das <a href="/de/docs/Web/HTML/Guides/Content_categories#phrasing_content">Phraseninhalt</a> akzeptiert. Das <code>&#x3C;area></code>-Element muss einen Vorfahren {{HTMLElement("map")}} haben, muss jedoch kein direktes Elternteil sein.
+        Jedes Element, das <a href="/de/docs/Web/HTML/Guides/Content_categories#phrasing_content">phrasing content</a> akzeptiert. Das <code>&#x3C;area></code>-Element muss {{HTMLElement("map")}} als Vorfahren haben; dieses muss jedoch nicht das direkte Elternelement sein.
       </td>
     </tr>
     <tr>
       <th scope="row">Implizite ARIA-Rolle</th>
       <td>
-        <a href="/de/docs/Web/Accessibility/ARIA/Reference/Roles/link_role"><code>link</code></a> wenn <a href="#href"><code>href</code></a>-Attribut vorhanden ist, ansonsten
+        <a href="/de/docs/Web/Accessibility/ARIA/Reference/Roles/link_role"><code>link</code></a>, wenn das Attribut <a href="#href"><code>href</code></a> vorhanden ist, andernfalls
         <a href="/de/docs/Web/Accessibility/ARIA/Reference/Roles/generic_role"><code>generic</code></a>
       </td>
     </tr>
     <tr>
       <th scope="row">Erlaubte ARIA-Rollen</th>
-      <td>Keine <code>role</code> erlaubt</td>
+      <td>Kein <code>role</code> erlaubt</td>
     </tr>
     <tr>
       <th scope="row">DOM-Schnittstelle</th>

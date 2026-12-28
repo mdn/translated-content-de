@@ -3,18 +3,18 @@ title: "HTMLAnchorElement: type-Eigenschaft"
 short-title: type
 slug: Web/API/HTMLAnchorElement/type
 l10n:
-  sourceCommit: 10346c8cf5dfe6e030bd1cdc32f04461afaa8c64
+  sourceCommit: 4c49a3a8522efd16ed41d9e1852ca932e15c6a87
 ---
 
 {{ApiRef("HTML DOM")}}
 
-Die **`type`**-Eigenschaft der [`HTMLAnchorElement`](/de/docs/Web/API/HTMLAnchorElement) Schnittstelle ist ein String, der den MIME-Typ der verlinkten Ressource angibt.
+Die **`type`**-Eigenschaft der [`HTMLAnchorElement`](/de/docs/Web/API/HTMLAnchorElement)-Schnittstelle ist eine Zeichenfolge, die den MIME-Typ der verlinkten Ressource angibt.
 
 Sie spiegelt das `type`-Attribut des {{HTMLElement("a")}}-Elements wider.
 
 ## Wert
 
-Ein String.
+Eine Zeichenfolge.
 
 ## Beispiel
 
@@ -48,6 +48,7 @@ pTag.textContent = anchorElement.type;
 
 ## Siehe auch
 
-- [`HTMLLinkElement.type`](/de/docs/Web/API/HTMLLinkElement/type) Eigenschaft
-- [`HTMLSourceElement.type`](/de/docs/Web/API/HTMLSourceElement/type) Eigenschaft
-- [`HTMLEmbedElement.type`](/de/docs/Web/API/HTMLEmbedElement/type) Eigenschaft
+- [`HTMLAreaElement.type`](/de/docs/Web/API/HTMLAreaElement/type)-Eigenschaft
+- [`HTMLLinkElement.type`](/de/docs/Web/API/HTMLLinkElement/type)-Eigenschaft
+- [`HTMLSourceElement.type`](/de/docs/Web/API/HTMLSourceElement/type)-Eigenschaft
+- [`HTMLEmbedElement.type`](/de/docs/Web/API/HTMLEmbedElement/type)-Eigenschaft

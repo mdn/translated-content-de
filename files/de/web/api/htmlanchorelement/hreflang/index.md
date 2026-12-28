@@ -3,22 +3,22 @@ title: "HTMLAnchorElement: hreflang-Eigenschaft"
 short-title: hreflang
 slug: Web/API/HTMLAnchorElement/hreflang
 l10n:
-  sourceCommit: e7bc0ed5466f5834641d75d416fa81886cf6b37e
+  sourceCommit: 4c49a3a8522efd16ed41d9e1852ca932e15c6a87
 ---
 
 {{ApiRef("HTML DOM")}}
 
-Die **`hreflang`**-Eigenschaft des [`HTMLAnchorElement`](/de/docs/Web/API/HTMLAnchorElement)-Interfaces ist ein String, der die Sprache der verlinkten Ressource angibt.
+Die **`hreflang`**-Eigenschaft der [`HTMLAnchorElement`](/de/docs/Web/API/HTMLAnchorElement)-Schnittstelle ist eine Zeichenfolge, die die Sprache der verlinkten Ressource angibt.
 
-Sie spiegelt das `hreflang`-Attribut des {{HTMLElement("a")}}-Elements wider und ist der leere String (`""`), wenn kein `hreflang`-Element vorhanden ist.
+Sie spiegelt das `hreflang`-Attribut des {{HTMLElement("a")}}-Elements wider und ist die leere Zeichenfolge (`""`), wenn kein `hreflang`-Attribut vorhanden ist.
 
-Webbrowser und Suchmaschinen können diese Information verwenden, um die Sprache des verlinkten Inhalts besser zu verstehen, sind jedoch nicht verpflichtet, ihr zu folgen. Der für das `hreflang`-Attribut bereitgestellte Wert folgt dem {{Glossary("BCP_47_language_tag", "BCP 47-Sprach-Tag")}}-Format. Andernfalls wird er ignoriert.
+Webbrowser und Suchmaschinen können diese Information nutzen, um die Sprache des verlinkten Inhalts besser zu verstehen, müssen sie aber nicht berücksichtigen. Der Wert des `hreflang`-Attributs muss dem Format eines {{Glossary("BCP_47_language_tag", "BCP-47-Sprachtags")}} entsprechen. Andernfalls wird er ignoriert.
 
-Webbrowser verlassen sich nach dem Abrufen der verlinkten Ressource nicht ausschließlich auf das `hreflang`-Attribut. Stattdessen verwenden sie direkt mit der Ressource assoziierte Sprachinformationen (z. B. über HTTP-Header), um deren Sprache zu bestimmen.
+Webbrowser verlassen sich nach dem Abrufen der verlinkten Ressource nicht allein auf das `hreflang`-Attribut. Stattdessen verwenden sie Sprachinformationen, die direkt mit der Ressource verknüpft sind (z. B. über HTTP-Header), um deren Sprache zu bestimmen.
 
 ## Wert
 
-Ein String, der ein Sprach-Tag enthält, oder der leere String (`""`), wenn kein `hreflang`-Element vorhanden ist.
+Eine Zeichenfolge mit einem Sprachtag oder die leere Zeichenfolge (`""`), wenn kein `hreflang`-Attribut vorhanden ist.
 
 ## Beispiel
 
@@ -54,4 +54,5 @@ pTag.textContent = anchorElement.hreflang;
 
 ## Siehe auch
 
+- [`HTMLAreaElement.hreflang`](/de/docs/Web/API/HTMLAreaElement/hreflang)-Eigenschaft
 - [`HTMLLinkElement.hreflang`](/de/docs/Web/API/HTMLLinkElement/hreflang)-Eigenschaft
