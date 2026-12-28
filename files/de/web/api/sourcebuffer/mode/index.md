@@ -3,23 +3,28 @@ title: "SourceBuffer: mode-Eigenschaft"
 short-title: mode
 slug: Web/API/SourceBuffer/mode
 l10n:
-  sourceCommit: 702cd9e4d2834e13aea345943efc8d0c03d92ec9
+  sourceCommit: b2fffe0449f6163d7fdb1d66e0169eab93b9c5f3
 ---
 
 {{APIRef("Media Source Extensions")}}{{AvailableInWorkers("window_and_dedicated")}}
 
-Die **`mode`**-Eigenschaft des [`SourceBuffer`](/de/docs/Web/API/SourceBuffer)-Interfaces steuert, ob Mediensegmente dem `SourceBuffer` in beliebiger Reihenfolge oder in strikter Sequenz hinzugefügt werden können.
+Die **`mode`**-Eigenschaft der [`SourceBuffer`](/de/docs/Web/API/SourceBuffer)-Schnittstelle steuert, ob Mediensegmente in beliebiger Reihenfolge oder nur in einer festen Abfolge an den `SourceBuffer` angehängt werden können.
 
-Die zwei verfügbaren Werte sind:
+Die beiden möglichen Werte sind:
 
-- `segments`: Die Zeitstempel der Mediensegmente bestimmen die Reihenfolge, in der die Segmente abgespielt werden. Die Segmente können in beliebiger Reihenfolge zum `SourceBuffer` hinzugefügt werden.
-- `sequence`: Die Reihenfolge, in der die Segmente dem `SourceBuffer` hinzugefügt werden, bestimmt die Reihenfolge, in der sie abgespielt werden. Zeitstempel für die Segmente, die diese Reihenfolge beachten, werden automatisch generiert.
+- `segments`: Die Zeitstempel der Mediensegmente bestimmen die Reihenfolge, in der die Segmente abgespielt werden.
+  Die Segmente können in beliebiger Reihenfolge an den `SourceBuffer` angehängt werden.
+- `sequence`: Die Reihenfolge, in der die Segmente an den `SourceBuffer` angehängt werden, bestimmt ihre Abspielreihenfolge.
+  Für die Segmente werden automatisch Zeitstempel erzeugt, die dieser Reihenfolge entsprechen.
 
-Der Moduswert wird initial festgelegt, wenn der `SourceBuffer` mit `MediaSource.addSourceBuffer()` erstellt wird. Wenn für die Mediensegmente bereits Zeitstempel existieren, wird der Wert auf `segments` gesetzt; wenn nicht, wird der Wert auf `sequence` gesetzt.
+Der Wert von `mode` wird zunächst beim Erstellen des `SourceBuffer` mit [`MediaSource.addSourceBuffer()`](/de/docs/Web/API/MediaSource/addSourceBuffer) festgelegt.
+Er hängt vom [Byte-Stream-Format](/de/docs/Web/API/Media_Source_Extensions_API#byte_stream_formats) des Mediums ab: Bei Formaten, für die der Browser die Zeitstempel erzeugt (`audio/mpeg` und `audio/aac`), ist er `sequence`, bei allen anderen Formaten `segments`.
 
-Wenn Sie versuchen, den Wert der `mode`-Eigenschaft auf `segments` zu setzen, während der Anfangswert `sequence` ist, wird eine Ausnahme ausgelöst. Die vorhandene Segmentreihenfolge muss im `sequence`-Modus beibehalten werden. Sie können jedoch den Wert von `segments` in `sequence` ändern. Dies bedeutet lediglich, dass die Abspielreihenfolge fixiert wird und neue Zeitstempel generiert werden, die dies widerspiegeln.
+Bei Formaten, für die der Browser die Zeitstempel erzeugt, kann der Wert nicht in `segments` geändert werden.
+Sie können den Wert jedoch von `segments` in `sequence` ändern.
+Segmente, die nach dieser Änderung angehängt werden, werden in der Reihenfolge ihres Anhängens abgespielt. Neue Zeitstempel werden erzeugt, die diese Reihenfolge widerspiegeln.
 
-Diese Eigenschaft kann nicht geändert werden, während der `SourceBuffer` entweder einen [`appendBuffer()`](/de/docs/Web/API/SourceBuffer/appendBuffer)- oder einen [`remove()`](/de/docs/Web/API/SourceBuffer/remove)-Aufruf verarbeitet.
+Diese Eigenschaft kann nicht geändert werden, während der `SourceBuffer` einen Aufruf von [`appendBuffer()`](/de/docs/Web/API/SourceBuffer/appendBuffer) oder [`remove()`](/de/docs/Web/API/SourceBuffer/remove) verarbeitet.
 
 ## Wert
 
@@ -27,16 +32,16 @@ Ein String.
 
 ### Ausnahmen
 
-Die folgenden Ausnahmen können ausgelöst werden, wenn ein neuer Wert für diese Eigenschaft gesetzt wird:
+Beim Festlegen eines neuen Werts für diese Eigenschaft können die folgenden Ausnahmen ausgelöst werden:
 
-- `InvalidAccessError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Wird ausgelöst, wenn versucht wurde, den Wert auf `segments` zu setzen, während der Anfangswert `sequence` ist.
 - `InvalidStateError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Wird ausgelöst, wenn das [`SourceBuffer`](/de/docs/Web/API/SourceBuffer)-Objekt aktualisiert wird (d.h. seine [`SourceBuffer.updating`](/de/docs/Web/API/SourceBuffer/updating)-Eigenschaft derzeit `true` ist), das letzte Mediensegment, das diesem `SourceBuffer` hinzugefügt wurde, unvollständig ist oder dieser `SourceBuffer` von der [`MediaSource`](/de/docs/Web/API/MediaSource) entfernt wurde.
+  - : Wird ausgelöst, wenn das [`SourceBuffer`](/de/docs/Web/API/SourceBuffer)-Objekt gerade aktualisiert wird (d.h. seine Eigenschaft [`SourceBuffer.updating`](/de/docs/Web/API/SourceBuffer/updating) derzeit `true` ist), das zuletzt an diesen `SourceBuffer` angehängte Mediensegment unvollständig ist oder dieser `SourceBuffer` aus der [`MediaSource`](/de/docs/Web/API/MediaSource) entfernt wurde.
+- {{jsxref("TypeError")}}
+  - : Wird ausgelöst, wenn versucht wird, den Wert für ein [Byte-Stream-Format](/de/docs/Web/API/Media_Source_Extensions_API#byte_stream_formats), bei dem der Browser die Zeitstempel erzeugt, auf `segments` zu setzen, beispielsweise für `audio/mpeg` oder `audio/aac`.
 
 ## Beispiele
 
-Dieser Codeabschnitt setzt den `sourceBuffer`-Modus auf `'sequence'`, wenn er derzeit auf `'segments'` gesetzt ist, und legt somit die Abspielreihenfolge auf die Reihenfolge fest, in der Mediensegmente hinzugefügt werden.
+Dieser Codeausschnitt setzt den Modus von `sourceBuffer` auf `'sequence'`, falls er derzeit auf `'segments'` gesetzt ist. Dadurch richtet sich die Abspielreihenfolge nach der Reihenfolge, in der die Mediensegmente angehängt werden.
 
 ```js
 const curMode = sourceBuffer.mode;

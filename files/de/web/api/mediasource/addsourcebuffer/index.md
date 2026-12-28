@@ -3,12 +3,13 @@ title: "MediaSource: Methode addSourceBuffer()"
 short-title: addSourceBuffer()
 slug: Web/API/MediaSource/addSourceBuffer
 l10n:
-  sourceCommit: 7cac5cc51350b7688903656bb36d79152f82d01f
+  sourceCommit: b2fffe0449f6163d7fdb1d66e0169eab93b9c5f3
 ---
 
 {{APIRef("Media Source Extensions")}}{{AvailableInWorkers("window_and_dedicated")}}
 
-Die **`addSourceBuffer()`**-Methode der [`MediaSource`](/de/docs/Web/API/MediaSource)-Schnittstelle erstellt einen neuen [`SourceBuffer`](/de/docs/Web/API/SourceBuffer) des angegebenen {{Glossary("MIME_type", "MIME-Typs")}} und fügt ihn der `MediaSource`-Liste [`sourceBuffers`](/de/docs/Web/API/MediaSource/sourceBuffers) hinzu. Der neue `SourceBuffer` wird ebenfalls zurückgegeben.
+Die Methode **`addSourceBuffer()`** der Schnittstelle [`MediaSource`](/de/docs/Web/API/MediaSource) erstellt einen neuen [`SourceBuffer`](/de/docs/Web/API/SourceBuffer) mit dem angegebenen {{Glossary("MIME_type", "MIME-Typ")}} und fügt ihn der Liste [`sourceBuffers`](/de/docs/Web/API/MediaSource/sourceBuffers) des `MediaSource` hinzu.
+Der neue `SourceBuffer` wird außerdem zurückgegeben.
 
 ## Syntax
 
@@ -19,26 +20,28 @@ addSourceBuffer(mimeType)
 ### Parameter
 
 - `mimeType`
-  - : Ein String, der den MIME-Typ des zu erstellenden und hinzuzufügenden [`SourceBuffer`](/de/docs/Web/API/SourceBuffer) zur [`MediaSource`](/de/docs/Web/API/MediaSource) angibt.
+  - : Eine Zeichenfolge, die den {{Glossary("MIME_type", "MIME-Typ")}} der Daten angibt, die an den neuen [`SourceBuffer`](/de/docs/Web/API/SourceBuffer) angehängt werden.
+    Es muss sich um einen unterstützten [Byte-Stream-Formattyp](/de/docs/Web/API/Media_Source_Extensions_API#byte_stream_formats) handeln, optional mit einem [`codecs`-Parameter](/de/docs/Web/Media/Guides/Formats/codecs_parameter).
+    Beispielsweise gibt `video/mp4; codecs="avc1.42E01E, mp4a.40.2"` MP4 mit H.264-Video und AAC-Audio an, was weithin unterstützt wird.
 
 ### Rückgabewert
 
-Ein [`SourceBuffer`](/de/docs/Web/API/SourceBuffer)-Objekt, das den neuen Quellpuffer darstellt, der erstellt und zur Medienquelle hinzugefügt wurde.
+Ein [`SourceBuffer`](/de/docs/Web/API/SourceBuffer)-Objekt, das den neu erstellten und zur Medienquelle hinzugefügten Source Buffer darstellt.
 
 ### Ausnahmen
 
 - `InvalidAccessError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Wird ausgelöst, wenn der für `mimeType` angegebene Wert ein leerer String anstelle eines gültigen MIME-Typs ist.
+  - : Wird ausgelöst, wenn der für `mimeType` angegebene Wert eine leere Zeichenfolge statt eines gültigen MIME-Typs ist.
 - `InvalidStateError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Wird ausgelöst, wenn die [`MediaSource`](/de/docs/Web/API/MediaSource) nicht im Status `"open"` [`readyState`](/de/docs/Web/API/MediaSource/readyState) ist.
+  - : Wird ausgelöst, wenn sich [`MediaSource`](/de/docs/Web/API/MediaSource) nicht im [`readyState`](/de/docs/Web/API/MediaSource/readyState) `"open"` befindet.
 - `NotSupportedError` [`DOMException`](/de/docs/Web/API/DOMException)
-  - : Wird ausgelöst, wenn der angegebene `mimeType` vom {{Glossary("user_agent", "User-Agent")}} nicht unterstützt wird oder nicht mit den MIME-Typen anderer [`SourceBuffer`](/de/docs/Web/API/SourceBuffer)-Objekte kompatibel ist, die bereits in der Liste [`sourceBuffers`](/de/docs/Web/API/MediaSource/sourceBuffers) der Medienquelle enthalten sind.
+  - : Wird ausgelöst, wenn der angegebene `mimeType` vom {{Glossary("user_agent", "User Agent")}} nicht unterstützt wird oder nicht mit den MIME-Typen anderer [`SourceBuffer`](/de/docs/Web/API/SourceBuffer)-Objekte kompatibel ist, die bereits in der Liste [`sourceBuffers`](/de/docs/Web/API/MediaSource/sourceBuffers) der Medienquelle enthalten sind.
 - [`QuotaExceededError`](/de/docs/Web/API/QuotaExceededError)
-  - : Wird ausgelöst, wenn der User-Agent keine weiteren `SourceBuffer`-Objekte verarbeiten kann oder das Erstellen eines neuen `SourceBuffer` mit dem gegebenen `mimeType` zu einer [nicht unterstützten Konfiguration von `SourceBuffer`s](https://w3c.github.io/media-source/#sourcebuffer-configuration) führen würde.
+  - : Wird ausgelöst, wenn der User Agent keine weiteren `SourceBuffer`-Objekte verarbeiten kann oder wenn das Erstellen eines neuen `SourceBuffer` mit dem angegebenen `mimeType` zu einer [nicht unterstützten Konfiguration von `SourceBuffer`-Objekten](https://w3c.github.io/media-source/#sourcebuffer-configuration) führen würde.
 
 ## Beispiele
 
-Der folgende Ausschnitt stammt aus einem Beispiel von Nick Desaulniers ([sehen Sie sich das vollständige Demo live an](https://nickdesaulniers.github.io/netfix/demo/bufferAll.html) oder [laden Sie den Quellcode herunter](https://github.com/nickdesaulniers/netfix/blob/gh-pages/demo/bufferAll.html) für weitere Untersuchungen). Die Funktion `getMediaSource()`, die hier nicht definiert ist, gibt eine `MediaSource` zurück.
+Der folgende Ausschnitt stammt aus einem Beispiel von Nick Desaulniers ([vollständige Demo ansehen](https://nickdesaulniers.github.io/netfix/demo/bufferAll.html) oder [Quellcode herunterladen](https://github.com/nickdesaulniers/netfix/blob/gh-pages/demo/bufferAll.html), um es genauer zu untersuchen). Die hier nicht definierte Funktion `getMediaSource()` gibt einen `MediaSource` zurück.
 
 ```js
 const assetURL = "frag_bunny.mp4";
