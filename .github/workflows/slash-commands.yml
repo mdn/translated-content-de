@@ -16,7 +16,7 @@ jobs:
     if: startsWith(github.event.comment.body, '/translate')
     runs-on: ubuntu-latest
     steps:
-      - uses: peter-evans/slash-command-dispatch@9bdcd7914ec1b75590b790b844aa3b8eee7c683a # v5.0.2
+      - uses: peter-evans/slash-command-dispatch@bd8f7821bf5a9bd2298333307f9068097c44dcb0 # v5.0.3
         with:
           # Needs `actions: write` on the translator repository (workflow_dispatch).
           token: ${{ secrets.MDN_BOT_PAT }}
