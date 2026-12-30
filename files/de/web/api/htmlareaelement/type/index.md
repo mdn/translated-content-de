@@ -1,24 +1,24 @@
 ---
-title: "HTMLAreaElement: Eigenschaft type"
+title: "HTMLAreaElement: type-Eigenschaft"
 short-title: type
 slug: Web/API/HTMLAreaElement/type
 l10n:
-  sourceCommit: 4c49a3a8522efd16ed41d9e1852ca932e15c6a87
+  sourceCommit: e41a48086b80c5a8a6a5b5c36a65207e1a30816f
 ---
 
 {{ApiRef("HTML DOM")}}
 
-Die Eigenschaft **`type`** der Schnittstelle [`HTMLAreaElement`](/de/docs/Web/API/HTMLAreaElement) ist ein String, der den {{Glossary("MIME_type", "MIME-Typ")}} der verlinkten Ressource angibt.
+Die **`type`**-Eigenschaft der [`HTMLAreaElement`](/de/docs/Web/API/HTMLAreaElement)-Schnittstelle ist eine Zeichenfolge, die den {{Glossary("MIME_type", "MIME-Typ")}} der verlinkten Ressource angibt.
 
-Sie spiegelt das Attribut [`type`](/de/docs/Web/HTML/Reference/Elements/area#type) des Elements {{HTMLElement("area")}} wider.
+Sie spiegelt das [`type`](/de/docs/Web/HTML/Reference/Elements/area#type)-Attribut des {{HTMLElement("area")}}-Elements wider.
 
-Der Wert ist lediglich ein Hinweis; Browser richten ihr Verhalten nicht danach aus. Skripte und andere Werkzeuge können ihn auslesen, um Lesern mitzuteilen, welche Art von Datei der Link öffnet – beispielsweise eine PDF-Datei statt einer HTML-Seite.
+Der Wert ist lediglich ein Hinweis; Browser richten ihr Verhalten nicht danach. Skripte und andere Werkzeuge können ihn auslesen, um anzugeben, welche Art von Datei der Link öffnet, beispielsweise eine PDF-Datei statt einer HTML-Seite.
 
-Setzen Sie das Attribut `type` nur, wenn das Element `<area>` auch ein Attribut [`href`](/de/docs/Web/HTML/Reference/Elements/area#href) hat.
+Setzen Sie das `type`-Attribut nur, wenn das `<area>`-Element auch ein [`href`](/de/docs/Web/HTML/Reference/Elements/area#href)-Attribut besitzt.
 
 ## Wert
 
-Ein String, der den MIME-Typ enthält, oder der leere String (`""`), wenn das Attribut nicht angegeben ist.
+Eine Zeichenfolge mit dem MIME-Typ oder eine leere Zeichenfolge (`""`), wenn das Attribut nicht angegeben ist.
 
 ## Beispiele
 
@@ -26,13 +26,13 @@ Ein String, der den MIME-Typ enthält, oder der leere String (`""`), wenn das At
 
 Dieses Beispiel definiert eine Infografik mit anklickbaren Bereichen, die zu verschiedenen Bereichen der MDN-Website führen. Dazu werden ein Bild und eine Image-Map verwendet.
 
-Die anklickbaren Bereiche einer Image-Map sind unsichtbar. Deshalb erstellen wir neben der Infografik aus den {{HTMLElement("area")}}-Elementen der Image-Map eine Reihe von Textlinks.
+Die anklickbaren Bereiche einer Image-Map sind unsichtbar. Deshalb erstellen wir neben der Infografik aus den {{HTMLElement("area")}}-Elementen der Image-Map eine Liste von Textlinks.
 Um die Verwendung von `type` zu demonstrieren, prüfen wir den Wert der Eigenschaft und hängen „(PDF)“ an die Textlinks an, die eine PDF-Datei öffnen.
 
 #### HTML
 
 Die Image-Map enthält für jeden Bereich der Infografik ein `<area>`-Element.
-Der HTTP-Bereich verlinkt auf eine PDF-Datei und hat daher einen `type`-Wert von `application/pdf`.
+Der HTTP-Bereich verlinkt auf eine PDF-Datei und hat daher den `type`-Wert `application/pdf`.
 
 ```html
 <map name="topics">
@@ -65,8 +65,8 @@ Der HTTP-Bereich verlinkt auf eine PDF-Datei und hat daher einen `type`-Wert von
 </map>
 ```
 
-Das Bild der Infografik verwendet die Image-Map über sein Attribut `usemap`.
-Das Skript füllt die danebenstehende leere Liste und verwendet den Absatz, um darauf hinzuweisen, wenn der Browser die Eigenschaft `type` nicht unterstützt.
+Das Bild der Infografik verwendet die Image-Map über sein `usemap`-Attribut.
+Das Skript füllt die leere Liste daneben und verwendet den Absatz, um darauf hinzuweisen, wenn der Browser die `type`-Eigenschaft nicht unterstützt.
 
 ```html
 <div class="container">
@@ -95,7 +95,7 @@ Das Skript füllt die danebenstehende leere Liste und verwendet den Absatz, um d
 
 #### JavaScript
 
-Das Skript prüft zunächst, ob der Browser die Eigenschaft `type` unterstützt.
+Das Skript prüft zunächst, ob der Browser die `type`-Eigenschaft unterstützt.
 Falls nicht, zeigt es einen Hinweis an, dass PDF-Links nicht gekennzeichnet werden.
 
 ```js
@@ -107,7 +107,7 @@ if (!("type" in HTMLAreaElement.prototype)) {
 }
 ```
 
-Anschließend erstellt das Skript für jeden Bereich einen Link und verwendet den `alt`-Text des Bereichs als Linktext.
+Anschließend erstellt das Skript für jeden Bereich einen Link und verwendet den `alt`-Text des jeweiligen Bereichs als Linktext.
 Wenn der `type`-Wert des Bereichs `application/pdf` ist, fügt es dem Linktext „(PDF)“ hinzu.
 
 ```js
@@ -131,7 +131,7 @@ for (const area of map.areas) {
 #### Ergebnis
 
 Die Liste zeigt für jeden Bereich der Image-Map einen Link. Der Link zur HTTP-Spezifikation endet mit „(PDF)“.
-Wenn Ihr Browser die Eigenschaft `type` nicht unterstützt, wird der Link nicht gekennzeichnet und eine entsprechende Meldung angezeigt.
+Wenn Ihr Browser die `type`-Eigenschaft nicht unterstützt, wird der Link nicht gekennzeichnet und eine entsprechende Meldung angezeigt.
 
 {{EmbedLiveSample("Labeling PDF links in an image map's text links", "", 300)}}
 
@@ -145,5 +145,6 @@ Wenn Ihr Browser die Eigenschaft `type` nicht unterstützt, wird der Link nicht 
 
 ## Siehe auch
 
-- [`HTMLAnchorElement.type`](/de/docs/Web/API/HTMLAnchorElement/type)
+- [`HTMLAnchorElement.type`](/de/docs/Web/API/HTMLAnchorElement/type)-Eigenschaft
+- [`HTMLLinkElement.type`](/de/docs/Web/API/HTMLLinkElement/type)-Eigenschaft
 - {{HTMLElement("area")}}

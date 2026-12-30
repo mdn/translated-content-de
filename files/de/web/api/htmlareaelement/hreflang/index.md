@@ -3,43 +3,49 @@ title: "HTMLAreaElement: hreflang-Eigenschaft"
 short-title: hreflang
 slug: Web/API/HTMLAreaElement/hreflang
 l10n:
-  sourceCommit: 4c49a3a8522efd16ed41d9e1852ca932e15c6a87
+  sourceCommit: e41a48086b80c5a8a6a5b5c36a65207e1a30816f
 ---
 
-{{ApiRef("HTML DOM")}}
+{{APIRef("HTML DOM")}}{{SeeCompatTable}}
 
-Die **`hreflang`**-Eigenschaft der [`HTMLAreaElement`](/de/docs/Web/API/HTMLAreaElement)-Schnittstelle ist eine Zeichenfolge, die die Sprache der verlinkten Ressource als {{Glossary("BCP_47_language_tag", "BCP-47-Sprachtag")}} angibt.
+Die **`hreflang`**-Eigenschaft des [`HTMLAreaElement`](/de/docs/Web/API/HTMLAreaElement)-Interfaces liest und setzt die Sprache der verlinkten Ressource. Sie spiegelt das `hreflang`-Attribut des {{htmlelement("area")}}-Elements wider.
 
-Sie spiegelt das [`hreflang`](/de/docs/Web/HTML/Reference/Elements/area#hreflang)-Attribut des {{HTMLElement("area")}}-Elements wider.
-
-Der Wert ist lediglich ein Hinweis; Browser richten ihr Verhalten nicht danach. Skripte und andere Werkzeuge können ihn auslesen, um Nutzern die Sprache der verlinkten Ressource anzuzeigen.
-
-Setzen Sie das `hreflang`-Attribut nur, wenn das `<area>`-Element auch ein [`href`](/de/docs/Web/HTML/Reference/Elements/area#href)-Attribut hat.
+Webbrowser und Suchmaschinen können diese Angabe verwenden, um die Sprache des verlinkten Inhalts besser zu erkennen, müssen sie aber nicht berücksichtigen. Der Wert des `hreflang`-Attributs muss dem Format eines {{Glossary("BCP_47_language_tag", "BCP-47-Sprachtags")}} entsprechen. Andernfalls wird er ignoriert.
 
 ## Wert
 
-Eine Zeichenfolge mit einem Sprachtag oder eine leere Zeichenfolge (`""`), wenn das Attribut nicht angegeben ist.
+Ein String mit einem {{Glossary("BCP_47_language_tag", "BCP-47-Sprachtag")}} oder der leere String (`""`), wenn kein `hreflang`-Attribut vorhanden ist.
 
 ## Beispiele
 
-### Sprache des Links eines area-Elements auslesen
+### Mit JavaScript auf den hreflang-Wert zugreifen
 
-Dieses Beispiel liest die `hreflang`-Eigenschaft eines `<area>`-Elements aus, das auf eine Seite in indischem Englisch verlinkt.
+Dieses Beispiel zeigt, wie Sie den `hreflang`-Wert eines `<area>`-Elements mit JavaScript auslesen.
 
 ```html
 <map name="example-map">
   <area
     id="example-area"
+    shape="rect"
+    coords="0,0,100,100"
     href="https://example.com"
     hreflang="en-IN"
-    alt="Example link" />
+    alt="Example area" />
 </map>
 ```
 
 ```js
-const area = document.getElementById("example-area");
+const areaElement = document.getElementById("example-area");
+console.log(areaElement.hreflang); // en-IN
+```
 
-console.log(area.hreflang); // "en-IN"
+### Den hreflang-Wert mit JavaScript setzen
+
+Sie können das `hreflang`-Attribut auch auf einen neuen Wert setzen:
+
+```js
+areaElement.hreflang = "fr";
+console.log(areaElement.hreflang); // fr
 ```
 
 ## Spezifikationen
@@ -52,5 +58,6 @@ console.log(area.hreflang); // "en-IN"
 
 ## Siehe auch
 
-- [`HTMLAnchorElement.hreflang`](/de/docs/Web/API/HTMLAnchorElement/hreflang)
+- [`HTMLAnchorElement.hreflang`](/de/docs/Web/API/HTMLAnchorElement/hreflang)-Eigenschaft
+- [`HTMLLinkElement.hreflang`](/de/docs/Web/API/HTMLLinkElement/hreflang)-Eigenschaft
 - {{HTMLElement("area")}}

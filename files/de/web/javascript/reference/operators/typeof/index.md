@@ -2,10 +2,10 @@
 title: typeof
 slug: Web/JavaScript/Reference/Operators/typeof
 l10n:
-  sourceCommit: 20093e6d064fe1a7efd57e70b99b4af9bb5fa970
+  sourceCommit: d3996f19b9268f3dfa84e578b79363a3eac36f33
 ---
 
-Der **`typeof`**-Operator gibt einen String zurück, der den Typ des Werts seines Operanden angibt.
+Der Operator **`typeof`** gibt einen String zurück, der den Typ des Werts des Operanden angibt.
 
 {{InteractiveExample("JavaScript Demo: typeof operator")}}
 
@@ -32,27 +32,27 @@ typeof operand
 ### Parameter
 
 - `operand`
-  - : Ein Ausdruck mit einer [Priorität](/de/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table) von 14 (Präfixoperatoren) oder höher, der das Objekt oder den {{Glossary("Primitive", "primitiven Wert")}} repräsentiert, dessen Typ zurückgegeben werden soll.
+  - : Ein Ausdruck mit einer [Priorität](/de/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table) von 14 (Präfixoperatoren) oder höher, der das Objekt oder den {{Glossary("Primitive", "primitiven Wert")}} darstellt, dessen Typ zurückgegeben werden soll.
 
 ### Rückgabewert
 
 Ein String, der den Typ von `operand` angibt.
 
-| Typ                                                                                                                                                                                               | Ergebnis                           |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| [Undefined](/de/docs/Web/JavaScript/Reference/Global_Objects/undefined)                                                                                                                           | `"undefined"`                      |
-| [Null](/de/docs/Web/JavaScript/Reference/Operators/null)                                                                                                                                          | `"object"` ([Grund](#typeof_null)) |
-| [Boolean](/de/docs/Web/JavaScript/Reference/Global_Objects/Boolean)                                                                                                                               | `"boolean"`                        |
-| [Number](/de/docs/Web/JavaScript/Reference/Global_Objects/Number)                                                                                                                                 | `"number"`                         |
-| [BigInt](/de/docs/Web/JavaScript/Reference/Global_Objects/BigInt)                                                                                                                                 | `"bigint"`                         |
-| [String](/de/docs/Web/JavaScript/Reference/Global_Objects/String)                                                                                                                                 | `"string"`                         |
-| [Symbol](/de/docs/Web/JavaScript/Reference/Global_Objects/Symbol)                                                                                                                                 | `"symbol"`                         |
-| [Function](/de/docs/Web/JavaScript/Reference/Global_Objects/Function) (implementiert [[Call]] gemäß ECMA-262; auch [Klassen](/de/docs/Web/JavaScript/Reference/Statements/class) sind Funktionen) | `"function"`                       |
-| Jedes andere Objekt                                                                                                                                                                               | `"object"`                         |
+| Typ                                                                                                                                                                                                    | Ergebnis                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
+| [Undefined](/de/docs/Web/JavaScript/Reference/Global_Objects/undefined)                                                                                                                                | `"undefined"`                      |
+| [Null](/de/docs/Web/JavaScript/Reference/Operators/null)                                                                                                                                               | `"object"` ([Grund](#typeof_null)) |
+| [Boolean](/de/docs/Web/JavaScript/Reference/Global_Objects/Boolean)                                                                                                                                    | `"boolean"`                        |
+| [Number](/de/docs/Web/JavaScript/Reference/Global_Objects/Number)                                                                                                                                      | `"number"`                         |
+| [BigInt](/de/docs/Web/JavaScript/Reference/Global_Objects/BigInt)                                                                                                                                      | `"bigint"`                         |
+| [String](/de/docs/Web/JavaScript/Reference/Global_Objects/String)                                                                                                                                      | `"string"`                         |
+| [Symbol](/de/docs/Web/JavaScript/Reference/Global_Objects/Symbol)                                                                                                                                      | `"symbol"`                         |
+| [Function](/de/docs/Web/JavaScript/Reference/Global_Objects/Function) (implementiert [[Call]] gemäß ECMA-262; [Klassen](/de/docs/Web/JavaScript/Reference/Statements/class) sind ebenfalls Funktionen) | `"function"`                       |
+| Jedes andere Objekt                                                                                                                                                                                    | `"object"`                         |
 
-Diese Liste von Werten ist vollständig. Es sind keine spezifikationskonformen Engines bekannt, die andere als die aufgeführten Werte zurückgeben oder in der Vergangenheit zurückgegeben haben.
+Diese Liste der Werte ist vollständig. Von keiner spezifikationskonformen Engine ist bekannt, dass sie andere als die aufgeführten Werte zurückgibt oder in der Vergangenheit zurückgegeben hat.
 
-Weitere Informationen zu Typen und primitiven Werten finden Sie auf der Seite [JavaScript-Datenstrukturen](/de/docs/Web/JavaScript/Guide/Data_structures).
+Weitere Informationen über Typen und primitive Werte finden Sie auf der Seite zu [JavaScript-Datenstrukturen](/de/docs/Web/JavaScript/Guide/Data_structures).
 
 ## Beispiele
 
@@ -123,13 +123,13 @@ typeof Math.sin === "function";
 typeof null === "object";
 ```
 
-In der ersten Implementierung von JavaScript wurden JavaScript-Werte durch ein Typ-Tag und einen Wert repräsentiert. Das Typ-Tag für Objekte war `0`. `null` wurde als NULL-Zeiger repräsentiert (`0x00` auf den meisten Plattformen). Folglich hatte `null` das Typ-Tag `0`, weshalb `typeof` den Wert `"object"` zurückgibt. ([Quelle](https://2ality.com/2013/10/typeof-null.html))
+In der ersten Implementierung von JavaScript wurden JavaScript-Werte durch eine Typkennung und einen Wert dargestellt. Die Typkennung für Objekte war `0`. `null` wurde als NULL-Zeiger dargestellt (`0x00` auf den meisten Plattformen). Daher hatte `null` die Typkennung `0`, weshalb `typeof` den Wert `"object"` zurückgibt. ([Quelle](https://web.archive.org/web/20250130010953/https://2ality.com/2013/10/typeof-null.html))
 
-Für ECMAScript wurde eine Korrektur vorgeschlagen (als Opt-in), die jedoch [abgelehnt wurde](https://web.archive.org/web/20160331031419/http://wiki.ecmascript.org:80/doku.php?id=harmony:typeof_null). Sie hätte dazu geführt, dass `typeof null === "null"` gilt.
+Für ECMAScript wurde eine Korrektur vorgeschlagen, die ausdrücklich aktiviert werden sollte. Sie [wurde jedoch abgelehnt](https://web.archive.org/web/20160331031419/http://wiki.ecmascript.org:80/doku.php?id=harmony:typeof_null). Sie hätte dazu geführt, dass `typeof null === "null"` gilt.
 
-### Verwendung des new-Operators
+### Verwendung des Operators new
 
-Alle Konstruktorfunktionen, die mit [`new`](/de/docs/Web/JavaScript/Reference/Operators/new) aufgerufen werden, geben nicht-primitive Werte zurück (`"object"` oder `"function"`). Die meisten geben Objekte zurück. Eine bemerkenswerte Ausnahme ist [`Function`](/de/docs/Web/JavaScript/Reference/Global_Objects/Function), das eine Funktion zurückgibt.
+Alle mit [`new`](/de/docs/Web/JavaScript/Reference/Operators/new) aufgerufenen Konstruktorfunktionen geben nicht-primitive Werte (`"object"` oder `"function"`) zurück. Die meisten geben Objekte zurück. Eine bemerkenswerte Ausnahme ist [`Function`](/de/docs/Web/JavaScript/Reference/Global_Objects/Function), das eine Funktion zurückgibt.
 
 ```js
 const str = new String("String");
@@ -143,9 +143,9 @@ const func = new Function();
 typeof func; // "function"
 ```
 
-### Warum Klammern in der Syntax nötig sind
+### Erforderliche Klammern in der Syntax
 
-Der `typeof`-Operator hat eine höhere [Priorität](/de/docs/Web/JavaScript/Reference/Operators/Operator_precedence) als binäre Operatoren wie die Addition (`+`). Daher sind Klammern erforderlich, um den Typ des Ergebnisses einer Addition zu ermitteln.
+Der Operator `typeof` hat eine höhere [Priorität](/de/docs/Web/JavaScript/Reference/Operators/Operator_precedence) als binäre Operatoren wie die Addition (`+`). Daher sind Klammern erforderlich, um den Typ des Ergebnisses einer Addition zu ermitteln.
 
 ```js
 // Parentheses can be used for determining the data type of expressions.
@@ -163,7 +163,7 @@ typeof (someData + " foo"); // "string"
 typeof undeclaredVariable; // "undefined"
 ```
 
-Wird `typeof` jedoch im selben Block vor der Deklaration auf lexikalische Deklarationen ({{jsxref("Statements/let", "let")}}, {{jsxref("Statements/const", "const")}}, {{jsxref("Statements/using", "using")}}, {{jsxref("Statements/await_using", "await using")}} und [`class`](/de/docs/Web/JavaScript/Reference/Statements/class)) angewendet, wird ein {{jsxref("ReferenceError")}} ausgelöst. Variablen mit Block-Scope befinden sich vom Beginn des Blocks bis zum Abschluss ihrer Initialisierung in einer _[temporären toten Zone](/de/docs/Web/JavaScript/Reference/Statements/let#temporal_dead_zone_tdz)_. Ein Zugriff während dieser Zeit löst einen Fehler aus.
+Wird `typeof` jedoch im selben Block vor der jeweiligen Deklaration auf lexikalische Deklarationen ({{jsxref("Statements/let", "let")}}, {{jsxref("Statements/const", "const")}}, {{jsxref("Statements/using", "using")}}, {{jsxref("Statements/await_using", "await using")}} und [`class`](/de/docs/Web/JavaScript/Reference/Statements/class)) angewendet, wird ein {{jsxref("ReferenceError")}} ausgelöst. Variablen mit Blockgeltungsbereich befinden sich vom Beginn des Blocks bis zum Abschluss ihrer Initialisierung in einer _[Temporal Dead Zone](/de/docs/Web/JavaScript/Reference/Statements/let#temporal_dead_zone_tdz)_. Ein Zugriff auf sie während dieser Zeit löst einen Fehler aus.
 
 ```js example-bad
 typeof newLetVariable; // ReferenceError
@@ -175,7 +175,7 @@ const newConstVariable = "hello";
 class newClass {}
 ```
 
-Weitere Einzelheiten finden Sie unter [`typeof`-Operator und `undefined`](/de/docs/Web/JavaScript/Reference/Global_Objects/undefined#typeof_operator_and_undefined).
+Weitere Einzelheiten finden Sie unter [Operator `typeof` und `undefined`](/de/docs/Web/JavaScript/Reference/Global_Objects/undefined#typeof_operator_and_undefined).
 
 ### Besonderes Verhalten von document.all
 
@@ -185,13 +185,13 @@ Alle aktuellen Browser stellen ein nicht standardisiertes Host-Objekt [`document
 typeof document.all === "undefined";
 ```
 
-Obwohl `document.all` außerdem {{Glossary("Falsy", "falsy")}} und [lose gleich](/de/docs/Web/JavaScript/Reference/Operators/Equality) `undefined` ist, ist es nicht [`undefined`](/de/docs/Web/JavaScript/Reference/Global_Objects/undefined). Dass `document.all` den Typ `"undefined"` hat, wird in den Webstandards als „willentliche Abweichung“ vom ursprünglichen ECMAScript-Standard zugunsten der Webkompatibilität eingestuft.
+Obwohl `document.all` außerdem {{Glossary("Falsy", "falsy")}} und [lose gleich](/de/docs/Web/JavaScript/Reference/Operators/Equality) `undefined` ist, ist es nicht [`undefined`](/de/docs/Web/JavaScript/Reference/Global_Objects/undefined). Dass `document.all` den Typ `"undefined"` hat, wird in Webstandards als „willful violation“ des ursprünglichen ECMAScript-Standards eingestuft, um die Web-Kompatibilität zu gewährleisten.
 
 ### Benutzerdefinierte Methode zur Ermittlung eines genaueren Typs
 
-`typeof` ist sehr nützlich, aber nicht so vielseitig, wie es mitunter erforderlich wäre. Beispielsweise ist sowohl `typeof []` als auch `typeof new Date()` und `typeof /abc/` gleich `"object"`.
+`typeof` ist sehr nützlich, aber nicht so vielseitig, wie es mitunter erforderlich ist. Beispielsweise ergibt `typeof []` ebenso wie `typeof new Date()` und `typeof /abc/` den Wert `"object"`.
 
-Für eine genauere Typprüfung wird hier eine benutzerdefinierte Funktion `type(value)` vorgestellt. Sie ahmt das Verhalten von `typeof` weitgehend nach, gibt aber für nicht-primitive Werte (also Objekte und Funktionen) nach Möglichkeit eine genauere Typbezeichnung zurück.
+Für eine genauere Typprüfung zeigen wir hier eine benutzerdefinierte Funktion `type(value)`. Sie ahmt das Verhalten von `typeof` weitgehend nach, gibt aber für nicht-primitive Werte (also Objekte und Funktionen) nach Möglichkeit eine genauere Typbezeichnung zurück.
 
 ```js
 function type(value) {
@@ -232,7 +232,7 @@ function type(value) {
 }
 ```
 
-Verwenden Sie zur Prüfung möglicherweise nicht existierender Variablen, deren Zugriff sonst einen {{jsxref("ReferenceError")}} auslösen würde, `typeof nonExistentVar === "undefined"`, da sich dieses Verhalten mit benutzerdefiniertem Code nicht nachbilden lässt.
+Verwenden Sie zur Prüfung möglicherweise nicht vorhandener Variablen, bei denen andernfalls ein {{jsxref("ReferenceError")}} ausgelöst würde, `typeof nonExistentVar === "undefined"`, da sich dieses Verhalten nicht mit benutzerdefiniertem Code nachbilden lässt.
 
 ## Spezifikationen
 
@@ -245,4 +245,4 @@ Verwenden Sie zur Prüfung möglicherweise nicht existierender Variablen, deren 
 ## Siehe auch
 
 - {{jsxref("instanceof")}}
-- [Willentliche Abweichung von `document.all` vom Standard](https://github.com/tc39/ecma262/issues/668)
+- [Bewusste Abweichung vom Standard bei `document.all`](https://github.com/tc39/ecma262/issues/668)

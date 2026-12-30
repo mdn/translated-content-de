@@ -3,10 +3,10 @@ title: "Function: name"
 short-title: name
 slug: Web/JavaScript/Reference/Global_Objects/Function/name
 l10n:
-  sourceCommit: 9de14917b151f7db567a65d44c2685cea754b12a
+  sourceCommit: 6fc644b058450778896886192d426a5beeea4d93
 ---
 
-Die Dateneigenschaft **`name`** einer {{jsxref("Function")}}-Instanz gibt den Namen der Funktion an, der bei ihrer Erstellung festgelegt wurde. Bei anonym erstellten Funktionen kann ihr Wert auch `anonymous` oder `''` (eine leere Zeichenfolge) sein.
+Die Dateneigenschaft **`name`** einer {{jsxref("Function")}}-Instanz gibt den Namen der Funktion an, der bei ihrer Erstellung festgelegt wurde. Bei anonym erstellten Funktionen kann sie auch `anonymous` oder `''` (eine leere Zeichenfolge) sein.
 
 {{InteractiveExample("JavaScript Demo: Function: name")}}
 
@@ -46,9 +46,9 @@ someFunction.name = "otherFunction";
 console.log(someFunction.name); // someFunction
 ```
 
-Verwenden Sie stattdessen {{jsxref("Object.defineProperty()")}}, um sie zu ändern.
+Verwenden Sie {{jsxref("Object.defineProperty()")}}, um sie zu ändern.
 
-Die Eigenschaft `name` wird in der Regel aus der Art abgeleitet, wie die Funktion definiert ist. In den folgenden Abschnitten werden die verschiedenen Möglichkeiten beschrieben, wie dies geschehen kann.
+Die Eigenschaft `name` wird in der Regel daraus abgeleitet, wie die Funktion definiert ist. Die folgenden Abschnitte beschreiben die verschiedenen Möglichkeiten, wie der Name abgeleitet werden kann.
 
 ### Funktionsdeklaration
 
@@ -59,7 +59,7 @@ function doSomething() {}
 doSomething.name; // "doSomething"
 ```
 
-### Als Standard exportierte Funktionsdeklaration
+### Als Standardexport exportierte Funktionsdeklaration
 
 Eine [`export default`](/de/docs/Web/JavaScript/Reference/Statements/export)-Deklaration exportiert die Funktion als Deklaration statt als Ausdruck. Ist die Deklaration anonym, lautet der Name `"default"`.
 
@@ -83,23 +83,23 @@ new Function().name; // "anonymous"
 
 ### Funktionsausdruck
 
-Wenn der Funktionsausdruck einen Namen hat, wird dieser als Wert der Eigenschaft `name` verwendet.
+Wenn der Funktionsausdruck benannt ist, wird dieser Name als Eigenschaft `name` verwendet.
 
 ```js
 const someFunction = function someFunctionName() {};
 someFunction.name; // "someFunctionName"
 ```
 
-Anonyme Funktionsausdrücke, die mit dem Schlüsselwort `function` oder der Syntax für Pfeilfunktionen erstellt werden, haben standardmäßig `""` (eine leere Zeichenfolge) als Namen.
+Anonyme Funktionsausdrücke, die entweder mit dem Schlüsselwort `function` oder mit der Pfeilfunktionssyntax erstellt werden, haben standardmäßig `""` (eine leere Zeichenfolge) als Namen.
 
 ```js
 (function () {}).name; // ""
 (() => {}).name; // ""
 ```
 
-Solche Fälle sind jedoch selten: Um die Funktion an anderer Stelle aufzurufen, wird der Funktionsausdruck üblicherweise einem Bezeichner zugeordnet. Der Name eines anonymen Funktionsausdrucks kann in bestimmten syntaktischen Kontexten abgeleitet werden, darunter [Variablendeklarationen und Methoden](#variablendeklaration_und_methode) sowie [Initialisierer und Standardwerte](#initialisierer_und_standardwert).
+Solche Fälle sind jedoch selten: Damit die Funktion an anderer Stelle aufgerufen werden kann, ist der Funktionsausdruck üblicherweise mit einem Bezeichner verknüpft. Der Name eines anonymen Funktionsausdrucks kann in bestimmten syntaktischen Kontexten abgeleitet werden, darunter [Variablendeklarationen und Methoden](#variablendeklaration_und_methode) sowie [Initialisierer und Standardwerte](#initialisierer_und_standardwert).
 
-Ein praktischer Fall, in dem der Name nicht abgeleitet werden kann, ist eine Funktion, die von einer anderen Funktion zurückgegeben wird:
+Ein praktischer Fall, in dem sich der Name nicht ableiten lässt, ist eine Funktion, die von einer anderen Funktion zurückgegeben wird:
 
 ```js
 function getFoo() {
@@ -132,7 +132,7 @@ f.name; // "f"
 
 ### Initialisierer und Standardwert
 
-Funktionen in Initialisierern (Standardwerten) bei [Destrukturierung](/de/docs/Web/JavaScript/Reference/Operators/Destructuring#default_value), [Standardparametern](/de/docs/Web/JavaScript/Reference/Functions/Default_parameters), [Klassenfeldern](/de/docs/Web/JavaScript/Reference/Classes/Public_class_fields) usw. übernehmen den Namen des gebundenen Bezeichners als Wert ihrer Eigenschaft `name`.
+Funktionen in Initialisierern (Standardwerten) bei [Destrukturierung](/de/docs/Web/JavaScript/Reference/Operators/Destructuring#default_value), [Standardparametern](/de/docs/Web/JavaScript/Reference/Functions/Default_parameters), [Klassenfeldern](/de/docs/Web/JavaScript/Reference/Classes/Public_class_fields) usw. übernehmen den Namen des gebundenen Bezeichners als ihre Eigenschaft `name`.
 
 ```js
 const [f = () => {}] = [];
@@ -163,7 +163,7 @@ o.foo.name; // "foo";
 
 ### Gebundene Funktion
 
-{{jsxref("Function.prototype.bind()")}} erzeugt eine Funktion, deren Name aus „bound “ und dem Funktionsnamen besteht.
+{{jsxref("Function.prototype.bind()")}} erzeugt eine Funktion, deren Name aus „bound “ gefolgt vom Funktionsnamen besteht.
 
 ```js
 function foo() {}
@@ -189,7 +189,7 @@ descriptor.set.name; // "set foo";
 
 ### Klasse
 
-Der Name einer Klasse wird nach demselben Verfahren bestimmt wie bei Funktionsdeklarationen und -ausdrücken.
+Der Name einer Klasse folgt demselben Algorithmus wie bei Funktionsdeklarationen und Funktionsausdrücken.
 
 ```js
 class Foo {}
@@ -197,11 +197,11 @@ Foo.name; // "Foo"
 ```
 
 > [!WARNING]
-> JavaScript setzt die Eigenschaft `name` einer Funktion nur dann, wenn die Funktion keine eigene Eigenschaft namens `name` hat. [Statische Mitglieder](/de/docs/Web/JavaScript/Reference/Classes/static) einer Klasse werden jedoch als eigene Eigenschaften der Klassenkonstruktorfunktion angelegt und verhindern dadurch, dass die integrierte Eigenschaft `name` gesetzt wird. Ein [Beispiel](#den_konstruktornamen_eines_objekts_ermitteln) finden Sie weiter unten.
+> JavaScript setzt die Eigenschaft `name` einer Funktion nur, wenn die Funktion keine eigene Eigenschaft namens `name` hat. [Statische Mitglieder](/de/docs/Web/JavaScript/Reference/Classes/static) einer Klasse werden jedoch als eigene Eigenschaften der Konstruktorfunktion der Klasse angelegt und verhindern damit, dass die integrierte Eigenschaft `name` angelegt wird. Sehen Sie sich dazu [das folgende Beispiel](#den_konstruktornamen_eines_objekts_ermitteln) an.
 
 ### Symbol als Funktionsname
 
-Wenn ein {{jsxref("Symbol")}} als Funktionsname verwendet wird und das Symbol eine Beschreibung hat, besteht der Name der Methode aus dieser Beschreibung in eckigen Klammern.
+Wenn ein {{jsxref("Symbol")}} als Funktionsname verwendet wird und das Symbol eine Beschreibung hat, besteht der Methodenname aus der Beschreibung in eckigen Klammern. Hat das Symbol keine Beschreibung, ist der Name eine leere Zeichenfolge.
 
 ```js
 const sym1 = Symbol("foo");
@@ -213,12 +213,12 @@ const o = {
 };
 
 o[sym1].name; // "[foo]"
-o[sym2].name; // "[]"
+o[sym2].name; // ""
 ```
 
 ### Private Felder und Methoden
 
-Bei privaten Feldern und privaten Methoden ist das Rautezeichen (`#`) Teil des Namens.
+Bei privaten Feldern und privaten Methoden gehört das Rautezeichen (`#`) zum Namen.
 
 ```js
 class Foo {
@@ -239,7 +239,7 @@ new Foo().getNames();
 
 ### Den Konstruktornamen eines Objekts ermitteln
 
-Mit `obj.constructor.name` können Sie die „Klasse“ eines Objekts überprüfen.
+Sie können `obj.constructor.name` verwenden, um die „Klasse“ eines Objekts zu prüfen.
 
 ```js
 function Foo() {} // Or: class Foo {}
@@ -248,7 +248,7 @@ const fooInstance = new Foo();
 console.log(fooInstance.constructor.name); // "Foo"
 ```
 
-Da statische Mitglieder jedoch zu eigenen Eigenschaften der Klasse werden, lässt sich bei praktisch keiner Klasse mit einer statischen Methodeneigenschaft `name()` der Klassenname auf diese Weise ermitteln:
+Da statische Mitglieder jedoch zu eigenen Eigenschaften der Klasse werden, lässt sich der Klassenname bei praktisch keiner Klasse mit einer statischen Methodeneigenschaft `name()` auf diese Weise ermitteln:
 
 ```js
 class Foo {
@@ -257,14 +257,14 @@ class Foo {
 }
 ```
 
-Bei einer Methode `static name()` enthält `Foo.name` nicht mehr den tatsächlichen Klassennamen, sondern eine Referenz auf das Funktionsobjekt `name()`. Wenn Sie versuchen, die Klasse von `fooInstance` über `fooInstance.constructor.name` zu ermitteln, erhalten Sie daher nicht den Klassennamen, sondern eine Referenz auf die statische Klassenmethode. Beispiel:
+Bei einer Methode `static name()` enthält `Foo.name` nicht mehr den tatsächlichen Klassennamen, sondern eine Referenz auf das Funktionsobjekt `name()`. Wenn Sie versuchen, die Klasse von `fooInstance` über `fooInstance.constructor.name` zu ermitteln, erhalten Sie nicht den Klassennamen, sondern eine Referenz auf die statische Klassenmethode. Beispiel:
 
 ```js
 const fooInstance = new Foo();
 console.log(fooInstance.constructor.name); // ƒ name() {}
 ```
 
-Aufgrund statischer Felder muss `name` nicht einmal eine Funktion sein.
+Aufgrund statischer Felder muss `name` auch keine Funktion sein.
 
 ```js
 class Foo {
@@ -273,19 +273,19 @@ class Foo {
 console.log(new Foo().constructor.name); // 123
 ```
 
-Wenn eine Klasse eine statische Eigenschaft namens `name` hat, wird diese außerdem _beschreibbar_. Die integrierte Eigenschaft ist ohne eine benutzerdefinierte statische Definition dagegen _schreibgeschützt_:
+Wenn eine Klasse eine statische Eigenschaft namens `name` hat, wird diese außerdem _beschreibbar_. Die integrierte Eigenschaft ist ohne eine eigene statische Definition _schreibgeschützt_:
 
 ```js
 Foo.name = "Hello";
 console.log(Foo.name); // "Hello" if class Foo has a static "name" property, but "Foo" if not.
 ```
 
-Verlassen Sie sich daher nicht darauf, dass die integrierte Eigenschaft `name` immer den Namen einer Klasse enthält.
+Sie sollten sich daher nicht darauf verlassen, dass die integrierte Eigenschaft `name` immer den Namen einer Klasse enthält.
 
 ### JavaScript-Komprimierungs- und Minifizierungswerkzeuge
 
 > [!WARNING]
-> Seien Sie vorsichtig, wenn Sie die Eigenschaft `name` zusammen mit Quellcodetransformationen verwenden, wie sie beispielsweise JavaScript-Komprimierungswerkzeuge (Minifier) oder Obfuskatoren durchführen. Diese Werkzeuge werden häufig im Rahmen einer JavaScript-Build-Pipeline eingesetzt, um ein Programm vor der Bereitstellung in der Produktionsumgebung zu verkleinern. Solche Transformationen ändern oft den Namen einer Funktion während des Builds.
+> Seien Sie vorsichtig, wenn Sie die Eigenschaft `name` zusammen mit Quellcodetransformationen verwenden, etwa solchen, die JavaScript-Komprimierungswerkzeuge (Minifizierer) oder Verschleierungswerkzeuge durchführen. Diese Werkzeuge werden häufig in einer JavaScript-Build-Pipeline eingesetzt, um ein Programm vor der Bereitstellung in der Produktionsumgebung zu verkleinern. Solche Transformationen ändern oft den Namen einer Funktion zur Build-Zeit.
 
 Quellcode wie dieser:
 
@@ -312,7 +312,7 @@ if (b.constructor.name === "Foo") {
 }
 ```
 
-In der unkomprimierten Version wird der Zweig für eine truthy-Bedingung ausgeführt und „'foo' is an instance of 'Foo'“ protokolliert. Die komprimierte Version verhält sich dagegen anders und führt den `else`-Zweig aus. Wenn Sie sich wie im obigen Beispiel auf die Eigenschaft `name` verlassen, stellen Sie sicher, dass Ihre Build-Pipeline Funktionsnamen nicht ändert, oder gehen Sie nicht davon aus, dass eine Funktion einen bestimmten Namen hat.
+In der unkomprimierten Version durchläuft das Programm den Zweig für eine als wahr ausgewertete Bedingung und gibt „'foo' is an instance of 'Foo'“ aus. In der komprimierten Version verhält es sich dagegen anders und durchläuft den `else`-Zweig. Wenn Sie sich wie im obigen Beispiel auf die Eigenschaft `name` verlassen, stellen Sie sicher, dass Ihre Build-Pipeline Funktionsnamen nicht ändert, oder gehen Sie nicht davon aus, dass eine Funktion einen bestimmten Namen hat.
 
 ## Spezifikationen
 
